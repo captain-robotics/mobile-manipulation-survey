@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261201-4" />
+  <link rel="stylesheet" href="styles.css?v=20261201-5" />
 </head>
 <body>
 
@@ -150,21 +150,10 @@
 
           <!-- Interactive Door-Opening Kinematic Demo -->
           <div class="wash-panel demo-stage-panel" id="door-demo">
-            <div class="demo-top-row">
-              <div class="pill-selector left" style="margin:0;" role="tablist" aria-label="Coordination modes">
-                <button type="button" class="sel-btn mode-pill" data-mode="fixed" data-i18n="modeFixed">Fixed-Base</button>
-                <button type="button" class="sel-btn mode-pill" data-mode="sequential" data-i18n="modeSeq">Move-then-Manipulate</button>
-                <button type="button" class="sel-btn mode-pill active" data-mode="coordinated" data-i18n="modeCoord">Coordinated</button>
-              </div>
-              <div class="exhibit-controls">
-                <button type="button" class="icon-circle-btn" id="btnPlayPause" title="Play / Pause" aria-label="Play or pause">
-                  <svg id="iconPlay" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                  <svg id="iconPause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                </button>
-                <button type="button" class="icon-circle-btn" id="btnReplaySim" title="Replay" aria-label="Replay">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-                </button>
-              </div>
+            <div class="pill-selector left" style="margin:0;" role="tablist" aria-label="Coordination modes">
+              <button type="button" class="sel-btn mode-pill" data-mode="fixed" data-i18n="modeFixed">Fixed-Base</button>
+              <button type="button" class="sel-btn mode-pill" data-mode="sequential" data-i18n="modeSeq">Move-then-Manipulate</button>
+              <button type="button" class="sel-btn mode-pill active" data-mode="coordinated" data-i18n="modeCoord">Coordinated</button>
             </div>
 
             <div class="exhibit-canvas">
@@ -236,13 +225,7 @@
               </svg>
             </div>
 
-            <div class="demo-bottom-row">
-              <div class="exhibit-bubble" id="simTakeaway"></div>
-              <div class="exhibit-scrubber-row">
-                <input type="range" min="0" max="100" value="100" class="exhibit-scrubber" id="simScrubber" aria-label="Scrub animation timeline" />
-                <span class="exhibit-pct" id="simPct">100%</span>
-              </div>
-            </div>
+            <div class="exhibit-bubble" id="simTakeaway"></div>
           </div>
 
           <p class="prose" style="margin-top:28px;" data-i18n-html="s1P2">
@@ -624,6 +607,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261201-4"></script>
+  <script src="app.js?v=20261201-5"></script>
 </body>
 </html>

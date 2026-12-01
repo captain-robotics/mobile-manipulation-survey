@@ -734,18 +734,6 @@ html[data-theme="dark"] .clean-figure-frame {
   flex-direction: column;
   gap: 14px;
 }
-.demo-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.exhibit-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 .exhibit-canvas {
   border-radius: 10px;
   border: 1px solid var(--line);
@@ -756,12 +744,6 @@ html[data-theme="dark"] .clean-figure-frame {
   width: 100%;
   height: auto;
   display: block;
-}
-.demo-bottom-row {
-  display: grid;
-  grid-template-columns: 1fr 220px;
-  gap: 18px;
-  align-items: center;
 }
 .exhibit-bubble {
   font-size: 13.8px;
@@ -780,24 +762,6 @@ html[data-theme="dark"] .clean-figure-frame {
 .st-fail { background: var(--fail-bg); color: var(--fail); }
 .st-warn { background: var(--warn-bg); color: var(--warn); }
 .st-good { background: var(--good-bg); color: var(--good); }
-.exhibit-scrubber-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.exhibit-scrubber {
-  flex: 1;
-  height: 3px;
-  accent-color: var(--accent);
-  cursor: pointer;
-}
-.exhibit-pct {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--faint);
-  width: 34px;
-  text-align: right;
-}
 
 /* S2 / S1 / S0 Hairline Rows inside Wash Panel */
 .layer-rows {
@@ -1505,7 +1469,6 @@ html[data-theme="dark"] .clean-figure-frame {
   .cover-dossier-bar { margin-bottom: 24px; font-size: 10px; }
   .article-section { padding: 48px 0; }
   .layer-row { grid-template-columns: 1fr; gap: 8px; }
-  .demo-bottom-row { grid-template-columns: 1fr; gap: 10px; }
   .hairline-3col, .hairline-4col, .acc-contrast { grid-template-columns: 1fr; gap: 18px; }
   .acc-body { padding-left: 12px; }
 }

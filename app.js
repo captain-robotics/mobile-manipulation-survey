@@ -13,7 +13,6 @@ const state = {
   openChallenge: 'c1',
   simMode: 'coordinated',
   simT: 1.0,
-  simPlaying: false,
   simAnimId: null,
   lbScale: 1,
   dsFilter: 'ALL',
@@ -717,8 +716,6 @@ function paintSim(bx, by, bAngle, doorAngle, ik, showAlert, alertText, alertX, a
     document.getElementById('simAlertText').textContent = alertText;
   }
 
-  document.getElementById('simScrubber').value = Math.round(state.simT * 100);
-  document.getElementById('simPct').textContent = `${Math.round(state.simT * 100)}%`;
 }
 
 function updateSimCopy() {
@@ -746,31 +743,19 @@ function updateSimCopy() {
   el.innerHTML = `<span class="bubble-status ${info.cls}">${info.tag}</span>${esc(info.txt)}`;
 }
 
-function syncPlayIcons() {
-  document.getElementById('iconPlay').style.display = state.simPlaying ? 'none' : 'block';
-  document.getElementById('iconPause').style.display = state.simPlaying ? 'block' : 'none';
-}
-
-function playDoorSim(fromZero = true) {
+function startDoorLoop() {
   cancelAnimationFrame(state.simAnimId);
-  const startT = fromZero ? 0 : (state.simT >= 0.99 ? 0 : state.simT);
-  const duration = 2200 * (1 - startT);
-  const t0 = performance.now();
-  state.simPlaying = true;
-  syncPlayIcons();
-
+  const start = performance.now();
+  const motionMs = 2200;
+  const holdMs = 800;
   function tick(now) {
-    if (!state.simPlaying) return;
-    const raw = duration <= 1 ? 1 : Math.min(1, (now - t0) / duration);
-    const eased = startT + (1 - startT) * (raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2);
-    renderDoorSim(eased);
-    if (raw < 1) {
-      state.simAnimId = requestAnimationFrame(tick);
-    } else {
-      state.simPlaying = false;
-      syncPlayIcons();
-    }
+    const elapsed = (now - start) % (motionMs + holdMs);
+    const t = Math.min(1, elapsed / motionMs);
+    const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+    if (eased !== state.simT) renderDoorSim(eased);
+    state.simAnimId = requestAnimationFrame(tick);
   }
+  renderDoorSim(0);
   state.simAnimId = requestAnimationFrame(tick);
 }
 
@@ -1189,13 +1174,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const demo = document.getElementById('door-demo');
   renderDoorSim(0);
   updateSimCopy();
-  syncPlayIcons();
-  const autoplay = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting)) {
-      autoplay.disconnect();
-      playDoorSim(true);
-    }
-  }, { threshold: 0.25 });
+  const autoplay = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) startDoorLoop();
+    else cancelAnimationFrame(state.simAnimId);
+  });
   autoplay.observe(demo);
   document.querySelectorAll('.mode-pill').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1203,26 +1185,9 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('active');
       state.simMode = btn.dataset.mode;
       updateSimCopy();
-      playDoorSim(true);
+      startDoorLoop();
     });
   });
-  document.getElementById('btnPlayPause').addEventListener('click', () => {
-    if (state.simPlaying) {
-      state.simPlaying = false;
-      cancelAnimationFrame(state.simAnimId);
-      syncPlayIcons();
-    } else {
-      playDoorSim(false);
-    }
-  });
-  document.getElementById('btnReplaySim').addEventListener('click', () => playDoorSim(true));
-  document.getElementById('simScrubber').addEventListener('input', e => {
-    state.simPlaying = false;
-    cancelAnimationFrame(state.simAnimId);
-    syncPlayIcons();
-    renderDoorSim(Number(e.target.value) / 100);
-  });
-
   // Pill Tabs (Representations & Evaluation)
   ['reprTabs', 'evalTabs'].forEach(id => {
     const wrap = document.getElementById(id);

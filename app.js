@@ -51,7 +51,7 @@ const I18N = {
     modeCoord: 'Coordinated',
     tocPerspective: 'Why Coordination',
     tocFramework: 'System Framework',
-    tocStacks: 'Four System Stacks',
+    tocStacks: 'Architectural Trade-offs',
     tocTimeline: 'Evolution Timeline',
     tocRepr: 'Representations & Data',
     tocDatasets: 'Public Datasets',
@@ -71,13 +71,18 @@ const I18N = {
     fig1Lbl: 'Fig. 1.',
     fig1Cap: 'Overview of mobility–manipulation coordination across system architectures (§3), representations & data (§4–5), evaluation (§6), applications (§7), and open frontiers (§8). Click to inspect full resolution.',
     s2Title: 'System Framework: S2, S1, and S0',
+    s2Mechanisms: 'Coordination Mechanisms',
     s2Lead: 'A manipulation requirement enters decision-making at three distinct timescales. Select an everyday task below to trace how <strong>S2</strong> (planning), <strong>S1</strong> (action generation), and <strong>S0</strong> (feedback control) divide responsibility.',
-    s2StacksTitle: 'Four Cross-Layer System Configurations',
-    s2StacksLead: 'The same reaching or door-opening dependency can be resolved at different layers depending on the action interface. Switching configurations shifts not only where decisions happen, but also what training data is needed and how systems fail.',
+    s2StacksTitle: 'How Layers Share Coordination',
+    s2StacksLead: 'When a handle is out of reach, S2 can choose another stance. S1 can adjust the hand path as the view changes, while S0 can shift the load across the body to keep contact stable. The four configurations below assign these decisions to different layers.',
     s2TimelineTitle: 'Evolution by Coordination Layer',
     s2TimelineLead: 'Rather than replacing one another, explicit optimization, learned policies, foundation models, and whole-body controllers address mobility–manipulation coupling through complementary mechanisms.',
     fig2Lbl: 'Fig. 2.',
     fig2Cap: 'Three parallel streams converging in modern mobile manipulation — browse in explorer:',
+    fig3Lbl: 'Fig. 3.',
+    fig3Cap: 'Three rows pair each coordination decision with methods that implement it. S2 can send a subtask to S1 or an action directly to S0. S1 can send S0 a motion reference.',
+    fig4Lbl: 'Fig. 4.',
+    fig4Cap: 'Left: what each layer can observe and control. Right: S2 checks progress and replans when a target is unreachable. A generalist S1 supplies motion or interaction targets to a robot-specific S0 controller that can serve several tasks.',
     s3Title: 'Representations and Data Foundations',
     s3Lead: 'When the robot base moves, onboard camera views shift, reference frames rotate, and fixed-arm datasets lose alignment. Explore the four core design layers that make coordinated learning physically consistent.',
     tabRepr: 'Obs & Action Interfaces',
@@ -90,8 +95,8 @@ const I18N = {
     r2Body: 'Policies either emit one flat vector, exchange features across mobility/arm branches, or output task targets delegated to whole-body control.',
     r3Head: 'Timing & Action Encoding',
     r3Body: 'Chunking must compensate for slower base dynamics, while discrete tokenizers and latent actions connect human videos to physical execution.',
-    fig3Lbl: 'Fig. 3.',
-    fig3Cap: 'Observation views, action parameterization, reference frames, and action encoding illustrated on mobile peg-in-hole insertion.',
+    fig5Lbl: 'Fig. 5.',
+    fig5Cap: 'Observation views, action parameterization, reference frames, and action encoding illustrated on mobile peg-in-hole insertion.',
     fwTitle: 'Global Anchor',
     fwDesc: 'Static scenes stay fixed; suited to multi-room navigation but sensitive to localization drift.',
     fbTitle: 'Body-Centric',
@@ -100,8 +105,8 @@ const I18N = {
     feDesc: 'Targets expressed relative to current gripper pose (UMI, HoMMI) aid cross-embodiment transfer.',
     foTitle: 'Contact Geometry',
     foDesc: 'Aligns axes with hole or handle geometry to isolate lateral error from axial force.',
-    fig4Lbl: 'Fig. 4.',
-    fig4Cap: 'The exact same grasp-and-depart demonstration expressed in four coordinate frames—showing how frame choice governs trajectory invariance.',
+    fig6Lbl: 'Fig. 6.',
+    fig6Cap: 'The exact same grasp-and-depart demonstration expressed in four coordinate frames—showing how frame choice governs trajectory invariance.',
     d1Head: 'Alignment vs. Scale',
     d1Body: 'Moving from teleoperation to simulation, sensorized capture, and human videos scales diversity while widening the morphology and action-label gap.',
     d2Head: 'Robot-Free Sensing',
@@ -134,8 +139,8 @@ const I18N = {
     thDemoTask: 'Demonstrated / Deployed Task',
     thReadiness: 'Readiness',
     s5Title: 'Paradigm Shifts and Open Bottlenecks',
-    s5Lead: 'Three structural shifts are reshaping how mobile manipulation systems are built—yet four core bottlenecks still separate controlled demonstrations from sustained autonomous work.',
-    s5BottlenecksTitle: 'Four Open Bottlenecks',
+    s5Lead: 'Four trends trace changes in mobility, action models, training data and long-horizon autonomy. Six open challenges connect these developments to deployment.',
+    s5BottlenecksTitle: 'Six Open Challenges',
     s6Title: 'Literature Explorer',
     s6Lead: 'Search and filter the surveyed literature by technical focus, robotic embodiment, year, and publication source. Supports both English and Chinese queries (⌘K).',
     resetFilters: 'Reset',
@@ -182,7 +187,7 @@ const I18N = {
     modeCoord: '车臂协同',
     tocPerspective: '为什么需要协调',
     tocFramework: '系统参考框架',
-    tocStacks: '四种系统组合',
+    tocStacks: '架构取舍与分工',
     tocTimeline: '技术演进脉络',
     tocRepr: '表征与数据基座',
     tocDatasets: '公开数据集',
@@ -202,13 +207,18 @@ const I18N = {
     fig1Lbl: '图 1.',
     fig1Cap: '移动操作协调全景图：系统架构（§3）、表征与数据对齐（§4–5）、评测体系（§6）、真实应用（§7）与开放挑战（§8）。点击可全屏缩放查看。',
     s2Title: '系统框架：S2、S1 与 S0',
+    s2Mechanisms: '分层协调机制',
     s2Lead: '操作约束在三个不同时间尺度上进入系统决策。点击下方日常任务，直观查看 <strong>S2</strong>（任务规划）、<strong>S1</strong>（动作生成）与 <strong>S0</strong>（反馈控制）如何分工。',
-    s2StacksTitle: '四种典型跨层系统配置',
-    s2StacksLead: '同一个伸手抓取或开门耦合问题，可以通过不同动作接口落到不同层级去解决。系统配置的选择同时决定了决策权归属、所需数据形态与典型失效边界。',
+    s2StacksTitle: '各层如何分担协调任务',
+    s2StacksLead: '开门时，如果够不到把手，S2 可以重新选站位；视角变化时，S1 可以修正手的轨迹；接触力变化时，S0 可以调整身体姿态以维持平衡。下面四种配置展示了这些决策如何分工。',
     s2TimelineTitle: '按协调层划分的演进脉络',
     s2TimelineLead: '显式优化、学习策略、基础模型与全身控制并非简单替代关系，而是分别在不同层级处理移动与操作的相互制约。',
     fig2Lbl: '图 2.',
     fig2Cap: '三条并行技术流在当代移动操作中加速合流——快速浏览对应文献：',
+    fig3Lbl: '图 3.',
+    fig3Cap: '图中三行分别列出各层的协调决策与代表方法。S2 可将子任务交给 S1，也可直接向 S0 下发动作。S1 则可向 S0 提供运动参考。',
+    fig4Lbl: '图 4.',
+    fig4Cap: '左图比较各层能观测什么、能控制什么。右图展示两种分工：S2 检查任务进度，目标不可达时重新规划；通用 S1 提供运动或交互目标，同一机器人的 S0 控制器可跨任务复用。',
     s3Title: '表征与数据基座',
     s3Lead: '一旦机器人开始移动，机载视角漂移、参考系旋转、固定臂示教无法直接复用。切换下方标签，依次查看支撑协调学习的四个关键设计层。',
     tabRepr: '观测与动作接口',
@@ -221,8 +231,8 @@ const I18N = {
     r2Body: '策略既可以输出扁平联合向量，也可以在移动与手臂分支间交互特征，或仅输出任务空间目标交由全身控制器分配冗余自由度。',
     r3Head: '时序对齐与动作编码',
     r3Body: '动作块预测需补偿底盘与手臂的响应延迟差，离散分词与隐动作编码则打通人类视频与真机控制之间的语义鸿沟。',
-    fig3Lbl: '图 3.',
-    fig3Cap: '以移动插孔任务为例，展示观测视角、动作参数化、参考坐标系与动作编码四个耦合维度。',
+    fig5Lbl: '图 5.',
+    fig5Cap: '以移动插孔任务为例，展示观测视角、动作参数化、参考坐标系与动作编码四个耦合维度。',
     fwTitle: '全局锚点',
     fwDesc: '静止场景坐标不变，适合跨房间导航，但强依赖无漂移的全局定位。',
     fbTitle: '本体中心',
@@ -231,8 +241,8 @@ const I18N = {
     feDesc: '以当前夹爪位姿为原点预测相对轨迹（UMI、HoMMI），跨本体迁移性极强。',
     foTitle: '接触几何',
     foDesc: '将坐标轴对齐孔口或把手几何，清晰分离侧向偏移与轴向力控。',
-    fig4Lbl: '图 4.',
-    fig4Cap: '同一段抓取与转身轨迹在四个坐标系下的形态对比——参考系选择直接决定策略需要学习的轨迹不变性。',
+    fig6Lbl: '图 6.',
+    fig6Cap: '同一段抓取与转身轨迹在四个坐标系下的形态对比——参考系选择直接决定策略需要学习的轨迹不变性。',
     d1Head: '本体对齐 vs. 规模多样性',
     d1Body: '从真机遥操到仿真、穿戴传感示教与人类视频，数据规模呈数量级放大，但形态与动作标签鸿沟同步加深。',
     d2Head: '无真机传感采集',
@@ -265,8 +275,8 @@ const I18N = {
     thDemoTask: '演示或部署任务',
     thReadiness: '成熟度',
     s5Title: '范式迁移与开放瓶颈',
-    s5Lead: '三条结构性迁移正在重塑移动操作系统的构建方式；但从受控演示走向持续自主作业，仍有四个核心瓶颈亟待突破。',
-    s5BottlenecksTitle: '四大开放瓶颈',
+    s5Lead: '四条趋势分别涉及移动方式、动作建模、训练数据和长程自主。下方六个开放问题梳理了这些进展走向实际部署时面临的困难。',
+    s5BottlenecksTitle: '六个开放问题',
     s6Title: '文献检索库',
     s6Lead: '按客观技术维度（技术焦点、机器人本体、年份、文献来源）即时检索与筛选综述文献，支持中英文混合查询（⌘K）。',
     resetFilters: '重置',
@@ -497,6 +507,13 @@ const SHIFTS = [
     toEn: 'Cross-embodiment & human-video transfer',
     toZh: '复用固定臂 VLA、人手与跨本体先验',
     papers: ['wu2025momanipvla', 'ha2025umionlegs', 'xu2026hommi', 'fu2025mobilealoha']
+  },
+  {
+    fromEn: 'Open-loop skill sequences',
+    fromZh: '预先排定的技能序列',
+    toEn: 'Long-horizon autonomy with memory and replanning',
+    toZh: '用记忆追踪进度，遇到失败重新规划',
+    papers: ['serf', 'most', 'owmmagent', 'emmoe']
   }
 ];
 
@@ -504,8 +521,8 @@ const CHALLENGES = [
   {
     id: 'c1',
     num: '01',
-    titleEn: 'Cross-Layer Coordination & System Integration',
-    titleZh: '跨层协同与系统集成',
+    titleEn: 'Architecture and Skill Composition',
+    titleZh: '系统架构与技能组合',
     qEn: 'Who takes over when a high-level plan violates physical balance or reachability?',
     qZh: '高层规划违反平衡或可达约束时，如何闭环接管与修正？',
     nowEn: 'Isolated S2 planners, S1 policies, and S0 controllers each work reliably within fixed interfaces.',
@@ -518,10 +535,58 @@ const CHALLENGES = [
     papers: ['ch3v2ref181', 'ch3ref08', 'chen2026mopa', 'jiang2026wholebodyvla']
   },
   {
-    id: 'c2',
+    id: 'c3',
     num: '02',
-    titleEn: 'Data-Efficient Generalization & Cross-Embodiment Transfer',
-    titleZh: '数据高效泛化与跨本体迁移',
+    titleEn: 'Spatial Intelligence and Long-Horizon Autonomy',
+    titleZh: '空间智能与长程自主',
+    qEn: 'How should a moving robot remember occluded objects and completed subtasks?',
+    qZh: '边移动边遮挡时，如何同时维持空间位置记忆与任务进度记忆？',
+    nowEn: 'Short observation histories and wrist cameras handle single-station local manipulation well.',
+    nowZh: '短时历史帧与局部腕部相机已足以支撑单一工位上的短程精细操作。',
+    gapEn: 'Self-motion shifts camera extrinsics, accumulates localization drift, and makes identical views ambiguous across long horizons.',
+    gapZh: '底盘自运动导致视角剧变与定位漂移，长程任务中“相同画面对应不同阶段”极易混淆。',
+    dirEn: 'Unified spatial + process memory coupled with phase-adaptive coordinate frames.',
+    dirZh: '融合环境空间记忆与任务进度记忆，并随交互阶段动态切换最优参考坐标系。',
+    filterLayer: 'Representation',
+    papers: ['serf', 'most', 'sec4wang2026mof']
+  },
+  {
+    id: 'physical',
+    num: '03',
+    titleEn: 'Reliable Physical Interaction',
+    titleZh: '可靠的物理交互',
+    qEn: 'How does a robot keep its balance when a heavy door starts to move?',
+    qZh: '沉重的门开始转动时，机器人怎样控制接触力并保持平衡？',
+    nowEn: 'Whole-body controllers distribute forces across contacts and track a desired pose.',
+    nowZh: '全身控制器可以在多个接触点间分配力，同时跟踪目标姿态。',
+    gapEn: 'Unexpected friction or payload changes can disturb both the hand and the base.',
+    gapZh: '摩擦或负载变化会同时扰动手部接触与底盘运动。',
+    dirEn: 'Use force and tactile feedback to adapt contact and balance during execution.',
+    dirZh: '结合力与触觉反馈，在执行中同时调节接触与平衡。',
+    filterLayer: 'S0',
+    papers: ['zou2026forpc']
+  },
+  {
+    id: 'transfer',
+    num: '04',
+    titleEn: 'Data Scaling and Sim-to-Real Transfer',
+    titleZh: '数据扩展与仿真到真机迁移',
+    qEn: 'Which examples teach the robot to recover when an approach leaves the hand short of its target?',
+    qZh: '底盘到位后手仍够不到目标，哪些训练样本能教会机器人恢复？',
+    nowEn: 'Simulation can generate approach and manipulation trajectories across many scenes.',
+    nowZh: '仿真可以在多种场景中生成接近目标与操作的轨迹。',
+    gapEn: 'Demonstrations often omit transitions and recovery. Small localization errors can make a simulated grasp unreachable on hardware.',
+    gapZh: '示教常常缺少阶段切换与失败恢复。微小的定位偏差就可能让仿真中可达的抓取在真机上落空。',
+    dirEn: 'Record failures and corrections, and use grasp outcomes to evaluate the preceding approach.',
+    dirZh: '记录失败与纠正过程，并用抓取结果检验此前的接近动作。',
+    filterLayer: 'Data',
+    papers: ['fu2025mobilealoha', 'robocasa365']
+  },
+  {
+    id: 'c2',
+    num: '05',
+    titleEn: 'Cross-Embodiment Generalization',
+    titleZh: '跨本体泛化',
     qEn: 'How can skills transfer cleanly across human hands, wheeled bases, and humanoids?',
     qZh: '如何在人手示教、轮式平台与人形机器人之间稳定复用技能？',
     nowEn: 'UMI grippers, human videos, and simulation cheaply scale task and scene diversity.',
@@ -534,26 +599,10 @@ const CHALLENGES = [
     papers: ['xu2026hommi', 'ha2025umionlegs', 'wu2025momanipvla', 'sec5nasiriany2026robocasa365']
   },
   {
-    id: 'c3',
-    num: '03',
-    titleEn: 'Spatiotemporal Representation & State Consistency',
-    titleZh: '自运动下的时空表征与状态一致',
-    qEn: 'How should a moving robot remember occluded objects and completed subtasks?',
-    qZh: '边移动边遮挡时，如何同时维持空间位置记忆与任务进度记忆？',
-    nowEn: 'Short observation histories and wrist cameras handle single-station local manipulation well.',
-    nowZh: '短时历史帧与局部腕部相机已足以支撑单一工位上的短程精细操作。',
-    gapEn: 'Self-motion shifts camera extrinsics, accumulates localization drift, and makes identical views ambiguous across long horizons.',
-    gapZh: '底盘自运动导致视角剧变与定位漂移，长程任务中“相同画面对应不同阶段”极易混淆。',
-    dirEn: 'Unified spatial + process memory coupled with phase-adaptive coordinate frames.',
-    dirZh: '融合环境空间记忆与任务进度记忆，并随交互阶段动态切换最优参考坐标系。',
-    filterLayer: 'Representation',
-    papers: ['sec4wang2026mof', 'new25arxiv260522283', 'sec4liu2026incom', 'chen2026mopa']
-  },
-  {
     id: 'c4',
-    num: '04',
-    titleEn: 'Coordination-Aware System Evaluation',
-    titleZh: '面向协调机制的受控评测体系',
+    num: '06',
+    titleEn: 'Evaluation and Benchmarking',
+    titleZh: '评测方法与基准',
     qEn: 'How do we prove gains come from coordination rather than more data or a better gripper?',
     qZh: '如何将“协调机制的真实增益”从数据规模、感知和硬件差异中剥离出来？',
     nowEn: 'Modern suites span hundreds of household activities and whole-body humanoid simulation.',
@@ -1547,7 +1596,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-lightbox]').forEach(el => {
     el.addEventListener('click', () => {
       lbImg.src = el.dataset.lightbox;
-      document.getElementById('lightboxCap').textContent = el.dataset.caption || '';
+      document.getElementById('lightboxCap').textContent = el.dataset.caption || el.closest('figure')?.querySelector('figcaption')?.innerText || '';
       setLbScale(1);
       document.getElementById('lightboxModal').classList.add('open');
     });
@@ -1586,8 +1635,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Deterministic Sticky TOC Scrollspy + Reading Progress + Back-to-top
-  const tocIds = ['perspective', 'framework', 'framework-stacks', 'framework-timeline', 'representations', 'datasets', 'evaluation', 'frontiers', 'explorer', 'cite'];
   const tocLinks = Array.from(document.querySelectorAll('#tocList a'));
+  const tocIds = tocLinks.map(link => link.hash.slice(1));
   const tocEls = tocIds.map(id => document.getElementById(id)).filter(Boolean);
 
   const backTop = document.getElementById('btnBackTop');

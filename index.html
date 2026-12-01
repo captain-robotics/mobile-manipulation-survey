@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=wenkai-1" />
+  <link rel="stylesheet" href="styles.css?v=20261201" />
 </head>
 <body>
 
@@ -116,8 +116,8 @@
           <span class="plate-tag">FIG. 01 — OVERVIEW</span>
           <span class="plate-hint" data-i18n="plateHint">Click figure to inspect full resolution</span>
         </div>
-        <div class="plate-stage" data-lightbox="assets/figs/Intro.webp" data-caption="Figure 1: Overview of mobility–manipulation coordination across functional system layers (S2/S1/S0), representations and data alignment, evaluation suites, applications, and open frontiers.">
-          <img src="assets/figs/Intro.webp" alt="Overview of mobility-manipulation coordination across system architectures, representations, evaluation, applications, and open challenges" loading="eager" />
+        <div class="plate-stage" data-lightbox="assets/figs/Intro.webp?v=20261201" data-caption="Figure 1: Overview of mobility–manipulation coordination across functional system layers (S2/S1/S0), representations and data alignment, evaluation suites, applications, and open frontiers.">
+          <img src="assets/figs/Intro.webp?v=20261201" alt="Overview of mobility-manipulation coordination across system architectures, representations, evaluation, applications, and open challenges" loading="eager" />
         </div>
       </figure>
     </div>
@@ -132,8 +132,9 @@
         <ul class="toc-list" id="tocList">
           <li><a href="#perspective" class="active" data-i18n="tocPerspective">Why Coordination</a></li>
           <li><a href="#framework" data-i18n="tocFramework">System Framework</a></li>
-          <li><a href="#framework-stacks" class="toc-sub" data-i18n="tocStacks">Four System Stacks</a></li>
           <li><a href="#framework-timeline" class="toc-sub" data-i18n="tocTimeline">Evolution Timeline</a></li>
+          <li><a href="#framework-mechanisms" class="toc-sub" data-i18n="s2Mechanisms">Coordination Mechanisms</a></li>
+          <li><a href="#framework-stacks" class="toc-sub" data-i18n="tocStacks">Architectural Trade-offs</a></li>
           <li><a href="#representations" data-i18n="tocRepr">Representations &amp; Data</a></li>
           <li><a href="#datasets" class="toc-sub" data-i18n="tocDatasets">Public Datasets</a></li>
           <li><a href="#evaluation" data-i18n="tocEval">Benchmarks &amp; Progress</a></li>
@@ -274,31 +275,14 @@
         <!-- ===== §2 SYSTEM FRAMEWORK ===== -->
         <section class="article-section" id="framework">
           <h2 data-i18n="s2Title">System Framework: S2, S1, and S0</h2>
-          <p class="prose" data-i18n-html="s2Lead">
-            A manipulation requirement enters decision-making at three distinct timescales. Select an everyday task below to trace how <strong>S2</strong> (planning), <strong>S1</strong> (action generation), and <strong>S0</strong> (feedback control) divide responsibility.
-          </p>
-
-          <div class="pill-selector" id="scenarioTabs" role="tablist"></div>
-          <div class="wash-panel">
-            <div class="layer-rows" id="layersStack"></div>
-          </div>
-
-          <h3 id="framework-stacks" data-i18n="s2StacksTitle">Four Cross-Layer System Configurations</h3>
-          <p class="prose" data-i18n="s2StacksLead">
-            The same reaching or door-opening dependency can be resolved at different layers depending on the action interface. Switching configurations shifts not only where decisions happen, but also what training data is needed and how systems fail.
-          </p>
-
-          <div class="pill-selector" id="stackTabs" role="tablist"></div>
-          <div class="wash-panel" id="stackDetailPanel"></div>
-
           <h3 id="framework-timeline" data-i18n="s2TimelineTitle">Evolution by Coordination Layer</h3>
           <p class="prose" data-i18n="s2TimelineLead">
             Rather than replacing one another, explicit optimization, learned policies, foundation models, and whole-body controllers address mobility–manipulation coupling through complementary mechanisms.
           </p>
 
           <figure class="clean-figure">
-            <div class="clean-figure-frame" data-lightbox="assets/figs/timeline.webp" data-caption="Figure 2: Chronological map of representative mobile manipulation methods grouped by primary coordination layer (S2 Task Planning, S1 Action Generation, S0 Feedback Control).">
-              <img src="assets/figs/timeline.webp" alt="Timeline of representative mobile manipulation methods by S2, S1, and S0" loading="lazy" />
+            <div class="clean-figure-frame" data-lightbox="assets/figs/timeline.webp?v=20261201" data-caption="Figure 2: Chronological map of representative mobile manipulation methods grouped by primary coordination layer (S2 Task Planning, S1 Action Generation, S0 Feedback Control).">
+              <img src="assets/figs/timeline.webp?v=20261201" alt="Timeline of representative mobile manipulation methods by S2, S1, and S0" loading="lazy" />
             </div>
             <figcaption>
               <strong data-i18n="fig2Lbl">Fig. 2.</strong>
@@ -308,6 +292,39 @@
               <button type="button" class="ref-link" onclick="jumpFilterLayer('S0')">S0</button>
             </figcaption>
           </figure>
+
+          <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms</h3>
+          <p class="prose" data-i18n-html="s2Lead">
+            A manipulation requirement enters decision-making at three distinct timescales. Select an everyday task below to trace how <strong>S2</strong> (planning), <strong>S1</strong> (action generation), and <strong>S0</strong> (feedback control) divide responsibility.
+          </p>
+
+          <div class="pill-selector" id="scenarioTabs" role="tablist"></div>
+          <div class="wash-panel">
+            <div class="layer-rows" id="layersStack"></div>
+          </div>
+
+          <figure class="clean-figure" id="coordination-mechanisms">
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/coordination-mechanisms.webp" aria-labelledby="coordination-mechanisms-caption">
+              <img src="assets/figs/coordination-mechanisms.webp" alt="Coordination mechanisms at S2, S1 and S0" loading="lazy" />
+            </button>
+            <figcaption id="coordination-mechanisms-caption"><strong data-i18n="fig3Lbl">Fig. 3.</strong> <span data-i18n="fig3Cap">Three rows pair each coordination decision with methods that implement it. S2 can send a subtask to S1 or an action directly to S0. S1 can send S0 a motion reference.</span></figcaption>
+          </figure>
+
+          <h3 id="framework-stacks" data-i18n="s2StacksTitle">How Layers Share Coordination</h3>
+          <p class="prose" data-i18n="s2StacksLead">
+            When a handle is out of reach, S2 can choose another stance. S1 can adjust the hand path as the view changes, while S0 can shift the load across the body to keep contact stable. The four configurations below assign these decisions to different layers.
+          </p>
+
+          <figure class="clean-figure" id="coordination-tradeoffs-convergence">
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/coordination-tradeoffs-convergence.webp" aria-labelledby="coordination-tradeoffs-convergence-caption">
+              <img src="assets/figs/coordination-tradeoffs-convergence.webp" alt="Layer trade-offs, closed-loop supervision and reusable controllers" loading="lazy" />
+            </button>
+            <figcaption id="coordination-tradeoffs-convergence-caption"><strong data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">Left: what each layer can observe and control. Right: S2 checks progress and replans when a target is unreachable. A generalist S1 supplies motion or interaction targets to a robot-specific S0 controller that can serve several tasks.</span></figcaption>
+          </figure>
+
+          <div class="pill-selector" id="stackTabs" role="tablist"></div>
+          <div class="wash-panel" id="stackDetailPanel"></div>
+
         </section>
 
         <!-- ===== §3 REPRESENTATIONS & DATA ===== -->
@@ -340,10 +357,10 @@
               </div>
             </div>
             <figure class="clean-figure">
-              <div class="clean-figure-frame" data-lightbox="assets/figs/representation-overview.webp" data-caption="Figure 3: Observation and action representations for mobile peg-in-hole insertion.">
+              <div class="clean-figure-frame" data-lightbox="assets/figs/representation-overview.webp" data-caption="Figure 5: Observation and action representations for mobile peg-in-hole insertion.">
                 <img src="assets/figs/representation-overview.webp" alt="Observation and action representations overview" loading="lazy" />
               </div>
-              <figcaption><strong data-i18n="fig3Lbl">Fig. 3.</strong> <span data-i18n="fig3Cap">Observation views, action parameterization, reference frames, and action encoding illustrated on mobile peg-in-hole insertion.</span></figcaption>
+              <figcaption><strong data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Observation views, action parameterization, reference frames, and action encoding illustrated on mobile peg-in-hole insertion.</span></figcaption>
             </figure>
           </div>
 
@@ -371,10 +388,10 @@
               </div>
             </div>
             <figure class="clean-figure">
-              <div class="clean-figure-frame" data-lightbox="assets/figs/reference-frames.webp" data-caption="Figure 4: Base, gripper, and peg trajectories across World {W}, Base {B}, End-Effector {E}, and Object {O} frames.">
+              <div class="clean-figure-frame" data-lightbox="assets/figs/reference-frames.webp" data-caption="Figure 6: Base, gripper, and peg trajectories across World {W}, Base {B}, End-Effector {E}, and Object {O} frames.">
                 <img src="assets/figs/reference-frames.webp" alt="Reference frames trajectory comparison" loading="lazy" />
               </div>
-              <figcaption><strong data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">The exact same grasp-and-depart demonstration expressed in four coordinate frames—showing how frame choice governs trajectory invariance.</span></figcaption>
+              <figcaption><strong data-i18n="fig6Lbl">Fig. 6.</strong> <span data-i18n="fig6Cap">The exact same grasp-and-depart demonstration expressed in four coordinate frames—showing how frame choice governs trajectory invariance.</span></figcaption>
             </figure>
           </div>
 
@@ -395,16 +412,16 @@
             </div>
             <div class="dual-fig">
               <figure class="clean-figure" style="margin:12px 0;">
-                <div class="clean-figure-frame" data-lightbox="assets/figs/data-sources.webp" data-caption="Figure 5: Four-tier pyramid of mobile manipulation data sources.">
+                <div class="clean-figure-frame" data-lightbox="assets/figs/data-sources.webp" data-caption="Figure 7: Four-tier pyramid of mobile manipulation data sources.">
                   <img src="assets/figs/data-sources.webp" alt="Data sources pyramid" loading="lazy" />
                 </div>
-                <figcaption><strong>Fig. 5.</strong> Data sources along alignment vs. scalability.</figcaption>
+                <figcaption><strong>Fig. 7.</strong> Data sources along alignment vs. scalability.</figcaption>
               </figure>
               <figure class="clean-figure" style="margin:12px 0;">
-                <div class="clean-figure-frame" data-lightbox="assets/figs/sensorized-demonstrations.webp" data-caption="Figure 6: Sensorized demonstration modalities across tool, head-hand, and whole-body scale.">
+                <div class="clean-figure-frame" data-lightbox="assets/figs/sensorized-demonstrations.webp" data-caption="Figure 8: Sensorized demonstration modalities across tool, head-hand, and whole-body scale.">
                   <img src="assets/figs/sensorized-demonstrations.webp" alt="Sensorized demonstrations" loading="lazy" />
                 </div>
-                <figcaption><strong>Fig. 6.</strong> Sensorized demonstrations across three spatial scales.</figcaption>
+                <figcaption><strong>Fig. 8.</strong> Sensorized demonstrations across three spatial scales.</figcaption>
               </figure>
             </div>
           </div>
@@ -412,16 +429,16 @@
           <div class="tab-panel" id="tab-pipeline">
             <div class="dual-fig">
               <figure class="clean-figure" style="margin:12px 0;">
-                <div class="clean-figure-frame" data-lightbox="assets/figs/data-processing.webp" data-caption="Figure 7: Data processing and curation pipeline—note retaining failure + recovery trajectories.">
+                <div class="clean-figure-frame" data-lightbox="assets/figs/data-processing.webp" data-caption="Figure 9: Data processing and curation pipeline—note retaining failure + recovery trajectories.">
                   <img src="assets/figs/data-processing.webp" alt="Data processing pipeline" loading="lazy" />
                 </div>
-                <figcaption><strong>Fig. 7.</strong> Motion recovery, alignment, retargeting &amp; curation.</figcaption>
+                <figcaption><strong>Fig. 9.</strong> Motion recovery, alignment, retargeting &amp; curation.</figcaption>
               </figure>
               <figure class="clean-figure" style="margin:12px 0;">
-                <div class="clean-figure-frame" data-lightbox="assets/figs/data-integration.webp" data-caption="Figure 8: Multi-source co-training, cross-embodiment stems, and heterogeneous supervision.">
+                <div class="clean-figure-frame" data-lightbox="assets/figs/data-integration.webp" data-caption="Figure 10: Multi-source co-training, cross-embodiment stems, and heterogeneous supervision.">
                   <img src="assets/figs/data-integration.webp" alt="Data integration strategies" loading="lazy" />
                 </div>
-                <figcaption><strong>Fig. 8.</strong> Multi-source integration &amp; heterogeneous supervision.</figcaption>
+                <figcaption><strong>Fig. 10.</strong> Multi-source integration &amp; heterogeneous supervision.</figcaption>
               </figure>
             </div>
           </div>
@@ -516,12 +533,12 @@
         <section class="article-section" id="frontiers">
           <h2 data-i18n="s5Title">Paradigm Shifts and Open Bottlenecks</h2>
           <p class="prose" data-i18n="s5Lead">
-            Three structural shifts are reshaping how mobile manipulation systems are built—yet four core bottlenecks still separate controlled demonstrations from sustained autonomous work.
+            Four trends trace changes in mobility, action models, training data and long-horizon autonomy. Six open challenges connect these developments to deployment.
           </p>
 
           <div class="hairline-3col" id="shiftsStrip"></div>
 
-          <h3 data-i18n="s5BottlenecksTitle">Four Open Bottlenecks</h3>
+          <h3 data-i18n="s5BottlenecksTitle">Six Open Challenges</h3>
           <div class="accordion-list" id="challengesAccordion"></div>
         </section>
 
@@ -697,6 +714,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261201"></script>
 </body>
 </html>

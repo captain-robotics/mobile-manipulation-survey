@@ -7,7 +7,7 @@
 /* Site text subset of LXGW WenKai Screen v1.530, distributed under assets/fonts/OFL.txt. */
 @font-face {
   font-family: 'Survey WenKai';
-  src: local('LXGW WenKai Screen'), url('assets/fonts/wenkai-screen-zh.woff2?v=20261201-3') format('woff2');
+  src: local('LXGW WenKai Screen'), url('assets/fonts/wenkai-screen-zh.woff2?v=20261201') format('woff2');
   font-display: swap;
   unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
@@ -734,20 +734,6 @@ html[data-theme="dark"] .clean-figure-frame {
   flex-direction: column;
   gap: 14px;
 }
-.demo-hint {
-  margin: 0;
-  font-size: 14px;
-  color: var(--muted);
-}
-#simDragHandle {
-  touch-action: none;
-  cursor: grab;
-}
-#simDragHandle:hover .handle-halo, #simDragHandle.dragging .handle-halo {
-  stroke-width: 2.5;
-}
-#simDragHandle.dragging { cursor: grabbing; }
-.exhibit-scrubber-row label { white-space: nowrap; font-size: 13px; }
 .demo-top-row {
   display: flex;
   justify-content: space-between;
@@ -801,7 +787,7 @@ html[data-theme="dark"] .clean-figure-frame {
 }
 .exhibit-scrubber {
   flex: 1;
-  min-width: 0;
+  height: 3px;
   accent-color: var(--accent);
   cursor: pointer;
 }

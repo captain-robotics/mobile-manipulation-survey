@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261201-3" />
+  <link rel="stylesheet" href="styles.css?v=20261201-4" />
 </head>
 <body>
 
@@ -151,7 +151,7 @@
           <!-- Interactive Door-Opening Kinematic Demo -->
           <div class="wash-panel demo-stage-panel" id="door-demo">
             <div class="demo-top-row">
-              <div class="pill-selector left" style="margin:0;" role="group" aria-label="Coordination modes">
+              <div class="pill-selector left" style="margin:0;" role="tablist" aria-label="Coordination modes">
                 <button type="button" class="sel-btn mode-pill" data-mode="fixed" data-i18n="modeFixed">Fixed-Base</button>
                 <button type="button" class="sel-btn mode-pill" data-mode="sequential" data-i18n="modeSeq">Move-then-Manipulate</button>
                 <button type="button" class="sel-btn mode-pill active" data-mode="coordinated" data-i18n="modeCoord">Coordinated</button>
@@ -167,7 +167,6 @@
               </div>
             </div>
 
-            <p class="demo-hint" id="simHint" data-i18n="simHint">Drag the blue handle along the arc, then switch strategies to compare the same target angle.</p>
             <div class="exhibit-canvas">
               <svg id="doorSimSvg" viewBox="0 0 640 346" role="img" aria-label="Interactive door-opening coordination demonstration">
                 <defs>
@@ -181,8 +180,8 @@
                 <!-- Walls & Doorway -->
                 <rect x="44" y="34" width="226" height="12" rx="3" fill="#d4dce8"/>
                 <rect x="420" y="34" width="176" height="12" rx="3" fill="#d4dce8"/>
-                <text x="52" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5" data-i18n="simWall">WALL</text>
-                <text x="488" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5" data-i18n="simDoorway">DOORWAY</text>
+                <text x="52" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5">WALL</text>
+                <text x="488" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5">DOORWAY</text>
 
                 <!-- Door Hinge & Sweep Arc -->
                 <path d="M 420 40 A 150 150 0 0 1 270 190" fill="none" stroke="#c3cddc" stroke-width="1.5" stroke-dasharray="5 5"/>
@@ -225,23 +224,14 @@
                   <text id="simAlertText" x="137" y="172" text-anchor="middle" fill="#b83232" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">COLLISION</text>
                 </g>
 
-                <!-- The dashed target separates the requested angle from the physical stop. -->
-                <g id="simTarget" transform="rotate(0 270 40)">
-                  <line id="simTargetRay" x1="270" y1="40" x2="406" y2="49" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 4" visibility="hidden"/>
-                  <g id="simDragHandle">
-                    <circle cx="406" cy="49" r="20" fill="transparent"/>
-                    <circle class="handle-halo" cx="406" cy="49" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
-                    <circle cx="406" cy="49" r="4" fill="var(--accent)"/>
-                  </g>
-                </g>
                 <!-- Minimal Legend -->
                 <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#59677b">
                   <circle cx="50" cy="324" r="4" fill="#3b5bdb"/>
-                  <text x="60" y="327.5" data-i18n="simHandle">Handle</text>
+                  <text x="60" y="327.5">Handle</text>
                   <circle cx="116" cy="324" r="4.5" fill="none" stroke="#3b5bdb" stroke-width="1.2" stroke-dasharray="2 2"/>
-                  <text x="126" y="327.5" data-i18n="simReach">Reach</text>
+                  <text x="126" y="327.5">Reach</text>
                   <line x1="176" y1="324" x2="194" y2="324" stroke="#c3cddc" stroke-width="1.5" stroke-dasharray="4 3"/>
-                  <text x="200" y="327.5" data-i18n="simArc">Door arc</text>
+                  <text x="200" y="327.5">Door arc</text>
                 </g>
               </svg>
             </div>
@@ -249,9 +239,8 @@
             <div class="demo-bottom-row">
               <div class="exhibit-bubble" id="simTakeaway"></div>
               <div class="exhibit-scrubber-row">
-                <label for="simScrubber" data-i18n="simAngle">Target angle</label>
-                <input type="range" min="0" max="82" step="1" value="35" class="exhibit-scrubber" id="simScrubber" aria-describedby="simHint" />
-                <span class="exhibit-pct" id="simPct">35°</span>
+                <input type="range" min="0" max="100" value="100" class="exhibit-scrubber" id="simScrubber" aria-label="Scrub animation timeline" />
+                <span class="exhibit-pct" id="simPct">100%</span>
               </div>
             </div>
           </div>
@@ -635,6 +624,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261201-3"></script>
+  <script src="app.js?v=20261201-4"></script>
 </body>
 </html>

@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mobile Manipulation: A Survey from a Coordination Perspective</title>
-  <meta name="description" content="Mobile Manipulation: A Survey from a Coordination Perspective — unifying task planning (S2), action generation (S1), and feedback control (S0) with an interactive literature explorer." />
+  <meta name="description" content="Mobile Manipulation: A Survey from a Coordination Perspective — unifying task planning (S2), action generation (S1), and feedback control (S0)." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261201" />
+  <link rel="stylesheet" href="styles.css?v=20261201-2" />
 </head>
 <body>
 
@@ -31,7 +31,6 @@
       </a>
 
       <div class="masthead-right">
-        <a href="#explorer" class="masthead-link" data-i18n="navExplorer">Literature Explorer</a>
 
         <button type="button" class="saved-btn" id="btnOpenDrawer" title="Saved Reading List">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -98,11 +97,6 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
             <span data-i18n="btnCode">GitHub</span>
           </a>
-          <a href="#explorer" class="action-btn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <span data-i18n="btnExplore">Literature Explorer</span>
-            <span class="action-kbd">⌘K</span>
-          </a>
           <a href="#cite" class="action-btn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
             <span>BibTeX</span>
@@ -139,7 +133,6 @@
           <li><a href="#datasets" class="toc-sub" data-i18n="tocDatasets">Public Datasets</a></li>
           <li><a href="#evaluation" data-i18n="tocEval">Benchmarks &amp; Progress</a></li>
           <li><a href="#frontiers" data-i18n="tocFrontiers">Shifts &amp; Bottlenecks</a></li>
-          <li><a href="#explorer" data-i18n="tocExplorer">Literature Explorer</a></li>
           <li><a href="#cite" data-i18n="tocCite">Citation</a></li>
         </ul>
         <div class="toc-progress-track"><div class="toc-progress-bar" id="tocProgressBar"></div></div>
@@ -286,10 +279,7 @@
             </div>
             <figcaption>
               <strong data-i18n="fig2Lbl">Fig. 2.</strong>
-              <span data-i18n="fig2Cap">Three parallel streams converging in modern mobile manipulation:</span>
-              <button type="button" class="ref-link" onclick="jumpFilterLayer('S2')">S2</button> ·
-              <button type="button" class="ref-link" onclick="jumpFilterLayer('S1')">S1</button> ·
-              <button type="button" class="ref-link" onclick="jumpFilterLayer('S0')">S0</button>
+              <span data-i18n="fig2Cap">Representative methods in task planning (S2), action generation (S1), and feedback control (S0).</span>
             </figcaption>
           </figure>
 
@@ -542,87 +532,7 @@
           <div class="accordion-list" id="challengesAccordion"></div>
         </section>
 
-        <!-- ===== §6 INTERACTIVE LITERATURE EXPLORER ===== -->
-        <section class="article-section" id="explorer">
-          <h2 data-i18n="s6Title">Literature Explorer</h2>
-          <p class="prose" data-i18n="s6Lead">
-            Search and filter the surveyed literature by technical focus, robotic embodiment, year, and publication source. Supports both English and Chinese queries (<span style="font-family:var(--mono);font-size:13px;">⌘K</span>).
-          </p>
-
-          <div class="explorer-bar-panel">
-            <div class="search-line">
-              <div class="search-box">
-                <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="text" id="paperSearchInput" class="search-field" placeholder="Search title, method, author, venue, or Chinese keywords (e.g. Mobile ALOHA, VLA, door, 双臂)..." autocomplete="off" />
-                <button type="button" id="btnClearSearch" class="search-clear" title="Clear">×</button>
-              </div>
-              <button type="button" id="btnResetFilters" class="quiet-btn" data-i18n="resetFilters">Reset</button>
-            </div>
-
-            <div class="facet-row">
-              <div class="facet-lbl" data-i18n="facetLayer">Focus</div>
-              <div class="facet-pills" id="layerFilterPills"></div>
-            </div>
-            <div class="facet-row">
-              <div class="facet-lbl" data-i18n="facetEmb">Embodiment</div>
-              <div class="facet-pills" id="embFilterPills"></div>
-            </div>
-            <div class="facet-row">
-              <div class="facet-lbl" data-i18n="facetYear">Year</div>
-              <div class="facet-pills" id="yearFilterPills"></div>
-            </div>
-            <div class="facet-row">
-              <div class="facet-lbl" data-i18n="facetVenue">Source</div>
-              <div class="facet-pills" id="venueFilterPills"></div>
-            </div>
-          </div>
-
-          <div class="explorer-toolbar">
-            <div class="result-txt" id="resultSummary">Loading literature…</div>
-            <div class="toolbar-right">
-              <div class="seg-switch" id="sortSwitch" role="group" aria-label="Sort order">
-                <button type="button" class="active" data-sort="year_desc" data-i18n="sortNewest">Newest</button>
-                <button type="button" data-sort="year_asc" data-i18n="sortOldest">Oldest</button>
-                <button type="button" data-sort="alpha">A–Z</button>
-              </div>
-
-              <div class="seg-switch" id="viewSwitch" role="group" aria-label="View mode">
-                <button type="button" class="active" data-view="list" data-i18n="viewList">List</button>
-                <button type="button" data-view="table" data-i18n="viewTable">Table</button>
-              </div>
-
-              <button type="button" class="quiet-btn" id="btnShareUrl" data-i18n="shareView">Share Link</button>
-              <button type="button" class="quiet-btn" id="btnExportFilteredBib" data-i18n="exportBib">Export .bib</button>
-            </div>
-          </div>
-
-          <!-- Clean Hairline Editorial List (Default) -->
-          <div id="papersListContainer" class="paper-list"></div>
-
-          <!-- Dense Table View -->
-          <div id="papersTableContainer" class="table-wrap" style="display:none;">
-            <table class="clean-table">
-              <thead>
-                <tr>
-                  <th data-i18n="thWork">Work</th>
-                  <th data-i18n="thYear">Year</th>
-                  <th data-i18n="thVenue">Venue</th>
-                  <th data-i18n="thFocus">Focus</th>
-                  <th data-i18n="thEmb">Embodiment</th>
-                  <th data-i18n="thActions">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="papersTableBody"></tbody>
-            </table>
-          </div>
-
-          <div class="load-more-bar" id="loadMoreWrap" style="display:none;">
-            <button type="button" class="quiet-btn" id="btnLoadMore">Load More</button>
-            <button type="button" class="quiet-btn" id="btnShowAll">Show All</button>
-          </div>
-        </section>
-
-        <!-- ===== §7 CITATION ===== -->
+        <!-- ===== §6 CITATION ===== -->
         <section class="article-section" id="cite">
           <div class="cite-head">
             <h2 style="margin:0;" data-i18n="citeTitle">Citation</h2>
@@ -714,6 +624,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261201"></script>
+  <script src="app.js?v=20261201-2"></script>
 </body>
 </html>

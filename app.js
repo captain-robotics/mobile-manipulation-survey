@@ -2,20 +2,11 @@
    Mobile Manipulation Survey — Minimal Interactive Monograph Logic
    ========================================================================== */
 
-let ALL_PAPERS = [];
-let PAPERS_BY_ID = {};
+const PAPERS_BY_ID = {};
 let TABLES = { datasets: [], benchmarks: [], industry: [] };
 let CURRENT_LANG = 'en';
 
 const state = {
-  query: '',
-  layer: 'ALL',
-  embodiment: 'ALL',
-  year: 'ALL',
-  venueType: 'ALL',
-  sort: 'year_desc',
-  view: 'list',
-  pageSize: 20,
   savedIds: new Set(JSON.parse(localStorage.getItem('mm_survey_saved') || '[]')),
   activeScenario: 'door',
   activeStack: 's2s1s0',
@@ -35,7 +26,6 @@ const state = {
 const I18N = {
   en: {
     brandTitle: 'Mobile Manipulation Survey',
-    navExplorer: 'Literature Explorer',
     dossierLeft: 'SURVEY MONOGRAPH · 2026',
     dossierRight: 'MOBILITY × MANIPULATION',
     coverTitleMain: 'Mobile Manipulation',
@@ -44,7 +34,6 @@ const I18N = {
     coverFootInline: '*Equal contribution · †Project lead',
     btnArxiv: 'Paper / arXiv',
     btnCode: 'GitHub',
-    btnExplore: 'Literature Explorer',
     plateHint: 'Click figure to inspect full resolution',
     modeFixed: 'Fixed-Base',
     modeSeq: 'Move-then-Manipulate',
@@ -57,7 +46,6 @@ const I18N = {
     tocDatasets: 'Public Datasets',
     tocEval: 'Benchmarks & Progress',
     tocFrontiers: 'Shifts & Bottlenecks',
-    tocExplorer: 'Literature Explorer',
     tocCite: 'Citation',
     s1Title: 'Why Coordination Is the Core Problem',
     s1P1: 'In fixed-base manipulation, the workspace is static; in “move-then-manipulate” pipelines, a locally valid base pose often becomes an obstruction the moment a door swings or a contact force shifts balance. Because mobility and manipulation share a single kinematic chain, every base displacement simultaneously alters <strong>camera viewpoints, arm reachability, and physical stability</strong>.',
@@ -78,7 +66,7 @@ const I18N = {
     s2TimelineTitle: 'Evolution by Coordination Layer',
     s2TimelineLead: 'Rather than replacing one another, explicit optimization, learned policies, foundation models, and whole-body controllers address mobility–manipulation coupling through complementary mechanisms.',
     fig2Lbl: 'Fig. 2.',
-    fig2Cap: 'Three parallel streams converging in modern mobile manipulation — browse in explorer:',
+    fig2Cap: 'Representative methods in task planning (S2), action generation (S1), and feedback control (S0).',
     fig3Lbl: 'Fig. 3.',
     fig3Cap: 'Three rows pair each coordination decision with methods that implement it. S2 can send a subtask to S1 or an action directly to S0. S1 can send S0 a motion reference.',
     fig4Lbl: 'Fig. 4.',
@@ -141,24 +129,6 @@ const I18N = {
     s5Title: 'Paradigm Shifts and Open Bottlenecks',
     s5Lead: 'Four trends trace changes in mobility, action models, training data and long-horizon autonomy. Six open challenges connect these developments to deployment.',
     s5BottlenecksTitle: 'Six Open Challenges',
-    s6Title: 'Literature Explorer',
-    s6Lead: 'Search and filter the surveyed literature by technical focus, robotic embodiment, year, and publication source. Supports both English and Chinese queries (⌘K).',
-    resetFilters: 'Reset',
-    facetLayer: 'Focus',
-    facetEmb: 'Embodiment',
-    facetYear: 'Year',
-    facetVenue: 'Source',
-    sortNewest: 'Newest',
-    sortOldest: 'Oldest',
-    viewList: 'List',
-    viewTable: 'Table',
-    shareView: 'Share Link',
-    exportBib: 'Export .bib',
-    thWork: 'Work',
-    thYear: 'Year',
-    thVenue: 'Venue',
-    thFocus: 'Focus',
-    thActions: 'Actions',
     citeTitle: 'Citation',
     copyBib: 'Copy BibTeX',
     footerNote: 'Synced from Overleaf LaTeX & BibTeX source',
@@ -171,7 +141,6 @@ const I18N = {
   },
   zh: {
     brandTitle: '移动操作综述',
-    navExplorer: '文献检索',
     dossierLeft: '领域综述 · 2026',
     dossierRight: '移动 × 物理操作协调',
     coverTitleMain: '移动操作综述',
@@ -180,7 +149,6 @@ const I18N = {
     coverFootInline: '*同等贡献 · †项目负责人',
     btnArxiv: '论文 / arXiv',
     btnCode: 'GitHub',
-    btnExplore: '文献检索库',
     plateHint: '点击插图全屏缩放查看',
     modeFixed: '固定基座',
     modeSeq: '先走后抓',
@@ -193,7 +161,6 @@ const I18N = {
     tocDatasets: '公开数据集',
     tocEval: '基准与产业进展',
     tocFrontiers: '迁移与开放瓶颈',
-    tocExplorer: '文献检索库',
     tocCite: '引用',
     s1Title: '为什么“协调”是移动操作的核心问题',
     s1P1: '固定基座的工作空间是静态的；而在“先走后抓”的串行流水线中，停在门前的底盘往往在门板摆动或接触力变化时变成障碍。由于移动与操作共享同一运动学链，底盘每一次移动都会同时改变<strong>相机视角、手臂可达空间与物理稳定性</strong>。',
@@ -214,7 +181,7 @@ const I18N = {
     s2TimelineTitle: '按协调层划分的演进脉络',
     s2TimelineLead: '显式优化、学习策略、基础模型与全身控制并非简单替代关系，而是分别在不同层级处理移动与操作的相互制约。',
     fig2Lbl: '图 2.',
-    fig2Cap: '三条并行技术流在当代移动操作中加速合流——快速浏览对应文献：',
+    fig2Cap: '按任务规划（S2）、动作生成（S1）和反馈控制（S0）梳理代表性方法。',
     fig3Lbl: '图 3.',
     fig3Cap: '图中三行分别列出各层的协调决策与代表方法。S2 可将子任务交给 S1，也可直接向 S0 下发动作。S1 则可向 S0 提供运动参考。',
     fig4Lbl: '图 4.',
@@ -277,24 +244,6 @@ const I18N = {
     s5Title: '范式迁移与开放瓶颈',
     s5Lead: '四条趋势分别涉及移动方式、动作建模、训练数据和长程自主。下方六个开放问题梳理了这些进展走向实际部署时面临的困难。',
     s5BottlenecksTitle: '六个开放问题',
-    s6Title: '文献检索库',
-    s6Lead: '按客观技术维度（技术焦点、机器人本体、年份、文献来源）即时检索与筛选综述文献，支持中英文混合查询（⌘K）。',
-    resetFilters: '重置',
-    facetLayer: '技术焦点',
-    facetEmb: '机器人本体',
-    facetYear: '发表年份',
-    facetVenue: '文献来源',
-    sortNewest: '最新',
-    sortOldest: '最早',
-    viewList: '列表',
-    viewTable: '表格',
-    shareView: '分享筛选',
-    exportBib: '导出 .bib',
-    thWork: '文献 / 系统',
-    thYear: '年份',
-    thVenue: '来源',
-    thFocus: '焦点',
-    thActions: '操作',
     citeTitle: '引用',
     copyBib: '复制 BibTeX',
     footerNote: '同步自 Overleaf LaTeX 与 BibTeX 源码',
@@ -531,7 +480,6 @@ const CHALLENGES = [
     gapZh: '单向层级接口僵硬：遭遇外力接触、失衡或站位不可达时缺少底层向高层的实时回传。',
     dirEn: 'Bidirectional feasibility feedback letting S0/S1 physical boundaries reshape S2 stances and subgoals online.',
     dirZh: '构建双向可行性反馈回路，让底层物理与视觉边界实时反哺高层站位与子目标修正。',
-    filterLayer: 'S2',
     papers: ['ch3v2ref181', 'ch3ref08', 'chen2026mopa', 'jiang2026wholebodyvla']
   },
   {
@@ -547,7 +495,6 @@ const CHALLENGES = [
     gapZh: '底盘自运动导致视角剧变与定位漂移，长程任务中“相同画面对应不同阶段”极易混淆。',
     dirEn: 'Unified spatial + process memory coupled with phase-adaptive coordinate frames.',
     dirZh: '融合环境空间记忆与任务进度记忆，并随交互阶段动态切换最优参考坐标系。',
-    filterLayer: 'Representation',
     papers: ['serf', 'most', 'sec4wang2026mof']
   },
   {
@@ -563,7 +510,6 @@ const CHALLENGES = [
     gapZh: '摩擦或负载变化会同时扰动手部接触与底盘运动。',
     dirEn: 'Use force and tactile feedback to adapt contact and balance during execution.',
     dirZh: '结合力与触觉反馈，在执行中同时调节接触与平衡。',
-    filterLayer: 'S0',
     papers: ['zou2026forpc']
   },
   {
@@ -579,7 +525,6 @@ const CHALLENGES = [
     gapZh: '示教常常缺少阶段切换与失败恢复。微小的定位偏差就可能让仿真中可达的抓取在真机上落空。',
     dirEn: 'Record failures and corrections, and use grasp outcomes to evaluate the preceding approach.',
     dirZh: '记录失败与纠正过程，并用抓取结果检验此前的接近动作。',
-    filterLayer: 'Data',
     papers: ['fu2025mobilealoha', 'robocasa365']
   },
   {
@@ -595,7 +540,6 @@ const CHALLENGES = [
     gapZh: '本体动力学差异与缺失底盘动作标签，导致跨形态直接部署时接触与轨迹失真。',
     dirEn: 'Shared task-space or latent motion interfaces paired with embodiment-specific S0 adapters.',
     dirZh: '以共享任务空间或隐动作接口对齐运动语义，配合本体专属 S0 适配器落地执行。',
-    filterLayer: 'Data',
     papers: ['xu2026hommi', 'ha2025umionlegs', 'wu2025momanipvla', 'sec5nasiriany2026robocasa365']
   },
   {
@@ -611,7 +555,6 @@ const CHALLENGES = [
     gapZh: '单一二值成功率把感知、数据与控制混在一起，看不出协调机制究竟在哪个环节起作用。',
     dirEn: 'Matched-data controlled ablations measuring cross-layer target feasibility, efficiency, safety, and recovery.',
     dirZh: '固定本体与数据的受控对比协议，同步量化跨层目标可行性、效率、安全与失败恢复。',
-    filterLayer: 'Benchmark',
     papers: ['yang2024harmonicmm', 'sec5zhang2025m3bench', 'sec5wei2026simple', 'sec5wang2026odyssey']
   }
 ];
@@ -1085,10 +1028,7 @@ function renderFrontiers() {
             <strong>${isZh ? '破局方向' : 'Direction'}:</strong>
             ${esc(isZh ? c.dirZh : c.dirEn)}
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-            ${renderInlineRefs(c.papers)}
-            <button type="button" class="ref-link" onclick="jumpFilterLayer('${c.filterLayer}')">${isZh ? '在文献库中筛选 →' : 'Filter related works →'}</button>
-          </div>
+          ${renderInlineRefs(c.papers)}
         </div>
       </div>
     `;
@@ -1102,230 +1042,6 @@ function renderFrontiers() {
   });
 }
 
-/* ---------- §6 Minimalist Literature Explorer ---------- */
-function matchesVenueGroup(venueType, f) {
-  if (f === 'ALL') return true;
-  if (f === 'peer') return venueType === 'conference' || venueType === 'journal';
-  if (f === 'preprint') return venueType === 'preprint' || venueType === 'other';
-  if (f === 'industry') return venueType === 'industry';
-  return venueType === f;
-}
-
-function getFilteredPapers() {
-  const q = state.query.trim().toLowerCase();
-  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-
-  let res = ALL_PAPERS.filter(p => {
-    if (state.layer !== 'ALL' && !p.layers.includes(state.layer)) return false;
-    if (state.embodiment !== 'ALL' && !p.embodiments.includes(state.embodiment)) return false;
-    if (!matchesVenueGroup(p.venueType, state.venueType)) return false;
-    if (state.year !== 'ALL') {
-      if (state.year === 'PRE2022') { if (!p.year || p.year > 2021) return false; }
-      else if (String(p.year) !== state.year) return false;
-    }
-    if (terms.length > 0) {
-      const hay = [
-        p.short, p.title, p.authors, p.venue, String(p.year || ''),
-        p.summaryEn, p.summaryZh, p.paradigmZh,
-        p.layers.join(' '), p.embodiments.join(' '), (p.methods || []).join(' ')
-      ].join(' ').toLowerCase();
-      for (const t of terms) if (!hay.includes(t)) return false;
-    }
-    return true;
-  });
-
-  if (state.sort === 'year_desc') res.sort((a, b) => (b.year || 0) - (a.year || 0) || a.short.localeCompare(b.short));
-  else if (state.sort === 'year_asc') res.sort((a, b) => (a.year || 9999) - (b.year || 9999) || a.short.localeCompare(b.short));
-  else if (state.sort === 'alpha') res.sort((a, b) => a.short.localeCompare(b.short));
-  return res;
-}
-
-function initExplorerControls() {
-  const isZh = CURRENT_LANG === 'zh';
-
-  const layerOpts = [
-    { key: 'ALL', label: isZh ? '全部' : 'All' },
-    { key: 'S2', label: isZh ? 'S2 任务规划' : 'S2 Planning' },
-    { key: 'S1', label: isZh ? 'S1 动作生成' : 'S1 Policy' },
-    { key: 'S0', label: isZh ? 'S0 反馈控制' : 'S0 Control' },
-    { key: 'Representation', label: isZh ? '观测表征' : 'Representations' },
-    { key: 'Data', label: isZh ? '数据采集' : 'Data' },
-    { key: 'Benchmark', label: isZh ? '评测基准' : 'Benchmarks' },
-    { key: 'Application', label: isZh ? '产业应用' : 'Applications' },
-  ];
-  const lw = document.getElementById('layerFilterPills');
-  lw.innerHTML = layerOpts.map(o => {
-    const cnt = o.key === 'ALL' ? ALL_PAPERS.length : ALL_PAPERS.filter(p => p.layers.includes(o.key)).length;
-    return `<button type="button" class="fpill ${state.layer === o.key ? 'active' : ''}" data-layer="${o.key}">${o.label}<span class="cnt">${cnt}</span></button>`;
-  }).join('');
-  lw.querySelectorAll('.fpill').forEach(b => b.addEventListener('click', () => {
-    state.layer = b.dataset.layer; state.pageSize = 20; renderExplorer();
-  }));
-
-  const embZh = { 'ALL': '全部', 'Wheeled': '轮式', 'Bipedal / Humanoid': '人形 / 双足', 'Quadruped': '四足', 'Bimanual': '双臂', 'Human / Cross-Emb.': '人类 / 跨本体' };
-  const embs = ['ALL', 'Wheeled', 'Bipedal / Humanoid', 'Quadruped', 'Bimanual', 'Human / Cross-Emb.'];
-  const ew = document.getElementById('embFilterPills');
-  ew.innerHTML = embs.map(e => {
-    const cnt = e === 'ALL' ? ALL_PAPERS.length : ALL_PAPERS.filter(p => p.embodiments.includes(e)).length;
-    return `<button type="button" class="fpill ${state.embodiment === e ? 'active' : ''}" data-emb="${e}">${isZh ? embZh[e] : (e === 'ALL' ? 'All' : e)}<span class="cnt">${cnt}</span></button>`;
-  }).join('');
-  ew.querySelectorAll('.fpill').forEach(b => b.addEventListener('click', () => {
-    state.embodiment = b.dataset.emb; state.pageSize = 20; renderExplorer();
-  }));
-
-  const yrs = [
-    { key: 'ALL', label: isZh ? '全部' : 'All' },
-    { key: '2026', label: '2026' },
-    { key: '2025', label: '2025' },
-    { key: '2024', label: '2024' },
-    { key: '2023', label: '2023' },
-    { key: '2022', label: '2022' },
-    { key: 'PRE2022', label: '≤2021' },
-  ];
-  const yw = document.getElementById('yearFilterPills');
-  yw.innerHTML = yrs.map(y =>
-    `<button type="button" class="fpill ${state.year === y.key ? 'active' : ''}" data-year="${y.key}">${y.label}</button>`
-  ).join('');
-  yw.querySelectorAll('.fpill').forEach(b => b.addEventListener('click', () => {
-    state.year = b.dataset.year; state.pageSize = 20; renderExplorer();
-  }));
-
-  const vens = [
-    { key: 'ALL', label: isZh ? '全部' : 'All' },
-    { key: 'peer', label: isZh ? '期刊与顶会' : 'Peer-Reviewed' },
-    { key: 'preprint', label: isZh ? 'arXiv / 预印本' : 'Preprints' },
-    { key: 'industry', label: isZh ? '产业与技术报告' : 'Industry / Reports' },
-  ];
-  const vw = document.getElementById('venueFilterPills');
-  vw.innerHTML = vens.map(v =>
-    `<button type="button" class="fpill ${state.venueType === v.key ? 'active' : ''}" data-vtype="${v.key}">${v.label}</button>`
-  ).join('');
-  vw.querySelectorAll('.fpill').forEach(b => b.addEventListener('click', () => {
-    state.venueType = b.dataset.vtype; state.pageSize = 20; renderExplorer();
-  }));
-}
-
-function syncFacetStates() {
-  document.querySelectorAll('#layerFilterPills .fpill').forEach(b => b.classList.toggle('active', b.dataset.layer === state.layer));
-  document.querySelectorAll('#embFilterPills .fpill').forEach(b => b.classList.toggle('active', b.dataset.emb === state.embodiment));
-  document.querySelectorAll('#yearFilterPills .fpill').forEach(b => b.classList.toggle('active', b.dataset.year === state.year));
-  document.querySelectorAll('#venueFilterPills .fpill').forEach(b => b.classList.toggle('active', b.dataset.vtype === state.venueType));
-  document.querySelectorAll('#sortSwitch button').forEach(b => b.classList.toggle('active', b.dataset.sort === state.sort));
-  document.querySelectorAll('#viewSwitch button').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
-  document.getElementById('btnClearSearch').classList.toggle('visible', state.query.length > 0);
-}
-
-function getLayerDot(l) {
-  if (l === 'S2') return '<span class="layer-dot dot-s2"></span>';
-  if (l === 'S1') return '<span class="layer-dot dot-s1"></span>';
-  if (l === 'S0') return '<span class="layer-dot dot-s0"></span>';
-  return '';
-}
-
-function getPaperTakeaway(p) {
-  if (CURRENT_LANG === 'zh' && p.summaryZh) return p.summaryZh;
-  return p.summaryEn || p.summaryZh || '';
-}
-
-function renderExplorer() {
-  syncFacetStates();
-  const isZh = CURRENT_LANG === 'zh';
-  const matches = getFilteredPapers();
-  const visible = matches.slice(0, state.pageSize);
-
-  document.getElementById('resultSummary').innerHTML = isZh
-    ? `匹配 <strong>${matches.length}</strong> 篇文献（显示前 ${visible.length} 篇）`
-    : `<strong>${matches.length}</strong> matching works (showing ${visible.length})`;
-
-  const listWrap = document.getElementById('papersListContainer');
-  const tableWrap = document.getElementById('papersTableContainer');
-  const tbody = document.getElementById('papersTableBody');
-
-  if (matches.length === 0) {
-    listWrap.style.display = 'block';
-    tableWrap.style.display = 'none';
-    listWrap.innerHTML = `<p style="padding:32px 0;color:var(--muted);text-align:center;">${isZh ? '没有匹配的文献，请尝试放宽筛选条件。' : 'No matching works. Try clearing a filter or broadening your query.'}</p>`;
-    document.getElementById('loadMoreWrap').style.display = 'none';
-    return;
-  }
-
-  if (state.view === 'list') {
-    listWrap.style.display = 'flex';
-    tableWrap.style.display = 'none';
-    listWrap.innerHTML = visible.map(p => {
-      const saved = state.savedIds.has(p.id);
-      const takeaway = getPaperTakeaway(p);
-      const layersHtml = p.layers.slice(0, 3).map(l => `<span class="meta-tag-dot">${getLayerDot(l)}${esc(l)}</span>`).join('<span class="meta-sep">·</span>');
-      const embsHtml = p.embodiments.slice(0, 2).join(', ');
-      return `
-        <article class="paper-row">
-          <div class="pr-top">
-            <h4 class="pr-short">${esc(p.short)}</h4>
-            <span class="pr-venue">${esc(p.venue)}${p.year ? ' ' + p.year : ''}</span>
-          </div>
-          <p class="pr-title">${esc(p.title)}</p>
-          <p class="pr-authors">${esc(p.authors)}</p>
-          ${takeaway ? `<p class="pr-takeaway">${esc(takeaway)}</p>` : ''}
-          <div class="pr-bottom">
-            <div class="pr-meta-tags">
-              ${layersHtml}
-              <span class="meta-sep">/</span>
-              <span>${esc(embsHtml)}</span>
-            </div>
-            <div class="pr-actions">
-              ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="text-act primary">${isZh ? '原文 ↗' : 'Paper ↗'}</a>` : ''}
-              <button type="button" class="text-act" onclick="openPaperModal('${p.id}')">${isZh ? '详情' : 'Details'}</button>
-              <button type="button" class="text-act" onclick="copyPaperBib('${p.id}')">BibTeX</button>
-              <button type="button" class="text-act ${saved ? 'saved' : ''}" onclick="toggleSavePaper('${p.id}')">${saved ? (isZh ? '✓ 已藏' : '✓ Saved') : (isZh ? '+ 收藏' : '+ Save')}</button>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join('');
-  } else {
-    listWrap.style.display = 'none';
-    tableWrap.style.display = 'block';
-    tbody.innerHTML = visible.map(p => {
-      const saved = state.savedIds.has(p.id);
-      return `
-        <tr>
-          <td>
-            <div style="font-weight:600;color:var(--ink);">${esc(p.short)}</div>
-            <div style="font-size:12px;color:var(--muted);max-width:300px;">${esc(p.title)}</div>
-          </td>
-          <td style="font-family:var(--mono);white-space:nowrap;">${p.year || '—'}</td>
-          <td style="white-space:nowrap;color:var(--muted);">${esc(p.venue)}</td>
-          <td style="font-size:12.5px;">${esc(p.layers.slice(0, 3).join(', '))}</td>
-          <td style="font-size:12.5px;color:var(--muted);">${esc(p.embodiments.slice(0, 2).join(', '))}</td>
-          <td style="white-space:nowrap;">
-            ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="text-act primary" style="margin-right:8px;">↗</a>` : ''}
-            <button type="button" class="text-act" style="margin-right:8px;" onclick="copyPaperBib('${p.id}')">Bib</button>
-            <button type="button" class="text-act ${saved ? 'saved' : ''}" onclick="toggleSavePaper('${p.id}')">${saved ? '✓' : '+'}</button>
-          </td>
-        </tr>
-      `;
-    }).join('');
-  }
-
-  const lm = document.getElementById('loadMoreWrap');
-  if (matches.length > visible.length) {
-    lm.style.display = 'flex';
-    document.getElementById('btnLoadMore').textContent = isZh
-      ? `继续加载 20 篇（剩余 ${matches.length - visible.length}）`
-      : `Load 20 More (${matches.length - visible.length} remaining)`;
-    document.getElementById('btnShowAll').textContent = isZh ? `展开全部 ${matches.length} 篇` : `Show All ${matches.length}`;
-  } else {
-    lm.style.display = 'none';
-  }
-}
-
-window.jumpFilterLayer = function(layer) {
-  state.layer = layer;
-  state.pageSize = 20;
-  renderExplorer();
-  document.getElementById('explorer').scrollIntoView({ behavior: 'smooth' });
-};
-
 window.copyPaperBib = function(id) {
   const p = PAPERS_BY_ID[id];
   if (p) copyText(p.bibtex, CURRENT_LANG === 'zh' ? `已复制 ${p.short} BibTeX` : `Copied BibTeX for ${p.short}`);
@@ -1336,7 +1052,6 @@ window.toggleSavePaper = function(id) {
   else state.savedIds.add(id);
   localStorage.setItem('mm_survey_saved', JSON.stringify(Array.from(state.savedIds)));
   updateSavedUI();
-  renderExplorer();
   const mBtn = document.getElementById('btnModalToggleSave');
   if (mBtn && mBtn.dataset.pid === id) {
     mBtn.textContent = state.savedIds.has(id) ? '✓ Saved in Reading List' : '+ Save to Reading List';
@@ -1352,7 +1067,7 @@ function updateSavedUI() {
 
   const body = document.getElementById('drawerBody');
   if (n === 0) {
-    body.innerHTML = `<p style="color:var(--muted);font-size:13.5px;padding:18px 0;">${isZh ? '在文献列表中点击「+ 收藏」，即可汇总个人阅读清单并批量导出 BibTeX。' : 'Click “+ Save” on any paper to build a custom reading list and export combined BibTeX.'}</p>`;
+    body.innerHTML = `<p style="color:var(--muted);font-size:13.5px;padding:18px 0;">${isZh ? '点击正文中的论文名称，即可在详情页加入阅读清单。' : 'Open a paper cited in the survey to add it to your reading list.'}</p>`;
     return;
   }
   body.innerHTML = Array.from(state.savedIds).map(id => {
@@ -1417,20 +1132,14 @@ function applyLanguage(lang) {
     if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml];
   });
 
-  document.getElementById('paperSearchInput').placeholder = lang === 'zh'
-    ? '支持中英文检索：标题、简称、作者、来源或关键词（如 Mobile ALOHA, VLA, door, 双臂）...'
-    : 'Search title, method, author, venue, or Chinese keywords (e.g. Mobile ALOHA, VLA, door, 双臂)...';
-
   updateSimCopy();
   renderDoorSim(state.simT);
-  initExplorerControls();
   renderScenarios();
   renderStacks();
   renderFrontiers();
   renderDatasetsTable();
   renderBenchmarksTable();
   renderIndustryTable();
-  renderExplorer();
   updateSavedUI();
 }
 
@@ -1441,41 +1150,26 @@ function applyTheme(theme) {
   document.getElementById('iconSun').style.display = theme === 'dark' ? 'block' : 'none';
 }
 
-function applyHashFilters() {
-  const hash = window.location.hash || '';
-  if (!hash.startsWith('#explorer?')) return;
-  const p = new URLSearchParams(hash.slice('#explorer?'.length));
-  if (p.get('q')) { state.query = p.get('q'); document.getElementById('paperSearchInput').value = state.query; }
-  if (p.get('layer')) state.layer = p.get('layer');
-  if (p.get('emb')) state.embodiment = p.get('emb');
-  if (p.get('year')) state.year = p.get('year');
-  if (p.get('vtype')) state.venueType = p.get('vtype');
-}
-
 /* ---------- Bootstrapping ---------- */
 async function init() {
   try {
     const [pRes, tRes] = await Promise.all([fetch('data/papers.json'), fetch('data/tables.json')]);
     const pData = await pRes.json();
     TABLES = await tRes.json();
-    ALL_PAPERS = pData.papers || [];
-    ALL_PAPERS.forEach(p => { PAPERS_BY_ID[p.id] = p; });
+    for (const paper of pData.papers) PAPERS_BY_ID[paper.id] = paper;
 
-    applyHashFilters();
-    initExplorerControls();
     renderScenarios();
     renderStacks();
     renderFrontiers();
     renderDatasetsTable();
     renderBenchmarksTable();
     renderIndustryTable();
-    renderExplorer();
     updateSavedUI();
     updateSimCopy();
     playDoorSim(true);
   } catch (err) {
     console.error(err);
-    document.getElementById('resultSummary').textContent = 'Failed to load data/papers.json.';
+    showToast(CURRENT_LANG === 'zh' ? '文献与表格数据加载失败，请刷新页面。' : 'Could not load references and tables. Please refresh the page.');
   }
 }
 
@@ -1532,50 +1226,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   });
 
-  // Explorer inputs
-  const searchInput = document.getElementById('paperSearchInput');
-  searchInput.addEventListener('input', e => { state.query = e.target.value; state.pageSize = 20; renderExplorer(); });
-  document.getElementById('btnClearSearch').addEventListener('click', () => {
-    state.query = ''; searchInput.value = ''; renderExplorer(); searchInput.focus();
-  });
-  document.getElementById('btnResetFilters').addEventListener('click', () => {
-    state.query = ''; state.layer = 'ALL'; state.embodiment = 'ALL';
-    state.year = 'ALL'; state.venueType = 'ALL'; state.sort = 'year_desc'; state.pageSize = 20;
-    searchInput.value = ''; renderExplorer();
-  });
-
-  document.querySelectorAll('#sortSwitch button').forEach(b => b.addEventListener('click', () => {
-    state.sort = b.dataset.sort; renderExplorer();
-  }));
-  document.querySelectorAll('#viewSwitch button').forEach(b => b.addEventListener('click', () => {
-    state.view = b.dataset.view; renderExplorer();
-  }));
-  document.getElementById('btnLoadMore').addEventListener('click', () => { state.pageSize += 20; renderExplorer(); });
-  document.getElementById('btnShowAll').addEventListener('click', () => { state.pageSize = ALL_PAPERS.length; renderExplorer(); });
-
-  document.getElementById('btnShareUrl').addEventListener('click', () => {
-    const p = new URLSearchParams();
-    if (state.query) p.set('q', state.query);
-    if (state.layer !== 'ALL') p.set('layer', state.layer);
-    if (state.embodiment !== 'ALL') p.set('emb', state.embodiment);
-    if (state.year !== 'ALL') p.set('year', state.year);
-    if (state.venueType !== 'ALL') p.set('vtype', state.venueType);
-    const url = `${location.origin}${location.pathname}#explorer${p.toString() ? '?' + p.toString() : ''}`;
-    copyText(url, CURRENT_LANG === 'zh' ? '已复制筛选链接' : 'Copied shareable filter URL');
-  });
-  document.getElementById('btnExportFilteredBib').addEventListener('click', () => {
-    const matches = getFilteredPapers();
-    downloadFile(`mobile_manipulation_${matches.length}.bib`, matches.map(p => p.bibtex).join('\n\n'));
-    showToast(`Exported ${matches.length} BibTeX entries`);
-  });
-
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      document.getElementById('explorer').scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => searchInput.focus(), 300);
-    } else if (e.key === 'Escape') {
+    if (e.key === 'Escape') {
       document.getElementById('paperModal').classList.remove('open');
       document.getElementById('lightboxModal').classList.remove('open');
       document.getElementById('readingDrawer').classList.remove('open');
@@ -1631,7 +1284,6 @@ document.addEventListener('DOMContentLoaded', () => {
     state.savedIds.clear();
     localStorage.setItem('mm_survey_saved', '[]');
     updateSavedUI();
-    renderExplorer();
   });
 
   // Deterministic Sticky TOC Scrollspy + Reading Progress + Back-to-top

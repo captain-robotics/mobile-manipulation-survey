@@ -6,13 +6,18 @@ const PAPERS_BY_ID = {};
 let TABLES = { datasets: [], benchmarks: [], industry: [] };
 let CURRENT_LANG = 'en';
 
+const DOOR_MAX_ANGLE = 82;
+const APPROACH_END = 0.30;
+// First contact of the swinging panel with the parked chassis in this diagram.
+const PARKED_STOP_ANGLE = 26;
+
 const state = {
   savedIds: new Set(JSON.parse(localStorage.getItem('mm_survey_saved') || '[]')),
   activeScenario: 'door',
   activeStack: 's2s1s0',
   openChallenge: 'c1',
   simMode: 'coordinated',
-  simT: 1.0,
+  simT: APPROACH_END + (1 - APPROACH_END) * 35 / DOOR_MAX_ANGLE,
   simPlaying: false,
   simAnimId: null,
   lbScale: 1,
@@ -36,6 +41,13 @@ const I18N = {
     btnCode: 'GitHub',
     plateHint: 'Click figure to inspect full resolution',
     modeFixed: 'Fixed-Base',
+    simHint: 'Drag the blue handle along the arc, then switch strategies to compare the same target angle.',
+    simAngle: 'Target angle',
+    simWall: 'WALL',
+    simDoorway: 'DOORWAY',
+    simHandle: 'Target',
+    simReach: 'Reach',
+    simArc: 'Door arc',
     modeSeq: 'Move-then-Manipulate',
     modeCoord: 'Coordinated',
     tocPerspective: 'Why Coordination',
@@ -151,6 +163,13 @@ const I18N = {
     btnCode: 'GitHub',
     plateHint: '点击插图全屏缩放查看',
     modeFixed: '固定基座',
+    simHint: '沿弧线拖动蓝色把手设定目标角度，再切换策略，对比同一角度下的开门结果。',
+    simAngle: '目标角度',
+    simWall: '墙体',
+    simDoorway: '门洞',
+    simHandle: '目标',
+    simReach: '臂展',
+    simArc: '门扇轨迹',
     modeSeq: '先走后抓',
     modeCoord: '车臂协同',
     tocPerspective: '为什么需要协调',
@@ -594,10 +613,14 @@ function downloadFile(filename, content) {
 }
 
 /* ---------- §1 Interactive Door-Opening Coordination Demo ---------- */
+function targetAngleAt(t) {
+  return Math.max(0, (t - APPROACH_END) / (1 - APPROACH_END)) * DOOR_MAX_ANGLE;
+}
+
 function solve2LinkIK(bx, by, tx, ty, l1, l2) {
   let dx = tx - bx, dy = ty - by;
   let dist = Math.hypot(dx, dy);
-  const maxR = l1 + l2 - 1;
+  const maxR = l1 + l2;
   if (dist > maxR) {
     dx = (dx / dist) * maxR;
     dy = (dy / dist) * maxR;
@@ -608,8 +631,8 @@ function solve2LinkIK(bx, by, tx, ty, l1, l2) {
   const cosA = Math.max(-1, Math.min(1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)));
   const aA = Math.acos(cosA);
   return {
-    ex: bx + l1 * Math.cos(baseA + aA * 0.85),
-    ey: by + l1 * Math.sin(baseA + aA * 0.85),
+    ex: bx + l1 * Math.cos(baseA + aA),
+    ey: by + l1 * Math.sin(baseA + aA),
     gx: bx + dx,
     gy: by + dy
   };
@@ -624,54 +647,35 @@ function renderDoorSim(t) {
   let bx = 420, by = 224, bAngle = -90, doorAngle = 0;
   let showAlert = false, alertText = '', alertX = 360, alertY = 115, trail = '';
 
+  const requestedAngle = targetAngleAt(t);
+  const approach = Math.min(t / APPROACH_END, 1);
   if (mode === 'fixed') {
     bx = 425; by = 232; bAngle = -95;
-    const tx = hingeX + handleOffset, ty = hingeY + 9;
-    const rx = bx - 6, ry = by - 44;
-    const ik = solve2LinkIK(bx, by, rx + (tx - rx) * t, ry + (ty - ry) * t, L1, L2);
-    if (t > 0.7) {
+    showAlert = true;
+    alertText = CURRENT_LANG === 'zh' ? '超出臂展' : 'OUT OF REACH';
+    alertX = 406; alertY = 49;
+  } else if (mode === 'sequential') {
+    bx = 420 - 38 * approach; by = 232 - 102 * approach; bAngle = -90 - 10 * approach;
+    doorAngle = Math.min(requestedAngle, PARKED_STOP_ANGLE);
+    if (requestedAngle >= PARKED_STOP_ANGLE) {
       showAlert = true;
-      alertText = CURRENT_LANG === 'zh' ? '超出臂展（不可达）' : 'OUT OF REACH';
-      alertX = (ik.gx + tx) / 2; alertY = (ik.gy + ty) / 2;
-    }
-    paintSim(bx, by, bAngle, 0, ik, showAlert, alertText, alertX, alertY, '');
-    return;
-  }
-
-  if (mode === 'sequential') {
-    if (t <= 0.45) {
-      const p = t / 0.45;
-      bx = 420 - 38 * p; by = 232 - 102 * p; bAngle = -90 - 10 * p;
-    } else {
-      bx = 382; by = 130; bAngle = -100;
-      const p = (t - 0.45) / 0.55;
-      doorAngle = Math.min(39, p * 44);
-      if (doorAngle >= 33) {
-        showAlert = true;
-        alertText = CURRENT_LANG === 'zh' ? '门板撞击静止底盘' : 'DOOR HITS PARKED BASE';
-        alertX = 374; alertY = 110;
-      }
+      alertText = CURRENT_LANG === 'zh' ? '门板碰到底盘' : 'DOOR HITS BASE';
+      alertX = 397; alertY = 107;
     }
     trail = 'M 420 232 L 382 130';
   } else {
-    if (t <= 0.30) {
-      const p = t / 0.30;
-      bx = 420 - 16 * p; by = 224 - 88 * p; bAngle = -90 - 8 * p;
-    } else {
-      const p = (t - 0.30) / 0.70;
-      doorAngle = p * 82;
-      const rad = (doorAngle * Math.PI) / 180;
-      bx = 404 - 52 * Math.sin(rad) + 12 * p;
-      by = 136 + 68 * p;
-      bAngle = -98 - 44 * p;
-    }
+    doorAngle = requestedAngle;
+    const fraction = doorAngle / DOOR_MAX_ANGLE;
+    bx = 420 - 16 * approach - 52 * Math.sin(doorAngle * Math.PI / 180) + 12 * fraction;
+    by = 224 - 88 * approach + 68 * fraction;
+    bAngle = -90 - 8 * approach - 44 * fraction;
     trail = 'M 420 224 L 404 136 Q 372 176 364 204';
   }
 
   const rad = (doorAngle * Math.PI) / 180;
   const hx = hingeX + handleOffset * Math.cos(rad) - 9 * Math.sin(rad);
   const hy = hingeY + handleOffset * Math.sin(rad) + 9 * Math.cos(rad);
-  const reachF = Math.min(1, t / (mode === 'sequential' ? 0.45 : 0.30));
+  const reachF = approach;
   const rx = bx - 8, ry = by - 36;
   const ik = solve2LinkIK(bx, by, rx + (hx - rx) * reachF, ry + (hy - ry) * reachF, L1, L2);
   paintSim(bx, by, bAngle, doorAngle, ik, showAlert, alertText, alertX, alertY, trail);
@@ -717,36 +721,76 @@ function paintSim(bx, by, bAngle, doorAngle, ik, showAlert, alertText, alertX, a
     document.getElementById('simAlertText').textContent = alertText;
   }
 
-  document.getElementById('simScrubber').value = Math.round(state.simT * 100);
-  document.getElementById('simPct').textContent = `${Math.round(state.simT * 100)}%`;
+  const target = targetAngleAt(state.simT);
+  document.getElementById('simTarget').setAttribute('transform', `rotate(${target} 270 40)`);
+  document.getElementById('simTargetRay').setAttribute('visibility', target - doorAngle > 0.5 ? 'visible' : 'hidden');
+  document.getElementById('simScrubber').value = Math.round(target);
+  document.getElementById('simPct').textContent = `${Math.round(target)}°`;
+  const isZh = CURRENT_LANG === 'zh';
+  let label, note, tone;
+  if (state.simMode === 'fixed') {
+    label = isZh ? '不可达' : 'Out of reach';
+    note = isZh ? '把手在手臂的工作范围外，门保持关闭。' : 'The handle is outside the arm workspace. The door stays closed.';
+    tone = 'st-fail';
+  } else if (showAlert) {
+    label = isZh ? '受阻' : 'Blocked';
+    note = isZh ? `门在 ${PARKED_STOP_ANGLE}° 碰到停住的底盘。蓝色圆点标出目标角度。` : `The door meets the parked base at ${PARKED_STOP_ANGLE}°. The blue marker shows the target.`;
+    tone = 'st-warn';
+  } else {
+    label = isZh ? '可行' : 'Feasible';
+    note = state.simMode === 'sequential'
+      ? (isZh ? '底盘停在门前，手臂沿圆弧拉动把手。' : 'The base parks in front of the door. The arm pulls the handle along its arc.')
+      : (isZh ? '底盘随门后撤并转向，让把手始终在臂展范围内。' : 'The base retreats and turns with the door, keeping the handle within reach.');
+    tone = 'st-good';
+  }
+  const status = document.getElementById('simTakeaway');
+  if (status.dataset.note !== note) {
+    status.dataset.note = note;
+    status.innerHTML = `<span class="bubble-status ${tone}">${label}</span>${esc(note)}`;
+  }
 }
 
-function updateSimCopy() {
-  const el = document.getElementById('simTakeaway');
-  if (!el) return;
-  const isZh = CURRENT_LANG === 'zh';
-  const map = {
-    fixed: {
-      cls: 'st-fail',
-      tag: isZh ? '不可达' : 'Unreachable',
-      txt: isZh ? '机械臂固定在静态工作空间内，无法触及门把手。' : 'Arm workspace is locked in place; the door handle lies out of reach.'
-    },
-    sequential: {
-      cls: 'st-warn',
-      tag: isZh ? '发生碰撞' : 'Obstructed',
-      txt: isZh ? '先停在门前再拉门，摆动的门板会直接撞上静止底盘。' : 'A locally valid grasping stance becomes an obstacle as the door swings inward.'
-    },
-    coordinated: {
-      cls: 'st-good',
-      tag: isZh ? '流畅可行' : 'Feasible',
-      txt: isZh ? '底盘随门板弧线平滑后撤与转向，始终保持安全净空与手臂可达。' : 'Base retreats and rotates continuously along the door arc to preserve clearance and reach.'
-    }
-  };
-  const info = map[state.simMode];
-  el.innerHTML = `<span class="bubble-status ${info.cls}">${info.tag}</span>${esc(info.txt)}`;
+function pauseDoorSim() {
+  state.simPlaying = false;
+  cancelAnimationFrame(state.simAnimId);
+  syncPlayIcons();
+}
+
+function setDoorTarget(angle) {
+  pauseDoorSim();
+  const clamped = Math.max(0, Math.min(DOOR_MAX_ANGLE, angle));
+  renderDoorSim(APPROACH_END + (1 - APPROACH_END) * clamped / DOOR_MAX_ANGLE);
+}
+
+function bindDoorHandle() {
+  const svg = document.getElementById('doorSimSvg');
+  const handle = document.getElementById('simDragHandle');
+  let grabOffset = 0;
+  function angleAtPointer(event) {
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    return Math.atan2(point.y - 40, point.x - 270) * 180 / Math.PI;
+  }
+  handle.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    pauseDoorSim();
+    grabOffset = angleAtPointer(event) - targetAngleAt(state.simT);
+    handle.setPointerCapture(event.pointerId);
+    handle.classList.add('dragging');
+  });
+  handle.addEventListener('pointermove', event => {
+    if (handle.hasPointerCapture(event.pointerId)) setDoorTarget(angleAtPointer(event) - grabOffset);
+  });
+  handle.addEventListener('lostpointercapture', () => handle.classList.remove('dragging'));
 }
 
 function syncPlayIcons() {
+  const isZh = CURRENT_LANG === 'zh';
+  const play = document.getElementById('btnPlayPause');
+  play.title = state.simPlaying ? (isZh ? '暂停' : 'Pause') : (isZh ? '播放' : 'Play');
+  play.setAttribute('aria-label', play.title);
+  const replay = document.getElementById('btnReplaySim');
+  replay.title = isZh ? '从头重播' : 'Replay';
+  replay.setAttribute('aria-label', replay.title);
   document.getElementById('iconPlay').style.display = state.simPlaying ? 'none' : 'block';
   document.getElementById('iconPause').style.display = state.simPlaying ? 'block' : 'none';
 }
@@ -1124,6 +1168,7 @@ function applyLanguage(lang) {
   document.getElementById('langPill').setAttribute('data-active', lang);
   document.querySelectorAll('#langPill button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
 
+  syncPlayIcons();
   const dict = I18N[lang];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
@@ -1132,7 +1177,6 @@ function applyLanguage(lang) {
     if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml];
   });
 
-  updateSimCopy();
   renderDoorSim(state.simT);
   renderScenarios();
   renderStacks();
@@ -1165,8 +1209,7 @@ async function init() {
     renderBenchmarksTable();
     renderIndustryTable();
     updateSavedUI();
-    updateSimCopy();
-    playDoorSim(true);
+
   } catch (err) {
     console.error(err);
     showToast(CURRENT_LANG === 'zh' ? '文献与表格数据加载失败，请刷新页面。' : 'Could not load references and tables. Please refresh the page.');
@@ -1188,31 +1231,29 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // §1 Interactive Door Demo controls
-  document.querySelectorAll('.mode-pill').forEach(btn => {
+  const modeButtons = document.querySelectorAll('.mode-pill');
+  modeButtons.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.mode === state.simMode));
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      pauseDoorSim();
       state.simMode = btn.dataset.mode;
-      updateSimCopy();
-      playDoorSim(true);
+      modeButtons.forEach(option => {
+        const selected = option === btn;
+        option.classList.toggle('active', selected);
+        option.setAttribute('aria-pressed', String(selected));
+      });
+      renderDoorSim(state.simT);
     });
   });
+  bindDoorHandle();
+  renderDoorSim(state.simT);
+  syncPlayIcons();
   document.getElementById('btnPlayPause').addEventListener('click', () => {
-    if (state.simPlaying) {
-      state.simPlaying = false;
-      cancelAnimationFrame(state.simAnimId);
-      syncPlayIcons();
-    } else {
-      playDoorSim(false);
-    }
+    if (state.simPlaying) pauseDoorSim();
+    else playDoorSim(false);
   });
   document.getElementById('btnReplaySim').addEventListener('click', () => playDoorSim(true));
-  document.getElementById('simScrubber').addEventListener('input', e => {
-    state.simPlaying = false;
-    cancelAnimationFrame(state.simAnimId);
-    syncPlayIcons();
-    renderDoorSim(Number(e.target.value) / 100);
-  });
+  document.getElementById('simScrubber').addEventListener('input', e => setDoorTarget(Number(e.target.value)));
 
   // Pill Tabs (Representations & Evaluation)
   ['reprTabs', 'evalTabs'].forEach(id => {

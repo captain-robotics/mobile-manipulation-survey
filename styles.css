@@ -4,6 +4,14 @@
    Inspired by calm hairline typography, generous whitespace, and zero clutter
    ========================================================================== */
 
+/* Site text subset of LXGW WenKai Screen v1.530, distributed under assets/fonts/OFL.txt. */
+@font-face {
+  font-family: 'Survey WenKai';
+  src: local('LXGW WenKai Screen'), url('assets/fonts/wenkai-screen-zh.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
 :root {
   --bg: #ffffff;
   --wash: #f5f7fb;
@@ -35,12 +43,13 @@
   --s1: #1f6f8b;
   --s0: #3b5bdb;
 
-  --font: 'Manrope', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --serif: 'Newsreader', 'Songti SC', Georgia, serif;
-  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font: 'Survey WenKai', 'Manrope', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: 'Survey WenKai', 'Newsreader', 'Songti SC', Georgia, serif;
+  --mono: 'Survey WenKai', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
   --wrap: 1340px;
   --nav-h: 64px;
+  --cover-tint: #fbf7ef;
   --radius-sm: 7px;
   --radius-md: 11px;
   --radius-lg: 14px;
@@ -48,6 +57,7 @@
 
 html[data-theme="dark"] {
   --bg: #0f1624;
+  --cover-tint: #1e2028;
   --wash: #161f32;
   --wash-hover: #1d2840;
   --header-bg: rgba(15, 22, 36, 0.86);
@@ -271,7 +281,7 @@ img {
 .monograph-cover {
   position: relative;
   padding: 28px 0 56px;
-  background: var(--bg);
+  background: linear-gradient(180deg, var(--cover-tint), var(--bg) 430px);
   overflow: hidden;
 }
 
@@ -362,6 +372,11 @@ html[data-theme="dark"] .cover-blueprint-bg {
   letter-spacing: -0.012em;
   color: var(--s1);
   text-wrap: balance;
+}
+html[lang="zh-CN"] .cover-display-main {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
 }
 html[lang="zh-CN"] .cover-display-sub {
   font-style: normal;
@@ -632,6 +647,12 @@ html[lang="zh-CN"] .cover-display-sub {
   line-height: 1.85;
   color: var(--ink-body);
   margin: 0 0 22px;
+}
+html[lang="zh-CN"] .article-section :is(h2, h3) {
+  letter-spacing: 0;
+}
+html[lang="zh-CN"] .prose {
+  font-size: 16px;
 }
 .prose strong {
   color: var(--ink);
@@ -1226,9 +1247,9 @@ html[data-theme="dark"] .clean-figure-frame {
 }
 .search-field {
   width: 100%;
-  padding: 10px 38px 10px 40px;
+  padding: 11px 38px 11px 40px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
   font-size: 14.5px;

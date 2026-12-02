@@ -25,7 +25,7 @@ for path in "${changed[@]}"; do
   case "$path" in
     index.html|app.js|styles.css|data/papers.json|data/tables.json) ;;
     assets/figs/*.webp|assets/figs/*.png|assets/figs/*.jpg|assets/figs/*.jpeg|assets/figs/*.gif|assets/figs/*.svg) ;;
-    assets/fonts/*.woff2|assets/fonts/*OFL*.txt|assets/morphi-*.webp) ;;
+    assets/fonts/*.woff2|assets/fonts/*OFL*.txt|assets/morphi-*.webp|assets/morphi-favicon.png) ;;
     *) continue ;;
   esac
 

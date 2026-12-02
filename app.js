@@ -9,7 +9,7 @@ let CURRENT_LANG = 'en';
 const state = {
   savedIds: new Set(JSON.parse(localStorage.getItem('mm_survey_saved') || '[]')),
   activeScenario: 'door',
-  activeStack: 's2s1s0',
+  activeStack: 's2_swallow_s1',
   openChallenge: 'c1',
   simMode: 'coordinated',
   simT: 1.0,
@@ -40,7 +40,7 @@ const I18N = {
     modeCoord: 'Coordinated',
     tocPerspective: 'Why Coordination',
     tocFramework: 'System Framework',
-    tocStacks: 'Architectural Trade-offs',
+    tocStacks: 'Redrawing Boundaries',
     tocTimeline: 'Evolution Timeline',
     tocRepr: 'Representations & Data',
     tocDatasets: 'Public Datasets',
@@ -50,8 +50,8 @@ const I18N = {
     s1Title: 'Why Coordination Is the Core Problem',
     s1P1: 'In fixed-base manipulation, the workspace is static; in “move-then-manipulate” pipelines, a locally valid base pose often becomes an obstruction the moment a door swings or a contact force shifts balance. Because mobility and manipulation share a single kinematic chain, every base displacement simultaneously alters <strong>camera viewpoints, arm reachability, and physical stability</strong>.',
     s1P2: 'Rather than fragmenting the field by hardware platform (wheeled vs. quadrupedal vs. humanoid), this survey organizes mobile manipulation around three interconnected guiding questions:',
-    q1Head: '1. Where does coordination occur?',
-    q1Body: 'Distinguishing task planning (S2), action generation (S1), and feedback control (S0)—and how four system stacks allocate decision authority.',
+    q1Head: '1. How is coordination achieved?',
+    q1Body: 'Distinguishing task planning (S2), action generation (S1), and feedback control (S0)—and how layer boundaries shift under the two-sided squeeze on S1.',
     q2Head: '2. How do frames & data support it?',
     q2Body: 'Aligning dynamic viewpoints, coordinate frames ({W}/{B}/{E}/{O}), heterogeneous action encodings, and multi-source robot/human datasets.',
     q3Head: '3. How is it evaluated & deployed?',
@@ -61,8 +61,8 @@ const I18N = {
     s2Title: 'System Framework: S2, S1, and S0',
     s2Mechanisms: 'Coordination Mechanisms',
     s2Lead: 'A manipulation requirement enters decision-making at three distinct timescales. Select an everyday task below to trace how <strong>S2</strong> (planning), <strong>S1</strong> (action generation), and <strong>S0</strong> (feedback control) divide responsibility.',
-    s2StacksTitle: 'How Layers Share Coordination',
-    s2StacksLead: 'When a handle is out of reach, S2 can choose another stance. S1 can adjust the hand path as the view changes, while S0 can shift the load across the body to keep contact stable. The four configurations below assign these decisions to different layers.',
+    s2StacksTitle: 'Redrawing the Boundaries of Coordination: Emerging Trends across S2, S1, and S0',
+    s2StacksLead: 'In contemporary systems, the boundaries among S2, S1, and S0 are no longer static. Agentic VLMs (S2) push high-level reasoning downward into execution, while whole-body trackers and compliant controllers (S0) expand upward—squeezing the learned policy layer (S1) from both ends. Explore the two central questions framing this shift below.',
     s2TimelineTitle: 'Evolution by Coordination Layer',
     s2TimelineLead: 'Rather than replacing one another, explicit optimization, learned policies, foundation models, and whole-body controllers address mobility–manipulation coupling through complementary mechanisms.',
     fig2Lbl: 'Fig. 2.',
@@ -70,7 +70,7 @@ const I18N = {
     fig3Lbl: 'Fig. 3.',
     fig3Cap: 'Three rows pair each coordination decision with methods that implement it. S2 can send a subtask to S1 or an action directly to S0. S1 can send S0 a motion reference.',
     fig4Lbl: 'Fig. 4.',
-    fig4Cap: 'Left: what each layer can observe and control. Right: S2 checks progress and replans when a target is unreachable. A generalist S1 supplies motion or interaction targets to a robot-specific S0 controller that can serve several tasks.',
+    fig4Cap: 'The two-sided squeeze on S1. When a task can pause, S2 can drive S0 through an action interface or a code interpreter (left). S2 decision latency, fixed interfaces, and limited scene perception at S0 leave fast visual and contact coordination to S1 (center). The three directions for S1 are a decoupled S1–S0 interface, steerable and correctable skills, and training beyond imitation (right).',
     s3Title: 'Representations and Data Foundations',
     s3Lead: 'When the robot base moves, onboard camera views shift, reference frames rotate, and fixed-arm datasets lose alignment. Explore the four core design layers that make coordinated learning physically consistent.',
     tabRepr: 'Obs & Action Interfaces',
@@ -102,6 +102,7 @@ const I18N = {
     d3Head: 'Commands ≠ States',
     d3Body: 'Wheel slip and latency separate commanded velocities from measured motion—recording both is critical for closed-loop coordination.',
     datasetsTitle: 'Public Datasets',
+    datasetsNote: '<strong>Legend:</strong> <em>ego+exo</em> = synchronized egocentric and external views; W2 = wheeled dual-arm robot; M = measured state; C = control command; Base ✓/✗/? = separate base-velocity command present/absent/unverified; cam-h sums hours across cameras.',
     thSource: 'Source',
     thDataset: 'Dataset',
     thEmbView: 'Embodiment / View',
@@ -117,11 +118,15 @@ const I18N = {
     legNone: 'Not covered',
     thEmb: 'Embodiment',
     thBench: 'Benchmark',
+    thBenchTasks: 'Tasks',
+    thBenchScenes: 'Scenes',
     thComp: 'Completion',
     thEff: 'Efficiency',
     thSafe: 'Safety',
-    thCoord: 'L–M Coord.',
-    benchNote: '<strong>Observation:</strong> Almost every benchmark reports binary task completion, yet few quantify efficiency, safety, or <em>cross-layer target feasibility</em>—the fraction of high-level commands that downstream control can physically realize.',
+    thMetrics: 'Metrics',
+    benchNote: '<strong>Observation:</strong> Almost every benchmark reports binary task completion, yet few quantify efficiency, safety, or <em>cross-layer target feasibility</em>—the fraction of high-level commands that downstream control can physically realize. *Only mobile-manipulation-relevant tasks of HumanoidBench are considered; ManipArena is restricted to its mobile manipulation subset.',
+    fig11Lbl: 'Fig. 11.',
+    fig11Cap: 'Representative mobile manipulation demonstrations across Everyday Services, Professional Work, and Dynamic & Open Scenes.',
     thDomain: 'Domain',
     thSystem: 'System',
     thDemoTask: 'Demonstrated / Deployed Task',
@@ -156,7 +161,7 @@ const I18N = {
     modeCoord: '车臂协同',
     tocPerspective: '为什么需要协调',
     tocFramework: '系统参考框架',
-    tocStacks: '架构取舍与分工',
+    tocStacks: '层间边界与趋势',
     tocTimeline: '技术演进脉络',
     tocRepr: '表征与数据基座',
     tocDatasets: '公开数据集',
@@ -166,8 +171,8 @@ const I18N = {
     s1Title: '为什么“协调”是移动操作的核心问题',
     s1P1: '固定基座的工作空间是静态的；而在“先走后抓”的串行流水线中，停在门前的底盘往往在门板摆动或接触力变化时变成障碍。由于移动与操作共享同一运动学链，底盘每一次移动都会同时改变<strong>相机视角、手臂可达空间与物理稳定性</strong>。',
     s1P2: '本综述不按硬件本体把领域割裂成碎片，而是围绕三个彼此关联的核心问题建立统一框架：',
-    q1Head: '1. 协调发生在哪一层？',
-    q1Body: '区分任务规划 (S2)、动作生成 (S1) 与反馈控制 (S0)，对比四种跨层系统栈的决策权分配。',
+    q1Head: '1. 系统内部如何实现协调？',
+    q1Body: '区分任务规划 (S2)、动作生成 (S1) 与反馈控制 (S0)，并剖析在 S2 下压与 S0 上扩的双向挤压下各层边界如何重划。',
     q2Head: '2. 表征与数据如何支撑？',
     q2Body: '对齐动态视角、参考坐标系（{W}/{B}/{E}/{O}）、异构动作编码，以及人/仿真/真机多源数据。',
     q3Head: '3. 如何科学评测与落地？',
@@ -177,8 +182,8 @@ const I18N = {
     s2Title: '系统框架：S2、S1 与 S0',
     s2Mechanisms: '分层协调机制',
     s2Lead: '操作约束在三个不同时间尺度上进入系统决策。点击下方日常任务，直观查看 <strong>S2</strong>（任务规划）、<strong>S1</strong>（动作生成）与 <strong>S0</strong>（反馈控制）如何分工。',
-    s2StacksTitle: '各层如何分担协调任务',
-    s2StacksLead: '开门时，如果够不到把手，S2 可以重新选站位；视角变化时，S1 可以修正手的轨迹；接触力变化时，S0 可以调整身体姿态以维持平衡。下面四种配置展示了这些决策如何分工。',
+    s2StacksTitle: '重划协调边界：S2、S1 与 S0 的演进趋势',
+    s2StacksLead: '在当代移动操作系统中，S2、S1 与 S0 之间的边界已不再静止。智能体视觉语言模型（S2）把高层推理向下推入执行层，而通用全身跟踪器与柔顺控制器（S0）也在向上扩张以吸收底层协调，从两端夹击中间的学习策略层（S1）。下方围绕两个紧密相连的核心问题展开分析。',
     s2TimelineTitle: '按协调层划分的演进脉络',
     s2TimelineLead: '显式优化、学习策略、基础模型与全身控制并非简单替代关系，而是分别在不同层级处理移动与操作的相互制约。',
     fig2Lbl: '图 2.',
@@ -186,7 +191,7 @@ const I18N = {
     fig3Lbl: '图 3.',
     fig3Cap: '图中三行分别列出各层的协调决策与代表方法。S2 可将子任务交给 S1，也可直接向 S0 下发动作。S1 则可向 S0 提供运动参考。',
     fig4Lbl: '图 4.',
-    fig4Cap: '左图比较各层能观测什么、能控制什么。右图展示两种分工：S2 检查任务进度，目标不可达时重新规划；通用 S1 提供运动或交互目标，同一机器人的 S0 控制器可跨任务复用。',
+    fig4Cap: 'S1 面临的双向挤压。当任务允许在决策间隙暂停时，S2 可经由动作接口或代码解释器直接驱动 S0（左）；S2 决策延迟、固定接口局限与 S0 缺乏场景感知，将高频视觉与接触协调留给了 S1（中）；右侧给出 S1 的三个演进方向：解耦 S1–S0 接口、可引导与可纠错的技能，以及超越纯模仿学习的训练范式（右）。',
     s3Title: '表征与数据基座',
     s3Lead: '一旦机器人开始移动，机载视角漂移、参考系旋转、固定臂示教无法直接复用。切换下方标签，依次查看支撑协调学习的四个关键设计层。',
     tabRepr: '观测与动作接口',
@@ -218,6 +223,7 @@ const I18N = {
     d3Head: '下发指令 ≠ 实测状态',
     d3Body: '轮底盘打滑与响应延迟使下发速度指令不同于实测运动，同时记录两者是学习闭环协调的前提。',
     datasetsTitle: '公开数据集',
+    datasetsNote: '<strong>图例说明：</strong><em>ego+exo</em> = 同步第一人称与外部视角；W2 = 轮式双臂机器人；M = 实测状态；C = 控制指令；Base ✓/✗/? = 是否包含独立底盘速度指令（有 / 无 / 未核实）；cam-h 为多相机累计时长。',
     thSource: '采集来源',
     thDataset: '数据集',
     thEmbView: '本体 / 视角',
@@ -233,11 +239,15 @@ const I18N = {
     legNone: '未显式覆盖',
     thEmb: '本体',
     thBench: '基准',
+    thBenchTasks: '任务数',
+    thBenchScenes: '场景数',
     thComp: '完成度',
     thEff: '效率',
     thSafe: '安全',
-    thCoord: '移动–操作协调',
-    benchNote: '<strong>核心观察：</strong>几乎所有基准都汇报了二值任务完成率，但极少定量评测执行效率、物理安全，或<em>跨层目标可行性</em>——即高层下发的目标中究竟有多少能被底层控制器物理执行。',
+    thMetrics: '主要指标',
+    benchNote: '<strong>核心观察：</strong>几乎所有基准都汇报了二值任务完成率，但极少定量评测执行效率、物理安全，或<em>跨层目标可行性</em>——即高层下发的目标中究竟有多少能被底层控制器物理执行。*HumanoidBench 仅统计移动操作相关任务，ManipArena 仅统计其移动操作子集。',
+    fig11Lbl: '图 11.',
+    fig11Cap: '移动操作在日常生活服务、专业作业以及动态开放场景中的代表性真实世界演示。',
     thDomain: '应用领域',
     thSystem: '系统 / 模型',
     thDemoTask: '演示或部署任务',
@@ -373,66 +383,122 @@ const SCENARIOS = [
   }
 ];
 
-const STACKS = [
+const BOUNDARY_TRENDS = [
   {
-    id: 's2s1s0',
-    tabEn: 'S2 + S1 + S0 (Hierarchical)',
-    tabZh: 'S2 + S1 + S0（三层分层）',
+    id: 's2_swallow_s1',
+    tabEn: '3.3.1 Will System 2 Swallow System 1?',
+    tabZh: '3.3.1 S2 会吞并 S1 吗？',
+    nodes: ['S2', 'IFACE', 'S0'],
+    headingEn: 'Direct S2 → S0 works when a task can pause—then hits the visuo-contact gap',
+    headingZh: '任务可暂停时 S2 可直连 S0，但在高频视觉与接触耦合处触及硬上限',
+    leadEn: 'Whenever S0 can keep the body and contact stable across S2’s inference interval (e.g., pausing to inspect a jammed plug), slow VLM reasoning can guide S0 directly. Under continuous body–hand motion and complex contact, however, each link in the S2 → interface/code → S0 chain runs into a distinct wall.',
+    leadZh: '只要 S0 能在 S2 的推理间隙稳住机身平衡或柔顺接触（例如卡住插头时暂停观察），慢速 VLM 推理就能直接接管协调；但一旦进入连续手身耦合与复杂接触，S2 → 接口/代码 → S0 链条的每一环都会撞上硬天花板。',
+    calloutLabelEn: 'Why S2 is taking on a larger role',
+    calloutLabelZh: '为什么 S2 正在承担更大的协调角色',
+    calloutItems: [
+      {
+        titleEn: 'Global spatial lookahead',
+        titleZh: '全局空间前瞻',
+        bodyEn: 'Small stopping errors leave targets unreachable; with persistent spatial memory, S2 picks manipulation-familiar stances or switches to an alternative reachable object.',
+        bodyZh: '局部策略微小的停步误差就会导致目标不可达；借助持久空间记忆，S2 可选择符合操作视角的站位，或在无可行站位时改选替代物体。',
+        papers: ['jiang2026wholebodyvla', 'sec4liu2025dynamem', 'ch3ref06', 'ch3v2ref186']
+      },
+      {
+        titleEn: 'Closed-loop failure recovery',
+        titleZh: '闭环失败恢复',
+        bodyEn: 'S2 monitors execution progress and triggers stance replanning or retries; ablations confirm removing reachability checks or stance replanning sharply cuts long-horizon success.',
+        bodyZh: '执行受阻或抓取落空时，S2 监控进度并触发站位重规划与重试；消融实验表明去掉可达校验或站位重规划会显著拉低长程成功率。',
+        papers: ['ch3v2ref185', 'ch3v2ref181']
+      }
+    ],
+    points: [
+      {
+        tagEn: 'Direct S2 → S0 · Action Interface & Code as Policy',
+        tagZh: '直连路径 S2 → S0 · 动作接口与代码即策略',
+        bodyEn: 'Direct Control populates compact S0 interfaces—motion-library keyframes, pelvis/torso/hand/gaze targets, or trajectory-plus-compliance contracts (90.7% insertion across 15 connectors in Contact Harness). Code as Policy compiles tasks into verifiable programs with RGB-D checks and replanning.',
+        bodyZh: 'Direct Control 由 VLM 直接填充紧凑的 S0 指令接口（运动库关键帧、骨盆/躯干/手部/视线目标，或轨迹+柔顺交互契约，如 Contact Harness 在 15 种真实接插件上达到 90.7% 插合率）；Code as Policy 则将任务编译为带感知校验与重规划的可执行程序。',
+        papers: ['ch3ref05', 'ch3v2ref183', 'ch3v2ref184', 'ch3v2ref201', 'contactharness2026', 'ch3ref08', 'cybowaiter2026']
+      },
+      {
+        tagEn: 'Ceiling 1 · S2 is too slow for real-time body–hand coupling',
+        tagZh: '上限 1 · S2 速度不足以支撑实时手身耦合',
+        bodyEn: 'During simultaneous base motion and manipulation, base sway, camera shifts, and hand position interact dozens of times per second—far faster than second-scale VLM reasoning or code loops can close before an object slips.',
+        bodyZh: '边移动边操作时，底盘晃动、视角变化与手部位姿每秒相互影响数十次；哪怕切断单向车臂实时反馈都会拉低成功率，秒级 VLM 推理或代码执行无法在物体滑落前闭合高频回路。',
+        papers: ['sec4liu2026incom', 'ch3ref13', 'su2026dspv2']
+      },
+      {
+        tagEn: 'Ceiling 2 · Fixed interfaces and code break down on complex contact',
+        tagZh: '上限 2 · 固定接口与规则代码在复杂接触下失效',
+        bodyEn: 'Pre-designed knobs omit critical DoFs (removing torso pitch/yaw immediately degrades low reaches and box carrying), while deformable objects and continuous two-hand force balancing defy static rules and stop-and-go code.',
+        bodyZh: '预设计指令接口一旦缺少关键自由度（如去掉 HITCH 躯干俯仰/偏航）就会立即损害低位抓取与搬箱；面对柔性物体或推车双臂连续力平衡，固定规则与走停式代码均难以为继。',
+        papers: ['ch3v2ref183', 'cybowaiter2026', 'zou2026forpc']
+      },
+      {
+        tagEn: 'Ceiling 3 · S0 lacks scene perception and general contact handling',
+        tagZh: '上限 3 · S0 缺乏场景感知与通用接触处理（视觉–接触断层）',
+        bodyEn: 'Universal trackers rely only on proprioception and degrade under payloads or contact switches. Because S0 cannot see an occluded or deforming object and S2 cannot react fast enough, open-world mobile manipulation leaves a visuo-contact gap that keeps learned S1 indispensable.',
+        bodyZh: '通用全身跟踪器仅依赖本体感知、看不到外部场景，且在负载或接触切换时精度下降。由于 S0 看不见遮挡/形变而 S2 反应不够快，开放世界移动操作留下一道“视觉–接触断层（visuo-contact gap）”，令学习型 S1 不可替代。',
+        papers: ['ch3v15source2', 'ch3v2ref174', 'dynamimic2026', 'ch3v2ref179', 'ch3ref33', 'sec4chen2026m3tele']
+      }
+    ]
+  },
+  {
+    id: 's1_evolve',
+    tabEn: '3.3.2 How Should System 1 Evolve?',
+    tabZh: '3.3.2 S1 应该如何演进？',
     nodes: ['S2', 'S1', 'S0'],
-    leadEn: 'Combines long-horizon skill & stance planning (S2) with visuomotor execution (S1) and whole-body constraint tracking (S0).',
-    leadZh: '兼顾长程技能/停靠规划 (S2)、视觉动作策略执行 (S1) 与全身物理约束跟踪 (S0)。',
-    locusEn: 'S2 selects skills and visually/geometrically compatible stances (Mobi-π); S1 outputs continuous head/hand references (Pixel); S0 allocates body motion.',
-    locusZh: 'S2 选择技能并确保停靠视角与下游兼容（Mobi-π）；S1 输出连续头手目标（Pixel）；S0 分配底盘与关节运动。',
-    dataEn: 'Modular data reuse: VLM/TAMP priors at S2, human or robot demonstrations at S1, and simulation/IK controllers at S0.',
-    dataZh: '可按层复用数据：S2 用 VLM 或几何模型，S1 用人手或遥操技能示教，S0 用仿真或运动学控制器。',
-    pitfallEn: 'Transition mismatch: without stance checking and replanning, S2 can stop just outside S1’s training view distribution or reachability envelope.',
-    pitfallZh: '衔接失配：若缺少停靠后校验与重规划，S2 可能停在超出 S1 视觉分布或手臂可达边界的位置。',
-    papers: ['ch3ref04', 'ch3ref06', 'ch3v2ref181', 'figure2026helix02']
-  },
-  {
-    id: 's2s0',
-    tabEn: 'S2 + S0 (Plan-to-WBC)',
-    tabZh: 'S2 + S0（规划直连全身控）',
-    nodes: ['S2', 'S0'],
-    leadEn: 'Bypasses a learned S1 visuomotor policy by commanding structured body–hand interfaces directly into a whole-body controller.',
-    leadZh: '跳过独立 S1 视觉策略，由高层规划直接下发结构化手身接口指令给全身控制器执行。',
-    locusEn: 'S2 chooses keyframes (KINO) or compact pelvis-relative wrist and torso commands (HANDOFF, HITCH); S0 generates feasible intermediate motion.',
-    locusZh: 'S2 选取关键帧（KINO）或骨盆相对腕部/躯干指令（HANDOFF, HITCH），S0 补全并跟踪可行全身轨迹。',
-    dataEn: 'Requires little or no S1 robot teleoperation—relies on VLM/TAMP reasoning plus a reusable simulation-trained WBC.',
-    dataZh: '几乎不依赖 S1 端到端遥操作数据——核心依赖高层推理与可复用的仿真训练全身控制器。',
-    pitfallEn: 'Interface expressiveness bottleneck: omitting key DoFs (such as torso pitch/yaw in HITCH) sharply degrades low reaches and box carrying.',
-    pitfallZh: '接口表达力受限：一旦接口缺少关键自由度（如 HITCH 消融去掉躯干俯仰/偏航），低位抓取与搬箱表现骤降。',
-    papers: ['ch3ref05', 'ch3v2ref184', 'ch3v2ref183']
-  },
-  {
-    id: 's1s0',
-    tabEn: 'S1 + S0 (Policy-to-WBC)',
-    tabZh: 'S1 + S0（策略驱动全身控）',
-    nodes: ['S1', 'S0'],
-    leadEn: 'Given a skill goal, S1 learns reactive timing from observations while S0 tracks either joint commands or delegated hand targets.',
-    leadZh: '给定技能目标后，S1 从实时观测学习动作时机，S0 负责跟踪联合指令或拆解末端目标。',
-    locusEn: 'S1 either commands base and arms jointly (Mobile ALOHA, WholeBodyVLA) or supplies task-space hand/gaze trajectories for S0 allocation (HoMMI, UMI-on-Legs).',
-    locusZh: 'S1 既可联合预测底盘与手臂动作（Mobile ALOHA, WholeBodyVLA），也可输出末端/视线目标由 S0 分配全身运动（HoMMI, UMI-on-Legs）。',
-    dataEn: 'Joint-action S1 needs robot-aligned whole-body demos; hand-target S1 decouples human/UMI manipulation data from S0 locomotion learning.',
-    dataZh: '联合输出 S1 依赖本体对齐的全身遥操；末端目标 S1 则允许人手/UMI 操作数据与 S0 行走控制解耦训练。',
-    pitfallEn: 'Stopping-pose drift: WholeBodyVLA error analysis shows small stopping/heading errors leave targets unreachable even with flawless balance.',
-    pitfallZh: '停步位姿偏差：WholeBodyVLA 失败分析表明，即便 S0 步态稳健，微小的停步位置或朝向误差仍会让物体落出可达范围。',
-    papers: ['fu2025mobilealoha', 'xu2026hommi', 'ha2025umionlegs', 'jiang2026wholebodyvla']
-  },
-  {
-    id: 'ext_s0',
-    tabEn: 'External → S0 (Target-WBC)',
-    tabZh: '外部目标 → S0',
-    nodes: ['EXT', 'S0'],
-    leadEn: 'An operator or external process supplies task & motion targets; S0 coordinates legs, torso, and arms under physical constraints.',
-    leadZh: '操作员或外部模块提供任务与运动参考，S0 在物理约束下实时协调腿、躯干与手臂。',
-    locusEn: 'S0 resolves leg–torso–arm redundancy, extends workspace via trunk motion, and regulates contact forces during sustained pushing or carrying.',
-    locusZh: 'S0 负责腿–躯干–臂冗余分配、通过躯干姿态扩展可达域，并在持续推拉/搬运中调节接触力。',
-    dataEn: 'Simulation RL with motion capture priors, domain randomization, and payload/force perturbations.',
-    dataZh: '以仿真强化学习为主，结合人类动捕先验、域随机化与外力负载扰动。',
-    pitfallEn: 'No task-level recovery: S0 can redistribute posture around a reference, but cannot pick a new object or approach once the reference is infeasible.',
-    pitfallZh: '缺乏任务级恢复：S0 只能在当前参考附近重分配姿态，一旦目标本身不可达无法自主换目标或重规划。',
-    papers: ['fu2023deepwholebody', 'ch3ref31', 'zou2026forpc', 'ch3ref34']
+    headingEn: 'A narrower S1 focused on local, high-rate visuo-motor and contact coordination',
+    headingZh: '收窄职责：聚焦连续机身运动下的高频局部视觉–运动与接触协调',
+    leadEn: 'With global stance selection delegated to S2 and balance enforcement delegated to S0, S1 should stop trying to absorb hardware dynamics and long-horizon planning simultaneously, and instead keep hand and body tightly synchronized under base motion, view shifts, and tactile/force feedback.',
+    leadZh: '将全局站位规划交给 S2、将平衡与动力学约束交给 S0 后，S1 不必再以单体模型硬扛全部职责，而是专精于在底盘持续移动、视角变化与遮挡条件下融合视觉、触觉与力反馈，完成高频局部手身协同。',
+    calloutLabelEn: 'Where monolithic end-to-end S1 falls short',
+    calloutLabelZh: '现有单体端到端 S1 的两端瓶颈',
+    calloutItems: [
+      {
+        titleEn: 'Downward embodiment coupling',
+        titleZh: '向下与硬件本体紧耦合',
+        bodyEn: 'Predicting hardware-specific base velocities, timing offsets, and joint targets locks platform dynamics into policy weights, blocking transfer of expensive whole-body teleoperation across morphologies.',
+        bodyZh: '直接输出特定机型的底盘速度、时序偏置与关节目标会把硬件动力学锁死在权重中，令昂贵的全身遥操作数据难以跨本体迁移。',
+        papers: ['fu2025mobilealoha', 'ch3ref04']
+      },
+      {
+        titleEn: 'Upward shortcut overfitting & brittle grounding',
+        titleZh: '向上过拟合捷径与语义退化',
+        bodyEn: 'Fine-tuning on narrow demos induces absolute-pose overfitting and erodes VLM semantic grounding unless carefully co-trained; S2 cannot rescue out-of-distribution S1 execution failures.',
+        bodyZh: '在窄分布示教上微调容易诱发绝对位姿过拟合与视觉捷径并侵蚀底层 VLM 语义落地；当 S1 在分布外执行失败时，S2 推理无法突破其物理上限。',
+        papers: ['pi2025pi05']
+      }
+    ],
+    points: [
+      {
+        tagEn: 'Core Mandate · High-rate visuo-motor & tactile/force coordination',
+        tagZh: '核心定位 · 高频视觉–运动与触觉/力反馈闭环',
+        bodyEn: 'Given a local subgoal from S2, S1 synchronizes hand and body motion through shifting viewpoints and occlusions (subsystem-aligned visual queries, multi-frame denoising), and fuses high-frequency tactile and force cues when vision hides slip or deformation.',
+        bodyZh: '在 S2 给出的局部子目标下，S1 借助子系统对齐视觉查询与多坐标系去噪应对视角漂移与遮挡，并在视觉被遮挡时直接融合高频触觉与力信号实时修正抓取与机身姿态。',
+        papers: ['chen2026mopa', 'sec4wang2026mof', 'sec4jang2026wtumi', 'new25arxiv261012558']
+      },
+      {
+        tagEn: 'Shift 1 · Decouple the S1–S0 action interface',
+        tagZh: '方向 1 · 解耦 S1–S0 动作接口',
+        bodyEn: 'Output intermediate motion targets—explicit task-space hand/gaze trajectories or sparse body poses and whole-body latent tokens decoded by a matched tracker—so one mature S0 serves many tasks while human-centered demonstrations transfer across platforms.',
+        bodyZh: '不再直接预测本体专属关节指令，而是输出任务空间手部/视线轨迹，或稀疏机身姿态与全身隐动作 token 交由匹配跟踪器解码，实现同一成熟 S0 跨任务复用与跨平台示教共享。',
+        papers: ['ha2025umionlegs', 'xu2026hommi', 'ch3v2ref170', 'ch3v2ref178', 'ch3v2ref171']
+      },
+      {
+        tagEn: 'Shift 2 · Make S1 steerable and correctable for S2',
+        tagZh: '方向 2 · 让 S1 对 S2 可引导、可打断、可纠错',
+        bodyEn: 'Move beyond vague text prompts and uninterruptible black-box skills: accept structured spatial goals from S2, support mid-skill interruption, and feed whole-body takeover corrections back into S1 to turn recovery into a learned local capability.',
+        bodyZh: '告别模糊文本提示与不可打断的黑盒技能：接收 S2 下发的结构化空间目标，支持技能中途打断与接管，并将全身人工纠错回流训练为本地恢复能力而非整任务重启。',
+        papers: ['ch3ref24']
+      },
+      {
+        tagEn: 'Shift 3 · Move beyond pure imitation with world models, RL, and scalable data',
+        tagZh: '方向 3 · 超越纯模仿：世界预测、RL 后训练与可扩展数据',
+        bodyEn: 'Overcome behavior-cloning compounding errors via world–action future prediction, RL post-training, and web co-training, while decoupled interfaces unlock egocentric human video, counterfactual augmentation, and contact-preserving simulation rollouts.',
+        bodyZh: '结合世界动作模型的未来状态预测、强化学习后训练与网络多模态联合训练突破离线模仿上限；解耦接口进一步释放第一人称人类视频、反事实视频增强与保接触仿真等无真机数据。',
+        papers: ['fan2026mobilewam', 'ch3ref21', 'sec4li2026omega0', 'ch3ref18', 'dyna2026dyna21', 'sec4wang2026prism', 'new25arxiv250926633', 'ch3v2ref198']
+      }
+    ]
   }
 ];
 
@@ -811,42 +877,50 @@ function renderScenarios() {
 function renderStacks() {
   const isZh = CURRENT_LANG === 'zh';
   const tabs = document.getElementById('stackTabs');
-  tabs.innerHTML = STACKS.map(st =>
-    `<button type="button" class="sel-btn ${st.id === state.activeStack ? 'active' : ''}" data-st="${st.id}">${esc(isZh ? st.tabZh : st.tabEn)}</button>`
+  tabs.innerHTML = BOUNDARY_TRENDS.map(tr =>
+    `<button type="button" class="sel-btn ${tr.id === state.activeStack ? 'active' : ''}" data-st="${tr.id}">${esc(isZh ? tr.tabZh : tr.tabEn)}</button>`
   ).join('');
   tabs.querySelectorAll('.sel-btn').forEach(b => b.addEventListener('click', () => {
     state.activeStack = b.dataset.st;
     renderStacks();
   }));
 
-  const cur = STACKS.find(s => s.id === state.activeStack) || STACKS[0];
+  const cur = BOUNDARY_TRENDS.find(t => t.id === state.activeStack) || BOUNDARY_TRENDS[0];
   const chain = cur.nodes.map((n, i) => {
     const cls = n === 'S2' ? 'n-s2' : n === 'S1' ? 'n-s1' : n === 'S0' ? 'n-s0' : 'n-ext';
-    const lbl = n === 'EXT' ? (isZh ? '外部目标' : 'External') : n;
+    const lbl = n === 'IFACE' ? (isZh ? '接口 / 代码' : 'Interface / Code') : n;
     return `<span class="chain-node ${cls}">${lbl}</span>${i < cur.nodes.length - 1 ? '<span class="chain-sep">→</span>' : ''}`;
   }).join('');
 
+  const callouts = cur.calloutItems.map(item => `
+    <div class="trend-subcard">
+      <div class="trend-subcard-title">${esc(isZh ? item.titleZh : item.titleEn)}</div>
+      <p>${esc(isZh ? item.bodyZh : item.bodyEn)}</p>
+      ${renderInlineRefs(item.papers)}
+    </div>
+  `).join('');
+
+  const points = cur.points.map(pt => `
+    <div class="stack-point">
+      <div class="stack-point-label">${esc(isZh ? pt.tagZh : pt.tagEn)}</div>
+      <p>${esc(isZh ? pt.bodyZh : pt.bodyEn)}</p>
+      ${renderInlineRefs(pt.papers)}
+    </div>
+  `).join('');
+
   document.getElementById('stackDetailPanel').innerHTML = `
-    <div class="stack-panel-grid">
+    <div class="stack-panel-grid trend-panel-grid">
       <div class="stack-visual-col">
         <div class="stack-chain">${chain}</div>
-        <h4 class="stack-heading">${esc(isZh ? cur.tabZh : cur.tabEn)}</h4>
+        <h4 class="stack-heading">${esc(isZh ? cur.headingZh : cur.headingEn)}</h4>
         <p class="stack-lead">${esc(isZh ? cur.leadZh : cur.leadEn)}</p>
-        ${renderInlineRefs(cur.papers)}
+        <div class="trend-callout-wrap">
+          <div class="stack-point-label">${esc(isZh ? cur.calloutLabelZh : cur.calloutLabelEn)}</div>
+          ${callouts}
+        </div>
       </div>
       <div class="stack-points">
-        <div class="stack-point">
-          <div class="stack-point-label">${isZh ? '协调权归属' : 'Coordination Locus'}</div>
-          <p>${esc(isZh ? cur.locusZh : cur.locusEn)}</p>
-        </div>
-        <div class="stack-point">
-          <div class="stack-point-label">${isZh ? '数据与监督形态' : 'Supervision & Data'}</div>
-          <p>${esc(isZh ? cur.dataZh : cur.dataEn)}</p>
-        </div>
-        <div class="stack-point">
-          <div class="stack-point-label">${isZh ? '典型失效边界' : 'Key Failure Mode'}</div>
-          <p>${esc(isZh ? cur.pitfallZh : cur.pitfallEn)}</p>
-        </div>
+        ${points}
       </div>
     </div>
   `;
@@ -903,13 +977,15 @@ function renderBenchmarksTable() {
       <td style="white-space:nowrap;">${b.citeId && PAPERS_BY_ID[b.citeId]
         ? `<button type="button" class="ref-link" onclick="openPaperModal('${b.citeId}')">${esc(b.name)}</button>`
         : `<strong>${esc(b.name)}</strong>`}</td>
+      <td class="td-c" style="font-family:var(--mono);font-size:12px;color:var(--muted);">${esc(b.tasks || '—')}</td>
+      <td class="td-c" style="font-family:var(--mono);font-size:12px;color:var(--muted);">${esc(b.scenes || '—')}</td>
       <td class="td-c">${covDot(b.completion)}</td>
       <td class="td-c">${covDot(b.efficiency)}</td>
       <td class="td-c">${covDot(b.safety)}</td>
       <td class="td-c">${covDot(b.planning)}</td>
       <td class="td-c">${covDot(b.policy)}</td>
       <td class="td-c">${covDot(b.control)}</td>
-      <td class="td-c">${covDot(b.coordination)}</td>
+      <td style="font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap;">${esc(b.metrics || '—')}</td>
     </tr>
   `).join('');
 }
@@ -1141,7 +1217,7 @@ function applyTheme(theme) {
 /* ---------- Bootstrapping ---------- */
 async function init() {
   try {
-    const [pRes, tRes] = await Promise.all([fetch('data/papers.json'), fetch('data/tables.json')]);
+    const [pRes, tRes] = await Promise.all([fetch('data/papers.json?v=20261202-1'), fetch('data/tables.json?v=20261202-1')]);
     const pData = await pRes.json();
     TABLES = await tRes.json();
     for (const paper of pData.papers) PAPERS_BY_ID[paper.id] = paper;

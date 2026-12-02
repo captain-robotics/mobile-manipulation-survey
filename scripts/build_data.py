@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OVERLEAF = ROOT / ".overleaf" / "latest_20261128"
+OVERLEAF = ROOT / ".overleaf" / "latest_20261201"
 FEISHU_JSON = ROOT / "docs" / "feishu_literature_2026-11-13.json"
 OUT_DIR = ROOT / "website" / "data"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -33,6 +33,7 @@ def clean_tex(s: str) -> str:
     s = re.sub(r'\$\\pi_0\$', 'π0', s)
     s = re.sub(r'\$\\pi\$', 'π', s)
     s = re.sub(r'\$\\omega\$-0', 'ω-0', s)
+    s = re.sub(r'\\omega-0', 'ω-0', s)
     s = re.sub(r'\$\\Psi_0\$', 'Ψ0', s)
     s = re.sub(r'\$\\lambda_0\$', 'λ0', s)
     s = re.sub(r'\$\\lambda\$', 'λ', s)
@@ -40,16 +41,31 @@ def clean_tex(s: str) -> str:
     s = re.sub(r'M\$\^3\$Bench', 'M³Bench', s)
     s = re.sub(r'M\$\^2\$Diffuser', 'M²Diffuser', s)
     s = re.sub(r'M\\textsuperscript\{3\}Bench', 'M³Bench', s)
+    s = re.sub(r'\$>\$', '>', s)
+    s = re.sub(r'\$\\approx\$', '≈', s)
     s = re.sub(r'\\approx\s*', '≈', s)
+    s = re.sub(r'\$a_t=s_t\$', 'a_t = s_t', s)
+    s = re.sub(r'\$D_\{\\rm nav\}\$', 'D_nav', s)
+    s = re.sub(r'\$T_\{\\rm sim\}\$', 'T_sim', s)
+    s = re.sub(r'\$R_\{\\rm ep\}\$', 'R_ep', s)
+    s = re.sub(r'\$\\mathrm\{SR\}_\{\\rm sub\}\$', 'SR_sub', s)
+    s = re.sub(r'\$D_\{\\rm pos\}\$', 'D_pos', s)
+    s = re.sub(r'\$D_\{\\rm ori\}\$', 'D_ori', s)
+    s = re.sub(r'\\ding\{51\}', '✓', s)
+    s = re.sub(r'\\ding\{55\}', '✗', s)
+    s = re.sub(r'\\,', ' ', s)
     s = re.sub(r'\\ensuremath\{([^}]+)\}', r'\1', s)
     # Remove citations before punctuation cleanup
     s = re.sub(r'\s*\\cite[a-z]*(?:\[[^\]]*\])*\{[^}]+\}', '', s)
     # Unwrap \url, \href, and nested formatting macros iteratively
     s = re.sub(r'\\url\{([^}]+)\}', r'\1', s)
+    s = re.sub(r'\\resizebox\{[^{}]*\}\{[^{}]*\}\{([^{}]*)\}', r'\1', s)
     for _ in range(4):
         s = re.sub(r'\\href\{[^{}]*\}\{([^{}]*)\}', r'\1', s)
         s = re.sub(r'\\(?:textbf|textit|emph|uline|texttt|mbox|keypoint|textsc|textrm|textsf)\{([^{}]*)\}', r'\1', s)
+    s = re.sub(r'\\(?:itshape|bfseries|raggedright)\b\s*', '', s)
     s = re.sub(r'\\&', '&', s)
+    s = re.sub(r'\\%', '%', s)
     s = re.sub(r'\\_', '_', s)
     s = re.sub(r'--', '–', s)
     s = re.sub(r'\\"([a-zA-Z])', r'\1', s)
@@ -131,6 +147,14 @@ def parse_bib(path: Path) -> dict:
 
 
 def extract_short_name(title: str, key: str) -> str:
+    key_overrides = {
+        "sec4wang2026prism": "PRISM",
+        "sec4li2026omega0": "ω-0",
+        "ch3v2ref181": "CMM",
+        "ch3ref13": "WB-VIMA",
+    }
+    if key in key_overrides:
+        return key_overrides[key]
     t = clean_tex(title)
     # Canonical casing map for acronyms that BibTeX title-casing lowercased
     canonical = {
@@ -432,6 +456,7 @@ def main():
     sec_files = [
         ("Sec2-background.tex", "§2 Background"),
         ("Sec3-system.tex", "§3 Coordination"),
+        ("Sec3-trends.tex", "§3 Coordination"),
         ("Sec4-data.tex", "§4–5 Repr. & Data"),
         ("Sec5-benchmark.tex", "§6 Benchmarks"),
         ("Sec6-industry.tex", "§7 Applications"),
@@ -714,27 +739,35 @@ def main():
     # ================================================================
     # 1. Datasets from Sec4-data.tex
     sec4 = (OVERLEAF / "Sections" / "Sec4-data.tex").read_text(encoding="utf-8")
-    m_ds = re.search(r'\\begin\{longtable\}.*?\\end\{longtable\}', sec4, re.S)
+    m_ds_tab = re.search(r'\\label\{tab:mm-datasets\}.*?\\begin\{tabular\}.*?\\midrule(.*?)\\bottomrule', sec4, re.S)
     datasets = []
-    if m_ds:
-        tbl = m_ds.group(0)
-        body = tbl.split("\\endlastfoot", 1)[1].split("\\end{longtable}", 1)[0]
+    if m_ds_tab:
+        body = m_ds_tab.group(1)
         cur_src = ""
         for raw_row in re.split(r'\\\\(?:\*?\[[^\]]*\])?', body):
             row = raw_row.strip()
-            if not row or row.startswith("\\midrule") or row.startswith("\\bottomrule"):
-                row = re.sub(r'^\\midrule\s*', '', row).strip()
-                if not row:
-                    continue
+            row = re.sub(r'^\\midrule\s*', '', row).strip()
+            if not row or row.startswith("\\bottomrule"):
+                continue
             cols = [c.strip() for c in row.split("&")]
             if len(cols) < 6:
                 continue
-            src_m = re.search(r'\\textbf\{([^}]+)\}', cols[0])
-            if src_m:
-                cur_src = clean_tex(src_m.group(1)).replace("- ", "").replace("Demon-stra-tions", "Demonstrations")
-                cur_src = re.sub(r'\\-', '', cur_src)
-                if "Demon" in cur_src:
-                    cur_src = "Sensorized Demonstrations"
+            if "\\multirow" in cols[0]:
+                # Extract clean source label from \multirow[t]{N}{=}{\raggedright\bfseries ...}
+                mw_m = re.search(r'\\multirow(?:\[[^\]]*\])?\{[^}]+\}\{[^}]+\}\{(.*)\}$', cols[0], re.S)
+                if mw_m:
+                    src_txt = clean_tex(mw_m.group(1)).replace(" · ", " ")
+                    src_txt = re.sub(r'\s+', ' ', src_txt).strip()
+                    if "human" in src_txt.lower():
+                        cur_src = "Human Videos"
+                    elif "sensor" in src_txt.lower():
+                        cur_src = "Sensorized Demonstrations"
+                    elif "teleop" in src_txt.lower():
+                        cur_src = "Robot Teleoperation"
+                    elif "sim" in src_txt.lower():
+                        cur_src = "Simulation Data"
+                    else:
+                        cur_src = src_txt
             col1_pre = cols[1].replace("\\allowbreak{}", "").replace("\\allowbreak", "")
             url_m = re.search(r'\\href\{([^{}]*)\}\{([^{}]*)\}', col1_pre)
             ds_url = url_m.group(1) if url_m else ""
@@ -765,7 +798,7 @@ def main():
                 continue
             row = line.split("\\\\")[0]
             cols = [c.strip() for c in row.split("&")]
-            if len(cols) < 9:
+            if len(cols) < 11:
                 continue
             em = re.search(r'\\textbf\{([^}]+)\}', cols[0])
             if em:
@@ -777,13 +810,15 @@ def main():
                 "embodiment": cur_emb,
                 "name": bname,
                 "citeId": cite_id,
-                "completion": sym_map.get(cols[2], "none"),
-                "efficiency": sym_map.get(cols[3], "none"),
-                "safety": sym_map.get(cols[4], "none"),
-                "planning": sym_map.get(cols[5], "none"),
-                "policy": sym_map.get(cols[6], "none"),
-                "control": sym_map.get(cols[7], "none"),
-                "coordination": sym_map.get(cols[8], "none"),
+                "tasks": clean_tex(cols[2]) or "—",
+                "scenes": clean_tex(cols[3]) or "—",
+                "completion": sym_map.get(cols[4], "none"),
+                "efficiency": sym_map.get(cols[5], "none"),
+                "safety": sym_map.get(cols[6], "none"),
+                "planning": sym_map.get(cols[7], "none"),
+                "policy": sym_map.get(cols[8], "none"),
+                "control": sym_map.get(cols[9], "none"),
+                "metrics": clean_tex(cols[10]),
             })
 
     # 3. Industry demonstrations from Sec6-industry.tex

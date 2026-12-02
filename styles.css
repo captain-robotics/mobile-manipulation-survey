@@ -402,11 +402,11 @@ html[data-theme="dark"] .cover-blueprint-bg {
 }
 
 .cover-display-main {
-  font-family: var(--font);
+  font-family: var(--serif);
   font-size: clamp(38px, 5vw, 62px);
-  font-weight: 800;
+  font-weight: 500;
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -415,13 +415,14 @@ html[data-theme="dark"] .cover-blueprint-bg {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(23px, 2.7vw, 35px);
+  font-size: clamp(20px, 2.2vw, 28px);
   line-height: 1.24;
   letter-spacing: -0.012em;
   color: var(--s1);
   text-wrap: balance;
 }
 html[lang="zh-CN"] .cover-display-main {
+  font-family: var(--font);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.02em;
@@ -979,6 +980,43 @@ html[data-theme="dark"] .clean-figure-frame {
   line-height: 1.68;
   color: var(--ink-body);
 }
+.stack-point .inline-refs {
+  margin-top: 8px;
+}
+
+.trend-panel-grid {
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 32px;
+}
+.trend-callout-wrap {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.trend-subcard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.trend-subcard-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.trend-subcard p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--muted);
+}
+.trend-subcard .inline-refs {
+  margin-top: 7px;
+}
 
 /* 3-Column Hairline Strip (Takeaways / Shifts) */
 .hairline-3col {
@@ -1519,7 +1557,7 @@ html[data-theme="dark"] .clean-figure-frame {
   .wrap { padding: 0 24px; }
   .reading-layout { grid-template-columns: 1fr; gap: 0; }
   .toc-aside { display: none; }
-  .stack-panel-grid { grid-template-columns: 1fr; gap: 22px; }
+  .stack-panel-grid, .trend-panel-grid { grid-template-columns: 1fr; gap: 22px; }
   .hairline-4col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dual-fig { grid-template-columns: 1fr; }
 }

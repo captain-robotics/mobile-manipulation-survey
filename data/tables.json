@@ -4,208 +4,208 @@
       "source": "Human Videos",
       "name": "EPIC-KITCHENS-100",
       "url": "https://epic-kitchens.github.io/2026",
-      "embodiment": "Egocentric",
-      "tasks": "Kitchen activities",
-      "signals": "RGB, audio · Manual verb–noun segments",
-      "scale": "100 h"
+      "embodiment": "ego",
+      "tasks": "Kitchen",
+      "signals": "RGB, audio, manual verb–noun labels",
+      "scale": "100 h · EK-100"
     },
     {
       "source": "Human Videos",
       "name": "Ego4D",
       "url": "https://ego4d-data.org/docs/",
-      "embodiment": "Primarily egocentric",
-      "tasks": "Daily activities",
-      "signals": "Video, narrations · Hand–object and state-change labels",
-      "scale": ">3,600 h total · 243 h (v2 hand–object annotations)"
+      "embodiment": "mostly ego",
+      "tasks": "Daily living",
+      "signals": "Video, narration, hand–object labels",
+      "scale": ">3,600 h total · 243 h hand–object (v2)"
     },
     {
       "source": "Human Videos",
       "name": "Charades",
       "url": "https://ai2-public-datasets.s3-us-west-2.amazonaws.com/charades/Charades_v1_480.zip",
-      "embodiment": "Exocentric",
-      "tasks": "Household activities",
-      "signals": "RGB · Manual action intervals and captions",
-      "scale": "9,848 videos (original)"
+      "embodiment": "exo",
+      "tasks": "Household",
+      "signals": "RGB, manual segments/captions",
+      "scale": "9,848 videos · original release"
     },
     {
       "source": "Human Videos",
       "name": "Assembly101",
       "url": "https://assembly-101.github.io/",
-      "embodiment": "Synchronized ego/exo",
-      "tasks": "Toy assembly/disassembly",
-      "signals": "Multiview video, 3D hand tracks · Manual coarse/fine action segments",
+      "embodiment": "ego+exo",
+      "tasks": "Toy assembly",
+      "signals": "Video, 3D hand tracks, manual segments",
       "scale": "4,321 videos"
     },
     {
       "source": "Human Videos",
       "name": "Ego-Exo4D v2",
       "url": "https://docs.ego-exo4d-data.org/",
-      "embodiment": "Synchronized ego/exo",
-      "tasks": "Cooking, repair, sports",
-      "signals": "Video, IMU · Action descriptions, pose labels",
-      "scale": "5,035 takes · 1,286.30 camera-hours (221.26 egocentric)"
+      "embodiment": "ego+exo",
+      "tasks": "Skilled tasks",
+      "signals": "Video, IMU, pose, action text",
+      "scale": "5,035 takes · v2, 1,286.30 cam-h (221.26 ego)"
     },
     {
       "source": "Human Videos",
       "name": "H2O",
       "url": "https://h2odataset.ethz.ch/",
-      "embodiment": "Synchronized ego/exo",
-      "tasks": "Bimanual manipulation",
-      "signals": "RGB-D · 3D hand poses, 6-DoF object poses, action labels",
-      "scale": "571,645 frames (5 views)"
+      "embodiment": "ego+exo",
+      "tasks": "Bimanual",
+      "signals": "RGB-D, hand/object pose, action labels",
+      "scale": "571,645 frames · 5 views"
     },
     {
       "source": "Human Videos",
       "name": "HOI4D",
       "url": "https://hoi4d.github.io/",
-      "embodiment": "Egocentric",
-      "tasks": "Object manipulation",
-      "signals": "RGB-D · Hand/object poses, action segments, masks",
-      "scale": "4,000 sequences (2.4M frames)"
+      "embodiment": "ego",
+      "tasks": "Object use",
+      "signals": "RGB-D, pose, masks, segments",
+      "scale": "4,000 sequences · 2.4M frames"
     },
     {
       "source": "Human Videos",
       "name": "HOT3D",
       "url": "https://facebookresearch.github.io/hot3d/",
-      "embodiment": "Multicamera egocentric",
-      "tasks": "Rigid-object handling",
-      "signals": "Multiview images · Motion-capture poses, hand/object meshes",
-      "scale": "833 min (full recordings)"
+      "embodiment": "ego (multicam)",
+      "tasks": "Object handling",
+      "signals": "Video, mocap pose, meshes",
+      "scale": "833 min · full recordings"
     },
     {
       "source": "Sensorized Demonstrations",
       "name": "UMI",
       "url": "https://umi-data.github.io/",
-      "embodiment": "Handheld gripper",
+      "embodiment": "Gripper",
       "tasks": "Cup arrangement",
-      "signals": "Wrist RGB · Estimated 6-DoF pose, gripper aperture",
-      "scale": "1,447 demos (Zarr train, 30 settings)"
+      "signals": "Wrist RGB, aperture, est. pose",
+      "scale": "1,447 demos · Zarr train, 30 settings"
     },
     {
       "source": "Sensorized Demonstrations",
       "name": "Nymeria",
       "url": "https://huggingface.co/datasets/projectaria/Nymeria",
-      "embodiment": "Inertial suit, head/wrist wearables",
-      "tasks": "Locomotion, daily activities",
-      "signals": "Ego video, body motion capture · Head/wrist tracks, motion descriptions",
-      "scale": ">300 h (1,200 sequences)"
+      "embodiment": "IMU suit + cams",
+      "tasks": "Daily living",
+      "signals": "Ego video, body mocap, head/wrist tracks, text",
+      "scale": ">300 h · 1,200 sequences"
     },
     {
       "source": "Sensorized Demonstrations",
       "name": "TouchScale",
       "url": "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale",
-      "embodiment": "Head/wrist cameras, tactile gloves",
-      "tasks": "Tool use, cooking, packing",
-      "signals": "RGB-D, wrist video, bimanual tactile maps · Task instructions",
-      "scale": "15,324 demos (100 h, public subset)"
+      "embodiment": "Gloves + cams",
+      "tasks": "Tool use, packing",
+      "signals": "RGB-D, wrist video, tactile, lang.",
+      "scale": "15,324 demos · public subset, 100 h"
     },
     {
       "source": "Robot Teleoperation",
       "name": "Mobile ALOHA",
       "url": "https://www.tensorflow.org/datasets/catalog/aloha_mobile",
-      "embodiment": "Wheeled bimanual",
-      "tasks": "Household manipulation",
-      "signals": "RGB, measured arm/gripper state · Wheel-derived base velocity · Arm/gripper position targets",
-      "scale": "276 trajectories (TFDS aloha_mobile v0.1.0, train)"
+      "embodiment": "W2",
+      "tasks": "Household",
+      "signals": "RGB, arm/grip M+C, wheel odom., Base ✗",
+      "scale": "276 trajectories · TFDS v0.1.0, train"
     },
     {
       "source": "Robot Teleoperation",
       "name": "Galaxea Open-World",
       "url": "https://huggingface.co/datasets/OpenGalaxea/Galaxea-Open-World-Dataset",
-      "embodiment": "R1-Lite, wheeled bimanual",
+      "embodiment": "W2 (R1-Lite)",
       "tasks": "Home, retail, office",
-      "signals": "RGB · Base velocity, arm joints (measured and commanded) · Manual bilingual subtask labels",
-      "scale": ">500 h (R1-Lite)"
+      "signals": "RGB, arm/base M+C, manual subtasks, Base ✓",
+      "scale": ">500 h · R1-Lite"
     },
     {
       "source": "Robot Teleoperation",
       "name": "RoboMIND 2.0",
       "url": "https://modelscope.cn/datasets/X-Humanoid/RoboMIND2.0/",
-      "embodiment": "Tian Yi, AgileX, ARX (wheeled bimanual)",
-      "tasks": "Shelf retrieval/placement",
-      "signals": "Onboard images, arm trajectories · Task instructions",
-      "scale": "19,947 successful-demo directories (3 Mobile repositories)"
+      "embodiment": "W2 (Tian Yi, AgileX, ARX)",
+      "tasks": "Shelf pick/place",
+      "signals": "Images, arm traj., lang., Base?",
+      "scale": "19,947 demo folders · 3 Mobile repos., successes"
     },
     {
       "source": "Robot Teleoperation",
       "name": "AgiBotWorld-Beta",
       "url": "https://huggingface.co/datasets/BAAI-DataCube/AgiBotWorld-Beta_G1_task_446_Transport_the_workbench_with_another_robot",
-      "embodiment": "AgiBot G1, wheeled bimanual",
-      "tasks": "Cooperative transport",
-      "signals": "Images, measured base/arm/gripper state · Base velocity commands, arm/gripper targets",
-      "scale": "72 trajectories (DataCube, task 446)"
+      "embodiment": "W2 (AgiBot G1)",
+      "tasks": "Co-transport",
+      "signals": "Images, base/arm/grip M+C, Base ✓",
+      "scale": "72 trajectories · DataCube, task 446"
     },
     {
       "source": "Robot Teleoperation",
       "name": "MM-30",
       "url": "https://huggingface.co/datasets/Kivy/MM-30",
-      "embodiment": "Wheeled bimanual, dual PIPER",
-      "tasks": "Transfer, opening, sorting",
-      "signals": "RGB, measured base/lift/arm/gripper state · Action = same-frame state",
-      "scale": "2,443 demos (train, 68 tasks)"
+      "embodiment": "W2 (PIPER)",
+      "tasks": "Transfer, sorting",
+      "signals": "RGB, proprio., a_t = s_t, Base ✗",
+      "scale": "2,443 demos · train, 68 tasks"
     },
     {
       "source": "Robot Teleoperation",
       "name": "Unitree G1 WBT-SMPL",
       "url": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_SMPL_Brainco_Supermarket_Shelf_Organizing",
-      "embodiment": "Unitree G1 biped, BrainCo hands",
-      "tasks": "Shelf organization",
-      "signals": "Video, root/joint state · Human pose targets, hand commands",
-      "scale": "207 trajectories (shelf subset)"
+      "embodiment": "G1 biped, BrainCo",
+      "tasks": "Shelf organizing",
+      "signals": "Video, root/joint M, pose targets, hand C",
+      "scale": "207 trajectories · shelf subset"
     },
     {
       "source": "Robot Teleoperation",
       "name": "Humanoid Everyday",
       "url": "https://huggingface.co/datasets/USC-PSI-Lab/humanoid-everyday/tree/main/meta",
-      "embodiment": "Unitree G1 (bipedal)",
-      "tasks": "Carrying, table transfers",
-      "signals": "RGB-D, odometry, body/hand joints · Robot actions, instructions",
-      "scale": "879 trajectories (Locomanip, 47 tasks)"
+      "embodiment": "G1 biped",
+      "tasks": "Carry, transfer",
+      "signals": "RGB-D, odom., proprio., act., lang.",
+      "scale": "879 trajectories · Locomanip, 47 tasks"
     },
     {
       "source": "Robot Teleoperation",
       "name": "OpenHLM",
       "url": "https://huggingface.co/datasets/OpenHLM/OpenHLM-data/tree/main/g1_HLM-12_full_teleop",
-      "embodiment": "Unitree G1 (bipedal)",
-      "tasks": "Approach, manipulation, return",
-      "signals": "Video, measured whole-body state · Whole-body commands, instructions",
-      "scale": "480 demos (HLM-12 Full Teleop, 12 tasks)"
+      "embodiment": "G1 biped",
+      "tasks": "Approach, handle, return",
+      "signals": "Video, whole-body M+C, lang.",
+      "scale": "480 demos · HLM-12 Full Teleop"
     },
     {
       "source": "Robot Teleoperation",
       "name": "HIW-500",
       "url": "https://huggingface.co/datasets/BitRobot/HIW-500-LeRobot",
-      "embodiment": "Unitree G1 (bipedal)",
-      "tasks": "Household manipulation",
-      "signals": "Video, measured joints · Whole-body references, hand targets, language labels",
-      "scale": "23,743 demos (LeRobot, 11 tasks, incl. stationary episodes)"
+      "embodiment": "G1 biped",
+      "tasks": "Household",
+      "signals": "Video, joint M, body/hand targets, lang.",
+      "scale": "23,743 demos · LeRobot, 11 tasks, incl. stationary"
     },
     {
       "source": "Simulation Data",
       "name": "BiGym 2.0",
       "url": "https://huggingface.co/datasets/SWIRL-Lab/bigym-g1-native60",
-      "embodiment": "Simulated G1 biped",
-      "tasks": "Reaching, dishwasher tasks",
-      "signals": "Images, simulated positions/velocities · VR teleoperation commands, instructions",
-      "scale": "60 demos/task (G1 native60, 20 tasks)"
+      "embodiment": "G1 biped",
+      "tasks": "Reach, dishwasher",
+      "signals": "Images, sim. state, VR cmd.",
+      "scale": "60 demos/task · G1 native60, 20 tasks"
     },
     {
       "source": "Simulation Data",
       "name": "MolmoBot-Data",
       "url": "https://huggingface.co/datasets/allenai/molmobot-data",
-      "embodiment": "Simulated robots, incl. RBY1",
-      "tasks": "Pick-and-place, door opening",
-      "signals": "RGB, simulated state · Planner actions, computed visibility labels",
-      "scale": "≈1.7M expert trajectories (incl. fixed-base)"
+      "embodiment": "Mixed (incl. RBY1)",
+      "tasks": "Pick/place, doors",
+      "signals": "RGB, sim. state, planner act., visibility",
+      "scale": "≈1.7M trajectories · expert, incl. fixed-base"
     },
     {
       "source": "Simulation Data",
       "name": "BEHAVIOR 2026",
       "url": "https://huggingface.co/datasets/behavior-1k/2026-challenge-demos",
-      "embodiment": "Simulated R1Pro, wheeled bimanual",
-      "tasks": "Long-horizon household tasks",
-      "signals": "RGB-D, simulated state · Teleoperation commands, skill/subtask labels",
-      "scale": "20,000 demos (challenge release, 100 tasks)"
+      "embodiment": "W2 (R1Pro)",
+      "tasks": "Household",
+      "signals": "RGB-D, sim. state, teleop. cmd., skill labels",
+      "scale": "20,000 demos · 2026 challenge, 100 tasks"
     }
   ],
   "benchmarks": [
@@ -213,181 +213,211 @@
       "embodiment": "Wheeled",
       "name": "BEHAVIOR-1K",
       "citeId": "sec4li2023behavior1k",
+      "tasks": "1,000",
+      "scenes": "50",
       "completion": "full",
       "efficiency": "full",
       "safety": "none",
       "planning": "none",
       "policy": "part",
       "control": "none",
-      "coordination": "part"
+      "metrics": "SR, D_nav, T_sim"
     },
     {
       "embodiment": "Wheeled",
       "name": "OVMM",
       "citeId": "yenamandra2023homerobot",
+      "tasks": "1",
+      "scenes": "60",
       "completion": "full",
       "efficiency": "part",
       "safety": "part",
       "planning": "part",
       "policy": "part",
       "control": "none",
-      "coordination": "part"
+      "metrics": "SR, pSR"
     },
     {
       "embodiment": "Wheeled",
       "name": "ManiSkill-HAB",
       "citeId": "sec5shukla2025maniskillhab",
+      "tasks": "3",
+      "scenes": "84",
       "completion": "full",
       "efficiency": "part",
       "safety": "full",
       "planning": "none",
       "policy": "part",
       "control": "full",
-      "coordination": "part"
+      "metrics": "SoR, SaeR, FR"
     },
     {
       "embodiment": "Wheeled",
       "name": "M³Bench",
       "citeId": "sec5zhang2025m3bench",
+      "tasks": "30,000",
+      "scenes": "119",
       "completion": "part",
       "efficiency": "part",
       "safety": "full",
       "planning": "part",
       "policy": "full",
       "control": "part",
-      "coordination": "full"
+      "metrics": "Succ, J.Vio, E.Coll"
     },
     {
       "embodiment": "Wheeled",
       "name": "RoboCasa365",
       "citeId": "sec5nasiriany2026robocasa365",
+      "tasks": "365",
+      "scenes": "2,500",
       "completion": "full",
       "efficiency": "none",
       "safety": "none",
       "planning": "none",
       "policy": "part",
       "control": "none",
-      "coordination": "part"
+      "metrics": "SR"
     },
     {
       "embodiment": "Wheeled",
       "name": "MobileManiBench",
       "citeId": "sec5wang2026mobilemanibench",
+      "tasks": "—",
+      "scenes": "100",
       "completion": "full",
       "efficiency": "none",
       "safety": "none",
       "planning": "part",
       "policy": "full",
       "control": "part",
-      "coordination": "part"
+      "metrics": "SR"
     },
     {
       "embodiment": "Wheeled",
       "name": "EBench",
       "citeId": "sec5gao2026ebench",
+      "tasks": "26",
+      "scenes": "26",
       "completion": "full",
       "efficiency": "none",
       "safety": "none",
       "planning": "part",
       "policy": "full",
       "control": "part",
-      "coordination": "part"
+      "metrics": "SR, Score"
     },
     {
       "embodiment": "Wheeled",
       "name": "ManipArena",
       "citeId": "sec5sun2026maniparena",
+      "tasks": "5",
+      "scenes": "1",
       "completion": "full",
       "efficiency": "none",
       "safety": "part",
       "planning": "part",
       "policy": "part",
       "control": "part",
-      "coordination": "part"
+      "metrics": "SR, Score"
     },
     {
       "embodiment": "Bipedal",
       "name": "HumanoidBench*",
       "citeId": "sec5sferrazza2024humanoidbench",
+      "tasks": "—",
+      "scenes": "—",
       "completion": "full",
       "efficiency": "none",
       "safety": "part",
       "planning": "part",
       "policy": "part",
       "control": "part",
-      "coordination": "full"
+      "metrics": "R_ep"
     },
     {
       "embodiment": "Bipedal",
       "name": "BiGym 2.0",
       "citeId": "sec5zhang2026bigym2",
+      "tasks": "20",
+      "scenes": "4",
       "completion": "full",
       "efficiency": "none",
       "safety": "part",
       "planning": "none",
       "policy": "full",
       "control": "part",
-      "coordination": "full"
+      "metrics": "SR"
     },
     {
       "embodiment": "Bipedal",
       "name": "HumanoidArena",
       "citeId": "sec5wang2026humanoidarena",
+      "tasks": "7",
+      "scenes": "—",
       "completion": "full",
       "efficiency": "none",
       "safety": "part",
       "planning": "part",
       "policy": "full",
       "control": "full",
-      "coordination": "full"
+      "metrics": "SR, AFR"
     },
     {
       "embodiment": "Bipedal",
       "name": "SIMPLE",
       "citeId": "sec5wei2026simple",
+      "tasks": "60",
+      "scenes": "50",
       "completion": "full",
       "efficiency": "none",
       "safety": "part",
       "planning": "part",
       "policy": "full",
       "control": "part",
-      "coordination": "full"
+      "metrics": "SR"
     },
     {
       "embodiment": "Quadrupedal",
       "name": "LAMBDA",
       "citeId": "sec5jaafar2024lambda",
+      "tasks": "571",
+      "scenes": "8",
       "completion": "full",
       "efficiency": "none",
       "safety": "none",
       "planning": "part",
       "policy": "part",
       "control": "none",
-      "coordination": "part"
+      "metrics": "SR_sub"
     },
     {
       "embodiment": "Quadrupedal",
       "name": "MoDeSuite",
       "citeId": "sec5zhang2026modesuite",
+      "tasks": "8",
+      "scenes": "—",
       "completion": "full",
       "efficiency": "none",
       "safety": "none",
       "planning": "none",
       "policy": "full",
       "control": "part",
-      "coordination": "full"
+      "metrics": "SR, Steps"
     },
     {
       "embodiment": "Quadrupedal",
       "name": "ODYSSEY",
       "citeId": "sec5wang2026odyssey",
+      "tasks": "12",
+      "scenes": "10",
       "completion": "full",
       "efficiency": "part",
       "safety": "part",
       "planning": "full",
       "policy": "part",
       "control": "part",
-      "coordination": "full"
+      "metrics": "SR, D_pos, D_ori"
     }
   ],
   "industry": [

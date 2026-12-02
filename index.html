@@ -105,8 +105,8 @@
           <span class="plate-tag">FIG. 01 — OVERVIEW</span>
           <span class="plate-hint" data-i18n="plateHint">Click figure to inspect full resolution</span>
         </div>
-        <div class="plate-stage" data-lightbox="assets/figs/Intro.webp?v=20261201" data-caption="Figure 1: Overview of mobility–manipulation coordination across functional system layers (S2/S1/S0), representations and data alignment, evaluation suites, applications, and open frontiers.">
-          <img src="assets/figs/Intro.webp?v=20261201" alt="Overview of mobility-manipulation coordination across system architectures, representations, evaluation, applications, and open challenges" loading="eager" />
+        <div class="plate-stage" data-lightbox="assets/figs/Intro.webp?v=20261202" data-caption="Figure 1: Overview of mobility–manipulation coordination across system architectures, data and representations, evaluation, applications, and open challenges.">
+          <img src="assets/figs/Intro.webp?v=20261202" alt="Overview of mobility-manipulation coordination across system architectures, representations, evaluation, applications, and open challenges" loading="eager" />
         </div>
       </figure>
     </div>
@@ -123,7 +123,7 @@
           <li><a href="#framework" data-i18n="tocFramework">System Framework</a></li>
           <li><a href="#framework-timeline" class="toc-sub" data-i18n="tocTimeline">Evolution Timeline</a></li>
           <li><a href="#framework-mechanisms" class="toc-sub" data-i18n="s2Mechanisms">Coordination Mechanisms</a></li>
-          <li><a href="#framework-stacks" class="toc-sub" data-i18n="tocStacks">Architectural Trade-offs</a></li>
+          <li><a href="#framework-stacks" class="toc-sub" data-i18n="tocStacks">Redrawing Boundaries</a></li>
           <li><a href="#representations" data-i18n="tocRepr">Representations &amp; Data</a></li>
           <li><a href="#datasets" class="toc-sub" data-i18n="tocDatasets">Public Datasets</a></li>
           <li><a href="#evaluation" data-i18n="tocEval">Benchmarks &amp; Progress</a></li>
@@ -229,8 +229,8 @@
 
           <div class="hairline-3col">
             <div class="h-col">
-              <h4 data-i18n="q1Head">1. Where does coordination occur?</h4>
-              <p data-i18n="q1Body">Distinguishing task planning (S2), action generation (S1), and feedback control (S0)—and how four system stacks allocate decision authority.</p>
+              <h4 data-i18n="q1Head">1. How is coordination achieved?</h4>
+              <p data-i18n="q1Body">Distinguishing task planning (S2), action generation (S1), and feedback control (S0)—and how layer boundaries shift under the two-sided squeeze on S1.</p>
             </div>
             <div class="h-col">
               <h4 data-i18n="q2Head">2. How do frames &amp; data support it?</h4>
@@ -252,8 +252,8 @@
           </p>
 
           <figure class="clean-figure">
-            <div class="clean-figure-frame" data-lightbox="assets/figs/timeline.webp?v=20261201" data-caption="Figure 2: Chronological map of representative mobile manipulation methods grouped by primary coordination layer (S2 Task Planning, S1 Action Generation, S0 Feedback Control).">
-              <img src="assets/figs/timeline.webp?v=20261201" alt="Timeline of representative mobile manipulation methods by S2, S1, and S0" loading="lazy" />
+            <div class="clean-figure-frame" data-lightbox="assets/figs/timeline.webp?v=20261202" data-caption="Figure 2: Chronological map of representative mobile manipulation methods grouped by primary coordination layer (S2 Task Planning, S1 Action Generation, S0 Feedback Control).">
+              <img src="assets/figs/timeline.webp?v=20261202" alt="Timeline of representative mobile manipulation methods by S2, S1, and S0" loading="lazy" />
             </div>
             <figcaption>
               <strong data-i18n="fig2Lbl">Fig. 2.</strong>
@@ -272,22 +272,22 @@
           </div>
 
           <figure class="clean-figure" id="coordination-mechanisms">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/coordination-mechanisms.webp" aria-labelledby="coordination-mechanisms-caption">
-              <img src="assets/figs/coordination-mechanisms.webp" alt="Coordination mechanisms at S2, S1 and S0" loading="lazy" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/coordination-mechanisms.webp?v=20261202" aria-labelledby="coordination-mechanisms-caption">
+              <img src="assets/figs/coordination-mechanisms.webp?v=20261202" alt="Coordination mechanisms at S2, S1 and S0" loading="lazy" />
             </button>
             <figcaption id="coordination-mechanisms-caption"><strong data-i18n="fig3Lbl">Fig. 3.</strong> <span data-i18n="fig3Cap">Three rows pair each coordination decision with methods that implement it. S2 can send a subtask to S1 or an action directly to S0. S1 can send S0 a motion reference.</span></figcaption>
           </figure>
 
-          <h3 id="framework-stacks" data-i18n="s2StacksTitle">How Layers Share Coordination</h3>
+          <h3 id="framework-stacks" data-i18n="s2StacksTitle">Redrawing the Boundaries of Coordination: Emerging Trends across S2, S1, and S0</h3>
           <p class="prose" data-i18n="s2StacksLead">
-            When a handle is out of reach, S2 can choose another stance. S1 can adjust the hand path as the view changes, while S0 can shift the load across the body to keep contact stable. The four configurations below assign these decisions to different layers.
+            In contemporary systems, the boundaries among S2, S1, and S0 are no longer static. Agentic VLMs (S2) push high-level reasoning downward into execution, while whole-body trackers and compliant controllers (S0) expand upward—squeezing the learned policy layer (S1) from both ends. Explore the two central questions framing this shift below.
           </p>
 
-          <figure class="clean-figure" id="coordination-tradeoffs-convergence">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/coordination-tradeoffs-convergence.webp" aria-labelledby="coordination-tradeoffs-convergence-caption">
-              <img src="assets/figs/coordination-tradeoffs-convergence.webp" alt="Layer trade-offs, closed-loop supervision and reusable controllers" loading="lazy" />
+          <figure class="clean-figure" id="boundary-squeeze">
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/fig_33_boundary_squeeze.webp?v=20261202" aria-labelledby="boundary-squeeze-caption">
+              <img src="assets/figs/fig_33_boundary_squeeze.webp?v=20261202" alt="The two-sided squeeze on S1 between agentic S2 and whole-body S0" loading="lazy" />
             </button>
-            <figcaption id="coordination-tradeoffs-convergence-caption"><strong data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">Left: what each layer can observe and control. Right: S2 checks progress and replans when a target is unreachable. A generalist S1 supplies motion or interaction targets to a robot-specific S0 controller that can serve several tasks.</span></figcaption>
+            <figcaption id="boundary-squeeze-caption"><strong data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">The two-sided squeeze on S1. When a task can pause, S2 can drive S0 through an action interface or a code interpreter (left). S2 decision latency, fixed interfaces, and limited scene perception at S0 leave fast visual and contact coordination to S1 (center). The three directions for S1 are a decoupled S1–S0 interface, steerable and correctable skills, and training beyond imitation (right).</span></figcaption>
           </figure>
 
           <div class="pill-selector" id="stackTabs" role="tablist"></div>
@@ -428,6 +428,9 @@
               <tbody id="datasetsTbody"></tbody>
             </table>
           </div>
+          <p class="table-note" data-i18n-html="datasetsNote">
+            <strong>Legend:</strong> <em>ego+exo</em> = synchronized egocentric and external views; W2 = wheeled dual-arm robot; M = measured state; C = control command; Base ✓/✗/? = separate base-velocity command present/absent/unverified; cam-h sums hours across cameras.
+          </p>
         </section>
 
         <!-- ===== §4 BENCHMARKS & REAL-WORLD PROGRESS ===== -->
@@ -458,24 +461,33 @@
                   <tr>
                     <th data-i18n="thEmb">Embodiment</th>
                     <th data-i18n="thBench">Benchmark</th>
+                    <th class="td-c" data-i18n="thBenchTasks">Tasks</th>
+                    <th class="td-c" data-i18n="thBenchScenes">Scenes</th>
                     <th class="td-c" data-i18n="thComp">Completion</th>
                     <th class="td-c" data-i18n="thEff">Efficiency</th>
                     <th class="td-c" data-i18n="thSafe">Safety</th>
                     <th class="td-c">S2</th>
                     <th class="td-c">S1</th>
                     <th class="td-c">S0</th>
-                    <th class="td-c" data-i18n="thCoord">L–M Coord.</th>
+                    <th data-i18n="thMetrics">Metrics</th>
                   </tr>
                 </thead>
                 <tbody id="benchmarksTbody"></tbody>
               </table>
             </div>
             <p class="table-note" data-i18n-html="benchNote">
-              <strong>Observation:</strong> Almost every benchmark reports binary task completion, yet few quantify efficiency, safety, or <em>cross-layer target feasibility</em>—the fraction of high-level commands that downstream control can physically realize.
+              <strong>Observation:</strong> Almost every benchmark reports binary task completion, yet few quantify efficiency, safety, or <em>cross-layer target feasibility</em>—the fraction of high-level commands that downstream control can physically realize. *Only mobile-manipulation-relevant tasks of HumanoidBench are considered; ManipArena is restricted to its mobile manipulation subset.
             </p>
           </div>
 
           <div class="tab-panel" id="panel-industry">
+            <figure class="clean-figure" id="application-domains" style="margin-top:8px;">
+              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/application.webp?v=20261202" aria-labelledby="application-domains-caption">
+                <img src="assets/figs/application.webp?v=20261202" alt="Representative mobile manipulation demonstrations across everyday services, dynamic and open scenes, and professional work" loading="lazy" />
+              </button>
+              <figcaption id="application-domains-caption"><strong data-i18n="fig11Lbl">Fig. 11.</strong> <span data-i18n="fig11Cap">Representative mobile manipulation demonstrations across Everyday Services, Professional Work, and Dynamic &amp; Open Scenes.</span></figcaption>
+            </figure>
+
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <div class="pill-selector left" id="indSectorPills" style="margin:6px 0;"></div>
               <div class="pill-selector left" id="indEvidencePills" style="margin:6px 0;"></div>

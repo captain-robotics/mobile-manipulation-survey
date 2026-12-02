@@ -10,17 +10,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261202-morphi" />
+  <link rel="stylesheet" href="styles.css?v=20261202-greeting" />
 </head>
 <body>
 
   <!-- ===================== MINIMAL MASTHEAD ===================== -->
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a href="#top" class="brand">
-        <img class="brand-icon" src="assets/morphi-logo.webp" width="34" height="25" alt="" />
-        <span data-i18n="brandTitle">Mobile Manipulation Survey</span>
-      </a>
+      <div class="brand">
+        <button type="button" id="greetMorphi" title="Double-click to greet Morphi">
+          <img class="brand-icon" src="assets/morphi-logo.webp" width="34" height="25" alt="" draggable="false" />
+        </button>
+        <a href="#top" data-i18n="brandTitle">Mobile Manipulation Survey</a>
+      </div>
 
       <div class="masthead-right">
 
@@ -42,11 +44,11 @@
       </div>
     </div>
   </header>
+  <div class="morphi-peek" aria-hidden="true" hidden></div>
 
   <!-- ===================== ORIGINAL ARCHITECTURAL MONOGRAPH COVER ===================== -->
   <section class="monograph-cover" id="top">
     <div class="cover-blueprint-bg" aria-hidden="true"></div>
-    <div class="morphi-peek" aria-hidden="true"></div>
     <div class="wrap cover-inner">
       <!-- Precision Dossier Header Strip -->
       <div class="cover-dossier-bar">
@@ -600,6 +602,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261201-5"></script>
+  <script src="app.js?v=20261202-greeting"></script>
 </body>
 </html>

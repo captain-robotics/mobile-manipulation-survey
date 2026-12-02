@@ -173,6 +173,18 @@ img {
   flex: none;
   object-fit: contain;
 }
+.brand a { color: inherit; }
+#greetMorphi {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
 
 .masthead-right {
   display: flex;
@@ -297,9 +309,10 @@ html[data-theme="dark"] .cover-blueprint-bg {
 
 /* Twelve poses share a wheelbase anchor, so the head leads the entrance. */
 .morphi-peek {
-  --peek-cycle: 10s;
-  position: absolute;
-  top: 100px;
+  --peek-duration: 6s;
+  position: fixed;
+  z-index: 20;
+  top: calc(var(--nav-h) + 100px);
   left: 0;
   width: clamp(94px, 8.5vw, 124px);
   aspect-ratio: 7 / 12;
@@ -314,27 +327,34 @@ html[data-theme="dark"] .cover-blueprint-bg {
   background: url("assets/morphi-peek.webp") 100% center / 1200% 100% no-repeat;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .morphi-peek {
-    animation: morphi-lean var(--peek-cycle) cubic-bezier(.42, 0, .22, 1) infinite;
+  .morphi-peek:not([hidden]) {
+    animation: morphi-lean var(--peek-duration) cubic-bezier(.42, 0, .22, 1) both;
   }
-  .morphi-peek::before {
-    animation: morphi-greeting var(--peek-cycle) steps(11, end) infinite;
+  .morphi-peek:not([hidden])::before {
+    animation: morphi-greeting var(--peek-duration) steps(11, end) both;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .morphi-peek:not([hidden]) { animation: morphi-still 2s step-end both; }
+}
+@keyframes morphi-still {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 @keyframes morphi-lean {
-  0%, 67%, 100% { transform: translate(-150%, 7px) rotate(4deg); }
-  12%, 16% { transform: translate(-101%, 3px) rotate(19deg); }
-  25%, 43% { transform: translate(-59%, -2px) rotate(36deg); }
-  48%, 53% { transform: translate(-76%, 0) rotate(34deg); }
+  0%, 100% { transform: translate(-150%, 7px) rotate(4deg); }
+  18%, 24% { transform: translate(-101%, 3px) rotate(19deg); }
+  38%, 64% { transform: translate(-59%, -2px) rotate(36deg); }
+  72%, 80% { transform: translate(-76%, 0) rotate(34deg); }
 }
 @keyframes morphi-greeting {
-  0%, 18% { background-position-x: 0%; }
-  28%, 43% { background-position-x: 100%; }
-  53%, 100% { background-position-x: 0%; }
+  0%, 27% { background-position-x: 0%; }
+  42%, 64% { background-position-x: 100%; }
+  80%, 100% { background-position-x: 0%; }
 }
 
 @media (max-width: 720px) {
-  .morphi-peek { top: 53px; width: clamp(40px, 12vw, 64px); }
+  .morphi-peek { top: calc(var(--nav-h) + 53px); width: clamp(40px, 12vw, 64px); }
   .cover-header .cover-display { padding-inline: 38px; }
 }
 

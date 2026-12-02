@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
 """
 Build structured JSON datasets for the Mobile Manipulation Survey project homepage
-from the Overleaf LaTeX/BibTeX source and the Feishu literature snapshot.
+from an exported Overleaf LaTeX/BibTeX project. An optional Feishu snapshot
+supplies editorial annotations; without one, previously published notes are kept.
 
 Outputs:
-  website/data/papers.json  - All 250 cited works with taxonomy, sections, metadata & BibTeX
-  website/data/tables.json  - Datasets, benchmarks, and industry applications from the paper
+  data/papers.json  - Cited works with taxonomy, sections, metadata & BibTeX
+  data/tables.json  - Datasets, benchmarks, and industry applications from the paper
 """
 
+import argparse
 import json
-import os
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-OVERLEAF = ROOT / ".overleaf" / "latest_20261201"
-FEISHU_JSON = ROOT / "docs" / "feishu_literature_2026-11-13.json"
-OUT_DIR = ROOT / "website" / "data"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+SITE_DATA = Path(__file__).resolve().parents[1] / "data"
 
 
 def clean_tex(s: str) -> str:
@@ -27,6 +24,8 @@ def clean_tex(s: str) -> str:
     s = s.replace("\\-", "")
     s = s.replace("\\ ", " ")
     s = s.replace("~", " ")
+    s = re.sub(r'^\s*\\item\b\s*', '', s)
+    s = s.replace(r'$\rightarrow$', '→')
     # math replacements common in paper
     s = re.sub(r'\$\\pi_\{0\.5\}\$', 'π0.5', s)
     s = re.sub(r'\$\\pi_\{0\.7\}\$', 'π0.7', s)
@@ -63,7 +62,7 @@ def clean_tex(s: str) -> str:
     for _ in range(4):
         s = re.sub(r'\\href\{[^{}]*\}\{([^{}]*)\}', r'\1', s)
         s = re.sub(r'\\(?:textbf|textit|emph|uline|texttt|mbox|keypoint|textsc|textrm|textsf)\{([^{}]*)\}', r'\1', s)
-    s = re.sub(r'\\(?:itshape|bfseries|raggedright)\b\s*', '', s)
+    s = re.sub(r'\\(?:itshape|bfseries|raggedright|centering)\b\s*', '', s)
     s = re.sub(r'\\&', '&', s)
     s = re.sub(r'\\%', '%', s)
     s = re.sub(r'\\_', '_', s)
@@ -393,10 +392,10 @@ def norm_match(s: str) -> str:
     return re.sub(r'[^a-z0-9]+', '', s.lower())
 
 
-def load_feishu_map() -> tuple[list[dict], dict, dict]:
-    if not FEISHU_JSON.exists():
+def load_feishu_map(path: Path | None) -> tuple[list[dict], dict, dict]:
+    if path is None:
         return [], {}, {}
-    raw = json.load(open(FEISHU_JSON, encoding="utf-8"))
+    raw = json.loads(path.read_text(encoding="utf-8"))
     fields = raw["fields"]
     rows = []
     by_title = {}
@@ -445,15 +444,19 @@ def infer_embodiments(text: str, feishu_rec: dict | None) -> list[str]:
     return sorted(embs)
 
 
-def main():
+def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Path):
     bib = {}
-    bib.update(parse_bib(OVERLEAF / "ref.bib"))
-    bib.update(parse_bib(OVERLEAF / "Sections" / "chapter3_refs.bib"))
+    bib.update(parse_bib(overleaf / "ref.bib"))
+    bib.update(parse_bib(overleaf / "Sections" / "chapter3_refs.bib"))
 
-    feishu_rows, feishu_by_title, feishu_by_arxiv = load_feishu_map()
+    _, feishu_by_title, feishu_by_arxiv = load_feishu_map(feishu)
+    previous = {}
+    if previous_papers.is_file():
+        previous = {p["id"]: p for p in json.loads(previous_papers.read_text(encoding="utf-8"))["papers"]}
 
     # Scan sections to map citations to exact survey sections, subsections, and local sentence context
     sec_files = [
+        ("Sec1-introduction.tex", "§1 Introduction"),
         ("Sec2-background.tex", "§2 Background"),
         ("Sec3-system.tex", "§3 Coordination"),
         ("Sec3-trends.tex", "§3 Coordination"),
@@ -461,14 +464,15 @@ def main():
         ("Sec5-benchmark.tex", "§6 Benchmarks"),
         ("Sec6-industry.tex", "§7 Applications"),
         ("Sec7-disscusion.tex", "§8 Frontiers"),
+        ("Sec8-conclusion.tex", "§9 Conclusion"),
     ]
 
     cite_meta = {}  # key -> {sections: set, subsections: set, layers: set, snippet: str}
 
     for fname, default_sec in sec_files:
-        path = OVERLEAF / "Sections" / fname
+        path = overleaf / "Sections" / fname
         txt = path.read_text(encoding="utf-8")
-        lines = [l for l in txt.splitlines() if not l.lstrip().startswith("%")]
+        lines = [re.split(r'(?<!\\)%', line, maxsplit=1)[0] for line in txt.splitlines()]
         cur_sec = default_sec
         cur_sub = ""
         for line in lines:
@@ -676,10 +680,22 @@ def main():
                 methods = frec["method"][:4]
             if frec.get("核心痛点"):
                 pain_points = frec["核心痛点"][:2]
+        elif key in previous:
+            prior = previous[key]
+            note_zh = prior.get("summaryZh", "")
+            paradigm_zh = prior.get("paradigmZh", "")
+            methods = prior.get("methods", [])
+            pain_points = prior.get("painPoints", [])
+            url = url or prior.get("url", "")
+            if note_zh or paradigm_zh or methods or pain_points:
+                matched_feishu += 1
+                layers.update(set(prior.get("layers", [])) & {"S0", "S1", "S2"})
 
         embodiments = infer_embodiments(
             f"{title} {short} {snippet_en} {note_zh}", frec
         )
+        if not frec and key in previous and (note_zh or paradigm_zh or methods or pain_points):
+            embodiments = previous[key].get("embodiments", embodiments)
 
         papers.append(
             {
@@ -729,16 +745,11 @@ def main():
         },
         "papers": papers,
     }
-    (OUT_DIR / "papers.json").write_text(
-        json.dumps(out_papers, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    print(f"Wrote {len(papers)} papers (Feishu-enriched: {matched_feishu}) to website/data/papers.json")
-
     # ================================================================
     # Parse Tables: Datasets (Sec4), Benchmarks (Sec5), Industry (Sec6)
     # ================================================================
     # 1. Datasets from Sec4-data.tex
-    sec4 = (OVERLEAF / "Sections" / "Sec4-data.tex").read_text(encoding="utf-8")
+    sec4 = (overleaf / "Sections" / "Sec4-data.tex").read_text(encoding="utf-8")
     m_ds_tab = re.search(r'\\label\{tab:mm-datasets\}.*?\\begin\{tabular\}.*?\\midrule(.*?)\\bottomrule', sec4, re.S)
     datasets = []
     if m_ds_tab:
@@ -749,7 +760,7 @@ def main():
             row = re.sub(r'^\\midrule\s*', '', row).strip()
             if not row or row.startswith("\\bottomrule"):
                 continue
-            cols = [c.strip() for c in row.split("&")]
+            cols = [c.strip() for c in re.split(r'(?<!\\)&', row)]
             if len(cols) < 6:
                 continue
             if "\\multirow" in cols[0]:
@@ -783,7 +794,7 @@ def main():
             })
 
     # 2. Benchmarks from Sec5-benchmark.tex
-    sec5 = (OVERLEAF / "Sections" / "Sec5-benchmark.tex").read_text(encoding="utf-8")
+    sec5 = (overleaf / "Sections" / "Sec5-benchmark.tex").read_text(encoding="utf-8")
     m_bm = re.search(r'\\begin\{tabularx\}.*?\\end\{tabularx\}', sec5, re.S)
     benchmarks = []
     sym_map = {"\\covfull": "full", "\\covpart": "part", "\\covnone": "none"}
@@ -797,7 +808,7 @@ def main():
             if "\\\\" not in line:
                 continue
             row = line.split("\\\\")[0]
-            cols = [c.strip() for c in row.split("&")]
+            cols = [c.strip() for c in re.split(r'(?<!\\)&', row)]
             if len(cols) < 11:
                 continue
             em = re.search(r'\\textbf\{([^}]+)\}', cols[0])
@@ -822,49 +833,59 @@ def main():
             })
 
     # 3. Industry demonstrations from Sec6-industry.tex
-    sec6 = (OVERLEAF / "Sections" / "Sec6-industry.tex").read_text(encoding="utf-8")
+    sec6 = (overleaf / "Sections" / "Sec6-industry.tex").read_text(encoding="utf-8")
     m_ind = re.search(r'\\begin\{tabularx\}.*?\\end\{tabularx\}', sec6, re.S)
     industry = []
     if m_ind:
-        body = m_ind.group(0)
+        body = m_ind.group(0).split(r'\midrule', 1)[1]
+        body = re.sub(r'(?<!\\)%[^\n]*', '', body)
         cur_sector = ""
         cur_app = ""
-        for line in body.splitlines():
-            line = line.strip()
-            if "\\rowcolor" in line:
-                sm = re.search(r'\\textbf\{\\textit\{([^}]+)\}\}', line)
-                if sm:
-                    cur_sector = clean_tex(sm.group(1))
+        for raw_row in body.split(r'\\'):
+            row = re.sub(r'\\(?:midrule|cmidrule\([^)]*\)\{[^}]+\})\s*', '', raw_row).strip()
+            heading = re.search(r'\\textbf\{\\textit\{([^}]+)\}\}', row)
+            if heading:
+                cur_sector = clean_tex(heading.group(1))
                 continue
-            am = re.search(r'\\multirow\{[^}]+\}\{[^}]+\}\{\\centering\s*([^}]+)\}', line)
-            if am:
-                cur_app = clean_tex(am.group(1))
+            cols = [c.strip() for c in re.split(r'(?<!\\)&', row)]
+            if len(cols) != 5:
                 continue
-            if line.startswith("&") and "\\\\" in line:
-                row = line.split("\\\\")[0]
-                cols = [c.strip() for c in row.split("&")]
-                if len(cols) >= 5:
-                    cite_m = re.search(r'\\cite\{([^}]+)\}', cols[1])
-                    industry.append({
-                        "sector": cur_sector,
-                        "application": cur_app,
-                        "system": clean_tex(cols[1]),
-                        "citeId": cite_m.group(1).strip() if cite_m else "",
-                        "embodiment": clean_tex(cols[2]),
-                        "task": clean_tex(cols[3]),
-                        "evidence": clean_tex(cols[4]),
-                    })
+            if cols[0]:
+                application = re.sub(r'^\\multirow\{[^}]+\}\{[^}]+\}', '', cols[0])
+                cur_app = clean_tex(application)
+            cite_m = re.search(r'\\cite\{([^}]+)\}', cols[1])
+            industry.append({
+                "sector": cur_sector,
+                "application": cur_app,
+                "system": clean_tex(cols[1]),
+                "citeId": cite_m.group(1).split(",")[0].strip() if cite_m else "",
+                "embodiment": clean_tex(cols[2]),
+                "task": clean_tex(cols[3]),
+                "evidence": clean_tex(cols[4]),
+            })
 
     out_tables = {
         "datasets": datasets,
         "benchmarks": benchmarks,
         "industry": industry,
     }
-    (OUT_DIR / "tables.json").write_text(
-        json.dumps(out_tables, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    if not papers or any(not rows for rows in out_tables.values()):
+        counts = {name: len(rows) for name, rows in out_tables.items()}
+        raise ValueError(f"Incomplete Overleaf data: {len(papers)} papers, {counts}")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, payload in (("papers", out_papers), ("tables", out_tables)):
+        (out_dir / f"{name}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+    print(f"Wrote {len(papers)} papers (Feishu-enriched: {matched_feishu})")
     print(f"Wrote tables.json: {len(datasets)} datasets, {len(benchmarks)} benchmarks, {len(industry)} industry systems")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("overleaf", type=Path, help="Directory containing the extracted Overleaf source")
+    parser.add_argument("--output", type=Path, default=SITE_DATA)
+    parser.add_argument("--feishu", type=Path)
+    parser.add_argument("--previous-papers", type=Path, default=SITE_DATA / "papers.json")
+    args = parser.parse_args()
+    main(args.overleaf, args.output, args.feishu, args.previous_papers)

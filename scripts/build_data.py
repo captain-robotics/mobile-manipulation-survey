@@ -9,6 +9,8 @@ Outputs:
   data/tables.json  - Datasets, benchmarks, and industry applications from the paper
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re
@@ -26,6 +28,9 @@ def clean_tex(s: str) -> str:
     s = s.replace("~", " ")
     s = re.sub(r'^\s*\\item\b\s*', '', s)
     s = s.replace(r'$\rightarrow$', '→')
+    s = re.sub(r'\$\\pi_(?:1|\{1\})\$', 'π1', s)
+    s = re.sub(r'\$\\tau_(?:0|\{0\})\$', 'τ0', s)
+    s = s.replace('$^3$', '³').replace('$k$', 'k')
     # math replacements common in paper
     s = re.sub(r'\$\\pi_\{0\.5\}\$', 'π0.5', s)
     s = re.sub(r'\$\\pi_\{0\.7\}\$', 'π0.7', s)
@@ -77,6 +82,7 @@ def clean_tex(s: str) -> str:
         s = re.sub(r'\{([^{}]+)\}', r'\1', s)
     s = re.sub(r'\\newline', ' · ', s)
     s = re.sub(r'\\(?:textbf|textit|emph|uline|texttt|mbox|url)\b', '', s)
+    s = s.replace(r'\omega-0', 'ω-0')
     s = re.sub(r'\s+([.,;:!?])', r'\1', s)
     s = re.sub(r'\s+', ' ', s).strip()
     return s
@@ -84,6 +90,8 @@ def clean_tex(s: str) -> str:
 
 def parse_bib(path: Path) -> dict:
     txt = path.read_text(encoding="utf-8")
+    txt = re.sub(r"(?m)^[ \t]*%.*$", "", txt)
+    txt = re.sub(r'\[(https?://[^\]]+)\]\(\1\)', r'\1', txt)
     entries = {}
     parts = re.split(r'\n(?=@[a-zA-Z]+\s*\{)', '\n' + txt)
     for part in parts:
@@ -147,6 +155,9 @@ def parse_bib(path: Path) -> dict:
 
 def extract_short_name(title: str, key: str) -> str:
     key_overrides = {
+        "ichter2023saycan": "SayCan", "tang2026pear": "PEAR",
+        "sec4jauhri2024actpermoma": "ActPerMoMa", "sec4wang2026mof": "MoF",
+        "sec5zhang2025m3bench": "M³Bench", "m4m": "M4M",
         "sec4wang2026prism": "PRISM",
         "sec4li2026omega0": "ω-0",
         "ch3v2ref181": "CMM",
@@ -444,35 +455,126 @@ def infer_embodiments(text: str, feishu_rec: dict | None) -> list[str]:
     return sorted(embs)
 
 
+def read_tex(root: Path, path: Path) -> str:
+    """Expand active inputs so citations in subchapters and tables are included."""
+    text = re.sub(r'(?<!\\)%[^\n]*', '', path.read_text(encoding="utf-8"))
+    text = re.sub(r'\\begin\{comment\}.*?\\end\{comment\}', '', text, flags=re.S)
+
+    def expand(match):
+        target = (root / match[1]).with_suffix(".tex").resolve()
+        if not target.is_relative_to(root.resolve()):
+            raise ValueError("Input outside the exported project")
+        return read_tex(root, target)
+
+    text = re.sub(r'\\input\{([^}]+)\}', expand, text)
+    return re.sub(r'\\cite\{[^}]+\}', lambda m: m[0].replace('\n', ' '), text)
+
+
+DATA_COLUMNS = {
+    "Human Videos": "view cameras depth gaze annotation hand videos clips hours",
+    "Sensorized Demonstrations": "hands cameras depth sensors body contact sequences hours",
+    "Robot Teleoperation": "arms cameras depth action episodes hours",
+    "Simulation Data": "tasks observations generation labels trajectories hours",
+}
+METRICS = ("completion", "efficiency", "safety", "accuracy", "robustness")
+
+
+def cell(raw):
+    replacements = {
+        r"$\sim$": "∼", r"$\times$": "✗", r"$\checkmark$": "✓",
+        r"$^{\dagger}$": "†", r"$^{\ddagger}$": "‡", r"\benchNR": "—",
+        "$^{*}$": "*", "$^{m}$": "ᵐ", "$^{f}$": "ᶠ", "$^{3}$": "³",
+        "$^{a}$": "ᵃ", "$^{b}$": "ᵇ", "$^{c}$": "ᶜ", "$^{d}$": "ᵈ",
+    }
+    for old, new in replacements.items():
+        raw = raw.replace(old, new)
+    raw = re.sub(r'\\benchCat\{([^}]+)\}', r'\1ᶠ', raw)
+    raw = re.sub(r'\$([<>]\s*[\d,.]+)\$', r'\1', raw)
+    text = clean_tex(raw)
+    return "—" if text in ("-", "–", "") else text
+
+
+def cited_name(raw):
+    cite = re.search(r'\\cite\{([^}]+)\}', raw)
+    if not cite:
+        raise ValueError(f"Missing citation in {raw}")
+    return {"name": cell(raw), "citeId": cite[1].split(",")[0].strip()}
+
+
+def dataset_tables(root: Path, section: str):
+    rows = []
+    paths = re.findall(r'\\input\{(Sections/table41[a-d]-approved\.tex)\}', section)
+    if len(paths) != len(DATA_COLUMNS):
+        raise ValueError("Expected four dataset tables")
+    for path, (source, fields) in zip(sorted(paths), DATA_COLUMNS.items()):
+        group = ""
+        columns = fields.split()
+        for line in read_tex(root, root / path).splitlines():
+            heading = re.match(r'\\(?:mmComparisonGroup\{8\}|mmSimSection|multicolumn\{10\}\{@\{\}l\}\{\\textbf)\{([^}]+)\}', line.strip())
+            if heading and not heading[1].startswith("Table"):
+                group = cell(heading[1])
+            if not re.search(r'&\s*\d{4}\s*&', line):
+                continue
+            name, year, *values = re.split(r'(?<!\\)&', line.split(r'\\')[0])
+            if len(columns) != len(values):
+                raise ValueError(f"Unexpected dataset columns in {line}")
+            rows.append({
+                "source": source, "group": group, **cited_name(name), "year": cell(year),
+                "fields": dict(zip(columns, map(cell, values))),
+            })
+        if not rows or rows[-1]["source"] != source:
+            raise ValueError(f"No rows in {path}")
+    return rows
+
+
+def coverage_table(text: str):
+    rows = []
+    table = text.split(r'\label{tab:benchmark-evaluation-coverage}', 1)[1]
+    body = table.split(r'\midrule', 1)[1].split(r'\bottomrule', 1)[0]
+    group = ""
+    for raw in body.split(r'\\'):
+        if not raw.strip():
+            continue
+        heading, name, year, setting, tasks, scenes, *metrics = re.split(r'(?<!\\)&', raw)
+        match = re.search(r'\\textbf\{([^}]+)\}', heading)
+        if match:
+            group = match[1]
+        if not group or len(metrics) != len(METRICS):
+            raise ValueError(f"Unexpected benchmark row in {raw}")
+        symbols = {r'\covfull': 'full', r'\covnone': 'none'}
+        rows.append({
+            "embodiment": group, **cited_name(name), "year": cell(year),
+            "setting": cell(setting), "tasks": cell(tasks), "scenes": cell(scenes),
+            **dict(zip(METRICS, (symbols[m.strip()] for m in metrics))),
+        })
+    return rows
+
+
 def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Path):
-    bib = {}
-    bib.update(parse_bib(overleaf / "ref.bib"))
-    bib.update(parse_bib(overleaf / "Sections" / "chapter3_refs.bib"))
+    bib = parse_bib(overleaf / "ref_unified.bib")
 
     _, feishu_by_title, feishu_by_arxiv = load_feishu_map(feishu)
     previous = {}
     if previous_papers.is_file():
         previous = {p["id"]: p for p in json.loads(previous_papers.read_text(encoding="utf-8"))["papers"]}
 
-    # Scan sections to map citations to exact survey sections, subsections, and local sentence context
+    # Scan sections to map citations to exact survey sections, subsections, and functional layers
     sec_files = [
         ("Sec1-introduction.tex", "§1 Introduction"),
         ("Sec2-background.tex", "§2 Background"),
         ("Sec3-system.tex", "§3 Coordination"),
-        ("Sec3-trends.tex", "§3 Coordination"),
-        ("Sec4-data.tex", "§4–5 Repr. & Data"),
+        ("Sec4-data.tex", "§4 Data"),
         ("Sec5-benchmark.tex", "§6 Benchmarks"),
         ("Sec6-industry.tex", "§7 Applications"),
         ("Sec7-disscusion.tex", "§8 Frontiers"),
         ("Sec8-conclusion.tex", "§9 Conclusion"),
     ]
 
-    cite_meta = {}  # key -> {sections: set, subsections: set, layers: set, snippet: str}
+    cite_meta = {}  # key -> {sections: set, subsections: set, layers: set}
 
     for fname, default_sec in sec_files:
         path = overleaf / "Sections" / fname
-        txt = path.read_text(encoding="utf-8")
-        lines = [re.split(r'(?<!\\)%', line, maxsplit=1)[0] for line in txt.splitlines()]
+        lines = read_tex(overleaf, path).splitlines()
         cur_sec = default_sec
         cur_sub = ""
         for line in lines:
@@ -480,9 +582,9 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
             if ms:
                 st = clean_tex(ms.group(1))
                 if "Representation" in st:
-                    cur_sec = "§4 Representations"
+                    cur_sec = "§5 Representations"
                 elif "Data" in st:
-                    cur_sec = "§5 Data"
+                    cur_sec = "§4 Data"
                 elif "Mechanisms" in st:
                     cur_sec = "§3 Coordination"
                 elif "Background" in st:
@@ -504,8 +606,6 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
             if not cites_in_line:
                 continue
 
-            # Split line into sentences to grab a crisp English context snippet
-            clean_line = clean_tex(line)
             for cm in cites_in_line:
                 for k in cm.split(","):
                     k = k.strip()
@@ -517,7 +617,6 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
                             "sections": set(),
                             "subsections": set(),
                             "layers": set(),
-                            "snippets": [],
                         },
                     )
                     info["sections"].add(cur_sec)
@@ -525,42 +624,20 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
                         info["subsections"].add(cur_sub)
                     # Determine layer tags directly from Sec3 subsections and timeline
                     sub_low = (cur_sub + " " + cur_para).lower()
-                    if "system 2" in sub_low or "task planning" in sub_low:
-                        info["layers"].add("S2")
-                    elif "system 1" in sub_low or "action generation" in sub_low:
-                        info["layers"].add("S1")
-                    elif "system 0" in sub_low or "feedback control" in sub_low:
-                        info["layers"].add("S0")
-                    elif "s2 + s1 + s0" in sub_low:
-                        info["layers"].update(["S2", "S1", "S0"])
-                    elif "s2 + s0" in sub_low:
-                        info["layers"].update(["S2", "S0"])
-                    elif "s1 + s0" in sub_low:
-                        info["layers"].update(["S1", "S0"])
-                    elif "externally supplied" in sub_low:
-                        info["layers"].add("S0")
+                    for layer in ("Planning", "Acting", "Controlling"):
+                        if "coordination in " + layer.lower() in sub_low:
+                            info["layers"].add(layer)
 
-                    if cur_sec == "§4 Representations":
+                    if cur_sec == "§5 Representations":
                         info["layers"].add("Representation")
-                    elif cur_sec == "§5 Data":
+                    elif cur_sec == "§4 Data":
                         info["layers"].add("Data")
                     elif cur_sec == "§6 Benchmarks":
                         info["layers"].add("Benchmark")
                     elif cur_sec == "§7 Applications":
                         info["layers"].add("Application")
 
-                    # Save the exact sentence containing this citation key
-                    if not line.lstrip().startswith("&") and "\\multirow" not in line and len(clean_line) > 35:
-                        # Split original raw line by sentence boundary to locate the exact sentence citing key k
-                        raw_sents = re.split(r'(?<=[.!?])\s+(?=[A-Z\\$])', line)
-                        matched_sent = ""
-                        for rs in raw_sents:
-                            if re.search(r'\\cite[a-z]*(?:\[[^\]]*\])*\{[^}]*\b' + re.escape(k) + r'\b', rs):
-                                matched_sent = clean_tex(rs)
-                                break
-                        info["snippets"].append(matched_sent or clean_line)
-
-    # Also enforce timeline.png core S2 / S1 / S0 milestones so beginners find every timeline landmark immediately
+    # Retain tags for milestones discussed outside the three PAC subsections.
     timeline_layers = {
         # S2
         "arplace": "S2", "stulp2012arplace": "S2", "kaelbling2013integrated": "S2",
@@ -588,9 +665,10 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
     papers = []
     matched_feishu = 0
 
+    unresolved = cite_meta.keys() - bib.keys()
+    if unresolved:
+        raise ValueError(f"Missing bibliography entries: {sorted(unresolved)}")
     for key, info in sorted(cite_meta.items()):
-        if key not in bib:
-            continue
         e = bib[key]
         title = clean_tex(e.get("title", key))
         short = extract_short_name(title, key)
@@ -650,23 +728,11 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
                 if s in ("S0", "S1", "S2"):
                     layers.add(s)
 
-        # Build concise takeaway (English snippet + optional Chinese note)
-        snippet_en = ""
-        if info["snippets"]:
-            # Pick sentence that mentions short name or first clean sentence
-            cand_text = info["snippets"][0]
-            sents = re.split(r'(?<=[.!?])\s+', cand_text)
-            for sent in sents:
-                if short.split()[0].lower() in sent.lower() and 40 <= len(sent) <= 280:
-                    snippet_en = sent
-                    break
-            if not snippet_en:
-                for sent in sents:
-                    if 40 <= len(sent) <= 260:
-                        snippet_en = sent
-                        break
-            if not snippet_en:
-                snippet_en = cand_text[:240] + ("…" if len(cand_text) > 240 else "")
+        # Publish bibliographic metadata and reviewed notes only. Draft sentences
+        # can contain editorial remarks and markup from the working manuscript.
+        snippet_en = previous.get(key, {}).get("summaryEn", "")
+        if re.search(r'\\|\bS[012]\b|\bSystem [012]\b|\[.*?\]| & ', snippet_en):
+            snippet_en = ""
 
         note_zh = ""
         paradigm_zh = ""
@@ -689,8 +755,10 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
             url = url or prior.get("url", "")
             if note_zh or paradigm_zh or methods or pain_points:
                 matched_feishu += 1
-                layers.update(set(prior.get("layers", [])) & {"S0", "S1", "S2"})
+                layers.update(set(prior.get("layers", [])) & {"S0", "S1", "S2", "Planning", "Acting", "Controlling"})
 
+        pac = {"S2": "Planning", "S1": "Acting", "S0": "Controlling"}
+        layers = {pac.get(layer, layer) for layer in layers}
         embodiments = infer_embodiments(
             f"{title} {short} {snippet_en} {note_zh}", frec
         )
@@ -750,87 +818,8 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
     # ================================================================
     # 1. Datasets from Sec4-data.tex
     sec4 = (overleaf / "Sections" / "Sec4-data.tex").read_text(encoding="utf-8")
-    m_ds_tab = re.search(r'\\label\{tab:mm-datasets\}.*?\\begin\{tabular\}.*?\\midrule(.*?)\\bottomrule', sec4, re.S)
-    datasets = []
-    if m_ds_tab:
-        body = m_ds_tab.group(1)
-        cur_src = ""
-        for raw_row in re.split(r'\\\\(?:\*?\[[^\]]*\])?', body):
-            row = raw_row.strip()
-            row = re.sub(r'^\\midrule\s*', '', row).strip()
-            if not row or row.startswith("\\bottomrule"):
-                continue
-            cols = [c.strip() for c in re.split(r'(?<!\\)&', row)]
-            if len(cols) < 6:
-                continue
-            if "\\multirow" in cols[0]:
-                # Extract clean source label from \multirow[t]{N}{=}{\raggedright\bfseries ...}
-                mw_m = re.search(r'\\multirow(?:\[[^\]]*\])?\{[^}]+\}\{[^}]+\}\{(.*)\}$', cols[0], re.S)
-                if mw_m:
-                    src_txt = clean_tex(mw_m.group(1)).replace(" · ", " ")
-                    src_txt = re.sub(r'\s+', ' ', src_txt).strip()
-                    if "human" in src_txt.lower():
-                        cur_src = "Human Videos"
-                    elif "sensor" in src_txt.lower():
-                        cur_src = "Sensorized Demonstrations"
-                    elif "teleop" in src_txt.lower():
-                        cur_src = "Robot Teleoperation"
-                    elif "sim" in src_txt.lower():
-                        cur_src = "Simulation Data"
-                    else:
-                        cur_src = src_txt
-            col1_pre = cols[1].replace("\\allowbreak{}", "").replace("\\allowbreak", "")
-            url_m = re.search(r'\\href\{([^{}]*)\}\{([^{}]*)\}', col1_pre)
-            ds_url = url_m.group(1) if url_m else ""
-            ds_name = clean_tex(url_m.group(2)) if url_m else clean_tex(col1_pre)
-            datasets.append({
-                "source": cur_src,
-                "name": ds_name,
-                "url": ds_url,
-                "embodiment": clean_tex(cols[2]),
-                "tasks": clean_tex(cols[3]),
-                "signals": clean_tex(cols[4]),
-                "scale": clean_tex(cols[5]),
-            })
-
-    # 2. Benchmarks from Sec5-benchmark.tex
-    sec5 = (overleaf / "Sections" / "Sec5-benchmark.tex").read_text(encoding="utf-8")
-    m_bm = re.search(r'\\begin\{tabularx\}.*?\\end\{tabularx\}', sec5, re.S)
-    benchmarks = []
-    sym_map = {"\\covfull": "full", "\\covpart": "part", "\\covnone": "none"}
-    if m_bm:
-        body = m_bm.group(0)
-        cur_emb = ""
-        for line in body.splitlines():
-            line = line.strip()
-            if not line or line.startswith(("\\toprule", "\\midrule", "\\bottomrule", "\\cmidrule", "\\multirow{2}", "& &")):
-                continue
-            if "\\\\" not in line:
-                continue
-            row = line.split("\\\\")[0]
-            cols = [c.strip() for c in re.split(r'(?<!\\)&', row)]
-            if len(cols) < 11:
-                continue
-            em = re.search(r'\\textbf\{([^}]+)\}', cols[0])
-            if em:
-                cur_emb = clean_tex(em.group(1))
-            cite_m = re.search(r'\\cite\{([^}]+)\}', cols[1])
-            cite_id = cite_m.group(1).strip() if cite_m else ""
-            bname = clean_tex(cols[1]).replace("$^\\ast$", "*").replace("* ", "*")
-            benchmarks.append({
-                "embodiment": cur_emb,
-                "name": bname,
-                "citeId": cite_id,
-                "tasks": clean_tex(cols[2]) or "—",
-                "scenes": clean_tex(cols[3]) or "—",
-                "completion": sym_map.get(cols[4], "none"),
-                "efficiency": sym_map.get(cols[5], "none"),
-                "safety": sym_map.get(cols[6], "none"),
-                "planning": sym_map.get(cols[7], "none"),
-                "policy": sym_map.get(cols[8], "none"),
-                "control": sym_map.get(cols[9], "none"),
-                "metrics": clean_tex(cols[10]),
-            })
+    datasets = dataset_tables(overleaf, sec4)
+    benchmarks = coverage_table(read_tex(overleaf, overleaf / "Sections" / "Sec5-benchmark.tex"))
 
     # 3. Industry demonstrations from Sec6-industry.tex
     sec6 = (overleaf / "Sections" / "Sec6-industry.tex").read_text(encoding="utf-8")
@@ -869,6 +858,9 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
         "benchmarks": benchmarks,
         "industry": industry,
     }
+    missing = {row["citeId"] for rows in out_tables.values() for row in rows} - {p["id"] for p in papers}
+    if missing:
+        raise ValueError(f"Unresolved table citations: {sorted(missing)}")
     if not papers or any(not rows for rows in out_tables.values()):
         counts = {name: len(rows) for name, rows in out_tables.items()}
         raise ValueError(f"Incomplete Overleaf data: {len(papers)} papers, {counts}")

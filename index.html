@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=pac-14-v10" />
+  <link rel="stylesheet" href="styles.css?v=cover-v3" />
 </head>
 <body>
 
@@ -42,31 +42,16 @@
   </header>
   <div class="morphi-peek" aria-hidden="true" hidden></div>
 
-  <!-- ===================== ORIGINAL ARCHITECTURAL MONOGRAPH COVER ===================== -->
+  <!-- ===================== RESEARCH COVER ===================== -->
   <section class="monograph-cover" id="top">
-    <div class="cover-blueprint-bg" aria-hidden="true"></div>
-    <div class="wrap cover-inner">
-      <!-- Precision Dossier Header Strip -->
-      <div class="cover-dossier-bar">
-        <span class="dossier-mark"><span class="reg-cross">+</span> <span data-i18n="dossierLeft">SURVEY MONOGRAPH · 2026</span></span>
-        <span class="dossier-rule" aria-hidden="true"></span>
-        <span class="dossier-mark"><span data-i18n="dossierRight">MOBILITY × MANIPULATION</span> <span class="reg-cross">+</span></span>
-      </div>
-
-      <!-- Monumental Two-Tier Editorial Title -->
-      <header class="cover-header">
+    <div class="cover-hero">
+      <header class="wrap cover-header">
+        <p class="cover-index" data-i18n="coverIndex">RESEARCH SURVEY · 2026</p>
         <h1 class="cover-display">
           <span class="cover-display-main" data-i18n="coverTitleMain">Mobile Manipulation</span>
           <span class="cover-display-sub" data-i18n="coverTitleSub">A Survey from a Coordination Perspective</span>
         </h1>
-
-        <div class="cover-byline">
-          <div class="byline-affil">
-            <span data-i18n="coverAffil">Vision and Learning Laboratory</span>
-          </div>
-        </div>
-
-        <!-- Precision Hardware-Inspired Action Bar -->
+        <p class="cover-byline" data-i18n="coverAffil">Vision and Learning Laboratory</p>
         <div class="cover-actions">
           <a href="#abstract" class="action-btn solid">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -77,12 +62,15 @@
             <span data-i18n="btnCode">GitHub</span>
           </a>
           <a href="#cite" class="action-btn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3H7a2 2 0 0 0-2 2v4q0 3-3 3 3 0 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4q0 3 3 3-3 0-3 3v4a2 2 0 0 1-2 2h-2"/></svg>
             <span>BibTeX</span>
           </a>
         </div>
       </header>
+      <img class="cover-art" src="assets/figs/cover-embodiments.webp" alt="From left to right, a wheeled manipulator, a quadruped with an arm, a bipedal humanoid and a wheel-legged hybrid." data-alt="coverArt" width="1402" height="1122" fetchpriority="high" />
+    </div>
 
+    <div class="wrap cover-inner">
       <!-- Gallery-Style Exhibition Plate for High-Res Overview Figure -->
       <figure class="gallery-plate">
         <div class="plate-chrome">
@@ -214,7 +202,7 @@
             <div class="exhibit-bubble" id="simTakeaway"></div>
           </div>
 
-          <p class="prose" style="margin-top:28px;" data-i18n-html="s1P2">The same three questions arise for wheeled robots, quadrupeds and humanoids.</p>
+          <p class="prose" style="margin-top:28px;" data-i18n-html="s1P2">The same three questions arise for wheeled manipulators, quadrupeds, bipedal humanoids and wheel-legged hybrids.</p>
 
           <div class="hairline-3col">
             <div class="h-col">
@@ -864,6 +852,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=pac-14-v9"></script>
+  <script src="app.js?v=cover-v2"></script>
 </body>
 </html>

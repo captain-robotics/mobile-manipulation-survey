@@ -13,14 +13,6 @@
 }
 
 @font-face {
-  font-family: 'Instrument Serif';
-  src: url('assets/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'Source Sans 3';
   src: url('assets/fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');
   font-style: normal;
@@ -68,13 +60,13 @@
   --s0: #3b5bdb;
 
   --latin-sans: 'Manrope';
+  --cover-font: 'Source Sans 3', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font: 'Survey WenKai', var(--latin-sans), 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
   --serif: 'Survey WenKai', 'Newsreader', 'Songti SC', Georgia, serif;
   --mono: 'Survey WenKai', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
   --wrap: 1340px;
   --nav-h: 64px;
-  --cover-tint: #fbf7ef;
   --radius-sm: 7px;
   --radius-md: 11px;
   --radius-lg: 14px;
@@ -86,9 +78,18 @@
   --latin-sans: 'Source Sans 3', 'Manrope';
 }
 
+:root[lang="zh-CN"] {
+  --font: var(--cover-font);
+  --serif: var(--cover-font);
+  --mono: var(--cover-font);
+}
+
+html[lang="zh-CN"] :is(.cover-index, .bexp-svg, #door-demo [font-family]) {
+  font-family: var(--cover-font);
+}
+
 html[data-theme="dark"] {
   --bg: #0f1624;
-  --cover-tint: #1e2028;
   --wash: #161f32;
   --wash-hover: #1d2840;
   --header-bg: rgba(15, 22, 36, 0.86);
@@ -337,39 +338,6 @@ img {
   background: var(--wash);
 }
 
-/* ---------- Original Architectural Monograph Cover ---------- */
-.monograph-cover {
-  position: relative;
-  padding: 28px 0 56px;
-  background: linear-gradient(180deg, var(--cover-tint), var(--bg) 430px);
-  overflow: hidden;
-}
-
-/* Precision Drafting Grid that fades softly toward edges & bottom */
-.cover-blueprint-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(23, 35, 60, 0.042) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 35, 60, 0.042) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 88% 72% at 50% 24%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 24%, #000 35%, transparent 100%);
-}
-
-html[data-theme="dark"] .cover-blueprint-bg {
-  background-image:
-    linear-gradient(to right, rgba(236, 241, 249, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(236, 241, 249, 0.045) 1px, transparent 1px);
-}
-
-.cover-inner {
-  position: relative;
-  z-index: 2;
-  max-width: 1120px;
-}
-
 /* Twelve poses share a wheelbase anchor, so the head leads the entrance. */
 .morphi-peek {
   --peek-duration: 2.5s;
@@ -453,216 +421,185 @@ html[data-theme="dark"] .cover-blueprint-bg {
 
 @media (max-width: 720px) {
   .morphi-peek { --peek-width: clamp(44px, 14vw, 68px); }
-  .cover-header .cover-display { padding-inline: 38px; }
 }
 
-/* Dossier Registration Bar */
-.cover-dossier-bar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 36px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: var(--faint);
+/* Full-width cover with the illustration anchored to the right of the title. */
+.monograph-cover {
+  padding-bottom: 56px;
 }
-.dossier-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
+.cover-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: radial-gradient(ellipse 46% 92% at min(75%, 50% + 350px) 64%, #182835, #080f16 57%, #020406 82%, #000);
+  font-family: var(--cover-font);
 }
-.reg-cross {
-  color: var(--accent);
-  font-weight: 600;
-  font-size: 13px;
-}
-.dossier-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
+.cover-art {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  transform: translateY(-50%);
+  right: max(1.5%, 50% - 700px);
+  width: min(50%, 700px);
+  height: auto;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(transparent, #000 9%, #000 83%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
 }
 
-/* Centered Monumental Title */
 .cover-header {
-  text-align: center;
-  max-width: 900px;
-  margin: 0 auto 38px;
-}
-
-.cover-display {
-  margin: 0 0 24px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: clamp(456px, 43vw, 636px);
+  padding-block: clamp(44px, 5vw, 76px);
+}
+.cover-index {
+  display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  margin: 0 0 clamp(20px, 2vw, 30px);
+  color: #c2d5e6;
+  font: 500 12px/1.3 'IBM Plex Mono', Consolas, monospace;
+  letter-spacing: .1em;
 }
-
+.cover-index::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: #78c8ff;
+}
+.cover-display { margin: 0; }
 .cover-display-main {
-  font-family: var(--serif);
-  font-size: clamp(38px, 5vw, 62px);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  text-wrap: balance;
+  display: block;
+  max-width: 6em;
+  font-size: clamp(54px, 7.25vw, 104px);
+  line-height: .94;
+  letter-spacing: -.053em;
+  font-weight: 620;
 }
-
-html[lang="en"] .cover-display-main {
-  font-family: 'Instrument Serif', var(--serif);
-  font-size: clamp(47px, 8.25vw, 110px);
-  font-weight: 400;
-  letter-spacing: -0.012em;
-}
-
-@media screen and (forced-colors: none) {
-  @supports (background-clip: text) or (-webkit-background-clip: text) {
-    html[lang="en"] .cover-display-main {
-      --title-spectrum: #ad264d, #995006 19%, #34713f 38%, #176c79 55%, #3c53a7 76%, #803889;
-      background-image: linear-gradient(98deg, var(--title-spectrum));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    html[lang="en"][data-theme="dark"] .cover-display-main {
-      --title-spectrum: #ff8bac, #ffbd71 19%, #a4df88 38%, #70dbdf 55%, #9babff 76%, #e7a2f5;
-    }
-  }
-}
-
-@media (max-width: 720px) {
-  html[lang="en"] .cover-header .cover-display { padding-inline: clamp(12px, 4vw, 24px); }
-}
-
 .cover-display-sub {
-  font-family: var(--serif);
-  font-style: italic;
+  display: block;
+  margin-top: clamp(16px, 1.55vw, 24px);
+  font-size: clamp(18px, 2.02vw, 29px);
   font-weight: 400;
-  font-size: clamp(20px, 2.2vw, 28px);
-  line-height: 1.24;
-  letter-spacing: -0.012em;
-  color: var(--s1);
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  color: #e3ebf4;
   text-wrap: balance;
 }
-
-html[lang="en"] .cover-display-sub { font-size: clamp(21px, 2.65vw, 33px); }
-
 html[lang="zh-CN"] .cover-display-main {
-  font-family: var(--font);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+  font-size: clamp(50px, 6.4vw, 92px);
+  line-height: 1.16;
+  letter-spacing: -.035em;
+  font-weight: 700;
 }
 html[lang="zh-CN"] .cover-display-sub {
-  font-style: normal;
-  font-family: var(--font);
-  font-weight: 500;
-  font-size: clamp(19px, 2.1vw, 25px);
-  letter-spacing: 0.01em;
+  font-size: clamp(17px, 1.85vw, 26px);
+  letter-spacing: .01em;
+  line-height: 1.55;
 }
-
-/* Dignified Author & Affiliation Block */
 .cover-byline {
-  margin-bottom: 28px;
+  margin: 10px 0 0;
+  color: #a4b2c1;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.4;
 }
-
-.byline-authors {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 4px 12px;
-  font-size: 15.5px;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-.byline-name {
-  white-space: nowrap;
-}
-.byline-name sup {
-  font-family: var(--mono);
-  font-size: 0.68em;
-  font-weight: 500;
-  color: var(--accent-ink);
-  margin-left: 2px;
-}
-.byline-sep {
-  color: var(--line-strong);
-  font-weight: 400;
-}
-
-.byline-affil {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 12px;
-  font-size: 13.5px;
-  color: var(--muted);
-}
-.byline-affil sup {
-  font-family: var(--mono);
-  font-size: 0.72em;
-  margin-right: 2px;
-}
-.byline-dot {
-  color: var(--line-strong);
-}
-
-/* Precision Architectural Action Bar */
 .cover-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
+  margin-top: clamp(26px, 2.7vw, 40px);
 }
-
 .action-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 8px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 15px;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 19px;
+  min-height: 44px;
+  border-radius: 7px;
+  border: 1px solid #ffffff50;
+  background: #ffffff0a;
+  color: #fff;
+  font-size: 16px;
   font-weight: 600;
-  text-decoration: none !important;
-  cursor: pointer;
-  transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  line-height: 1.2;
 }
-.action-btn:hover {
-  border-color: var(--ink);
-  background: var(--wash);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(23, 35, 60, 0.06);
+.action-btn.solid {
+  background: #fff;
+  color: #0c131b;
+  border-color: #fff;
 }
-.action-btn.solid,
-.action-btn.solid span {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg) !important;
+.action-btn:focus-visible {
+  outline: 2px solid #8ccfff;
+  outline-offset: 4px;
 }
-.action-btn.solid span {
-  background: transparent;
-  border: none;
+@media (hover: hover) {
+  .action-btn:hover {
+    text-decoration: none;
+    border-color: #ffffffaa;
+    background: #ffffff21;
+  }
+  .action-btn.solid:hover {
+    background: #d7edff;
+    border-color: #d7edff;
+  }
 }
-.action-btn.solid:hover,
-.action-btn.solid:hover span {
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
-  color: #ffffff !important;
-  box-shadow: 0 6px 18px rgba(41, 76, 200, 0.22);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .action-btn {
+    transition: transform .18s var(--hover-ease), background-color .16s, border-color .16s;
+  }
+  .action-btn:hover { transform: translateY(-2px); }
 }
-.action-btn.solid:hover span {
-  background: transparent;
-  border: none;
-  box-shadow: none;
+.cover-inner {
+  max-width: 1120px;
+  margin-top: clamp(28px, 4vw, 56px);
 }
 
+@media (min-width: 721px) and (max-width: 1060px) {
+  .cover-header { min-height: max(390px, 45vw); }
+  .cover-display-sub { max-width: 44vw; }
+  .action-btn { padding: 0 clamp(10px, 3vw - 12px, 16px); }
+}
+@media (max-width: 720px) {
+  .cover-hero {
+    background: radial-gradient(ellipse 82% 42% at 50% 80%, #162532, #000);
+  }
+  .wrap.cover-header {
+    min-height: 0;
+    padding-block: 40px 0;
+    text-align: center;
+    align-items: center;
+  }
+  .cover-index { font-size: 11px; }
+  .cover-display-main {
+    margin-inline: auto;
+    font-size: clamp(48px, 13.8vw, 72px);
+  }
+  html[lang="zh-CN"] .cover-display-main { font-size: min(14vw, 66px); }
+  .cover-display-sub { font-size: clamp(17px, 4.6vw, 23px); }
+  .cover-byline { margin-top: 8px; }
+  .cover-actions { justify-content: center; gap: 8px; }
+  .action-btn {
+    min-height: 42px;
+    font-size: 15px;
+    padding: 0 clamp(8px, 3vw, 16px);
+    gap: 6px;
+  }
+  .cover-art {
+    position: relative;
+    width: min(100%, 520px);
+    top: auto;
+    right: auto;
+    transform: none;
+    margin: 22px auto 0;
+  }
+}
 /* Gallery-Style Exhibition Plate */
 .gallery-plate {
   margin: 0;
@@ -1734,8 +1671,7 @@ html[data-theme="dark"] .clean-figure-frame {
 
 @media (max-width: 720px) {
   .wrap { padding: 0 16px; }
-  .monograph-cover { padding: 20px 0 36px; }
-  .cover-dossier-bar { margin-bottom: 24px; font-size: 10px; }
+  .monograph-cover { padding-bottom: 36px; }
   .article-section { padding: 48px 0; }
   .prose { font-size: 17px; }
   .layer-row { grid-template-columns: 1fr; gap: 8px; }

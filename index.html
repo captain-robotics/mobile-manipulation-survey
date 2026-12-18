@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=pac-14-v2" />
+  <link rel="stylesheet" href="styles.css?v=pac-14-v10" />
 </head>
 <body>
 
@@ -238,11 +238,21 @@
           <h3 id="framework-timeline" data-i18n="s2TimelineTitle">How Coordination Methods Evolved</h3>
           <p class="prose" data-i18n="s2TimelineLead">Planning selects subtasks and feasible approaches. Acting generates motion targets for the body. Controlling uses feedback to realize those targets as the world changes. A single model can perform several of these functions.</p>
 
-          <figure class="clean-figure" id="timeline">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/timeline.webp?v=pac-14-v1" aria-labelledby="timeline-caption">
-              <img src="assets/figs/timeline.webp?v=pac-14-v1" alt="Follow each branch from its base to its tip to trace the development of planning, acting and controlling. Dots mark methods that span multiple functions." data-alt="fig2Cap" width="3600" height="2097" loading="lazy" />
-            </button>
-            <figcaption id="timeline-caption"><strong data-i18n="fig2Lbl">Fig. 2.</strong> <span data-i18n="fig2Cap">Follow each branch from its base to its tip to trace the development of planning, acting and controlling. Dots mark methods that span multiple functions.</span></figcaption>
+          <figure class="clean-figure timeline-figure" id="timeline">
+            <div class="clean-figure-frame timeline-frame">
+              <div class="timeline-stage" id="timelineStage">
+                <img src="assets/figs/timeline.webp?v=pac-14-v1" alt="Follow each branch from its base to its tip to trace the development of planning, acting and controlling. Dots mark methods that span multiple functions." data-alt="fig2Cap" width="3600" height="2097" loading="lazy" />
+                <svg class="timeline-overlay" id="timelineOverlay" viewBox="0 0 1440 838.8" preserveAspectRatio="none" aria-label="Interactive paper nodes on the PAC evolution timeline"></svg>
+              </div>
+              <button type="button" class="boundary-ctrl-btn icon-only timeline-zoom-btn" id="btnTimelineZoom" data-lightbox="assets/figs/timeline.webp?v=pac-14-v1" data-alt-text="Follow each branch from its base to its tip to trace the development of planning, acting and controlling. Dots mark methods that span multiple functions." title="Inspect full resolution" aria-label="Inspect full resolution">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+              <div class="timeline-tooltip" id="timelineTooltip" role="tooltip" hidden></div>
+            </div>
+            <figcaption id="timeline-caption">
+              <strong data-i18n="fig2Lbl">Fig. 2.</strong> <span data-i18n="fig2Cap">Follow each branch from its base to its tip to trace the development of planning, acting and controlling. Dots mark methods that span multiple functions.</span>
+              <span class="timeline-cap-hint" data-i18n="timelineHint">Hover any paper to preview · click for details, or ⌘/Ctrl-click to open directly.</span>
+            </figcaption>
           </figure>
 
           <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms</h3>
@@ -263,31 +273,314 @@
           <h3 id="framework-stacks" data-i18n="s2StacksTitle">One Module Can Span Multiple Functional Layers</h3>
           <p class="prose" data-i18n="s2StacksLead">Consider a drawer that jams halfway. Which part of the system notices that the drawer has stopped moving? Which part decides to stop pulling? The answers depend on what the modules exchange.</p>
 
-          <figure class="clean-figure" id="boundary-squeeze">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/functional-expansion.webp?v=pac-14-v1" aria-labelledby="boundary-squeeze-caption">
-              <img src="assets/figs/functional-expansion.webp?v=pac-14-v1" alt="An agent can write motion code, a policy can reason about a subtask, and a controller can allocate motion across the body." data-alt="fig4Cap" width="2600" height="930" loading="lazy" />
-            </button>
+          <figure class="clean-figure boundary-stage" id="boundary-squeeze">
+            <div class="wash-panel demo-stage-panel boundary-panel">
+              <div class="boundary-toolbar">
+                <div class="pill-selector left boundary-tabs" id="stackTabs" role="group" aria-label="Module boundary expansion"></div>
+                <div class="boundary-controls">
+                  <span class="boundary-phase-badge" id="boundaryPhaseBadge" aria-live="polite"></span>
+                  <button type="button" class="boundary-ctrl-btn" id="btnBoundaryToggle" aria-pressed="true">
+                    <svg class="bctrl-icon bctrl-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <svg class="bctrl-icon bctrl-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+                    <span id="btnBoundaryToggleLabel" data-i18n="bexpPause">Pause</span>
+                  </button>
+                  <button type="button" class="boundary-ctrl-btn icon-only" id="btnBoundaryReplay" title="Replay expansion animation" aria-label="Replay expansion animation">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  </button>
+                  <button type="button" class="boundary-ctrl-btn icon-only" id="btnBoundaryZoom" data-lightbox="assets/figs/functional-expansion.webp?v=pac-14-v1" data-alt-text="An agent can write motion code, a policy can reason about a subtask, and a controller can allocate motion across the body." title="Inspect static figure" aria-label="Inspect static figure">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="exhibit-canvas boundary-canvas">
+                <svg id="boundaryExpSvg" class="bexp-svg" viewBox="0 0 1160 414" role="img" aria-labelledby="bexpSvgTitle bexpSvgDesc">
+                  <title id="bexpSvgTitle">Functional expansion across layers in mobile manipulation</title>
+                  <desc id="bexpSvgDesc">Dashed lines separate the conventional layers. Animated curves and arrows show how responsibilities expand across layers: the planning agent sets pose or velocity targets, the learned policy reasons about progress and revises the plan, and the whole-body controller generates arm and base motion given only a hand target.</desc>
+                  <defs>
+                    <clipPath id="bexpField"><rect x="5" y="5" width="1150" height="404" rx="17"/></clipPath>
+                  </defs>
+
+                  <g clip-path="url(#bexpField)">
+                    <rect class="bexp-fill-policy" x="0" y="0" width="1160" height="414"/>
+                    <path id="bexpFillTop" class="bexp-fill-agent" d="M5 108H304 C345 108 324 194 374 194 H675 C727 194 703 108 745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1155 108V0H5Z"/>
+                    <path id="bexpFillBot" class="bexp-fill-ctrl" d="M5 306H304 C345 306 324 220 374 220 H726 C778 220 754 306 796 306 H1155V414H5Z"/>
+
+                    <path id="bexpSeamTop" class="bexp-seam" d="M5 108H304 C345 108 324 194 374 194 H675 C727 194 703 108 745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1155 108"/>
+                    <path id="bexpSeamBot" class="bexp-seam" d="M5 306H304 C345 306 324 220 374 220 H726 C778 220 754 306 796 306 H1155"/>
+
+                    <path id="bexpDashTop" class="bexp-dashed" d="M8 108H1152"/>
+                    <path id="bexpDashBot" class="bexp-dashed" d="M8 306H1152"/>
+
+                    <path id="bexpGlowAgent" class="bexp-glow bexp-accent-agent" d="M304 108C345 108 324 194 374 194H675 C727 194 703 108 745 108" opacity="0"/>
+                    <path id="bexpGlowPolicy" class="bexp-glow bexp-accent-policy" d="M745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1155 108" opacity="0"/>
+                    <path id="bexpGlowCtrl" class="bexp-glow bexp-accent-ctrl" d="M304 306C345 306 324 220 374 220H726 C778 220 754 306 796 306" opacity="0"/>
+
+                    <path id="bexpStrokeAgent" class="bexp-stroke bexp-accent-agent" d="M304 108C345 108 324 194 374 194H675 C727 194 703 108 745 108"/>
+                    <path id="bexpStrokePolicy" class="bexp-stroke bexp-accent-policy" d="M745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1155 108"/>
+                    <path id="bexpStrokeCtrl" class="bexp-stroke bexp-accent-ctrl" d="M304 306C345 306 324 220 374 220H726 C778 220 754 306 796 306"/>
+
+                    <g id="bexpArrowAgent" class="bexp-arrow" transform="translate(378 108) scale(1,1)">
+                      <path class="bexp-arrow-shape bexp-arrow-agent" d="M-10 -39H10V6H25L0 37 -25 6H-10Z"/>
+                    </g>
+                    <g id="bexpArrowPolicy" class="bexp-arrow" transform="translate(812 108) scale(1,-1)">
+                      <path class="bexp-arrow-shape bexp-arrow-policy" d="M-10 -39H10V6H25L0 37 -25 6H-10Z"/>
+                    </g>
+                    <g id="bexpArrowCtrl" class="bexp-arrow" transform="translate(378 306) scale(1,-1)">
+                      <path class="bexp-arrow-shape bexp-arrow-ctrl" d="M-10 -39H10V6H25L0 37 -25 6H-10Z"/>
+                    </g>
+
+                    <!-- Core Planning Layer -->
+                    <g id="bexpCoreAgent" class="bexp-core-group">
+                      <g id="bexpHeadAgent">
+                        <g transform="translate(41,54) scale(1.13)" fill="none" class="bexp-icon-agent" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+                          <rect x="-6" y="-16" width="12" height="9" rx="2.5"/>
+                          <path d="M0 -7V1 M-12 7V1H12V7"/>
+                          <rect x="-17" y="7" width="10" height="9" rx="2"/>
+                          <rect x="7" y="7" width="10" height="9" rx="2"/>
+                        </g>
+                        <text x="75" y="52" text-anchor="start" font-size="24" font-weight="700" class="bexp-ink-agent">Planning agent</text>
+                        <text x="75" y="80" text-anchor="start" font-size="22.2" font-weight="400" font-style="italic" class="bexp-ink-agent">Planning</text>
+                      </g>
+                      <g id="bexpTaskAgent">
+                        <g transform="translate(420 55) scale(0.89)" class="bexp-icon-agent bexp-icon-fill" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round">
+                          <path d="M-18 0H16"/>
+                          <rect x="-22" y="-6" width="11" height="12" rx="2.5"/>
+                          <rect x="-5" y="-6" width="11" height="12" rx="2.5"/>
+                          <rect x="12" y="-6" width="11" height="12" rx="2.5"/>
+                        </g>
+                        <text x="567" y="49" text-anchor="middle" font-size="22.5" font-weight="400" class="bexp-ink-agent">Reason about the task</text>
+                        <text x="567" y="77" text-anchor="middle" font-size="22.5" font-weight="400" class="bexp-ink-agent">and plan subtasks</text>
+                      </g>
+                    </g>
+
+                    <!-- Core Acting Layer -->
+                    <g id="bexpCorePolicy" class="bexp-core-group">
+                      <g id="bexpHeadPolicy">
+                        <g transform="translate(41,207) scale(1.13)" fill="none" class="bexp-icon-policy" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+                          <path d="M-12 -10L0 0 -12 10 M-12 -10L1 -14 13 -6 0 0 13 7 1 14 -12 10M1 -14V14"/>
+                          <circle cx="-12" cy="-10" r="2.6" class="bexp-dot-policy"/>
+                          <circle cx="-12" cy="10" r="2.6" class="bexp-dot-policy"/>
+                          <circle cx="1" cy="-14" r="2.6" class="bexp-dot-policy"/>
+                          <circle cx="1" cy="14" r="2.6" class="bexp-dot-policy"/>
+                          <circle cx="0" cy="0" r="2.6" class="bexp-dot-policy"/>
+                          <circle cx="13" cy="-6" r="2.6" class="bexp-dot-policy"/>
+                          <circle cx="13" cy="7" r="2.6" class="bexp-dot-policy"/>
+                        </g>
+                        <text x="75" y="205" text-anchor="start" font-size="24" font-weight="700" class="bexp-ink-policy">Learned policy</text>
+                        <text x="75" y="233" text-anchor="start" font-size="22.2" font-weight="400" font-style="italic" class="bexp-ink-policy">Acting</text>
+                      </g>
+                      <g id="bexpTaskPolicy">
+                        <g transform="translate(935 193) scale(1.03)" class="bexp-icon-fill" stroke-linecap="round" stroke-linejoin="round">
+                          <g class="bexp-icon-policy" stroke-width="2.7">
+                            <rect x="-69" y="12" width="60" height="13" rx="5" class="bexp-robot-body"/>
+                            <circle cx="-58" cy="25" r="5.5"/>
+                            <circle cx="-20" cy="25" r="5.5"/>
+                            <path d="M-52 12L-48 -13H-36L-33 12Z" class="bexp-robot-body"/>
+                            <path d="M-42 -12L-16 1 10 -18" stroke-width="9" fill="none"/>
+                            <path d="M-42 -12L-16 1 10 -18" stroke-width="4" fill="none" class="bexp-robot-inner"/>
+                            <circle cx="-42" cy="-12" r="6"/>
+                            <circle cx="-16" cy="1" r="5.1"/>
+                            <circle cx="10" cy="-18" r="4"/>
+                            <path d="M14 -18H20L25 -23H30M20 -18L25 -13H30" fill="none"/>
+                          </g>
+                          <path d="M-3 22H55M38 -17 Q66 -16 70 12" fill="none" class="bexp-accent-policy" stroke-width="2.5" stroke-dasharray="5 6"/>
+                          <circle cx="70" cy="22" r="7" class="bexp-accent-policy" stroke-width="2.4"/>
+                          <circle cx="70" cy="22" r="2.2" class="bexp-target-dot"/>
+                        </g>
+                        <text x="939" y="260" text-anchor="middle" font-size="22.5" font-weight="400" class="bexp-ink-policy">Predict arm and base motion</text>
+                      </g>
+                    </g>
+
+                    <!-- Core Controlling Layer -->
+                    <g id="bexpCoreCtrl" class="bexp-core-group">
+                      <g id="bexpHeadCtrl">
+                        <g transform="translate(41,357) scale(1.13)" fill="none" class="bexp-icon-ctrl" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+                          <path d="M-14 -2A14 14 0 0 1 10 -10L14 -6M14 -14V-6H6 M14 2A14 14 0 0 1 -10 10L-14 6 M-14 14V6H-6"/>
+                          <circle cx="0" cy="0" r="4.5"/>
+                        </g>
+                        <text x="75" y="355" text-anchor="start" font-size="24" font-weight="700" class="bexp-ink-ctrl">Whole-body controller</text>
+                        <text x="75" y="383" text-anchor="start" font-size="22.2" font-weight="400" font-style="italic" class="bexp-ink-ctrl">Controlling</text>
+                      </g>
+                      <g id="bexpTaskCtrl">
+                        <g transform="translate(420 360) scale(0.91)" class="bexp-icon-ctrl bexp-icon-fill" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round">
+                          <circle cx="0" cy="0" r="11.7"/>
+                          <path d="M0 -17V-8M-17 0H-8M8 0H17M0 8V17"/>
+                          <circle cx="0" cy="0" r="2.5" class="bexp-dot-ctrl"/>
+                        </g>
+                        <text x="552" y="367" text-anchor="middle" font-size="22.5" font-weight="400" class="bexp-ink-ctrl">Track motion targets</text>
+                        <g transform="translate(829 360) scale(0.91)" class="bexp-icon-ctrl bexp-icon-fill" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round">
+                          <path d="M-12 15H12M0 -16V14M-15 -9H15M-13 -9L-18 2H-8ZM13 -9L8 2H18Z"/>
+                        </g>
+                        <text x="952" y="367" text-anchor="middle" font-size="22.5" font-weight="400" class="bexp-ink-ctrl">Maintain balance</text>
+                      </g>
+                    </g>
+
+                    <!-- Expanding Territory Labels -->
+                    <g id="bexpExpTextAgent" class="bexp-exp-text">
+                      <text x="549" y="144" text-anchor="middle" font-size="23.1" font-weight="700" class="bexp-ink-agent">Set pose or velocity targets</text>
+                      <text x="549" y="172" text-anchor="middle" font-size="21.5" font-weight="400" class="bexp-ink-agent">via an LLM or its code</text>
+                    </g>
+                    <g id="bexpExpTextPolicy" class="bexp-exp-text">
+                      <text x="970" y="58" text-anchor="middle" font-size="23.1" font-weight="700" class="bexp-ink-policy">Reason about progress</text>
+                      <text x="970" y="86" text-anchor="middle" font-size="21.5" font-weight="400" class="bexp-ink-policy">and revise the plan</text>
+                    </g>
+                    <g id="bexpExpTextCtrl" class="bexp-exp-text">
+                      <text x="568" y="254" text-anchor="middle" font-size="23.1" font-weight="700" class="bexp-ink-ctrl">Generate arm and base motion</text>
+                      <text x="568" y="283" text-anchor="middle" font-size="21.5" font-weight="400" class="bexp-ink-ctrl">given only a hand target</text>
+                    </g>
+
+                    <!-- Interactive Territory Hit Targets -->
+                    <g class="bexp-hit" data-module="agent" role="button" tabindex="0" aria-label="Focus Planning agent boundary expansion">
+                      <path id="bexpHitAgent" class="bexp-hit-shape" d="M5 5 H745 V108 C703 108 727 194 675 194 H374 C324 194 345 108 304 108 H5 Z"/>
+                    </g>
+                    <g class="bexp-hit" data-module="policy" role="button" tabindex="0" aria-label="Focus Learned policy boundary expansion">
+                      <path id="bexpHitPolicy" class="bexp-hit-shape" d="M5 108 H304 C345 108 324 194 374 194 H675 C727 194 703 108 745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1155 108 V306 H796 C754 306 778 220 726 220 H374 C324 220 345 306 304 306 H5 Z"/>
+                    </g>
+                    <g class="bexp-hit" data-module="controller" role="button" tabindex="0" aria-label="Focus Whole-body controller boundary expansion">
+                      <path id="bexpHitCtrl" class="bexp-hit-shape" d="M5 306 H304 C345 306 324 220 374 220 H726 C778 220 754 306 796 306 H1155 V409 H5 Z"/>
+                    </g>
+                  </g>
+
+                  <rect class="bexp-frame" x="5" y="5" width="1150" height="404" rx="17"/>
+                </svg>
+                <div class="boundary-progress-track" aria-hidden="true">
+                  <div class="boundary-progress-fill" id="boundaryProgressFill"></div>
+                </div>
+              </div>
+
+              <div class="boundary-detail" id="stackDetailPanel"></div>
+            </div>
             <figcaption id="boundary-squeeze-caption"><strong data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">An agent can write motion code, a policy can reason about a subtask, and a controller can allocate motion across the body.</span></figcaption>
           </figure>
 
-          <div class="pill-selector" id="stackTabs" role="group"></div>
-          <div class="wash-panel" id="stackDetailPanel"></div>
-
           <h3 id="framework-generalists" data-i18n="generalTitle">Generalist Agents or Robotics Specialists?</h3>
           <p class="prose" data-i18n="generalLead">A generalist can call tools or write code to move the robot. A specialist learns to generate actions and can reconsider the task as it moves. Each approach raises a different question about where the robot learns to recover from mistakes.</p>
-          <figure class="clean-figure" id="generalist-specialist">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/generalist-specialist.webp?v=pac-14-v1" aria-labelledby="generalist-specialist-caption">
-              <img src="assets/figs/generalist-specialist.webp?v=pac-14-v1" alt="Two ways to connect reasoning with motion. A generalist invokes tools, while a specialist learns actions as part of its training." data-alt="fig5Cap" width="1698" height="926" loading="lazy" />
-            </button>
+          <figure class="clean-figure debate-figure" id="generalist-specialist">
+            <div class="clean-figure-frame debate-frame" id="debateStage" data-active="">
+              <button type="button" class="boundary-ctrl-btn icon-only debate-zoom-btn" id="btnDebateZoom" data-lightbox="assets/figs/generalist-specialist.webp?v=pac-14-v1" data-alt-text="Two ways to connect reasoning with motion. A generalist invokes tools, while a specialist learns actions as part of its training." title="Inspect static figure" aria-label="Inspect static figure">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+
+              <svg id="debateSvg" class="debate-svg" viewBox="0 0 1698 926" role="img" aria-labelledby="debateSvgTitle debateSvgDesc">
+                <title id="debateSvgTitle">Generalist or Specialist for Mobile Manipulation?</title>
+                <desc id="debateSvgDesc">Interactive debate between The Generalist (Tool-Using LLM) and The Robotics Specialist (Action-Native Policy). Hover or select either debater to highlight them, lift their signboard with both hands, and animate their callout.</desc>
+                <defs>
+                  <radialGradient id="debateGlowLeft" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ff6b1a" stop-opacity="0.32"/>
+                    <stop offset="58%" stop-color="#ff8a3d" stop-opacity="0.12"/>
+                    <stop offset="100%" stop-color="#ff8a3d" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="debateGlowRight" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#0b9cb6" stop-opacity="0.3"/>
+                    <stop offset="58%" stop-color="#2ec5df" stop-opacity="0.12"/>
+                    <stop offset="100%" stop-color="#2ec5df" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="debateShadow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#1d2b42" stop-opacity="0.22"/>
+                    <stop offset="70%" stop-color="#1d2b42" stop-opacity="0.09"/>
+                    <stop offset="100%" stop-color="#1d2b42" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Clean static title, chairs and continuous table -->
+                <image href="assets/figs/debate-backdrop.webp?v=debate-v1" x="0" y="0" width="1698" height="926" preserveAspectRatio="none"/>
+
+                <!-- ===== LEFT DEBATER: THE GENERALIST ===== -->
+                <g class="debater debater-left" data-side="generalist" role="button" tabindex="0" aria-pressed="false" aria-label="The Generalist: Tools are enough! Hover or press to highlight.">
+                  <rect class="debater-hit" x="52" y="88" width="786" height="826" rx="22"/>
+                  <ellipse class="debater-aura" cx="484" cy="498" rx="368" ry="342" fill="url(#debateGlowLeft)"/>
+                  <ellipse class="debater-ground-shadow" cx="485" cy="892" rx="316" ry="12" fill="url(#debateShadow)"/>
+
+                  <g class="debater-body">
+                    <image href="assets/figs/debate-left-body.webp?v=debate-v1" x="230" y="282" width="410" height="286"/>
+                    <!-- Animated shouting mouth overlay (visible only while actively shouting) -->
+                    <g class="debater-mouth-wrap" aria-hidden="true">
+                      <ellipse cx="477" cy="415" rx="20" ry="12" fill="#fad6b8"/>
+                      <g class="debater-mouth-jaw">
+                        <path d="M459 406 Q477 409 495 406 Q493 428 477 428 Q461 428 459 406 Z" fill="#1d1815" stroke="#1c1814" stroke-width="2.6" stroke-linejoin="round"/>
+                        <path d="M463 408 Q477 410.5 491 408 L489.5 413.5 Q477 415 464.5 413.5 Z" fill="#ffffff"/>
+                        <ellipse cx="477" cy="422" rx="10" ry="5" fill="#ee897b"/>
+                        <path d="M459 406 Q477 409 495 406 Q493 428 477 428 Q461 428 459 406 Z" fill="none" stroke="#1c1814" stroke-width="2.6" stroke-linejoin="round"/>
+                      </g>
+                    </g>
+                  </g>
+
+                  <g class="debater-arm-wave">
+                    <image href="assets/figs/debate-left-arm.webp?v=debate-v1" x="230" y="282" width="410" height="250"/>
+                  </g>
+
+                  <g class="debater-rays debater-rays-left" stroke="#fa5a0f" stroke-width="8.5" stroke-linecap="round" aria-hidden="true">
+                    <line class="shout-ray ray-1" x1="552" y1="350" x2="579" y2="336"/>
+                    <line class="shout-ray ray-2" x1="558" y1="368" x2="591" y2="365"/>
+                    <line class="shout-ray ray-3" x1="554" y1="385" x2="582" y2="397"/>
+                  </g>
+
+                  <g class="debater-sign-rig">
+                    <image class="debater-sign-img" href="assets/figs/debate-left-sign.webp?v=debate-v1" x="148" y="514" width="674" height="380"/>
+                    <image class="debater-hand-first" href="assets/figs/debate-left-hand.webp?v=debate-v1" x="546" y="488" width="96" height="60"/>
+                    <g class="debater-hand-second" transform="translate(404 488) scale(-1 1)">
+                      <image href="assets/figs/debate-left-hand.webp?v=debate-v1" x="0" y="0" width="96" height="60"/>
+                    </g>
+                  </g>
+
+                  <g class="debater-bubble">
+                    <image href="assets/figs/debate-left-bubble.webp?v=debate-v2" x="186" y="102" width="578" height="216"/>
+                  </g>
+                </g>
+
+                <!-- ===== RIGHT DEBATER: THE ROBOTICS SPECIALIST ===== -->
+                <g class="debater debater-right" data-side="specialist" role="button" tabindex="0" aria-pressed="false" aria-label="The Robotics Specialist: Make actions native! Hover or press to highlight.">
+                  <rect class="debater-hit" x="860" y="88" width="786" height="826" rx="22"/>
+                  <ellipse class="debater-aura" cx="1214" cy="498" rx="368" ry="342" fill="url(#debateGlowRight)"/>
+                  <ellipse class="debater-ground-shadow" cx="1211" cy="892" rx="316" ry="12" fill="url(#debateShadow)"/>
+
+                  <g class="debater-body">
+                    <image href="assets/figs/debate-right-body.webp?v=debate-v1" x="1055" y="282" width="410" height="286"/>
+                    <g class="debater-mouth-wrap" aria-hidden="true">
+                      <ellipse cx="1219" cy="415" rx="20" ry="12" fill="#fad5b6"/>
+                      <g class="debater-mouth-jaw">
+                        <path d="M1201 406 Q1219 409 1237 406 Q1235 428 1219 428 Q1203 428 1201 406 Z" fill="#1d1815" stroke="#1c1814" stroke-width="2.6" stroke-linejoin="round"/>
+                        <path d="M1205 408 Q1219 410.5 1233 408 L1231.5 413.5 Q1219 415 1206.5 413.5 Z" fill="#ffffff"/>
+                        <ellipse cx="1219" cy="422" rx="10" ry="5" fill="#ee897b"/>
+                        <path d="M1201 406 Q1219 409 1237 406 Q1235 428 1219 428 Q1203 428 1201 406 Z" fill="none" stroke="#1c1814" stroke-width="2.6" stroke-linejoin="round"/>
+                      </g>
+                    </g>
+                  </g>
+
+                  <g class="debater-arm-wave">
+                    <image href="assets/figs/debate-right-arm.webp?v=debate-v1" x="1055" y="282" width="410" height="250"/>
+                  </g>
+
+                  <g class="debater-rays debater-rays-right" stroke="#0b9cb6" stroke-width="8.5" stroke-linecap="round" aria-hidden="true">
+                    <line class="shout-ray ray-1" x1="1143" y1="351" x2="1117" y2="335"/>
+                    <line class="shout-ray ray-2" x1="1137" y1="368" x2="1104" y2="365"/>
+                    <line class="shout-ray ray-3" x1="1139" y1="385" x2="1112" y2="396"/>
+                  </g>
+
+                  <g class="debater-sign-rig">
+                    <image class="debater-sign-img" href="assets/figs/debate-right-sign.webp?v=debate-v1" x="874" y="514" width="674" height="380"/>
+                    <image class="debater-hand-first" href="assets/figs/debate-right-hand.webp?v=debate-v1" x="1046" y="488" width="96" height="60"/>
+                    <g class="debater-hand-second" transform="translate(1390 488) scale(-1 1)">
+                      <image href="assets/figs/debate-right-hand.webp?v=debate-v1" x="0" y="0" width="96" height="60"/>
+                    </g>
+                  </g>
+
+                  <g class="debater-bubble">
+                    <image href="assets/figs/debate-right-bubble.webp?v=debate-v2" x="894" y="102" width="662" height="216"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
             <figcaption id="generalist-specialist-caption"><strong data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Two ways to connect reasoning with motion. A generalist invokes tools, while a specialist learns actions as part of its training.</span></figcaption>
           </figure>
           <div class="hairline-3col general-comparison">
-            <div class="h-col">
+            <div class="h-col" data-debate-col="generalist">
               <h4 data-i18n="toolHead">What do the tools provide?</h4>
               <p data-i18n="toolBody">In PLAMI’s simulation study, the agent succeeded in 68% of trials with its full tool set. Adding a learned policy raised success to 80%.</p>
               <div id="toolRefs"></div>
             </div>
-            <div class="h-col">
+            <div class="h-col" data-debate-col="specialist">
               <h4 data-i18n="policyHead">When should a policy reconsider?</h4>
               <p data-i18n="policyBody">In a stacking demonstration, Ora saw that the middle block had fallen and rebuilt that layer. On long tasks, π1 reported 9.8 successes per hour with reasoning and 6.5 without it.</p>
               <div id="policyRefs"></div>
@@ -571,6 +864,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=pac-14-v2"></script>
+  <script src="app.js?v=pac-14-v9"></script>
 </body>
 </html>

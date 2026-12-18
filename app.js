@@ -4,12 +4,13 @@
 
 const PAPERS_BY_ID = {};
 let TABLES = { datasets: [], benchmarks: [], industry: [] };
+let TIMELINE_NODES = [];
 let CURRENT_LANG = 'en';
 
 const state = {
   savedIds: new Set(JSON.parse(localStorage.getItem('mm_survey_saved') || '[]')),
   activeScenario: 'door',
-  activeStack: 'agent',
+  activeStack: 'all',
   openChallenge: 'c1',
   simMode: 'coordinated',
   simT: 1.0,
@@ -19,6 +20,20 @@ const state = {
   benchEmbFilter: 'ALL',
   indSectorFilter: 'ALL',
   indEvFilter: 'ALL',
+};
+
+const boundaryAnim = {
+  p: 1,
+  q: 1,
+  r: 1,
+  playing: false,
+  userPaused: false,
+  inView: false,
+  cycleElapsed: 0,
+  lastTs: null,
+  rafId: null,
+  focusAnim: null,
+  livePhase: 'full',
 };
 
 /* ---------- Bilingual Copy ---------- */
@@ -140,10 +155,27 @@ const I18N = {
     fig1Cap: "The door example links the need for coordination to system design, training data and practical benefits.",
     fig2Cap: "Follow each branch from its base to its tip to trace the development of planning, acting and controlling. Dots mark methods that span multiple functions.",
     fig2Lbl: "Fig. 2.",
+    timelineHint: "Hover any paper to preview · click for details, or ⌘/Ctrl-click to open directly.",
+    tlClickHintMac: "Click for details · ⌘-click to open paper ↗",
+    tlClickHintWin: "Click for details · Ctrl-click to open paper ↗",
+    tlZoom: "Inspect full resolution",
     fig3Cap: "Planners and agents choose subtasks, policies produce motion targets, and model-based, learned or hybrid controllers use feedback to execute them.",
     fig3Lbl: "Fig. 3.",
     fig4Cap: "An agent can write motion code, a policy can reason about a subtask, and a controller can allocate motion across the body.",
     fig4Lbl: "Fig. 4.",
+    bexpAll: "Overview",
+    bexpPause: "Pause",
+    bexpPlay: "Play",
+    bexpPlayAll: "Play all",
+    bexpReplay: "Replay expansion animation",
+    bexpZoom: "Inspect static figure",
+    bexpBackAll: "← All three",
+    bexpPhaseBase: "Conventional layers",
+    bexpPhaseAgent: "1/3 · Planning ↓",
+    bexpPhasePolicy: "2/3 · Policy ↑",
+    bexpPhaseController: "3/3 · Controller ↑",
+    bexpPhaseFull: "All boundaries expanded",
+    bexpClickHint: "Inspect example",
     fig5Cap: "Two ways to connect reasoning with motion. A generalist invokes tools, while a specialist learns actions as part of its training.",
     fig5Lbl: "Fig. 5.",
     fig6Cap: "Four data sources compared qualitatively by scale, diversity, reuse, alignment and fidelity.",
@@ -291,10 +323,27 @@ const I18N = {
     fig1Cap: "从拉门任务看何时需要协调、如何设计和训练系统，以及协调能带来什么收益。",
     fig2Cap: "从枝干向末端阅读，追踪规划、动作生成和实时控制三个方向的演进。圆点标出涉及多项功能的方法。",
     fig2Lbl: "图 2",
+    timelineHint: "悬停任意论文卡片可高亮预览，点击查看详情，按住 ⌘/Ctrl 点击直达原文。",
+    tlClickHintMac: "点击查看详情与 BibTeX · ⌘+点击直达原文 ↗",
+    tlClickHintWin: "点击查看详情与 BibTeX · Ctrl+点击直达原文 ↗",
+    tlZoom: "全屏缩放查看原图",
     fig3Cap: "规划器和智能体选择子任务，策略生成运动目标，基于模型、学习或两者结合的控制器利用反馈执行动作。",
     fig3Lbl: "图 3",
     fig4Cap: "智能体可以写程序生成动作，策略可以推理下一步子任务，控制器也可以决定身体各部分如何分担运动。",
     fig4Lbl: "图 4",
+    bexpAll: "全览",
+    bexpPause: "暂停",
+    bexpPlay: "播放",
+    bexpPlayAll: "播放全览",
+    bexpReplay: "重播边界扩展动画",
+    bexpZoom: "查看静态原图（全屏缩放）",
+    bexpBackAll: "← 返回三向全览",
+    bexpPhaseBase: "传统三层边界",
+    bexpPhaseAgent: "1/3 · 规划层下探 ↓",
+    bexpPhasePolicy: "2/3 · 策略层上探 ↑",
+    bexpPhaseController: "3/3 · 控制层上探 ↑",
+    bexpPhaseFull: "三向边界扩展",
+    bexpClickHint: "点击查看案例",
     fig5Cap: "推理如何转化为运动？通用智能体可以调用工具，专用模型则在训练中直接学习动作。",
     fig5Lbl: "图 5",
     fig6Cap: "从规模、多样性、复用性、对齐程度和保真度五个方面定性比较四类数据来源。",
@@ -446,6 +495,7 @@ const SCENARIOS = [
 const BOUNDARY_TRENDS = [
   {
     id: 'agent', tabEn: 'Planning agent', tabZh: '规划智能体',
+    dirEn: 'Planning → Acting', dirZh: '规划 → 动作生成', arrow: '↓',
     titleEn: 'A program can close the loop', titleZh: '让程序根据反馈调整动作',
     en: 'In OpenRUA, an agent writes a program for opening a drawer. After each short pull, the program checks the gripper opening and how far the drawer has moved. It stops pulling if the drawer stalls.',
     zh: '在 OpenRUA 中，智能体为拉抽屉编写程序。每拉一小段，程序就检查夹爪开度和抽屉的位移。一旦发现抽屉卡住，就停止拉动。',
@@ -453,6 +503,7 @@ const BOUNDARY_TRENDS = [
   },
   {
     id: 'policy', tabEn: 'Learned policy', tabZh: '学习策略',
+    dirEn: 'Acting → Planning', dirZh: '动作生成 → 规划', arrow: '↑',
     titleEn: 'A policy can revise a plan', titleZh: '策略也能修改计划',
     en: 'After a missed grasp, should the robot move closer before trying again? A policy can make this decision while generating the next reach. In π0.5 the same model selects subtasks at a slower rate and generates continuous actions at a faster rate.',
     zh: '抓空后，机器人要不要先靠近一点再试？策略可以在生成下一次伸手动作时重新判断。π0.5 用同一个模型以较低频率选择子任务，以较高频率生成连续的全身动作。',
@@ -460,6 +511,7 @@ const BOUNDARY_TRENDS = [
   },
   {
     id: 'controller', tabEn: 'Whole-body controller', tabZh: '全身控制器',
+    dirEn: 'Controlling → Acting', dirZh: '实时控制 → 动作生成', arrow: '↑',
     titleEn: 'One hand target leaves several ways to move', titleZh: '给定手部目标，身体仍有多种走法',
     en: 'The controller can extend an arm, lean the torso or take a step. HoMeR uses constrained inverse kinematics to coordinate the arm and base. UMI-on-Legs learns how to coordinate the arm and legs.',
     zh: '为了把手送到指定位置，控制器可以伸臂、前倾或迈步。HoMeR 用带约束的逆运动学协调手臂和底盘，UMI-on-Legs 则通过学习协调手臂和腿。',
@@ -807,24 +859,591 @@ function renderScenarios() {
   }).join('');
 }
 
+/* ---------- §2 Animated Boundary Expansion Diagram (Fig. 4) ---------- */
+const BEXP_CYCLE_MS = 5350;
+const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2);
+const easeOutCubic = t => 1 - ((1 - clamp01(t)) ** 3);
+const smoothstep = (e0, e1, x) => {
+  const t = clamp01((x - e0) / (e1 - e0));
+  return t * t * (3 - 2 * t);
+};
+
+function paintBoundaryExp(p, q, r, focus = 'all') {
+  boundaryAnim.p = p;
+  boundaryAnim.q = q;
+  boundaryAnim.r = r;
+
+  const svg = document.getElementById('boundaryExpSvg');
+  if (!svg) return;
+  svg.dataset.focus = focus;
+
+  // Equal 3-band baseline (y=136, y=278) smoothly morphing into paper Fig. 4 proportions (y=108, y=306)
+  const topShift = Math.max(p, q);
+  const midInvade = Math.max(p, r);
+  const yTopNum = 136 - 28 * topShift;
+  const yBotNum = 278 + 28 * r;
+  const yANum = yTopNum + 86 * p;
+  const yPNum = yTopNum - 86 * q;
+  const yCNum = yBotNum - 86 * r;
+
+  const yTop = yTopNum.toFixed(2);
+  const yBot = yBotNum.toFixed(2);
+  const yA = yANum.toFixed(2);
+  const yP = yPNum.toFixed(2);
+  const yC = yCNum.toFixed(2);
+
+  const dTop = `M5 ${yTop}H304 C345 ${yTop} 324 ${yA} 374 ${yA} H675 C727 ${yA} 703 ${yTop} 745 ${yTop} C785 ${yTop} 761 ${yP} 813 ${yP} H1078 C1133 ${yP} 1104 ${yTop} 1155 ${yTop}`;
+  const dBot = `M5 ${yBot}H304 C345 ${yBot} 324 ${yC} 374 ${yC} H726 C778 ${yC} 754 ${yBot} 796 ${yBot} H1155`;
+
+  document.getElementById('bexpFillTop').setAttribute('d', `${dTop}V0H5Z`);
+  document.getElementById('bexpSeamTop').setAttribute('d', dTop);
+  document.getElementById('bexpFillBot').setAttribute('d', `${dBot}V414H5Z`);
+  document.getElementById('bexpSeamBot').setAttribute('d', dBot);
+
+  const dashTop = document.getElementById('bexpDashTop');
+  const dashBot = document.getElementById('bexpDashBot');
+  if (dashTop) dashTop.setAttribute('d', `M8 ${yTop}H1152`);
+  if (dashBot) dashBot.setAttribute('d', `M8 ${yBot}H1152`);
+
+  const hitA = document.getElementById('bexpHitAgent');
+  const hitP = document.getElementById('bexpHitPolicy');
+  const hitC = document.getElementById('bexpHitCtrl');
+  if (hitA) hitA.setAttribute('d', `${dTop} V5 H5 Z`);
+  if (hitP) hitP.setAttribute('d', `${dTop} V${yBot} H796 C754 ${yBot} 778 ${yC} 726 ${yC} H374 C324 ${yC} 345 ${yBot} 304 ${yBot} H5 Z`);
+  if (hitC) hitC.setAttribute('d', `${dBot} V409 H5 Z`);
+
+  // Elastic reflow of core headers & conventional task blocks (zero awkward whitespace in baseline or focus!)
+  const topDy = (5 + yTopNum) / 2 - 56.5;
+  const midDy = (yTopNum + yBotNum) / 2 - 207;
+  const botDy = (yBotNum + 409) / 2 - 357.5;
+
+  const headA = document.getElementById('bexpHeadAgent');
+  const taskA = document.getElementById('bexpTaskAgent');
+  if (headA) headA.setAttribute('transform', `translate(0 ${topDy.toFixed(2)})`);
+  if (taskA) {
+    // Centered around x=702 when q=0; smoothly yields left to x=567 ahead of Policy's upward bulge
+    const taskADx = 135 * (1 - easeOutCubic(q));
+    taskA.setAttribute('transform', `translate(${taskADx.toFixed(2)} ${topDy.toFixed(2)})`);
+  }
+
+  const headP = document.getElementById('bexpHeadPolicy');
+  const taskP = document.getElementById('bexpTaskPolicy');
+  if (headP) headP.setAttribute('transform', `translate(0 ${midDy.toFixed(2)})`);
+  if (taskP) {
+    // Centered at x=700 when uninvaded; glides right ahead of Planning/Controller bulges to x=935 (exact Fig. 4)
+    const invadeEase = easeOutCubic(midInvade);
+    const qEase = easeOutCubic(q);
+    const taskPDx = -235 * (1 - invadeEase) + 90 * qEase * (1 - invadeEase);
+    const taskPDy = midDy - 10 * (1 - Math.max(invadeEase, qEase));
+    taskP.setAttribute('transform', `translate(${taskPDx.toFixed(2)} ${taskPDy.toFixed(2)})`);
+  }
+
+  const headC = document.getElementById('bexpHeadCtrl');
+  const taskC = document.getElementById('bexpTaskCtrl');
+  if (headC) headC.setAttribute('transform', `translate(0 ${botDy.toFixed(2)})`);
+  if (taskC) taskC.setAttribute('transform', `translate(0 ${botDy.toFixed(2)})`);
+
+  const dA = `M304 ${yTop}C345 ${yTop} 324 ${yA} 374 ${yA}H675 C727 ${yA} 703 ${yTop} 745 ${yTop}`;
+  const dP = `M745 ${yTop}C785 ${yTop} 761 ${yP} 813 ${yP}H1078 C1133 ${yP} 1104 ${yTop} 1155 ${yTop}`;
+  const dC = `M304 ${yBot}C345 ${yBot} 324 ${yC} 374 ${yC}H726 C778 ${yC} 754 ${yBot} 796 ${yBot}`;
+
+  const sA = document.getElementById('bexpStrokeAgent');
+  const sP = document.getElementById('bexpStrokePolicy');
+  const sC = document.getElementById('bexpStrokeCtrl');
+  sA.setAttribute('d', dA);
+  sA.setAttribute('opacity', smoothstep(0.02, 0.2, p).toFixed(3));
+  sP.setAttribute('d', dP);
+  sP.setAttribute('opacity', smoothstep(0.02, 0.2, q).toFixed(3));
+  sC.setAttribute('d', dC);
+  sC.setAttribute('opacity', smoothstep(0.02, 0.2, r).toFixed(3));
+
+  const gA = document.getElementById('bexpGlowAgent');
+  const gP = document.getElementById('bexpGlowPolicy');
+  const gC = document.getElementById('bexpGlowCtrl');
+  gA.setAttribute('d', dA);
+  gA.setAttribute('opacity', (0.24 * Math.sin(Math.PI * p) + (focus === 'agent' ? 0.14 * p : 0)).toFixed(3));
+  gP.setAttribute('d', dP);
+  gP.setAttribute('opacity', (0.24 * Math.sin(Math.PI * q) + (focus === 'policy' ? 0.14 * q : 0)).toFixed(3));
+  gC.setAttribute('d', dC);
+  gC.setAttribute('opacity', (0.24 * Math.sin(Math.PI * r) + (focus === 'controller' ? 0.14 * r : 0)).toFixed(3));
+
+  const arrA = document.getElementById('bexpArrowAgent');
+  arrA.setAttribute('transform', `translate(378 ${(yTopNum - 24 * (1 - p)).toFixed(2)}) scale(1 ${(0.35 + 0.65 * p).toFixed(3)})`);
+  arrA.setAttribute('opacity', smoothstep(0.04, 0.34, p).toFixed(3));
+
+  const arrP = document.getElementById('bexpArrowPolicy');
+  arrP.setAttribute('transform', `translate(812 ${(yTopNum + 24 * (1 - q)).toFixed(2)}) scale(1 ${(-(0.35 + 0.65 * q)).toFixed(3)})`);
+  arrP.setAttribute('opacity', smoothstep(0.04, 0.34, q).toFixed(3));
+
+  const arrC = document.getElementById('bexpArrowCtrl');
+  arrC.setAttribute('transform', `translate(378 ${(yBotNum + 24 * (1 - r)).toFixed(2)}) scale(1 ${(-(0.35 + 0.65 * r)).toFixed(3)})`);
+  arrC.setAttribute('opacity', smoothstep(0.04, 0.34, r).toFixed(3));
+
+  const txtA = document.getElementById('bexpExpTextAgent');
+  const txtADy = (yTopNum + yANum) / 2 - 151 - 10 * (1 - p);
+  txtA.setAttribute('opacity', smoothstep(0.32, 0.85, p).toFixed(3));
+  txtA.setAttribute('transform', `translate(0 ${txtADy.toFixed(2)})`);
+
+  const txtP = document.getElementById('bexpExpTextPolicy');
+  const txtPDy = (yTopNum + yPNum) / 2 - 65 + 10 * (1 - q);
+  txtP.setAttribute('opacity', smoothstep(0.32, 0.85, q).toFixed(3));
+  txtP.setAttribute('transform', `translate(0 ${txtPDy.toFixed(2)})`);
+
+  const txtC = document.getElementById('bexpExpTextCtrl');
+  const txtCDy = (yBotNum + yCNum) / 2 - 263 + 10 * (1 - r);
+  txtC.setAttribute('opacity', smoothstep(0.32, 0.85, r).toFixed(3));
+  txtC.setAttribute('transform', `translate(0 ${txtCDy.toFixed(2)})`);
+}
+
+function sampleOverviewCycle(elapsedMs) {
+  const e = ((elapsedMs % BEXP_CYCLE_MS) + BEXP_CYCLE_MS) % BEXP_CYCLE_MS;
+  let p = 0, q = 0, r = 0;
+  let phase = 'base';
+  let tone = 'neutral';
+
+  if (e < 4750) {
+    p = e < 450 ? 0 : (e < 1150 ? easeInOutCubic((e - 450) / 700) : 1);
+    q = e < 950 ? 0 : (e < 1650 ? easeInOutCubic((e - 950) / 700) : 1);
+    r = e < 1450 ? 0 : (e < 2150 ? easeInOutCubic((e - 1450) / 700) : 1);
+
+    if (e < 450) {
+      phase = 'base';
+    } else if (e < 1000) {
+      phase = 'agent';
+      tone = 'agent';
+    } else if (e < 1500) {
+      phase = 'policy';
+      tone = 'policy';
+    } else if (e < 2150) {
+      phase = 'controller';
+      tone = 'controller';
+    } else {
+      phase = 'full';
+    }
+  } else {
+    const k = 1 - easeInOutCubic((e - 4750) / 600);
+    p = k; q = k; r = k;
+    phase = 'base';
+  }
+  return { p, q, r, phase, tone, progress: e / BEXP_CYCLE_MS };
+}
+
+function updateBoundaryChrome(phase, tone, progress) {
+  const dict = I18N[CURRENT_LANG];
+  const badge = document.getElementById('boundaryPhaseBadge');
+  if (badge) {
+    const isFocus = state.activeStack !== 'all';
+    if (isFocus) {
+      const tr = BOUNDARY_TRENDS.find(t => t.id === state.activeStack);
+      badge.textContent = tr ? (CURRENT_LANG === 'zh' ? tr.dirZh : tr.dirEn) : '';
+      badge.dataset.tone = state.activeStack;
+    } else {
+      const phaseMap = {
+        base: dict.bexpPhaseBase,
+        agent: dict.bexpPhaseAgent,
+        policy: dict.bexpPhasePolicy,
+        controller: dict.bexpPhaseController,
+        full: dict.bexpPhaseFull,
+      };
+      badge.textContent = phaseMap[phase] || dict.bexpPhaseFull;
+      badge.dataset.tone = tone || 'neutral';
+    }
+  }
+
+  const fill = document.getElementById('boundaryProgressFill');
+  if (fill && typeof progress === 'number') {
+    fill.style.width = `${(clamp01(progress) * 100).toFixed(1)}%`;
+    fill.dataset.tone = tone || 'neutral';
+  }
+
+  const toggleBtn = document.getElementById('btnBoundaryToggle');
+  const toggleLbl = document.getElementById('btnBoundaryToggleLabel');
+  if (toggleBtn && toggleLbl) {
+    const inOverview = state.activeStack === 'all';
+    const isPlayingOverview = inOverview && boundaryAnim.playing;
+    toggleBtn.setAttribute('aria-pressed', String(isPlayingOverview));
+    toggleLbl.textContent = inOverview
+      ? (isPlayingOverview ? dict.bexpPause : dict.bexpPlay)
+      : dict.bexpPlayAll;
+  }
+
+  const replayBtn = document.getElementById('btnBoundaryReplay');
+  if (replayBtn) {
+    replayBtn.title = dict.bexpReplay;
+    replayBtn.setAttribute('aria-label', dict.bexpReplay);
+  }
+  const zoomBtn = document.getElementById('btnBoundaryZoom');
+  if (zoomBtn) {
+    zoomBtn.title = dict.bexpZoom;
+    zoomBtn.setAttribute('aria-label', dict.bexpZoom);
+  }
+  const debateZoomBtn = document.getElementById('btnDebateZoom');
+  if (debateZoomBtn) {
+    debateZoomBtn.title = dict.bexpZoom;
+    debateZoomBtn.setAttribute('aria-label', dict.bexpZoom);
+  }
+
+  if (state.activeStack === 'all') {
+    document.querySelectorAll('#stackDetailPanel .boundary-mini-card').forEach(card => {
+      const live = phase === card.dataset.st || phase === 'full';
+      card.dataset.live = String(live);
+    });
+  }
+}
+
+function stopBoundaryRaf() {
+  if (boundaryAnim.rafId !== null) {
+    cancelAnimationFrame(boundaryAnim.rafId);
+    boundaryAnim.rafId = null;
+  }
+  boundaryAnim.lastTs = null;
+}
+
+function tickBoundaryOverview(ts) {
+  if (state.activeStack !== 'all' || !boundaryAnim.playing) {
+    stopBoundaryRaf();
+    return;
+  }
+  if (boundaryAnim.lastTs !== null) {
+    const dt = Math.min(80, Math.max(0, ts - boundaryAnim.lastTs));
+    boundaryAnim.cycleElapsed = (boundaryAnim.cycleElapsed + dt) % BEXP_CYCLE_MS;
+  }
+  boundaryAnim.lastTs = ts;
+
+  const s = sampleOverviewCycle(boundaryAnim.cycleElapsed);
+  boundaryAnim.livePhase = s.phase;
+  paintBoundaryExp(s.p, s.q, s.r, 'all');
+  updateBoundaryChrome(s.phase, s.tone, s.progress);
+  boundaryAnim.rafId = requestAnimationFrame(tickBoundaryOverview);
+}
+
+function startBoundaryOverview(resetToStart = false) {
+  stopBoundaryRaf();
+  boundaryAnim.focusAnim = null;
+  if (resetToStart) boundaryAnim.cycleElapsed = 0;
+  boundaryAnim.playing = true;
+  boundaryAnim.userPaused = false;
+  const s = sampleOverviewCycle(boundaryAnim.cycleElapsed);
+  boundaryAnim.livePhase = s.phase;
+  paintBoundaryExp(s.p, s.q, s.r, 'all');
+  updateBoundaryChrome(s.phase, s.tone, s.progress);
+  boundaryAnim.rafId = requestAnimationFrame(tickBoundaryOverview);
+}
+
+function pauseBoundaryOverview(byUser = true) {
+  if (byUser) boundaryAnim.userPaused = true;
+  boundaryAnim.playing = false;
+  stopBoundaryRaf();
+  const s = sampleOverviewCycle(boundaryAnim.cycleElapsed);
+  updateBoundaryChrome(s.phase, s.tone, s.progress);
+}
+
+function startBoundaryFocus(moduleId, forceAnimate = false) {
+  stopBoundaryRaf();
+  boundaryAnim.playing = false;
+
+  const target = {
+    p: moduleId === 'agent' ? 1 : 0,
+    q: moduleId === 'policy' ? 1 : 0,
+    r: moduleId === 'controller' ? 1 : 0,
+  };
+
+  if (prefersReducedMotion() && !forceAnimate) {
+    paintBoundaryExp(target.p, target.q, target.r, moduleId);
+    updateBoundaryChrome(moduleId, moduleId, 1);
+    return;
+  }
+
+  const from = { p: boundaryAnim.p, q: boundaryAnim.q, r: boundaryAnim.r };
+  const targetStart = moduleId === 'agent' ? from.p : (moduleId === 'policy' ? from.q : from.r);
+  const needsReset = forceAnimate || targetStart > 0.55;
+  const resetMs = needsReset ? 160 : 0;
+  const expandMs = 520;
+  const totalMs = resetMs + expandMs;
+  const startTs = performance.now();
+
+  function stepFocus(now) {
+    if (state.activeStack !== moduleId) {
+      stopBoundaryRaf();
+      return;
+    }
+    const elapsed = now - startTs;
+    let p, q, r;
+    if (needsReset) {
+      if (elapsed < resetMs) {
+        const k = 1 - easeInOutCubic(elapsed / resetMs);
+        p = from.p * k; q = from.q * k; r = from.r * k;
+      } else {
+        const k = easeInOutCubic(clamp01((elapsed - resetMs) / expandMs));
+        p = moduleId === 'agent' ? k : 0;
+        q = moduleId === 'policy' ? k : 0;
+        r = moduleId === 'controller' ? k : 0;
+      }
+    } else {
+      const kRetract = 1 - easeInOutCubic(clamp01(elapsed / 240));
+      const kExpand = easeInOutCubic(clamp01((elapsed - 20) / expandMs));
+      p = moduleId === 'agent' ? from.p + (1 - from.p) * kExpand : from.p * kRetract;
+      q = moduleId === 'policy' ? from.q + (1 - from.q) * kExpand : from.q * kRetract;
+      r = moduleId === 'controller' ? from.r + (1 - from.r) * kExpand : from.r * kRetract;
+    }
+
+    paintBoundaryExp(p, q, r, moduleId);
+    updateBoundaryChrome(moduleId, moduleId, clamp01(elapsed / totalMs));
+
+    if (elapsed < totalMs) {
+      boundaryAnim.rafId = requestAnimationFrame(stepFocus);
+    } else {
+      paintBoundaryExp(target.p, target.q, target.r, moduleId);
+      updateBoundaryChrome(moduleId, moduleId, 1);
+      stopBoundaryRaf();
+    }
+  }
+
+  boundaryAnim.rafId = requestAnimationFrame(stepFocus);
+}
+
+function selectStackView(nextView, { replayIfSame = false, userAction = true } = {}) {
+  const prevView = state.activeStack;
+  state.activeStack = nextView;
+  renderStacks();
+
+  if (nextView === 'all') {
+    if (prefersReducedMotion() && !replayIfSame) {
+      stopBoundaryRaf();
+      boundaryAnim.playing = false;
+      boundaryAnim.userPaused = true;
+      boundaryAnim.cycleElapsed = 3000;
+      boundaryAnim.livePhase = 'full';
+      paintBoundaryExp(1, 1, 1, 'all');
+      updateBoundaryChrome('full', 'neutral', 1);
+    } else {
+      startBoundaryOverview(prevView !== 'all' || replayIfSame);
+    }
+    return;
+  }
+
+  if (userAction || replayIfSame) {
+    startBoundaryFocus(nextView, replayIfSame || prevView === nextView);
+  }
+}
+
+function initBoundaryFigure() {
+  const fig = document.getElementById('boundary-squeeze');
+  const svg = document.getElementById('boundaryExpSvg');
+  if (!fig || !svg) return;
+
+  const toggleBtn = document.getElementById('btnBoundaryToggle');
+  const replayBtn = document.getElementById('btnBoundaryReplay');
+
+  toggleBtn.addEventListener('click', () => {
+    if (state.activeStack !== 'all') {
+      selectStackView('all', { replayIfSame: true, userAction: true });
+      return;
+    }
+    if (boundaryAnim.playing) pauseBoundaryOverview(true);
+    else startBoundaryOverview(false);
+  });
+
+  replayBtn.addEventListener('click', () => {
+    if (state.activeStack === 'all') {
+      startBoundaryOverview(true);
+    } else {
+      startBoundaryFocus(state.activeStack, true);
+    }
+  });
+
+  svg.querySelectorAll('.bexp-hit').forEach(hit => {
+    const activate = () => {
+      const mod = hit.dataset.module;
+      if (mod) selectStackView(mod, { replayIfSame: true, userAction: true });
+    };
+    hit.addEventListener('click', activate);
+    hit.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+
+  if (prefersReducedMotion()) {
+    boundaryAnim.cycleElapsed = 3000;
+    boundaryAnim.userPaused = true;
+    boundaryAnim.playing = false;
+    boundaryAnim.livePhase = 'full';
+    paintBoundaryExp(1, 1, 1, 'all');
+    updateBoundaryChrome('full', 'neutral', 1);
+  } else {
+    boundaryAnim.cycleElapsed = 0;
+    boundaryAnim.livePhase = 'base';
+    paintBoundaryExp(0, 0, 0, 'all');
+    updateBoundaryChrome('base', 'neutral', 0);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    boundaryAnim.inView = entry.isIntersecting;
+    if (state.activeStack !== 'all') return;
+    if (entry.isIntersecting) {
+      if (!boundaryAnim.userPaused && !prefersReducedMotion()) {
+        startBoundaryOverview(false);
+      }
+    } else if (boundaryAnim.playing) {
+      pauseBoundaryOverview(false);
+    }
+  }, { threshold: 0.2 });
+  observer.observe(fig);
+}
+
+function initDebateFigure() {
+  const stage = document.getElementById('debateStage');
+  if (!stage) return;
+
+  const debaters = Array.from(stage.querySelectorAll('.debater[data-side]'));
+  const cols = Array.from(document.querySelectorAll('.general-comparison .h-col[data-debate-col]'));
+  let hoveredSide = '';
+  let pinnedSide = '';
+
+  function syncDebateState() {
+    const active = hoveredSide || pinnedSide;
+    stage.dataset.active = active;
+    debaters.forEach(el => {
+      el.setAttribute('aria-pressed', String(el.dataset.side === pinnedSide));
+    });
+    cols.forEach(col => {
+      col.classList.toggle('is-highlighted', Boolean(active) && col.dataset.debateCol === active);
+    });
+  }
+
+  debaters.forEach(el => {
+    const side = el.dataset.side;
+    el.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      hoveredSide = side;
+      syncDebateState();
+    });
+    el.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      if (hoveredSide === side) {
+        hoveredSide = '';
+        syncDebateState();
+      }
+    });
+    el.addEventListener('click', () => {
+      pinnedSide = pinnedSide === side ? '' : side;
+      if (!pinnedSide && hoveredSide === side) hoveredSide = '';
+      syncDebateState();
+    });
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pinnedSide = pinnedSide === side ? '' : side;
+        syncDebateState();
+      } else if (e.key === 'Escape' && (pinnedSide || hoveredSide)) {
+        pinnedSide = '';
+        hoveredSide = '';
+        syncDebateState();
+      }
+    });
+    el.addEventListener('focus', () => {
+      if (!hoveredSide) {
+        hoveredSide = side;
+        syncDebateState();
+      }
+    });
+    el.addEventListener('blur', () => {
+      if (hoveredSide === side) {
+        hoveredSide = '';
+        syncDebateState();
+      }
+    });
+  });
+
+  cols.forEach(col => {
+    const side = col.dataset.debateCol;
+    col.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      hoveredSide = side;
+      syncDebateState();
+    });
+    col.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      if (hoveredSide === side) {
+        hoveredSide = '';
+        syncDebateState();
+      }
+    });
+  });
+
+  document.addEventListener('click', e => {
+    if (!pinnedSide) return;
+    if (!(e.target instanceof Element) || !e.target.closest('#generalist-specialist, .general-comparison')) {
+      pinnedSide = '';
+      syncDebateState();
+    }
+  });
+}
+
 function renderStacks() {
   const isZh = CURRENT_LANG === 'zh';
+  const dict = I18N[CURRENT_LANG];
   const tabs = document.getElementById('stackTabs');
-  tabs.innerHTML = BOUNDARY_TRENDS.map(tr =>
-    `<button type="button" class="sel-btn ${tr.id === state.activeStack ? 'active' : ''}" aria-pressed="${tr.id === state.activeStack}" data-st="${tr.id}">${esc(isZh ? tr.tabZh : tr.tabEn)}</button>`
+  const allBtn = `<button type="button" class="sel-btn ${state.activeStack === 'all' ? 'active' : ''}" aria-pressed="${state.activeStack === 'all'}" data-st="all">${esc(dict.bexpAll)}</button>`;
+  const modBtns = BOUNDARY_TRENDS.map(tr =>
+    `<button type="button" class="sel-btn ${tr.id === state.activeStack ? 'active' : ''}" aria-pressed="${tr.id === state.activeStack}" data-st="${tr.id}"><span class="boundary-tab-dot dot-${tr.id}" aria-hidden="true"></span>${esc(isZh ? tr.tabZh : tr.tabEn)}</button>`
   ).join('');
+  tabs.innerHTML = allBtn + modBtns;
+
   tabs.querySelectorAll('.sel-btn').forEach(b => b.addEventListener('click', () => {
-    state.activeStack = b.dataset.st;
-    renderStacks();
+    selectStackView(b.dataset.st, { replayIfSame: true, userAction: true });
   }));
 
-  const cur = BOUNDARY_TRENDS.find(t => t.id === state.activeStack) || BOUNDARY_TRENDS[0];
-  document.getElementById('stackDetailPanel').innerHTML = `
-    <div class="layer-body-col">
-      <h4>${esc(isZh ? cur.titleZh : cur.titleEn)}</h4>
-      <p>${esc(isZh ? cur.zh : cur.en)}</p>
-      ${renderInlineRefs(cur.papers)}
-    </div>`;
+  const panel = document.getElementById('stackDetailPanel');
+  if (state.activeStack === 'all') {
+    panel.innerHTML = `
+      <div class="boundary-overview-grid">
+        ${BOUNDARY_TRENDS.map(tr => {
+          const live = boundaryAnim.livePhase === tr.id || boundaryAnim.livePhase === 'full';
+          return `
+            <button type="button" class="boundary-mini-card" data-st="${tr.id}" data-live="${live}">
+              <span class="boundary-mini-kicker">${esc(isZh ? tr.tabZh : tr.tabEn)} ${tr.arrow}</span>
+              <span class="boundary-mini-title">${esc(isZh ? tr.titleZh : tr.titleEn)}</span>
+              <span class="boundary-mini-hint">${esc(isZh ? tr.dirZh : tr.dirEn)} · ${esc(dict.bexpClickHint)}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>`;
+    panel.querySelectorAll('.boundary-mini-card').forEach(card => {
+      card.addEventListener('click', () => selectStackView(card.dataset.st, { replayIfSame: true, userAction: true }));
+    });
+  } else {
+    const cur = BOUNDARY_TRENDS.find(t => t.id === state.activeStack) || BOUNDARY_TRENDS[0];
+    panel.innerHTML = `
+      <div class="layer-body-col">
+        <div class="boundary-focus-head">
+          <div class="boundary-focus-title">
+            <span class="boundary-tab-dot dot-${cur.id}" aria-hidden="true"></span>
+            <h4>${esc(isZh ? cur.titleZh : cur.titleEn)}</h4>
+            <span class="boundary-dir-pill" data-st="${cur.id}">${esc(isZh ? cur.dirZh : cur.dirEn)}</span>
+          </div>
+          <button type="button" class="boundary-back-btn" id="btnBoundaryBackAll">${esc(dict.bexpBackAll)}</button>
+        </div>
+        <p>${esc(isZh ? cur.zh : cur.en)}</p>
+        ${renderInlineRefs(cur.papers)}
+      </div>`;
+    document.getElementById('btnBoundaryBackAll').addEventListener('click', () => {
+      selectStackView('all', { replayIfSame: false, userAction: true });
+    });
+  }
+
+  const s = sampleOverviewCycle(boundaryAnim.cycleElapsed);
+  updateBoundaryChrome(
+    state.activeStack === 'all' ? boundaryAnim.livePhase : state.activeStack,
+    state.activeStack === 'all' ? s.tone : state.activeStack,
+    state.activeStack === 'all' ? s.progress : undefined
+  );
+
   document.getElementById('toolRefs').innerHTML = renderInlineRefs(['pieri2026plami', 'song2026mobilerua']);
   document.getElementById('policyRefs').innerHTML = renderInlineRefs(['xue2026ora', 'pi2026pi1']);
 }
@@ -1236,15 +1855,19 @@ window.openPaperModal = function(id) {
   takeaway.hidden = !tk;
 
   document.getElementById('modalMetaGrid').innerHTML = `
-    <div><span style="font-family:var(--mono);font-size:11px;color:var(--faint);">${isZh ? '本体类型' : 'EMBODIMENTS'}</span><br/>${esc(p.embodiments.map(localLabel).join(', '))}</div>
-    <div><span style="font-family:var(--mono);font-size:11px;color:var(--faint);">${isZh ? '引用章节' : 'SURVEY CROSS-REF'}</span><br/>${esc(p.sections.join(', '))}</div>
+    <div><span style="font-family:var(--mono);font-size:11px;color:var(--faint);">${isZh ? '本体类型' : 'EMBODIMENTS'}</span><br/>${esc((p.embodiments || []).length ? p.embodiments.map(localLabel).join(', ') : (isZh ? '见原论文' : 'See paper'))}</div>
+    <div><span style="font-family:var(--mono);font-size:11px;color:var(--faint);">${isZh ? '引用章节' : 'SURVEY CROSS-REF'}</span><br/>${esc((p.sections || []).join(', ') || 'Fig. 2')}</div>
   `;
 
   document.getElementById('modalBibtex').textContent = p.bibtex;
   document.getElementById('btnModalCopyBib').onclick = () => copyPaperBib(p.id);
 
   const linkEl = document.getElementById('modalUrlLink');
-  if (p.url) { linkEl.href = p.url; linkEl.style.display = 'inline-flex'; }
+  if (p.url) {
+    linkEl.href = p.url;
+    linkEl.textContent = isZh ? '打开原论文 ↗' : 'Open Paper ↗';
+    linkEl.style.display = 'inline-flex';
+  }
   else linkEl.style.display = 'none';
 
   document.getElementById('btnModalCopyBib').textContent = isZh ? '复制 BibTeX' : 'Copy BibTeX';
@@ -1318,6 +1941,7 @@ function applyLanguage(lang) {
   renderBenchmarksTable();
   renderIndustryTable();
   updateSavedUI();
+  updateTimelineChrome();
 }
 
 function applyTheme(theme) {
@@ -1327,14 +1951,197 @@ function applyTheme(theme) {
   document.getElementById('iconSun').style.display = theme === 'dark' ? 'block' : 'none';
 }
 
+/* ---------- §2 Interactive PAC Timeline Overlay (Fig. 2) ---------- */
+const TIMELINE_BRANCH_ACCENT = {
+  planning: '#2f5ce0',
+  'planning-acting': '#2a6db8',
+  acting: '#0c8ea6',
+  'acting-controlling': '#0c8982',
+  controlling: '#148b5b',
+  'planning-controlling': '#1d7a84',
+  'all-three': '#2667a8',
+};
+
+let activeTimelineNodeEl = null;
+
+function formatTimelineLayerLabel(layers) {
+  const isZh = CURRENT_LANG === 'zh';
+  const map = isZh
+    ? { Planning: '规划', Acting: '动作生成', Controlling: '实时控制' }
+    : { Planning: 'Planning', Acting: 'Acting', Controlling: 'Controlling' };
+  return (layers || []).map(l => map[l] || l).join(' · ');
+}
+
+function updateTimelineChrome() {
+  const zoomBtn = document.getElementById('btnTimelineZoom');
+  if (zoomBtn) {
+    const lbl = I18N[CURRENT_LANG].tlZoom;
+    zoomBtn.title = lbl;
+    zoomBtn.setAttribute('aria-label', lbl);
+  }
+  if (activeTimelineNodeEl) {
+    const idx = Number(activeTimelineNodeEl.dataset.idx);
+    if (TIMELINE_NODES[idx]) showTimelineTooltip(activeTimelineNodeEl, TIMELINE_NODES[idx]);
+  }
+}
+
+function hideTimelineTooltip() {
+  const tip = document.getElementById('timelineTooltip');
+  if (tip) tip.hidden = true;
+  if (activeTimelineNodeEl) {
+    activeTimelineNodeEl.classList.remove('is-active');
+    activeTimelineNodeEl = null;
+  }
+}
+
+function showTimelineTooltip(anchorEl, node) {
+  const frame = document.querySelector('#timeline .timeline-frame');
+  const tip = document.getElementById('timelineTooltip');
+  if (!frame || !tip) return;
+
+  const p = PAPERS_BY_ID[node.paperId];
+  if (!p) return;
+
+  if (activeTimelineNodeEl && activeTimelineNodeEl !== anchorEl) {
+    activeTimelineNodeEl.classList.remove('is-active');
+  }
+  activeTimelineNodeEl = anchorEl;
+  anchorEl.classList.add('is-active');
+
+  const accent = TIMELINE_BRANCH_ACCENT[node.branch] || '#0c8ea6';
+  const dotsHtml = (node.layers || []).map(l =>
+    `<span class="tl-tip-dot d-${l.toLowerCase()}" aria-hidden="true"></span>`
+  ).join('');
+  const venueParts = [p.year, p.venue].filter(Boolean).join(' · ');
+  const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+  const dict = I18N[CURRENT_LANG];
+  const hint = isMac ? dict.tlClickHintMac : dict.tlClickHintWin;
+
+  tip.style.setProperty('--tl-tip-accent', accent);
+  tip.innerHTML = `
+    <div class="tl-tip-meta">
+      <span class="tl-tip-layers"><span class="tl-tip-dots">${dotsHtml}</span>${esc(formatTimelineLayerLabel(node.layers))}</span>
+      <span class="tl-tip-venue">${esc(venueParts)}</span>
+    </div>
+    <div class="tl-tip-title">${esc(p.title)}</div>
+    ${p.authors ? `<div class="tl-tip-authors">${esc(p.authors)}</div>` : ''}
+    <div class="tl-tip-foot"><span>${esc(hint)}</span></div>
+  `;
+
+  tip.hidden = false;
+  const fRect = frame.getBoundingClientRect();
+  const nRect = anchorEl.getBoundingClientRect();
+  const tRect = tip.getBoundingClientRect();
+
+  const pillCx = nRect.left - fRect.left + nRect.width / 2;
+  const pillTop = nRect.top - fRect.top;
+  const pillBot = nRect.bottom - fRect.top;
+
+  const pad = 10;
+  const left = Math.max(pad, Math.min(fRect.width - tRect.width - pad, pillCx - tRect.width / 2));
+  const place = pillTop >= tRect.height + 14 ? 'top' : 'bottom';
+  const top = place === 'top' ? pillTop - tRect.height - 10 : pillBot + 10;
+  const arrowX = Math.max(16, Math.min(tRect.width - 16, pillCx - left));
+
+  tip.dataset.place = place;
+  tip.style.left = `${left.toFixed(1)}px`;
+  tip.style.top = `${top.toFixed(1)}px`;
+  tip.style.setProperty('--tl-arrow-x', `${arrowX.toFixed(1)}px`);
+}
+
+function renderTimelineOverlay() {
+  const svg = document.getElementById('timelineOverlay');
+  if (!svg || !TIMELINE_NODES.length) return;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  svg.replaceChildren();
+  const frag = document.createDocumentFragment();
+
+  TIMELINE_NODES.forEach((node, idx) => {
+    const p = PAPERS_BY_ID[node.paperId];
+    if (!p) return;
+
+    const a = document.createElementNS(NS, 'a');
+    a.setAttribute('class', `tl-node tl-branch-${node.branch}`);
+    a.setAttribute('href', p.url || '#timeline');
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener noreferrer');
+    a.dataset.paperId = node.paperId;
+    a.dataset.idx = String(idx);
+    a.setAttribute('aria-label', `${node.label}: ${p.title}`);
+
+    const halo = document.createElementNS(NS, 'rect');
+    halo.setAttribute('class', 'tl-halo');
+    halo.setAttribute('x', (node.x - 2.6).toFixed(1));
+    halo.setAttribute('y', (node.y - 2.6).toFixed(1));
+    halo.setAttribute('width', (node.w + 5.2).toFixed(1));
+    halo.setAttribute('height', (node.h + 5.2).toFixed(1));
+    halo.setAttribute('rx', '9.6');
+
+    const pill = document.createElementNS(NS, 'rect');
+    pill.setAttribute('class', 'tl-pill');
+    pill.setAttribute('x', node.x.toFixed(1));
+    pill.setAttribute('y', node.y.toFixed(1));
+    pill.setAttribute('width', node.w.toFixed(1));
+    pill.setAttribute('height', node.h.toFixed(1));
+    pill.setAttribute('rx', '7.2');
+
+    a.append(halo, pill);
+
+    a.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      showTimelineTooltip(a, node);
+    });
+    a.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      if (activeTimelineNodeEl === a) hideTimelineTooltip();
+    });
+    a.addEventListener('focus', () => showTimelineTooltip(a, node));
+    a.addEventListener('blur', () => {
+      if (activeTimelineNodeEl === a) hideTimelineTooltip();
+    });
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        hideTimelineTooltip();
+        return;
+      }
+      e.preventDefault();
+      hideTimelineTooltip();
+      openPaperModal(node.paperId);
+    });
+
+    frag.appendChild(a);
+  });
+
+  svg.appendChild(frag);
+  svg.addEventListener('pointerleave', hideTimelineTooltip);
+  updateTimelineChrome();
+}
+
 /* ---------- Bootstrapping ---------- */
 async function init() {
   try {
-    const [pRes, tRes] = await Promise.all([fetch('data/papers.json?v=pac-14-v1'), fetch('data/tables.json?v=pac-14-v1')]);
+    const [pRes, tRes, tlRes] = await Promise.all([
+      fetch('data/papers.json?v=pac-14-v1'),
+      fetch('data/tables.json?v=pac-14-v1'),
+      fetch('data/timeline-nodes.json?v=pac-14-v1')
+    ]);
     const pData = await pRes.json();
     TABLES = await tRes.json();
+    const tlData = tlRes.ok ? await tlRes.json() : null;
     for (const paper of pData.papers) PAPERS_BY_ID[paper.id] = paper;
 
+    if (tlData) {
+      for (const [pid, url] of Object.entries(tlData.urlOverrides || {})) {
+        if (PAPERS_BY_ID[pid] && !PAPERS_BY_ID[pid].url) PAPERS_BY_ID[pid].url = url;
+      }
+      for (const [pid, paper] of Object.entries(tlData.extraPapers || {})) {
+        if (!PAPERS_BY_ID[pid]) PAPERS_BY_ID[pid] = paper;
+      }
+      TIMELINE_NODES = tlData.nodes || [];
+    }
+
+    renderTimelineOverlay();
     renderScenarios();
     renderStacks();
     renderFrontiers();
@@ -1353,7 +2160,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const mascot = document.querySelector('.morphi-peek');
   const greetButton = document.getElementById('greetMorphi');
   initMorphiHint(greetButton);
-  const otherControls = 'a, button, input, select, textarea, label, summary, [contenteditable], [data-lightbox], #door-demo, .modal-backdrop, .drawer-backdrop';
+  const otherControls = 'a, button, input, select, textarea, label, summary, [contenteditable], [data-lightbox], #door-demo, #timeline, #boundary-squeeze, #generalist-specialist, .modal-backdrop, .drawer-backdrop';
   const entrances = ['left', 'right', 'bottom'];
   const lastPositions = new Map();
   const clickWindow = 400;
@@ -1476,6 +2283,8 @@ document.addEventListener('DOMContentLoaded', () => {
     else cancelAnimationFrame(state.simAnimId);
   });
   autoplay.observe(demo);
+  initBoundaryFigure();
+  initDebateFigure();
   document.querySelectorAll('.mode-pill').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
@@ -1502,6 +2311,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
+      hideTimelineTooltip();
       document.getElementById('paperModal').classList.remove('open');
       document.getElementById('lightboxModal').classList.remove('open');
       document.getElementById('readingDrawer').classList.remove('open');
@@ -1522,7 +2332,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-lightbox]').forEach(el => {
     el.addEventListener('click', () => {
       lbImg.src = el.dataset.lightbox;
-      lbImg.alt = el.querySelector('img').alt;
+      lbImg.alt = el.querySelector('img')?.alt || el.dataset.altText || '';
       document.getElementById('lightboxCap').textContent = el.dataset.caption || el.closest('figure')?.querySelector('figcaption')?.innerText || lbImg.alt;
       setLbScale(1);
       document.getElementById('lightboxModal').classList.add('open');

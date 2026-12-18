@@ -23,7 +23,7 @@ fi
 mapfile -d '' -t changed < <(git diff --no-renames --name-only -z "$base" HEAD -- index.html app.js styles.css data assets)
 for path in "${changed[@]}"; do
   case "$path" in
-    index.html|app.js|styles.css|data/papers.json|data/tables.json) ;;
+    index.html|app.js|styles.css|data/papers.json|data/tables.json|data/timeline-nodes.json) ;;
     assets/figs/*.webp|assets/figs/*.png|assets/figs/*.jpg|assets/figs/*.jpeg|assets/figs/*.gif|assets/figs/*.svg) ;;
     assets/fonts/*.woff2|assets/fonts/*OFL*.txt|assets/morphi-*.webp|assets/morphi-favicon.png) ;;
     *) continue ;;

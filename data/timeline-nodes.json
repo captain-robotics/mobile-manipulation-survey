@@ -1,0 +1,2565 @@
+{
+  "viewBox": [
+    1440,
+    838.8
+  ],
+  "nodes": [
+    {
+      "label": "OWMM-Agent",
+      "paperId": "owmmagent",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 580.2,
+      "y": 4.1,
+      "w": 99.3,
+      "h": 24.8
+    },
+    {
+      "label": "Dyna-2.1",
+      "paperId": "dyna2026dyna21",
+      "branch": "all-three",
+      "layers": [
+        "Planning",
+        "Acting",
+        "Controlling"
+      ],
+      "x": 912.7,
+      "y": 7.1,
+      "w": 100.6,
+      "h": 24.8
+    },
+    {
+      "label": "TAMPAgent",
+      "paperId": "ch3ref08",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 1145.6,
+      "y": 11.6,
+      "w": 93.8,
+      "h": 24.8
+    },
+    {
+      "label": "HiPhys-RSI",
+      "paperId": "hiphysrsi2026",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 1258.1,
+      "y": 19.9,
+      "w": 93.8,
+      "h": 24.8
+    },
+    {
+      "label": "ARPlace",
+      "paperId": "stulp2012arplace",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 55.5,
+      "y": 59.6,
+      "w": 82.4,
+      "h": 24.8
+    },
+    {
+      "label": "SayCan",
+      "paperId": "ichter2023saycan",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 265.2,
+      "y": 47.6,
+      "w": 68.2,
+      "h": 24.8
+    },
+    {
+      "label": "PaLM-E",
+      "paperId": "driess2023palme",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 347.6,
+      "y": 67.1,
+      "w": 76.9,
+      "h": 24.8
+    },
+    {
+      "label": "OK-Robot",
+      "paperId": "liu2024okrobot",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 438.1,
+      "y": 78.4,
+      "w": 81.1,
+      "h": 24.8
+    },
+    {
+      "label": "DynaMem",
+      "paperId": "sec4liu2025dynamem",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 474.5,
+      "y": 32.6,
+      "w": 90.5,
+      "h": 24.8
+    },
+    {
+      "label": "DoorBot",
+      "paperId": "wang2025doorbot",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 585.9,
+      "y": 64.1,
+      "w": 70.3,
+      "h": 24.8
+    },
+    {
+      "label": "Mobi-π",
+      "paperId": "ch3ref06",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 593.0,
+      "y": 34.1,
+      "w": 65.5,
+      "h": 24.8
+    },
+    {
+      "label": "MAESTRO",
+      "paperId": "shi2026maestro",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 668.2,
+      "y": 80.6,
+      "w": 86.4,
+      "h": 24.8
+    },
+    {
+      "label": "Cybo-Waiter",
+      "paperId": "cybowaiter2026",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 764.1,
+      "y": 87.4,
+      "w": 93.2,
+      "h": 24.8
+    },
+    {
+      "label": "3D Interaction Chains",
+      "paperId": "ch3ref07",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 764.5,
+      "y": 42.4,
+      "w": 133.0,
+      "h": 24.8
+    },
+    {
+      "label": "MessyMem",
+      "paperId": "ch3ref09",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 894.8,
+      "y": 85.9,
+      "w": 82.3,
+      "h": 24.8
+    },
+    {
+      "label": "KINO",
+      "paperId": "ch3ref05",
+      "branch": "planning-controlling",
+      "layers": [
+        "Planning",
+        "Controlling"
+      ],
+      "x": 910.1,
+      "y": 42.4,
+      "w": 78.8,
+      "h": 24.8
+    },
+    {
+      "label": "Cracking Mobile Manip.",
+      "paperId": "ch3v2ref181",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 986.2,
+      "y": 88.9,
+      "w": 145.8,
+      "h": 24.8
+    },
+    {
+      "label": "MobiAgent",
+      "paperId": "ch3v2ref166",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 1008.4,
+      "y": 48.4,
+      "w": 87.8,
+      "h": 24.8
+    },
+    {
+      "label": "FEIJOA",
+      "paperId": "ch3v2ref186",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 1132.9,
+      "y": 54.4,
+      "w": 75.6,
+      "h": 24.8
+    },
+    {
+      "label": "HITCH",
+      "paperId": "ch3v2ref183",
+      "branch": "planning-controlling",
+      "layers": [
+        "Planning",
+        "Controlling"
+      ],
+      "x": 1247.6,
+      "y": 79.9,
+      "w": 81.8,
+      "h": 24.8
+    },
+    {
+      "label": "PLAMI",
+      "paperId": "pieri2026plami",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 1358.5,
+      "y": 88.9,
+      "w": 71.6,
+      "h": 24.8
+    },
+    {
+      "label": "Belief-Space TAMP",
+      "paperId": "kaelbling2013integrated",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 62.2,
+      "y": 203.6,
+      "w": 120.2,
+      "h": 24.8
+    },
+    {
+      "label": "PDDLStream",
+      "paperId": "garrett2020pddlstream",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 197.0,
+      "y": 192.4,
+      "w": 90.5,
+      "h": 24.8
+    },
+    {
+      "label": "ActPerMoMa",
+      "paperId": "sec4jauhri2024actpermoma",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 385.1,
+      "y": 188.6,
+      "w": 115.4,
+      "h": 24.8
+    },
+    {
+      "label": "π₀.₅",
+      "paperId": "pi2025pi05",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 586.5,
+      "y": 190.1,
+      "w": 60.1,
+      "h": 24.8
+    },
+    {
+      "label": "SMMP",
+      "paperId": "jiao2025smmp",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 591.6,
+      "y": 226.1,
+      "w": 64.8,
+      "h": 24.8
+    },
+    {
+      "label": "Galaxea G0",
+      "paperId": "tl_galaxea2025g0",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 666.4,
+      "y": 190.1,
+      "w": 86.3,
+      "h": 24.8
+    },
+    {
+      "label": "MoTo",
+      "paperId": "wu2025moto",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 683.0,
+      "y": 226.1,
+      "w": 57.4,
+      "h": 24.8
+    },
+    {
+      "label": "Mobile UMI",
+      "paperId": "sec4huang2026mobileumi",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 766.1,
+      "y": 181.9,
+      "w": 87.8,
+      "h": 24.8
+    },
+    {
+      "label": "Door Diffusion Policy",
+      "paperId": "tl_yu2026doordiffusion",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 807.3,
+      "y": 218.6,
+      "w": 131.0,
+      "h": 24.8
+    },
+    {
+      "label": "Gemini Robotics 2",
+      "paperId": "deepmind2026geminirobotics2",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 862.5,
+      "y": 184.9,
+      "w": 124.5,
+      "h": 24.8
+    },
+    {
+      "label": "UnifoLM-WLA-1.0",
+      "paperId": "tl_unitree2026unifolmwla",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 997.1,
+      "y": 184.9,
+      "w": 122.3,
+      "h": 24.8
+    },
+    {
+      "label": "MoCaP",
+      "paperId": "ch3v2ref180",
+      "branch": "planning",
+      "layers": [
+        "Planning"
+      ],
+      "x": 1096.5,
+      "y": 214.9,
+      "w": 69.1,
+      "h": 24.8
+    },
+    {
+      "label": "Nav4Manip",
+      "paperId": "nav4manip",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 1158.2,
+      "y": 187.1,
+      "w": 77.6,
+      "h": 24.8
+    },
+    {
+      "label": "CARIO",
+      "paperId": "jin2026cario",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 1245.5,
+      "y": 218.6,
+      "w": 56.0,
+      "h": 24.8
+    },
+    {
+      "label": "Kairos 3.2",
+      "paperId": "tl_ace2026kairos32",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 1311.7,
+      "y": 189.4,
+      "w": 100.6,
+      "h": 24.8
+    },
+    {
+      "label": "FFRob",
+      "paperId": "ch3ref02",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 158.0,
+      "y": 232.1,
+      "w": 60.8,
+      "h": 24.8
+    },
+    {
+      "label": "GAMMA",
+      "paperId": "zhang2024gamma",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 366.2,
+      "y": 286.9,
+      "w": 80.3,
+      "h": 24.8
+    },
+    {
+      "label": "Legged Door Traversal",
+      "paperId": "tl_zhang2024leggeddoor",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 429.0,
+      "y": 239.6,
+      "w": 137.1,
+      "h": 24.8
+    },
+    {
+      "label": "SPIN",
+      "paperId": "ch3ref17",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 493.4,
+      "y": 269.6,
+      "w": 62.1,
+      "h": 24.8
+    },
+    {
+      "label": "AC-DiT",
+      "paperId": "chen2025acdit",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 597.6,
+      "y": 263.6,
+      "w": 70.9,
+      "h": 24.8
+    },
+    {
+      "label": "GR-3",
+      "paperId": "tl_bytedance2025gr3",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 696.7,
+      "y": 264.4,
+      "w": 58.6,
+      "h": 24.8
+    },
+    {
+      "label": "GR00T N1.7",
+      "paperId": "nvidia2026gr00tn17g1",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 817.4,
+      "y": 256.9,
+      "w": 89.1,
+      "h": 24.8
+    },
+    {
+      "label": "π₀.₇",
+      "paperId": "pi07_2026",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 841.4,
+      "y": 291.4,
+      "w": 42.5,
+      "h": 24.8
+    },
+    {
+      "label": "Mixture of Frames",
+      "paperId": "sec4wang2026mof",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 920.0,
+      "y": 256.1,
+      "w": 110.7,
+      "h": 24.8
+    },
+    {
+      "label": "ω-0",
+      "paperId": "sec4li2026omega0",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 994.3,
+      "y": 288.4,
+      "w": 41.8,
+      "h": 24.8
+    },
+    {
+      "label": "MoPA",
+      "paperId": "chen2026mopa",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 1038.5,
+      "y": 253.9,
+      "w": 61.4,
+      "h": 24.8
+    },
+    {
+      "label": "MobileRUA",
+      "paperId": "song2026mobilerua",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 1223.6,
+      "y": 250.1,
+      "w": 80.3,
+      "h": 24.8
+    },
+    {
+      "label": "Nav2Manip",
+      "paperId": "tl_nav2manip2026",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 1330.5,
+      "y": 247.9,
+      "w": 96.1,
+      "h": 24.8
+    },
+    {
+      "label": "ReLMoGen",
+      "paperId": "xia2021relmogen",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 200.0,
+      "y": 295.1,
+      "w": 95.2,
+      "h": 24.8
+    },
+    {
+      "label": "Mobile ALOHA",
+      "paperId": "fu2025mobilealoha",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 463.4,
+      "y": 298.1,
+      "w": 107.3,
+      "h": 24.8
+    },
+    {
+      "label": "MoManipVLA",
+      "paperId": "wu2025momanipvla",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 586.1,
+      "y": 301.9,
+      "w": 89.3,
+      "h": 24.8
+    },
+    {
+      "label": "WB-VIMA",
+      "paperId": "ch3ref13",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 587.2,
+      "y": 331.1,
+      "w": 81.0,
+      "h": 24.8
+    },
+    {
+      "label": "GO-1",
+      "paperId": "tl_agibot2025go1",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 700.9,
+      "y": 322.1,
+      "w": 54.8,
+      "h": 24.8
+    },
+    {
+      "label": "InCoM",
+      "paperId": "sec4liu2026incom",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 769.2,
+      "y": 328.1,
+      "w": 64.1,
+      "h": 24.8
+    },
+    {
+      "label": "GeoHAT",
+      "paperId": "sec4zhu2026geohat",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 871.8,
+      "y": 328.1,
+      "w": 72.3,
+      "h": 24.8
+    },
+    {
+      "label": "ABot-M0.5",
+      "paperId": "chen2026abotm05",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 905.9,
+      "y": 295.1,
+      "w": 85.1,
+      "h": 24.8
+    },
+    {
+      "label": "MobileWAM",
+      "paperId": "fan2026mobilewam",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 956.5,
+      "y": 328.1,
+      "w": 97.2,
+      "h": 24.8
+    },
+    {
+      "label": "WB-WAM",
+      "paperId": "ch3v2ref169",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 1045.2,
+      "y": 295.9,
+      "w": 83.1,
+      "h": 24.8
+    },
+    {
+      "label": "UniWAM",
+      "paperId": "ch3v2ref191",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 1189.9,
+      "y": 326.6,
+      "w": 78.8,
+      "h": 24.8
+    },
+    {
+      "label": "FAR-1",
+      "paperId": "tl_amazon2026far1",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 1292.4,
+      "y": 315.6,
+      "w": 67.2,
+      "h": 25.2
+    },
+    {
+      "label": "π₁",
+      "paperId": "pi2026pi1",
+      "branch": "planning-acting",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "x": 1371.7,
+      "y": 307.9,
+      "w": 43.6,
+      "h": 24.8
+    },
+    {
+      "label": "Quadruped Whole-Body Manipulation",
+      "paperId": "tl_jeon2023quadrupedwbm",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 342.4,
+      "y": 414.7,
+      "w": 134.3,
+      "h": 37.6
+    },
+    {
+      "label": "Galaxea G0.5",
+      "paperId": "tl_galaxea2026g05",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 820.8,
+      "y": 410.6,
+      "w": 100.0,
+      "h": 24.8
+    },
+    {
+      "label": "GR00T 2 Lightning",
+      "paperId": "ch3v2ref171",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 1140.4,
+      "y": 412.9,
+      "w": 122.3,
+      "h": 24.8
+    },
+    {
+      "label": "HarmonicMM",
+      "paperId": "yang2024harmonicmm",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 369.9,
+      "y": 462.4,
+      "w": 104.0,
+      "h": 24.8
+    },
+    {
+      "label": "M²Diffuser",
+      "paperId": "ch3ref15",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 494.8,
+      "y": 427.1,
+      "w": 78.4,
+      "h": 24.8
+    },
+    {
+      "label": "π₀",
+      "paperId": "pi2024pi0",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 503.5,
+      "y": 460.1,
+      "w": 58.1,
+      "h": 24.8
+    },
+    {
+      "label": "EMMA",
+      "paperId": "ch3ref18",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 680.7,
+      "y": 427.1,
+      "w": 75.7,
+      "h": 24.8
+    },
+    {
+      "label": "DSPv2",
+      "paperId": "su2026dspv2",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 686.0,
+      "y": 461.6,
+      "w": 69.5,
+      "h": 24.8
+    },
+    {
+      "label": "WALL-OSS-0.5",
+      "paperId": "tl_xsquare2026walloss05",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 786.4,
+      "y": 448.1,
+      "w": 104.3,
+      "h": 24.8
+    },
+    {
+      "label": "DreamTrajectory",
+      "paperId": "ch3ref21",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 944.0,
+      "y": 425.6,
+      "w": 110.0,
+      "h": 24.8
+    },
+    {
+      "label": "PanoVLA",
+      "paperId": "sec4yang2026panovla",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 964.2,
+      "y": 457.1,
+      "w": 80.4,
+      "h": 24.8
+    },
+    {
+      "label": "WALL-OSS-1.0",
+      "paperId": "new25walloss",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 1172.2,
+      "y": 485.6,
+      "w": 112.5,
+      "h": 24.8
+    },
+    {
+      "label": "Spirit v1.8",
+      "paperId": "tl_spirit2026v18",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 1316.2,
+      "y": 427.1,
+      "w": 82.5,
+      "h": 24.8
+    },
+    {
+      "label": "XRZero-G1",
+      "paperId": "tl_xsquare2026xrzerog1",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 1321.5,
+      "y": 468.4,
+      "w": 96.1,
+      "h": 24.8
+    },
+    {
+      "label": "Unified Loco-MPC",
+      "paperId": "tl_sleiman2021unified",
+      "branch": "acting-controlling",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "x": 189.9,
+      "y": 525.4,
+      "w": 140.4,
+      "h": 24.8
+    },
+    {
+      "label": "Multi-Contact Planning",
+      "paperId": "tl_sleiman2023multicontact",
+      "branch": "acting-controlling",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "x": 340.5,
+      "y": 542.6,
+      "w": 139.7,
+      "h": 24.8
+    },
+    {
+      "label": "TidyBot++",
+      "paperId": "ch3ref23",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 495.1,
+      "y": 493.9,
+      "w": 79.0,
+      "h": 24.8
+    },
+    {
+      "label": "WholeBodyVLA",
+      "paperId": "jiang2026wholebodyvla",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 634.1,
+      "y": 508.9,
+      "w": 114.8,
+      "h": 24.8
+    },
+    {
+      "label": "Helix 02",
+      "paperId": "figure2026helix02",
+      "branch": "all-three",
+      "layers": [
+        "Planning",
+        "Acting",
+        "Controlling"
+      ],
+      "x": 770.6,
+      "y": 512.6,
+      "w": 87.8,
+      "h": 24.8
+    },
+    {
+      "label": "Xiaomi-Robotics-1",
+      "paperId": "sec4xiaomi2026robotics1",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 895.0,
+      "y": 487.9,
+      "w": 118.8,
+      "h": 24.8
+    },
+    {
+      "label": "Sumo",
+      "paperId": "zhang2026sumo",
+      "branch": "acting-controlling",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "x": 896.2,
+      "y": 519.4,
+      "w": 52.7,
+      "h": 24.8
+    },
+    {
+      "label": "Light-O1",
+      "paperId": "lightorigins2026lighto1",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 1079.6,
+      "y": 488.6,
+      "w": 77.3,
+      "h": 24.8
+    },
+    {
+      "label": "Pixel",
+      "paperId": "ch3ref04",
+      "branch": "all-three",
+      "layers": [
+        "Planning",
+        "Acting",
+        "Controlling"
+      ],
+      "x": 1261.5,
+      "y": 550.9,
+      "w": 76.5,
+      "h": 24.8
+    },
+    {
+      "label": "HWM-0",
+      "paperId": "tl_horizon2026hwm0",
+      "branch": "acting",
+      "layers": [
+        "Acting"
+      ],
+      "x": 1343.2,
+      "y": 510.4,
+      "w": 76.5,
+      "h": 24.8
+    },
+    {
+      "label": "Visual WBC",
+      "paperId": "tl_liu2024visualwbc",
+      "branch": "acting-controlling",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "x": 483.6,
+      "y": 553.9,
+      "w": 88.5,
+      "h": 24.8
+    },
+    {
+      "label": "HoMeR",
+      "paperId": "sundaresan2026homer",
+      "branch": "acting-controlling",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "x": 582.7,
+      "y": 553.1,
+      "w": 67.6,
+      "h": 24.8
+    },
+    {
+      "label": "DuoCore-WB",
+      "paperId": "tl_astribot2025duocorewb",
+      "branch": "acting-controlling",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "x": 661.5,
+      "y": 553.1,
+      "w": 93.1,
+      "h": 24.8
+    },
+    {
+      "label": "HiWET",
+      "paperId": "cao2026hiwet",
+      "branch": "acting-controlling",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "x": 768.0,
+      "y": 555.4,
+      "w": 60.1,
+      "h": 24.8
+    },
+    {
+      "label": "HoMMI",
+      "paperId": "xu2026hommi",
+      "branch": "acting-controlling",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "x": 836.2,
+      "y": 554.6,
+      "w": 75.0,
+      "h": 24.8
+    },
+    {
+      "label": "FWBC-VLA",
+      "paperId": "tl_fwbc2026vla",
+      "branch": "acting-controlling",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "x": 959.6,
+      "y": 553.9,
+      "w": 96.8,
+      "h": 24.8
+    },
+    {
+      "label": "Workhorse",
+      "paperId": "ch3v2ref178",
+      "branch": "acting-controlling",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "x": 1066.9,
+      "y": 553.9,
+      "w": 74.2,
+      "h": 24.8
+    },
+    {
+      "label": "SP-HLM",
+      "paperId": "ch3v2ref170",
+      "branch": "acting-controlling",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "x": 1152.4,
+      "y": 553.9,
+      "w": 81.8,
+      "h": 24.8
+    },
+    {
+      "label": "Coord. Loco-Manip.",
+      "paperId": "yamamoto1994coordinating",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 5.8,
+      "y": 649.1,
+      "w": 132.3,
+      "h": 24.8
+    },
+    {
+      "label": "Rollin’ Justin WBC",
+      "paperId": "dietrich2016justin",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 179.3,
+      "y": 640.9,
+      "w": 128.9,
+      "h": 24.8
+    },
+    {
+      "label": "ALMA",
+      "paperId": "bellicoso2019alma",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 198.4,
+      "y": 670.1,
+      "w": 81.7,
+      "h": 24.8
+    },
+    {
+      "label": "Curiosity-Driven RL",
+      "paperId": "schwarke2023curiosity",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 339.7,
+      "y": 639.4,
+      "w": 121.6,
+      "h": 24.8
+    },
+    {
+      "label": "RoboDuet",
+      "paperId": "ch3ref31",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 357.6,
+      "y": 679.9,
+      "w": 85.8,
+      "h": 24.8
+    },
+    {
+      "label": "UMI on Legs",
+      "paperId": "ha2025umionlegs",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 470.9,
+      "y": 663.4,
+      "w": 93.2,
+      "h": 24.8
+    },
+    {
+      "label": "HOMIE",
+      "paperId": "ch3v15source1",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 582.0,
+      "y": 676.1,
+      "w": 72.0,
+      "h": 24.8
+    },
+    {
+      "label": "ASAP",
+      "paperId": "tl_he2025asap",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 586.1,
+      "y": 644.6,
+      "w": 63.8,
+      "h": 24.8
+    },
+    {
+      "label": "BeyondMimic",
+      "paperId": "tl_liao2025beyondmimic",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 668.6,
+      "y": 676.1,
+      "w": 87.8,
+      "h": 24.8
+    },
+    {
+      "label": "ReLIC",
+      "paperId": "tl_zhu2025relic",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 676.1,
+      "y": 644.6,
+      "w": 66.8,
+      "h": 24.8
+    },
+    {
+      "label": "PILOT",
+      "paperId": "cui2026pilot",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 778.5,
+      "y": 649.1,
+      "w": 66.1,
+      "h": 24.8
+    },
+    {
+      "label": "SceneBot",
+      "paperId": "tl_chen2026scenebot",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 893.6,
+      "y": 655.1,
+      "w": 86.3,
+      "h": 24.8
+    },
+    {
+      "label": "KPI",
+      "paperId": "ch3v2ref201",
+      "branch": "all-three",
+      "layers": [
+        "Planning",
+        "Acting",
+        "Controlling"
+      ],
+      "x": 1001.6,
+      "y": 649.9,
+      "w": 71.3,
+      "h": 24.8
+    },
+    {
+      "label": "SuperMimic",
+      "paperId": "ch3v2ref174",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 1108.1,
+      "y": 649.9,
+      "w": 95.3,
+      "h": 24.8
+    },
+    {
+      "label": "Ctrl-F",
+      "paperId": "zhao2026ctrlf",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 1214.6,
+      "y": 658.9,
+      "w": 68.2,
+      "h": 24.8
+    },
+    {
+      "label": "Super Visual Mimic",
+      "paperId": "tl_liu2026supervisualmimic",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 1296.7,
+      "y": 674.6,
+      "w": 138.0,
+      "h": 24.8
+    },
+    {
+      "label": "Seraji Unified Control",
+      "paperId": "seraji1998unified",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 3.9,
+      "y": 683.6,
+      "w": 145.1,
+      "h": 24.8
+    },
+    {
+      "label": "Robotic Assistant",
+      "paperId": "khatib1999mobile",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 35.2,
+      "y": 719.6,
+      "w": 114.1,
+      "h": 24.8
+    },
+    {
+      "label": "Articulated Interaction",
+      "paperId": "ch3ref29",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 187.0,
+      "y": 710.6,
+      "w": 146.5,
+      "h": 24.8
+    },
+    {
+      "label": "RL + Model Control",
+      "paperId": "ma2022combining",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 197.6,
+      "y": 740.6,
+      "w": 135.7,
+      "h": 24.8
+    },
+    {
+      "label": "OmniH2O",
+      "paperId": "tl_he2024omnih2o",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 358.1,
+      "y": 719.6,
+      "w": 86.3,
+      "h": 24.8
+    },
+    {
+      "label": "MaskedMimic",
+      "paperId": "tl_tessler2024maskedmimic",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 460.1,
+      "y": 704.6,
+      "w": 110.3,
+      "h": 24.8
+    },
+    {
+      "label": "FALCON",
+      "paperId": "zhang2025falcon",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 580.6,
+      "y": 739.1,
+      "w": 76.3,
+      "h": 24.8
+    },
+    {
+      "label": "VideoMimic",
+      "paperId": "tl_allshire2025videomimic",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 580.9,
+      "y": 707.6,
+      "w": 81.8,
+      "h": 24.8
+    },
+    {
+      "label": "ResMimic",
+      "paperId": "ch3v2ref179",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 671.5,
+      "y": 707.6,
+      "w": 79.0,
+      "h": 24.8
+    },
+    {
+      "label": "BFM-Zero",
+      "paperId": "tl_li2025bfmzero",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 671.6,
+      "y": 739.1,
+      "w": 81.8,
+      "h": 24.8
+    },
+    {
+      "label": "Humanoid-GPT",
+      "paperId": "ch3v2ref200",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 763.5,
+      "y": 695.6,
+      "w": 112.5,
+      "h": 24.8
+    },
+    {
+      "label": "HANDOFF",
+      "paperId": "ch3v2ref184",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 776.7,
+      "y": 735.4,
+      "w": 89.1,
+      "h": 24.8
+    },
+    {
+      "label": "SMPC2RL",
+      "paperId": "tl_schuck2026smpc2rl",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 893.2,
+      "y": 700.9,
+      "w": 87.0,
+      "h": 24.8
+    },
+    {
+      "label": "HULK",
+      "paperId": "ch3v2ref199",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 1015.3,
+      "y": 741.4,
+      "w": 70.9,
+      "h": 24.8
+    },
+    {
+      "label": "ReCo",
+      "paperId": "ch3ref34",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 1019.4,
+      "y": 697.1,
+      "w": 64.2,
+      "h": 24.8
+    },
+    {
+      "label": "FLoRe",
+      "paperId": "tl_amazon2026flore",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 1110.0,
+      "y": 688.9,
+      "w": 73.6,
+      "h": 24.8
+    },
+    {
+      "label": "Anchor 1",
+      "paperId": "archon2026anchor1",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 1112.6,
+      "y": 727.9,
+      "w": 80.3,
+      "h": 24.8
+    },
+    {
+      "label": "Hi-WBC",
+      "paperId": "tl_xhumanoid2026hiwbc",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 1206.7,
+      "y": 703.9,
+      "w": 76.6,
+      "h": 24.8
+    },
+    {
+      "label": "Atlas 50 Hz WBC",
+      "paperId": "tl_bd2026atlas50hz",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 1313.2,
+      "y": 723.4,
+      "w": 118.5,
+      "h": 24.8
+    },
+    {
+      "label": "Elastic Strips",
+      "paperId": "brock2002elastic",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 59.3,
+      "y": 758.6,
+      "w": 101.9,
+      "h": 24.8
+    },
+    {
+      "label": "Deep WBC",
+      "paperId": "fu2023deepwholebody",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 241.3,
+      "y": 770.6,
+      "w": 90.5,
+      "h": 24.8
+    },
+    {
+      "label": "HumanPlus",
+      "paperId": "tl_fu2024humanplus",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 355.9,
+      "y": 761.6,
+      "w": 92.2,
+      "h": 24.8
+    },
+    {
+      "label": "HOVER",
+      "paperId": "tl_he2024hover",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 468.0,
+      "y": 757.9,
+      "w": 79.6,
+      "h": 24.8
+    },
+    {
+      "label": "SONIC",
+      "paperId": "ch3v15source2",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 679.1,
+      "y": 770.6,
+      "w": 66.8,
+      "h": 24.8
+    },
+    {
+      "label": "GigaBrain-WBC-0.5",
+      "paperId": "tl_gigaai2026gigabrainwbc",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 843.0,
+      "y": 766.1,
+      "w": 142.6,
+      "h": 24.8
+    },
+    {
+      "label": "∇Mimic",
+      "paperId": "tl_lu2026nablamimic",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 1118.6,
+      "y": 766.9,
+      "w": 75.8,
+      "h": 24.8
+    },
+    {
+      "label": "HoloMotion-2",
+      "paperId": "tl_horizon2026holomotion2",
+      "branch": "controlling",
+      "layers": [
+        "Controlling"
+      ],
+      "x": 1212.7,
+      "y": 756.4,
+      "w": 105.0,
+      "h": 24.8
+    }
+  ],
+  "urlOverrides": {
+    "stulp2012arplace": "https://doi.org/10.1613/jair.3451",
+    "ichter2023saycan": "https://arxiv.org/abs/2204.01691",
+    "kaelbling2013integrated": "https://doi.org/10.1177/0278364913484072",
+    "garrett2020pddlstream": "https://arxiv.org/abs/1802.08705",
+    "xia2021relmogen": "https://arxiv.org/abs/2008.07792",
+    "yamamoto1994coordinating": "https://doi.org/10.1142/9789814354301_0006",
+    "seraji1998unified": "https://doi.org/10.1177/027836499801700201",
+    "khatib1999mobile": "https://doi.org/10.1016/S0921-8890(98)00073-8",
+    "brock2002elastic": "https://doi.org/10.1177/0278364902021012002",
+    "dietrich2016justin": "https://doi.org/10.1007/s10514-015-9438-z",
+    "bellicoso2019alma": "https://doi.org/10.1109/ICRA.2019.8794273",
+    "driess2023palme": "https://arxiv.org/abs/2303.03378",
+    "sec4liu2025dynamem": "https://arxiv.org/abs/2411.04999",
+    "sec4jauhri2024actpermoma": "https://arxiv.org/abs/2310.00433",
+    "zhang2024gamma": "https://arxiv.org/abs/2309.15459",
+    "schwarke2023curiosity": "https://arxiv.org/abs/2304.01159",
+    "shi2026maestro": "https://arxiv.org/abs/2511.00917",
+    "jiao2025smmp": "https://arxiv.org/abs/2508.18627",
+    "wu2025moto": "https://arxiv.org/abs/2509.01658",
+    "zhang2025falcon": "https://arxiv.org/abs/2505.06776",
+    "ch3ref09": "https://arxiv.org/abs/2609.15976",
+    "hiphysrsi2026": "https://behavior1k-champion.com/",
+    "cui2026pilot": "https://arxiv.org/abs/2601.17440",
+    "cao2026hiwet": "https://arxiv.org/abs/2602.06341",
+    "ch3ref15": "https://arxiv.org/abs/2410.11402"
+  },
+  "extraPapers": {
+    "tl_sleiman2021unified": {
+      "id": "tl_sleiman2021unified",
+      "short": "Unified Loco-MPC",
+      "title": "A Unified MPC Framework for Whole-Body Dynamic Locomotion and Manipulation",
+      "authors": "Jean-Pierre Sleiman, Farbod Farshidian, Maria Vittoria Minniti, Marco Hutter",
+      "year": 2021,
+      "venue": "IEEE RA-L / ICRA",
+      "url": "https://arxiv.org/abs/2103.00946",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_sleiman2021unified,\n  title={A Unified MPC Framework for Whole-Body Dynamic Locomotion and Manipulation},\n  author={Jean-Pierre Sleiman, Farbod Farshidian, Maria Vittoria Minniti, Marco Hutter},\n  journal={IEEE RA-L / ICRA},\n  year={2021},\n  url={https://arxiv.org/abs/2103.00946}\n}"
+    },
+    "tl_jeon2023quadrupedwbm": {
+      "id": "tl_jeon2023quadrupedwbm",
+      "short": "Quadruped Whole-Body Manipulation",
+      "title": "Learning Whole-Body Manipulation for Quadrupedal Robot",
+      "authors": "Seunghun Jeon, Moonkyu Jung, Suyoung Choi, Beomjoon Kim, Jemin Hwangbo",
+      "year": 2023,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2308.16820",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_jeon2023quadrupedwbm,\n  title={Learning Whole-Body Manipulation for Quadrupedal Robot},\n  author={Seunghun Jeon, Moonkyu Jung, Suyoung Choi, Beomjoon Kim, Jemin Hwangbo},\n  journal={arXiv},\n  year={2023},\n  url={https://arxiv.org/abs/2308.16820}\n}"
+    },
+    "tl_zhang2024leggeddoor": {
+      "id": "tl_zhang2024leggeddoor",
+      "short": "Legged Door Traversal",
+      "title": "Learning to Open and Traverse Doors with a Legged Manipulator",
+      "authors": "Mike Zhang, Yuntao Ma, Takahiro Miki, Marco Hutter",
+      "year": 2024,
+      "venue": "CoRL",
+      "url": "https://arxiv.org/abs/2409.04882",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_zhang2024leggeddoor,\n  title={Learning to Open and Traverse Doors with a Legged Manipulator},\n  author={Mike Zhang, Yuntao Ma, Takahiro Miki, Marco Hutter},\n  journal={CoRL},\n  year={2024},\n  url={https://arxiv.org/abs/2409.04882}\n}"
+    },
+    "tl_sleiman2023multicontact": {
+      "id": "tl_sleiman2023multicontact",
+      "short": "Multi-Contact Planning",
+      "title": "Versatile Multi-Contact Planning and Control for Legged Loco-Manipulation",
+      "authors": "Jean-Pierre Sleiman, Farbod Farshidian, Marco Hutter",
+      "year": 2023,
+      "venue": "Science Robotics",
+      "url": "https://arxiv.org/abs/2308.09179",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_sleiman2023multicontact,\n  title={Versatile Multi-Contact Planning and Control for Legged Loco-Manipulation},\n  author={Jean-Pierre Sleiman, Farbod Farshidian, Marco Hutter},\n  journal={Science Robotics},\n  year={2023},\n  url={https://arxiv.org/abs/2308.09179}\n}"
+    },
+    "tl_liu2024visualwbc": {
+      "id": "tl_liu2024visualwbc",
+      "short": "Visual WBC",
+      "title": "Visual Whole-Body Control for Legged Loco-Manipulation",
+      "authors": "Minghuan Liu, Zixuan Chen, Xuxin Cheng, Yandong Ji, Rizhao Qiu, Ruihan Yang, Xiaolong Wang",
+      "year": 2024,
+      "venue": "CoRL",
+      "url": "https://arxiv.org/abs/2403.16967",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_liu2024visualwbc,\n  title={Visual Whole-Body Control for Legged Loco-Manipulation},\n  author={Minghuan Liu, Zixuan Chen, Xuxin Cheng, Yandong Ji, Rizhao Qiu, Ruihan Yang, Xiaolong Wang},\n  journal={CoRL},\n  year={2024},\n  url={https://arxiv.org/abs/2403.16967}\n}"
+    },
+    "wang2025doorbot": {
+      "id": "wang2025doorbot",
+      "short": "DoorBot",
+      "title": "DoorBot: Closed-Loop Task Planning and Manipulation for Door Opening in the Wild with Haptic Feedback",
+      "authors": "Zhi Wang and Yuchen Mo and Shengmiao Jin and Wenzhen Yuan",
+      "year": 2025,
+      "venue": "IEEE International Conference on Robotics and Automation (ICRA)",
+      "url": "https://arxiv.org/abs/2504.09358",
+      "layers": [
+        "Planning"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@inproceedings{wang2025doorbot,\n  title={{DoorBot: Closed-Loop Task Planning and Manipulation for Door Opening in the Wild with Haptic Feedback}},\n  author={Zhi Wang and Yuchen Mo and Shengmiao Jin and Wenzhen Yuan},\n  booktitle={IEEE International Conference on Robotics and Automation (ICRA)},\n  year={2025},\n  pages={16058--16064},\n  url={https://arxiv.org/abs/2504.09358}\n}"
+    },
+    "jin2026cario": {
+      "id": "jin2026cario",
+      "short": "CARIO",
+      "title": "CARIO: Coding agents for long-horizon mobile manipulation",
+      "authors": "Jin, Honglei and Yu, Haoyang and Chen, Wenshuo and Jia, Haozhe and Liu, Cheng and Wang, Changyuan and Qian, Zhuyu and Zhang, Yuan and Xu, Fei and Zhang, Debang and Fu, Pinhan and Yue, Yutao and Guo, Xianda",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2612.10357",
+      "url": "https://arxiv.org/abs/2612.10357",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{jin2026cario,\n  title={{CARIO: Coding agents for long-horizon mobile manipulation}},\n  author={Jin, Honglei and Yu, Haoyang and Chen, Wenshuo and Jia, Haozhe and Liu, Cheng and Wang, Changyuan and Qian, Zhuyu and Zhang, Yuan and Xu, Fei and Zhang, Debang and Fu, Pinhan and Yue, Yutao and Guo, Xianda},\n  journal={arXiv preprint arXiv:2612.10357},\n  year={2026}\n}"
+    },
+    "ch3ref05": {
+      "id": "ch3ref05",
+      "short": "KINO",
+      "title": "KINO: A keyframe interface for VLM planning and whole-body control in humanoid loco-manipulation",
+      "authors": "Chen, Sitong and Zargarbashi, Fatemeh and Cheng, Jin and An, Tianxu and Coros, Stelian",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2609.18869",
+      "url": "https://arxiv.org/abs/2609.18869",
+      "layers": [
+        "Planning",
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{ch3ref05,\n  title={{KINO: A keyframe interface for VLM planning and whole-body control in humanoid loco-manipulation}},\n  author={Chen, Sitong and Zargarbashi, Fatemeh and Cheng, Jin and An, Tianxu and Coros, Stelian},\n  journal={arXiv preprint arXiv:2609.18869},\n  year={2026}\n}"
+    },
+    "pi07_2026": {
+      "id": "pi07_2026",
+      "short": "π₀.₇",
+      "title": "π0.7: A steerable generalist robotic foundation model with emergent capabilities",
+      "authors": "Physical Intelligence and Ai, Bo and Amin, Ali and Aniceto, Raichelle and Balakrishna, Ashwin and Balke, Greg and Black, Kevin and Bokinsky, George and Cao, Shihao and Charbonnier, Thomas and Choudhary, Vedant and Collins, Foster and Conley, Ken and Connors, Grace and Darpinian, James and Dhabalia, Karan and Dhaka, Maitrayee and DiCarlo, Jared and Driess, Danny and Equi, Michael and Esmail, Adnan and Fang, Yunhao and Finn, Chelsea and Glossop, Catherine and Godden, Thomas and Goryachev, Ivan and Groom, Lachlan and Habeeb, Haroun and Hancock, Hunter and Hausman, Karol and Hussein, Gashon and Hwang, Victor and Ichter, Brian and Jacobsen, Connor and Jakubczak, Szymon and Jen, Rowan and Jones, Tim and Kammerer, Gregg and Katz, Ben and Ke, Liyiming and Khadikov, Mairbek and Kuchi, Chandra and Lamb, Marinda and LeBlanc, Devin and LeCount, Brendon and Levine, Sergey and Li, Xinyu and Li-Bell, Adrian and Lialin, Vladislav and Liang, Zhonglin and Lim, Wallace and Lu, Yao and Luo, Enyu and Mano, Vishnu and Marwaha, Nandan and Mongush, Aikys and Murphy, Liam and Nair, Suraj and Patterson, Tyler and Pertsch, Karl and Ren, Allen Z. and Schelske, Gavin and Sharma, Charvi and Shi, Baifeng and Shi, Lucy Xiaoyang and Smith, Laura and Springenberg, Jost Tobias and Stachowicz, Kyle and Stoeckle, Will and Tang, Jiaming and Tanner, Jimmy and Tekeste, Shalom and Torne, Marcel and Vedder, Kyle and Vuong, Quan and Walling, Anna and Wang, Haohuan and Wang, Jason and Wang, XuDong and Whalen, Chris and Whitmore, Samuel and Williams, Blake and Xu, Charles and Yoo, Sukwon and Yu, Lili and Zhang, Wuming and Zhang, Zhuoyang and Zhilinsky, Ury",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2604.15483",
+      "url": "https://arxiv.org/abs/2604.15483",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{pi07_2026,\n  title={{$\\pi_{0.7}$: A steerable generalist robotic foundation model with emergent capabilities}},\n  author={{Physical Intelligence} and Ai, Bo and Amin, Ali and Aniceto, Raichelle and Balakrishna, Ashwin and Balke, Greg and Black, Kevin and Bokinsky, George and Cao, Shihao and Charbonnier, Thomas and Choudhary, Vedant and Collins, Foster and Conley, Ken and Connors, Grace and Darpinian, James and Dhabalia, Karan and Dhaka, Maitrayee and DiCarlo, Jared and Driess, Danny and Equi, Michael and Esmail, Adnan and Fang, Yunhao and Finn, Chelsea and Glossop, Catherine and Godden, Thomas and Goryachev, Ivan and Groom, Lachlan and Habeeb, Haroun and Hancock, Hunter and Hausman, Karol and Hussein, Gashon and Hwang, Victor and Ichter, Brian and Jacobsen, Connor and Jakubczak, Szymon and Jen, Rowan and Jones, Tim and Kammerer, Gregg and Katz, Ben and Ke, Liyiming and Khadikov, Mairbek and Kuchi, Chandra and Lamb, Marinda and LeBlanc, Devin and LeCount, Brendon and Levine, Sergey and Li, Xinyu and Li-Bell, Adrian and Lialin, Vladislav and Liang, Zhonglin and Lim, Wallace and Lu, Yao and Luo, Enyu and Mano, Vishnu and Marwaha, Nandan and Mongush, Aikys and Murphy, Liam and Nair, Suraj and Patterson, Tyler and Pertsch, Karl and Ren, Allen Z. and Schelske, Gavin and Sharma, Charvi and Shi, Baifeng and Shi, Lucy Xiaoyang and Smith, Laura and Springenberg, Jost Tobias and Stachowicz, Kyle and Stoeckle, Will and Tang, Jiaming and Tanner, Jimmy and Tekeste, Shalom and Torne, Marcel and Vedder, Kyle and Vuong, Quan and Walling, Anna and Wang, Haohuan and Wang, Jason and Wang, XuDong and Whalen, Chris and Whitmore, Samuel and Williams, Blake and Xu, Charles and Yoo, Sukwon and Yu, Lili and Zhang, Wuming and Zhang, Zhuoyang and Zhilinsky, Ury},\n  journal={arXiv preprint arXiv:2604.15483},\n  year={2026}\n}"
+    },
+    "tl_yu2026doordiffusion": {
+      "id": "tl_yu2026doordiffusion",
+      "short": "Door Diffusion Policy",
+      "title": "Diffusion Policy for Coordinated Control of a Nonholonomic Mobile Base and Dual Arms in Door Opening and Passing",
+      "authors": "Shangqun Yu, Matthew En, Daniel Wu, Sangjun Park, Ziyi Zhou, Seyed Fakoorian, Donghyun Kim",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2605.15352",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_yu2026doordiffusion,\n  title={Diffusion Policy for Coordinated Control of a Nonholonomic Mobile Base and Dual Arms in Door Opening and Passing},\n  author={Shangqun Yu, Matthew En, Daniel Wu, Sangjun Park, Ziyi Zhou, Seyed Fakoorian, Donghyun Kim},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2605.15352}\n}"
+    },
+    "tl_galaxea2026g05": {
+      "id": "tl_galaxea2026g05",
+      "short": "Galaxea G0.5",
+      "title": "Galaxea G0.5: One Autoregressive Stream for Robot Reasoning and Action",
+      "authors": "Galaxea Team",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2608.11739",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_galaxea2026g05,\n  title={Galaxea G0.5: One Autoregressive Stream for Robot Reasoning and Action},\n  author={Galaxea Team},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2608.11739}\n}"
+    },
+    "ch3v2ref201": {
+      "id": "ch3v2ref201",
+      "short": "KPI",
+      "title": "KPI: A promptable kernel for physical interaction on humanoids",
+      "authors": "Wang, Yikai and Zhu, Honghao and Hu, Xiao and Zhang, Hao and Wang, Zelin and Yeung, Yip Fun and Zhao, Ding and Sun, Lingfeng",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2609.36151",
+      "url": "https://arxiv.org/abs/2609.36151",
+      "layers": [
+        "Planning",
+        "Acting",
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{ch3v2ref201,\n  title={{KPI: A promptable kernel for physical interaction on humanoids}},\n  author={Wang, Yikai and Zhu, Honghao and Hu, Xiao and Zhang, Hao and Wang, Zelin and Yeung, Yip Fun and Zhao, Ding and Sun, Lingfeng},\n  journal={arXiv preprint arXiv:2609.36151},\n  year={2026}\n}"
+    },
+    "ch3v2ref183": {
+      "id": "ch3v2ref183",
+      "short": "HITCH",
+      "title": "HITCH: Teaching a vision-language model to operate a humanoid through a whole-body harness",
+      "authors": "Lu, Qingzhou and Liu, Chenxin and Wang, Xinming and Cao, Liu and Guo, Yanjiang and Xu, Mengdi and Chen, Jianyu",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2611.08039",
+      "url": "https://arxiv.org/abs/2611.08039",
+      "layers": [
+        "Planning",
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{ch3v2ref183,\n  title={{HITCH: Teaching a vision-language model to operate a humanoid through a whole-body harness}},\n  author={Lu, Qingzhou and Liu, Chenxin and Wang, Xinming and Cao, Liu and Guo, Yanjiang and Xu, Mengdi and Chen, Jianyu},\n  journal={arXiv preprint arXiv:2611.08039},\n  year={2026}\n}"
+    },
+    "tl_ace2026kairos32": {
+      "id": "tl_ace2026kairos32",
+      "short": "Kairos 3.2",
+      "title": "Kairos 3.2: World-Action Model for Physical Agents",
+      "authors": "ACE Robotics",
+      "year": 2026,
+      "venue": "arXiv / GitHub",
+      "url": "https://arxiv.org/abs/2606.16533",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_ace2026kairos32,\n  title={Kairos 3.2: World-Action Model for Physical Agents},\n  author={ACE Robotics},\n  journal={arXiv / GitHub},\n  year={2026},\n  url={https://arxiv.org/abs/2606.16533}\n}"
+    },
+    "ch3v2ref174": {
+      "id": "ch3v2ref174",
+      "short": "SuperMimic",
+      "title": "SuperMimic: Scaling humanoid whole-body control with one differentiable world model",
+      "authors": "Liao, Qiayuan and Shao, Yiyang and Long, Junfeng and Zakka, Kevin and Horowitz, Roberto and Abbeel, Pieter and Sreenath, Koushil",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2610.28480",
+      "url": "https://arxiv.org/abs/2610.28480",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{ch3v2ref174,\n  title={{SuperMimic: Scaling humanoid whole-body control with one differentiable world model}},\n  author={Liao, Qiayuan and Shao, Yiyang and Long, Junfeng and Zakka, Kevin and Horowitz, Roberto and Abbeel, Pieter and Sreenath, Koushil},\n  journal={arXiv preprint arXiv:2610.28480},\n  year={2026}\n}"
+    },
+    "tl_liu2026supervisualmimic": {
+      "id": "tl_liu2026supervisualmimic",
+      "short": "Super Visual Mimic",
+      "title": "Super Visual Mimic: Learning Perceptive Humanoid Control in Hours",
+      "authors": "Yilang Liu, Haoxiang You, Xihang Yu, Eric Yang Yu, Yandong Ji, Songyuan Zhang et al.",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.23596",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_liu2026supervisualmimic,\n  title={Super Visual Mimic: Learning Perceptive Humanoid Control in Hours},\n  author={Yilang Liu, Haoxiang You, Xihang Yu, Eric Yang Yu, Yandong Ji, Songyuan Zhang et al.},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2612.23596}\n}"
+    },
+    "tl_lu2026nablamimic": {
+      "id": "tl_lu2026nablamimic",
+      "short": "∇Mimic",
+      "title": "∇Mimic: Ultra-Efficient Humanoid Control with Differentiable Simulation",
+      "authors": "Weyl Lu, Yubei Chen",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2610.41654",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_lu2026nablamimic,\n  title={∇Mimic: Ultra-Efficient Humanoid Control with Differentiable Simulation},\n  author={Weyl Lu, Yubei Chen},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2610.41654}\n}"
+    },
+    "archon2026anchor1": {
+      "id": "archon2026anchor1",
+      "short": "Anchor 1",
+      "title": "Anchor 1: Towards precise and stable humanoid control",
+      "authors": "Archon Robotics",
+      "year": 2026,
+      "venue": "\\urlhttps://www.yuance.ai/research/anchor1",
+      "url": "https://github.com/ArchonRobotics/anchor",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@misc{archon2026anchor1,\n  title={{Anchor 1: Towards precise and stable humanoid control}},\n  author={{Archon Robotics}},\n  year={2026},\n  howpublished={\\url{https://www.yuance.ai/research/anchor1}}\n}"
+    },
+    "tl_bytedance2025gr3": {
+      "id": "tl_bytedance2025gr3",
+      "short": "GR-3",
+      "title": "GR-3 Technical Report",
+      "authors": "ByteDance Seed Robotics Team",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2507.15493",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_bytedance2025gr3,\n  title={GR-3 Technical Report},\n  author={ByteDance Seed Robotics Team},\n  journal={arXiv},\n  year={2025},\n  url={https://arxiv.org/abs/2507.15493}\n}"
+    },
+    "tl_spirit2026v18": {
+      "id": "tl_spirit2026v18",
+      "short": "Spirit v1.8",
+      "title": "Spirit v1.8: Data-Efficient Open-Source Vision-Language-Action Model",
+      "authors": "Spirit AI",
+      "year": 2026,
+      "venue": "Open Release",
+      "url": "https://github.com/Spirit-AI-Tech/spirit-v1.8",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_spirit2026v18,\n  title={Spirit v1.8: Data-Efficient Open-Source Vision-Language-Action Model},\n  author={Spirit AI},\n  journal={Open Release},\n  year={2026},\n  url={https://github.com/Spirit-AI-Tech/spirit-v1.8}\n}"
+    },
+    "tl_xsquare2026xrzerog1": {
+      "id": "tl_xsquare2026xrzerog1",
+      "short": "XRZero-G1",
+      "title": "XRZero-G1: Cross-Embodiment Whole-Body Loco-Manipulation from Robot-Free Human Demonstrations",
+      "authors": "X Square Robot",
+      "year": 2026,
+      "venue": "Open Release",
+      "url": "https://github.com/X-Square-Robot/XRZero-G1",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_xsquare2026xrzerog1,\n  title={XRZero-G1: Cross-Embodiment Whole-Body Loco-Manipulation from Robot-Free Human Demonstrations},\n  author={X Square Robot},\n  journal={Open Release},\n  year={2026},\n  url={https://github.com/X-Square-Robot/XRZero-G1}\n}"
+    },
+    "tl_unitree2026unifolmwla": {
+      "id": "tl_unitree2026unifolmwla",
+      "short": "UnifoLM-WLA-1.0",
+      "title": "UnifoLM-WLA-1.0: General-Purpose Humanoid World-Language-Action Foundation Model",
+      "authors": "Unitree Robotics",
+      "year": 2026,
+      "venue": "Technical Release",
+      "url": "https://github.com/unitreerobotics/unifolm-wla",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_unitree2026unifolmwla,\n  title={UnifoLM-WLA-1.0: General-Purpose Humanoid World-Language-Action Foundation Model},\n  author={Unitree Robotics},\n  journal={Technical Release},\n  year={2026},\n  url={https://github.com/unitreerobotics/unifolm-wla}\n}"
+    },
+    "ch3v2ref200": {
+      "id": "ch3v2ref200",
+      "short": "Humanoid-GPT",
+      "title": "Humanoid-GPT: Scaling data and structure for zero-shot motion tracking",
+      "authors": "Qi, Zekun and Chen, Xuchuan and Liu, Dairu and Lin, Chenghuai and Lian, Yunrui and Liang, Sikai and Zhang, Zhikai and Guan, Yu and Wang, Jilong and Zhang, Wenyao and Yu, Xinqiang and Wang, He and Yi, Li",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2606.03985",
+      "url": "https://arxiv.org/abs/2606.03985",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{ch3v2ref200,\n  title={{Humanoid-GPT: Scaling data and structure for zero-shot motion tracking}},\n  author={Qi, Zekun and Chen, Xuchuan and Liu, Dairu and Lin, Chenghuai and Lian, Yunrui and Liang, Sikai and Zhang, Zhikai and Guan, Yu and Wang, Jilong and Zhang, Wenyao and Yu, Xinqiang and Wang, He and Yi, Li},\n  journal={arXiv preprint arXiv:2606.03985},\n  year={2026}\n}"
+    },
+    "tl_horizon2026holomotion2": {
+      "id": "tl_horizon2026holomotion2",
+      "short": "HoloMotion-2",
+      "title": "HoloMotion-2: Generative Foundation Model for Whole-Body Humanoid Control",
+      "authors": "Liu Liu, Xihan Ma, Lulu Cao, Xuyuan Miao, Bo Zhang et al. (Horizon Robotics)",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2611.41643",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_horizon2026holomotion2,\n  title={HoloMotion-2: Generative Foundation Model for Whole-Body Humanoid Control},\n  author={Liu Liu, Xihan Ma, Lulu Cao, Xuyuan Miao, Bo Zhang et al. (Horizon Robotics)},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2611.41643}\n}"
+    },
+    "tl_he2024omnih2o": {
+      "id": "tl_he2024omnih2o",
+      "short": "OmniH2O",
+      "title": "OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning",
+      "authors": "Tairan He, Zhengyi Luo, Xialin He, Wenli Xiao, Chong Zhang, Weinan Zhang, Kris Kitani, Changliu Liu, Guanya Shi",
+      "year": 2024,
+      "venue": "CoRL",
+      "url": "https://arxiv.org/abs/2406.08858",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_he2024omnih2o,\n  title={OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning},\n  author={Tairan He, Zhengyi Luo, Xialin He, Wenli Xiao, Chong Zhang, Weinan Zhang, Kris Kitani, Changliu Liu, Guanya Shi},\n  journal={CoRL},\n  year={2024},\n  url={https://arxiv.org/abs/2406.08858}\n}"
+    },
+    "tl_he2024hover": {
+      "id": "tl_he2024hover",
+      "short": "HOVER",
+      "title": "HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots",
+      "authors": "Tairan He, Wenli Xiao, Toru Lin, Zhengyi Luo, Zhenjia Xu, Zhenyu Jiang, Jan Kautz, Changliu Liu, Guanya Shi, Xiaolong Wang, Linxi Fan, Yuke Zhu",
+      "year": 2024,
+      "venue": "ICRA",
+      "url": "https://arxiv.org/abs/2410.21229",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_he2024hover,\n  title={HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots},\n  author={Tairan He, Wenli Xiao, Toru Lin, Zhengyi Luo, Zhenjia Xu, Zhenyu Jiang, Jan Kautz, Changliu Liu, Guanya Shi, Xiaolong Wang, Linxi Fan, Yuke Zhu},\n  journal={ICRA},\n  year={2024},\n  url={https://arxiv.org/abs/2410.21229}\n}"
+    },
+    "tl_he2025asap": {
+      "id": "tl_he2025asap",
+      "short": "ASAP",
+      "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
+      "authors": "Tairan He, Jiawei Gao, Wenli Xiao, Yuanhang Zhang, Zi Wang, Jiashun Wang, Zhengyi Luo, Guanqi He, Nikhil Sobanbab, Chaoyi Pan, Zeji Yi, Guannan Qu, Kris Kitani, Jessica Hodgins, Linxi Fan, Yuke Zhu, Changliu Liu, Guanya Shi",
+      "year": 2025,
+      "venue": "RSS",
+      "url": "https://arxiv.org/abs/2502.01143",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_he2025asap,\n  title={ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills},\n  author={Tairan He, Jiawei Gao, Wenli Xiao, Yuanhang Zhang, Zi Wang, Jiashun Wang, Zhengyi Luo, Guanqi He, Nikhil Sobanbab, Chaoyi Pan, Zeji Yi, Guannan Qu, Kris Kitani, Jessica Hodgins, Linxi Fan, Yuke Zhu, Changliu Liu, Guanya Shi},\n  journal={RSS},\n  year={2025},\n  url={https://arxiv.org/abs/2502.01143}\n}"
+    },
+    "tl_liao2025beyondmimic": {
+      "id": "tl_liao2025beyondmimic",
+      "short": "BeyondMimic",
+      "title": "BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
+      "authors": "Qiayuan Liao, Takara Truong, Xiaoyu Huang, Guy Tevet, Koushil Sreenath, C. Karen Liu",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2508.08241",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_liao2025beyondmimic,\n  title={BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion},\n  author={Qiayuan Liao, Takara Truong, Xiaoyu Huang, Guy Tevet, Koushil Sreenath, C. Karen Liu},\n  journal={arXiv},\n  year={2025},\n  url={https://arxiv.org/abs/2508.08241}\n}"
+    },
+    "tl_agibot2025go1": {
+      "id": "tl_agibot2025go1",
+      "short": "GO-1",
+      "title": "AgiBot World Colosseo: A Large-Scale Manipulation Platform for Scalable and Intelligent Embodied Systems (GO-1)",
+      "authors": "AgiBot World Contributors",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2503.06669",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_agibot2025go1,\n  title={AgiBot World Colosseo: A Large-Scale Manipulation Platform for Scalable and Intelligent Embodied Systems (GO-1)},\n  author={AgiBot World Contributors},\n  journal={arXiv},\n  year={2025},\n  url={https://arxiv.org/abs/2503.06669}\n}"
+    },
+    "tl_astribot2025duocorewb": {
+      "id": "tl_astribot2025duocorewb",
+      "short": "DuoCore-WB",
+      "title": "Towards Human-Level Intelligence via Human-Like Whole-Body Manipulation (DuoCore-WB)",
+      "authors": "Guang Gao et al. (Astribot Team)",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2507.17141",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_astribot2025duocorewb,\n  title={Towards Human-Level Intelligence via Human-Like Whole-Body Manipulation (DuoCore-WB)},\n  author={Guang Gao et al. (Astribot Team)},\n  journal={arXiv},\n  year={2025},\n  url={https://arxiv.org/abs/2507.17141}\n}"
+    },
+    "tl_galaxea2025g0": {
+      "id": "tl_galaxea2025g0",
+      "short": "Galaxea G0",
+      "title": "Galaxea Open-World Dataset and G0 Dual-System VLA Model",
+      "authors": "Galaxea Team",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2509.00576",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_galaxea2025g0,\n  title={Galaxea Open-World Dataset and G0 Dual-System VLA Model},\n  author={Galaxea Team},\n  journal={arXiv},\n  year={2025},\n  url={https://arxiv.org/abs/2509.00576}\n}"
+    },
+    "tl_xsquare2026walloss05": {
+      "id": "tl_xsquare2026walloss05",
+      "short": "WALL-OSS-0.5",
+      "title": "Wall-OSS-0.5 Technical Report: Pretrain Once, Act Anywhere",
+      "authors": "X Square Robot Team",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2605.30877",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_xsquare2026walloss05,\n  title={Wall-OSS-0.5 Technical Report: Pretrain Once, Act Anywhere},\n  author={X Square Robot Team},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2605.30877}\n}"
+    },
+    "tl_gigaai2026gigabrainwbc": {
+      "id": "tl_gigaai2026gigabrainwbc",
+      "short": "GigaBrain-WBC-0.5",
+      "title": "GigaBrain-WBC-0.5: A Behavior World Model for Robust Humanoid Whole-Body Tracking with Environment Interaction",
+      "authors": "GigaAI & Tsinghua University",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2608.18234",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_gigaai2026gigabrainwbc,\n  title={GigaBrain-WBC-0.5: A Behavior World Model for Robust Humanoid Whole-Body Tracking with Environment Interaction},\n  author={GigaAI & Tsinghua University},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2608.18234}\n}"
+    },
+    "tl_xhumanoid2026hiwbc": {
+      "id": "tl_xhumanoid2026hiwbc",
+      "short": "Hi-WBC",
+      "title": "Hi-WBC: Whole-Body Control for Humanoid Intelligence",
+      "authors": "Beijing Humanoid Robot Innovation Center (X-Humanoid)",
+      "year": 2026,
+      "venue": "Technical Release",
+      "url": "https://github.com/Open-X-Humanoid",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_xhumanoid2026hiwbc,\n  title={Hi-WBC: Whole-Body Control for Humanoid Intelligence},\n  author={Beijing Humanoid Robot Innovation Center (X-Humanoid)},\n  journal={Technical Release},\n  year={2026},\n  url={https://github.com/Open-X-Humanoid}\n}"
+    },
+    "new25walloss": {
+      "id": "new25walloss",
+      "short": "WALL-OSS-1.0",
+      "title": "WALL-OSS-1.0: Understand more, ACT better",
+      "authors": "X Square Robot Team",
+      "year": 2026,
+      "venue": "\\urlhttps://x2robot.com/en/blog/wall-oss-1",
+      "url": "https://github.com/X-Square-Robot/wall-x",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@misc{new25walloss,\n  title={{WALL-OSS-1.0: Understand more, ACT better}},\n  author={{X Square Robot Team}},\n  year={2026},\n  howpublished={\\url{https://x2robot.com/en/blog/wall-oss-1}},\n  note={Accessed November 25, 2026}\n}"
+    },
+    "tl_nav2manip2026": {
+      "id": "tl_nav2manip2026",
+      "short": "Nav2Manip",
+      "title": "Nav2Manip: Bridging Long-Horizon Navigation and Physical Manipulation with a Unified Model",
+      "authors": "Nav2Manip Team",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.20732",
+      "layers": [
+        "Planning",
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_nav2manip2026,\n  title={Nav2Manip: Bridging Long-Horizon Navigation and Physical Manipulation with a Unified Model},\n  author={Nav2Manip Team},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2612.20732}\n}"
+    },
+    "tl_fu2024humanplus": {
+      "id": "tl_fu2024humanplus",
+      "short": "HumanPlus",
+      "title": "HumanPlus: Humanoid Shadowing and Imitation from Humans",
+      "authors": "Zipeng Fu, Qingqing Zhao, Qi Wu, Gordon Wetzstein, Chelsea Finn",
+      "year": 2024,
+      "venue": "CoRL",
+      "url": "https://arxiv.org/abs/2406.10454",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_fu2024humanplus,\n  title={HumanPlus: Humanoid Shadowing and Imitation from Humans},\n  author={Zipeng Fu, Qingqing Zhao, Qi Wu, Gordon Wetzstein, Chelsea Finn},\n  journal={CoRL},\n  year={2024},\n  url={https://arxiv.org/abs/2406.10454}\n}"
+    },
+    "tl_tessler2024maskedmimic": {
+      "id": "tl_tessler2024maskedmimic",
+      "short": "MaskedMimic",
+      "title": "MaskedMimic: Unified Physics-Based Character Control Through Masked Motion Inpainting",
+      "authors": "Chen Tessler, Yunrong Guo, Ofir Nabati, Gal Chechik, Xue Bin Peng",
+      "year": 2024,
+      "venue": "ACM TOG / SIGGRAPH Asia",
+      "url": "https://arxiv.org/abs/2409.14393",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_tessler2024maskedmimic,\n  title={MaskedMimic: Unified Physics-Based Character Control Through Masked Motion Inpainting},\n  author={Chen Tessler, Yunrong Guo, Ofir Nabati, Gal Chechik, Xue Bin Peng},\n  journal={ACM TOG / SIGGRAPH Asia},\n  year={2024},\n  url={https://arxiv.org/abs/2409.14393}\n}"
+    },
+    "ch3v15source1": {
+      "id": "ch3v15source1",
+      "short": "HOMIE",
+      "title": "HOMIE: Humanoid loco-manipulation with isomorphic exoskeleton cockpit",
+      "authors": "Ben, Qingwei and Jia, Feiyu and Zeng, Jia and Dong, Junting and Lin, Dahua and Pang, Jiangmiao",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.13013",
+      "url": "https://arxiv.org/abs/2502.13013",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{ch3v15source1,\n  title={{HOMIE: Humanoid loco-manipulation with isomorphic exoskeleton cockpit}},\n  author={Ben, Qingwei and Jia, Feiyu and Zeng, Jia and Dong, Junting and Lin, Dahua and Pang, Jiangmiao},\n  journal={arXiv preprint arXiv:2502.13013},\n  year={2025}\n}"
+    },
+    "tl_allshire2025videomimic": {
+      "id": "tl_allshire2025videomimic",
+      "short": "VideoMimic",
+      "title": "Visual Imitation Enables Contextual Humanoid Control (VideoMimic)",
+      "authors": "Arthur Allshire, Hongsuk Choi, Junyi Zhang, David McAllister, Anthony Zhang, Chung Min Kim, Trevor Darrell, Pieter Abbeel, Jitendra Malik, Angjoo Kanazawa",
+      "year": 2025,
+      "venue": "CoRL",
+      "url": "https://arxiv.org/abs/2505.03729",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_allshire2025videomimic,\n  title={Visual Imitation Enables Contextual Humanoid Control (VideoMimic)},\n  author={Arthur Allshire, Hongsuk Choi, Junyi Zhang, David McAllister, Anthony Zhang, Chung Min Kim, Trevor Darrell, Pieter Abbeel, Jitendra Malik, Angjoo Kanazawa},\n  journal={CoRL},\n  year={2025},\n  url={https://arxiv.org/abs/2505.03729}\n}"
+    },
+    "tl_zhu2025relic": {
+      "id": "tl_zhu2025relic",
+      "short": "ReLIC",
+      "title": "Versatile Loco-Manipulation through Flexible Interlimb Coordination (ReLIC)",
+      "authors": "Xinghao Zhu, Yuxin Chen, Lingfeng Sun, Farzad Niroui, Simon Le Cleac'h, Jiuguang Wang, Kuan Fang",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2506.07876",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_zhu2025relic,\n  title={Versatile Loco-Manipulation through Flexible Interlimb Coordination (ReLIC)},\n  author={Xinghao Zhu, Yuxin Chen, Lingfeng Sun, Farzad Niroui, Simon Le Cleac'h, Jiuguang Wang, Kuan Fang},\n  journal={arXiv},\n  year={2025},\n  url={https://arxiv.org/abs/2506.07876}\n}"
+    },
+    "tl_li2025bfmzero": {
+      "id": "tl_li2025bfmzero",
+      "short": "BFM-Zero",
+      "title": "BFM-Zero: A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning",
+      "authors": "Yitang Li, Zhengyi Luo, Tonghe Zhang, et al.",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2511.04131",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_li2025bfmzero,\n  title={BFM-Zero: A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning},\n  author={Yitang Li, Zhengyi Luo, Tonghe Zhang, et al.},\n  journal={arXiv},\n  year={2025},\n  url={https://arxiv.org/abs/2511.04131}\n}"
+    },
+    "tl_chen2026scenebot": {
+      "id": "tl_chen2026scenebot",
+      "short": "SceneBot",
+      "title": "SceneBot: Contact-Prompted General Humanoid Whole-Body Tracking with Scene-Interaction",
+      "authors": "Sirui Chen, Shibo Zhao, Zhen Wu, Jiaman Li, Guanya Shi, C. Karen Liu",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2606.27581",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_chen2026scenebot,\n  title={SceneBot: Contact-Prompted General Humanoid Whole-Body Tracking with Scene-Interaction},\n  author={Sirui Chen, Shibo Zhao, Zhen Wu, Jiaman Li, Guanya Shi, C. Karen Liu},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2606.27581}\n}"
+    },
+    "tl_schuck2026smpc2rl": {
+      "id": "tl_schuck2026smpc2rl",
+      "short": "SMPC2RL",
+      "title": "Learning Loco-Manipulation From SMPC Demonstrations With Sparse Offline-to-Online RL",
+      "authors": "Martin Schuck, Maks Sorokin, Simone Manni, Duy Ta, Angela P. Schoellig, Marco Hutter, Simon Le Cleac'h, Jan Brüdigam",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2608.12063",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_schuck2026smpc2rl,\n  title={Learning Loco-Manipulation From SMPC Demonstrations With Sparse Offline-to-Online RL},\n  author={Martin Schuck, Maks Sorokin, Simone Manni, Duy Ta, Angela P. Schoellig, Marco Hutter, Simon Le Cleac'h, Jan Brüdigam},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2608.12063}\n}"
+    },
+    "tl_fwbc2026vla": {
+      "id": "tl_fwbc2026vla",
+      "short": "FWBC-VLA",
+      "title": "FWBC-VLA: Force-Aware Whole-Body Compensation for Contact-Rich Loco-Manipulation",
+      "authors": "Zhejiang University & Shanghai AI Lab",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2609.03889",
+      "layers": [
+        "Acting",
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_fwbc2026vla,\n  title={FWBC-VLA: Force-Aware Whole-Body Compensation for Contact-Rich Loco-Manipulation},\n  author={Zhejiang University & Shanghai AI Lab},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2609.03889}\n}"
+    },
+    "tl_amazon2026flore": {
+      "id": "tl_amazon2026flore",
+      "short": "FLoRe",
+      "title": "FLoRe: Learning Force-Reactive Humanoid Loco-Manipulation",
+      "authors": "Amazon FAR, NYU, CMU & UChicago",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2610.35862",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_amazon2026flore,\n  title={FLoRe: Learning Force-Reactive Humanoid Loco-Manipulation},\n  author={Amazon FAR, NYU, CMU & UChicago},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2610.35862}\n}"
+    },
+    "tl_bd2026atlas50hz": {
+      "id": "tl_bd2026atlas50hz",
+      "short": "Atlas 50 Hz WBC",
+      "title": "Actions and Agents for Long-Horizon Work (Atlas 50 Hz Whole-Body Controller)",
+      "authors": "Boston Dynamics",
+      "year": 2026,
+      "venue": "Boston Dynamics Blog",
+      "url": "https://bostondynamics.com/blog/getting-real-with-humanoids",
+      "layers": [
+        "Controlling"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_bd2026atlas50hz,\n  title={Actions and Agents for Long-Horizon Work (Atlas 50 Hz Whole-Body Controller)},\n  author={Boston Dynamics},\n  journal={Boston Dynamics Blog},\n  year={2026},\n  url={https://bostondynamics.com/blog/getting-real-with-humanoids}\n}"
+    },
+    "tl_horizon2026hwm0": {
+      "id": "tl_horizon2026hwm0",
+      "short": "HWM-0",
+      "title": "HWM-0: Scaling Robot Learning through Unified World Modeling",
+      "authors": "Horizon Robotics World Model Team",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.24933",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_horizon2026hwm0,\n  title={HWM-0: Scaling Robot Learning through Unified World Modeling},\n  author={Horizon Robotics World Model Team},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2612.24933}\n}"
+    },
+    "tl_amazon2026far1": {
+      "id": "tl_amazon2026far1",
+      "short": "FAR-1",
+      "title": "FAR-1: A Robotics-Native Omni-Model",
+      "authors": "Amazon Frontier AI & Robotics (FAR)",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.06623",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@article{tl_amazon2026far1,\n  title={FAR-1: A Robotics-Native Omni-Model},\n  author={Amazon Frontier AI & Robotics (FAR)},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2612.06623}\n}"
+    }
+  }
+}

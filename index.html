@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261219" />
+  <link rel="stylesheet" href="styles.css?v=20261219-5" />
 </head>
 <body>
 
@@ -95,20 +95,19 @@
       <!-- Sticky Left Table of Contents -->
       <aside class="toc-aside" aria-label="Table of contents">
         <ul class="toc-list" id="tocList">
-          <li><a href="#abstract" class="active" data-i18n="btnAbstract">Abstract</a></li>
-          <li><a href="#perspective" data-i18n="tocPerspective">Why Coordination</a></li>
-          <li><a href="#framework" data-i18n="tocFramework">The PAC Framework</a></li>
-          <li><a href="#framework-timeline" class="toc-sub" data-i18n="tocTimeline">Method Timeline</a></li>
-          <li><a href="#framework-mechanisms" class="toc-sub" data-i18n="s2Mechanisms">Coordination Mechanisms</a></li>
-          <li><a href="#framework-stacks" class="toc-sub" data-i18n="tocStacks">Overlapping Roles</a></li>
-          <li><a href="#framework-generalists" class="toc-sub" data-i18n="tocGeneral">Generalists &amp; Specialists</a></li>
-          <li><a href="#data" data-i18n="tocData">Data Collection &amp; Processing</a></li>
-          <li><a href="#datasets" class="toc-sub" data-i18n="tocDatasets">Dataset Catalog</a></li>
-          <li><a href="#representations" data-i18n="tocRepr">Observations &amp; Actions</a></li>
-          <li><a href="#evaluation" data-i18n="tocEval">Evaluation &amp; Applications</a></li>
-          <li><a href="#frontiers" data-i18n="tocFrontiers">Open Challenges</a></li>
-          <li><a href="#conclusion" data-i18n="conclusionTitle">Conclusion</a></li>
-          <li><a href="#cite" data-i18n="tocCite">Citation</a></li>
+          <li><a href="#abstract" class="active" aria-current="location" data-i18n="btnAbstract">Abstract</a></li>
+          <li><a href="#perspective" data-section="1" data-i18n="s1Title">Introduction</a></li>
+          <li><a href="#background" data-section="2" data-i18n="backgroundTitle">Background</a></li>
+          <li><a href="#framework" data-section="3" data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</a></li>
+          <li><a href="#data" data-section="4" data-i18n="dataTitle">Data Acquisition and Processing</a></li>
+          <li><a href="#representations" data-section="5" data-i18n="s3Title">Observation and Action Representations</a></li>
+          <li><a href="#evaluation" data-section="6" data-i18n="s4Title">Benchmarks and Evaluation</a></li>
+          <li><a href="#industry" data-section="7" data-i18n="applicationsSectionTitle">Application Progress and Emerging Requirements</a></li>
+          <li><a href="#frontiers" data-section="8" data-i18n="s5Title">Open Challenges and Future Directions</a></li>
+          <li><a href="#conclusion" data-section="9" data-i18n="conclusionTitle">Conclusion</a></li>
+          <li><a href="#cite" data-i18n="citeTitle">Citation</a></li>
+          <li><a href="#datasets" data-i18n="datasetsTitle">Appendix A · Supplementary Dataset Catalog</a></li>
+          <li><a href="#applications" data-i18n="applicationsTitle">Appendix B · Supplementary Application Catalog</a></li>
         </ul>
         <div class="toc-progress-track"><div class="toc-progress-bar" id="tocProgressBar"></div></div>
       </aside>
@@ -121,9 +120,9 @@
           <p class="prose" data-i18n="abstractBody">Where a robot stands shapes what its hand can do. The motion of the hand, in turn, determines where the body needs to move. To open a door, a robot can plan a stance that keeps the handle within reach or step back as it pulls. Which part of the system makes that choice? We trace how planning agents, learned policies and whole-body controllers share responsibility for coordination across wheeled, legged and hybrid robots. We examine how data and representations capture the timing and geometry of those decisions, and what benchmarks and field deployments reveal about sustained physical interaction.</p>
         </section>
 
-        <!-- ===== §1 PERSPECTIVE ===== -->
+        <!-- ===== §1 INTRODUCTION ===== -->
         <section class="article-section" id="perspective">
-          <h2 data-i18n="s1Title">When Does a Robot Need to Coordinate Its Whole Body?</h2>
+          <h2 data-i18n="s1Title">Introduction</h2>
           <p class="prose" data-i18n-html="s1P1">Try the three approaches below. A poor starting position puts the handle out of reach as the door swings. A better stance may suffice for a short pull. To open the door wide, the robot can retreat and turn while pulling, keeping the arm within reach and the base clear of the door.</p>
 
           <!-- Interactive Door-Opening Kinematic Demo -->
@@ -224,11 +223,11 @@
           </div>
         </section>
 
-        <!-- ===== §2 SYSTEM FRAMEWORK ===== -->
-        <section class="article-section" id="framework">
-          <h2 data-i18n="s2Title">Planning, Acting and Controlling (PAC)</h2>
-          <h3 id="framework-timeline" data-i18n="s2TimelineTitle">How Coordination Methods Evolved</h3>
-          <p class="prose" data-i18n="s2TimelineLead">Planning selects subtasks and feasible approaches. Acting generates motion targets for the body. Controlling uses feedback to realize those targets as the world changes. A single model can perform several of these functions.</p>
+        <!-- ===== §2 BACKGROUND ===== -->
+        <section class="article-section" id="background">
+          <h2 data-i18n="backgroundTitle">Background</h2>
+          <h3 id="framework-timeline" data-i18n="s2TimelineTitle">Advancements in Mobile Manipulation</h3>
+          <p class="prose" data-i18n="s2TimelineLead">Planning, acting and controlling (PAC) describe three functions that can work together in one model. Planning selects subtasks and feasible approaches. Acting generates motion targets for the body. Controlling uses feedback to realize those targets as the world changes.</p>
 
           <figure class="clean-figure timeline-figure" id="timeline">
             <div class="clean-figure-frame timeline-frame">
@@ -246,8 +245,12 @@
               <span class="timeline-cap-hint" data-i18n="timelineHint">Hover any paper to preview · click for details, or ⌘/Ctrl-click to open directly.</span>
             </figcaption>
           </figure>
+        </section>
 
-          <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms</h3>
+        <!-- ===== §3 COORDINATION MECHANISMS ===== -->
+        <section class="article-section" id="framework">
+          <h2 data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</h2>
+          <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms at Each Functional Layer</h3>
           <p class="prose" data-i18n-html="s2Lead">Choose a task to follow a decision from the first approach to the last correction at contact.</p>
 
           <div class="pill-selector" id="scenarioTabs" role="group"></div>
@@ -593,7 +596,7 @@
           <p class="prose" data-i18n="dataLead">A recording of someone carrying a tray contains a route, a grip and the moment the person slows down. Which of those signals can a robot learn from? The answer depends on the recording equipment and on how the streams are aligned.</p>
           <div class="pill-selector" id="dataTabs" role="group">
             <button type="button" class="sel-btn active" data-tab="tab-sources" aria-controls="tab-sources" aria-pressed="true" data-i18n="tabSources">Data Sources</button>
-            <button type="button" class="sel-btn" data-tab="tab-pipeline" aria-controls="tab-pipeline" aria-pressed="false" data-i18n="tabPipeline">Processing and Validation</button>
+            <button type="button" class="sel-btn" data-tab="tab-pipeline" aria-controls="tab-pipeline" aria-pressed="false" data-i18n="tabPipeline">Data Processing</button>
           </div>
           <div class="tab-panel active" id="tab-sources">
             <p class="prose" data-i18n="sourcesBody">Human video covers a wide range of settings. Wearable sensors add hand, body and contact measurements. Teleoperation records the robot’s own commands and responses. Simulation can repeat rare events and expose the full scene state.</p>
@@ -619,20 +622,13 @@
             <figcaption id="data-processing-caption"><strong data-i18n="fig8Lbl">Fig. 8.</strong> <span data-i18n="fig8Cap">Seven steps from filtering and synchronization to 3D reconstruction, motion adaptation, signal checks, annotation and final validation.</span></figcaption>
           </figure>
           </div>
-
-          <h3 id="datasets" class="dataset-title">
-            <span data-i18n="datasetsTitle">Dataset catalog · Appendix A</span>
-            <span id="datasetCount" class="dataset-count"></span>
-          </h3>
-          <div id="datasetGroups" class="dataset-groups"></div>
-          <p class="table-note dataset-note" data-i18n-html="datasetsNote">Select a source to view its records and open a dataset name for the citation. Counts cover the versions reported by the authors and may include stationary segments. ✓ available · ✗ absent · ? unverified · — unspecified or unverified · † sum of distinct parts · ≈ approximate.</p>
         </section>
 
         <section class="article-section" id="representations">
           <h2 data-i18n="s3Title">Observation and Action Representations</h2>
           <p class="prose" data-i18n="s3Lead">The head camera can locate a cup across a room. The wrist camera can show whether the fingers have reached its rim. As the robot turns, it needs to remember where the cup was and relate those earlier views to its current pose.</p>
           <div class="pill-selector" id="reprTabs" role="group">
-            <button type="button" class="sel-btn active" data-tab="tab-repr" aria-controls="tab-repr" aria-pressed="true" data-i18n="tabRepr">Action Spaces</button>
+            <button type="button" class="sel-btn active" data-tab="tab-repr" aria-controls="tab-repr" aria-pressed="true" data-i18n="tabRepr">Action Parameterization</button>
             <button type="button" class="sel-btn" data-tab="tab-frames" aria-controls="tab-frames" aria-pressed="false" data-i18n="tabFrames">Reference Frames</button>
             <button type="button" class="sel-btn" data-tab="tab-encoding" aria-controls="tab-encoding" aria-pressed="false" data-i18n="tabEncoding">Action Encoding</button>
           </div>
@@ -666,24 +662,11 @@
         </section>
 
         <section class="article-section" id="evaluation">
-          <h2 data-i18n="s4Title">Benchmarks and Real-World Applications</h2>
+          <h2 data-i18n="s4Title">Benchmarks and Evaluation</h2>
           <p class="prose" data-i18n="s4Lead">Two robots put a mug on the same shelf. One takes a longer route and knocks over a glass. Which benchmarks distinguish the two runs, and what would change if the shelf moved?</p>
 
-          <div class="pill-selector" id="evalTabs" role="group">
-            <button type="button" class="sel-btn active" data-tab="panel-bench" aria-controls="panel-bench" aria-pressed="true" data-i18n="tabBench">Benchmarks</button>
-            <button type="button" class="sel-btn" data-tab="panel-industry" aria-controls="panel-industry" aria-pressed="false" data-i18n="tabIndustry">Industry Applications</button>
-          </div>
-
-          <div class="tab-panel active" id="panel-bench">
-            <h3 data-i18n="performanceTitle">Seven Capabilities in Simulation</h3>
-            <p class="prose" data-i18n="performanceBody">The survey compares seven capabilities in simulation. Only long-horizon planning, memory and instruction generalization report results for both agent-based and non-agent-based methods. In the 2026 BEHAVIOR-1K Challenge, the top entries in those two groups completed 48.2% and 41.2% of full tasks. On EBench Instruction the order reversed, at 44.6% and 60.0%.</p>
-            <figure class="clean-figure" id="benchmark-results">
-              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/benchmark-results.webp?v=20261219" aria-labelledby="benchmark-results-caption">
-                <img src="assets/figs/benchmark-results.webp?v=20261219" alt="Dots show the top five entries per setting. Dashed and solid lines trace the leading agent and non-agent results. An open circle at zero or an empty bar means a result was unreported. Compare ranks within each setting." data-alt="fig12Cap" width="3600" height="2724" loading="lazy" />
-              </button>
-              <figcaption id="benchmark-results-caption"><strong data-i18n="fig12Lbl">Fig. 12.</strong> <span data-i18n="fig12Cap">Dots show the top five entries per setting. Dashed and solid lines trace the leading agent and non-agent results. An open circle at zero or an empty bar means a result was unreported. Compare ranks within each setting.</span></figcaption>
-            </figure>
-            <h3 data-i18n="coverageTitle">Which Metrics Do Benchmarks Report?</h3>
+          <div id="panel-bench">
+            <h3 data-i18n="coverageTitle">Evaluation Metrics</h3>
             <p class="prose" data-i18n="coverageBody">All 39 benchmarks measure success, 21 track partial progress and 4 measure stability. Choose a category to see its individual metrics, then filter by robot type to compare coverage.</p>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
               <div class="pill-selector left" id="benchEmbPills" style="margin:6px 0;"></div>
@@ -711,16 +694,41 @@
               </table>
             </div>
             <p class="table-note" data-i18n-html="benchNote">Table 1 covers 11 metrics in five categories. A category is covered when at least one of its metrics is defined or reported, even for a subset of tasks. S = simulation · R = real robot · S+R = both · ᶠ = families · — = unreported.</p>
-          </div>
 
-          <div class="tab-panel" id="panel-industry">
-            <h3 data-i18n="industryTitle">From Technical Releases to Field Use</h3>
-            <p class="prose" data-i18n="industryBody">Appendix B lists 40 application records across everyday services, professional operations and dynamic interaction. The reported settings include 23 demonstrations, 10 field trials and 7 deployments.</p>
-            <figure class="clean-figure" id="industry-timeline">
-              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/industry-timeline.webp?v=20261219" aria-labelledby="industry-timeline-caption">
-                <img src="assets/figs/industry-timeline.webp?v=20261219" alt="Selected industry releases from 2022 to 2026. Release dates alone give no measure of deployment scale." data-alt="fig13Cap" width="3600" height="1830" loading="lazy" />
+            <h3 data-i18n="performanceTitle">Performance on Mobile Manipulation Benchmarks</h3>
+            <p class="prose" data-i18n="performanceBody">The survey compares seven capabilities in simulation. Only long-horizon planning, memory and instruction generalization report results for both agent-based and non-agent-based methods. In the 2026 BEHAVIOR-1K Challenge, the top entries in those two groups completed 48.2% and 41.2% of full tasks. On EBench Instruction the order reversed, at 44.6% and 60.0%.</p>
+            <figure class="clean-figure" id="benchmark-results">
+              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/benchmark-results.webp?v=20261219" aria-labelledby="benchmark-results-caption">
+                <img src="assets/figs/benchmark-results.webp?v=20261219" alt="Dots show the top five entries per setting. Dashed and solid lines trace the leading agent and non-agent results. An open circle at zero or an empty bar means a result was unreported. Compare ranks within each setting." data-alt="fig12Cap" width="3600" height="2724" loading="lazy" />
               </button>
-              <figcaption id="industry-timeline-caption"><strong data-i18n="fig13Lbl">Fig. 13.</strong> <span data-i18n="fig13Cap">Selected industry releases from 2022 to 2026. Release dates alone give no measure of deployment scale.</span></figcaption>
+              <figcaption id="benchmark-results-caption"><strong data-i18n="fig12Lbl">Fig. 12.</strong> <span data-i18n="fig12Cap">Dots show the top five entries per setting. Dashed and solid lines trace the leading agent and non-agent results. An open circle at zero or an empty bar means a result was unreported. Compare ranks within each setting.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="article-section" id="industry">
+          <h2 data-i18n="applicationsSectionTitle">Application Progress and Emerging Requirements</h2>
+          <div id="panel-industry">
+            <h3 data-i18n="industryTitle">Representative Applications and Demonstrations</h3>
+            <p class="prose" data-i18n-html="industryBody"><a href="#applications">Appendix B</a> lists 40 application records across everyday services, professional operations and dynamic interaction. The reported settings include 23 demonstrations, 10 field trials and 7 deployments.</p>
+            <figure class="clean-figure timeline-figure" id="industry-timeline">
+              <div class="clean-figure-frame timeline-frame">
+                <div class="timeline-scroll">
+                  <div class="timeline-stage">
+                    <img src="assets/figs/industry-timeline.webp?v=20261219" alt="Selected industry releases from 2022 to 2026. Release dates alone give no measure of deployment scale." data-alt="fig13Cap" width="3600" height="1830" loading="lazy" />
+                    <svg class="timeline-overlay" id="industryTimelineOverlay" viewBox="0 0 1680 854" preserveAspectRatio="none" aria-labelledby="industry-timeline-caption"></svg>
+                  </div>
+                </div>
+                <div class="timeline-tooltip" role="tooltip" hidden></div>
+              </div>
+              <figcaption id="industry-timeline-caption">
+                <button type="button" class="boundary-ctrl-btn icon-only timeline-zoom-btn" data-lightbox="assets/figs/industry-timeline.webp?v=20261219" title="Inspect full resolution" aria-label="Inspect full resolution">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+                <strong data-i18n="fig13Lbl">Fig. 13.</strong> <span data-i18n="fig13Cap">Selected industry releases from 2022 to 2026. Release dates alone give no measure of deployment scale.</span>
+                <span class="timeline-cap-hint" data-i18n="industryTimelineHint">Hover a release to preview · click for details, or ⌘/Ctrl-click to open the source.</span>
+                <span class="timeline-cap-hint timeline-swipe-hint" data-i18n="industrySwipeHint">Swipe horizontally to explore · tap a release for details.</span>
+              </figcaption>
             </figure>
             <figure class="clean-figure" id="application-domains">
               <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/application.webp?v=20261219" aria-labelledby="application-domains-caption">
@@ -728,25 +736,6 @@
               </button>
               <figcaption id="application-domains-caption"><strong data-i18n="fig14Lbl">Fig. 14.</strong> <span data-i18n="fig14Cap">The examples span everyday services, professional operations and dynamic interaction. Table B.1 records the reported operating conditions for each system.</span></figcaption>
             </figure>
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <div class="pill-selector left" id="indSectorPills" style="margin:6px 0;"></div>
-              <div class="pill-selector left" id="indEvidencePills" style="margin:6px 0;"></div>
-            </div>
-            <div class="table-wrap" tabindex="0">
-              <table class="clean-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="thDomain">Domain</th>
-                    <th data-i18n="thSystem">System</th>
-                    <th data-i18n="thEmb">Embodiment</th>
-                    <th data-i18n="thDemoTask">Demonstrated / Deployed Task</th>
-                    <th data-i18n="thReadiness">Readiness</th>
-                  </tr>
-                </thead>
-                <tbody id="industryTbody"></tbody>
-              </table>
-            </div>
-            <p class="table-note" data-i18n="industryEvidenceNote">A demo takes place in a controlled setting, a field trial tests the system on site, and deployment means routine operational use. The reported status does not quantify autonomy or coordination skill.</p>
             <h3 data-i18n="applicationRequirementsTitle">Emerging Application Requirements</h3>
             <div class="hairline-3col">
               <div><h4 data-i18n="requirementWorkflowTitle">Integrated workflows</h4><p data-i18n="requirementWorkflowBody">Maintain a work objective as objects, resources, and workspaces change. Laundry management, for example, depends on which garments need processing and which appliances are available.</p></div>
@@ -758,7 +747,7 @@
 
 
         <section class="article-section" id="frontiers">
-          <h2 data-i18n="s5Title">Six Open Challenges</h2>
+          <h2 data-i18n="s5Title">Open Challenges and Future Directions</h2>
           <div class="accordion-list" id="challengesAccordion"></div>
         </section>
 
@@ -778,6 +767,42 @@
   year    = {2026},
   note    = {Unpublished manuscript, 19 December 2026}
 }</pre>
+        </section>
+
+        <section class="article-section" id="datasets">
+          <h2 class="dataset-title">
+            <span data-i18n="datasetsTitle">Appendix A · Supplementary Dataset Catalog</span>
+            <span id="datasetCount" class="dataset-count"></span>
+          </h2>
+          <div id="datasetGroups" class="dataset-groups"></div>
+          <p class="table-note dataset-note" data-i18n-html="datasetsNote">Select a source to view its records and open a dataset name for the citation. Counts cover the versions reported by the authors and may include stationary segments. ✓ available · ✗ absent · ? unverified · — unspecified or unverified · † sum of distinct parts · ≈ approximate.</p>
+        </section>
+
+        <section class="article-section" id="applications">
+          <h2 class="dataset-title">
+            <span data-i18n="applicationsTitle">Appendix B · Supplementary Application Catalog</span>
+            <span id="applicationCount" class="dataset-count" aria-live="polite"></span>
+          </h2>
+          <p class="prose" id="applicationsCaption"><strong data-i18n="tableB1">Table B.1</strong> <span data-i18n="applicationsCaption">Representative mobile manipulation demonstrations across application domains.</span></p>
+          <div class="application-filters">
+            <div class="pill-selector left" id="indSectorPills"></div>
+            <div class="pill-selector left" id="indEvidencePills"></div>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="applicationsCaption">
+            <table class="clean-table" aria-labelledby="applicationsCaption" aria-describedby="industryEvidenceNote">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="thDomain">Application</th>
+                  <th scope="col" data-i18n="thSystem">Robot / System</th>
+                  <th scope="col" data-i18n="thEmb">Embodiment</th>
+                  <th scope="col" data-i18n="thDemoTask">Demonstrated Task</th>
+                  <th scope="col" data-i18n="thReadiness">Status</th>
+                </tr>
+              </thead>
+              <tbody id="industryTbody"></tbody>
+            </table>
+          </div>
+          <p class="table-note" id="industryEvidenceNote" data-i18n="industryEvidenceNote">A demo takes place in a controlled setting, a field trial tests the system on site, and deployment means routine operational use. The reported status does not quantify autonomy or coordination skill.</p>
         </section>
 
       </main>
@@ -813,6 +838,7 @@
 
       <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
         <a id="modalUrlLink" href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn primary">Open Paper ↗</a>
+        <a id="modalPaperLink" target="_blank" rel="noopener noreferrer" class="modal-action-btn" style="display:none">Paper ↗</a>
         <button type="button" class="modal-action-btn" id="btnModalToggleSave">+ Save to Reading List</button>
         <button type="button" class="modal-action-btn" id="btnOpenDrawer" aria-controls="readingDrawer">
           <span><span data-i18n="drawerTitle">Reading List</span> (<span id="savedCountLabel">0</span>)</span>
@@ -860,6 +886,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261219"></script>
+  <script src="app.js?v=20261219-5"></script>
 </body>
 </html>

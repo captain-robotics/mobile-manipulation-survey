@@ -4,7 +4,6 @@
 
 const PAPERS_BY_ID = {};
 let TABLES = { datasets: [], benchmarks: [], industry: [] };
-let TIMELINE_NODES = [];
 let CURRENT_LANG = 'en';
 
 const state = {
@@ -55,16 +54,8 @@ const I18N = {
     modeFixed: 'Fixed-Base',
     modeSeq: 'Move-then-Manipulate',
     modeCoord: 'Coordinated',
-    tocPerspective: 'Why Coordination',
-    tocFramework: "The PAC Framework",
-    tocStacks: "Overlapping Roles",
-    tocTimeline: "Method Timeline",
-    tocRepr: "Observations & Actions",
-    tocDatasets: "Dataset Catalog",
-    tocEval: "Evaluation & Applications",
-    tocFrontiers: "Open Challenges",
-    tocCite: 'Citation',
-    s1Title: "When Does a Robot Need to Coordinate Its Whole Body?",
+    s1Title: "Introduction",
+    backgroundTitle: "Background",
     s1P1: "Try the three approaches below. A poor starting position puts the handle out of reach as the door swings. A better stance may suffice for a short pull. To open the door wide, the robot can retreat and turn while pulling, keeping the arm within reach and the base clear of the door.",
     s1P2: "The same three questions arise for wheeled manipulators, quadrupeds, bipedal humanoids and wheel-legged hybrids.",
     q1Head: "When is coordination essential?",
@@ -73,14 +64,18 @@ const I18N = {
     q2Body: "Who chooses where to stand, when to move and how to respond to contact?",
     q3Head: "What does coordination improve?",
     q3Body: "Can the robot finish faster, make fewer unsafe contacts or recover from a slip?",
-    s2Title: "Planning, Acting and Controlling (PAC)",
-    s2Mechanisms: "Coordination Mechanisms",
+    s2Title: "Mechanisms of Coordination between Mobility and Manipulation",
+    s2Mechanisms: "Coordination Mechanisms at Each Functional Layer",
     s2Lead: "Choose a task to follow a decision from the first approach to the last correction at contact.",
     s2StacksTitle: "One Module Can Span Multiple Functional Layers",
     s2StacksLead: "A hand trajectory alone leaves the controller free to choose when to move the base. A policy that specifies both trajectories makes that choice itself. The interface tells us which module still has a decision to make.",
-    s2TimelineTitle: "How Coordination Methods Evolved",
-    s2TimelineLead: "Planning selects subtasks and feasible approaches. Acting generates motion targets for the body. Controlling uses feedback to realize those targets as the world changes. A single model can perform several of these functions.",
-    datasetsTitle: "Dataset catalog · Appendix A",
+    s2TimelineTitle: "Advancements in Mobile Manipulation",
+    s2TimelineLead: "Planning, acting and controlling (PAC) describe three functions that can work together in one model. Planning selects subtasks and feasible approaches. Acting generates motion targets for the body. Controlling uses feedback to realize those targets as the world changes.",
+    datasetsTitle: "Appendix A · Supplementary Dataset Catalog",
+    applicationsTitle: "Appendix B · Supplementary Application Catalog",
+    tableB1: "Table B.1",
+    applicationsCaption: "Representative mobile manipulation demonstrations across application domains.",
+    noApplications: "No records match these filters. Try another domain or status.",
     datasetCount: count => `${count} records`,
     datasetSources: {
       'Human Videos': { hint: 'Human–object interaction' },
@@ -89,10 +84,9 @@ const I18N = {
       'Simulation Data': { hint: 'Simulated states · Expert trajectories' },
     },
     datasetsNote: "Select a source to view its records and open a dataset name for the citation. Counts cover the versions reported by the authors and may include stationary segments. ✓ available · ✗ absent · ? unverified · — unspecified or unverified · † sum of distinct parts · ≈ approximate.",
-    s4Title: "Benchmarks and Real-World Applications",
+    s4Title: "Benchmarks and Evaluation",
+    applicationsSectionTitle: "Application Progress and Emerging Requirements",
     s4Lead: "Two robots put a mug on the same shelf. One takes a longer route and knocks over a glass. Which benchmarks distinguish the two runs, and what would change if the shelf moved?",
-    tabBench: "Benchmarks",
-    tabIndustry: "Industry Applications",
     legExplicit: "Covered",
     legNone: "No report",
     thEmb: 'Embodiment',
@@ -114,14 +108,12 @@ const I18N = {
     conclusionTitle: 'Conclusion',
     conclusionBody: "Opening a door shows how a decision made early can limit what happens later. Where the robot stops determines what it can reach, the pull changes its balance, and the next camera view may reveal a need to replan. Measuring each stage helps explain where coordination enables a robot to work reliably over time.",
     citationDraftNote: 'Draft citation. The author list and publication identifier are pending.',
-    thDomain: 'Domain',
-    thSystem: 'System',
-    thDemoTask: 'Demonstrated / Deployed Task',
-    thReadiness: 'Readiness',
-    s5Title: "Six Open Challenges",
+    thDomain: 'Application',
+    thSystem: 'Robot / System',
+    thDemoTask: 'Demonstrated Task',
+    thReadiness: 'Status',
+    s5Title: "Open Challenges and Future Directions",
     plateTitle: "FIG. 01 — OVERVIEW",
-    tocGeneral: "Generalists & Specialists",
-    tocData: "Data Collection & Processing",
     generalTitle: "Generalist Agents or Robotics Specialists?",
     generalLead: "If a model must coordinate the base and arms, can it rely on tools and code, or should it learn to predict actions alongside language? A robot-trained model can still emit text commands, and a generalist can call a learned policy.",
     toolHead: "How much do the tools contribute?",
@@ -132,20 +124,20 @@ const I18N = {
     dataTitle: "Data Acquisition and Processing",
     dataLead: "A recording of someone carrying a tray contains a route, a grip and the moment the person slows down. Which of those signals can a robot learn from? The answer depends on the recording equipment and on how the streams are aligned.",
     tabSources: "Data Sources",
-    tabPipeline: "Processing and Validation",
+    tabPipeline: "Data Processing",
     sourcesBody: "Human video covers a wide range of settings. Wearable sensors add hand, body and contact measurements. Teleoperation records the robot’s own commands and responses. Simulation can repeat rare events and expose the full scene state.",
     processBody: "When wheels slip, the base travels less than the command suggests. Align commands with measured motion before reconstructing and retargeting a trajectory. A clip with unreliable action labels may still teach the robot what a successful grasp looks like.",
     s3Title: "Observation and Action Representations",
     s3Lead: "The head camera can locate a cup across a room. The wrist camera can show whether the fingers have reached its rim. As the robot turns, it needs to remember where the cup was and relate those earlier views to its current pose.",
-    tabRepr: "Action Spaces",
+    tabRepr: "Action Parameterization",
     tabFrames: "Reference Frames",
     tabEncoding: "Action Encoding",
     actionBody: "A policy may specify joint targets directly or describe where a hand should go. With a hand target, the whole-body controller must decide how much to extend the arm, lean the torso or move the base.",
     frameBody: "Two cups can start in different places and still share a goal in the world frame. A tray stays level as the base tilts uphill. When pouring, the pitcher’s motion relative to the mug matters even if both hands move together. Choosing a frame determines which motion remains visible.",
     encodingBody: "An action sequence can specify absolute targets, offsets from the starting pose or changes at each step. Timing matters too. A slower base may need its command earlier so the hand and base reach their targets together.",
-    performanceTitle: "Seven Capabilities in Simulation",
+    performanceTitle: "Performance on Mobile Manipulation Benchmarks",
     performanceBody: "The survey compares seven capabilities in simulation. Only long-horizon planning, memory and instruction generalization report results for both agent-based and non-agent-based methods. In the 2026 BEHAVIOR-1K Challenge, the top entries in those two groups completed 48.2% and 41.2% of full tasks. On EBench Instruction the order reversed, at 44.6% and 60.0%.",
-    coverageTitle: "Which Metrics Do Benchmarks Report?",
+    coverageTitle: "Evaluation Metrics",
     coverageBody: "All 39 benchmarks measure success, 21 track partial progress and 4 measure stability. Choose a category to see its individual metrics, then filter by robot type to compare coverage.",
     thSetting: "Setting",
     thYear: "Year",
@@ -155,14 +147,16 @@ const I18N = {
     metricOverview: "Overview",
     metricGroup: "Metric category",
     thAcc: "Accuracy",
-    industryTitle: "From Technical Releases to Field Use",
-    industryBody: "Appendix B lists 40 application records across everyday services, professional operations and dynamic interaction. The reported settings include 23 demonstrations, 10 field trials and 7 deployments.",
+    industryTitle: "Representative Applications and Demonstrations",
+    industryBody: '<a href="#applications">Appendix B</a> lists 40 application records across everyday services, professional operations and dynamic interaction. The reported settings include 23 demonstrations, 10 field trials and 7 deployments.',
     fig1Cap: "Three ways to open a door introduce the survey’s questions. When is coordination essential, how can a robot achieve it, and how do we measure the benefit?",
     fig2Cap: "Time runs from left to right and from each branch’s trunk to its tip. Colors and dots show which planning, acting and controlling functions each method addresses.",
     fig2Lbl: "Fig. 2.",
     timelineHint: "Hover any paper to preview · click for details, or ⌘/Ctrl-click to open directly.",
-    tlClickHintMac: "Click for details · ⌘-click to open paper ↗",
-    tlClickHintWin: "Click for details · Ctrl-click to open paper ↗",
+    industryTimelineHint: "Hover a release to preview · click for details, or ⌘/Ctrl-click to open the source.",
+    industrySwipeHint: "Swipe horizontally to explore · tap a release for details.",
+    tlClickHintMac: "Click for details · ⌘-click to open source ↗",
+    tlClickHintWin: "Click for details · Ctrl-click to open source ↗",
     tlZoom: "Inspect full resolution",
     fig3Cap: "Planners and agents choose subtasks, policies produce motion targets, and model-based, learned or hybrid controllers use feedback to execute them.",
     fig3Lbl: "Fig. 3.",
@@ -227,16 +221,8 @@ const I18N = {
     modeFixed: '固定基座',
     modeSeq: '先走后抓',
     modeCoord: '车臂协同',
-    tocPerspective: '为什么需要协调',
-    tocFramework: "PAC 协调框架",
-    tocStacks: "模块如何跨层",
-    tocTimeline: "方法演进",
-    tocRepr: "观测与动作表示",
-    tocDatasets: "数据集目录",
-    tocEval: "评测与应用",
-    tocFrontiers: "开放问题",
-    tocCite: '引用',
-    s1Title: "什么时候需要全身协调？",
+    s1Title: "引言",
+    backgroundTitle: "研究背景",
     s1P1: "切换下方三种方式，观察门把手与机械臂可达范围的关系。起点没选好，门才开了一点，手就够不到了。换个站位，机器人可以原地把门拉开一条缝。要把门拉得更开，底盘可以一边后退一边转向，给门板让路，同时让手臂始终够得着把手。",
     s1P2: "轮式移动操作机器人、四足机器人、双足人形机器人和轮腿混合机器人都面临以下三个问题。",
     q1Head: "何时需要协调？",
@@ -245,14 +231,18 @@ const I18N = {
     q2Body: "站在哪里、何时移动、接触后如何调整，分别由谁决定？",
     q3Head: "协调带来哪些收益？",
     q3Body: "机器人能否更快完成任务，减少危险接触，或在打滑后恢复动作？",
-    s2Title: "规划、动作生成与实时控制（PAC）",
-    s2Mechanisms: "协调机制",
+    s2Title: "移动与操作之间的协调机制",
+    s2Mechanisms: "各功能层的协调机制",
     s2Lead: "选择一个任务，看看机器人从接近目标到接触后调整动作，每一步都要做哪些决定。",
-    s2StacksTitle: "一个模块可以承担多层功能",
+    s2StacksTitle: "一个模块可以跨越多个功能层",
     s2StacksLead: "如果策略只给出手部轨迹，控制器就要决定底盘何时移动。如果策略连底盘轨迹也给定了，这个决定就由策略做出。要判断谁在协调车和臂，可以先看上游模块指定了什么，又留下了哪些选择。",
-    s2TimelineTitle: "协调方法的演进",
-    s2TimelineLead: "规划（Planning）选择子任务和可行的接近方式。动作生成（Acting）为身体各部分给出运动目标。实时控制（Controlling）根据反馈调整运动，使机器人在环境变化时仍能跟踪目标。一个模型可以承担其中多项工作。",
-    datasetsTitle: "数据集目录 · 附录 A",
+    s2TimelineTitle: "移动操作研究进展",
+    s2TimelineLead: "规划（Planning）、动作生成（Acting）与实时控制（Controlling）合称 PAC。规划选择子任务和可行的接近方式，动作生成为身体各部分给出运动目标，实时控制根据反馈调整运动。同一个模型可以承担其中多项功能。",
+    datasetsTitle: "附录 A · 补充数据集目录",
+    applicationsTitle: "附录 B · 补充应用目录",
+    tableB1: "表 B.1",
+    applicationsCaption: "不同应用领域的代表性移动操作演示。",
+    noApplications: "没有符合条件的记录，请切换应用领域或部署状态。",
     datasetCount: count => `${count} 条记录`,
     datasetSources: {
       'Human Videos': { label: '人类视频', hint: '人与物体的交互' },
@@ -261,10 +251,9 @@ const I18N = {
       'Simulation Data': { label: '仿真数据', hint: '仿真状态 · 专家轨迹' },
     },
     datasetsNote: "选择来源展开记录，点击数据集名称查看出处。规模按原作者报告的版本统计，可能包括静止片段。✓ 表示提供，✗ 表示缺失，? 表示待核实，— 表示未报告或未核实，† 表示分项相加，≈ 表示约数。",
-    s4Title: "评测基准与实际应用",
+    s4Title: "基准与评测",
+    applicationsSectionTitle: "应用进展与新兴需求",
     s4Lead: "两台机器人都把杯子放到了同一层架子上，其中一台却绕了远路，还碰倒了旁边的玻璃杯。哪些基准能区分这两次执行？如果换个架子，结果又会怎样？",
-    tabBench: "评测基准",
-    tabIndustry: "产业应用",
     legExplicit: "已覆盖",
     legNone: "未报告",
     thEmb: '本体',
@@ -286,14 +275,12 @@ const I18N = {
     conclusionTitle: '结论',
     conclusionBody: "回到开门的例子。最初的站位决定手臂能伸到哪里，拉门时的受力会改变身体平衡，新的视角又可能让机器人重新规划。把这些环节分开观察，才能解释全身协调在哪一步发挥了作用，以及怎样让机器人长期可靠地工作。",
     citationDraftNote: '以下为草稿引用，作者名单和正式发表编号待补。',
-    thDomain: '应用领域',
-    thSystem: '系统 / 模型',
-    thDemoTask: '演示或部署任务',
-    thReadiness: '成熟度',
-    s5Title: "六个开放问题",
+    thDomain: '应用场景',
+    thSystem: '机器人 / 系统',
+    thDemoTask: '演示任务',
+    thReadiness: '部署状态',
+    s5Title: "开放挑战与未来方向",
     plateTitle: "图 1　移动操作中的全身协调",
-    tocGeneral: "通用与专用模型",
-    tocData: "数据采集与处理",
     generalTitle: "通用智能体还是机器人专用模型？",
     generalLead: "当模型需要同时协调底盘和手臂时，调用工具、编写程序是否足够？还是需要像学习语言一样，直接学习预测动作？用机器人数据训练过的模型也可以输出文本指令，通用智能体也可以调用学习得到的策略。",
     toolHead: "工具和智能体分别贡献了什么？",
@@ -304,20 +291,20 @@ const I18N = {
     dataTitle: "数据采集与处理",
     dataLead: "一段端托盘走路的视频记录了人走过的路线、握住托盘的姿势和放慢脚步的时刻。机器人能从中学到什么，取决于采集设备记录了哪些信号，以及这些信号能否在时间和空间上对齐。",
     tabSources: "数据来源",
-    tabPipeline: "处理与验证",
+    tabPipeline: "数据处理",
     sourcesBody: "人类视频覆盖的场景丰富。佩戴传感器可以进一步测量手部、身体和接触状态。遥操作能记录机器人收到的指令和实际响应。仿真则能反复生成罕见情形，并提供完整的场景状态。",
     processBody: "车轮打滑时，底盘的实际位移小于指令预期。重建和迁移动作轨迹前，需要先对齐控制指令与实测运动。即使一段视频的动作标签不够可靠，它仍可用来学习成功抓握时的视觉特征。",
     s3Title: "观测与动作表示",
     s3Lead: "头部相机能在房间另一端找到杯子，腕部相机能看清手指是否碰到了杯沿。机器人转身时，还需要记住杯子原来的位置，并把之前看到的画面与当前位姿对应起来。",
-    tabRepr: "动作空间",
+    tabRepr: "动作参数化",
     tabFrames: "参考系",
     tabEncoding: "动作编码",
     actionBody: "策略可以直接给出各关节的目标，也可以只指定手要到哪里。只给定手部目标时，全身控制器还得决定手臂要伸多远、躯干要前倾多少、底盘要不要向前移动。",
     frameBody: "两只杯子的起点不同，在世界坐标系中却能共享一个放置目标。上坡时底盘倾斜，托盘仍要保持水平。倒水时，两只手可能一起移动，此时更值得关注的是壶嘴相对杯口的运动。参考系的选择决定了哪些运动会保留下来。",
     encodingBody: "一段动作可以写成绝对目标、相对起始位姿的偏移，或相邻时刻的增量。时序也很重要。如果底盘响应慢，就需要提前发出指令，才能让底盘和手臂同时到位。",
-    performanceTitle: "仿真中的七项能力",
+    performanceTitle: "移动操作基准上的表现",
     performanceBody: "论文比较了七项仿真能力，其中只有长程规划、记忆和指令泛化同时报告了智能体与非智能体两组结果。2026 年 BEHAVIOR-1K 挑战赛中，两组最佳方法的完整任务成功率分别为 48.2% 和 41.2%。在 EBench 指令泛化评测中，领先顺序反转，两组分别为 44.6% 和 60.0%。",
-    coverageTitle: "评测基准报告了哪些指标？",
+    coverageTitle: "评测指标",
     coverageBody: "39 个基准都报告成功情况，21 个记录中间进度，只有 4 个衡量稳定性。选择指标类别可以查看细项，再按机器人类型筛选，比较各基准的覆盖范围。",
     thSetting: "环境",
     thYear: "年份",
@@ -327,12 +314,14 @@ const I18N = {
     metricOverview: "总览",
     metricGroup: "指标类别",
     thAcc: "准确性",
-    industryTitle: "从技术发布到现场应用",
-    industryBody: "附录 B 收录了日常服务、专业作业和动态交互三个领域的 40 条应用记录，其中包括 23 条演示、10 条现场试验和 7 条实际部署。",
+    industryTitle: "代表性应用与演示",
+    industryBody: '<a href="#applications">附录 B</a> 收录了日常服务、专业作业和动态交互三个领域的 40 条应用记录，其中包括 23 条演示、10 条现场试验和 7 条实际部署。',
     fig1Cap: "从三种开门方式出发，讨论何时需要全身协调、怎样实现协调，以及如何衡量实际收益。",
     fig2Cap: "时间从左到右推进，每条分支内从主干向末端排列。底色与彩色圆点标出每种方法涉及的规划、动作生成与实时控制功能。",
     fig2Lbl: "图 2",
     timelineHint: "悬停任意论文卡片可高亮预览，点击查看详情，按住 ⌘/Ctrl 点击直达原文。",
+    industryTimelineHint: "悬停预览，点击发布条目查看详情，按住 ⌘/Ctrl 点击直达原文。",
+    industrySwipeHint: "左右滑动浏览时间线，轻点条目查看详情。",
     tlClickHintMac: "点击查看详情与 BibTeX · ⌘+点击直达原文 ↗",
     tlClickHintWin: "点击查看详情与 BibTeX · Ctrl+点击直达原文 ↗",
     tlZoom: "全屏缩放查看原图",
@@ -822,7 +811,7 @@ function startDoorLoop() {
   state.simAnimId = requestAnimationFrame(tick);
 }
 
-/* ---------- §2 Framework Renderers ---------- */
+/* ---------- §3 Coordination mechanisms ---------- */
 function renderInlineRefs(ids) {
   return `<div class="inline-refs">${ids.map(pid => {
     const p = PAPERS_BY_ID[pid];
@@ -1788,7 +1777,7 @@ function renderIndustryTable() {
 
   const reportedStages = new Set(TABLES.industry.map(x => x.evidence));
   const evs = [
-    { k: 'ALL', l: isZh ? '全部阶段' : 'All Stages' },
+    { k: 'ALL', l: isZh ? '全部状态' : 'All Statuses' },
     { k: 'Deployed', l: localLabel('Deployed') },
     { k: 'Field trial', l: localLabel('Field trial') },
     { k: 'Demo', l: localLabel('Demo') },
@@ -1808,8 +1797,14 @@ function renderIndustryTable() {
     return state.indEvFilter === 'ALL' || x.evidence === state.indEvFilter;
   });
 
-  document.querySelector('#panel-industry .table-wrap').scrollTop = 0;
-  document.getElementById('industryTbody').innerHTML = rows.map(x => `
+  const dict = I18N[CURRENT_LANG];
+  const body = document.getElementById('industryTbody');
+  body.closest('.table-wrap').scrollTop = 0;
+  document.getElementById('applicationCount').textContent = dict.datasetCount(rows.length);
+  body.innerHTML = rows.map((x, i) => `
+    ${x.sector !== rows[i - 1]?.sector
+      ? `<tr class="application-sector"><th colspan="5">${esc(localLabel(x.sector))}</th></tr>`
+      : ''}
     <tr>
       <td style="color:var(--muted);font-size:12.5px;">${esc(localLabel(x.application))}</td>
       <td style="white-space:nowrap;">${x.citeId && PAPERS_BY_ID[x.citeId]
@@ -1819,7 +1814,7 @@ function renderIndustryTable() {
       <td>${esc(localLabel(x.task))}</td>
       <td><span class="readiness-txt ${readinessCls(x.evidence)}">${esc(localLabel(x.evidence))}</span></td>
     </tr>
-  `).join('');
+  `).join('') || `<tr class="application-empty"><td colspan="5">${esc(dict.noApplications)}</td></tr>`;
 }
 
 /* ---------- Open challenges ---------- */
@@ -1913,17 +1908,20 @@ function updateSavedUI() {
 window.openPaperModal = function(id) {
   const p = PAPERS_BY_ID[id];
   if (!p) return;
+  renderPaperDetails(p);
+  document.getElementById('paperModal').classList.add('open');
+};
+
+function renderPaperDetails(p) {
   document.getElementById('modalMetaTop').textContent = `${p.layers.join(' · ')}  |  ${p.venue}${p.year ? ' ' + p.year : ''}`;
   document.getElementById('modalTitle').textContent = p.title;
   document.getElementById('modalAuthors').textContent = p.authors;
 
   const isZh = CURRENT_LANG === 'zh';
-  let tk = '';
-  if (p.summaryEn) tk += `<div style="margin-bottom:${p.summaryZh ? '8px' : '0'};">${esc(p.summaryEn)}</div>`;
-  if (p.summaryZh) tk += `<div style="color:var(--muted);">${esc(p.summaryZh)}</div>`;
   const takeaway = document.getElementById('modalTakeawayBox');
-  takeaway.innerHTML = tk;
-  takeaway.hidden = !tk;
+  const summary = isZh ? p.summaryZh || p.summaryEn : p.summaryEn;
+  takeaway.textContent = summary || '';
+  takeaway.hidden = !summary;
 
   document.getElementById('modalMetaGrid').innerHTML = `
     <div><span style="font-family:var(--mono);font-size:11px;color:var(--faint);">${isZh ? '本体类型' : 'EMBODIMENTS'}</span><br/>${esc((p.embodiments || []).length ? p.embodiments.map(localLabel).join(', ') : (isZh ? '见原论文' : 'See paper'))}</div>
@@ -1934,21 +1932,26 @@ window.openPaperModal = function(id) {
   document.getElementById('btnModalCopyBib').onclick = () => copyPaperBib(p.id);
 
   const linkEl = document.getElementById('modalUrlLink');
-  if (p.url) {
-    linkEl.href = p.url;
-    linkEl.textContent = isZh ? '打开原论文 ↗' : 'Open Paper ↗';
-    linkEl.style.display = 'inline-flex';
-  }
-  else linkEl.style.display = 'none';
+  const primaryUrl = p.projectUrl || p.url;
+  linkEl.style.display = primaryUrl ? 'inline-flex' : 'none';
+  if (primaryUrl) linkEl.href = primaryUrl;
+  let linkLabel = isZh ? '打开原论文' : 'Open Paper';
+  if (p.projectUrl) linkLabel = isZh ? '项目主页' : 'Project page';
+  if (p.projectType === 'video') linkLabel = isZh ? '官方演示' : 'Official demo';
+  if (!isZh && p.projectLang === 'zh') linkLabel += ' (Chinese)';
+  linkEl.textContent = linkLabel + ' ↗';
+  const paperLink = document.getElementById('modalPaperLink');
+  paperLink.style.display = p.citationUrl ? 'inline-flex' : 'none';
+  if (p.citationUrl) paperLink.href = p.citationUrl;
+  else paperLink.removeAttribute('href');
+  paperLink.textContent = isZh ? '引用来源 ↗' : 'Citation source ↗';
 
   document.getElementById('btnModalCopyBib').textContent = isZh ? '复制 BibTeX' : 'Copy BibTeX';
   const saveBtn = document.getElementById('btnModalToggleSave');
   saveBtn.dataset.pid = p.id;
   saveBtn.textContent = state.savedIds.has(p.id) ? (CURRENT_LANG === 'zh' ? '✓ 已加入阅读清单' : '✓ Saved in Reading List') : (CURRENT_LANG === 'zh' ? '+ 加入阅读清单' : '+ Save to Reading List');
   saveBtn.onclick = () => toggleSavePaper(p.id);
-
-  document.getElementById('paperModal').classList.add('open');
-};
+}
 
 /* ---------- Morphi Avatar ---------- */
 function initMorphiHint(button) {
@@ -1987,6 +1990,17 @@ function updateMorphiLabel() {
 }
 
 /* ---------- Bilingual & Theme Switching ---------- */
+let lightboxTrigger = null;
+
+function updateLightboxCaption() {
+  const el = lightboxTrigger;
+  if (!el) return;
+  const image = document.getElementById('lightboxImg');
+  image.alt = el.querySelector('img')?.alt || el.dataset.altText || '';
+  document.getElementById('lightboxCap').textContent =
+    el.dataset.caption || el.closest('figure')?.querySelector('figcaption')?.innerText || image.alt;
+}
+
 function applyLanguage(lang) {
   CURRENT_LANG = lang;
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -1995,7 +2009,6 @@ function applyLanguage(lang) {
 
   const dict = I18N[lang];
   updateMorphiLabel();
-  document.getElementById('btnTimelineZoom').dataset.altText = dict.fig2Cap;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
   });
@@ -2014,6 +2027,9 @@ function applyLanguage(lang) {
   renderIndustryTable();
   updateSavedUI();
   updateTimelineChrome();
+  updateLightboxCaption();
+  const lastPaper = PAPERS_BY_ID[document.getElementById('btnModalToggleSave').dataset.pid];
+  if (lastPaper) renderPaperDetails(lastPaper);
 }
 
 function applyTheme(theme) {
@@ -2023,7 +2039,7 @@ function applyTheme(theme) {
   document.getElementById('iconSun').style.display = theme === 'dark' ? 'block' : 'none';
 }
 
-/* ---------- §2 Interactive PAC Timeline Overlay (Fig. 2) ---------- */
+/* ---------- Interactive timelines (Figs. 2 and 13) ---------- */
 const TIMELINE_BRANCH_ACCENT = {
   planning: '#2f5ce0',
   'planning-acting': '#2a6db8',
@@ -2034,7 +2050,7 @@ const TIMELINE_BRANCH_ACCENT = {
   'all-three': '#2667a8',
 };
 
-let activeTimelineNodeEl = null;
+let activeTimeline = null;
 
 function formatTimelineLayerLabel(layers) {
   const isZh = CURRENT_LANG === 'zh';
@@ -2045,54 +2061,49 @@ function formatTimelineLayerLabel(layers) {
 }
 
 function updateTimelineChrome() {
-  const zoomBtn = document.getElementById('btnTimelineZoom');
-  if (zoomBtn) {
+  document.querySelectorAll('.timeline-zoom-btn').forEach(zoomBtn => {
     const lbl = I18N[CURRENT_LANG].tlZoom;
     zoomBtn.title = lbl;
     zoomBtn.setAttribute('aria-label', lbl);
-  }
-  if (activeTimelineNodeEl) {
-    const idx = Number(activeTimelineNodeEl.dataset.idx);
-    if (TIMELINE_NODES[idx]) showTimelineTooltip(activeTimelineNodeEl, TIMELINE_NODES[idx]);
-  }
+    zoomBtn.dataset.altText = zoomBtn.closest('figure').querySelector('img').alt;
+  });
+  if (activeTimeline) showTimelineTooltip(activeTimeline.anchor, activeTimeline.node);
 }
 
 function hideTimelineTooltip() {
-  const tip = document.getElementById('timelineTooltip');
-  if (tip) tip.hidden = true;
-  if (activeTimelineNodeEl) {
-    activeTimelineNodeEl.classList.remove('is-active');
-    activeTimelineNodeEl = null;
-  }
+  if (!activeTimeline) return;
+  activeTimeline.tip.hidden = true;
+  activeTimeline.tip.replaceChildren();
+  activeTimeline.anchor.classList.remove('is-active');
+  activeTimeline = null;
 }
 
 function showTimelineTooltip(anchorEl, node) {
-  const frame = document.querySelector('#timeline .timeline-frame');
-  const tip = document.getElementById('timelineTooltip');
+  const frame = anchorEl.closest('.timeline-frame');
+  const tip = frame?.querySelector('.timeline-tooltip');
   if (!frame || !tip) return;
 
   const p = PAPERS_BY_ID[node.paperId];
   if (!p) return;
 
-  if (activeTimelineNodeEl && activeTimelineNodeEl !== anchorEl) {
-    activeTimelineNodeEl.classList.remove('is-active');
-  }
-  activeTimelineNodeEl = anchorEl;
+  if (activeTimeline?.anchor !== anchorEl) hideTimelineTooltip();
+  activeTimeline = { anchor: anchorEl, node, tip };
   anchorEl.classList.add('is-active');
 
   const accent = TIMELINE_BRANCH_ACCENT[node.branch] || '#0c8ea6';
   const dotsHtml = (node.layers || []).map(l =>
     `<span class="tl-tip-dot d-${l.toLowerCase()}" aria-hidden="true"></span>`
   ).join('');
-  const venueParts = [p.year, p.venue].filter(Boolean).join(' · ');
+  const venueParts = [node.released || p.year, p.venue].filter(Boolean).join(' · ');
   const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
   const dict = I18N[CURRENT_LANG];
-  const hint = isMac ? dict.tlClickHintMac : dict.tlClickHintWin;
+  let hint = isMac ? dict.tlClickHintMac : dict.tlClickHintWin;
+  if (CURRENT_LANG === 'en' && p.projectLang === 'zh') hint += ' (Chinese)';
 
   tip.style.setProperty('--tl-tip-accent', accent);
   tip.innerHTML = `
     <div class="tl-tip-meta">
-      <span class="tl-tip-layers"><span class="tl-tip-dots">${dotsHtml}</span>${esc(formatTimelineLayerLabel(node.layers))}</span>
+      <span class="tl-tip-layers"><span class="tl-tip-dots">${dotsHtml}</span>${esc(formatTimelineLayerLabel(node.layers) || node.label)}</span>
       <span class="tl-tip-venue">${esc(venueParts)}</span>
     </div>
     <div class="tl-tip-title">${esc(p.title)}</div>
@@ -2121,25 +2132,24 @@ function showTimelineTooltip(anchorEl, node) {
   tip.style.setProperty('--tl-arrow-x', `${arrowX.toFixed(1)}px`);
 }
 
-function renderTimelineOverlay() {
-  const svg = document.getElementById('timelineOverlay');
-  if (!svg || !TIMELINE_NODES.length) return;
+function renderTimelineOverlay(svgId, nodes) {
+  const svg = document.getElementById(svgId);
+  if (!svg || !nodes?.length) return;
 
   const NS = 'http://www.w3.org/2000/svg';
   svg.replaceChildren();
   const frag = document.createDocumentFragment();
 
-  TIMELINE_NODES.forEach((node, idx) => {
+  nodes.forEach(node => {
     const p = PAPERS_BY_ID[node.paperId];
     if (!p) return;
 
     const a = document.createElementNS(NS, 'a');
-    a.setAttribute('class', `tl-node tl-branch-${node.branch}`);
-    a.setAttribute('href', p.url || '#timeline');
+    a.setAttribute('class', node.branch ? `tl-node tl-branch-${node.branch}` : 'tl-node');
+    a.setAttribute('href', p.projectUrl || p.url || '#' + svg.closest('figure').id);
     a.setAttribute('target', '_blank');
     a.setAttribute('rel', 'noopener noreferrer');
     a.dataset.paperId = node.paperId;
-    a.dataset.idx = String(idx);
     a.setAttribute('aria-label', `${node.label}: ${p.title}`);
 
     const halo = document.createElementNS(NS, 'rect');
@@ -2166,11 +2176,11 @@ function renderTimelineOverlay() {
     });
     a.addEventListener('pointerleave', e => {
       if (e.pointerType === 'touch') return;
-      if (activeTimelineNodeEl === a) hideTimelineTooltip();
+      if (activeTimeline?.anchor === a) hideTimelineTooltip();
     });
     a.addEventListener('focus', () => showTimelineTooltip(a, node));
     a.addEventListener('blur', () => {
-      if (activeTimelineNodeEl === a) hideTimelineTooltip();
+      if (activeTimeline?.anchor === a) hideTimelineTooltip();
     });
     a.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
@@ -2194,9 +2204,9 @@ function renderTimelineOverlay() {
 async function init() {
   try {
     const [pRes, tRes, tlRes] = await Promise.all([
-      fetch('data/papers.json?v=20261219'),
+      fetch('data/papers.json?v=20261219-3'),
       fetch('data/tables.json?v=20261219'),
-      fetch('data/timeline-nodes.json?v=20261219')
+      fetch('data/timeline-nodes.json?v=20261219-3')
     ]);
     const pData = await pRes.json();
     TABLES = await tRes.json();
@@ -2210,10 +2220,21 @@ async function init() {
       for (const [pid, paper] of Object.entries(tlData.extraPapers || {})) {
         if (!PAPERS_BY_ID[pid]) PAPERS_BY_ID[pid] = paper;
       }
-      TIMELINE_NODES = tlData.nodes || [];
+      for (const node of tlData.industryNodes || []) {
+        const paper = PAPERS_BY_ID[node.paperId];
+        if (!paper) continue;
+        paper.sections = [...(paper.sections || []), 'Fig. 13'];
+        paper.projectUrl = node.projectUrl || paper.url;
+        paper.projectLang = node.projectLang;
+        paper.projectType = node.projectType;
+        // A null citation suppresses duplicate links to translated or redirected pages.
+        const { citationUrl = paper.url } = node;
+        paper.citationUrl = citationUrl !== paper.projectUrl ? citationUrl : null;
+      }
+      renderTimelineOverlay('timelineOverlay', tlData.nodes);
+      renderTimelineOverlay('industryTimelineOverlay', tlData.industryNodes);
     }
 
-    renderTimelineOverlay();
     renderScenarios();
     renderStacks();
     renderFrontiers();
@@ -2232,7 +2253,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const mascot = document.querySelector('.morphi-peek');
   const greetButton = document.getElementById('greetMorphi');
   initMorphiHint(greetButton);
-  const otherControls = 'a, button, input, select, textarea, label, summary, [contenteditable], [data-lightbox], #door-demo, #timeline, #boundary-squeeze, #generalist-specialist, .modal-backdrop, .drawer-backdrop';
+  const otherControls = 'a, button, input, select, textarea, label, summary, [contenteditable], [data-lightbox], #door-demo, .timeline-figure, #boundary-squeeze, #generalist-specialist, .modal-backdrop, .drawer-backdrop';
   const entrances = ['left', 'right', 'bottom'];
   const lastPositions = new Map();
   const clickWindow = 400;
@@ -2366,8 +2387,8 @@ document.addEventListener('DOMContentLoaded', () => {
       startDoorLoop();
     });
   });
-  // Pill Tabs (Representations & Evaluation)
-  ['dataTabs', 'reprTabs', 'evalTabs'].forEach(id => {
+  // Only data and representations use tab panels.
+  ['dataTabs', 'reprTabs'].forEach(id => {
     const wrap = document.getElementById(id);
     const btns = wrap.querySelectorAll('.sel-btn');
     btns.forEach(btn => btn.addEventListener('click', () => {
@@ -2404,8 +2425,8 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-lightbox]').forEach(el => {
     el.addEventListener('click', () => {
       lbImg.src = el.dataset.lightbox;
-      lbImg.alt = el.querySelector('img')?.alt || el.dataset.altText || '';
-      document.getElementById('lightboxCap').textContent = el.dataset.caption || el.closest('figure')?.querySelector('figcaption')?.innerText || lbImg.alt;
+      lightboxTrigger = el;
+      updateLightboxCaption();
       setLbScale(1);
       document.getElementById('lightboxModal').classList.add('open');
     });
@@ -2464,9 +2485,23 @@ document.addEventListener('DOMContentLoaded', () => {
       if (top <= threshold) activeId = el.id;
     }
     if (y + window.innerHeight >= document.documentElement.scrollHeight - 24) {
-      activeId = 'cite';
+      activeId = tocIds[tocIds.length - 1];
     }
-    tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
+    tocLinks.forEach(a => {
+      const active = a.hash === '#' + activeId;
+      if (active === a.classList.contains('active')) return;
+      a.classList.toggle('active', active);
+      if (!active) {
+        a.removeAttribute('aria-current');
+        return;
+      }
+      a.setAttribute('aria-current', 'location');
+      const sidebar = a.closest('.toc-aside');
+      const bounds = sidebar.getBoundingClientRect();
+      const link = a.getBoundingClientRect();
+      if (link.bottom > bounds.bottom) sidebar.scrollTop += link.bottom - bounds.bottom + 12;
+      if (link.top < bounds.top) sidebar.scrollTop -= bounds.top - link.top + 12;
+    });
   }
 
   window.addEventListener('scroll', updateScrollUI, { passive: true });
@@ -2476,5 +2511,11 @@ document.addEventListener('DOMContentLoaded', () => {
   init().then(() => {
     const qp = new URLSearchParams(window.location.search);
     if (qp.get('lang') === 'zh') applyLanguage('zh');
+    // Dynamic tables and translations can shift the initial fragment target.
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest('.article-main')) {
+      target.scrollIntoView({ block: target.id === 'industry-timeline' ? 'center' : 'start', behavior: 'instant' });
+      updateScrollUI();
+    }
   });
 });

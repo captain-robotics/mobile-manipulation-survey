@@ -1673,8 +1673,8 @@
       "title": "FALCON: Learning force-adaptive humanoid loco-manipulation",
       "authors": "Yuanhang Zhang, Yifu Yuan, Prajwal Gurunath et al.",
       "year": 2026,
-      "venue": "IEEE T-RO",
-      "venueType": "journal",
+      "venue": "L4DC",
+      "venueType": "conference",
       "url": "",
       "layers": [
         "Controlling"
@@ -2385,8 +2385,8 @@
       "title": "Building generalist humanoid capabilities with NVIDIA Isaac GR00T N1.6 using a sim-to-real workflow",
       "authors": "Edith Llontop, Yan Chang, Yuchen Deng",
       "year": 2026,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "Industry / Report",
+      "venueType": "industry",
       "url": "https://developer.nvidia.com/blog/building-generalist-humanoid-capabilities-with-nvidia-isaac-gr00t-n1-6-using-a-sim-to-real-workflow",
       "layers": [
         "Application"
@@ -2651,8 +2651,8 @@
       "title": "Helix 2.5: Zero-shot 30-home generalization",
       "authors": "Figure AI",
       "year": 2026,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "Industry / Report",
+      "venueType": "industry",
       "url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
       "layers": [
         "Acting",
@@ -2770,8 +2770,8 @@
       "title": "HIW-500: Humanoids In-the-Wild Dataset for Robot Learning",
       "authors": "BitRobot, Unitree, Hugging Face",
       "year": 2026,
-      "venue": "IEEE T-RO",
-      "venueType": "journal",
+      "venue": "Project / Report",
+      "venueType": "preprint",
       "url": "https://bitrobot-foundation.github.io/humanoids-in-the-wild-500-hours/",
       "layers": [
         "Data"
@@ -3197,7 +3197,7 @@
       "title": "Humanoid locomotion and manipulation: Current progress and challenges in control, planning, and learning",
       "authors": "Zhaoyuan Gu, Junheng Li, Wenlan Shen et al.",
       "year": 2026,
-      "venue": "IEEE T-RO",
+      "venue": "IEEE/ASME T-Mech",
       "venueType": "journal",
       "url": "https://doi.org/10.1109/TMECH.2025.3579247",
       "layers": [],
@@ -3554,8 +3554,8 @@
       "title": "Joint navigation and manipulation planning with 3D interaction chains",
       "authors": "Keming Zhang, Sixian Zhang, Xinhang Song et al.",
       "year": 2026,
-      "venue": "Proceedings of the Internati…",
-      "venueType": "other",
+      "venue": "ICML",
+      "venueType": "conference",
       "url": "https://proceedings.mlr.press/v306/zhang26ip.html",
       "layers": [
         "Planning"
@@ -5245,7 +5245,7 @@
       "title": "PILOT: A perceptive integrated low-level controller for loco-manipulation over unstructured scenes",
       "authors": "Xinru Cui, Linxi Feng, Yixuan Zhou et al.",
       "year": 2026,
-      "venue": "IEEE T-RO",
+      "venue": "IEEE T-IE",
       "venueType": "journal",
       "url": "https://doi.org/10.1109/TIE.2026.3718165",
       "layers": [
@@ -6329,8 +6329,8 @@
       "title": "Spatial memory for out-of-vision manipulation in vision-language-action",
       "authors": "Pengteng Li, Weiyu Guo, He Zhang et al.",
       "year": 2026,
-      "venue": "Proceedings of the Internati…",
-      "venueType": "other",
+      "venue": "ICML",
+      "venueType": "conference",
       "url": "https://arxiv.org/abs/2605.22283",
       "layers": [
         "Representation"
@@ -6469,8 +6469,8 @@
       "title": "Tabletop benchmarks hide the gap: Evaluating frontier LLMs on real humanoids and dexterous hands",
       "authors": "Current Robotics Research Team",
       "year": 2026,
-      "venue": "IEEE T-RO",
-      "venueType": "journal",
+      "venue": "Project / Report",
+      "venueType": "preprint",
       "url": "https://current-robotics.com/blog/currentdojo",
       "layers": [
         "Benchmark"
@@ -7230,8 +7230,8 @@
       "title": "World's first autonomous humanoid tennis match: Galbot robots complete 100+ consecutive rallies",
       "authors": "Galbot",
       "year": 2026,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "Industry / Report",
+      "venueType": "industry",
       "url": "https://www.prnewswire.com/news-releases/worlds-first-autonomous-humanoid-tennis-match-galbot-robots-complete-100-consecutive-rallies-302857810.html",
       "layers": [
         "Application"
@@ -7679,8 +7679,8 @@
       "title": "AC-DiT: Adaptive coordination diffusion transformer for mobile manipulation",
       "authors": "Sixiang Chen, Jiaming Liu, Siyuan Qian et al.",
       "year": 2025,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "NeurIPS",
+      "venueType": "conference",
       "url": "[https://arxiv.org/abs/2507.01961](https://arxiv.org/abs/2507.01961)",
       "layers": [
         "Acting"
@@ -7827,8 +7827,8 @@
       "title": "BEAST: Efficient tokenization of B-splines encoded action sequences for imitation learning",
       "authors": "Hongyi Zhou, Weiran Liao, Xi Huang et al.",
       "year": 2025,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "NeurIPS",
+      "venueType": "conference",
       "url": "https://arxiv.org/abs/2506.06072",
       "layers": [
         "Representation"
@@ -9062,8 +9062,8 @@
       "title": "OWMM-Agent: Open world mobile manipulation with multi-modal agentic data synthesis",
       "authors": "Junting Chen, Haotian Liang, Lingxiao Du et al.",
       "year": 2025,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "NeurIPS",
+      "venueType": "conference",
       "url": "https://arxiv.org/abs/2506.04217",
       "layers": [
         "Planning"
@@ -9296,8 +9296,8 @@
       "title": "Real-time execution of action chunking flow policies",
       "authors": "Kevin Black, Manuel Galliker, Sergey Levine",
       "year": 2025,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "NeurIPS",
+      "venueType": "conference",
       "url": "",
       "layers": [
         "Representation"
@@ -9911,8 +9911,8 @@
       "title": "Walker S1",
       "authors": "UBTECH Robotics",
       "year": 2025,
-      "venue": "IEEE T-RO",
-      "venueType": "journal",
+      "venue": "Industry / Report",
+      "venueType": "industry",
       "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s1/",
       "layers": [
         "Application"
@@ -10587,8 +10587,8 @@
       "title": "Genie: Generative interactive environments",
       "authors": "Jake Bruce, Michael Dennis, Ashley Edwards et al.",
       "year": 2024,
-      "venue": "Proceedings of the Internati…",
-      "venueType": "other",
+      "venue": "ICML",
+      "venueType": "conference",
       "url": "",
       "layers": [
         "Representation"
@@ -10873,8 +10873,8 @@
       "title": "Moxi reaches milestone of 100,000 autonomous elevator rides in hospitals",
       "authors": "Diligent Robotics",
       "year": 2024,
-      "venue": "IEEE T-RO",
-      "venueType": "journal",
+      "venue": "Industry / Report",
+      "venueType": "industry",
       "url": "https://www.diligentrobots.com/press/moxi-reaches-milestone-of-100000-autonomous-elevator-rides-in-hospitals",
       "layers": [
         "Application"
@@ -11296,8 +11296,8 @@
       "title": "VLMimic: Vision language models are visual imitation learner for fine-grained actions",
       "authors": "Guangyan Chen, Meiling Wang, Te Cui et al.",
       "year": 2024,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "NeurIPS",
+      "venueType": "conference",
       "url": "https://arxiv.org/abs/2410.20927",
       "layers": [
         "Data"
@@ -11970,8 +11970,8 @@
       "title": "PaLM-E: An embodied multimodal language model",
       "authors": "Danny Driess, Fei Xia, Mehdi S. M. Sajjadi et al.",
       "year": 2023,
-      "venue": "Proceedings of the Internati…",
-      "venueType": "other",
+      "venue": "ICML",
+      "venueType": "conference",
       "url": "",
       "layers": [
         "Planning"
@@ -12117,8 +12117,8 @@
       "title": "Sanctuary AI deploys first humanoid general-purpose robot commercially",
       "authors": "Sanctuary AI",
       "year": 2023,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "Industry / Report",
+      "venueType": "industry",
       "url": "https://www.prnewswire.com/news-releases/sanctuary-ai-deploys-first-humanoid-general-purpose-robot-commercially-301764079.html",
       "layers": [
         "Application"
@@ -12435,8 +12435,8 @@
       "title": "Behavior Transformers: Cloning k modes with one stone",
       "authors": "Nur Muhammad Shafiullah, Zichen Cui, Ariuntuya (Arty) Altanzaya, Lerrel Pinto",
       "year": 2022,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "NeurIPS",
+      "venueType": "conference",
       "url": "",
       "layers": [
         "Representation"
@@ -12805,8 +12805,8 @@
       "title": "Habitat 2.0: Training home assistants to rearrange their habitat",
       "authors": "Andrew Szot, Alexander Clegg, Eric Undersander et al.",
       "year": 2021,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "NeurIPS",
+      "venueType": "conference",
       "url": "",
       "layers": [
         "Benchmark",
@@ -12922,8 +12922,8 @@
       "title": "ManiSkill: Generalizable Manipulation Skill Benchmark with Large-Scale Demonstrations",
       "authors": "Tongzhou Mu, Zhan Ling, Fanbo Xiang et al.",
       "year": 2021,
-      "venue": "IEEE RA-L",
-      "venueType": "journal",
+      "venue": "NeurIPS",
+      "venueType": "conference",
       "url": "https://arxiv.org/abs/2107.14483",
       "layers": [
         "Data"
@@ -13507,7 +13507,7 @@
       "title": "Coordinating locomotion and manipulation of a mobile manipulator",
       "authors": "Yoshio Yamamoto, Xiaoping Yun",
       "year": 1994,
-      "venue": "IEEE T-RO",
+      "venue": "IEEE TAC",
       "venueType": "journal",
       "url": "",
       "layers": [
@@ -13712,8 +13712,8 @@
       "title": "Moxi: Hospital robot created by Diligent Robotics",
       "authors": "Diligent Robotics",
       "year": null,
-      "venue": "IEEE T-RO",
-      "venueType": "journal",
+      "venue": "Industry / Report",
+      "venueType": "industry",
       "url": "https://www.diligentrobots.com/moxi/",
       "layers": [
         "Application"

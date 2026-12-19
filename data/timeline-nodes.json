@@ -527,7 +527,7 @@
     },
     {
       "label": "GR00T N1.7",
-      "paperId": "nvidia2026gr00tn17g1",
+      "paperId": "ind_gr00tn17",
       "branch": "acting",
       "layers": [
         "Acting"
@@ -1700,7 +1700,72 @@
       "h": 24.8
     }
   ],
+  "industryNodes": [
+    {"label": "SayCan", "paperId": "ichter2023saycan", "released": "2022.04", "x": 164, "y": 808, "w": 147, "h": 40, "projectUrl": "https://say-can.github.io/"},
+    {"label": "RT-1", "paperId": "sec4brohan2022rt1", "released": "2022.12", "x": 387, "y": 804, "w": 129, "h": 41, "projectUrl": "https://robotics-transformer1.github.io/"},
+    {"label": "PaLM-E", "paperId": "driess2023palme", "released": "2023.03", "x": 612, "y": 799, "w": 152, "h": 40, "projectUrl": "https://palm-e.github.io/"},
+    {"label": "RT-2", "paperId": "sec4zitkovich2023rt2", "released": "2023.07", "x": 860, "y": 790, "w": 125, "h": 41, "projectUrl": "https://robotics-transformer2.github.io/"},
+    {"label": "AutoRT", "paperId": "ind_autort", "released": "2024.01", "x": 1108, "y": 783, "w": 149, "h": 41, "projectUrl": "https://auto-rt.github.io/"},
+    {"label": "π₀", "paperId": "pi2024pi0", "released": "2024.10", "x": 1363, "y": 771, "w": 108, "h": 42},
+    {"label": "Hi Robot", "paperId": "ind_hirobot", "released": "2025.02", "x": 1358, "y": 507, "w": 158, "h": 42, "projectUrl": "https://www.pi.website/research/hirobot"},
+    {"label": "GO-1", "paperId": "tl_agibot2025go1", "released": "2025.03", "x": 1358, "y": 553, "w": 132, "h": 42, "projectUrl": "https://agibot-world.com/blog/go1/"},
+    {"label": "π₀.₅", "paperId": "pi2025pi05", "released": "2025.04", "x": 1358, "y": 599, "w": 114, "h": 42, "projectUrl": "https://www.pi.website/blog/pi05"},
+    {"label": "Redwood AI", "paperId": "onex2025redwood", "released": "2025.06", "x": 1153, "y": 584, "w": 181, "h": 41},
+    {"label": "GR-3", "paperId": "tl_bytedance2025gr3", "released": "2025.07", "x": 1069, "y": 654, "w": 131, "h": 39, "projectUrl": "https://seed.bytedance.com/en/GR3/"},
+    {"label": "DuoCore-WB", "paperId": "tl_astribot2025duocorewb", "released": "2025.07", "x": 1066, "y": 695, "w": 193, "h": 41, "projectUrl": "https://www.youtube.com/watch?v=eAAkAaN8ROo", "projectType": "video"},
+    {"label": "Galaxea G0", "paperId": "tl_galaxea2025g0", "released": "2025.08", "x": 854, "y": 649, "w": 176, "h": 43, "projectUrl": "https://opengalaxea.github.io/GalaxeaVLA/"},
+    {"label": "Atlas LBM", "paperId": "ind_atlaslbm", "released": "2025.08", "x": 938, "y": 551, "w": 172, "h": 42},
+    {"label": "Genie Envisioner", "paperId": "ind_genieenvisioner", "released": "2025.08", "x": 938, "y": 506, "w": 216, "h": 42, "projectUrl": "https://genie-envisioner.github.io/"},
+    {"label": "Gemini Robotics 1.5", "paperId": "ind_gemini15", "released": "2025.09", "x": 645, "y": 528, "w": 235, "h": 42},
+    {"label": "ResMimic", "paperId": "ch3v2ref179", "released": "2025.10", "x": 621, "y": 626, "w": 164, "h": 43, "projectUrl": "https://resmimic.github.io/"},
+    {"label": "ACT-1", "paperId": "sunday2025act1", "released": "2025.11", "x": 424, "y": 502, "w": 140, "h": 41},
+    {"label": "SONIC", "paperId": "ch3v15source2", "released": "2025.11", "x": 421, "y": 607, "w": 149, "h": 40, "projectUrl": "https://nvlabs.github.io/GEAR-SONIC/"},
+    {"label": "π₀.₆", "paperId": "ind_pi06", "released": "2025.11", "x": 425, "y": 653, "w": 117, "h": 42},
+    {"label": "GR00T N1.6", "paperId": "ind_gr00tn16", "released": "2025.12", "x": 166, "y": 574, "w": 186, "h": 40},
+    {"label": "Helix 02", "paperId": "figure2026helix02", "released": "2026.01", "x": 155, "y": 248, "w": 150, "h": 42},
+    {"label": "COSA", "paperId": "ind_cosa", "released": "2026.01", "x": 154, "y": 298, "w": 138, "h": 43},
+    {"label": "DM0", "paperId": "ind_dm0", "released": "2026.02", "x": 155, "y": 349, "w": 127, "h": 41, "projectUrl": "https://dev.dexmal.com/product/dm0", "projectLang": "zh"},
+    {"label": "π₀.₇", "paperId": "pi07_2026", "released": "2026.04", "x": 355, "y": 87, "w": 113, "h": 42, "projectUrl": "https://www.pi.website/blog/pi07"},
+    {"label": "GR00T N1.7", "paperId": "ind_gr00tn17", "released": "2026.04", "x": 351, "y": 138, "w": 186, "h": 40},
+    {"label": "Galaxea G0.5", "paperId": "tl_galaxea2026g05", "released": "2026.05", "x": 355, "y": 186, "w": 189, "h": 43, "projectUrl": "https://opengalaxea.github.io/G05/"},
+    {"label": "WALL-OSS-0.5", "paperId": "tl_xsquare2026walloss05", "released": "2026.05", "x": 351, "y": 236, "w": 209, "h": 41, "projectUrl": "https://x2robot.com/en/oss"},
+    {"label": "Cosmos 3", "paperId": "ind_cosmos3", "released": "2026.06", "x": 412, "y": 369, "w": 164, "h": 39},
+    {"label": "Mind-0", "paperId": "mindon2026mind0", "released": "2026.06", "x": 417, "y": 411, "w": 143, "h": 40},
+    {"label": "Reflect v1.0", "paperId": "flexion2026reflect", "released": "2026.06", "x": 417, "y": 453, "w": 174, "h": 42},
+    {"label": "ABot-M0.5", "paperId": "chen2026abotm05", "released": "2026.07", "x": 596, "y": 72, "w": 171, "h": 43, "projectUrl": "https://amap-cvlab.github.io/ABot-Manipulation/"},
+    {"label": "COSA 0.5", "paperId": "limx2026cosa05", "released": "2026.07", "x": 595, "y": 121, "w": 164, "h": 43, "projectUrl": "https://www.limxdynamics.com/en/news/limx-cosa-0-5-update", "citationUrl": null},
+    {"label": "ACT-2", "paperId": "sunday2026act2", "released": "2026.07", "x": 596, "y": 171, "w": 139, "h": 43},
+    {"label": "Xiaomi-Robotics-1", "paperId": "sec4xiaomi2026robotics1", "released": "2026.07", "x": 597, "y": 316, "w": 225, "h": 41, "projectUrl": "https://robotics.xiaomi.com/xiaomi-robotics-1.html"},
+    {"label": "Gemini Robotics 2", "paperId": "deepmind2026geminirobotics2", "released": "2026.07", "x": 596, "y": 366, "w": 225, "h": 43},
+    {"label": "DM0.5", "paperId": "ind_dm05", "released": "2026.07", "x": 597, "y": 418, "w": 139, "h": 42, "projectUrl": "https://dev.dexmal.com/product/dm05", "projectLang": "zh"},
+    {"label": "S1", "paperId": "ind_skilds1", "released": "2026.08", "x": 775, "y": 56, "w": 104, "h": 43},
+    {"label": "GigaBrain-WBC-0.5", "paperId": "tl_gigaai2026gigabrainwbc", "released": "2026.08", "x": 767, "y": 12, "w": 243, "h": 40, "projectUrl": "https://shepherd1226.github.io/gigabrain-wbc-0.5/"},
+    {"label": "Helix 2.5", "paperId": "figure2026helix25", "released": "2026.09", "x": 902, "y": 61, "w": 154, "h": 42},
+    {"label": "Light-O1", "paperId": "lightorigins2026lighto1", "released": "2026.09", "x": 904, "y": 106, "w": 154, "h": 43, "projectUrl": "https://www.lightorigins.cn/en/blog/light-o1", "citationUrl": null},
+    {"label": "OM-1", "paperId": "ind_om1", "released": "2026.09", "x": 842, "y": 254, "w": 137, "h": 41},
+    {"label": "Dyna-2.1", "paperId": "dyna2026dyna21", "released": "2026.09", "x": 840, "y": 308, "w": 161, "h": 40},
+    {"label": "UnifoLM-WLA-1.0", "paperId": "tl_unitree2026unifolmwla", "released": "2026.09", "x": 842, "y": 360, "w": 234, "h": 41, "projectUrl": "https://unigen-x.github.io/unifolm-wla.github.io/"},
+    {"label": "HULK", "paperId": "ch3v2ref199", "released": "2026.10", "x": 1065, "y": 47, "w": 141, "h": 44, "projectUrl": "https://hulk-wbc.com/"},
+    {"label": "Genie Master", "paperId": "agibot2026geniemaster", "released": "2026.10", "x": 1055, "y": 210, "w": 185, "h": 43, "projectUrl": "https://www.agibot.com.cn/news/company/post-257", "projectLang": "zh", "citationUrl": null},
+    {"label": "Anchor 1", "paperId": "archon2026anchor1", "released": "2026.10", "x": 1054, "y": 267, "w": 159, "h": 42},
+    {"label": "TAMPAgent", "paperId": "ch3ref08", "released": "2026.11", "x": 1238, "y": 15, "w": 185, "h": 41, "projectUrl": "https://tampagent.github.io/"},
+    {"label": "AMP1", "paperId": "ind_amp1", "released": "2026.11", "x": 1244, "y": 146, "w": 135, "h": 44, "projectUrl": "https://apple-aiml-research.github.io/ml-amp/"},
+    {"label": "HiPhys-RSI", "paperId": "hiphysrsi2026", "released": "2026.11", "x": 1241, "y": 198, "w": 178, "h": 42, "projectUrl": "https://behavior1k-champion.com/"},
+    {"label": "Gemini Robotics 2.5", "paperId": "ind_gemini25", "released": "2026.11", "x": 1242, "y": 248, "w": 236, "h": 42},
+    {"label": "GR00T 2 Turbo", "paperId": "ch3v2ref171", "released": "2026.11", "x": 1238, "y": 299, "w": 209, "h": 41, "citationUrl": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf#page=5"},
+    {"label": "WALL-OSS-1.0", "paperId": "new25walloss", "released": "2026.11", "x": 1239, "y": 349, "w": 208, "h": 41},
+    {"label": "HoloMotion-2", "paperId": "tl_horizon2026holomotion2", "released": "2026.11", "x": 1240, "y": 401, "w": 194, "h": 40, "projectUrl": "https://horizonrobotics.github.io/robot_lab/holomotion_2/"},
+    {"label": "AstraBrain", "paperId": "ind_astrabrain", "released": "2026.12", "x": 1497, "y": 91, "w": 172, "h": 42, "projectLang": "zh"},
+    {"label": "FAR-1", "paperId": "tl_amazon2026far1", "released": "2026.12", "x": 1496, "y": 140, "w": 138, "h": 44, "projectUrl": "https://far.amazon/blog/far-1-base/"},
+    {"label": "Spirit v1.8", "paperId": "tl_spirit2026v18", "released": "2026.12", "x": 1496, "y": 192, "w": 166, "h": 42, "projectUrl": "https://www.spirit-ai.com/en/research/spirit-v1-8"},
+    {"label": "Kairos 3.2", "paperId": "tl_ace2026kairos32", "released": "2026.12", "x": 1490, "y": 244, "w": 171, "h": 38, "projectUrl": "https://kairos-agi.github.io/kairos32_website/"},
+    {"label": "HWM-0", "paperId": "tl_horizon2026hwm0", "released": "2026.12", "x": 1493, "y": 293, "w": 154, "h": 40, "projectUrl": "https://horizonrobotics.github.io/HWM/"},
+    {"label": "π₁", "paperId": "pi2026pi1", "released": "2026.12", "x": 1496, "y": 343, "w": 106, "h": 42, "projectUrl": "https://www.pi.website/blog/pi1"},
+    {"label": "SuperSONIC", "paperId": "tl_nvlabs_supersonic", "released": "2026.12", "x": 1486, "y": 392, "w": 191, "h": 41}
+  ],
   "urlOverrides": {
+    "sec4brohan2022rt1": "https://arxiv.org/abs/2212.06817",
+    "sec4zitkovich2023rt2": "https://arxiv.org/abs/2307.15818",
     "stulp2012arplace": "https://doi.org/10.1613/jair.3451",
     "ichter2023saycan": "https://arxiv.org/abs/2204.01691",
     "kaelbling2013integrated": "https://doi.org/10.1177/0278364913484072",
@@ -1727,6 +1792,267 @@
     "ch3ref15": "https://arxiv.org/abs/2410.11402"
   },
   "extraPapers": {
+    "ind_gr00tn16": {
+      "id": "ind_gr00tn16",
+      "short": "GR00T N1.6",
+      "title": "GR00T N1.6: An Improved Open Foundation Model for Generalist Humanoid Robots",
+      "authors": "NVIDIA",
+      "year": 2025,
+      "venue": "NVIDIA Research",
+      "url": "https://research.nvidia.com/labs/gear/gr00t-n1_6/",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [
+        "Bipedal / Humanoid"
+      ],
+      "sections": [],
+      "bibtex": "@misc{ind_gr00tn16,\n  title={{GR00T N1.6: An Improved Open Foundation Model for Generalist Humanoid Robots}},\n  author={{NVIDIA}},\n  year={2025},\n  url={https://research.nvidia.com/labs/gear/gr00t-n1_6/}\n}"
+    },
+    "ind_gr00tn17": {
+      "id": "ind_gr00tn17",
+      "short": "GR00T N1.7",
+      "title": "NVIDIA Isaac GR00T N1.7: Open Reasoning VLA Model for Humanoid Robots",
+      "authors": "NVIDIA",
+      "year": 2026,
+      "venue": "NVIDIA",
+      "url": "https://huggingface.co/blog/nvidia/gr00t-n1-7",
+      "layers": [
+        "Acting"
+      ],
+      "embodiments": [
+        "Bipedal / Humanoid"
+      ],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@misc{ind_gr00tn17,\n  title={{NVIDIA Isaac GR00T N1.7: Open Reasoning VLA Model for Humanoid Robots}},\n  author={{NVIDIA}},\n  year={2026},\n  url={https://huggingface.co/blog/nvidia/gr00t-n1-7}\n}"
+    },
+    "ind_autort": {
+      "id": "ind_autort",
+      "short": "AutoRT",
+      "title": "AutoRT: Embodied Foundation Models for Large Scale Orchestration of Robotic Agents",
+      "authors": "Michael Ahn, Debidatta Dwibedi, Chelsea Finn et al.",
+      "year": 2024,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2401.12963",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_autort,\n  title={{AutoRT: Embodied Foundation Models for Large Scale Orchestration of Robotic Agents}},\n  author={Michael Ahn and Debidatta Dwibedi and Chelsea Finn and Montse Gonzalez Arenas and Keerthana Gopalakrishnan and Karol Hausman and Brian Ichter and Alex Irpan and Nikhil Joshi and Ryan Julian and Sean Kirmani and Isabel Leal and Edward Lee and Sergey Levine and Yao Lu and Isabel Leal and Sharath Maddineni and Kanishka Rao and Dorsa Sadigh and Pannag Sanketi and Pierre Sermanet and Quan Vuong and Stefan Welker and Fei Xia and Ted Xiao and Peng Xu and Steve Xu and Zhuo Xu},\n  year={2024},\n  archivePrefix={arXiv},\n  eprint={2401.12963},\n  url={https://arxiv.org/abs/2401.12963}\n}"
+    },
+    "ind_hirobot": {
+      "id": "ind_hirobot",
+      "short": "Hi Robot",
+      "title": "Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models",
+      "authors": "Lucy Xiaoyang Shi, Brian Ichter, Michael Equi et al.",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2502.19417",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_hirobot,\n  title={{Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models}},\n  author={Lucy Xiaoyang Shi and Brian Ichter and Michael Equi and Liyiming Ke and Karl Pertsch and Quan Vuong and James Tanner and Anna Walling and Haohuan Wang and Niccolo Fusai and Adrian Li-Bell and Danny Driess and Lachy Groom and Sergey Levine and Chelsea Finn},\n  year={2025},\n  archivePrefix={arXiv},\n  eprint={2502.19417},\n  url={https://arxiv.org/abs/2502.19417}\n}"
+    },
+    "ind_atlaslbm": {
+      "id": "ind_atlaslbm",
+      "short": "Atlas LBM",
+      "title": "Large Behavior Models and Atlas Find New Footing",
+      "authors": "Boston Dynamics",
+      "year": 2025,
+      "venue": "Announcement",
+      "url": "https://bostondynamics.com/blog/large-behavior-models-atlas-find-new-footing/",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_atlaslbm,\n  title={{Large Behavior Models and Atlas Find New Footing}},\n  author={{Boston Dynamics}},\n  year={2025},\n  url={https://bostondynamics.com/blog/large-behavior-models-atlas-find-new-footing/}\n}"
+    },
+    "ind_genieenvisioner": {
+      "id": "ind_genieenvisioner",
+      "short": "Genie Envisioner",
+      "title": "Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation",
+      "authors": "Yue Liao, Pengfei Zhou, Siyuan Huang et al.",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2508.05635",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_genieenvisioner,\n  title={{Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation}},\n  author={Yue Liao and Pengfei Zhou and Siyuan Huang and Donglin Yang and Shengcong Chen and Yuxin Jiang and Yue Hu and Jingbin Cai and Si Liu and Jianlan Luo and Liliang Chen and Shuicheng Yan and Maoqing Yao and Guanghui Ren},\n  year={2025},\n  archivePrefix={arXiv},\n  eprint={2508.05635},\n  url={https://arxiv.org/abs/2508.05635}\n}"
+    },
+    "ind_gemini15": {
+      "id": "ind_gemini15",
+      "short": "Gemini Robotics 1.5",
+      "title": "Gemini Robotics 1.5 brings AI agents into the physical world",
+      "authors": "Google DeepMind",
+      "year": 2025,
+      "venue": "Announcement",
+      "url": "https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_gemini15,\n  title={{Gemini Robotics 1.5 brings AI agents into the physical world}},\n  author={{Google DeepMind}},\n  year={2025},\n  url={https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/}\n}"
+    },
+    "ind_pi06": {
+      "id": "ind_pi06",
+      "short": "π₀.₆",
+      "title": "π*0.6: A VLA that Learns from Experience",
+      "authors": "Physical Intelligence",
+      "year": 2025,
+      "venue": "Announcement",
+      "url": "https://www.pi.website/blog/pistar06",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_pi06,\n  title={{$\\pi^{*}_{0.6}$: A VLA that Learns from Experience}},\n  author={{Physical Intelligence}},\n  year={2025},\n  url={https://www.pi.website/blog/pistar06}\n}"
+    },
+    "ind_cosa": {
+      "id": "ind_cosa",
+      "short": "COSA",
+      "title": "LimX COSA, the First-of-Its Kind Agentic OS for Humanoid Robots",
+      "authors": "LimX Dynamics",
+      "year": 2026,
+      "venue": "Announcement",
+      "url": "https://www.limxdynamics.com/en/news/limx-cosa-agentic-os-humanoid-robots",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_cosa,\n  title={{LimX COSA, the First-of-Its Kind Agentic OS for Humanoid Robots}},\n  author={{LimX Dynamics}},\n  year={2026},\n  url={https://www.limxdynamics.com/en/news/limx-cosa-agentic-os-humanoid-robots}\n}"
+    },
+    "ind_dm0": {
+      "id": "ind_dm0",
+      "short": "DM0",
+      "title": "DM0: An Embodied-Native Vision-Language-Action Model towards Physical AI",
+      "authors": "En Yu, Haoran Lv, Jianjian Sun et al.",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2602.14974",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_dm0,\n  title={{DM0: An Embodied-Native Vision-Language-Action Model towards Physical AI}},\n  author={En Yu and Haoran Lv and Jianjian Sun and Kangheng Lin and Ruitao Zhang and Yukang Shi and Yuyang Chen and Ze Chen and Ziheng Zhang and Fan Jia and Kaixin Liu and Meng Zhang and Ruitao Hao and Saike Huang and Songhan Xie and Yu Liu and Zhao Wu and Bin Xie and Pengwei Zhang and Qi Yang and Xianchi Deng and Yunfei Wei and Enwen Zhang and Hongyang Peng and Jie Zhao and Kai Liu and Wei Sun and Yajun Wei and Yi Yang and Yunqiao Zhang and Ziwei Yan and Haitao Yang and Hao Liu and Haoqiang Fan and Haowei Zhang and Junwen Huang and Yang Chen and Yunchao Ma and Yunhuan Yang and Zhengyuan Du and Ziming Liu and Jiahui Niu and Yucheng Zhao and Daxin Jiang and Wenbin Tang and Xiangyu Zhang and Zheng Ge and Erjin Zhou and Tiancai Wang},\n  year={2026},\n  archivePrefix={arXiv},\n  eprint={2602.14974},\n  url={https://arxiv.org/abs/2602.14974}\n}"
+    },
+    "ind_cosmos3": {
+      "id": "ind_cosmos3",
+      "short": "Cosmos 3",
+      "title": "Cosmos 3",
+      "authors": "NVIDIA",
+      "year": 2026,
+      "venue": "Project page",
+      "url": "https://research.nvidia.com/labs/cosmos-lab/cosmos3/",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_cosmos3,\n  title={{Cosmos 3}},\n  author={{NVIDIA}},\n  year={2026},\n  url={https://research.nvidia.com/labs/cosmos-lab/cosmos3/}\n}"
+    },
+    "ind_dm05": {
+      "id": "ind_dm05",
+      "short": "DM0.5",
+      "title": "DM0.5: An Open-World Foundation Model for General-Purpose Embodied Intelligence",
+      "authors": "Dexmal",
+      "year": 2026,
+      "venue": "GitHub",
+      "url": "https://github.com/dexmal/opendm",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_dm05,\n  title={{DM0.5: An Open-World Foundation Model for General-Purpose Embodied Intelligence}},\n  author={{Dexmal}},\n  year={2026},\n  url={https://github.com/dexmal/opendm}\n}"
+    },
+    "ind_skilds1": {
+      "id": "ind_skilds1",
+      "short": "S1",
+      "title": "Introducing S1: In-Context Learning for Robotics",
+      "authors": "Skild AI",
+      "year": 2026,
+      "venue": "Announcement",
+      "url": "https://skild.ai/blogs/s1",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_skilds1,\n  title={{Introducing S1: In-Context Learning for Robotics}},\n  author={{Skild AI}},\n  year={2026},\n  url={https://skild.ai/blogs/s1}\n}"
+    },
+    "ind_om1": {
+      "id": "ind_om1",
+      "short": "OM-1",
+      "title": "OM-1: Frontier Robot Intelligence, Learned Firsthand from Humans",
+      "authors": "Reward AI",
+      "year": 2026,
+      "venue": "Announcement",
+      "url": "https://www.rewardai.com/blog/OM-1/",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_om1,\n  title={{OM-1: Frontier Robot Intelligence, Learned Firsthand from Humans}},\n  author={{Reward AI}},\n  year={2026},\n  url={https://www.rewardai.com/blog/OM-1/}\n}"
+    },
+    "ind_amp1": {
+      "id": "ind_amp1",
+      "short": "AMP1",
+      "title": "AMP1: Agentic Manipulation Policy",
+      "authors": "Apple",
+      "year": 2026,
+      "venue": "GitHub",
+      "url": "https://github.com/apple-aiml-research/ml-amp",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_amp1,\n  title={{AMP1: Agentic Manipulation Policy}},\n  author={{Apple}},\n  year={2026},\n  url={https://github.com/apple-aiml-research/ml-amp}\n}"
+    },
+    "ind_gemini25": {
+      "id": "ind_gemini25",
+      "short": "Gemini Robotics 2.5",
+      "title": "Gemini Robotics 2.5: Accelerating Physical Intelligence",
+      "authors": "Google DeepMind",
+      "year": 2026,
+      "venue": "Announcement",
+      "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_gemini25,\n  title={{Gemini Robotics 2.5: Accelerating Physical Intelligence}},\n  author={{Google DeepMind}},\n  year={2026},\n  url={https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/}\n}"
+    },
+    "ind_astrabrain": {
+      "id": "ind_astrabrain",
+      "short": "AstraBrain",
+      "title": "AstraBrain: WAM, WBC and Dex",
+      "authors": "Galbot",
+      "year": 2026,
+      "venue": "Project page",
+      "url": "https://galbot.com/",
+      "layers": [
+        "Industry"
+      ],
+      "embodiments": [],
+      "sections": [],
+      "bibtex": "@misc{ind_astrabrain,\n  title={{AstraBrain: WAM, WBC and Dex}},\n  author={{Galbot}},\n  year={2026},\n  url={https://galbot.com/}\n}"
+    },
     "tl_sleiman2021unified": {
       "id": "tl_sleiman2021unified",
       "short": "Unified Loco-MPC",
@@ -1872,7 +2198,7 @@
       "id": "pi07_2026",
       "short": "π₀.₇",
       "title": "π0.7: A steerable generalist robotic foundation model with emergent capabilities",
-      "authors": "Physical Intelligence and Ai, Bo and Amin, Ali and Aniceto, Raichelle and Balakrishna, Ashwin and Balke, Greg and Black, Kevin and Bokinsky, George and Cao, Shihao and Charbonnier, Thomas and Choudhary, Vedant and Collins, Foster and Conley, Ken and Connors, Grace and Darpinian, James and Dhabalia, Karan and Dhaka, Maitrayee and DiCarlo, Jared and Driess, Danny and Equi, Michael and Esmail, Adnan and Fang, Yunhao and Finn, Chelsea and Glossop, Catherine and Godden, Thomas and Goryachev, Ivan and Groom, Lachlan and Habeeb, Haroun and Hancock, Hunter and Hausman, Karol and Hussein, Gashon and Hwang, Victor and Ichter, Brian and Jacobsen, Connor and Jakubczak, Szymon and Jen, Rowan and Jones, Tim and Kammerer, Gregg and Katz, Ben and Ke, Liyiming and Khadikov, Mairbek and Kuchi, Chandra and Lamb, Marinda and LeBlanc, Devin and LeCount, Brendon and Levine, Sergey and Li, Xinyu and Li-Bell, Adrian and Lialin, Vladislav and Liang, Zhonglin and Lim, Wallace and Lu, Yao and Luo, Enyu and Mano, Vishnu and Marwaha, Nandan and Mongush, Aikys and Murphy, Liam and Nair, Suraj and Patterson, Tyler and Pertsch, Karl and Ren, Allen Z. and Schelske, Gavin and Sharma, Charvi and Shi, Baifeng and Shi, Lucy Xiaoyang and Smith, Laura and Springenberg, Jost Tobias and Stachowicz, Kyle and Stoeckle, Will and Tang, Jiaming and Tanner, Jimmy and Tekeste, Shalom and Torne, Marcel and Vedder, Kyle and Vuong, Quan and Walling, Anna and Wang, Haohuan and Wang, Jason and Wang, XuDong and Whalen, Chris and Whitmore, Samuel and Williams, Blake and Xu, Charles and Yoo, Sukwon and Yu, Lili and Zhang, Wuming and Zhang, Zhuoyang and Zhilinsky, Ury",
+      "authors": "Physical Intelligence, Bo Ai, Ali Amin et al.",
       "year": 2026,
       "venue": "arXiv preprint arXiv:2604.15483",
       "url": "https://arxiv.org/abs/2604.15483",
@@ -1905,8 +2231,8 @@
     "tl_galaxea2026g05": {
       "id": "tl_galaxea2026g05",
       "short": "Galaxea G0.5",
-      "title": "Galaxea G0.5: One Autoregressive Stream for Robot Reasoning and Action",
-      "authors": "Galaxea Team",
+      "title": "G0.5: One Autoregressive Stream for Robot Reasoning and Action",
+      "authors": "Yicheng Liu, Zibin Dong, Baijun Ye et al.",
       "year": 2026,
       "venue": "arXiv",
       "url": "https://arxiv.org/abs/2608.11739",
@@ -1917,7 +2243,7 @@
       "sections": [
         "Fig. 2 (PAC Timeline)"
       ],
-      "bibtex": "@article{tl_galaxea2026g05,\n  title={Galaxea G0.5: One Autoregressive Stream for Robot Reasoning and Action},\n  author={Galaxea Team},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2608.11739}\n}"
+      "bibtex": "@misc{tl_galaxea2026g05,\n  title={{G0.5: One Autoregressive Stream for Robot Reasoning and Action}},\n  author={Yicheng Liu and Zibin Dong and Baijun Ye and Tianyuan Yuan and Tao Jiang and Anqi Yang and Shicheng Cao and Haonan Liu and Yue Sun and Zihan Guo and Xiao Liu and Dong Ke and Changxun Pan and Chenru Wu and Tailai Cheng and Xiaoshu Ren and Xinlei Zhang and Jianning Cui and Zijie Zhao and Haoyu Zhang and Kaiming Xu and Haodong Yang and Bowen Zhang and Jiahui Niu and Shaoting Zhu and Shiduo Zhang and Hang Zhao},\n  year={2026},\n  archivePrefix={arXiv},\n  eprint={2608.11739},\n  url={https://arxiv.org/abs/2608.11739}\n}"
     },
     "ch3v2ref201": {
       "id": "ch3v2ref201",
@@ -1959,11 +2285,11 @@
     "tl_ace2026kairos32": {
       "id": "tl_ace2026kairos32",
       "short": "Kairos 3.2",
-      "title": "Kairos 3.2: World-Action Model for Physical Agents",
-      "authors": "ACE Robotics",
+      "title": "Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents",
+      "authors": "Shan You, Fei Wang, Wenhao Li et al.",
       "year": 2026,
-      "venue": "arXiv / GitHub",
-      "url": "https://arxiv.org/abs/2606.16533",
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2612.00978",
       "layers": [
         "Planning",
         "Acting"
@@ -1972,7 +2298,7 @@
       "sections": [
         "Fig. 2 (PAC Timeline)"
       ],
-      "bibtex": "@article{tl_ace2026kairos32,\n  title={Kairos 3.2: World-Action Model for Physical Agents},\n  author={ACE Robotics},\n  journal={arXiv / GitHub},\n  year={2026},\n  url={https://arxiv.org/abs/2606.16533}\n}"
+      "bibtex": "@misc{tl_ace2026kairos32,\n  title={{Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents}},\n  author={Shan You and Fei Wang and Wenhao Li and Ruixuan Zhang and Feng Lv and Qiming Zhang and Pu Li and Zheng Zhang and Zeyu Liu and Yuwei Zhang and Kangkang Zhu and Zhi Tao and Cong Wan and Zhisheng Zheng and Qiao Tang and Ziyi Zhang and Qiang Wu and Xiaoming Wu and Xuzeng Fan and Shaopeng Yin and Bixuan Jin and Xiu Su and Tao Huang and Chen Change Loy and Dacheng Tao and Xiaogang Wang},\n  year={2026},\n  archivePrefix={arXiv},\n  eprint={2612.00978},\n  url={https://arxiv.org/abs/2612.00978}\n}"
     },
     "ch3v2ref174": {
       "id": "ch3v2ref174",
@@ -2031,8 +2357,8 @@
       "title": "Anchor 1: Towards precise and stable humanoid control",
       "authors": "Archon Robotics",
       "year": 2026,
-      "venue": "\\urlhttps://www.yuance.ai/research/anchor1",
-      "url": "https://github.com/ArchonRobotics/anchor",
+      "venue": "Project page",
+      "url": "https://www.archon.tech/research/anchor1",
       "layers": [
         "Controlling"
       ],
@@ -2040,13 +2366,13 @@
       "sections": [
         "Fig. 2 (PAC Timeline)"
       ],
-      "bibtex": "@misc{archon2026anchor1,\n  title={{Anchor 1: Towards precise and stable humanoid control}},\n  author={{Archon Robotics}},\n  year={2026},\n  howpublished={\\url{https://www.yuance.ai/research/anchor1}}\n}"
+      "bibtex": "@misc{archon2026anchor1,\n  title={{Anchor 1: Towards precise and stable humanoid control}},\n  author={{Archon Robotics}},\n  year={2026},\n  howpublished={\\url{https://www.archon.tech/research/anchor1}}\n}"
     },
     "tl_bytedance2025gr3": {
       "id": "tl_bytedance2025gr3",
       "short": "GR-3",
       "title": "GR-3 Technical Report",
-      "authors": "ByteDance Seed Robotics Team",
+      "authors": "Chilam Cheang, Sijin Chen, Zhongren Cui et al.",
       "year": 2025,
       "venue": "arXiv",
       "url": "https://arxiv.org/abs/2507.15493",
@@ -2057,7 +2383,7 @@
       "sections": [
         "Fig. 2 (PAC Timeline)"
       ],
-      "bibtex": "@article{tl_bytedance2025gr3,\n  title={GR-3 Technical Report},\n  author={ByteDance Seed Robotics Team},\n  journal={arXiv},\n  year={2025},\n  url={https://arxiv.org/abs/2507.15493}\n}"
+      "bibtex": "@misc{tl_bytedance2025gr3,\n  title={{GR-3 Technical Report}},\n  author={Chilam Cheang and Sijin Chen and Zhongren Cui and Yingdong Hu and Liqun Huang and Tao Kong and Hang Li and Yifeng Li and Yuxiao Liu and Xiao Ma and Hao Niu and Wenxuan Ou and Wanli Peng and Zeyu Ren and Haixin Shi and Jiawen Tian and Hongtao Wu and Xin Xiao and Yuyang Xiao and Jiafeng Xu and Yichu Yang},\n  year={2025},\n  archivePrefix={arXiv},\n  eprint={2507.15493},\n  url={https://arxiv.org/abs/2507.15493}\n}"
     },
     "tl_spirit2026v18": {
       "id": "tl_spirit2026v18",
@@ -2131,8 +2457,8 @@
     "tl_horizon2026holomotion2": {
       "id": "tl_horizon2026holomotion2",
       "short": "HoloMotion-2",
-      "title": "HoloMotion-2: Generative Foundation Model for Whole-Body Humanoid Control",
-      "authors": "Liu Liu, Xihan Ma, Lulu Cao, Xuyuan Miao, Bo Zhang et al. (Horizon Robotics)",
+      "title": "HoloMotion-2 Technical Report",
+      "authors": "Liu Liu, Xihan Ma, Lulu Cao et al.",
       "year": 2026,
       "venue": "arXiv",
       "url": "https://arxiv.org/abs/2611.41643",
@@ -2143,7 +2469,7 @@
       "sections": [
         "Fig. 2 (PAC Timeline)"
       ],
-      "bibtex": "@article{tl_horizon2026holomotion2,\n  title={HoloMotion-2: Generative Foundation Model for Whole-Body Humanoid Control},\n  author={Liu Liu, Xihan Ma, Lulu Cao, Xuyuan Miao, Bo Zhang et al. (Horizon Robotics)},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2611.41643}\n}"
+      "bibtex": "@misc{tl_horizon2026holomotion2,\n  title={{HoloMotion-2 Technical Report}},\n  author={Liu Liu and Xihan Ma and Lulu Cao and Xuyuan Miao and Bo Zhang and Zhengchen Wu and Min Du and Kaihui Wang and Yucheng Wang and Zhizhong Su},\n  year={2026},\n  archivePrefix={arXiv},\n  eprint={2611.41643},\n  url={https://arxiv.org/abs/2611.41643}\n}"
     },
     "tl_he2024omnih2o": {
       "id": "tl_he2024omnih2o",
@@ -2233,8 +2559,8 @@
     "tl_astribot2025duocorewb": {
       "id": "tl_astribot2025duocorewb",
       "short": "DuoCore-WB",
-      "title": "Towards Human-Level Intelligence via Human-Like Whole-Body Manipulation (DuoCore-WB)",
-      "authors": "Guang Gao et al. (Astribot Team)",
+      "title": "Towards Human-level Intelligence via Human-like Whole-Body Manipulation",
+      "authors": "Guang Gao, Jianan Wang, Jinbo Zuo et al.",
       "year": 2025,
       "venue": "arXiv",
       "url": "https://arxiv.org/abs/2507.17141",
@@ -2246,13 +2572,13 @@
       "sections": [
         "Fig. 2 (PAC Timeline)"
       ],
-      "bibtex": "@article{tl_astribot2025duocorewb,\n  title={Towards Human-Level Intelligence via Human-Like Whole-Body Manipulation (DuoCore-WB)},\n  author={Guang Gao et al. (Astribot Team)},\n  journal={arXiv},\n  year={2025},\n  url={https://arxiv.org/abs/2507.17141}\n}"
+      "bibtex": "@misc{tl_astribot2025duocorewb,\n  title={{Towards Human-level Intelligence via Human-like Whole-Body Manipulation}},\n  author={Guang Gao and Jianan Wang and Jinbo Zuo and Junnan Jiang and Jingfan Zhang and Xianwen Zeng and Yuejiang Zhu and Lianyang Ma and Ke Chen and Minhua Sheng and Ruirui Zhang and Zhaohui An},\n  year={2025},\n  archivePrefix={arXiv},\n  eprint={2507.17141},\n  url={https://arxiv.org/abs/2507.17141}\n}"
     },
     "tl_galaxea2025g0": {
       "id": "tl_galaxea2025g0",
       "short": "Galaxea G0",
       "title": "Galaxea Open-World Dataset and G0 Dual-System VLA Model",
-      "authors": "Galaxea Team",
+      "authors": "Tao Jiang, Tianyuan Yuan, Yicheng Liu et al.",
       "year": 2025,
       "venue": "arXiv",
       "url": "https://arxiv.org/abs/2509.00576",
@@ -2264,13 +2590,13 @@
       "sections": [
         "Fig. 2 (PAC Timeline)"
       ],
-      "bibtex": "@article{tl_galaxea2025g0,\n  title={Galaxea Open-World Dataset and G0 Dual-System VLA Model},\n  author={Galaxea Team},\n  journal={arXiv},\n  year={2025},\n  url={https://arxiv.org/abs/2509.00576}\n}"
+      "bibtex": "@misc{tl_galaxea2025g0,\n  title={{Galaxea Open-World Dataset and G0 Dual-System VLA Model}},\n  author={Tao Jiang and Tianyuan Yuan and Yicheng Liu and Chenhao Lu and Jianning Cui and Xiao Liu and Shuiqi Cheng and Jiyang Gao and Huazhe Xu and Hang Zhao},\n  year={2025},\n  archivePrefix={arXiv},\n  eprint={2509.00576},\n  url={https://arxiv.org/abs/2509.00576}\n}"
     },
     "tl_xsquare2026walloss05": {
       "id": "tl_xsquare2026walloss05",
       "short": "WALL-OSS-0.5",
-      "title": "Wall-OSS-0.5 Technical Report: Pretrain Once, Act Anywhere",
-      "authors": "X Square Robot Team",
+      "title": "Wall-OSS-0.5 Technical Report",
+      "authors": "Ryan Yu, Pushi Zhang, Starrick Liu et al.",
       "year": 2026,
       "venue": "arXiv",
       "url": "https://arxiv.org/abs/2605.30877",
@@ -2281,7 +2607,7 @@
       "sections": [
         "Fig. 2 (PAC Timeline)"
       ],
-      "bibtex": "@article{tl_xsquare2026walloss05,\n  title={Wall-OSS-0.5 Technical Report: Pretrain Once, Act Anywhere},\n  author={X Square Robot Team},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2605.30877}\n}"
+      "bibtex": "@misc{tl_xsquare2026walloss05,\n  title={{Wall-OSS-0.5 Technical Report}},\n  author={Ryan Yu and Pushi Zhang and Starrick Liu and Brae Liu and Miracle Kang and Shalfun Li and Lights Shi and Ellie Ma and Ping Yang and Chris Pan and Jerry Chen and Dongxiu Liu and Rain Sun and Miles Guo and Byron Zhang and Hugo Zhou and Zach Xu and Vincent Chen and Harrison Huang and James Wang and Dance Kuzi and Andy Zhai and Hang Su and Roy Gan and Lucy Liang and Hao Wang and Qian Wang},\n  year={2026},\n  archivePrefix={arXiv},\n  eprint={2605.30877},\n  url={https://arxiv.org/abs/2605.30877}\n}"
     },
     "tl_gigaai2026gigabrainwbc": {
       "id": "tl_gigaai2026gigabrainwbc",
@@ -2323,8 +2649,8 @@
       "title": "WALL-OSS-1.0: Understand more, ACT better",
       "authors": "X Square Robot Team",
       "year": 2026,
-      "venue": "\\urlhttps://x2robot.com/en/blog/wall-oss-1",
-      "url": "https://github.com/X-Square-Robot/wall-x",
+      "venue": "Project page",
+      "url": "https://x2robot.com/en/blog/wall-oss-1",
       "layers": [
         "Acting"
       ],
@@ -2543,8 +2869,8 @@
     "tl_horizon2026hwm0": {
       "id": "tl_horizon2026hwm0",
       "short": "HWM-0",
-      "title": "HWM-0: Scaling Robot Learning through Unified World Modeling",
-      "authors": "Horizon Robotics World Model Team",
+      "title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
+      "authors": "Xinjiang Wang, Xia Chen, Zhihao Sun et al.",
       "year": 2026,
       "venue": "arXiv",
       "url": "https://arxiv.org/abs/2612.24933",
@@ -2555,13 +2881,13 @@
       "sections": [
         "Fig. 2 (PAC Timeline)"
       ],
-      "bibtex": "@article{tl_horizon2026hwm0,\n  title={HWM-0: Scaling Robot Learning through Unified World Modeling},\n  author={Horizon Robotics World Model Team},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2612.24933}\n}"
+      "bibtex": "@misc{tl_horizon2026hwm0,\n  title={{HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling}},\n  author={Xinjiang Wang and Xia Chen and Zhihao Sun and Taojun Ding and Wenhao Hu and Tingyang Xiao and Wei Feng and Yuhan Guo and Haoyi Jiang and Yu Zhong and Wenkang Hu and Jiawei Li and Yiwei Jin and Sicheng Yu and Mengao Zhao and Ziang Li and Chaodong Huang and Hongyu Xie and Xinjie Wang and Sen Wang and Mengchen Ma and Zihao Chen and Zhengmao Sun and Kun Wu and Haoran Wang and Jinchuan Zhang and Wei Xu and Ruigang Yang and Liu Liu and Zhizhong Su},\n  year={2026},\n  archivePrefix={arXiv},\n  eprint={2612.24933},\n  url={https://arxiv.org/abs/2612.24933}\n}"
     },
     "tl_amazon2026far1": {
       "id": "tl_amazon2026far1",
       "short": "FAR-1",
-      "title": "FAR-1: A Robotics-Native Omni-Model",
-      "authors": "Amazon Frontier AI & Robotics (FAR)",
+      "title": "FAR-1: a robotics-native omni-model",
+      "authors": "FAR Technical Staff",
       "year": 2026,
       "venue": "arXiv",
       "url": "https://arxiv.org/abs/2612.06623",
@@ -2572,7 +2898,7 @@
       "sections": [
         "Fig. 2 (PAC Timeline)"
       ],
-      "bibtex": "@article{tl_amazon2026far1,\n  title={FAR-1: A Robotics-Native Omni-Model},\n  author={Amazon Frontier AI & Robotics (FAR)},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2612.06623}\n}"
+      "bibtex": "@misc{tl_amazon2026far1,\n  title={{FAR-1: a robotics-native omni-model}},\n  author={{FAR Technical Staff}},\n  year={2026},\n  archivePrefix={arXiv},\n  eprint={2612.06623},\n  url={https://arxiv.org/abs/2612.06623}\n}"
     },
     "hiphysrsi2026": {
       "id": "hiphysrsi2026",
@@ -2603,7 +2929,7 @@
     "tl_nvlabs_supersonic": {
       "id": "tl_nvlabs_supersonic",
       "short": "SuperSONIC",
-      "title": "SuperSONIC",
+      "title": "SuperSONIC: Scaling and Unifying Perceptive Skills for Humanoid Loco-manipulation",
       "authors": "NVIDIA Research",
       "year": 2026,
       "venue": "Project page",
@@ -2619,7 +2945,7 @@
       "sections": [
         "Fig. 2 (PAC Timeline)"
       ],
-      "bibtex": "@misc{tl_nvlabs_supersonic,\n  title={{SuperSONIC}},\n  howpublished={NVIDIA Research project page},\n  url={https://nvlabs.github.io/SuperSONIC/}\n}"
+      "bibtex": "@misc{tl_nvlabs_supersonic,\n  title={{SuperSONIC: Scaling and Unifying Perceptive Skills for Humanoid Loco-manipulation}},\n  howpublished={NVIDIA Research project page},\n  url={https://nvlabs.github.io/SuperSONIC/}\n}"
     }
   }
 }

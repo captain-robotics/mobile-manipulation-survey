@@ -675,8 +675,8 @@ html[data-theme="dark"] .affiliations img {
 
 .reading-layout {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
-  gap: 64px;
+  grid-template-columns: 246px minmax(0, 1fr);
+  gap: 36px;
   align-items: start;
 }
 
@@ -686,7 +686,8 @@ html[data-theme="dark"] .affiliations img {
   top: 96px;
   max-height: calc(100vh - 96px);
   overflow-y: auto;
-  padding: 24px 0;
+  padding: 12px 0;
+  scrollbar-width: thin;
 }
 
 .toc-list {
@@ -700,31 +701,34 @@ html[data-theme="dark"] .affiliations img {
 
 .toc-list a {
   display: block;
-  padding: 6px 10px 6px 12px;
+  padding: 5px 8px 5px 10px;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.36;
+  text-wrap: pretty;
   color: var(--muted);
   border-left: 2px solid transparent;
   border-radius: 0 6px 6px 0;
   text-decoration: none !important;
   transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
-.toc-list a:hover {
-  color: var(--ink);
+.toc-list a[data-section] {
+  display: grid;
+  grid-template-columns: 1.45rem minmax(0, 1fr);
+}
+.toc-list a[data-section]::before {
+  content: attr(data-section);
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+}
+.toc-list a.active::before { color: inherit; }
+@media (hover: hover) {
+  .toc-list a:hover { color: var(--ink); }
 }
 .toc-list a.active {
   color: var(--accent-ink);
   font-weight: 600;
   border-left-color: var(--accent);
   background: var(--accent-soft);
-}
-.toc-list .toc-sub {
-  padding-left: 22px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.toc-list .toc-sub.active {
-  color: var(--accent-ink);
 }
 
 .toc-progress-track {
@@ -1088,6 +1092,24 @@ html[data-theme="dark"] .clean-figure-frame {
 .r-tri { color: var(--accent-ink); }
 .r-dem { color: var(--muted); }
 .r-pro { color: var(--warn); }
+
+#applicationsCaption { max-width: none; }
+.application-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.application-filters .pill-selector { margin: 0; }
+.application-filters .sel-btn { font-size: 14px; padding: 7px 11px; }
+.application-sector th {
+  padding: 8px 14px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.application-empty { text-align: center; }
 
 .table-note {
   margin-top: 14px;
@@ -2179,7 +2201,7 @@ html[data-theme="dark"] .boundary-dir-pill[data-st="controller"] {
   .boundary-overview-grid { grid-template-columns: 1fr; }
 }
 
-/* Interactive PAC Evolution Timeline Figure (Fig. 2) */
+/* Interactive timelines (Figs. 2 and 13) */
 .timeline-frame {
   position: relative;
   cursor: default;
@@ -2214,7 +2236,7 @@ html[data-theme="dark"] .timeline-frame:hover {
   overflow: visible;
   z-index: 2;
 }
-#timeline-caption { position: relative; padding-inline: 36px; }
+.timeline-figure figcaption { position: relative; padding-inline: 36px; }
 .timeline-zoom-btn {
   position: absolute;
   top: 0;
@@ -2412,6 +2434,14 @@ html[data-theme="dark"] .timeline-tooltip {
   margin-top: 4px;
   font-size: 12.5px;
   color: var(--faint);
+}
+
+.timeline-swipe-hint { display: none; }
+@media (max-width: 760px) {
+  .timeline-scroll { overflow-x: auto; }
+  .timeline-scroll .timeline-stage { min-width: 1120px; }
+  #industry-timeline .timeline-cap-hint { display: none; }
+  #industry-timeline .timeline-swipe-hint { display: block; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2745,7 +2775,7 @@ html[data-theme="dark"] .general-comparison .h-col[data-debate-col="specialist"]
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
   }
-  #evaluation .clean-table tbody tr td {
+  :is(#evaluation, #applications) .clean-table tbody tr td {
     min-width: 0;
     padding: 0;
     border: 0;
@@ -2770,6 +2800,9 @@ html[data-theme="dark"] .general-comparison .h-col[data-debate-col="specialist"]
   }
   #benchmarksTbody td:nth-child(n+7)::before { display: block; padding: 0; }
   #industryTbody tr { grid-template-columns: 1fr auto; gap: 3px 12px; }
+  #industryTbody .application-sector { display: block; padding: 0; }
+  #industryTbody .application-sector th { display: block; }
+  #industryTbody .application-empty td { grid-column: 1 / -1; }
   #industryTbody td:nth-child(2) { grid-area: 1 / 1; }
   #industryTbody td:nth-child(5) { grid-area: 1 / 2; text-align: right; }
   #industryTbody td:nth-child(3) { text-align: right; }

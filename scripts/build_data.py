@@ -322,17 +322,25 @@ def normalize_venue(entry: dict) -> tuple[str, str]:
         or ""
     )
     low = raw.lower()
+    if "learning for dynamics and control" in low:
+        return "L4DC", "conference"
+    if "transactions on mechatronics" in low:
+        return "IEEE/ASME T-Mech", "journal"
+    if "transactions on industrial electronics" in low:
+        return "IEEE T-IE", "journal"
+    if "transactions on automatic control" in low:
+        return "IEEE TAC", "journal"
     if "conference on robot learning" in low or "corl" in low or "proceedings.mlr.press" in low:
         return "CoRL", "conference"
     if "robotics: science and systems" in low or "rss" in low:
         return "RSS", "conference"
-    if "robotics and automation" in low and "letters" in low or "ra-l" in low or "ral" in low:
+    if ("robotics and automation" in low and "letters" in low) or re.search(r"\bra-?l\b", low):
         return "IEEE RA-L", "journal"
     if "robotics and automation" in low or "icra" in low:
         return "ICRA", "conference"
     if "intelligent robots and systems" in low or "iros" in low:
         return "IROS", "conference"
-    if "transactions on robotics" in low or "t-ro" in low or "tro" in low:
+    if "transactions on robotics" in low or re.search(r"\bt-?ro\b", low):
         return "IEEE T-RO", "journal"
     if "international journal of robotics research" in low or "ijrr" in low:
         return "IJRR", "journal"
@@ -346,7 +354,7 @@ def normalize_venue(entry: dict) -> tuple[str, str]:
         return "NeurIPS", "conference"
     if "learning representations" in low or "iclr" in low:
         return "ICLR", "conference"
-    if "machine learning" in low and "icml" in low:
+    if "international conference on machine learning" in low or re.search(r"\bicml\b", low):
         return "ICML", "conference"
     if "science robotics" in low:
         return "Science Robotics", "journal"

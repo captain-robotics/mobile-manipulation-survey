@@ -8,7 +8,6 @@ let CURRENT_LANG = 'en';
 
 const state = {
   savedIds: new Set(JSON.parse(localStorage.getItem('mm_survey_saved') || '[]')),
-  activeScenario: 'door',
   activeStack: 'all',
   openChallenge: 'c1',
   simMode: 'coordinated',
@@ -59,7 +58,7 @@ const I18N = {
     coverArt: 'From left to right, a wheeled manipulator, a quadruped with an arm, a bipedal humanoid and a wheel-legged hybrid.',
     coverTitleMain: 'Mobile Manipulation',
     coverTitleSub: 'A Survey from a Coordination Perspective',
-    coverAffil: '<span>Wuhan University</span> <span>Fudan University</span> <span>The University of Hong Kong</span> <span>University of Wisconsin–Madison</span> <span>National University of Singapore</span> <span>Tongji University</span> <span>Tsinghua University</span>',
+    coverEmblems: 'University emblems',
     btnAbstract: 'Abstract',
     abstractP1: 'In mobile manipulation, the body’s position and motion shape what the hand can do, while the task of the hand, in turn, shapes where and how the body moves. To open a door, a robot may select a stance that keeps the handle within reach throughout the swing or reposition its body as it pulls, adapting its motion to changing contact forces. Prior surveys have examined mobile manipulation through the lenses of robotic embodiments, planning formulations, and knowledge representations, while broader surveys of robotic manipulation have emphasized learning paradigms and model architectures. Comparatively little attention has been devoted to how different systems address the same coordination requirements and how their architectural choices shape the learning and execution of coordinated behaviors. Meanwhile, robot-use agents increasingly generate actions directly, learned policies acquire reasoning capabilities, and whole-body controllers assume greater responsibility for motion generation. As the boundaries between reasoning, action generation, and control become increasingly blurred, a fundamental question arises: how should coordination responsibilities be distributed across a robotic system?',
     abstractP2: 'Motivated by this question, we revisit mobile manipulation from a coordination perspective across wheeled, legged, and hybrid robots. We introduce a functional taxonomy spanning task planning, action generation, and feedback control, and examine competing perspectives on how these functions are distributed and integrated across emerging architectures. We further investigate how data acquisition and processing, together with observation and action representations, capture the spatial and temporal dependencies between mobility and manipulation. By examining existing benchmarks alongside real-world applications, we identify gaps between demonstrated capabilities and the demands of sustained physical interaction. Open challenges include long-horizon autonomy, dynamic whole-body coordination, safe interaction under uncertainty, cross-embodiment transfer, data scaling and continual learning, and coordination-aware evaluation. Ultimately, this survey aims to advance our understanding of when whole-body coordination is essential, how it should be achieved, and what benefits it brings to real-world robotic systems.',
@@ -90,7 +89,6 @@ const I18N = {
     s2TimelineTitle: "Advancements in Mobile Manipulation",
     s2TimelineLead: 'From 1994 to 2026, mobile manipulation has evolved across model-based control, robot learning, foundation models, and robot-use agents. From a coordination perspective, these methods span three logical functions: Planning determines task sequences and spatial goals, Acting generates coordinated body and hand motion targets, and Controlling regulates execution under real-time state and contact feedback. Because PAC describes functional roles rather than fixed modules, a single method can span multiple layers.',
     s2Mechanisms: "Coordination Mechanisms at Each Functional Layer",
-    s2Lead: 'Select a representative task to trace how mutual constraints between mobility and manipulation are resolved across Planning, Acting, and Controlling.',
     s2StacksTitle: "One Module Can Span Multiple Functional Layers",
     s2StacksLead: 'Planning, Acting, and Controlling need not map one-to-one onto separate modules. Which module coordinates the body and limbs depends on what each upstream interface specifies and leaves open: the less an upstream interface prescribes about body motion, the more coordination decisions shift downstream.',
     bexpTabsAria: 'Module boundary expansion',
@@ -274,7 +272,7 @@ const I18N = {
     coverArt: '从左到右依次为轮式移动操作机器人、搭载机械臂的四足机器人、双足人形机器人与轮腿混合机器人。',
     coverTitleMain: '移动操作',
     coverTitleSub: '基于协调视角的综述',
-    coverAffil: '<span>武汉大学</span> <span>复旦大学</span> <span>香港大学</span> <span>威斯康星大学麦迪逊分校</span> <span>新加坡国立大学</span> <span>同济大学</span> <span>清华大学</span>',
+    coverEmblems: '高校校徽',
     btnAbstract: '摘要',
     abstractP1: '在移动操作中，身体的位置与运动决定了手能完成什么动作；反过来，手部任务也决定了身体应当移动到何处、如何移动。以开门为例，机器人既可以选择在门板摆动全程都使把手处于臂展之内的起始站位，也可以在拉门的同时调整机身位置，以顺应不断变化的接触力。既有移动操作综述主要从机器人本体构型、运动规划形式或知识表示切入，更广泛的机器人操作综述则侧重学习范式与模型架构；相比之下，不同系统如何满足同一协调需求、架构选择又如何影响协调行为的学习与执行，仍缺乏系统梳理。与此同时，机器人使用智能体（RUA）日益直接生成动作，学习策略逐步融合任务推理能力，全身控制器也承担起更多运动生成职责。随着推理、动作生成与控制之间的边界日益模糊，一个核心问题随之浮现：协调职责应当如何在机器人系统中分配？',
     abstractP2: '围绕这一问题，本文从协调视角重新审视轮式、足式与混合构型机器人的移动操作研究。我们提出涵盖任务规划（Planning）、动作生成（Acting）与反馈控制（Controlling）的功能分类框架，剖析新兴架构中功能职责分配与整合的不同路线；进一步考察数据采集与处理、观测与动作表示如何刻画移动与操作之间的时空依赖关系；结合现有评测基准与实际应用，揭示既有演示能力与长期持续物理交互需求之间的差距，并归纳长程自主、动态全身协调、不确定性下的安全交互、跨本体迁移、数据扩展与持续学习以及协调感知评测等六大开放挑战。本文旨在厘清何时需要全身协调、如何实现全身协调，以及它能为真实机器人系统带来哪些实质收益。',
@@ -305,7 +303,6 @@ const I18N = {
     s2TimelineTitle: "移动操作研究进展",
     s2TimelineLead: '从 1994 至 2026 年，移动操作经历了基于模型的控制、机器人学习、基础模型到机器人使用智能体（RUA）的演进。从协调视角看，这些方法覆盖三项逻辑功能：规划（Planning）确定任务序列与空间目标，动作生成（Acting）生成协调的机身与末端运动目标，实时控制（Controlling）依据实时状态与接触反馈调节全身执行。由于 PAC 划分的是功能角色而非固定模块，单一方法可以同时覆盖多个层级。',
     s2Mechanisms: "各功能层的协调机制",
-    s2Lead: '选择一项代表性任务，追踪移动与操作之间的相互约束如何在规划、动作生成与实时控制三层中逐步消解。',
     s2StacksTitle: "一个模块可以跨越多个功能层",
     s2StacksLead: '规划、动作生成与实时控制不必与独立模块一一对应。究竟由哪个模块来协调机身与肢体，取决于上游接口规定了什么、又留出了哪些自由度：上游接口对全身运动规定得越少，协调决策就越向下游转移。',
     bexpTabsAria: '模块跨层边界扩展',
@@ -472,121 +469,6 @@ const I18N = {
 };
 
 /* ---------- Domain Knowledge Data ---------- */
-const SCENARIOS = [
-  {
-    id: 'door',
-    labelEn: 'Open a Door',
-    labelZh: '开门',
-    layers: {
-      Planning: {
-        en: 'Selects an approach side and stance that keep the handle reachable without letting the opened door block subsequent passage, replanning when a candidate pose is infeasible.',
-        zh: '选择既能够到把手、又不会在开门后阻挡后续通行的接近方向与站位；当候选位姿不可行时触发重规划。',
-        mechEn: 'Explicit TAMP & multi-step lookahead · Grasp-feasible stance scoring',
-        mechZh: '显式 TAMP 与多步前瞻 · 抓取可行站位评分',
-        papers: ['jiao2025smmp', 'ch3ref02', 'ch3ref06', 'ch3v2ref186']
-      },
-      Acting: {
-        en: 'Generates synchronized pulling and base-retreat commands—or selects command sequences whose predicted hand trajectory follows the swinging door arc.',
-        zh: '同步生成拉门与底盘后撤指令，或根据预测末端轨迹择优匹配门板摆动弧线的动作序列。',
-        mechEn: 'Joint visuomotor policies · World–action trajectory selection',
-        mechZh: '联合视觉运动策略 · 世界—动作模型轨迹择优',
-        papers: ['fu2025mobilealoha', 'yang2024harmonicmm', 'chen2026mopa', 'ch3ref21']
-      },
-      Controlling: {
-        en: 'Redistributes motion and effort across the base and arm under obstacles and contact forces, compensating for base path deviations and switching task priorities across contacts.',
-        zh: '在障碍与接触力变化下动态分配底盘与手臂的运动和出力，补偿底盘路径偏差并在接触切换时调整任务优先级。',
-        mechEn: 'Operational-space control · Priority-switching whole-body MPC',
-        mechZh: '操作空间控制 · 优先级切换全身 MPC',
-        papers: ['khatib1999mobile', 'ch3ref29', 'ch3ref28']
-      }
-    }
-  },
-  {
-    id: 'kitchen',
-    labelEn: 'Tidy a Kitchen',
-    labelZh: '整理厨房',
-    layers: {
-      Planning: {
-        en: 'Decomposes instructions into multi-room skill sequences (e.g., clearing a table and loading a dishwasher), selects navigation goals from spatial and interaction memory, and revises subtasks from feedback.',
-        zh: '将任务指令拆解为跨区域技能序列（如收拾餐桌并装入洗碗机），结合空间与交互记忆选择导航目标，并根据执行反馈修正子任务。',
-        mechEn: 'LLM / VLM task planners · Spatial & object-state memory',
-        mechZh: 'LLM / VLM 任务规划器 · 空间与物体状态记忆',
-        papers: ['ichter2023saycan', 'liu2024okrobot', 'ch3ref07', 'ch3ref08']
-      },
-      Acting: {
-        en: 'Couples navigation and manipulation from instructions and multiview observations, coordinating arm motion with locomotion or posture targets via mobile VLAs and world–action models.',
-        zh: '结合任务指令与多视角观测耦合移动与操作，通过移动 VLA 与世界—动作模型协同生成手臂动作与行进或姿态目标。',
-        mechEn: 'Mobile VLAs · Predictive world–action models',
-        mechZh: '移动 VLA · 预测式世界—动作模型',
-        papers: ['pi2025pi05', 'figure2026helix02', 'jiang2026wholebodyvla', 'fan2026mobilewam']
-      },
-      Controlling: {
-        en: 'Tracks end-effector and body references at high frequency while maintaining wheeled smoothness or bipedal balance across crouching, turning, and reaching.',
-        zh: '高频跟踪末端与机身参考目标，在下蹲、转向与伸手过程中维持轮式平顺跟踪或双足动态平衡。',
-        mechEn: 'Constrained whole-body IK · Learned whole-body motion trackers',
-        mechZh: '带约束全身逆运动学 · 学习式全身运动跟踪器',
-        papers: ['sundaresan2026homer', 'xu2026hommi', 'ha2025umionlegs']
-      }
-    }
-  },
-  {
-    id: 'obstructed',
-    labelEn: 'Obstructed Grasp',
-    labelZh: '受遮挡抓取',
-    layers: {
-      Planning: {
-        en: 'Accounts for movable obstacles blocking the route or target, inserting an obstacle-clearing step, moving to acquire a more informative view, or switching to another valid target object.',
-        zh: '处理阻挡路线或目标的可动物体，插入移障子任务、移动至信息量更高的观测位姿，或改选满足任务目标的其他可达物体。',
-        mechEn: 'Constraint-coupled TAMP · Reachability-aware active perception',
-        mechZh: '约束耦合 TAMP · 可达性引导的主动感知',
-        papers: ['ch3ref02', 'ch3ref08', 'ch3v2ref186', 'ch3v2ref181']
-      },
-      Acting: {
-        en: 'Adjusts head and gaze viewpoints to resolve occlusion while conditioning arm predictions on intended base motion—or exchanging information bidirectionally during decoding.',
-        zh: '主动调节头部与视线方向以消除遮挡，并在解码过程中将手臂预测条件化于底盘运动趋势，或在车臂分支间双向交互信息。',
-        mechEn: 'Active gaze coordination · Cross-branch motion conditioning',
-        mechZh: '主动视线协同 · 跨分支运动条件化',
-        papers: ['xu2026hommi', 'ch3ref13', 'sec4liu2026incom', 'chen2025acdit']
-      },
-      Controlling: {
-        en: 'Exploits torso, leg, and base redundancy to reach around clutter while satisfying joint, support, and collision constraints.',
-        zh: '利用躯干、下肢与底盘的运动学冗余绕开杂物延伸臂展，同时严格满足关节限位、支撑与无碰撞约束。',
-        mechEn: 'Redundancy-resolving & posture-aware WBC',
-        mechZh: '冗余消解与姿态感知全身控制',
-        papers: ['ch3v2ref184', 'fu2023deepwholebody', 'ch3ref31']
-      }
-    }
-  },
-  {
-    id: 'cart',
-    labelEn: 'Push Heavy Load',
-    labelZh: '推拉重物',
-    layers: {
-      Planning: {
-        en: 'Plans load-compatible routes and schedules multi-stage handoffs or hand–body coupling modes across extended workspaces.',
-        zh: '结合负载与通道几何约束规划路线，并在大范围作业空间中调度多阶段交接或手—身耦合模式。',
-        mechEn: 'Keyframe & route scheduling · Hand–body mode orchestration',
-        mechZh: '关键帧与路线调度 · 手—身耦合模式编排',
-        papers: ['ch3ref08', 'dyna2026dyna21']
-      },
-      Acting: {
-        en: 'Integrates force, tactile, and proprioceptive cues across multiple reference frames to generate synchronized locomotion velocity, torso posture, and bimanual contact trajectories.',
-        zh: '在多参考系下融合力觉、触觉与本体感知线索，同步生成行进速度、躯干姿态与双臂接触轨迹。',
-        mechEn: 'Force- & tactile-conditioned policies · Multi-frame action generation',
-        mechZh: '力触觉条件化策略 · 多参考系动作生成',
-        papers: ['sec4jang2026wtumi', 'sec4wang2026mof', 'dyna2026dyna21']
-      },
-      Controlling: {
-        en: 'Adapts posture and gait online to estimated hand loads and models arm–gait coupling so external wrenches do not induce slip, internal hand fighting, or tipping.',
-        zh: '根据在线估计的手部载荷调节姿态与步态，并建模臂—步态动力学耦合，防止外力矩引起打滑、双手内耗或倾覆。',
-        mechEn: 'Load-adaptive learned WBC · Coupled arm–locomotion MPC',
-        mechZh: '载荷自适应学习控制 · 臂—步态耦合预测控制',
-        papers: ['zou2026forpc', 'ch3ref34', 'ma2022combining']
-      }
-    }
-  }
-];
-
 const BOUNDARY_TRENDS = [
   {
     id: 'agent', tabEn: 'Planning agent', tabZh: '规划智能体',
@@ -914,44 +796,6 @@ function renderInlineRefs(ids) {
     const p = PAPERS_BY_ID[pid];
     return `<button type="button" class="ref-link" onclick="openPaperModal('${pid}')">${esc(p ? p.short : pid)}</button>`;
   }).join('')}</div>`;
-}
-
-function renderScenarios() {
-  const isZh = CURRENT_LANG === 'zh';
-  const tabs = document.getElementById('scenarioTabs');
-  tabs.innerHTML = SCENARIOS.map(sc =>
-    `<button type="button" class="sel-btn ${sc.id === state.activeScenario ? 'active' : ''}" aria-pressed="${sc.id === state.activeScenario}" data-sc="${sc.id}">${esc(isZh ? sc.labelZh : sc.labelEn)}</button>`
-  ).join('');
-  tabs.querySelectorAll('.sel-btn').forEach(b => b.addEventListener('click', () => {
-    state.activeScenario = b.dataset.sc;
-    renderScenarios();
-  }));
-
-  const sc = SCENARIOS.find(s => s.id === state.activeScenario) || SCENARIOS[0];
-  const meta = [
-    { key: 'Planning', dot: 'dot-s2', nameEn: 'Planning', nameZh: '规划' },
-    { key: 'Acting', dot: 'dot-s1', nameEn: 'Acting', nameZh: '动作生成' },
-    { key: 'Controlling', dot: 'dot-s0', nameEn: 'Controlling', nameZh: '实时控制' }
-  ];
-
-  document.getElementById('layersStack').innerHTML = meta.map(m => {
-    const d = sc.layers[m.key];
-    return `
-      <div class="layer-row">
-        <div class="layer-id-col">
-          <div class="layer-head-inline">
-            <span class="layer-dot ${m.dot}"></span>
-            <span class="layer-title-sm">${isZh ? m.nameZh : m.nameEn}</span>
-          </div>
-        </div>
-        <div class="layer-body-col">
-          <p>${esc(isZh ? d.zh : d.en)}</p>
-          <div class="layer-mech-line">${esc(isZh ? d.mechZh : d.mechEn)}</div>
-          ${renderInlineRefs(d.papers)}
-        </div>
-      </div>
-    `;
-  }).join('');
 }
 
 /* ---------- §2 Animated Boundary Expansion Diagram (Fig. 4) ---------- */
@@ -2291,7 +2135,6 @@ function applyLanguage(lang) {
   document.querySelectorAll('[data-alt]').forEach(img => { img.alt = dict[img.dataset.alt]; });
   updateSimCopy();
   renderDoorSim(state.simT);
-  renderScenarios();
   renderStacks();
   renderFrontiers();
   renderDatasetGroups();
@@ -2523,7 +2366,6 @@ async function init() {
       renderTimelineOverlay('industryTimelineOverlay', tlData.industryNodes);
     }
 
-    renderScenarios();
     renderStacks();
     renderFrontiers();
     renderDatasetGroups();

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261219-6" />
+  <link rel="stylesheet" href="styles.css?v=20261219-9" />
 </head>
 <body>
 
@@ -66,15 +66,27 @@
             <span>BibTeX</span>
           </a>
         </div>
+        <svg class="cover-emblems" viewBox="0 0 1481 163" role="img" aria-labelledby="emblemTitle">
+          <title id="emblemTitle" data-i18n="coverEmblems">University emblems</title>
+          <defs>
+            <!-- Keep the white interiors of the seven seals on the dark cover. -->
+            <clipPath id="emblemOutlines">
+              <circle cx="78" cy="82" r="75"/>
+              <circle cx="313.5" cy="82" r="75"/>
+              <path d="M486 5H595V68Q595 84 588 98Q595 95 599 105L607 118Q578 153 540 153Q501 153 474 120L484 103Q487 96 494 99Q486 84 486 68Z"/>
+              <path d="M747 5Q754 5 757 12Q763 11 765 17C816 25 802 142 751 157L747 160L743 157C692 142 678 25 729 17Q731 11 737 12Q740 5 747 5Z"/>
+              <path d="M887 6H1007V77C1007 112 984 147 947 158C910 147 887 112 887 77Z"/>
+              <circle cx="1168.5" cy="82" r="75"/>
+              <circle cx="1404" cy="82" r="75"/>
+            </clipPath>
+          </defs>
+          <image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emblemOutlines)"/>
+        </svg>
       </header>
       <img class="cover-art" src="assets/figs/cover-embodiments.webp" alt="From left to right, a wheeled manipulator, a quadruped with an arm, a bipedal humanoid and a wheel-legged hybrid." data-alt="coverArt" width="1402" height="1122" fetchpriority="high" />
     </div>
 
     <div class="wrap cover-inner">
-      <div class="affiliations">
-        <img src="assets/figs/university-emblems.webp" alt="" width="1481" height="163" />
-        <p class="cover-byline" data-i18n-html="coverAffil"><span>Wuhan University</span> <span>Fudan University</span> <span>The University of Hong Kong</span> <span>University of Wisconsin–Madison</span> <span>National University of Singapore</span> <span>Tongji University</span> <span>Tsinghua University</span></p>
-      </div>
       <!-- Gallery-Style Exhibition Plate for High-Res Overview Figure -->
       <figure class="gallery-plate">
         <div class="plate-chrome">
@@ -252,12 +264,6 @@
         <section class="article-section" id="framework">
           <h2 data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</h2>
           <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms at Each Functional Layer</h3>
-          <p class="prose" data-i18n="s2Lead">Select a representative task to trace how mutual constraints between mobility and manipulation are resolved across Planning, Acting, and Controlling.</p>
-
-          <div class="pill-selector" id="scenarioTabs" role="group"></div>
-          <div class="wash-panel">
-            <div class="layer-rows" id="layersStack"></div>
-          </div>
 
           <figure class="clean-figure" id="coordination-mechanisms">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" aria-labelledby="coordination-mechanisms-caption">
@@ -888,6 +894,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261219-6"></script>
+  <script src="app.js?v=20261219-9"></script>
 </body>
 </html>

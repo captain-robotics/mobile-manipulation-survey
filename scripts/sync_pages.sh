@@ -21,8 +21,11 @@ elif [[ ! "$base" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "$base"
   exit 1
 fi
 
-mapfile -d '' -t changed < <(git diff --no-renames --name-only -z "$base" HEAD -- index.html app.js styles.css data assets)
-for path in "${changed[@]}"; do
+changed=()
+while IFS= read -r -d '' file; do
+  changed+=("$file")
+done < <(git diff --no-renames --name-only -z "$base" HEAD -- index.html app.js styles.css data assets)
+for path in ${changed[@]+"${changed[@]}"}; do
   case "$path" in
     index.html|app.js|styles.css|data/papers.json|data/tables.json|data/timeline-nodes.json) ;;
     assets/figs/*.webp|assets/figs/*.png|assets/figs/*.jpg|assets/figs/*.jpeg|assets/figs/*.gif|assets/figs/*.svg) ;;
@@ -31,7 +34,7 @@ for path in "${changed[@]}"; do
   esac
 
   target="$target_root/$path"
-  if [[ ! "$path" =~ ^[a-zA-Z0-9_./-]+$ || -L "$target" || $(realpath -m "$target") != "$target" ]]; then
+  if [[ ! "$path" =~ ^[a-zA-Z0-9_./-]+$ || -L "$target" || $(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$target") != "$target" ]]; then
     echo "Unsafe publication path: $path" >&2
     exit 1
   fi

@@ -7,7 +7,7 @@
 /* Site text subset of LXGW WenKai Screen v1.530, distributed under assets/fonts/OFL.txt. */
 @font-face {
   font-family: 'Survey WenKai';
-  src: local('LXGW WenKai Screen'), url('assets/fonts/wenkai-screen-zh.woff2?v=20261219') format('woff2');
+  src: local('LXGW WenKai Screen'), url('assets/fonts/wenkai-screen-zh.woff2?v=20261219b') format('woff2');
   font-display: swap;
   unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
@@ -86,6 +86,10 @@
 
 html[lang="zh-CN"] :is(.cover-index, .bexp-svg, #door-demo [font-family]) {
   font-family: var(--cover-font);
+}
+
+html[lang="zh-CN"] .bexp-svg [font-style="italic"] {
+  font-style: normal;
 }
 
 html[data-theme="dark"] {

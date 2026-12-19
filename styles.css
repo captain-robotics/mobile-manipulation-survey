@@ -7,7 +7,7 @@
 /* Site text subset of LXGW WenKai Screen v1.530, distributed under assets/fonts/OFL.txt. */
 @font-face {
   font-family: 'Survey WenKai';
-  src: local('LXGW WenKai Screen'), url('assets/fonts/wenkai-screen-zh.woff2?v=20261219-11') format('woff2');
+  src: local('LXGW WenKai Screen'), url('assets/fonts/wenkai-screen-zh.woff2?v=20261219-12') format('woff2');
   font-display: swap;
   unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
@@ -787,6 +787,36 @@ html[data-theme="dark"] .clean-figure-frame {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+.door-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.door-steps {
+  align-items: center;
+  gap: 4px;
+}
+.door-step-arrow {
+  color: var(--faint);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 1px;
+  user-select: none;
+}
+.door-cycle-btn {
+  font-size: 12.5px;
+  padding: 5px 11px;
+}
+.door-cycle-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+  color: var(--accent-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .door-cycle-btn { display: none; }
 }
 .exhibit-canvas {
   border-radius: 10px;

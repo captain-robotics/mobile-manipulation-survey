@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261219-11" />
+  <link rel="stylesheet" href="styles.css?v=20261219-12" />
 </head>
 <body>
 
@@ -135,14 +135,19 @@
         <!-- ===== §1 INTRODUCTION ===== -->
         <section class="article-section" id="perspective">
           <h2 data-i18n="s1Title">Introduction</h2>
-          <p class="prose" data-i18n="s1P1">Compare the three door-opening cases from Fig. 1. From a poor stance, the handle swings out of reach partway through the pull. A well-chosen planned stance enables a short opening from a fixed base, whereas opening the door wide requires repositioning the body backward as it pulls.</p>
+          <p class="prose" data-i18n="s1P1">As shown in Fig. 1 (left), door opening illustrates a progression from uncoordinated positioning to continuous whole-body coordination: (1) a poor stance loses reach partway through the pull; (2) a manipulation-aware planned stance enables a short opening from a fixed base; and (3) repositioning and rotating the body during the pull enables a wide opening.</p>
 
           <!-- Interactive Door-Opening Kinematic Demo -->
           <div class="wash-panel demo-stage-panel" id="door-demo">
-            <div class="pill-selector left" style="margin:0;" role="group" aria-label="Coordination modes">
-              <button type="button" class="sel-btn mode-pill" data-mode="poor" data-i18n="modePoor">Poor Stance</button>
-              <button type="button" class="sel-btn mode-pill" data-mode="planned" data-i18n="modePlanned">Planned Stance</button>
-              <button type="button" class="sel-btn mode-pill active" data-mode="wider" data-i18n="modeWider">Wider Pull</button>
+            <div class="door-toolbar">
+              <div class="pill-selector left door-steps" style="margin:0;" role="group" aria-label="Coordination modes">
+                <button type="button" class="sel-btn mode-pill active" data-mode="poor" data-i18n="modePoor">1 · Poor Stance</button>
+                <span class="door-step-arrow" aria-hidden="true">→</span>
+                <button type="button" class="sel-btn mode-pill" data-mode="planned" data-i18n="modePlanned">2 · Planned Stance</button>
+                <span class="door-step-arrow" aria-hidden="true">→</span>
+                <button type="button" class="sel-btn mode-pill" data-mode="wider" data-i18n="modeWider">3 · Coordinated Step-Back</button>
+              </div>
+              <button type="button" class="boundary-ctrl-btn door-cycle-btn" id="btnDoorCycle" aria-pressed="true" data-i18n="doorAutoCycle">↻ Auto 1→2→3</button>
             </div>
 
             <div class="exhibit-canvas">
@@ -161,15 +166,31 @@
                 <text x="52" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5" data-i18n="simWall">WALL</text>
                 <text x="488" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5" data-i18n="simDoorway">DOORWAY</text>
 
-                <!-- Door Hinge, Full Reference Sweep Arc & Active Swept Sector -->
+                <!-- Door Hinge, Full Reference Sweep Arc, Angle Landmarks & Active Swept Sector -->
                 <path id="simSweepSector" d="" fill="rgba(35,118,91,0.09)" stroke="none"/>
                 <path d="M 420 40 A 150 150 0 0 1 285.7 189.2" fill="none" stroke="#c3cddc" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <g id="simAngleMarks" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#94a3b8">
+                  <line x1="381.5" y1="140.4" x2="387.4" y2="145.7" stroke="#b6c3d6" stroke-width="1.3"/>
+                  <text x="392" y="153">42°</text>
+                  <line x1="285.7" y1="189.2" x2="286.5" y2="196.8" stroke="#b6c3d6" stroke-width="1.3"/>
+                  <text x="287" y="208" text-anchor="middle">84°</text>
+                </g>
                 <path id="simHandleArc" d="" fill="none" stroke="#3b5bdb" stroke-width="2.4" stroke-linecap="round"/>
                 <circle cx="270" cy="40" r="5.5" fill="#59677b"/>
 
+                <!-- Previous-Stage Reference Ghost (visualizes 1→2 pre-contact stance shift & 2→3 fixed-reach limit) -->
+                <g id="simPrevGhostGroup" opacity="0">
+                  <circle id="simPrevReachGhost" cx="462" cy="122" r="105" fill="none" stroke="#94a3b8" stroke-width="1.15" stroke-dasharray="3 4" opacity="0"/>
+                  <path id="simPrevShiftArrow" d="" fill="none" stroke="#3b5bdb" stroke-width="1.6" stroke-dasharray="3 3" opacity="0"/>
+                  <g id="simPrevBaseGhost" transform="translate(498, 80) rotate(-150)">
+                    <rect x="-25" y="-19" width="50" height="38" rx="9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <circle cx="0" cy="0" r="3.5" fill="#94a3b8"/>
+                  </g>
+                </g>
+
                 <!-- Base Path Trail -->
                 <path id="simBaseTrail" d="" fill="none" stroke="#23765b" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.82"/>
-                <circle id="simStartGhost" cx="444" cy="140" r="5" fill="none" stroke="#23765b" stroke-width="1.4" stroke-dasharray="2 2" opacity="0"/>
+                <circle id="simStartGhost" cx="462" cy="122" r="5" fill="none" stroke="#23765b" stroke-width="1.4" stroke-dasharray="2 2" opacity="0"/>
 
                 <!-- Door Panel & Handle -->
                 <g id="simDoorGroup">
@@ -206,11 +227,11 @@
                 <circle id="simElbow" cx="395" cy="180" r="4" fill="#ffffff" stroke="#17233c" stroke-width="1.8"/>
                 <circle id="simGripper" cx="405" cy="145" r="5" fill="#3b5bdb" stroke="#ffffff" stroke-width="1.5"/>
 
-                <!-- Clean Outcome Badge Callout (mirrors Fig. 1 Left badges: ✕ Reach Lost / ✓ Short Pull / ✓ Step Back) -->
+                <!-- Clean Outcome Badge Callout (mirrors Fig. 1 Left progression) -->
                 <g id="simAlert" opacity="0">
-                  <line id="simAlertLine" x1="358" y1="120" x2="220" y2="168" stroke="#b83232" stroke-width="1.3" stroke-dasharray="3 3"/>
-                  <rect id="simAlertPill" x="44" y="154" width="176" height="28" rx="14" fill="#fdf0f0" stroke="#b83232" stroke-width="1.3"/>
-                  <text id="simAlertText" x="132" y="172" text-anchor="middle" fill="#b83232" font-family="IBM Plex Mono, monospace" font-size="10.8" font-weight="700">✕ REACH LOST</text>
+                  <line id="simAlertLine" x1="358" y1="120" x2="226" y2="168" stroke="#b83232" stroke-width="1.3" stroke-dasharray="3 3"/>
+                  <rect id="simAlertPill" x="38" y="154" width="188" height="28" rx="14" fill="#fdf0f0" stroke="#b83232" stroke-width="1.3"/>
+                  <text id="simAlertText" x="132" y="172" text-anchor="middle" fill="#b83232" font-family="IBM Plex Mono, monospace" font-size="10.6" font-weight="700">✕ REACH LOST · 20°</text>
                 </g>
 
                 <!-- Minimal Legend -->
@@ -785,6 +806,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261219-11"></script>
+  <script src="app.js?v=20261219-12"></script>
 </body>
 </html>

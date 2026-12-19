@@ -10,7 +10,8 @@ const state = {
   savedIds: new Set(JSON.parse(localStorage.getItem('mm_survey_saved') || '[]')),
   activeStack: 'all',
   openChallenge: 'c1',
-  simMode: 'wider',
+  simMode: 'poor',
+  simAutoCycle: true,
   simT: 1.0,
   simAnimId: null,
   lbScale: 1,
@@ -66,9 +67,10 @@ const I18N = {
     btnCode: 'GitHub',
     plateTitle: 'FIG. 1 — OVERVIEW',
     plateHint: 'Click figure to inspect full resolution',
-    modePoor: 'Poor Stance',
-    modePlanned: 'Planned Stance',
-    modeWider: 'Wider Pull',
+    modePoor: '1 · Poor Stance',
+    modePlanned: '2 · Planned Stance',
+    modeWider: '3 · Coordinated Step-Back',
+    doorAutoCycle: '↻ Auto 1→2→3',
     doorModesAria: 'Coordination modes',
     doorSvgAria: 'Interactive door-opening coordination demonstration',
     simWall: 'WALL',
@@ -78,7 +80,7 @@ const I18N = {
     simDoorArc: 'Door arc',
     s1Title: 'Introduction',
     backgroundTitle: 'Background',
-    s1P1: 'Compare the three door-opening cases from Fig. 1. From a poor stance, the handle swings out of reach partway through the pull. A well-chosen planned stance enables a short opening from a fixed base, whereas opening the door wide requires repositioning the body backward as it pulls.',
+    s1P1: 'As shown in Fig. 1 (left), door opening illustrates a progression from uncoordinated positioning to continuous whole-body coordination: (1) a poor stance loses reach partway through the pull; (2) a manipulation-aware planned stance enables a short opening from a fixed base; and (3) repositioning and rotating the body during the pull enables a wide opening.',
     s1P2: 'Across wheeled manipulators, quadrupeds, bipedal humanoids, and wheel-legged hybrids, deciding how coordination responsibilities should be distributed across a robotic system unfolds into three questions:',
     q1Head: 'Q1 · When is coordination essential?',
     q1Body: 'When does choosing a single stance before contact suffice, and when must the body and hand adjust together throughout interaction?',
@@ -275,9 +277,10 @@ const I18N = {
     btnCode: 'GitHub',
     plateTitle: '图 1 — 全文总览',
     plateHint: '点击插图全屏缩放查看',
-    modePoor: '站位不当',
-    modePlanned: '规划站位',
-    modeWider: '大幅拉开',
+    modePoor: '1 · 站位不当',
+    modePlanned: '2 · 接触前规划站位',
+    modeWider: '3 · 拉门中协同后撤',
+    doorAutoCycle: '↻ 依次演示 1→2→3',
     doorModesAria: '协调模式切换',
     doorSvgAria: '开门任务全身协调交互演示',
     simWall: '墙体',
@@ -287,7 +290,7 @@ const I18N = {
     simDoorArc: '门板轨迹',
     s1Title: '引言',
     backgroundTitle: '研究背景',
-    s1P1: '对比图 1 中的三种开门情形：站位不当时，门把手在拉动中途就会摆出臂展范围；经过规划的固定站位可以在基座不动的情况下将门小幅拉开；若要将门大幅拉开，则需要在拉门的同时协同后撤并转动机身。',
+    s1P1: '如图 1（左）所示，开门任务清晰呈现了全身协调的三级递进：（1）站位不当时，拉门中途把手便会摆出固定臂展；（2）接触前规划合理站位，可在基座不动的情况下将门小幅拉开；（3）在拉门过程中持续协同后撤并转动机身，才能避开门板扫掠并将门大幅拉开。',
     s1P2: '无论是轮式移动操作机器人、四足机器人、双足人形机器人还是轮腿混合机器人，“如何在机器人系统中分配协调职责”都可展开为以下三个问题：',
     q1Head: '问题一 · 何时需要全身协调？',
     q1Body: '哪些任务只需在接触前选好单一站位，哪些任务又要求机身与末端在交互全程持续协同调整？',
@@ -941,26 +944,39 @@ function doorHandleCoords(doorAngle) {
   };
 }
 
+const DOOR_MODES = ['poor', 'planned', 'wider'];
+
+function syncDoorPills() {
+  document.querySelectorAll('.mode-pill').forEach(b => {
+    const active = b.dataset.mode === state.simMode;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
+  const cycleBtn = document.getElementById('btnDoorCycle');
+  if (cycleBtn) cycleBtn.setAttribute('aria-pressed', String(Boolean(state.simAutoCycle)));
+}
+
 function renderDoorSim(t) {
   state.simT = t;
   const mode = state.simMode;
   const isZh = CURRENT_LANG === 'zh';
   const L1 = 55, L2 = 51; // maxR = 105, matching #simWorkspace r="105"
 
-  let bx = 444, by = 140, bAngle = -116, doorAngle = 0, pulledArcAngle = 0;
+  let bx = 462, by = 122, bAngle = -124, doorAngle = 0, pulledArcAngle = 0;
   let trail = '', showStartGhost = false;
+  let prevGhost = null;
   let alertCfg = null;
 
   if (mode === 'poor') {
-    // Poor fixed stance: grasps closed handle initially (0°), loses reach partway (~22.2°) as door swings out
-    bx = 496; by = 84; bAngle = -148;
-    const split = 0.52;
+    // Stage 1: Poor fixed stance — grasps closed handle initially (0°), loses reach at ~20°
+    bx = 498; by = 80; bAngle = -150;
+    const split = 0.50;
     if (t <= split) {
-      doorAngle = (t / split) * 22.2;
+      doorAngle = (t / split) * 20.4;
     } else {
-      doorAngle = 22.2 + ((t - split) / (1 - split)) * 13.8; // swings to 36° beyond reach boundary
+      doorAngle = 20.4 + ((t - split) / (1 - split)) * 13.6; // swings to 34° beyond reach boundary
     }
-    pulledArcAngle = Math.min(doorAngle, 22.2);
+    pulledArcAngle = Math.min(doorAngle, 20.4);
     const { hx, hy } = doorHandleCoords(doorAngle);
     const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
     if (t > split + 0.04 && ik.clamped) {
@@ -968,50 +984,66 @@ function renderDoorSim(t) {
       const my = (ik.gy + hy) * 0.5;
       alertCfg = {
         tone: 'fail',
-        text: isZh ? '✕ 中途超出臂展' : '✕ REACH LOST',
+        text: isZh ? '✕ 20° 中途超出臂展' : '✕ REACH LOST · 20°',
         targetX: mx - 8,
         targetY: my + 2,
         gap: { x1: ik.gx, y1: ik.gy, x2: hx, y2: hy, mx, my },
       };
     }
-    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, alertCfg });
+    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, prevGhost, alertCfg });
     return;
   }
 
   if (mode === 'planned') {
-    // Planned fixed stance: well-chosen stationary pose keeps handle reachable for a short 38° pull without collision
-    bx = 444; by = 140; bAngle = -116;
-    doorAngle = 38 * t;
+    // Stage 2: Pre-contact planned stance — shifts from Stage 1 pose to (462, 122), pulls cleanly to 42° fixed-reach limit
+    bx = 462; by = 122; bAngle = -124;
+    doorAngle = 42 * t;
     pulledArcAngle = doorAngle;
+    prevGhost = {
+      bx: 498,
+      by: 80,
+      bAngle: -150,
+      showReach: false,
+      arrowD: 'M 490 92 Q 480 107 471 114',
+    };
     const { hx, hy } = doorHandleCoords(doorAngle);
     const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
-    if (t > 0.62) {
+    if (t > 0.60) {
       alertCfg = {
         tone: 'info',
-        text: isZh ? '✓ 原地小幅拉开 · 38°' : '✓ SHORT PULL · 38°',
+        text: isZh ? '✓ 42° 原地小幅拉开' : '✓ SHORT PULL · 42°',
         targetX: hx - 8,
         targetY: hy + 2,
       };
     }
-    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, alertCfg });
+    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, prevGhost, alertCfg });
     return;
   }
 
-  // Wider Pull: repositions and rotates body backward during the pull for a full 84° opening
+  // Stage 3: Coordinated Step-Back — starts from Stage 2 stance (462, 122) and retreats/rotates during pull to 84°
   doorAngle = 84 * t;
   pulledArcAngle = doorAngle;
-  bx = 444 - 108 * t;
-  by = 140 + 92 * Math.sin(t * Math.PI * 0.56);
-  bAngle = -116 - 32 * t;
+  bx = 462 - 126 * t;
+  by = 122 + 108 * Math.sin(t * Math.PI * 0.56);
+  bAngle = -124 - 26 * t;
   showStartGhost = t > 0.06;
+  if (t > 0.08) {
+    prevGhost = {
+      bx: 462,
+      by: 122,
+      bAngle: -124,
+      showReach: true,
+      arrowD: '',
+    };
+  }
 
   if (t > 0.02) {
     const steps = Math.max(2, Math.round(t * 18));
     const pts = [];
     for (let i = 0; i <= steps; i++) {
       const u = (i / steps) * t;
-      const px = 444 - 108 * u;
-      const py = 140 + 92 * Math.sin(u * Math.PI * 0.56);
+      const px = 462 - 126 * u;
+      const py = 122 + 108 * Math.sin(u * Math.PI * 0.56);
       pts.push(`${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`);
     }
     trail = pts.join(' ');
@@ -1019,18 +1051,18 @@ function renderDoorSim(t) {
 
   const { hx, hy } = doorHandleCoords(doorAngle);
   const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
-  if (t > 0.62) {
+  if (t > 0.60) {
     alertCfg = {
       tone: 'good',
-      text: isZh ? '✓ 协同后撤 · 84°' : '✓ STEP BACK · 84°',
+      text: isZh ? '✓ 84° 协同大幅拉开' : '✓ WIDE PULL · 84°',
       targetX: hx - 7,
       targetY: hy - 1,
     };
   }
-  paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, alertCfg });
+  paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, prevGhost, alertCfg });
 }
 
-function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, alertCfg }) {
+function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, prevGhost, alertCfg }) {
   const doorEl = document.getElementById('simDoorGroup');
   if (!doorEl) return;
   doorEl.setAttribute('transform', `rotate(${doorAngle.toFixed(2)} 270 40)`);
@@ -1047,6 +1079,28 @@ function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showSt
   ws.setAttribute('cy', by.toFixed(1));
   ws.setAttribute('stroke', palette.stroke);
   ws.setAttribute('fill', palette.wsFill);
+
+  const prevGroup = document.getElementById('simPrevGhostGroup');
+  if (prevGroup) {
+    if (prevGhost) {
+      prevGroup.setAttribute('opacity', '0.42');
+      const prevBase = document.getElementById('simPrevBaseGhost');
+      if (prevBase) prevBase.setAttribute('transform', `translate(${prevGhost.bx}, ${prevGhost.by}) rotate(${prevGhost.bAngle})`);
+      const prevReach = document.getElementById('simPrevReachGhost');
+      if (prevReach) {
+        prevReach.setAttribute('cx', String(prevGhost.bx));
+        prevReach.setAttribute('cy', String(prevGhost.by));
+        prevReach.setAttribute('opacity', prevGhost.showReach ? '0.68' : '0');
+      }
+      const prevArrow = document.getElementById('simPrevShiftArrow');
+      if (prevArrow) {
+        prevArrow.setAttribute('d', prevGhost.arrowD || '');
+        prevArrow.setAttribute('opacity', prevGhost.arrowD ? '0.9' : '0');
+      }
+    } else {
+      prevGroup.setAttribute('opacity', '0');
+    }
+  }
 
   const sectorEl = document.getElementById('simSweepSector');
   if (sectorEl) {
@@ -1122,7 +1176,7 @@ function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showSt
       ln.setAttribute('stroke', palette.stroke);
       ln.setAttribute('x1', alertCfg.targetX.toFixed(1));
       ln.setAttribute('y1', alertCfg.targetY.toFixed(1));
-      ln.setAttribute('x2', '220');
+      ln.setAttribute('x2', '226');
       ln.setAttribute('y2', '168');
     }
   }
@@ -1135,46 +1189,63 @@ function updateSimCopy() {
   const map = {
     poor: {
       cls: 'st-fail',
-      tag: isZh ? '✕ 中途超出臂展' : '✕ Reach Lost',
+      tag: isZh ? '✕ 20° 中途脱手' : '✕ Reach Lost (20°)',
       txt: isZh
-        ? '机械臂起初能够握住闭合的门把手，但门板向内摆动中途把手便越出了固定基座的可达空间。'
-        : 'The arm grasps the closed handle initially, but the swinging arc carries the handle outside the fixed workspace partway through the pull.'
+        ? '第一级（无站位协调）：基座停在未规划的固定位姿，虽能握住闭合把手，但门板刚拉到约 20° 把手便摆出固定臂展。'
+        : 'Stage 1 (unplanned fixed base): The arm grasps the closed handle initially, but the swinging arc carries the handle outside the fixed workspace at ~20°.'
     },
     planned: {
       cls: 'st-info',
-      tag: isZh ? '✓ 小幅拉开' : '✓ Short Pull',
+      tag: isZh ? '✓ 42° 小幅拉开' : '✓ Short Pull (42°)',
       txt: isZh
-        ? '合理规划的固定站位使把手在 38° 小幅开启内始终处于臂展之中且不撞门板；更大的开启角度则超出固定基座的可达范围。'
-        : 'A well-chosen stance keeps the handle inside the arm’s reach for a limited 38° opening from a fixed base; wider angles lie beyond fixed reach.'
+        ? '第二级（接触前站位协调）：拉门前先移至规划站位（见灰虚线原位姿），基座不动即可无碰撞拉开至 42° 臂展边界，但 84° 仍超出固定可达范围。'
+        : 'Stage 2 (pre-contact stance planning): Repositioning to a planned stance beforehand permits a collision-free 42° pull from a fixed base, while 84° remains beyond fixed reach.'
     },
     wider: {
       cls: 'st-good',
-      tag: isZh ? '✓ 协同后撤' : '✓ Step Back',
+      tag: isZh ? '✓ 84° 大幅拉开' : '✓ Wide Pull (84°)',
       txt: isZh
-        ? '在拉门过程中同步后撤并转动机身，既令把手始终保持可达，又避开门板扫掠路径，实现 84° 大幅开启。'
-        : 'Repositioning and rotating the body backward during the pull keeps the handle within reach and clears the sweeping door for a full 84° opening.'
+        ? '第三级（交互中全身协调）：从同一规划站位出发，拉门同时连续后撤并转向，使可达空间突破固定上限（灰虚线圆）并避开门板扫掠，完成 84° 大幅开启。'
+        : 'Stage 3 (continuous whole-body coordination): Starting from the planned stance, stepping back and rotating during the pull carries reach past the 42° fixed boundary to a full 84° opening.'
     }
   };
-  const info = map[state.simMode] || map.wider;
+  const info = map[state.simMode] || map.poor;
   el.innerHTML = `<span class="bubble-status ${info.cls}">${esc(info.tag)}</span>${esc(info.txt)}`;
 }
 
 function startDoorLoop() {
   cancelAnimationFrame(state.simAnimId);
   if (prefersReducedMotion()) {
+    state.simAutoCycle = false;
+    syncDoorPills();
     renderDoorSim(1);
     return;
   }
   const start = performance.now();
-  const motionMs = 2300;
-  const holdMs = 950;
+  const motionMs = 2200;
+  const holdMs = 1050;
+  const cycleMs = motionMs + holdMs;
+  const baseIdx = Math.max(0, DOOR_MODES.indexOf(state.simMode));
+  let lastStageIdx = 0;
+
   function tick(now) {
-    const elapsed = (now - start) % (motionMs + holdMs);
+    const total = now - start;
+    if (state.simAutoCycle) {
+      const stageOffset = Math.floor(total / cycleMs);
+      if (stageOffset !== lastStageIdx) {
+        lastStageIdx = stageOffset;
+        state.simMode = DOOR_MODES[(baseIdx + stageOffset) % DOOR_MODES.length];
+        syncDoorPills();
+        updateSimCopy();
+      }
+    }
+    const elapsed = total % cycleMs;
     const t = Math.min(1, elapsed / motionMs);
     const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
     if (eased !== state.simT) renderDoorSim(eased);
     state.simAnimId = requestAnimationFrame(tick);
   }
+  syncDoorPills();
   renderDoorSim(0);
   state.simAnimId = requestAnimationFrame(tick);
 }
@@ -2671,13 +2742,23 @@ document.addEventListener('DOMContentLoaded', () => {
   initBoundaryFigure();
   document.querySelectorAll('.mode-pill').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      state.simAutoCycle = false;
       state.simMode = btn.dataset.mode;
+      syncDoorPills();
       updateSimCopy();
       startDoorLoop();
     });
   });
+  const doorCycleBtn = document.getElementById('btnDoorCycle');
+  if (doorCycleBtn) {
+    doorCycleBtn.addEventListener('click', () => {
+      state.simAutoCycle = !state.simAutoCycle;
+      if (state.simAutoCycle) state.simMode = 'poor';
+      syncDoorPills();
+      updateSimCopy();
+      startDoorLoop();
+    });
+  }
   // Only data and representations use tab panels.
   ['dataTabs', 'reprTabs'].forEach(id => {
     const wrap = document.getElementById(id);

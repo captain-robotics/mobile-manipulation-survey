@@ -44,8 +44,7 @@ const I18N = {
     pageTitle: 'Mobile Manipulation: A Survey from a Coordination Perspective',
     metaDesc: 'Explore whole-body coordination in mobile manipulation through Planning, Acting, and Controlling (PAC), training data, representations, benchmarks, real-world applications, and open challenges.',
     brandTitle: 'Mobile Manipulation Survey',
-    morphiHint: 'Click me',
-    greetMorphi: 'Click to change Morphi’s expression. Double-click or press Shift+Enter to greet Morphi.',
+    greetMorphi: 'Click to change Morphi’s expression.',
     morphiExpressions: ['Smiling', 'Winking', 'Starry-eyed', 'Surprised', 'Shy', 'Curious', 'Grumpy', 'Teary', 'Sleepy'],
     langSwitchAria: 'Language switch',
     themeToggleTitle: 'Toggle light / dark theme',
@@ -254,8 +253,7 @@ const I18N = {
     pageTitle: '移动操作：基于协调视角的综述',
     metaDesc: '从规划、动作生成与实时控制（PAC）功能框架出发，系统梳理移动操作中的全身协调机制、数据与表示、评测基准、产业应用及开放问题。',
     brandTitle: '移动操作综述',
-    morphiHint: '点我试试',
-    greetMorphi: '单击切换墨奇的表情，双击或按 Shift+Enter 和墨奇打招呼。',
+    greetMorphi: '点击切换墨奇的表情。',
     morphiExpressions: ['笑眯眯', '眨眼', '星星眼', '惊讶', '害羞', '好奇', '气鼓鼓', '泪汪汪', '打哈欠'],
     langSwitchAria: '语言切换',
     themeToggleTitle: '切换浅色 / 深色主题',
@@ -2302,34 +2300,9 @@ function renderPaperDetails(p) {
 }
 
 /* ---------- Morphi Avatar ---------- */
-function initMorphiHint(button) {
-  const hint = button.querySelector('.morphi-hint');
-  const firstDelay = 6000;
-  const visibleDuration = 3000;
-  const pauseDuration = 14000;
-  let timer = null;
-
-  function scheduleHint(delay) {
-    window.clearTimeout(timer);
-    hint.hidden = true;
-    if (document.hidden) return;
-
-    timer = window.setTimeout(() => {
-      if (document.hidden) return;
-      hint.hidden = false;
-      timer = window.setTimeout(() => scheduleHint(pauseDuration), visibleDuration);
-    }, delay);
-  }
-
-  button.addEventListener('click', () => {
-    if (!hint.hidden) scheduleHint(pauseDuration);
-  });
-  document.addEventListener('visibilitychange', () => scheduleHint(firstDelay));
-  scheduleHint(firstDelay);
-}
-
 function updateMorphiLabel() {
   const button = document.getElementById('greetMorphi');
+  if (!button) return;
   const dict = I18N[CURRENT_LANG];
   const expression = dict.morphiExpressions[Number(button.dataset.expression)];
   const instruction = dict.greetMorphi;
@@ -2659,109 +2632,19 @@ async function init() {
 document.addEventListener('DOMContentLoaded', () => {
   initCoverMatter();
   initDatasetCards();
-  const mascot = document.querySelector('.morphi-peek');
   const greetButton = document.getElementById('greetMorphi');
-  initMorphiHint(greetButton);
-  const otherControls = 'a, button, input, select, textarea, label, summary, [contenteditable], [data-lightbox], #door-demo, .timeline-figure, #boundary-squeeze, #generalist-specialist, .modal-backdrop, .drawer-backdrop';
-  const entrances = ['left', 'right', 'bottom'];
-  const lastPositions = new Map();
-  const clickWindow = 400;
-  let entranceIndex = 0;
   let faceIndex = 0;
-  let singleClickTimer = null;
-  let previousFace = null;
-  let lastTap = null;
-
   updateMorphiLabel();
 
-  function showFace(index) {
-    faceIndex = index;
-    greetButton.dataset.expression = index;
-    greetButton.style.setProperty('--morphi-face-x', `${(index % 3) * 50}%`);
-    greetButton.style.setProperty('--morphi-face-y', `${Math.floor(index / 3) * 50}%`);
-    updateMorphiLabel();
+  if (greetButton) {
+    greetButton.addEventListener('click', () => {
+      faceIndex = (faceIndex + 1) % I18N[CURRENT_LANG].morphiExpressions.length;
+      greetButton.dataset.expression = faceIndex;
+      greetButton.style.setProperty('--morphi-face-x', `${(faceIndex % 3) * 50}%`);
+      greetButton.style.setProperty('--morphi-face-y', `${Math.floor(faceIndex / 3) * 50}%`);
+      updateMorphiLabel();
+    });
   }
-
-  function nextFace() {
-    showFace((faceIndex + 1) % I18N[CURRENT_LANG].morphiExpressions.length);
-  }
-
-  function cancelSingleClick() {
-    window.clearTimeout(singleClickTimer);
-    singleClickTimer = null;
-  }
-
-  function finishSingleClick() {
-    cancelSingleClick();
-    nextFace();
-  }
-
-  function playGreeting() {
-    const entrance = entrances[entranceIndex];
-    entranceIndex = (entranceIndex + 1) % entrances.length;
-    const previousPosition = lastPositions.get(entrance);
-    // Leave at least a fifth of the edge between visits to the same side.
-    const position = previousPosition === undefined
-      ? Math.random()
-      : (previousPosition + 0.2 + Math.random() * 0.6) % 1;
-    lastPositions.set(entrance, position);
-    mascot.dataset.entrance = entrance;
-    mascot.style.setProperty('--peek-position', position);
-    mascot.hidden = false;
-    for (const animation of mascot.getAnimations({ subtree: true })) {
-      animation.currentTime = 0;
-      animation.play();
-    }
-  }
-
-  greetButton.addEventListener('keydown', event => {
-    if (event.key === 'Enter' && event.shiftKey) {
-      event.preventDefault();
-      if (!event.repeat) playGreeting();
-    }
-  });
-  document.addEventListener('click', event => {
-    const onMascot = greetButton.contains(event.target);
-    if (!(event.target instanceof Element) || (!onMascot && event.target.closest(otherControls))) {
-      lastTap = null;
-      return;
-    }
-
-    const touch = event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents;
-    if (onMascot && !touch && event.detail === 0) {
-      cancelSingleClick();
-      previousFace = null;
-      lastTap = null;
-      nextFace();
-      return;
-    }
-
-    // Native desktop click counts respect the user's double-click speed.
-    // Touch browsers may report both taps as single clicks.
-    const doubleTap = touch && lastTap && lastTap.onMascot === onMascot && event.timeStamp - lastTap.time < clickWindow
-      && Math.hypot(event.pageX - lastTap.x, event.pageY - lastTap.y) <= 24;
-    if (touch ? doubleTap : event.detail === 2) {
-      lastTap = null;
-      if (onMascot && previousFace !== null) {
-        cancelSingleClick();
-        // A slow double-click can arrive after the expression already changed.
-        if (previousFace !== faceIndex) showFace(previousFace);
-        previousFace = null;
-      }
-      playGreeting();
-      return;
-    }
-
-    lastTap = touch ? { time: event.timeStamp, x: event.pageX, y: event.pageY, onMascot } : null;
-    if (onMascot && (touch || event.detail === 1)) {
-      if (singleClickTimer !== null) finishSingleClick();
-      previousFace = faceIndex;
-      singleClickTimer = window.setTimeout(finishSingleClick, clickWindow);
-    }
-  }, { capture: true });
-  mascot.addEventListener('animationend', event => {
-    if (event.target === mascot && !event.pseudoElement) mascot.hidden = true;
-  });
 
   // Restore saved theme
   const savedTheme = localStorage.getItem('mm_survey_theme') || 'light';

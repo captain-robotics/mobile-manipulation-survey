@@ -7,7 +7,7 @@
 /* Site text subset of LXGW WenKai Screen v1.530, distributed under assets/fonts/OFL.txt. */
 @font-face {
   font-family: 'Survey WenKai';
-  src: local('LXGW WenKai Screen'), url('assets/fonts/wenkai-screen-zh.woff2?v=20261219-10') format('woff2');
+  src: local('LXGW WenKai Screen'), url('assets/fonts/wenkai-screen-zh.woff2?v=20261219-11') format('woff2');
   font-display: swap;
   unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
@@ -176,16 +176,16 @@ img {
   padding: 0 44px;
 }
 
-/* ---------- Minimal Masthead Header ---------- */
+/* ---------- Minimal Masthead Header (Dark Bar Matching Hero) ---------- */
 .masthead {
   position: sticky;
   top: 0;
   z-index: 100;
   height: var(--nav-h);
-  background: var(--header-bg);
-  backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
-  border-bottom: 1px solid var(--line);
+  background: rgba(4, 8, 22, 0.88);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border-bottom: 1px solid rgba(186, 210, 255, 0.12);
 }
 
 .masthead-inner {
@@ -200,7 +200,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--ink);
+  color: #f0f5fd;
   font-weight: 800;
   font-size: 15px;
   letter-spacing: -0.02em;
@@ -215,6 +215,7 @@ img {
   background: url("assets/morphi-expressions.webp") var(--morphi-face-x, 0%) var(--morphi-face-y, 0%) / 300% 300% no-repeat;
 }
 .brand a { color: inherit; }
+.brand a:hover { color: #ffffff; }
 #greetMorphi {
   position: relative;
   display: grid;
@@ -228,7 +229,7 @@ img {
   user-select: none;
 }
 #greetMorphi:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #8ccfff;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -237,57 +238,19 @@ img {
   #greetMorphi:hover .brand-icon { transform: translateY(-2px) scale(1.06); }
 }
 
-.morphi-hint {
-  --hint-border: color-mix(in srgb, var(--accent) 24%, var(--line));
-  position: absolute;
-  top: calc(100% + 5px);
-  left: 50%;
-  transform: translateX(-40%);
-  padding: 4px 8px;
-  border: 1px solid var(--hint-border);
-  border-radius: 8px;
-  color: var(--accent-ink);
-  background: var(--surface);
-  box-shadow: 0 3px 10px rgba(15, 23, 42, .1);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-.morphi-hint::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 40%;
-  width: 7px;
-  height: 7px;
-  border-top: 1px solid var(--hint-border);
-  border-left: 1px solid var(--hint-border);
-  background: var(--surface);
-  transform: translateX(-50%) rotate(45deg);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .morphi-hint:not([hidden]) { animation: morphi-hint-in .18s ease-out both; }
-}
-@keyframes morphi-hint-in {
-  from { opacity: 0; translate: 0 -3px; }
-  to { opacity: 1; }
-}
-
 .masthead-right {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-
-/* Sliding Language Switch (reference-inspired) */
+/* Sliding Language Switch on Dark Masthead */
 .lang-pill {
   position: relative;
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
-  background: var(--wash);
-  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(196, 217, 255, 0.18);
   border-radius: 999px;
   padding: 2px;
   width: 92px;
@@ -300,15 +263,18 @@ img {
   padding: 4px 0;
   font-size: 12px;
   font-weight: 600;
-  color: var(--muted);
+  color: rgba(196, 214, 244, 0.7);
   cursor: pointer;
   border-radius: 999px;
   transition: color 0.16s ease;
 }
+@media (hover: hover) {
+  .lang-pill button:hover { color: #eef4ff; }
+}
 .lang-pill button:focus { outline: none; }
-.lang-pill button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang-pill button:focus-visible { outline: 2px solid #8ccfff; outline-offset: 2px; }
 .lang-pill button.active {
-  color: var(--ink);
+  color: #ffffff;
 }
 .lang-pill .lang-thumb {
   position: absolute;
@@ -316,9 +282,9 @@ img {
   bottom: 2px;
   left: 2px;
   width: calc(50% - 2px);
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 999px;
-  box-shadow: 0 1px 3px rgba(23, 35, 60, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lang-pill[data-active="zh"] .lang-thumb {
@@ -329,102 +295,24 @@ img {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
+  border: 1px solid rgba(196, 217, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  color: #e6eefc;
   display: grid;
   place-items: center;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
-.icon-circle-btn:hover {
-  border-color: var(--line-strong);
-  background: var(--wash);
+.icon-circle-btn:focus-visible {
+  outline: 2px solid #8ccfff;
+  outline-offset: 2px;
 }
-
-/* Twelve poses share a wheelbase anchor, so the head leads the entrance. */
-.morphi-peek {
-  --peek-duration: 2.5s;
-  --peek-motion: morphi-lean-left;
-  --peek-position: .5;
-  --peek-width: clamp(60px, min(10vw, 28vh), 124px);
-  --peek-top-margin: calc(var(--nav-h) + 16px);
-  --peek-bottom-margin: max(16px, env(safe-area-inset-bottom, 0px));
-  --peek-height: calc(var(--peek-width) * 12 / 7);
-  --peek-vertical-range: calc(100% - var(--peek-top-margin) - var(--peek-height) - var(--peek-bottom-margin));
-  position: fixed;
-  z-index: 20;
-  top: calc(var(--peek-top-margin) + var(--peek-position) * max(0px, var(--peek-vertical-range)));
-  left: 0;
-  width: var(--peek-width);
-  aspect-ratio: 7 / 12;
-  pointer-events: none;
-  transform-origin: 50% 83%;
-}
-.morphi-peek[data-entrance="right"] {
-  --peek-motion: morphi-bounce-right;
-  right: 0;
-  left: auto;
-}
-.morphi-peek[data-entrance="bottom"] {
-  --peek-motion: morphi-pop-up;
-  --peek-left-margin: max(24px, env(safe-area-inset-left, 0px));
-  --peek-right-margin: max(24px, env(safe-area-inset-right, 0px));
-  --peek-horizontal-range: calc(100% - var(--peek-left-margin) - var(--peek-width) - var(--peek-right-margin));
-  top: auto;
-  bottom: 0;
-  left: calc(var(--peek-left-margin) + var(--peek-position) * max(0px, var(--peek-horizontal-range)));
-}
-.morphi-peek::before {
-  content: "";
-  display: block;
-  height: 100%;
-  background: url("assets/morphi-peek-kino.webp") 100% center / 1200% 100% no-repeat;
-}
-.morphi-peek[data-entrance="right"]::before { transform: scaleX(-1); }
-@media (prefers-reduced-motion: no-preference) {
-  .morphi-peek:not([hidden]) {
-    animation: var(--peek-motion) var(--peek-duration) cubic-bezier(.25, .65, .35, 1) both;
+@media (hover: hover) {
+  .icon-circle-btn:hover {
+    border-color: rgba(206, 226, 255, 0.48);
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
   }
-  .morphi-peek:not([hidden])::before {
-    animation: morphi-greeting var(--peek-duration) steps(11, end) both;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .morphi-peek:not([hidden]) { animation: morphi-still 2s step-end both; }
-}
-@keyframes morphi-still {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-@keyframes morphi-lean-left {
-  0%, 100% { transform: translateX(-115%) rotate(4deg); }
-  18% { transform: translateX(-33%) rotate(28deg); }
-  31%, 72% { transform: translateX(-40%) rotate(22deg); }
-  85% { transform: translateX(-62%) rotate(14deg); }
-}
-@keyframes morphi-bounce-right {
-  0%, 100% { transform: translate(115%, 8px) rotate(-4deg); }
-  14% { transform: translate(27%, -10px) rotate(-18deg); }
-  23% { transform: translate(38%, 3px) rotate(-13deg); }
-  32%, 72% { transform: translate(32%, 0) rotate(-16deg); }
-  86% { transform: translate(58%, 2px) rotate(-10deg); }
-}
-@keyframes morphi-pop-up {
-  0%, 100% { transform: translateY(110%); }
-  14% { transform: translateY(8%) rotate(-7deg); }
-  25% { transform: translateY(32%) rotate(3deg); }
-  34%, 72% { transform: translateY(24%) rotate(0); }
-  84% { transform: translateY(48%); }
-}
-@keyframes morphi-greeting {
-  0%, 16% { background-position-x: 0%; }
-  42%, 66% { background-position-x: 100%; }
-  86%, 100% { background-position-x: 0%; }
-}
-
-@media (max-width: 720px) {
-  .morphi-peek { --peek-width: clamp(44px, 14vw, 68px); }
 }
 
 /* Full-width cover with interactive 3D digital-matter particle field */

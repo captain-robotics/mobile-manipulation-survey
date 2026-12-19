@@ -13,9 +13,10 @@ fi
 
 base=$(git -C "$public_root" log -1 --grep='^Survey-source: ' \
   --format='%(trailers:key=Survey-source,valueonly)' -- "$site_dir")
-# First run starts from the source revision already published manually.
-base=${base:-311554bd19b24892bf650dc0ea2c96f94f14e901}
-if [[ ! "$base" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "$base" HEAD; then
+if [[ -z "$base" ]]; then
+  # The first release in a new Pages repository needs the complete site.
+  base=$(git hash-object -t tree --stdin </dev/null)
+elif [[ ! "$base" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "$base" HEAD; then
   echo 'The previously published revision is not an ancestor of this source checkout.' >&2
   exit 1
 fi

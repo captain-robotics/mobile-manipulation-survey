@@ -793,15 +793,15 @@
       "h": 24.8
     },
     {
-      "label": "GR00T 2 Lightning",
+      "label": "GR00T 2 Turbo",
       "paperId": "ch3v2ref171",
       "branch": "acting",
       "layers": [
         "Acting"
       ],
-      "x": 1140.4,
+      "x": 1158.0,
       "y": 412.9,
-      "w": 122.3,
+      "w": 104.6,
       "h": 24.8
     },
     {
@@ -1684,6 +1684,20 @@
       "y": 756.4,
       "w": 105.0,
       "h": 24.8
+    },
+    {
+      "label": "SuperSONIC",
+      "paperId": "tl_nvlabs_supersonic",
+      "branch": "all-three",
+      "layers": [
+        "Planning",
+        "Acting",
+        "Controlling"
+      ],
+      "x": 1313.3,
+      "y": 581.7,
+      "w": 119.3,
+      "h": 24.8
     }
   ],
   "urlOverrides": {
@@ -1708,7 +1722,6 @@
     "wu2025moto": "https://arxiv.org/abs/2509.01658",
     "zhang2025falcon": "https://arxiv.org/abs/2505.06776",
     "ch3ref09": "https://arxiv.org/abs/2609.15976",
-    "hiphysrsi2026": "https://behavior1k-champion.com/",
     "cui2026pilot": "https://arxiv.org/abs/2601.17440",
     "cao2026hiwet": "https://arxiv.org/abs/2602.06341",
     "ch3ref15": "https://arxiv.org/abs/2410.11402"
@@ -2560,6 +2573,53 @@
         "Fig. 2 (PAC Timeline)"
       ],
       "bibtex": "@article{tl_amazon2026far1,\n  title={FAR-1: A Robotics-Native Omni-Model},\n  author={Amazon Frontier AI & Robotics (FAR)},\n  journal={arXiv},\n  year={2026},\n  url={https://arxiv.org/abs/2612.06623}\n}"
+    },
+    "hiphysrsi2026": {
+      "id": "hiphysrsi2026",
+      "short": "HiPhys-RSI",
+      "title": "Scaling by structure: What forms can scaling take in embodied AI?",
+      "authors": "Huawei Noah's Ark Lab EAI Team",
+      "year": 2026,
+      "venue": "Tech Report",
+      "venueType": "preprint",
+      "url": "https://behavior1k-champion.com/assets/HiPhys-RSI_tech_report.pdf",
+      "layers": [
+        "Planning"
+      ],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "subsections": [],
+      "embodiments": [
+        "General / Multi"
+      ],
+      "methods": [],
+      "painPoints": [],
+      "paradigmZh": "",
+      "summaryEn": "",
+      "summaryZh": "",
+      "bibtex": "@techreport{hiphysrsi2026,\n  title={{Scaling by structure: What forms can scaling take in embodied AI?}},\n  author={{Huawei Noah's Ark Lab EAI Team}},\n  type={{BEHAVIOR} Challenge Technical Report},\n  institution={{Huawei Noah's Ark Lab}},\n  year={2026}\n}"
+    },
+    "tl_nvlabs_supersonic": {
+      "id": "tl_nvlabs_supersonic",
+      "short": "SuperSONIC",
+      "title": "SuperSONIC",
+      "authors": "NVIDIA Research",
+      "year": 2026,
+      "venue": "Project page",
+      "url": "https://nvlabs.github.io/SuperSONIC/",
+      "layers": [
+        "Planning",
+        "Acting",
+        "Controlling"
+      ],
+      "embodiments": [
+        "Bipedal / Humanoid"
+      ],
+      "sections": [
+        "Fig. 2 (PAC Timeline)"
+      ],
+      "bibtex": "@misc{tl_nvlabs_supersonic,\n  title={{SuperSONIC}},\n  howpublished={NVIDIA Research project page},\n  url={https://nvlabs.github.io/SuperSONIC/}\n}"
     }
   }
 }

@@ -39,24 +39,6 @@
     {
       "source": "Human Videos",
       "group": "",
-      "name": "H2O",
-      "citeId": "new25arxiv210411181",
-      "year": "2021",
-      "fields": {
-        "view": "Ego+exo",
-        "cameras": "H1+S4",
-        "depth": "✓",
-        "gaze": "✗",
-        "annotation": "Sem., Geo.",
-        "hand": "✓",
-        "videos": "—",
-        "clips": "933ᵃ",
-        "hours": "1.1ᵇ"
-      }
-    },
-    {
-      "source": "Human Videos",
-      "group": "",
       "name": "IKEA ASM",
       "citeId": "tblikeaasm2021",
       "year": "2021",
@@ -230,7 +212,7 @@
         "annotation": "Sem., Geo.",
         "hand": "✗",
         "videos": "378",
-        "clips": "95.2K",
+        "clips": "95.2K acts.",
         "hours": "51.6"
       }
     },
@@ -242,7 +224,7 @@
       "year": "2023",
       "fields": {
         "view": "Exo",
-        "cameras": "7S6",
+        "cameras": "S76",
         "depth": "✗",
         "gaze": "✗",
         "annotation": "Geo.",
@@ -368,7 +350,7 @@
       "year": "2025",
       "fields": {
         "view": "Ego",
-        "cameras": "H",
+        "cameras": "S",
         "depth": "✗",
         "gaze": "✗",
         "annotation": "Sem.",
@@ -428,7 +410,7 @@
         "annotation": "Sem., Geo.",
         "hand": "✓",
         "videos": "—",
-        "clips": "65,866ᵈ",
+        "clips": "65,866 ep.",
         "hours": "1,680"
       }
     },
@@ -627,7 +609,7 @@
         "hand": "✗",
         "videos": "686,914",
         "clips": "5,117,314",
-        "hours": "39,400.16ᶜ"
+        "hours": "39,400.16"
       }
     },
     {
@@ -639,7 +621,6 @@
       "fields": {
         "hands": "S",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "IMU",
         "body": "✗",
         "contact": "—",
@@ -656,7 +637,6 @@
       "fields": {
         "hands": "S",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "Trk.",
         "body": "✗",
         "contact": "—",
@@ -673,7 +653,6 @@
       "fields": {
         "hands": "S",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "—",
         "body": "✗",
         "contact": "—",
@@ -690,7 +669,6 @@
       "fields": {
         "hands": "S/B",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "IMU",
         "body": "✗",
         "contact": "—",
@@ -707,7 +685,6 @@
       "fields": {
         "hands": "S/B",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "Trk.",
         "body": "✗",
         "contact": "—",
@@ -724,7 +701,6 @@
       "fields": {
         "hands": "S",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "MoCap",
         "body": "✗",
         "contact": "Tac.",
@@ -741,7 +717,6 @@
       "fields": {
         "hands": "S",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "—",
         "body": "✗",
         "contact": "Tac.",
@@ -758,7 +733,6 @@
       "fields": {
         "hands": "S",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "—",
         "body": "✗",
         "contact": "Tac.",
@@ -775,7 +749,6 @@
       "fields": {
         "hands": "B",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "IMU",
         "body": "✗",
         "contact": "—",
@@ -792,7 +765,6 @@
       "fields": {
         "hands": "B",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "IMU",
         "body": "✗",
         "contact": "Tac.",
@@ -809,7 +781,6 @@
       "fields": {
         "hands": "B",
         "cameras": "W+X",
-        "depth": "✗",
         "sensors": "Trk.",
         "body": "✗",
         "contact": "—",
@@ -826,7 +797,6 @@
       "fields": {
         "hands": "B",
         "cameras": "E+W",
-        "depth": "✗",
         "sensors": "IMU",
         "body": "✗",
         "contact": "—",
@@ -843,7 +813,6 @@
       "fields": {
         "hands": "B",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "Trk.",
         "body": "✓",
         "contact": "—",
@@ -860,7 +829,6 @@
       "fields": {
         "hands": "B",
         "cameras": "E+W",
-        "depth": "✓",
         "sensors": "Trk.",
         "body": "✗",
         "contact": "—",
@@ -877,7 +845,6 @@
       "fields": {
         "hands": "S",
         "cameras": "W+X",
-        "depth": "✗",
         "sensors": "Trk.",
         "body": "✗",
         "contact": "Tac.",
@@ -894,8 +861,7 @@
       "fields": {
         "hands": "B",
         "cameras": "E+W",
-        "depth": "✗",
-        "sensors": "—",
+        "sensors": "Trk.",
         "body": "✗",
         "contact": "Tac.",
         "sequences": "75K+",
@@ -911,7 +877,6 @@
       "fields": {
         "hands": "S",
         "cameras": "E+W",
-        "depth": "✓",
         "sensors": "—",
         "body": "✗",
         "contact": "F/T",
@@ -928,7 +893,6 @@
       "fields": {
         "hands": "B",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "LiDAR, IMU",
         "body": "✗",
         "contact": "—",
@@ -945,9 +909,8 @@
       "fields": {
         "hands": "S",
         "cameras": "E",
-        "depth": "✓",
         "sensors": "Trk.",
-        "body": "✓",
+        "body": "✗",
         "contact": "—",
         "sequences": "1,175",
         "hours": "—"
@@ -962,7 +925,6 @@
       "fields": {
         "hands": "S/B",
         "cameras": "X",
-        "depth": "✓",
         "sensors": "MoCap",
         "body": "✗",
         "contact": "—",
@@ -979,7 +941,6 @@
       "fields": {
         "hands": "B",
         "cameras": "E+X",
-        "depth": "✗",
         "sensors": "MoCap",
         "body": "✓",
         "contact": "—",
@@ -996,7 +957,6 @@
       "fields": {
         "hands": "—",
         "cameras": "E",
-        "depth": "✓",
         "sensors": "IMU, Eye",
         "body": "✗",
         "contact": "—",
@@ -1013,7 +973,6 @@
       "fields": {
         "hands": "B",
         "cameras": "C",
-        "depth": "✓",
         "sensors": "Glv., Trk.",
         "body": "✓",
         "contact": "—",
@@ -1030,7 +989,6 @@
       "fields": {
         "hands": "B",
         "cameras": "E+X",
-        "depth": "✗",
         "sensors": "MoCap",
         "body": "✓",
         "contact": "—",
@@ -1047,11 +1005,26 @@
       "fields": {
         "hands": "B",
         "cameras": "E+X",
-        "depth": "✓",
         "sensors": "MoCap",
-        "body": "✓",
+        "body": "✗",
         "contact": "—",
         "sequences": "2,317 seq.",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "HOT3D",
+      "citeId": "new25arxiv241119167",
+      "year": "2024",
+      "fields": {
+        "hands": "—",
+        "cameras": "E",
+        "sensors": "MoCap, IMU, Eye",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "425 rec.",
         "hours": "—"
       }
     },
@@ -1064,7 +1037,6 @@
       "fields": {
         "hands": "S",
         "cameras": "W",
-        "depth": "✗",
         "sensors": "Exo.",
         "body": "✗",
         "contact": "F.",
@@ -1081,9 +1053,8 @@
       "fields": {
         "hands": "S/B",
         "cameras": "P",
-        "depth": "✗",
         "sensors": "Glv., Trk.",
-        "body": "✓",
+        "body": "✗",
         "contact": "—",
         "sequences": "9,290",
         "hours": "—"
@@ -1098,29 +1069,11 @@
       "fields": {
         "hands": "B",
         "cameras": "E",
-        "depth": "✗",
         "sensors": "Trk.",
-        "body": "✗",
+        "body": "✓",
         "contact": "—",
         "sequences": "338,000",
         "hours": "829"
-      }
-    },
-    {
-      "source": "Sensorized Demonstrations",
-      "group": "Hand tracking",
-      "name": "HOT3D",
-      "citeId": "new25arxiv241119167",
-      "year": "2025",
-      "fields": {
-        "hands": "—",
-        "cameras": "E",
-        "depth": "✗",
-        "sensors": "IMU, Eye",
-        "body": "✓",
-        "contact": "—",
-        "sequences": "425 rec.",
-        "hours": "—"
       }
     },
     {
@@ -1132,12 +1085,27 @@
       "fields": {
         "hands": "B",
         "cameras": "E+X",
-        "depth": "✓",
         "sensors": "MoCap, IMU, EMG",
-        "body": "✓",
+        "body": "✗",
         "contact": "—",
         "sequences": "81 sess.",
         "hours": "25.92"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "HumanCOIN",
+      "citeId": "tblhumancoin2026",
+      "year": "2026",
+      "fields": {
+        "hands": "—",
+        "cameras": "H",
+        "sensors": "Trk., Glv., EMG, EEG, Eye",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "—",
+        "hours": "12,500"
       }
     },
     {
@@ -1149,7 +1117,6 @@
       "fields": {
         "hands": "S/B",
         "cameras": "—",
-        "depth": "✗",
         "sensors": "MoCap",
         "body": "✓",
         "contact": "—",
@@ -1166,7 +1133,6 @@
       "fields": {
         "hands": "—",
         "cameras": "X",
-        "depth": "✓",
         "sensors": "MoCap",
         "body": "✓",
         "contact": "—",
@@ -1183,7 +1149,6 @@
       "fields": {
         "hands": "S/B",
         "cameras": "—",
-        "depth": "✗",
         "sensors": "MoCap",
         "body": "✓",
         "contact": "—",
@@ -1200,7 +1165,6 @@
       "fields": {
         "hands": "S/B",
         "cameras": "X",
-        "depth": "✗",
         "sensors": "MoCap",
         "body": "✓",
         "contact": "—",
@@ -1217,7 +1181,6 @@
       "fields": {
         "hands": "—",
         "cameras": "X",
-        "depth": "✗",
         "sensors": "MoCap",
         "body": "✓",
         "contact": "—",
@@ -1234,7 +1197,6 @@
       "fields": {
         "hands": "—",
         "cameras": "E+X",
-        "depth": "✓",
         "sensors": "MoCap",
         "body": "✓",
         "contact": "—",
@@ -1251,7 +1213,6 @@
       "fields": {
         "hands": "S/B",
         "cameras": "—",
-        "depth": "✗",
         "sensors": "IMU, Glv.",
         "body": "✓",
         "contact": "—",
@@ -1268,29 +1229,11 @@
       "fields": {
         "hands": "S/B",
         "cameras": "X",
-        "depth": "✗",
         "sensors": "IMU, Glv.",
         "body": "✓",
         "contact": "—",
         "sequences": "207",
         "hours": "8.1"
-      }
-    },
-    {
-      "source": "Sensorized Demonstrations",
-      "group": "Whole-body tracking",
-      "name": "ACE-Data-0",
-      "citeId": "new25arxiv260728625",
-      "year": "2026",
-      "fields": {
-        "hands": "B",
-        "cameras": "E+X",
-        "depth": "✗",
-        "sensors": "MoCap, IMU",
-        "body": "✓",
-        "contact": "Pr.",
-        "sequences": "75K+‡",
-        "hours": "150+‡"
       }
     },
     {
@@ -1302,9 +1245,8 @@
       "fields": {
         "hands": "B",
         "cameras": "E",
-        "depth": "✗",
         "sensors": "Trk.",
-        "body": "✗",
+        "body": "✓",
         "contact": "—",
         "sequences": "17.02M",
         "hours": "≈50,000"
@@ -1319,7 +1261,6 @@
       "fields": {
         "hands": "—",
         "cameras": "—",
-        "depth": "✗",
         "sensors": "MoCap",
         "body": "✓",
         "contact": "—",
@@ -1336,7 +1277,6 @@
       "fields": {
         "hands": "B",
         "cameras": "E",
-        "depth": "✗",
         "sensors": "Trk., Glv.",
         "body": "✓",
         "contact": "Tac.",
@@ -1353,7 +1293,6 @@
       "fields": {
         "hands": "—",
         "cameras": "E+X",
-        "depth": "✗",
         "sensors": "MoCap, IMU",
         "body": "✓",
         "contact": "—",
@@ -1370,7 +1309,6 @@
       "fields": {
         "hands": "S/B",
         "cameras": "—",
-        "depth": "✗",
         "sensors": "MoCap",
         "body": "✓",
         "contact": "—",
@@ -1387,7 +1325,6 @@
       "fields": {
         "hands": "—",
         "cameras": "E+W+X",
-        "depth": "✗",
         "sensors": "IMU, Eye",
         "body": "✓",
         "contact": "—",
@@ -1404,7 +1341,6 @@
       "fields": {
         "hands": "S/B",
         "cameras": "E",
-        "depth": "✗",
         "sensors": "MoCap, IMU, EMG, Eye",
         "body": "✓",
         "contact": "Pr.",
@@ -1415,35 +1351,17 @@
     {
       "source": "Sensorized Demonstrations",
       "group": "Whole-body tracking",
-      "name": "RoboMC",
+      "name": "RoboMoCap",
       "citeId": "new25arxiv261110994",
       "year": "2026",
       "fields": {
         "hands": "S/B",
         "cameras": "E+W+X",
-        "depth": "✗",
         "sensors": "MoCap, IMU",
         "body": "✓",
         "contact": "—",
         "sequences": "—",
         "hours": "200+"
-      }
-    },
-    {
-      "source": "Sensorized Demonstrations",
-      "group": "Whole-body tracking",
-      "name": "HumanCOIN",
-      "citeId": "tblhumancoin2026",
-      "year": "2026",
-      "fields": {
-        "hands": "—",
-        "cameras": "H",
-        "depth": "✗",
-        "sensors": "Trk., Glv., EMG, EEG",
-        "body": "✓",
-        "contact": "—",
-        "sequences": "—",
-        "hours": "12,500"
       }
     },
     {
@@ -1455,8 +1373,8 @@
       "fields": {
         "arms": "S",
         "cameras": "onboard",
-        "depth": "—",
-        "action": "EEF+Base",
+        "depth": "✗",
+        "motion": "EEF+Base",
         "episodes": "130K+",
         "hours": "—"
       }
@@ -1469,9 +1387,9 @@
       "year": "2024",
       "fields": {
         "arms": "B",
-        "cameras": "Exo+W",
-        "depth": "—",
-        "action": "Joint+Base",
+        "cameras": "onboard top + 2 wrist",
+        "depth": "✗",
+        "motion": "Joint+Base",
         "episodes": "290†",
         "hours": "—"
       }
@@ -1486,7 +1404,7 @@
         "arms": "B",
         "cameras": "Exo+W",
         "depth": "✓",
-        "action": "Joint+Base",
+        "motion": "Joint+Base",
         "episodes": "500†",
         "hours": "—"
       }
@@ -1501,7 +1419,7 @@
         "arms": "B",
         "cameras": "F+W+R",
         "depth": "✓",
-        "action": "Joint+EEF+Base",
+        "motion": "Joint+EEF+Base",
         "episodes": "1,003,672",
         "hours": "2,976.4"
       }
@@ -1510,13 +1428,13 @@
       "source": "Robot Teleoperation",
       "group": "Wheeled mobile manipulators",
       "name": "BEHAVIOR Robot Suite",
-      "citeId": "tblbrs2025",
+      "citeId": "ch3ref13",
       "year": "2025",
       "fields": {
         "arms": "B",
         "cameras": "H+W",
         "depth": "✓",
-        "action": "Joint+Base",
+        "motion": "Joint+Base",
         "episodes": "561†",
         "hours": "—"
       }
@@ -1530,8 +1448,8 @@
       "fields": {
         "arms": "B",
         "cameras": "H+W",
-        "depth": "—",
-        "action": "Joint+Base",
+        "depth": "✗",
+        "motion": "Joint+EEF+Base",
         "episodes": "100K",
         "hours": "500"
       }
@@ -1546,7 +1464,7 @@
         "arms": "B",
         "cameras": "H+W",
         "depth": "✓",
-        "action": "Joint",
+        "motion": "Joint+EEF+Base",
         "episodes": "310K+",
         "hours": "1,000+"
       }
@@ -1560,8 +1478,8 @@
       "fields": {
         "arms": "B",
         "cameras": "F+W",
-        "depth": "—",
-        "action": "Joint+EEF+Base",
+        "depth": "✗",
+        "motion": "Joint+EEF+Base",
         "episodes": "10,812",
         "hours": "≈188"
       }
@@ -1576,7 +1494,7 @@
         "arms": "B",
         "cameras": "H+W",
         "depth": "✓",
-        "action": "Joint+EEF+Base",
+        "motion": "Joint+EEF+Base",
         "episodes": "2,800",
         "hours": "—"
       }
@@ -1590,9 +1508,9 @@
       "fields": {
         "arms": "S",
         "cameras": "H+hand",
-        "depth": "—",
-        "action": "Joint+Base",
-        "episodes": "1,184,259",
+        "depth": "✗",
+        "motion": "Joint+EEF+Base",
+        "episodes": "1,184,259 PA eps.",
         "hours": "5,025.1"
       }
     },
@@ -1605,8 +1523,8 @@
       "fields": {
         "arms": "B",
         "cameras": "H+W+pano.",
-        "depth": "—",
-        "action": "Joint+Base",
+        "depth": "✗",
+        "motion": "Joint+Base",
         "episodes": "800",
         "hours": "≈5.5"
       }
@@ -1620,8 +1538,8 @@
       "fields": {
         "arms": "B",
         "cameras": "H+W",
-        "depth": "—",
-        "action": "Joint+Base",
+        "depth": "✗",
+        "motion": "Joint+EEF+Base",
         "episodes": "—",
         "hours": "1,500"
       }
@@ -1635,8 +1553,8 @@
       "fields": {
         "arms": "B",
         "cameras": "H+W",
-        "depth": "—",
-        "action": "Joint+Base",
+        "depth": "✓",
+        "motion": "Joint+EEF+Base",
         "episodes": "11,430",
         "hours": "—"
       }
@@ -1651,7 +1569,7 @@
         "arms": "B",
         "cameras": "H+W",
         "depth": "✗",
-        "action": "—",
+        "motion": "Joint+EEF+Base",
         "episodes": "2,443",
         "hours": "31.33"
       }
@@ -1666,7 +1584,7 @@
         "arms": "B",
         "cameras": "H",
         "depth": "✓",
-        "action": "—",
+        "motion": "Joint+EEF+Root",
         "episodes": "10.3K",
         "hours": "—"
       }
@@ -1680,8 +1598,8 @@
       "fields": {
         "arms": "B",
         "cameras": "H",
-        "depth": "—",
-        "action": "Joint+Root",
+        "depth": "✗",
+        "motion": "Joint+Root",
         "episodes": "257†",
         "hours": "—"
       }
@@ -1693,12 +1611,12 @@
       "citeId": "tblunifolmwbt2026",
       "year": "2026",
       "fields": {
-        "arms": "—",
+        "arms": "B",
         "cameras": "H+W",
-        "depth": "—",
-        "action": "—",
-        "episodes": "12,641†",
-        "hours": "—"
+        "depth": "✗",
+        "motion": "Joint+Root",
+        "episodes": "25,760",
+        "hours": "300+"
       }
     },
     {
@@ -1710,8 +1628,8 @@
       "fields": {
         "arms": "B",
         "cameras": "H+W",
-        "depth": "—",
-        "action": "Joint+Root",
+        "depth": "✗",
+        "motion": "Joint+Root",
         "episodes": "1,083†",
         "hours": "—"
       }
@@ -1725,8 +1643,8 @@
       "fields": {
         "arms": "B",
         "cameras": "H+W",
-        "depth": "—",
-        "action": "—",
+        "depth": "✗",
+        "motion": "Joint+EEF+Root",
         "episodes": "23K+",
         "hours": "500+"
       }
@@ -1740,8 +1658,8 @@
       "fields": {
         "arms": "B",
         "cameras": "—",
-        "depth": "—",
-        "action": "—",
+        "depth": "✗",
+        "motion": "Joint+Root",
         "episodes": "14,407†",
         "hours": "25.37†"
       }
@@ -2395,17 +2313,25 @@
   "benchmarks": [
     {
       "embodiment": "Wheeled",
-      "name": "TDW Transport Challenge",
+      "name": "TDW Transport",
       "citeId": "sec6gan2021tdw",
       "year": "2021",
       "setting": "S",
       "tasks": "1",
       "scenes": "15",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2415,11 +2341,19 @@
       "setting": "S",
       "tasks": "1",
       "scenes": "30",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "full",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "full",
+        "distance": "none",
+        "cost": "none",
+        "collision": "full",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2429,11 +2363,19 @@
       "setting": "S",
       "tasks": "3",
       "scenes": "105",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "full",
+        "distance": "none",
+        "cost": "none",
+        "collision": "full",
+        "stability": "none",
+        "position": "none",
+        "decision": "full",
+        "generalization": "full",
+        "robustness": "full"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2443,11 +2385,19 @@
       "setting": "S+R",
       "tasks": "1,000",
       "scenes": "50",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "full",
+        "distance": "full",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2457,11 +2407,19 @@
       "setting": "S+R",
       "tasks": "1",
       "scenes": "61",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "full",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2471,11 +2429,19 @@
       "setting": "S",
       "tasks": "2ᶠ",
       "scenes": "119",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "full",
-      "accuracy": "full",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "full",
+        "collision": "full",
+        "stability": "none",
+        "position": "full",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2485,11 +2451,19 @@
       "setting": "S",
       "tasks": "3",
       "scenes": "84",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "full",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "full",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "full"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2499,11 +2473,19 @@
       "setting": "S",
       "tasks": "1",
       "scenes": "569",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "full",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2513,11 +2495,19 @@
       "setting": "S",
       "tasks": "—",
       "scenes": "1",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "none",
-      "accuracy": "full",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "full",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "full",
+        "decision": "full",
+        "generalization": "none",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2527,11 +2517,19 @@
       "setting": "S+R",
       "tasks": "—",
       "scenes": "—",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "full"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2541,11 +2539,19 @@
       "setting": "S",
       "tasks": ">100",
       "scenes": "100",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2555,11 +2561,19 @@
       "setting": "S+R",
       "tasks": "365",
       "scenes": "2,511",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "full"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2569,11 +2583,19 @@
       "setting": "R",
       "tasks": "20",
       "scenes": "—",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "none",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2583,11 +2605,19 @@
       "setting": "S",
       "tasks": "26",
       "scenes": "26",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "full"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2597,11 +2627,19 @@
       "setting": "S",
       "tasks": "90",
       "scenes": "—",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "none",
-      "accuracy": "full",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "full",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "full",
+        "decision": "full",
+        "generalization": "none",
+        "robustness": "full"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2611,11 +2649,19 @@
       "setting": "S+R",
       "tasks": "116",
       "scenes": "50",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "none",
-      "accuracy": "full",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "full",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "full",
+        "generalization": "none",
+        "robustness": "full"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2625,11 +2671,19 @@
       "setting": "S+R",
       "tasks": "9",
       "scenes": "—",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "full",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "full",
+        "generalization": "none",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2639,11 +2693,19 @@
       "setting": "S+R",
       "tasks": "—",
       "scenes": "—",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "full",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "none",
+        "robustness": "full"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2653,11 +2715,19 @@
       "setting": "S",
       "tasks": "6",
       "scenes": "1",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "none",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Wheeled",
@@ -2667,11 +2737,19 @@
       "setting": "S+R",
       "tasks": "—",
       "scenes": "29",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "full",
-      "accuracy": "full",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "full",
+        "distance": "full",
+        "cost": "full",
+        "collision": "full",
+        "stability": "none",
+        "position": "full",
+        "decision": "none",
+        "generalization": "none",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2681,11 +2759,19 @@
       "setting": "S",
       "tasks": "27",
       "scenes": "—",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "none",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2695,11 +2781,19 @@
       "setting": "S+R",
       "tasks": "16",
       "scenes": "50",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2709,11 +2803,19 @@
       "setting": "S",
       "tasks": "7",
       "scenes": "—",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "full",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "full",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2723,11 +2825,19 @@
       "setting": "S+R",
       "tasks": "18",
       "scenes": "—",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "full",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "full",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2737,11 +2847,19 @@
       "setting": "S",
       "tasks": "20",
       "scenes": "4ᶠ",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "full",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "full",
+        "position": "none",
+        "decision": "none",
+        "generalization": "none",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2751,11 +2869,19 @@
       "setting": "S+R",
       "tasks": "12",
       "scenes": "—",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "full",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "full",
+        "generalization": "none",
+        "robustness": "full"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2765,11 +2891,19 @@
       "setting": "S+R",
       "tasks": "234",
       "scenes": "13",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "full",
-      "accuracy": "full",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "full",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "full",
+        "position": "full",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "full"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2779,11 +2913,19 @@
       "setting": "S+R",
       "tasks": "3",
       "scenes": "3",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2793,11 +2935,19 @@
       "setting": "S+R",
       "tasks": "100",
       "scenes": "90",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "full"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2807,11 +2957,19 @@
       "setting": "S+R",
       "tasks": "121",
       "scenes": "384",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "full",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "full",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2821,11 +2979,19 @@
       "setting": "S+R",
       "tasks": "48",
       "scenes": "6",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "full",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "none",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Bipedal",
@@ -2835,11 +3001,19 @@
       "setting": "S+R",
       "tasks": "100",
       "scenes": "50",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Quadrupedal",
@@ -2849,11 +3023,19 @@
       "setting": "S",
       "tasks": "2",
       "scenes": "59",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "full",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "full",
+        "distance": "none",
+        "cost": "none",
+        "collision": "full",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Quadrupedal",
@@ -2863,11 +3045,19 @@
       "setting": "S",
       "tasks": "4ᶠ",
       "scenes": "60",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "full",
+        "distance": "none",
+        "cost": "full",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Quadrupedal",
@@ -2877,11 +3067,19 @@
       "setting": "S+R",
       "tasks": "12",
       "scenes": "10",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "full",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "full",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Quadrupedal",
@@ -2891,11 +3089,19 @@
       "setting": "S+R",
       "tasks": "10",
       "scenes": "—",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "full",
+        "distance": "none",
+        "cost": "full",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Mixed",
@@ -2905,11 +3111,19 @@
       "setting": "S",
       "tasks": "3ᶠ",
       "scenes": "100",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "full",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "full",
+        "cost": "none",
+        "collision": "none",
+        "stability": "full",
+        "position": "none",
+        "decision": "none",
+        "generalization": "none",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Mixed",
@@ -2919,11 +3133,19 @@
       "setting": "S+R",
       "tasks": "1ᶠ",
       "scenes": "8",
-      "completion": "full",
-      "efficiency": "none",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "full"
+      "metrics": {
+        "success": "full",
+        "progress": "full",
+        "time": "none",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     },
     {
       "embodiment": "Mixed",
@@ -2933,11 +3155,19 @@
       "setting": "S+R",
       "tasks": "8",
       "scenes": "—",
-      "completion": "full",
-      "efficiency": "full",
-      "safety": "none",
-      "accuracy": "none",
-      "robustness": "none"
+      "metrics": {
+        "success": "full",
+        "progress": "none",
+        "time": "full",
+        "distance": "none",
+        "cost": "none",
+        "collision": "none",
+        "stability": "none",
+        "position": "none",
+        "decision": "none",
+        "generalization": "full",
+        "robustness": "none"
+      }
     }
   ],
   "industry": [
@@ -3001,7 +3231,7 @@
       "system": "Redwood",
       "citeId": "onex2025redwood",
       "embodiment": "Bipedal humanoid",
-      "task": "Object retrieval with repositioning and bracing",
+      "task": "Repositioning and braced retrieval",
       "evidence": "Demo"
     },
     {
@@ -3015,43 +3245,52 @@
     },
     {
       "sector": "Everyday Services",
-      "application": "Retail and convenience stores",
+      "application": "Retail & convenience",
       "system": "Galaxea G0.5",
       "citeId": "galaxeaG05fulfillment",
       "embodiment": "Mobile dual-arm",
-      "task": "Shelf picking, bagging, and delivery",
+      "task": "Shelf picking, bagging, and order handoff",
       "evidence": "Demo"
     },
     {
       "sector": "Everyday Services",
-      "application": "Retail and convenience stores",
-      "system": "Sanctuary AI system",
-      "citeId": "sanctuary2023marks",
-      "embodiment": "Wheeled humanoid",
-      "task": "Merchandise handling and packing",
-      "evidence": "Trial"
+      "application": "Retail & convenience",
+      "system": "Galbot G1",
+      "citeId": "galbotG1",
+      "embodiment": "Wheeled dual-arm",
+      "task": "Order picking, packing, and dispatch",
+      "evidence": "Deployed"
     },
     {
       "sector": "Everyday Services",
-      "application": "Retail and convenience stores",
+      "application": "Retail & convenience",
+      "system": "Sanctuary AI",
+      "citeId": "sanctuary2023marks",
+      "embodiment": "Wheeled humanoid",
+      "task": "Merchandise handling and packing",
+      "evidence": "Field trial"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Retail & convenience",
       "system": "Genie G2",
       "citeId": "agibot2026genieg2store",
       "embodiment": "Wheeled dual-arm",
       "task": "Replenishment and store operations",
-      "evidence": "Trial"
+      "evidence": "Field trial"
     },
     {
       "sector": "Everyday Services",
-      "application": "Food and beverage",
+      "application": "Food & beverage",
       "system": "Genie G2",
       "citeId": "agibot2026genieg2store",
       "embodiment": "Wheeled dual-arm",
-      "task": "Coffee preparation",
-      "evidence": "Trial"
+      "task": "Coffee preparation and hot food service",
+      "evidence": "Field trial"
     },
     {
       "sector": "Professional Operations",
-      "application": "Warehousing and logistics",
+      "application": "Logistics",
       "system": "Stretch",
       "citeId": "stretch2025dhl",
       "embodiment": "Wheeled single-arm",
@@ -3060,16 +3299,16 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Warehousing and logistics",
+      "application": "Logistics",
       "system": "Pickle Robot",
       "citeId": "pickle2026technology",
       "embodiment": "Mobile manipulator",
       "task": "Box unloading from trailers and containers",
-      "evidence": "Demo"
+      "evidence": "Deployed"
     },
     {
       "sector": "Professional Operations",
-      "application": "Warehousing and logistics",
+      "application": "Logistics",
       "system": "Autopicker",
       "citeId": "brightpickAutopicker",
       "embodiment": "Wheeled manipulator",
@@ -3078,7 +3317,7 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Warehousing and logistics",
+      "application": "Logistics",
       "system": "Digit",
       "citeId": "agilityDigitNextSteps",
       "embodiment": "Bipedal humanoid",
@@ -3087,70 +3326,70 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Warehousing and logistics",
+      "application": "Logistics",
       "system": "HMND 01",
       "citeId": "humanoid2026siemens",
       "embodiment": "Wheeled humanoid",
       "task": "Tote transfer from stacks to conveyor",
-      "evidence": "Demo"
+      "evidence": "Field trial"
     },
     {
       "sector": "Professional Operations",
-      "application": "Warehousing and logistics",
+      "application": "Logistics",
       "system": "CL-1",
       "citeId": "limx2024cl1",
       "embodiment": "Bipedal humanoid",
-      "task": "Load carrying and navigation",
+      "task": "Heavy-load lifting and shelf transfer",
       "evidence": "Demo"
     },
     {
       "sector": "Professional Operations",
-      "application": "Warehousing and logistics",
+      "application": "Logistics",
       "system": "Mind-0",
       "citeId": "mindon2026mind0",
       "embodiment": "Mixed platforms",
-      "task": "Mobile transport and stationary sorting",
+      "task": "Multi-robot transport and stationary sorting",
       "evidence": "Demo"
     },
     {
       "sector": "Professional Operations",
-      "application": "Industrial manufacturing",
+      "application": "Manufacturing",
       "system": "Figure 03",
       "citeId": "figure2026bmw",
       "embodiment": "Bipedal humanoid",
       "task": "Cart handling and part placement",
-      "evidence": "Trial"
+      "evidence": "Field trial"
     },
     {
       "sector": "Professional Operations",
-      "application": "Industrial manufacturing",
+      "application": "Manufacturing",
       "system": "Atlas",
       "citeId": "bostondynamicsAtlasSequencing",
       "embodiment": "Bipedal humanoid",
       "task": "Part sequencing and fixture interaction",
-      "evidence": "Demo"
+      "evidence": "Field trial"
     },
     {
       "sector": "Professional Operations",
-      "application": "Industrial manufacturing",
+      "application": "Manufacturing",
       "system": "Walker S1",
       "citeId": "ubtech2025walker",
       "embodiment": "Bipedal humanoid",
       "task": "Material handling and assembly trials",
-      "evidence": "Trial"
+      "evidence": "Field trial"
     },
     {
       "sector": "Professional Operations",
-      "application": "Industrial manufacturing",
+      "application": "Manufacturing",
       "system": "AEON",
       "citeId": "hexagon2026aeon",
       "embodiment": "Wheeled humanoid",
       "task": "Multi-station part handling and inspection",
-      "evidence": "Trial"
+      "evidence": "Field trial"
     },
     {
       "sector": "Professional Operations",
-      "application": "Infrastructure and equipment maintenance",
+      "application": "Maintenance",
       "system": "Spot Arm",
       "citeId": "bostondynamicsSpotArm",
       "embodiment": "Quadruped + arm",
@@ -3159,8 +3398,8 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Infrastructure and equipment maintenance",
-      "system": "Stanford–Amazon system",
+      "application": "Maintenance",
+      "system": "Stanford–Amazon",
       "citeId": "stanfordFiberOpticReplacement",
       "embodiment": "Mobile manipulator",
       "task": "Teleoperated optical module replacement",
@@ -3168,16 +3407,16 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Infrastructure and equipment maintenance",
-      "system": "Agile Robots system",
+      "application": "Maintenance",
+      "system": "H10-W",
       "citeId": "agileRobots2025ServerMaintenance",
-      "embodiment": "Mobile dual-arm",
-      "task": "Server hard-drive replacement",
+      "embodiment": "Wheeled dual-arm",
+      "task": "Autonomous server hard-drive replacement",
       "evidence": "Demo"
     },
     {
       "sector": "Professional Operations",
-      "application": "Healthcare and clinical assistance",
+      "application": "Healthcare",
       "system": "Moxi",
       "citeId": "diligentMoxi",
       "embodiment": "Wheeled single-arm",
@@ -3186,7 +3425,7 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Healthcare and clinical assistance",
+      "application": "Healthcare",
       "system": "MINA",
       "citeId": "nambiappan2022mina",
       "embodiment": "Mobile manipulator",
@@ -3195,7 +3434,7 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Healthcare and clinical assistance",
+      "application": "Healthcare",
       "system": "ORB",
       "citeId": "qiu2025orb",
       "embodiment": "Mobile manipulator",
@@ -3204,7 +3443,7 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Healthcare and clinical assistance",
+      "application": "Healthcare",
       "system": "AURORA",
       "citeId": "bernhard2026rcn",
       "embodiment": "Mobile manipulator",
@@ -3213,7 +3452,7 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Healthcare and clinical assistance",
+      "application": "Healthcare",
       "system": "TRINA",
       "citeId": "li2017trina",
       "embodiment": "Mobile dual-arm",
@@ -3222,30 +3461,30 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Construction and field operations",
+      "application": "Construction & field",
       "system": "Shimizu robots",
       "citeId": "hachijo2024construction",
       "embodiment": "Mobile manipulators",
       "task": "Ceiling-board and raised-floor installation",
-      "evidence": "Demo"
+      "evidence": "Field trial"
     },
     {
       "sector": "Professional Operations",
-      "application": "Construction and field operations",
+      "application": "Construction & field",
       "system": "Okibo",
       "citeId": "okiboConstruction",
       "embodiment": "Mobile manipulator",
       "task": "Wall and ceiling surface treatment",
-      "evidence": "Demo"
+      "evidence": "Deployed"
     },
     {
       "sector": "Professional Operations",
-      "application": "Construction and field operations",
+      "application": "Construction & field",
       "system": "GR-100",
       "citeId": "fourgrowersGR100",
       "embodiment": "Wheeled manipulator",
       "task": "Greenhouse tomato harvesting",
-      "evidence": "Demo"
+      "evidence": "Field trial"
     },
     {
       "sector": "Dynamic Interaction",

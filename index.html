@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=cover-v3" />
+  <link rel="stylesheet" href="styles.css?v=20261219" />
 </head>
 <body>
 
@@ -47,12 +47,11 @@
   <section class="monograph-cover" id="top">
     <div class="cover-hero">
       <header class="wrap cover-header">
-        <p class="cover-index" data-i18n="coverIndex">RESEARCH SURVEY · 2026</p>
+        <p class="cover-index" data-i18n="coverIndex">RESEARCH SURVEY · 19 DEC 2026</p>
         <h1 class="cover-display">
           <span class="cover-display-main" data-i18n="coverTitleMain">Mobile Manipulation</span>
           <span class="cover-display-sub" data-i18n="coverTitleSub">A Survey from a Coordination Perspective</span>
         </h1>
-        <p class="cover-byline" data-i18n="coverAffil">Vision and Learning Laboratory</p>
         <div class="cover-actions">
           <a href="#abstract" class="action-btn solid">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -72,14 +71,18 @@
     </div>
 
     <div class="wrap cover-inner">
+      <div class="affiliations">
+        <img src="assets/figs/university-emblems.webp" alt="" width="1481" height="163" />
+        <p class="cover-byline" data-i18n-html="coverAffil"><span>Wuhan University</span> <span>Fudan University</span> <span>The University of Hong Kong</span> <span>University of Wisconsin–Madison</span> <span>National University of Singapore</span> <span>Tongji University</span> <span>Tsinghua University</span></p>
+      </div>
       <!-- Gallery-Style Exhibition Plate for High-Res Overview Figure -->
       <figure class="gallery-plate">
         <div class="plate-chrome">
           <span class="plate-tag" data-i18n="plateTitle">FIG. 01 — OVERVIEW</span>
           <span class="plate-hint" data-i18n="plateHint">Click figure to inspect full resolution</span>
         </div>
-        <button type="button" class="plate-stage" data-lightbox="assets/figs/Intro.webp?v=pac-14-v1">
-          <img src="assets/figs/Intro.webp?v=pac-14-v1" alt="The door example links the need for coordination to system design, training data and practical benefits." data-alt="fig1Cap" width="3600" height="2025" loading="eager" />
+        <button type="button" class="plate-stage" data-lightbox="assets/figs/Intro.webp?v=20261219">
+          <img src="assets/figs/Intro.webp?v=20261219" alt="Three ways to open a door introduce the survey’s questions. When is coordination essential, how can a robot achieve it, and how do we measure the benefit?" data-alt="fig1Cap" width="3600" height="2025" loading="eager" />
         </button>
       </figure>
     </div>
@@ -115,7 +118,7 @@
 
         <section class="article-section" id="abstract">
           <h2 data-i18n="btnAbstract">Abstract</h2>
-          <p class="prose" data-i18n="abstractBody">A robot can reach a door handle and still fail to open the door. As the handle swings out, the robot must make room for the door while keeping its grip. We use tasks like this to ask when mobility and manipulation need to work together, how robots coordinate them, and what that coordination buys in practice. We trace these decisions through Planning, Acting and Controlling (PAC), then examine the data, representations and evaluations needed to learn and test them across robot bodies.</p>
+          <p class="prose" data-i18n="abstractBody">Where a robot stands shapes what its hand can do. The motion of the hand, in turn, determines where the body needs to move. To open a door, a robot can plan a stance that keeps the handle within reach or step back as it pulls. Which part of the system makes that choice? We trace how planning agents, learned policies and whole-body controllers share responsibility for coordination across wheeled, legged and hybrid robots. We examine how data and representations capture the timing and geometry of those decisions, and what benchmarks and field deployments reveal about sustained physical interaction.</p>
         </section>
 
         <!-- ===== §1 PERSPECTIVE ===== -->
@@ -230,16 +233,16 @@
           <figure class="clean-figure timeline-figure" id="timeline">
             <div class="clean-figure-frame timeline-frame">
               <div class="timeline-stage" id="timelineStage">
-                <img src="assets/figs/timeline.webp?v=pac-14-v1" alt="Follow each branch from its base to its tip to trace the development of planning, acting and controlling. Dots mark methods that span multiple functions." data-alt="fig2Cap" width="3600" height="2097" loading="lazy" />
+                <img src="assets/figs/timeline.webp?v=20261219" alt="Time runs from left to right and from each branch’s trunk to its tip. Colors and dots show which planning, acting and controlling functions each method addresses." data-alt="fig2Cap" width="3600" height="2097" loading="lazy" />
                 <svg class="timeline-overlay" id="timelineOverlay" viewBox="0 0 1440 838.8" preserveAspectRatio="none" aria-label="Interactive paper nodes on the PAC evolution timeline"></svg>
               </div>
-              <button type="button" class="boundary-ctrl-btn icon-only timeline-zoom-btn" id="btnTimelineZoom" data-lightbox="assets/figs/timeline.webp?v=pac-14-v1" data-alt-text="Follow each branch from its base to its tip to trace the development of planning, acting and controlling. Dots mark methods that span multiple functions." title="Inspect full resolution" aria-label="Inspect full resolution">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-              </button>
               <div class="timeline-tooltip" id="timelineTooltip" role="tooltip" hidden></div>
             </div>
             <figcaption id="timeline-caption">
-              <strong data-i18n="fig2Lbl">Fig. 2.</strong> <span data-i18n="fig2Cap">Follow each branch from its base to its tip to trace the development of planning, acting and controlling. Dots mark methods that span multiple functions.</span>
+              <button type="button" class="boundary-ctrl-btn icon-only timeline-zoom-btn" id="btnTimelineZoom" data-lightbox="assets/figs/timeline.webp?v=20261219" data-alt-text="Time runs from left to right and from each branch’s trunk to its tip. Colors and dots show which planning, acting and controlling functions each method addresses." title="Inspect full resolution" aria-label="Inspect full resolution">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+              <strong data-i18n="fig2Lbl">Fig. 2.</strong> <span data-i18n="fig2Cap">Time runs from left to right and from each branch’s trunk to its tip. Colors and dots show which planning, acting and controlling functions each method addresses.</span>
               <span class="timeline-cap-hint" data-i18n="timelineHint">Hover any paper to preview · click for details, or ⌘/Ctrl-click to open directly.</span>
             </figcaption>
           </figure>
@@ -260,7 +263,7 @@
           </figure>
 
           <h3 id="framework-stacks" data-i18n="s2StacksTitle">One Module Can Span Multiple Functional Layers</h3>
-          <p class="prose" data-i18n="s2StacksLead">Consider a drawer that jams halfway. Which part of the system notices that the drawer has stopped moving? Which part decides to stop pulling? The answers depend on what the modules exchange.</p>
+          <p class="prose" data-i18n="s2StacksLead">A hand trajectory alone leaves the controller free to choose when to move the base. A policy that specifies both trajectories makes that choice itself. The interface tells us which module still has a decision to make.</p>
 
           <figure class="clean-figure boundary-stage" id="boundary-squeeze">
             <div class="wash-panel demo-stage-panel boundary-panel">
@@ -444,10 +447,17 @@
           </figure>
 
           <h3 id="framework-generalists" data-i18n="generalTitle">Generalist Agents or Robotics Specialists?</h3>
-          <p class="prose" data-i18n="generalLead">A generalist can call tools or write code to move the robot. A specialist learns to generate actions and can reconsider the task as it moves. Each approach raises a different question about where the robot learns to recover from mistakes.</p>
+          <p class="prose" data-i18n="generalLead">If a model must coordinate the base and arms, can it rely on tools and code, or should it learn to predict actions alongside language? A robot-trained model can still emit text commands, and a generalist can call a learned policy.</p>
           <figure class="clean-figure debate-figure" id="generalist-specialist">
-            <div class="clean-figure-frame debate-frame" id="debateStage" data-active="">
-              <button type="button" class="boundary-ctrl-btn icon-only debate-zoom-btn" id="btnDebateZoom" data-lightbox="assets/figs/generalist-specialist.webp?v=pac-14-v1" data-alt-text="Two ways to connect reasoning with motion. A generalist invokes tools, while a specialist learns actions as part of its training." title="Inspect static figure" aria-label="Inspect static figure">
+            <div class="pill-selector" id="debateViews" role="group" aria-labelledby="framework-generalists">
+              <button type="button" class="sel-btn active" aria-pressed="true" aria-controls="debatePaper" data-i18n="paperVersion">Paper figure</button>
+              <button type="button" class="sel-btn" aria-pressed="false" aria-controls="debateStage" data-i18n="interactiveVersion">Interactive comparison</button>
+            </div>
+            <button id="debatePaper" class="clean-figure-frame figure-zoom" type="button" data-lightbox="assets/figs/generalist-specialist.webp?v=20261219" aria-labelledby="generalist-specialist-caption">
+              <img src="assets/figs/generalist-specialist.webp?v=20261219" width="1263" height="738" loading="lazy" alt="A generalist can specify motion through tools or code. A specialist can generate actions directly and reason about tasks. Both can draw on learned skills." data-alt="fig5Cap" />
+            </button>
+            <div class="clean-figure-frame debate-frame" id="debateStage" data-active="" hidden>
+              <button type="button" class="boundary-ctrl-btn icon-only debate-zoom-btn" id="btnDebateZoom" data-lightbox="assets/figs/generalist-specialist.webp?v=20261219" data-alt-text="A generalist can specify motion through tools or code. A specialist can generate actions directly and reason about tasks. Both can draw on learned skills." title="Inspect static figure" aria-label="Inspect static figure">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
               </button>
 
@@ -561,21 +571,21 @@
                 </g>
               </svg>
             </div>
-            <figcaption id="generalist-specialist-caption"><strong data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Two ways to connect reasoning with motion. A generalist invokes tools, while a specialist learns actions as part of its training.</span></figcaption>
+            <figcaption id="generalist-specialist-caption"><strong data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">A generalist can specify motion through tools or code. A specialist can generate actions directly and reason about tasks. Both can draw on learned skills.</span></figcaption>
           </figure>
           <div class="hairline-3col general-comparison">
             <div class="h-col" data-debate-col="generalist">
-              <h4 data-i18n="toolHead">What do the tools provide?</h4>
-              <p data-i18n="toolBody">In PLAMI’s simulation study, the agent succeeded in 68% of trials with its full tool set. Adding a learned policy raised success to 80%.</p>
+              <h4 data-i18n="toolHead">How much do the tools contribute?</h4>
+              <p data-i18n="toolBody">In the PLAMI simulation study, an agent using the full tool set succeeded in 68% of trials. Adding a learned policy raised success to 80%. Keeping the policy but removing direct agent control reduced it to 52%.</p>
               <div id="toolRefs"></div>
             </div>
             <div class="h-col" data-debate-col="specialist">
-              <h4 data-i18n="policyHead">When should a policy reconsider?</h4>
-              <p data-i18n="policyBody">In a stacking demonstration, Ora saw that the middle block had fallen and rebuilt that layer. On long tasks, π1 reported 9.8 successes per hour with reasoning and 6.5 without it.</p>
+              <h4 data-i18n="policyHead">What does action pretraining change?</h4>
+              <p data-i18n="policyBody">Ora can encode a short bimanual motion in five tokens for execution at 30 Hz. In a separate long-horizon study with matched downstream training, π1 completed 9.8 tasks per hour. With a similarly sized Qwen3-VL backbone in its place, throughput fell to 3.4.</p>
               <div id="policyRefs"></div>
             </div>
           </div>
-          <p class="table-note" data-i18n="generalNote">These studies change different parts of the system and use different tasks. Their scores cannot establish which approach wins on the same robot.</p>
+          <p class="table-note" data-i18n="generalNote">These experiments ask different questions. Control interfaces, inference time and training data all influence the outcome, so these results cannot isolate the contribution of base–arm coordination.</p>
         </section>
 
         <section class="article-section" id="data">
@@ -588,16 +598,16 @@
           <div class="tab-panel active" id="tab-sources">
             <p class="prose" data-i18n="sourcesBody">Human video covers a wide range of settings. Wearable sensors add hand, body and contact measurements. Teleoperation records the robot’s own commands and responses. Simulation can repeat rare events and expose the full scene state.</p>
           <figure class="clean-figure" id="data-sources">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-sources.webp?v=pac-14-v1" aria-labelledby="data-sources-caption">
-              <img src="assets/figs/data-sources.webp?v=pac-14-v1" alt="Four data sources compared qualitatively by scale, diversity, reuse, alignment and fidelity." data-alt="fig6Cap" width="2600" height="1032" loading="lazy" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-sources.webp?v=20261219" aria-labelledby="data-sources-caption">
+              <img src="assets/figs/data-sources.webp?v=20261219" alt="Pyramid width indicates potential collection scale. The radar chart compares five properties qualitatively. The four sources link to Tables A.1–A.4 in the paper." data-alt="fig6Cap" width="3200" height="1269" loading="lazy" />
             </button>
-            <figcaption id="data-sources-caption"><strong data-i18n="fig6Lbl">Fig. 6.</strong> <span data-i18n="fig6Cap">Four data sources compared qualitatively by scale, diversity, reuse, alignment and fidelity.</span></figcaption>
+            <figcaption id="data-sources-caption"><strong data-i18n="fig6Lbl">Fig. 6.</strong> <span data-i18n="fig6Cap">Pyramid width indicates potential collection scale. The radar chart compares five properties qualitatively. The four sources link to Tables A.1–A.4 in the paper.</span></figcaption>
           </figure>
           <figure class="clean-figure" id="sensorized-demonstrations">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/sensorized-demonstrations.webp?v=pac-14-v1" aria-labelledby="sensorized-demonstrations-caption">
-              <img src="assets/figs/sensorized-demonstrations.webp?v=pac-14-v1" alt="Carrying a tray illustrates what wearable cameras, handheld grippers, hand sensors and whole-body trackers can measure." data-alt="fig7Cap" width="2600" height="1362" loading="lazy" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/sensorized-demonstrations.webp?v=20261219" aria-labelledby="sensorized-demonstrations-caption">
+              <img src="assets/figs/sensorized-demonstrations.webp?v=20261219" alt="Cameras provide visual observations. Instrumented grippers, gloves and body trackers add motion and contact signals. Camera-only recordings belong to the human video category." data-alt="fig7Cap" width="2600" height="1362" loading="lazy" />
             </button>
-            <figcaption id="sensorized-demonstrations-caption"><strong data-i18n="fig7Lbl">Fig. 7.</strong> <span data-i18n="fig7Cap">Carrying a tray illustrates what wearable cameras, handheld grippers, hand sensors and whole-body trackers can measure.</span></figcaption>
+            <figcaption id="sensorized-demonstrations-caption"><strong data-i18n="fig7Lbl">Fig. 7.</strong> <span data-i18n="fig7Cap">Cameras provide visual observations. Instrumented grippers, gloves and body trackers add motion and contact signals. Camera-only recordings belong to the human video category.</span></figcaption>
           </figure>
           </div>
           <div class="tab-panel" id="tab-pipeline">
@@ -611,7 +621,7 @@
           </div>
 
           <h3 id="datasets" class="dataset-title">
-            <span data-i18n="datasetsTitle">Dataset Catalog</span>
+            <span data-i18n="datasetsTitle">Dataset catalog · Appendix A</span>
             <span id="datasetCount" class="dataset-count"></span>
           </h3>
           <div id="datasetGroups" class="dataset-groups"></div>
@@ -629,26 +639,26 @@
           <div class="tab-panel active" id="tab-repr">
             <p class="prose" data-i18n="actionBody">A policy may specify joint targets directly or describe where a hand should go. With a hand target, the whole-body controller must decide how much to extend the arm, lean the torso or move the base.</p>
           <figure class="clean-figure" id="action-spaces">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-spaces.webp?v=pac-14-v1" aria-labelledby="action-spaces-caption">
-              <img src="assets/figs/action-spaces.webp?v=pac-14-v1" alt="Joint-space and task-space commands for the head, torso, arms, hands and base can be sent directly or through a whole-body controller." data-alt="fig9Cap" width="2600" height="1582" loading="lazy" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-spaces.webp?v=20261219" aria-labelledby="action-spaces-caption">
+              <img src="assets/figs/action-spaces.webp?v=20261219" alt="Joint-space and task-space commands for the head, torso, arms, hands and base can be sent directly or through a whole-body controller." data-alt="fig9Cap" width="2600" height="1582" loading="lazy" />
             </button>
             <figcaption id="action-spaces-caption"><strong data-i18n="fig9Lbl">Fig. 9.</strong> <span data-i18n="fig9Cap">Joint-space and task-space commands for the head, torso, arms, hands and base can be sent directly or through a whole-body controller.</span></figcaption>
           </figure>
           </div>
           <div class="tab-panel" id="tab-frames">
-            <p class="prose" data-i18n="frameBody">Watch what stays fixed. A tray stays level in the world as the base tilts on a ramp. When pouring, the pitcher’s motion relative to the cup matters more than the distance both hands travel together.</p>
+            <p class="prose" data-i18n="frameBody">Two cups can start in different places and still share a goal in the world frame. A tray stays level as the base tilts uphill. When pouring, the pitcher’s motion relative to the mug matters even if both hands move together. Choosing a frame determines which motion remains visible.</p>
           <figure class="clean-figure" id="reference-frames">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/reference-frames.webp?v=pac-14-v1" aria-labelledby="reference-frames-caption">
-              <img src="assets/figs/reference-frames.webp?v=pac-14-v1" alt="Base, gripper, hinge and initial camera frames reveal different motion patterns when carrying, pouring, opening a door and tracking two hands." data-alt="fig10Cap" width="2600" height="1326" loading="lazy" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/reference-frames.webp?v=20261219" aria-labelledby="reference-frames-caption">
+              <img src="assets/figs/reference-frames.webp?v=20261219" alt="Five frames reveal different constraints. A world frame preserves the shared goal, a base frame shows compensation, a gripper frame isolates pouring, a hinge frame aligns door arcs and a camera frame reveals the direction of reach." data-alt="fig10Cap" width="2600" height="2339" loading="lazy" />
             </button>
-            <figcaption id="reference-frames-caption"><strong data-i18n="fig10Lbl">Fig. 10.</strong> <span data-i18n="fig10Cap">Base, gripper, hinge and initial camera frames reveal different motion patterns when carrying, pouring, opening a door and tracking two hands.</span></figcaption>
+            <figcaption id="reference-frames-caption"><strong data-i18n="fig10Lbl">Fig. 10.</strong> <span data-i18n="fig10Cap">Five frames reveal different constraints. A world frame preserves the shared goal, a base frame shows compensation, a gripper frame isolates pouring, a hinge frame aligns door arcs and a camera frame reveals the direction of reach.</span></figcaption>
           </figure>
           </div>
           <div class="tab-panel" id="tab-encoding">
             <p class="prose" data-i18n="encodingBody">An action sequence can specify absolute targets, offsets from the starting pose or changes at each step. Timing matters too. A slower base may need its command earlier so the hand and base reach their targets together.</p>
           <figure class="clean-figure" id="action-encoding">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-encoding.webp?v=pac-14-v1" aria-labelledby="action-encoding-caption">
-              <img src="assets/figs/action-encoding.webp?v=pac-14-v1" alt="The choice of target, command timing and continuous, discrete or latent encoding changes the sequence a policy learns." data-alt="fig11Cap" width="2600" height="1771" loading="lazy" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-encoding.webp?v=20261219" aria-labelledby="action-encoding-caption">
+              <img src="assets/figs/action-encoding.webp?v=20261219" alt="The choice of target, command timing and continuous, discrete or latent encoding changes the sequence a policy learns." data-alt="fig11Cap" width="2600" height="1771" loading="lazy" />
             </button>
             <figcaption id="action-encoding-caption"><strong data-i18n="fig11Lbl">Fig. 11.</strong> <span data-i18n="fig11Cap">The choice of target, command timing and continuous, discrete or latent encoding changes the sequence a policy learns.</span></figcaption>
           </figure>
@@ -657,7 +667,7 @@
 
         <section class="article-section" id="evaluation">
           <h2 data-i18n="s4Title">Benchmarks and Real-World Applications</h2>
-          <p class="prose" data-i18n="s4Lead">Two robots can both finish a task while taking different amounts of time and making very different contact with the environment. Which differences do current evaluations capture?</p>
+          <p class="prose" data-i18n="s4Lead">Two robots put a mug on the same shelf. One takes a longer route and knocks over a glass. Which benchmarks distinguish the two runs, and what would change if the shelf moved?</p>
 
           <div class="pill-selector" id="evalTabs" role="group">
             <button type="button" class="sel-btn active" data-tab="panel-bench" aria-controls="panel-bench" aria-pressed="true" data-i18n="tabBench">Benchmarks</button>
@@ -666,15 +676,15 @@
 
           <div class="tab-panel active" id="panel-bench">
             <h3 data-i18n="performanceTitle">Seven Capabilities in Simulation</h3>
-            <p class="prose" data-i18n="performanceBody">The survey examines long-horizon tasks, active perception, memory, fine manipulation, whole-body coordination, human–robot interaction and instruction generalization. Compare methods within each setting, where the task and scoring rule are shared.</p>
+            <p class="prose" data-i18n="performanceBody">The survey compares seven capabilities in simulation. Only long-horizon planning, memory and instruction generalization report results for both agent-based and non-agent-based methods. In the 2026 BEHAVIOR-1K Challenge, the top entries in those two groups completed 48.2% and 41.2% of full tasks. On EBench Instruction the order reversed, at 44.6% and 60.0%.</p>
             <figure class="clean-figure" id="benchmark-results">
-              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/benchmark-results.webp?v=pac-14-v1" aria-labelledby="benchmark-results-caption">
-                <img src="assets/figs/benchmark-results.webp?v=pac-14-v1" alt="Task success for leading methods within each setting. Open markers at zero indicate missing results. BEHAVIOR-1K uses Q-score for selection and full-task success for display." data-alt="fig12Cap" width="3600" height="2453" loading="lazy" />
+              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/benchmark-results.webp?v=20261219" aria-labelledby="benchmark-results-caption">
+                <img src="assets/figs/benchmark-results.webp?v=20261219" alt="Dots show the top five entries per setting. Dashed and solid lines trace the leading agent and non-agent results. An open circle at zero or an empty bar means a result was unreported. Compare ranks within each setting." data-alt="fig12Cap" width="3600" height="2724" loading="lazy" />
               </button>
-              <figcaption id="benchmark-results-caption"><strong data-i18n="fig12Lbl">Fig. 12.</strong> <span data-i18n="fig12Cap">Task success for leading methods within each setting. Open markers at zero indicate missing results. BEHAVIOR-1K uses Q-score for selection and full-task success for display.</span></figcaption>
+              <figcaption id="benchmark-results-caption"><strong data-i18n="fig12Lbl">Fig. 12.</strong> <span data-i18n="fig12Cap">Dots show the top five entries per setting. Dashed and solid lines trace the leading agent and non-agent results. An open circle at zero or an empty bar means a result was unreported. Compare ranks within each setting.</span></figcaption>
             </figure>
             <h3 data-i18n="coverageTitle">Which Metrics Do Benchmarks Report?</h3>
-            <p class="prose" data-i18n="coverageBody">All 39 benchmarks cover task completion. Only 9 cover safety. Select a robot type below to see which evaluations also track efficiency, accuracy and robustness.</p>
+            <p class="prose" data-i18n="coverageBody">All 39 benchmarks measure success, 21 track partial progress and 4 measure stability. Choose a category to see its individual metrics, then filter by robot type to compare coverage.</p>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
               <div class="pill-selector left" id="benchEmbPills" style="margin:6px 0;"></div>
               <div style="font-size:12px;color:var(--muted);display:flex;gap:12px;align-items:center;">
@@ -683,6 +693,8 @@
               </div>
             </div>
 
+            <div id="benchMetricPills" class="pill-selector left" role="group" aria-label="Metric category"></div>
+            <div id="metricCounts" class="metric-counts" aria-live="polite"></div>
             <div class="table-wrap" tabindex="0">
               <table class="clean-table">
                 <thead>
@@ -693,33 +705,28 @@
                     <th class="td-c" data-i18n="thSetting">Setting</th>
                     <th class="td-c" data-i18n="thBenchTasks">Tasks</th>
                     <th class="td-c" data-i18n="thBenchScenes">Scenes</th>
-                    <th class="td-c" data-i18n="thComp">Completion</th>
-                    <th class="td-c" data-i18n="thEff">Efficiency</th>
-                    <th class="td-c" data-i18n="thSafe">Safety</th>
-                    <th class="td-c" data-i18n="thAcc">Accuracy</th>
-                    <th class="td-c" data-i18n="thRob">Robustness</th>
                   </tr>
                 </thead>
                 <tbody id="benchmarksTbody"></tbody>
               </table>
             </div>
-            <p class="table-note" data-i18n-html="benchNote">A filled dot means the benchmark defines or reports a metric in that category, even for a subset of tasks. S = simulation · R = real robot · S+R = both · ᶠ = families · — = unreported.</p>
+            <p class="table-note" data-i18n-html="benchNote">Table 1 covers 11 metrics in five categories. A category is covered when at least one of its metrics is defined or reported, even for a subset of tasks. S = simulation · R = real robot · S+R = both · ᶠ = families · — = unreported.</p>
           </div>
 
           <div class="tab-panel" id="panel-industry">
             <h3 data-i18n="industryTitle">From Technical Releases to Field Use</h3>
-            <p class="prose" data-i18n="industryBody">The survey separates technical releases from evidence of use. Of 39 application records, 29 describe demonstrations, 6 describe field trials and 4 document deployment.</p>
+            <p class="prose" data-i18n="industryBody">Appendix B lists 40 application records across everyday services, professional operations and dynamic interaction. The reported settings include 23 demonstrations, 10 field trials and 7 deployments.</p>
             <figure class="clean-figure" id="industry-timeline">
-              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/industry-timeline.webp?v=pac-14-v1" aria-labelledby="industry-timeline-caption">
-                <img src="assets/figs/industry-timeline.webp?v=pac-14-v1" alt="Selected industry releases from 2022 to 2026. Release dates alone give no measure of deployment scale." data-alt="fig13Cap" width="3600" height="2080" loading="lazy" />
+              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/industry-timeline.webp?v=20261219" aria-labelledby="industry-timeline-caption">
+                <img src="assets/figs/industry-timeline.webp?v=20261219" alt="Selected industry releases from 2022 to 2026. Release dates alone give no measure of deployment scale." data-alt="fig13Cap" width="3600" height="1830" loading="lazy" />
               </button>
               <figcaption id="industry-timeline-caption"><strong data-i18n="fig13Lbl">Fig. 13.</strong> <span data-i18n="fig13Cap">Selected industry releases from 2022 to 2026. Release dates alone give no measure of deployment scale.</span></figcaption>
             </figure>
             <figure class="clean-figure" id="application-domains">
-              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/application.webp?v=pac-14-v1" aria-labelledby="application-domains-caption">
-                <img src="assets/figs/application.webp?v=pac-14-v1" alt="Examples from everyday services, professional operations and dynamic interaction. The table below distinguishes demonstrations, field trials and deployments." data-alt="fig14Cap" width="3601" height="2635" loading="lazy" />
+              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/application.webp?v=20261219" aria-labelledby="application-domains-caption">
+                <img src="assets/figs/application.webp?v=20261219" alt="The examples span everyday services, professional operations and dynamic interaction. Table B.1 records the reported operating conditions for each system." data-alt="fig14Cap" width="3601" height="2635" loading="lazy" />
               </button>
-              <figcaption id="application-domains-caption"><strong data-i18n="fig14Lbl">Fig. 14.</strong> <span data-i18n="fig14Cap">Examples from everyday services, professional operations and dynamic interaction. The table below distinguishes demonstrations, field trials and deployments.</span></figcaption>
+              <figcaption id="application-domains-caption"><strong data-i18n="fig14Lbl">Fig. 14.</strong> <span data-i18n="fig14Cap">The examples span everyday services, professional operations and dynamic interaction. Table B.1 records the reported operating conditions for each system.</span></figcaption>
             </figure>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <div class="pill-selector left" id="indSectorPills" style="margin:6px 0;"></div>
@@ -739,7 +746,7 @@
                 <tbody id="industryTbody"></tbody>
               </table>
             </div>
-            <p class="table-note" data-i18n="industryEvidenceNote">Demo denotes a controlled or research demonstration, Trial an on-site pilot, and Deployed operational use.</p>
+            <p class="table-note" data-i18n="industryEvidenceNote">A demo takes place in a controlled setting, a field trial tests the system on site, and deployment means routine operational use. The reported status does not quantify autonomy or coordination skill.</p>
             <h3 data-i18n="applicationRequirementsTitle">Emerging Application Requirements</h3>
             <div class="hairline-3col">
               <div><h4 data-i18n="requirementWorkflowTitle">Integrated workflows</h4><p data-i18n="requirementWorkflowBody">Maintain a work objective as objects, resources, and workspaces change. Laundry management, for example, depends on which garments need processing and which appliances are available.</p></div>
@@ -769,7 +776,7 @@
           <pre class="cite-pre" id="surveyBibtex">@misc{coordination2026mobilemanip,
   title   = {Mobile Manipulation: A Survey from a Coordination Perspective},
   year    = {2026},
-  note    = {Unpublished manuscript, Vision and Learning Laboratory}
+  note    = {Unpublished manuscript, 19 December 2026}
 }</pre>
         </section>
 
@@ -853,6 +860,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=cover-v2"></script>
+  <script src="app.js?v=20261219"></script>
 </body>
 </html>

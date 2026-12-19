@@ -25,7 +25,7 @@ def clean_tex(s: str) -> str:
     s = s.replace("\\allowbreak{}", "").replace("\\allowbreak", "")
     s = s.replace("\\-", "")
     s = s.replace("\\ ", " ")
-    s = s.replace("~", " ")
+    s = s.replace(r"{\~a}", "ã").replace("~", " ")
     s = re.sub(r'^\s*\\item\b\s*', '', s)
     s = s.replace(r'$\rightarrow$', '→')
     s = re.sub(r'\$\\pi_(?:1|\{1\})\$', 'π1', s)
@@ -472,14 +472,16 @@ def read_tex(root: Path, path: Path) -> str:
 
 DATA_COLUMNS = {
     "Human Videos": "view cameras depth gaze annotation hand videos clips hours",
-    "Sensorized Demonstrations": "hands cameras depth sensors body contact sequences hours",
-    "Robot Teleoperation": "arms cameras depth action episodes hours",
+    "Sensorized Demonstrations": "hands cameras sensors body contact sequences hours",
+    "Robot Teleoperation": "arms cameras depth motion episodes hours",
     "Simulation Data": "tasks observations generation labels trajectories hours",
 }
-METRICS = ("completion", "efficiency", "safety", "accuracy", "robustness")
+METRICS = ("success", "progress", "time", "distance", "cost", "collision",
+           "stability", "position", "decision", "generalization", "robustness")
 
 
 def cell(raw):
+    raw = re.sub(r'\\fontsize\{[^}]*\}\{[^}]*\}\\selectfont\s*', '', raw)
     replacements = {
         r"$\sim$": "∼", r"$\times$": "✗", r"$\checkmark$": "✓",
         r"$^{\dagger}$": "†", r"$^{\ddagger}$": "‡", r"\benchNR": "—",
@@ -510,7 +512,7 @@ def dataset_tables(root: Path, section: str):
         group = ""
         columns = fields.split()
         for line in read_tex(root, root / path).splitlines():
-            heading = re.match(r'\\(?:mmComparisonGroup\{8\}|mmSimSection|multicolumn\{10\}\{@\{\}l\}\{\\textbf)\{([^}]+)\}', line.strip())
+            heading = re.match(r'\\(?:mmComparisonGroup\{8\}|mmSimSection|multicolumn\{9\}\{@\{\}l\}\{\\textbf)\{([^}]+)\}', line.strip())
             if heading and not heading[1].startswith("Table"):
                 group = cell(heading[1])
             if not re.search(r'&\s*\d{4}\s*&', line):
@@ -530,13 +532,17 @@ def dataset_tables(root: Path, section: str):
 def coverage_table(text: str):
     rows = []
     table = text.split(r'\label{tab:benchmark-evaluation-coverage}', 1)[1]
-    body = table.split(r'\midrule', 1)[1].split(r'\bottomrule', 1)[0]
+    header, body = table.split(r'\midrule', 1)
+    columns = re.findall(r'\\benchSub\{([^}]+)\}', header)
+    if tuple(col.lower() for col in columns) != METRICS:
+        raise ValueError(f"Unexpected metric columns: {columns}")
+    body, totals = body.split(r'\bottomrule', 1)[0].rsplit(r'\midrule', 1)
     group = ""
     for raw in body.split(r'\\'):
         if not raw.strip():
             continue
         heading, name, year, setting, tasks, scenes, *metrics = re.split(r'(?<!\\)&', raw)
-        match = re.search(r'\\textbf\{([^}]+)\}', heading)
+        match = re.search(r'\\benchGroup\{([^}]+)\}', heading)
         if match:
             group = match[1]
         if not group or len(metrics) != len(METRICS):
@@ -545,8 +551,12 @@ def coverage_table(text: str):
         rows.append({
             "embodiment": group, **cited_name(name), "year": cell(year),
             "setting": cell(setting), "tasks": cell(tasks), "scenes": cell(scenes),
-            **dict(zip(METRICS, (symbols[m.strip()] for m in metrics))),
+            "metrics": dict(zip(METRICS, (symbols[m.strip()] for m in metrics))),
         })
+    expected = [int(value) for value in re.findall(r'\\textbf\{(\d+)\}', totals)]
+    actual = [sum(row["metrics"][key] == "full" for row in rows) for key in METRICS]
+    if expected != actual:
+        raise ValueError(f"Coverage totals differ from manuscript: {actual} vs {expected}")
     return rows
 
 
@@ -568,6 +578,7 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
         ("Sec6-industry.tex", "§7 Applications"),
         ("Sec7-disscusion.tex", "§8 Frontiers"),
         ("Sec8-conclusion.tex", "§9 Conclusion"),
+        ("appendix.tex", "Appendix A · Datasets"),
     ]
 
     cite_meta = {}  # key -> {sections: set, subsections: set, layers: set}
@@ -581,7 +592,11 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
             ms = re.search(r'\\section\{([^}]+)\}', line)
             if ms:
                 st = clean_tex(ms.group(1))
-                if "Representation" in st:
+                if st == "Supplementary Dataset Catalog":
+                    cur_sec = "Appendix A · Datasets"
+                elif st == "Supplementary Application Catalog":
+                    cur_sec = "Appendix B · Applications"
+                elif "Representation" in st:
                     cur_sec = "§5 Representations"
                 elif "Data" in st:
                     cur_sec = "§4 Data"
@@ -630,11 +645,11 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
 
                     if cur_sec == "§5 Representations":
                         info["layers"].add("Representation")
-                    elif cur_sec == "§4 Data":
+                    elif cur_sec in ("§4 Data", "Appendix A · Datasets"):
                         info["layers"].add("Data")
                     elif cur_sec == "§6 Benchmarks":
                         info["layers"].add("Benchmark")
-                    elif cur_sec == "§7 Applications":
+                    elif cur_sec in ("§7 Applications", "Appendix B · Applications"):
                         info["layers"].add("Application")
 
     # Retain tags for milestones discussed outside the three PAC subsections.
@@ -814,24 +829,22 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
         "papers": papers,
     }
     # ================================================================
-    # Parse Tables: Datasets (Sec4), Benchmarks (Sec5), Industry (Sec6)
+    # Table 1 covers benchmarks. Appendices A and B catalog datasets and applications.
     # ================================================================
-    # 1. Datasets from Sec4-data.tex
-    sec4 = (overleaf / "Sections" / "Sec4-data.tex").read_text(encoding="utf-8")
-    datasets = dataset_tables(overleaf, sec4)
+    appendix = (overleaf / "Sections" / "appendix.tex").read_text(encoding="utf-8")
+    appendix = re.sub(r'(?<!\\)%[^\n]*', '', appendix)
+    datasets = dataset_tables(overleaf, appendix)
     benchmarks = coverage_table(read_tex(overleaf, overleaf / "Sections" / "Sec5-benchmark.tex"))
 
-    # 3. Industry demonstrations from Sec6-industry.tex
-    sec6 = (overleaf / "Sections" / "Sec6-industry.tex").read_text(encoding="utf-8")
-    m_ind = re.search(r'\\begin\{tabularx\}.*?\\end\{tabularx\}', sec6, re.S)
+    # Skip longtable's first and repeated page headers in Appendix B.
+    m_ind = re.search(r'\\label\{tab:industry_demos\}.*?\\endhead(.*?)\\end\{longtable\}', appendix, re.S)
     industry = []
     if m_ind:
-        body = m_ind.group(0).split(r'\midrule', 1)[1]
-        body = re.sub(r'(?<!\\)%[^\n]*', '', body)
+        body = m_ind.group(1)
         cur_sector = ""
         cur_app = ""
         for raw_row in body.split(r'\\'):
-            row = re.sub(r'\\(?:midrule|cmidrule\([^)]*\)\{[^}]+\})\s*', '', raw_row).strip()
+            row = re.sub(r'\\(?:pagebreak|midrule|cmidrule\([^)]*\)\{[^}]+\})\s*', '', raw_row).strip()
             heading = re.search(r'\\textbf\{\\textit\{([^}]+)\}\}', row)
             if heading:
                 cur_sector = clean_tex(heading.group(1))
@@ -870,7 +883,7 @@ def main(overleaf: Path, out_dir: Path, feishu: Path | None, previous_papers: Pa
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
     print(f"Wrote {len(papers)} papers (Feishu-enriched: {matched_feishu})")
-    print(f"Wrote tables.json: {len(datasets)} datasets, {len(benchmarks)} benchmarks, {len(industry)} industry systems")
+    print(f"Wrote tables.json: {len(datasets)} dataset records, {len(benchmarks)} benchmarks, {len(industry)} application records")
 
 
 if __name__ == "__main__":

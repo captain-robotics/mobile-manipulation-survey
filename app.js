@@ -10,7 +10,7 @@ const state = {
   savedIds: new Set(JSON.parse(localStorage.getItem('mm_survey_saved') || '[]')),
   activeStack: 'all',
   openChallenge: 'c1',
-  simMode: 'coordinated',
+  simMode: 'wider',
   simT: 1.0,
   simAnimId: null,
   lbScale: 1,
@@ -36,6 +36,8 @@ const boundaryAnim = {
   livePhase: 'full',
 };
 
+const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ---------- Bilingual Copy ---------- */
 const I18N = {
   en: {
@@ -55,7 +57,7 @@ const I18N = {
     removeTitle: 'Remove',
     bibHeading: 'BIBTEX',
     coverIndex: 'RESEARCH SURVEY · 19 DEC 2026',
-    coverArt: 'From left to right, a wheeled manipulator, a quadruped with an arm, a bipedal humanoid and a wheel-legged hybrid.',
+    coverFieldHint: 'INTERACTIVE FIELD · MOVE CURSOR',
     coverTitleMain: 'Mobile Manipulation',
     coverTitleSub: 'A Survey from a Coordination Perspective',
     coverEmblems: 'University emblems',
@@ -65,9 +67,9 @@ const I18N = {
     btnCode: 'GitHub',
     plateTitle: 'FIG. 1 — OVERVIEW',
     plateHint: 'Click figure to inspect full resolution',
-    modeFixed: 'Fixed-Base',
-    modeSeq: 'Move-then-Manipulate',
-    modeCoord: 'Coordinated',
+    modePoor: 'Poor Stance',
+    modePlanned: 'Planned Stance',
+    modeWider: 'Wider Pull',
     doorModesAria: 'Coordination modes',
     doorSvgAria: 'Interactive door-opening coordination demonstration',
     simWall: 'WALL',
@@ -75,9 +77,9 @@ const I18N = {
     simHandle: 'Handle',
     simReach: 'Reach',
     simDoorArc: 'Door arc',
-    s1Title: "Introduction",
-    backgroundTitle: "Background",
-    s1P1: 'Compare the three modes below. From an unadjusted fixed stance, the handle remains out of reach. Moving to a grasping stance before pulling opens the door partway until the swinging panel collides with the parked base. Repositioning and rotating the body during the pull keeps the handle within reach and the base clear for a wide opening.',
+    s1Title: 'Introduction',
+    backgroundTitle: 'Background',
+    s1P1: 'Compare the three door-opening cases from Fig. 1. From a poor stance, the handle swings out of reach partway through the pull. A well-chosen planned stance enables a short opening from a fixed base, whereas opening the door wide requires repositioning the body backward as it pulls.',
     s1P2: 'Across wheeled manipulators, quadrupeds, bipedal humanoids, and wheel-legged hybrids, deciding how coordination responsibilities should be distributed across a robotic system unfolds into three questions:',
     q1Head: 'Q1 · When is coordination essential?',
     q1Body: 'When does choosing a single stance before contact suffice, and when must the body and hand adjust together throughout interaction?',
@@ -116,8 +118,6 @@ const I18N = {
     bexpExpCtrl2: 'given only a hand target',
     generalTitle: 'Generalist Agents or Robotics Specialists?',
     generalLead: 'When an upstream model must coordinate both body and limb motions, how does it acquire that expertise: can a generalist foundation model rely on tools, commands, and code, or must a model learn robot actions as a native modality alongside language? Robot training and native action output remain distinct—a robot-trained model can emit structured text commands, and a generalist can invoke a learned policy as a tool.',
-    debaterLeftAria: 'The Generalist: Tools are enough! Hover or press to highlight.',
-    debaterRightAria: 'The Robotics Specialist: Make actions native! Hover or press to highlight.',
     toolHead: 'The case for tool-using generalists',
     toolBody: 'Across 15 RoboCasa365 tasks (150 trials) in PLAMI, a tool-equipped agent achieved 68% success, and adding a learned policy tool raised success to 80%; keeping the policy while removing direct agent control dropped success to 52%. MobileRUA similarly pairs navigation primitives with direct base, torso, and hand commands.',
     policyHead: 'The case for action-native specialists',
@@ -192,8 +192,6 @@ const I18N = {
     conclusionTitle: 'Conclusion',
     conclusionBody: 'Effective mobile manipulation depends not only on modeling mobility and manipulation jointly, but on how their spatial, temporal, and physical interdependencies are distributed across Planning, Acting, and Controlling. Those architectural choices—shaped by task constraints, robotic embodiments, and inter-module interfaces—directly govern what representations must express and what data must supply. Advancing from isolated demonstrations to reliable, generalizable, and sustained real-world operation calls for tighter cross-layer coordination, morphology-aware transfer across data sources and embodiments, consistent spatiotemporal state across extended interactions, and diagnostic evaluation that attributes coordination gains beyond aggregate task success.',
     citationDraftNote: 'Draft citation. The author list and publication identifier are pending.',
-    paperVersion: 'Paper figure',
-    interactiveVersion: 'Interactive comparison',
     fig1Cap: 'Mobile manipulation from a coordination perspective: door opening illustrates when whole-body coordination is essential (left); the PAC taxonomy, shifting module boundaries, data, and representations explain how it is achieved (center); benchmarks, real-world applications, and open challenges examine what benefits it brings (right).',
     fig2Cap: 'Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations.',
     fig2Lbl: 'Fig. 2.',
@@ -269,7 +267,7 @@ const I18N = {
     removeTitle: '移除',
     bibHeading: 'BIBTEX 引用',
     coverIndex: '研究综述 · 2026 年 12 月 19 日',
-    coverArt: '从左到右依次为轮式移动操作机器人、搭载机械臂的四足机器人、双足人形机器人与轮腿混合机器人。',
+    coverFieldHint: '交互粒子场 · 移动鼠标体验',
     coverTitleMain: '移动操作',
     coverTitleSub: '基于协调视角的综述',
     coverEmblems: '高校校徽',
@@ -279,9 +277,9 @@ const I18N = {
     btnCode: 'GitHub',
     plateTitle: '图 1 — 全文总览',
     plateHint: '点击插图全屏缩放查看',
-    modeFixed: '固定基座',
-    modeSeq: '先移动后操作',
-    modeCoord: '全身协同',
+    modePoor: '站位不当',
+    modePlanned: '规划站位',
+    modeWider: '大幅拉开',
     doorModesAria: '协调模式切换',
     doorSvgAria: '开门任务全身协调交互演示',
     simWall: '墙体',
@@ -289,9 +287,9 @@ const I18N = {
     simHandle: '门把手',
     simReach: '可达范围',
     simDoorArc: '门板轨迹',
-    s1Title: "引言",
-    backgroundTitle: "研究背景",
-    s1P1: '对比下方三种模式：基座固定在原位时，机械臂够不到门把手；先移动到抓取站位停稳再拉门，只能将门拉开一截，随后向内摆动的门板就会撞上静止的基座；在拉门过程中同步后撤并转向，才能既让把手始终保持在可达范围内，又为门板留出通行空间，将门大幅拉开。',
+    s1Title: '引言',
+    backgroundTitle: '研究背景',
+    s1P1: '对比图 1 中的三种开门情形：站位不当时，门把手在拉动中途就会摆出臂展范围；经过规划的固定站位可以在基座不动的情况下将门小幅拉开；若要将门大幅拉开，则需要在拉门的同时协同后撤并转动机身。',
     s1P2: '无论是轮式移动操作机器人、四足机器人、双足人形机器人还是轮腿混合机器人，“如何在机器人系统中分配协调职责”都可展开为以下三个问题：',
     q1Head: '问题一 · 何时需要全身协调？',
     q1Body: '哪些任务只需在接触前选好单一站位，哪些任务又要求机身与末端在交互全程持续协同调整？',
@@ -330,8 +328,6 @@ const I18N = {
     bexpExpCtrl2: '仅需给定手部末端目标',
     generalTitle: '通用智能体还是机器人专用模型？',
     generalLead: '当上游模型需要同时协调机身与肢体运动时，这种能力从何而来：通用基础模型能否依靠工具调用、指令与程序完成协调，还是必须将机器人动作作为原生模态与语言一同学习？机器人领域训练与原生动作输出并不等同——经机器人训练的模型仍可输出结构化文本指令，通用智能体也可将学习策略作为工具调用。',
-    debaterLeftAria: '通用智能体：工具调用已经足够！悬停或点击高亮。',
-    debaterRightAria: '机器人专用模型：必须让动作成为原生模态！悬停或点击高亮。',
     toolHead: '工具调用型通用智能体的论据',
     toolBody: '在 PLAMI 的 15 项 RoboCasa365 任务（150 次试验）中，配备工具集的智能体成功率为 68%，引入学习策略工具后升至 80%；若保留该策略却移除智能体的直接控制，成功率则降至 52%。MobileRUA 同样将导航原语与底盘、躯干及手部的直接控制相结合。',
     policyHead: '动作原生型专用模型的论据',
@@ -406,8 +402,6 @@ const I18N = {
     conclusionTitle: '结论',
     conclusionBody: '高效的移动操作不仅取决于是否对移动与操作进行联合建模，更取决于如何在规划、动作生成与实时控制三层之间分配并消解二者的空间、时间与物理耦合。这些受任务约束、机器人本体与模块接口共同塑造的架构选择，直接决定了表示需要刻画哪些依赖关系、数据又需要提供何种监督。要推动移动操作从孤立技能与受控演示走向可靠、可泛化、可持续的真实环境运行，未来仍需深化跨层协调、实现跨数据源与跨本体的形态感知迁移、在长程交互中维持一致的时空状态，并建立能在总体成功率之外归因协调收益的诊断式评测体系。',
     citationDraftNote: '以下为草稿引用，作者名单与正式发表标识待补。',
-    paperVersion: '论文原图',
-    interactiveVersion: '互动对比',
     fig1Cap: '协调视角下的移动操作：以开门说明何时需要全身协调（左）；围绕 PAC 功能分类、跨层边界演化以及数据与表示阐述如何实现协调（中）；结合评测基准、实际应用与开放问题考察协调带来的收益（右）。',
     fig2Cap: '移动操作协调方法的时间演进（1994—2026）。时间从左向右推进，同一分支内由主干向末端按时间排列；节点底色与圆点标示该方法覆盖规划（P）、动作生成（A）、实时控制（C）或它们的多层组合。',
     fig2Lbl: '图 2',
@@ -623,10 +617,303 @@ function downloadFile(filename, content) {
   URL.revokeObjectURL(a.href);
 }
 
+/* ---------- Cover Hero: Interactive 3D Digital-Matter Particle Field ---------- */
+function initCoverMatter() {
+  const hero = document.getElementById('coverHero');
+  const canvas = document.getElementById('coverMatterCanvas');
+  if (!hero || !canvas) return;
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+
+  function makeGlowSprite(coreColor, midColor, outerColor) {
+    const size = 36;
+    const off = document.createElement('canvas');
+    off.width = size;
+    off.height = size;
+    const octx = off.getContext('2d');
+    const half = size / 2;
+    const g = octx.createRadialGradient(half, half, 0, half, half, half);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.18, coreColor);
+    g.addColorStop(0.46, midColor);
+    g.addColorStop(1, outerColor);
+    octx.fillStyle = g;
+    octx.fillRect(0, 0, size, size);
+    return off;
+  }
+
+  const sprites = [
+    makeGlowSprite('#7ef0ff', 'rgba(56, 214, 255, 0.48)', 'rgba(24, 140, 255, 0)'),
+    makeGlowSprite('#82adff', 'rgba(76, 130, 255, 0.46)', 'rgba(42, 88, 238, 0)'),
+    makeGlowSprite('#a896ff', 'rgba(136, 112, 255, 0.45)', 'rgba(94, 68, 232, 0)'),
+    makeGlowSprite('#d292ff', 'rgba(182, 104, 255, 0.42)', 'rgba(136, 62, 218, 0)'),
+  ];
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let particles = [];
+  let rafId = null;
+  let inView = true;
+
+  const pointer = {
+    x: -9999,
+    y: -9999,
+    vx: 0,
+    vy: 0,
+    nx: 0,
+    ny: 0,
+    tiltX: 0,
+    tiltY: 0,
+    active: false,
+  };
+
+  function fractHash(n) {
+    const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+    return s - Math.floor(s);
+  }
+
+  function buildParticles() {
+    const isMobile = width < 720;
+    const total = isMobile ? 860 : 1840;
+    const mainCount = Math.floor(total * 0.84);
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    particles = new Array(total);
+
+    for (let i = 0; i < total; i++) {
+      const h1 = fractHash(i + 1.17);
+      const h2 = fractHash(i * 1.73 + 5.31);
+      const h3 = fractHash(i * 2.41 + 9.83);
+      let x0, y0, z0, baseSize, alphaBase;
+
+      if (i < mainCount) {
+        const s = (i + 0.5) / mainCount;
+        const phi = Math.acos(1 - 2 * s);
+        const theta = i * golden;
+        const fold = 0.72 + 0.25 * Math.sin(3 * theta + 2.1 * phi) + 0.17 * Math.cos(2 * theta - 3.1 * phi);
+        const shell = 0.78 + 0.36 * h1;
+        const r = fold * shell;
+        x0 = r * Math.sin(phi) * Math.cos(theta) * 1.26;
+        y0 = r * Math.cos(phi) * 0.96 + 0.16 * Math.sin(2.1 * x0 + theta * 0.25);
+        z0 = r * Math.sin(phi) * Math.sin(theta) * 1.08;
+        baseSize = 2.6 + (h2 ** 1.7) * 5.6;
+        alphaBase = 0.34 + h3 * 0.58;
+      } else {
+        x0 = (h1 * 3.2) - 1.85;
+        y0 = (h2 * 2.4) - 1.2;
+        z0 = (h3 * 2.3) - 1.15;
+        baseSize = 2.0 + h2 * 3.6;
+        alphaBase = 0.15 + h3 * 0.34;
+      }
+
+      const gradT = Math.max(0, Math.min(0.999, (x0 * 0.34 - y0 * 0.24 + 0.52) * 0.74 + (h2 - 0.5) * 0.28));
+      const spriteIdx = Math.min(3, Math.floor(gradT * 4));
+
+      particles[i] = {
+        x0,
+        y0,
+        z0,
+        phase: h1 * Math.PI * 2,
+        size: baseSize,
+        alpha: alphaBase,
+        sprite: sprites[spriteIdx],
+        ox: 0,
+        oy: 0,
+        vx: 0,
+        vy: 0,
+      };
+    }
+  }
+
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    const nextW = Math.max(1, Math.round(rect.width));
+    const nextH = Math.max(1, Math.round(rect.height));
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const wasMobile = width > 0 && width < 720;
+    const nowMobile = nextW < 720;
+    const needRebuild = !particles.length || wasMobile !== nowMobile;
+
+    width = nextW;
+    height = nextH;
+    dpr = nextDpr;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (needRebuild) buildParticles();
+    if (prefersReducedMotion()) drawFrame(1600, false);
+  }
+
+  function drawFrame(now, interactive = true) {
+    ctx.clearRect(0, 0, width, height);
+
+    const isMobile = width < 720;
+    const cx = isMobile ? width * 0.52 : width * 0.635;
+    const cy = isMobile ? height * 0.52 : height * 0.50;
+    const cloudScale = isMobile
+      ? Math.min(width * 0.54, height * 0.58)
+      : Math.min(width * 0.41, height * 0.78);
+    const fov = 620;
+
+    pointer.tiltX += (pointer.ny * 0.14 - pointer.tiltX) * 0.05;
+    pointer.tiltY += (pointer.nx * 0.18 - pointer.tiltY) * 0.05;
+    pointer.vx *= 0.88;
+    pointer.vy *= 0.88;
+
+    const t = now * 0.00028;
+    const ay = t * 0.88 + pointer.tiltY;
+    const ax = -0.24 + Math.sin(t * 0.72) * 0.07 + pointer.tiltX;
+    const cosY = Math.cos(ay), sinY = Math.sin(ay);
+    const cosX = Math.cos(ax), sinX = Math.sin(ax);
+
+    const repelR = isMobile ? 108 : 152;
+    const repelR2 = repelR * repelR;
+
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const wx = interactive ? Math.sin(t * 2.4 + p.phase) * 0.036 : 0;
+      const wy = interactive ? Math.cos(t * 2.1 + p.phase * 1.27) * 0.036 : 0;
+      const wz = interactive ? Math.sin(t * 1.85 + p.x0 * 2.1) * 0.042 : 0;
+
+      const px0 = p.x0 + wx;
+      const py0 = p.y0 + wy;
+      const pz0 = p.z0 + wz;
+
+      const rx = px0 * cosY + pz0 * sinY;
+      const rz1 = -px0 * sinY + pz0 * cosY;
+      const ry = py0 * cosX - rz1 * sinX;
+      const rz = py0 * sinX + rz1 * cosX;
+
+      const zWorld = rz * cloudScale;
+      const scale = fov / Math.max(140, fov + zWorld);
+      const baseX = cx + rx * cloudScale * scale;
+      const baseY = cy + ry * cloudScale * scale;
+
+      let rimBoost = 0;
+      if (interactive) {
+        if (pointer.active) {
+          const dx = (baseX + p.ox) - pointer.x;
+          const dy = (baseY + p.oy) - pointer.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < repelR2 && d2 > 0.04) {
+            const d = Math.sqrt(d2);
+            const falloff = 1 - d / repelR;
+            const force = falloff * falloff;
+            const nx = dx / d;
+            const ny = dy / d;
+            p.vx += nx * force * 3.5 + (pointer.vx * 0.15 - ny * force * 0.65) * falloff;
+            p.vy += ny * force * 3.5 + (pointer.vy * 0.15 + nx * force * 0.65) * falloff;
+            rimBoost = falloff * 0.24;
+          }
+        }
+        p.vx = (p.vx - p.ox * 0.052) * 0.87;
+        p.vy = (p.vy - p.oy * 0.052) * 0.87;
+        p.ox += p.vx;
+        p.oy += p.vy;
+      }
+
+      const sx = baseX + p.ox;
+      const sy = baseY + p.oy;
+      if (sx < -24 || sx > width + 24 || sy < -24 || sy > height + 24) continue;
+
+      const depthFactor = Math.max(0.22, Math.min(1.35, (scale - 0.62) * 1.38));
+      const drawSize = p.size * scale * 1.25;
+      const alpha = Math.min(0.98, p.alpha * depthFactor + rimBoost);
+
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(p.sprite, sx - drawSize * 0.5, sy - drawSize * 0.5, drawSize, drawSize);
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function loop(now) {
+    if (!inView || document.hidden || prefersReducedMotion()) {
+      rafId = null;
+      return;
+    }
+    drawFrame(now, true);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function ensureRunning() {
+    if (prefersReducedMotion()) {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      drawFrame(1600, false);
+      return;
+    }
+    if (rafId === null && inView && !document.hidden) {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  function updatePointer(e) {
+    const rect = hero.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    if (pointer.active) {
+      pointer.vx = Math.max(-42, Math.min(42, x - pointer.x));
+      pointer.vy = Math.max(-42, Math.min(42, y - pointer.y));
+    }
+    pointer.x = x;
+    pointer.y = y;
+    pointer.nx = (x / Math.max(1, width)) * 2 - 1;
+    pointer.ny = (y / Math.max(1, height)) * 2 - 1;
+    pointer.active = true;
+  }
+
+  hero.addEventListener('pointermove', updatePointer, { passive: true });
+  hero.addEventListener('pointerdown', updatePointer, { passive: true });
+  hero.addEventListener('pointerleave', () => {
+    pointer.active = false;
+    pointer.nx = 0;
+    pointer.ny = 0;
+  }, { passive: true });
+  hero.addEventListener('pointerup', e => {
+    if (e.pointerType === 'touch') pointer.active = false;
+  }, { passive: true });
+
+  resize();
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(resize).observe(hero);
+  } else {
+    window.addEventListener('resize', resize, { passive: true });
+  }
+
+  const io = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    if (inView) ensureRunning();
+    else if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }, { threshold: 0.05 });
+  io.observe(hero);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else {
+      ensureRunning();
+    }
+  });
+
+  ensureRunning();
+}
+
 /* ---------- §1 Interactive Door-Opening Coordination Demo ---------- */
 function solve2LinkIK(bx, by, tx, ty, l1, l2) {
   let dx = tx - bx, dy = ty - by;
-  let dist = Math.hypot(dx, dy);
+  const rawDist = Math.hypot(dx, dy);
+  let dist = rawDist;
   const maxR = l1 + l2 - 1;
   if (dist > maxR) {
     dx = (dx / dist) * maxR;
@@ -641,87 +928,156 @@ function solve2LinkIK(bx, by, tx, ty, l1, l2) {
     ex: bx + l1 * Math.cos(baseA + aA * 0.85),
     ey: by + l1 * Math.sin(baseA + aA * 0.85),
     gx: bx + dx,
-    gy: by + dy
+    gy: by + dy,
+    clamped: rawDist > maxR + 0.5,
+  };
+}
+
+function doorHandleCoords(doorAngle) {
+  const rad = (doorAngle * Math.PI) / 180;
+  return {
+    hx: 270 + 136 * Math.cos(rad) - 9 * Math.sin(rad),
+    hy: 40 + 136 * Math.sin(rad) + 9 * Math.cos(rad),
+    tipX: 270 + 150 * Math.cos(rad),
+    tipY: 40 + 150 * Math.sin(rad),
   };
 }
 
 function renderDoorSim(t) {
   state.simT = t;
   const mode = state.simMode;
-  const hingeX = 270, hingeY = 40, handleOffset = 136;
-  const L1 = 54, L2 = 52;
+  const isZh = CURRENT_LANG === 'zh';
+  const L1 = 55, L2 = 51; // maxR = 105, matching #simWorkspace r="105"
 
-  let bx = 420, by = 224, bAngle = -90, doorAngle = 0;
-  let showAlert = false, alertText = '', alertX = 360, alertY = 115, trail = '';
+  let bx = 444, by = 140, bAngle = -116, doorAngle = 0, pulledArcAngle = 0;
+  let trail = '', showStartGhost = false;
+  let alertCfg = null;
 
-  if (mode === 'fixed') {
-    bx = 425; by = 232; bAngle = -95;
-    const tx = hingeX + handleOffset, ty = hingeY + 9;
-    const rx = bx - 6, ry = by - 44;
-    const ik = solve2LinkIK(bx, by, rx + (tx - rx) * t, ry + (ty - ry) * t, L1, L2);
-    if (t > 0.7) {
-      showAlert = true;
-      alertText = CURRENT_LANG === 'zh' ? '超出臂展（不可达）' : 'OUT OF REACH';
-      alertX = (ik.gx + tx) / 2; alertY = (ik.gy + ty) / 2;
+  if (mode === 'poor') {
+    // Poor fixed stance: grasps closed handle initially (0°), loses reach partway (~22.2°) as door swings out
+    bx = 496; by = 84; bAngle = -148;
+    const split = 0.52;
+    if (t <= split) {
+      doorAngle = (t / split) * 22.2;
+    } else {
+      doorAngle = 22.2 + ((t - split) / (1 - split)) * 13.8; // swings to 36° beyond reach boundary
     }
-    paintSim(bx, by, bAngle, 0, ik, showAlert, alertText, alertX, alertY, '');
+    pulledArcAngle = Math.min(doorAngle, 22.2);
+    const { hx, hy } = doorHandleCoords(doorAngle);
+    const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
+    if (t > split + 0.04 && ik.clamped) {
+      const mx = (ik.gx + hx) * 0.5;
+      const my = (ik.gy + hy) * 0.5;
+      alertCfg = {
+        tone: 'fail',
+        text: isZh ? '✕ 中途超出臂展' : '✕ REACH LOST',
+        targetX: mx - 8,
+        targetY: my + 2,
+        gap: { x1: ik.gx, y1: ik.gy, x2: hx, y2: hy, mx, my },
+      };
+    }
+    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, alertCfg });
     return;
   }
 
-  if (mode === 'sequential') {
-    if (t <= 0.45) {
-      const p = t / 0.45;
-      bx = 420 - 38 * p; by = 232 - 102 * p; bAngle = -90 - 10 * p;
-    } else {
-      bx = 382; by = 130; bAngle = -100;
-      const p = (t - 0.45) / 0.55;
-      doorAngle = Math.min(39, p * 44);
-      if (doorAngle >= 33) {
-        showAlert = true;
-        alertText = CURRENT_LANG === 'zh' ? '门板撞击静止底盘' : 'DOOR HITS PARKED BASE';
-        alertX = 374; alertY = 110;
-      }
+  if (mode === 'planned') {
+    // Planned fixed stance: well-chosen stationary pose keeps handle reachable for a short 38° pull without collision
+    bx = 444; by = 140; bAngle = -116;
+    doorAngle = 38 * t;
+    pulledArcAngle = doorAngle;
+    const { hx, hy } = doorHandleCoords(doorAngle);
+    const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
+    if (t > 0.62) {
+      alertCfg = {
+        tone: 'info',
+        text: isZh ? '✓ 原地小幅拉开 · 38°' : '✓ SHORT PULL · 38°',
+        targetX: hx - 8,
+        targetY: hy + 2,
+      };
     }
-    trail = 'M 420 232 L 382 130';
-  } else {
-    if (t <= 0.30) {
-      const p = t / 0.30;
-      bx = 420 - 16 * p; by = 224 - 88 * p; bAngle = -90 - 8 * p;
-    } else {
-      const p = (t - 0.30) / 0.70;
-      doorAngle = p * 82;
-      const rad = (doorAngle * Math.PI) / 180;
-      bx = 404 - 52 * Math.sin(rad) + 12 * p;
-      by = 136 + 68 * p;
-      bAngle = -98 - 44 * p;
-    }
-    trail = 'M 420 224 L 404 136 Q 372 176 364 204';
+    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, alertCfg });
+    return;
   }
 
-  const rad = (doorAngle * Math.PI) / 180;
-  const hx = hingeX + handleOffset * Math.cos(rad) - 9 * Math.sin(rad);
-  const hy = hingeY + handleOffset * Math.sin(rad) + 9 * Math.cos(rad);
-  const reachF = Math.min(1, t / (mode === 'sequential' ? 0.45 : 0.30));
-  const rx = bx - 8, ry = by - 36;
-  const ik = solve2LinkIK(bx, by, rx + (hx - rx) * reachF, ry + (hy - ry) * reachF, L1, L2);
-  paintSim(bx, by, bAngle, doorAngle, ik, showAlert, alertText, alertX, alertY, trail);
+  // Wider Pull: repositions and rotates body backward during the pull for a full 84° opening
+  doorAngle = 84 * t;
+  pulledArcAngle = doorAngle;
+  bx = 444 - 108 * t;
+  by = 140 + 92 * Math.sin(t * Math.PI * 0.56);
+  bAngle = -116 - 32 * t;
+  showStartGhost = t > 0.06;
+
+  if (t > 0.02) {
+    const steps = Math.max(2, Math.round(t * 18));
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const u = (i / steps) * t;
+      const px = 444 - 108 * u;
+      const py = 140 + 92 * Math.sin(u * Math.PI * 0.56);
+      pts.push(`${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`);
+    }
+    trail = pts.join(' ');
+  }
+
+  const { hx, hy } = doorHandleCoords(doorAngle);
+  const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
+  if (t > 0.62) {
+    alertCfg = {
+      tone: 'good',
+      text: isZh ? '✓ 协同后撤 · 84°' : '✓ STEP BACK · 84°',
+      targetX: hx - 7,
+      targetY: hy - 1,
+    };
+  }
+  paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, alertCfg });
 }
 
-function paintSim(bx, by, bAngle, doorAngle, ik, showAlert, alertText, alertX, alertY, trail) {
+function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, alertCfg }) {
   const doorEl = document.getElementById('simDoorGroup');
   if (!doorEl) return;
-  doorEl.setAttribute('transform', `rotate(${doorAngle} 270 40)`);
+  doorEl.setAttribute('transform', `rotate(${doorAngle.toFixed(2)} 270 40)`);
   document.getElementById('simRobotBase').setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) rotate(${bAngle.toFixed(1)})`);
+
+  const palette = state.simMode === 'wider'
+    ? { stroke: '#23765b', wsFill: 'rgba(35,118,91,0.055)', sectorFill: 'rgba(35,118,91,0.09)', pillFill: '#eef7f3', pillInk: '#23765b' }
+    : (state.simMode === 'poor'
+      ? { stroke: '#b83232', wsFill: 'rgba(184,50,50,0.045)', sectorFill: 'rgba(184,50,50,0.075)', pillFill: '#fdf0f0', pillInk: '#b83232' }
+      : { stroke: '#3b5bdb', wsFill: 'rgba(59,91,219,0.05)', sectorFill: 'rgba(59,91,219,0.085)', pillFill: '#edf2ff', pillInk: '#294cc8' });
+
   const ws = document.getElementById('simWorkspace');
   ws.setAttribute('cx', bx.toFixed(1));
   ws.setAttribute('cy', by.toFixed(1));
-  const col = state.simMode === 'coordinated' ? '#23765b' : (state.simMode === 'fixed' ? '#b83232' : '#b25626');
-  ws.setAttribute('stroke', col);
-  ws.setAttribute('fill', state.simMode === 'coordinated' ? 'rgba(35,118,91,0.05)' : 'rgba(59,91,219,0.04)');
+  ws.setAttribute('stroke', palette.stroke);
+  ws.setAttribute('fill', palette.wsFill);
+
+  const sectorEl = document.getElementById('simSweepSector');
+  if (sectorEl) {
+    if (doorAngle > 0.5) {
+      const { tipX, tipY } = doorHandleCoords(doorAngle);
+      sectorEl.setAttribute('d', `M 270 40 L 420 40 A 150 150 0 0 1 ${tipX.toFixed(1)} ${tipY.toFixed(1)} Z`);
+      sectorEl.setAttribute('fill', palette.sectorFill);
+    } else {
+      sectorEl.setAttribute('d', '');
+    }
+  }
+
+  const arcEl = document.getElementById('simHandleArc');
+  if (arcEl) {
+    if (pulledArcAngle > 0.5) {
+      const { hx, hy } = doorHandleCoords(pulledArcAngle);
+      arcEl.setAttribute('d', `M 406 49 A 136.3 136.3 0 0 1 ${hx.toFixed(1)} ${hy.toFixed(1)}`);
+      arcEl.setAttribute('stroke', palette.stroke);
+    } else {
+      arcEl.setAttribute('d', '');
+    }
+  }
 
   const tr = document.getElementById('simBaseTrail');
   tr.setAttribute('d', trail);
-  tr.setAttribute('stroke', col);
+  tr.setAttribute('stroke', palette.stroke);
+
+  const ghost = document.getElementById('simStartGhost');
+  if (ghost) ghost.setAttribute('opacity', showStartGhost ? '0.75' : '0');
 
   const a1 = document.getElementById('simArm1');
   a1.setAttribute('x1', bx.toFixed(1)); a1.setAttribute('y1', by.toFixed(1));
@@ -731,22 +1087,47 @@ function paintSim(bx, by, bAngle, doorAngle, ik, showAlert, alertText, alertX, a
   a2.setAttribute('x2', ik.gx.toFixed(1)); a2.setAttribute('y2', ik.gy.toFixed(1));
   document.getElementById('simElbow').setAttribute('cx', ik.ex.toFixed(1));
   document.getElementById('simElbow').setAttribute('cy', ik.ey.toFixed(1));
-  document.getElementById('simGripper').setAttribute('cx', ik.gx.toFixed(1));
-  document.getElementById('simGripper').setAttribute('cy', ik.gy.toFixed(1));
+  const grip = document.getElementById('simGripper');
+  grip.setAttribute('cx', ik.gx.toFixed(1));
+  grip.setAttribute('cy', ik.gy.toFixed(1));
+  grip.setAttribute('fill', ik.clamped ? '#b83232' : '#3b5bdb');
 
-  const ag = document.getElementById('simAlert');
-  ag.setAttribute('opacity', showAlert ? '1' : '0');
-  if (showAlert) {
-    document.getElementById('simAlertRing').setAttribute('cx', alertX.toFixed(1));
-    document.getElementById('simAlertRing').setAttribute('cy', alertY.toFixed(1));
-    const ln = document.getElementById('simAlertLine');
-    ln.setAttribute('x1', (alertX - 12).toFixed(1));
-    ln.setAttribute('y1', (alertY + 8).toFixed(1));
-    ln.setAttribute('x2', '230');
-    ln.setAttribute('y2', '168');
-    document.getElementById('simAlertText').textContent = alertText;
+  const gapGroup = document.getElementById('simReachGapGroup');
+  if (gapGroup) {
+    if (alertCfg && alertCfg.gap) {
+      const { x1, y1, x2, y2, mx, my } = alertCfg.gap;
+      gapGroup.setAttribute('opacity', '1');
+      const gl = document.getElementById('simReachGapLine');
+      gl.setAttribute('x1', x1.toFixed(1)); gl.setAttribute('y1', y1.toFixed(1));
+      gl.setAttribute('x2', x2.toFixed(1)); gl.setAttribute('y2', y2.toFixed(1));
+      document.getElementById('simReachCross').setAttribute('transform', `translate(${mx.toFixed(1)}, ${my.toFixed(1)})`);
+    } else {
+      gapGroup.setAttribute('opacity', '0');
+    }
   }
 
+  const ag = document.getElementById('simAlert');
+  ag.setAttribute('opacity', alertCfg ? '1' : '0');
+  if (alertCfg) {
+    const pill = document.getElementById('simAlertPill');
+    const txt = document.getElementById('simAlertText');
+    const ln = document.getElementById('simAlertLine');
+    if (pill) {
+      pill.setAttribute('fill', palette.pillFill);
+      pill.setAttribute('stroke', palette.stroke);
+    }
+    if (txt) {
+      txt.setAttribute('fill', palette.pillInk);
+      txt.textContent = alertCfg.text;
+    }
+    if (ln) {
+      ln.setAttribute('stroke', palette.stroke);
+      ln.setAttribute('x1', alertCfg.targetX.toFixed(1));
+      ln.setAttribute('y1', alertCfg.targetY.toFixed(1));
+      ln.setAttribute('x2', '220');
+      ln.setAttribute('y2', '168');
+    }
+  }
 }
 
 function updateSimCopy() {
@@ -754,31 +1135,41 @@ function updateSimCopy() {
   if (!el) return;
   const isZh = CURRENT_LANG === 'zh';
   const map = {
-    fixed: {
+    poor: {
       cls: 'st-fail',
-      tag: isZh ? '不可达' : 'Unreachable',
-      txt: isZh ? '基座固定在初始位姿时，门把手位于机械臂可达工作空间之外。' : 'With the base fixed at its initial pose, the door handle lies outside the arm’s reachable workspace.'
+      tag: isZh ? '✕ 中途超出臂展' : '✕ Reach Lost',
+      txt: isZh
+        ? '机械臂起初能够握住闭合的门把手，但门板向内摆动中途把手便越出了固定基座的可达空间。'
+        : 'The arm grasps the closed handle initially, but the swinging arc carries the handle outside the fixed workspace partway through the pull.'
     },
-    sequential: {
-      cls: 'st-warn',
-      tag: isZh ? '门板受阻' : 'Blocked Swing',
-      txt: isZh ? '先停在抓取站位再拉门只能拉开一截，向内摆动的门板很快会撞上静止的基座。' : 'Parking at a grasping stance opens the door partway before the inward-swinging panel collides with the stationary base.'
+    planned: {
+      cls: 'st-info',
+      tag: isZh ? '✓ 小幅拉开' : '✓ Short Pull',
+      txt: isZh
+        ? '合理规划的固定站位使把手在 38° 小幅开启内始终处于臂展之中且不撞门板；更大的开启角度则超出固定基座的可达范围。'
+        : 'A well-chosen stance keeps the handle inside the arm’s reach for a limited 38° opening from a fixed base; wider angles lie beyond fixed reach.'
     },
-    coordinated: {
+    wider: {
       cls: 'st-good',
-      tag: isZh ? '全身协同' : 'Coordinated',
-      txt: isZh ? '基座沿门板摆动弧线连续后撤并转向，同时保持手臂可达性与无碰撞净空。' : 'The base retreats and rotates continuously along the door arc, preserving both arm reachability and collision clearance.'
+      tag: isZh ? '✓ 协同后撤' : '✓ Step Back',
+      txt: isZh
+        ? '在拉门过程中同步后撤并转动机身，既令把手始终保持可达，又避开门板扫掠路径，实现 84° 大幅开启。'
+        : 'Repositioning and rotating the body backward during the pull keeps the handle within reach and clears the sweeping door for a full 84° opening.'
     }
   };
-  const info = map[state.simMode];
-  el.innerHTML = `<span class="bubble-status ${info.cls}">${info.tag}</span>${esc(info.txt)}`;
+  const info = map[state.simMode] || map.wider;
+  el.innerHTML = `<span class="bubble-status ${info.cls}">${esc(info.tag)}</span>${esc(info.txt)}`;
 }
 
 function startDoorLoop() {
   cancelAnimationFrame(state.simAnimId);
+  if (prefersReducedMotion()) {
+    renderDoorSim(1);
+    return;
+  }
   const start = performance.now();
-  const motionMs = 2200;
-  const holdMs = 800;
+  const motionMs = 2300;
+  const holdMs = 950;
   function tick(now) {
     const elapsed = (now - start) % (motionMs + holdMs);
     const t = Math.min(1, elapsed / motionMs);
@@ -800,7 +1191,6 @@ function renderInlineRefs(ids) {
 
 /* ---------- §2 Animated Boundary Expansion Diagram (Fig. 4) ---------- */
 const BEXP_CYCLE_MS = 5350;
-const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp01 = v => Math.max(0, Math.min(1, v));
 const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2);
 const easeOutCubic = t => 1 - ((1 - clamp01(t)) ** 3);
@@ -1019,12 +1409,6 @@ function updateBoundaryChrome(phase, tone, progress) {
     zoomBtn.title = dict.bexpZoom;
     zoomBtn.setAttribute('aria-label', dict.bexpZoom);
   }
-  const debateZoomBtn = document.getElementById('btnDebateZoom');
-  if (debateZoomBtn) {
-    debateZoomBtn.dataset.altText = dict.fig5Cap;
-    debateZoomBtn.title = dict.bexpZoom;
-    debateZoomBtn.setAttribute('aria-label', dict.bexpZoom);
-  }
 
   if (state.activeStack === 'all') {
     document.querySelectorAll('#stackDetailPanel .boundary-mini-card').forEach(card => {
@@ -1235,107 +1619,6 @@ function initBoundaryFigure() {
     }
   }, { threshold: 0.2 });
   observer.observe(fig);
-}
-
-function initDebateFigure() {
-  const stage = document.getElementById('debateStage');
-  if (!stage) return;
-
-  const views = document.querySelectorAll('#debateViews button');
-  views.forEach(button => button.addEventListener('click', () => {
-    views.forEach(view => {
-      const selected = view === button;
-      view.classList.toggle('active', selected);
-      view.setAttribute('aria-pressed', String(selected));
-      document.getElementById(view.getAttribute('aria-controls')).hidden = !selected;
-    });
-    hoveredSide = pinnedSide = '';
-    syncDebateState();
-  }));
-
-  const debaters = Array.from(stage.querySelectorAll('.debater[data-side]'));
-  const cols = Array.from(document.querySelectorAll('.general-comparison .h-col[data-debate-col]'));
-  let hoveredSide = '';
-  let pinnedSide = '';
-
-  function syncDebateState() {
-    const active = hoveredSide || pinnedSide;
-    stage.dataset.active = active;
-    debaters.forEach(el => {
-      el.setAttribute('aria-pressed', String(el.dataset.side === pinnedSide));
-    });
-    cols.forEach(col => {
-      col.classList.toggle('is-highlighted', Boolean(active) && col.dataset.debateCol === active);
-    });
-  }
-
-  debaters.forEach(el => {
-    const side = el.dataset.side;
-    el.addEventListener('pointerenter', e => {
-      if (e.pointerType === 'touch') return;
-      hoveredSide = side;
-      syncDebateState();
-    });
-    el.addEventListener('pointerleave', e => {
-      if (e.pointerType === 'touch') return;
-      if (hoveredSide === side) {
-        hoveredSide = '';
-        syncDebateState();
-      }
-    });
-    el.addEventListener('click', () => {
-      pinnedSide = pinnedSide === side ? '' : side;
-      if (!pinnedSide && hoveredSide === side) hoveredSide = '';
-      syncDebateState();
-    });
-    el.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        pinnedSide = pinnedSide === side ? '' : side;
-        syncDebateState();
-      } else if (e.key === 'Escape' && (pinnedSide || hoveredSide)) {
-        pinnedSide = '';
-        hoveredSide = '';
-        syncDebateState();
-      }
-    });
-    el.addEventListener('focus', () => {
-      if (!hoveredSide) {
-        hoveredSide = side;
-        syncDebateState();
-      }
-    });
-    el.addEventListener('blur', () => {
-      if (hoveredSide === side) {
-        hoveredSide = '';
-        syncDebateState();
-      }
-    });
-  });
-
-  cols.forEach(col => {
-    const side = col.dataset.debateCol;
-    col.addEventListener('pointerenter', e => {
-      if (e.pointerType === 'touch') return;
-      hoveredSide = side;
-      syncDebateState();
-    });
-    col.addEventListener('pointerleave', e => {
-      if (e.pointerType === 'touch') return;
-      if (hoveredSide === side) {
-        hoveredSide = '';
-        syncDebateState();
-      }
-    });
-  });
-
-  document.addEventListener('click', e => {
-    if (!pinnedSide) return;
-    if (!(e.target instanceof Element) || !e.target.closest('#generalist-specialist, .general-comparison')) {
-      pinnedSide = '';
-      syncDebateState();
-    }
-  });
 }
 
 function renderStacks() {
@@ -2101,11 +2384,6 @@ function applyLanguage(lang) {
   if (hitP) hitP.setAttribute('aria-label', dict.bexpHitPolicyAria);
   if (hitC) hitC.setAttribute('aria-label', dict.bexpHitCtrlAria);
 
-  const debL = document.querySelector('.debater-left');
-  const debR = document.querySelector('.debater-right');
-  if (debL) debL.setAttribute('aria-label', dict.debaterLeftAria);
-  if (debR) debR.setAttribute('aria-label', dict.debaterRightAria);
-
   const tlOverlay = document.getElementById('timelineOverlay');
   if (tlOverlay) tlOverlay.setAttribute('aria-label', dict.timelineOverlayAria);
 
@@ -2379,6 +2657,7 @@ async function init() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initCoverMatter();
   initDatasetCards();
   const mascot = document.querySelector('.morphi-peek');
   const greetButton = document.getElementById('greetMorphi');
@@ -2507,7 +2786,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   autoplay.observe(demo);
   initBoundaryFigure();
-  initDebateFigure();
   document.querySelectorAll('.mode-pill').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261219-9" />
+  <link rel="stylesheet" href="styles.css?v=20261219-10" />
 </head>
 <body>
 
@@ -45,7 +45,8 @@
 
   <!-- ===================== RESEARCH COVER ===================== -->
   <section class="monograph-cover" id="top">
-    <div class="cover-hero">
+    <div class="cover-hero" id="coverHero">
+      <canvas class="cover-matter-canvas" id="coverMatterCanvas" aria-hidden="true"></canvas>
       <header class="wrap cover-header">
         <p class="cover-index" data-i18n="coverIndex">RESEARCH SURVEY · 19 DEC 2026</p>
         <h1 class="cover-display">
@@ -83,7 +84,7 @@
           <image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emblemOutlines)"/>
         </svg>
       </header>
-      <img class="cover-art" src="assets/figs/cover-embodiments.webp" alt="From left to right, a wheeled manipulator, a quadruped with an arm, a bipedal humanoid and a wheel-legged hybrid." data-alt="coverArt" width="1402" height="1122" fetchpriority="high" />
+      <span class="cover-field-hint" aria-hidden="true" data-i18n="coverFieldHint">INTERACTIVE FIELD · MOVE CURSOR</span>
     </div>
 
     <div class="wrap cover-inner">
@@ -136,14 +137,14 @@
         <!-- ===== §1 INTRODUCTION ===== -->
         <section class="article-section" id="perspective">
           <h2 data-i18n="s1Title">Introduction</h2>
-          <p class="prose" data-i18n="s1P1">Compare the three modes below. From an unadjusted fixed stance, the handle remains out of reach. Moving to a grasping stance before pulling opens the door partway until the swinging panel collides with the parked base. Repositioning and rotating the body during the pull keeps the handle within reach and the base clear for a wide opening.</p>
+          <p class="prose" data-i18n="s1P1">Compare the three door-opening cases from Fig. 1. From a poor stance, the handle swings out of reach partway through the pull. A well-chosen planned stance enables a short opening from a fixed base, whereas opening the door wide requires repositioning the body backward as it pulls.</p>
 
           <!-- Interactive Door-Opening Kinematic Demo -->
           <div class="wash-panel demo-stage-panel" id="door-demo">
             <div class="pill-selector left" style="margin:0;" role="group" aria-label="Coordination modes">
-              <button type="button" class="sel-btn mode-pill" data-mode="fixed" data-i18n="modeFixed">Fixed-Base</button>
-              <button type="button" class="sel-btn mode-pill" data-mode="sequential" data-i18n="modeSeq">Move-then-Manipulate</button>
-              <button type="button" class="sel-btn mode-pill active" data-mode="coordinated" data-i18n="modeCoord">Coordinated</button>
+              <button type="button" class="sel-btn mode-pill" data-mode="poor" data-i18n="modePoor">Poor Stance</button>
+              <button type="button" class="sel-btn mode-pill" data-mode="planned" data-i18n="modePlanned">Planned Stance</button>
+              <button type="button" class="sel-btn mode-pill active" data-mode="wider" data-i18n="modeWider">Wider Pull</button>
             </div>
 
             <div class="exhibit-canvas">
@@ -162,12 +163,15 @@
                 <text x="52" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5" data-i18n="simWall">WALL</text>
                 <text x="488" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5" data-i18n="simDoorway">DOORWAY</text>
 
-                <!-- Door Hinge & Sweep Arc -->
-                <path d="M 420 40 A 150 150 0 0 1 270 190" fill="none" stroke="#c3cddc" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <!-- Door Hinge, Full Reference Sweep Arc & Active Swept Sector -->
+                <path id="simSweepSector" d="" fill="rgba(35,118,91,0.09)" stroke="none"/>
+                <path d="M 420 40 A 150 150 0 0 1 285.7 189.2" fill="none" stroke="#c3cddc" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path id="simHandleArc" d="" fill="none" stroke="#3b5bdb" stroke-width="2.4" stroke-linecap="round"/>
                 <circle cx="270" cy="40" r="5.5" fill="#59677b"/>
 
                 <!-- Base Path Trail -->
-                <path id="simBaseTrail" d="" fill="none" stroke="#23765b" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+                <path id="simBaseTrail" d="" fill="none" stroke="#23765b" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.82"/>
+                <circle id="simStartGhost" cx="444" cy="140" r="5" fill="none" stroke="#23765b" stroke-width="1.4" stroke-dasharray="2 2" opacity="0"/>
 
                 <!-- Door Panel & Handle -->
                 <g id="simDoorGroup">
@@ -176,7 +180,16 @@
                 </g>
 
                 <!-- Workspace Reach Circle -->
-                <circle id="simWorkspace" cx="380" cy="224" r="106" fill="rgba(59,91,219,0.05)" stroke="#3b5bdb" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <circle id="simWorkspace" cx="380" cy="224" r="105" fill="rgba(59,91,219,0.05)" stroke="#3b5bdb" stroke-width="1.3" stroke-dasharray="4 4"/>
+
+                <!-- Reach-Lost Gap Line & Cross (Poor Stance) -->
+                <g id="simReachGapGroup" opacity="0">
+                  <line id="simReachGapLine" x1="0" y1="0" x2="0" y2="0" stroke="#b83232" stroke-width="2" stroke-dasharray="3 3"/>
+                  <g id="simReachCross">
+                    <circle cx="0" cy="0" r="8" fill="#fdf0f0" stroke="#b83232" stroke-width="1.4"/>
+                    <path d="M -3.4 -3.4 L 3.4 3.4 M 3.4 -3.4 L -3.4 3.4" stroke="#b83232" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+                </g>
 
                 <!-- Robot Base -->
                 <g id="simRobotBase">
@@ -195,12 +208,11 @@
                 <circle id="simElbow" cx="395" cy="180" r="4" fill="#ffffff" stroke="#17233c" stroke-width="1.8"/>
                 <circle id="simGripper" cx="405" cy="145" r="5" fill="#3b5bdb" stroke="#ffffff" stroke-width="1.5"/>
 
-                <!-- Clean Status Callout -->
+                <!-- Clean Outcome Badge Callout (mirrors Fig. 1 Left badges: ✕ Reach Lost / ✓ Short Pull / ✓ Step Back) -->
                 <g id="simAlert" opacity="0">
-                  <circle id="simAlertRing" cx="370" cy="112" r="14" fill="rgba(184,50,50,0.16)" stroke="#b83232" stroke-width="1.8"/>
-                  <line id="simAlertLine" x1="358" y1="120" x2="230" y2="168" stroke="#b83232" stroke-width="1.3" stroke-dasharray="3 3"/>
-                  <rect x="44" y="154" width="186" height="28" rx="14" fill="#fdf0f0" stroke="#b83232" stroke-width="1.2"/>
-                  <text id="simAlertText" x="137" y="172" text-anchor="middle" fill="#b83232" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">COLLISION</text>
+                  <line id="simAlertLine" x1="358" y1="120" x2="220" y2="168" stroke="#b83232" stroke-width="1.3" stroke-dasharray="3 3"/>
+                  <rect id="simAlertPill" x="44" y="154" width="176" height="28" rx="14" fill="#fdf0f0" stroke="#b83232" stroke-width="1.3"/>
+                  <text id="simAlertText" x="132" y="172" text-anchor="middle" fill="#b83232" font-family="IBM Plex Mono, monospace" font-size="10.8" font-weight="700">✕ REACH LOST</text>
                 </g>
 
                 <!-- Minimal Legend -->
@@ -458,138 +470,19 @@
 
           <h3 id="framework-generalists" data-i18n="generalTitle">Generalist Agents or Robotics Specialists?</h3>
           <p class="prose" data-i18n="generalLead">When an upstream model must coordinate both body and limb motions, how does it acquire that expertise: can a generalist foundation model rely on tools, commands, and code, or must a model learn robot actions as a native modality alongside language? Robot training and native action output remain distinct—a robot-trained model can emit structured text commands, and a generalist can invoke a learned policy as a tool.</p>
-          <figure class="clean-figure debate-figure" id="generalist-specialist">
-            <div class="pill-selector" id="debateViews" role="group" aria-labelledby="framework-generalists">
-              <button type="button" class="sel-btn active" aria-pressed="true" aria-controls="debatePaper" data-i18n="paperVersion">Paper figure</button>
-              <button type="button" class="sel-btn" aria-pressed="false" aria-controls="debateStage" data-i18n="interactiveVersion">Interactive comparison</button>
-            </div>
-            <button id="debatePaper" class="clean-figure-frame figure-zoom" type="button" data-lightbox="assets/figs/generalist-specialist.webp?v=20261219" aria-labelledby="generalist-specialist-caption">
+          <figure class="clean-figure" id="generalist-specialist">
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/generalist-specialist.webp?v=20261219" aria-labelledby="generalist-specialist-caption">
               <img src="assets/figs/generalist-specialist.webp?v=20261219" width="1263" height="738" loading="lazy" alt="Tool-using generalists vs. action-native robotics specialists. A generalist coordinates motion through tools, commands, or programs (left), whereas a specialist learns to predict actions natively alongside language (right). Both support cross-layer capabilities: a specialist can reason across tasks, and a generalist can invoke a learned policy as a tool." data-alt="fig5Cap" />
             </button>
-            <div class="clean-figure-frame debate-frame" id="debateStage" data-active="" hidden>
-              <button type="button" class="boundary-ctrl-btn icon-only debate-zoom-btn" id="btnDebateZoom" data-lightbox="assets/figs/generalist-specialist.webp?v=20261219" data-alt-text="Tool-using generalists vs. action-native robotics specialists. A generalist coordinates motion through tools, commands, or programs (left), whereas a specialist learns to predict actions natively alongside language (right). Both support cross-layer capabilities: a specialist can reason across tasks, and a generalist can invoke a learned policy as a tool." title="Inspect static figure" aria-label="Inspect static figure">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-              </button>
-
-              <svg id="debateSvg" class="debate-svg" viewBox="0 0 1698 926" role="img" aria-labelledby="debateSvgTitle debateSvgDesc">
-                <title id="debateSvgTitle">Generalist or Specialist for Mobile Manipulation?</title>
-                <desc id="debateSvgDesc">Interactive debate between The Generalist (Tool-Using LLM) and The Robotics Specialist (Action-Native Policy). Hover or select either debater to highlight them, lift their signboard with both hands, and animate their callout.</desc>
-                <defs>
-                  <radialGradient id="debateGlowLeft" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ff6b1a" stop-opacity="0.32"/>
-                    <stop offset="58%" stop-color="#ff8a3d" stop-opacity="0.12"/>
-                    <stop offset="100%" stop-color="#ff8a3d" stop-opacity="0"/>
-                  </radialGradient>
-                  <radialGradient id="debateGlowRight" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#0b9cb6" stop-opacity="0.3"/>
-                    <stop offset="58%" stop-color="#2ec5df" stop-opacity="0.12"/>
-                    <stop offset="100%" stop-color="#2ec5df" stop-opacity="0"/>
-                  </radialGradient>
-                  <radialGradient id="debateShadow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#1d2b42" stop-opacity="0.22"/>
-                    <stop offset="70%" stop-color="#1d2b42" stop-opacity="0.09"/>
-                    <stop offset="100%" stop-color="#1d2b42" stop-opacity="0"/>
-                  </radialGradient>
-                </defs>
-
-                <!-- Clean static title, chairs and continuous table -->
-                <image href="assets/figs/debate-backdrop.webp?v=debate-v1" x="0" y="0" width="1698" height="926" preserveAspectRatio="none"/>
-
-                <!-- ===== LEFT DEBATER: THE GENERALIST ===== -->
-                <g class="debater debater-left" data-side="generalist" role="button" tabindex="0" aria-pressed="false" aria-label="The Generalist: Tools are enough! Hover or press to highlight.">
-                  <rect class="debater-hit" x="52" y="88" width="786" height="826" rx="22"/>
-                  <ellipse class="debater-aura" cx="484" cy="498" rx="368" ry="342" fill="url(#debateGlowLeft)"/>
-                  <ellipse class="debater-ground-shadow" cx="485" cy="892" rx="316" ry="12" fill="url(#debateShadow)"/>
-
-                  <g class="debater-body">
-                    <image href="assets/figs/debate-left-body.webp?v=debate-v1" x="230" y="282" width="410" height="286"/>
-                    <!-- Animated shouting mouth overlay (visible only while actively shouting) -->
-                    <g class="debater-mouth-wrap" aria-hidden="true">
-                      <ellipse cx="477" cy="415" rx="20" ry="12" fill="#fad6b8"/>
-                      <g class="debater-mouth-jaw">
-                        <path d="M459 406 Q477 409 495 406 Q493 428 477 428 Q461 428 459 406 Z" fill="#1d1815" stroke="#1c1814" stroke-width="2.6" stroke-linejoin="round"/>
-                        <path d="M463 408 Q477 410.5 491 408 L489.5 413.5 Q477 415 464.5 413.5 Z" fill="#ffffff"/>
-                        <ellipse cx="477" cy="422" rx="10" ry="5" fill="#ee897b"/>
-                        <path d="M459 406 Q477 409 495 406 Q493 428 477 428 Q461 428 459 406 Z" fill="none" stroke="#1c1814" stroke-width="2.6" stroke-linejoin="round"/>
-                      </g>
-                    </g>
-                  </g>
-
-                  <g class="debater-arm-wave">
-                    <image href="assets/figs/debate-left-arm.webp?v=debate-v1" x="230" y="282" width="410" height="250"/>
-                  </g>
-
-                  <g class="debater-rays debater-rays-left" stroke="#fa5a0f" stroke-width="8.5" stroke-linecap="round" aria-hidden="true">
-                    <line class="shout-ray ray-1" x1="552" y1="350" x2="579" y2="336"/>
-                    <line class="shout-ray ray-2" x1="558" y1="368" x2="591" y2="365"/>
-                    <line class="shout-ray ray-3" x1="554" y1="385" x2="582" y2="397"/>
-                  </g>
-
-                  <g class="debater-sign-rig">
-                    <image class="debater-sign-img" href="assets/figs/debate-left-sign.webp?v=debate-v1" x="148" y="514" width="674" height="380"/>
-                    <image class="debater-hand-first" href="assets/figs/debate-left-hand.webp?v=debate-v1" x="546" y="488" width="96" height="60"/>
-                    <g class="debater-hand-second" transform="translate(404 488) scale(-1 1)">
-                      <image href="assets/figs/debate-left-hand.webp?v=debate-v1" x="0" y="0" width="96" height="60"/>
-                    </g>
-                  </g>
-
-                  <g class="debater-bubble">
-                    <image href="assets/figs/debate-left-bubble.webp?v=debate-v2" x="186" y="102" width="578" height="216"/>
-                  </g>
-                </g>
-
-                <!-- ===== RIGHT DEBATER: THE ROBOTICS SPECIALIST ===== -->
-                <g class="debater debater-right" data-side="specialist" role="button" tabindex="0" aria-pressed="false" aria-label="The Robotics Specialist: Make actions native! Hover or press to highlight.">
-                  <rect class="debater-hit" x="860" y="88" width="786" height="826" rx="22"/>
-                  <ellipse class="debater-aura" cx="1214" cy="498" rx="368" ry="342" fill="url(#debateGlowRight)"/>
-                  <ellipse class="debater-ground-shadow" cx="1211" cy="892" rx="316" ry="12" fill="url(#debateShadow)"/>
-
-                  <g class="debater-body">
-                    <image href="assets/figs/debate-right-body.webp?v=debate-v1" x="1055" y="282" width="410" height="286"/>
-                    <g class="debater-mouth-wrap" aria-hidden="true">
-                      <ellipse cx="1219" cy="415" rx="20" ry="12" fill="#fad5b6"/>
-                      <g class="debater-mouth-jaw">
-                        <path d="M1201 406 Q1219 409 1237 406 Q1235 428 1219 428 Q1203 428 1201 406 Z" fill="#1d1815" stroke="#1c1814" stroke-width="2.6" stroke-linejoin="round"/>
-                        <path d="M1205 408 Q1219 410.5 1233 408 L1231.5 413.5 Q1219 415 1206.5 413.5 Z" fill="#ffffff"/>
-                        <ellipse cx="1219" cy="422" rx="10" ry="5" fill="#ee897b"/>
-                        <path d="M1201 406 Q1219 409 1237 406 Q1235 428 1219 428 Q1203 428 1201 406 Z" fill="none" stroke="#1c1814" stroke-width="2.6" stroke-linejoin="round"/>
-                      </g>
-                    </g>
-                  </g>
-
-                  <g class="debater-arm-wave">
-                    <image href="assets/figs/debate-right-arm.webp?v=debate-v1" x="1055" y="282" width="410" height="250"/>
-                  </g>
-
-                  <g class="debater-rays debater-rays-right" stroke="#0b9cb6" stroke-width="8.5" stroke-linecap="round" aria-hidden="true">
-                    <line class="shout-ray ray-1" x1="1143" y1="351" x2="1117" y2="335"/>
-                    <line class="shout-ray ray-2" x1="1137" y1="368" x2="1104" y2="365"/>
-                    <line class="shout-ray ray-3" x1="1139" y1="385" x2="1112" y2="396"/>
-                  </g>
-
-                  <g class="debater-sign-rig">
-                    <image class="debater-sign-img" href="assets/figs/debate-right-sign.webp?v=debate-v1" x="874" y="514" width="674" height="380"/>
-                    <image class="debater-hand-first" href="assets/figs/debate-right-hand.webp?v=debate-v1" x="1046" y="488" width="96" height="60"/>
-                    <g class="debater-hand-second" transform="translate(1390 488) scale(-1 1)">
-                      <image href="assets/figs/debate-right-hand.webp?v=debate-v1" x="0" y="0" width="96" height="60"/>
-                    </g>
-                  </g>
-
-                  <g class="debater-bubble">
-                    <image href="assets/figs/debate-right-bubble.webp?v=debate-v2" x="894" y="102" width="662" height="216"/>
-                  </g>
-                </g>
-              </svg>
-            </div>
             <figcaption id="generalist-specialist-caption"><strong data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Tool-using generalists vs. action-native robotics specialists. A generalist coordinates motion through tools, commands, or programs (left), whereas a specialist learns to predict actions natively alongside language (right). Both support cross-layer capabilities: a specialist can reason across tasks, and a generalist can invoke a learned policy as a tool.</span></figcaption>
           </figure>
           <div class="hairline-3col general-comparison">
-            <div class="h-col" data-debate-col="generalist">
+            <div class="h-col">
               <h4 data-i18n="toolHead">The case for tool-using generalists</h4>
               <p data-i18n="toolBody">Across 15 RoboCasa365 tasks (150 trials) in PLAMI, a tool-equipped agent achieved 68% success, and adding a learned policy tool raised success to 80%; keeping the policy while removing direct agent control dropped success to 52%. MobileRUA similarly pairs navigation primitives with direct base, torso, and hand commands.</p>
               <div id="toolRefs"></div>
             </div>
-            <div class="h-col" data-debate-col="specialist">
+            <div class="h-col">
               <h4 data-i18n="policyHead">The case for action-native specialists</h4>
               <p data-i18n="policyBody">Ora encodes a short bimanual action chunk in five tokens executed at 30 Hz alongside language reasoning. In π1, physical throughput reaches 30.6 successes/hr (vs. 4.6 and 2.3 for tool-using VLMs), and replacing action-native pretraining with a similarly sized Qwen3-VL backbone under matched downstream training lowers long-horizon throughput from 9.8 to 3.4 successes/hr.</p>
               <div id="policyRefs"></div>
@@ -894,6 +787,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261219-9"></script>
+  <script src="app.js?v=20261219-10"></script>
 </body>
 </html>

@@ -2350,7 +2350,7 @@
    "tasks": "1",
    "scenes": "15",
    "metrics": {
-    "success": "full",
+    "success": "none",
     "progress": "full",
     "time": "none",
     "distance": "none",
@@ -2549,7 +2549,7 @@
    "scenes": "—",
    "metrics": {
     "success": "full",
-    "progress": "full",
+    "progress": "none",
     "time": "none",
     "distance": "none",
     "cost": "none",
@@ -2646,7 +2646,7 @@
     "position": "none",
     "decision": "none",
     "generalization": "full",
-    "robustness": "full"
+    "robustness": "none"
    }
   },
   {
@@ -3164,7 +3164,7 @@
    "tasks": "1ᶠ",
    "scenes": "8",
    "metrics": {
-    "success": "full",
+    "success": "none",
     "progress": "full",
     "time": "none",
     "distance": "none",

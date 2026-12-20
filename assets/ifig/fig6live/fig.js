@@ -1,3 +1,5 @@
+import { acquisitionClips } from './clips.js';
+
 // Fig. 6 · ratings (L/M/H in AXES order) and crop rectangles from the approved fig6.
 const SOURCES = [
   {
@@ -17,9 +19,9 @@ const SOURCES = [
     lines: ['Sensorized<br>demos', '传感器<br>示教'],
     ratings: 'MHMHM',
     examples: [
-      ['Handheld tool', '手持工具', 776, 423, 255, 168],
-      ['Tactile glove', '触觉手套', 1052, 423, 255, 168],
-      ['Wearable vision', '可穿戴视觉', 1328, 423, 255, 168],
+      ['Wearable camera', '可穿戴相机', 776, 423, 255, 168],
+      ['Handheld gripper', '手持夹爪', 1052, 423, 255, 168],
+      ['Hand interface', '手部接口', 1328, 423, 255, 168],
       ['Body tracking', '全身追踪', 1604, 423, 255, 168],
     ],
   },
@@ -129,6 +131,15 @@ export function mount(container, opts = {}) {
   const t = ([en, cn]) => zh ? cn : en;
   const levelName = l => zh ? '低中高'[levels.indexOf(l)] : l;
   const label = i => t(tiers[i].title);
+  const connection = navigator.connection;
+  const clips = acquisitionClips(SOURCES, syncClips);
+  let clipsInView = false;
+  function allowVideo() {
+    return !paused && !reduced && !document.hidden && !connection?.saveData;
+  }
+  function syncClips() {
+    clips.update(active, allowVideo(), clipsInView, dialog?.open);
+  }
 
   function crop([, , x, y, w, h]) {
     return `<svg viewBox="${x} ${y} ${w} ${h}" aria-hidden="true" class="crop">
@@ -226,14 +237,19 @@ export function mount(container, opts = {}) {
       </div>
     </div>
     <dialog><div class="detail"><button class="ifig-btn" type="button" data-close>${t(['Close','关闭'])} ×</button>
-      <div></div><strong></strong></div></dialog>`;
+      <div class="detail-media"></div><strong></strong>
+      <a class="clip-credit" target="_blank" rel="noopener noreferrer" hidden></a></div></dialog>`;
     dialog = $('dialog');
-    dialog.addEventListener('close', sync);
+    dialog.addEventListener('close', () => {
+      clips.closeDetail();
+      sync();
+    });
     all('.crop image').forEach(img => img.setAttribute('href', image.href));
     bands = all('.band').map(el => ({
       el, pyr: el.querySelector('.pyr'), counts: el.querySelectorAll('b'),
       line: el.querySelector('.line'), strip: el.querySelector('.strip'), photos: el.querySelectorAll('.photo'),
     }));
+    clips.bind(bands, zh ? 'zh' : 'en');
     web = $('.radar');
     overlay = $('.overlay');
     marks = all('.overlay .mark');
@@ -294,6 +310,7 @@ export function mount(container, opts = {}) {
       marks.forEach(el => el.setAttribute('d', shapes[active]));
       morph();
     }
+    syncClips();
   }
 
   function morph() {
@@ -344,6 +361,7 @@ export function mount(container, opts = {}) {
 
   function sync() {
     if (!ready || signal.aborted) return;
+    syncClips();
     const run = entered && visible && !paused && !reduced && !document.hidden && !dialog.open;
     root.classList.toggle('running', run);
     root.classList.toggle('reduced', reduced);
@@ -389,6 +407,7 @@ export function mount(container, opts = {}) {
     return el.closest('.band,.ifig-chip,[data-axis]');
   }
   function choose(el, pin = false) {
+    entered = true; // an explicit selection counts as having entered the scene
     let i = el.hasAttribute('data-axis') ? -1 : Number(el.dataset.tier);
     let a = Number(el.dataset.axis ?? -1);
     if (pin) {
@@ -442,28 +461,36 @@ export function mount(container, opts = {}) {
       return;
     }
     if (btn?.matches('.photo')) {
-      choose(el);
-      const ex = s.examples[btn.dataset.photo];
+      const j = Number(btn.dataset.photo);
+      const ex = s.examples[j];
       const caption = `${label(i)} · ${t(ex)}`;
-      $('.detail div').innerHTML = crop(ex);
+      const slot = $('.detail-media');
+      slot.classList.remove('with-clip');
+      slot.innerHTML = crop(ex);
       $('.detail image').setAttribute('href', image.href);
       $('.detail strong').textContent = caption;
       dialog.setAttribute('aria-label', caption);
       dialog.showModal();
-      sync();
+      choose(el);
+      clips.openDetail(i,j,slot,$('.clip-credit'),allowVideo() && clipsInView);
       return;
     }
     choose(el, true);
   });
 
-  const observer = new IntersectionObserver(([entry]) => {
+  const observer = new IntersectionObserver(entries => {
+    // A scroll can deliver several threshold crossings in one batch; the newest entry is the current state.
+    const entry = entries[entries.length - 1];
+    if (!entry) return;
     visible = entry.intersectionRatio >= .05;
-    if (entry.intersectionRatio >= .28) entered = true;
+    clipsInView = entry.intersectionRatio >= .15;
+    if (entries.some(e => e.intersectionRatio >= .28)) entered = true;
     sync();
-  }, { threshold:[0,.05,.28] });
+  }, { threshold:[0,.05,.15,.28] });
   observer.observe(container);
   document.addEventListener('visibilitychange', sync, { signal });
   motion.addEventListener('change', updateMotion, { signal });
+  connection?.addEventListener?.('change',syncClips,{signal});
   root.setAttribute('aria-busy','true');
   fetch(new URL('data/datasets-latest.json', base), { signal })
     .then(res => res.json()).then(rows => {
@@ -475,6 +502,7 @@ export function mount(container, opts = {}) {
       });
       ready = true;
       render();
+      sync(); // visibility may have been reported while data was still loading
     }).catch(err => {
       if (signal.aborted) return;
       failed = true;
@@ -488,6 +516,7 @@ export function mount(container, opts = {}) {
     setLang(lang) { zh = lang === 'zh'; hover = focused = false; render(); },
     setReducedMotion(value) { forceReduce = value; updateMotion(); },
     destroy() {
+      clips.destroy();
       controller.abort();
       observer.disconnect();
       cancelAnimationFrame(frame);

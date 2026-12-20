@@ -1,32 +1,19 @@
-// Fig. 11 — Action Encoding (Revision R1)
+// Fig. 12 — Action encoding (action_encoding_v119.pdf)
 // Pure ES module, zero dependencies, EN/ZH, zero autoplay (Play/Replay user-initiated), shared .ifig-* controls.
 
 const STRINGS = {
   en: {
-    ariaRoot: 'Interactive figure 12: Action encoding covering temporal reference, base-command lead timing, continuous and discrete chunk encoding, and latent actions.',
-    mobileTabA: '(a) Timing',
+    ariaRoot: 'Interactive figure 12: Action encoding covering temporal reference, continuous and discrete encoding, and latent actions.',
+    mobileTabA: '(a) Reference',
     mobileTabB: '(b) Encoding',
     mobileTabC: '(c) Latent',
     panelATitle: 'Temporal reference',
-    panelASub: 'temporal reference of each target',
     play: 'Play',
     pause: 'Pause',
-    stepAria: 'Scrub trajectory step',
+    stepAria: 'Scrub trajectory step', startState: 'Starting state', latent: 'Latent',
     absTitle: 'Absolute',
     relTitle: 'Chunk-relative',
     delTitle: 'Delta',
-    cmdTiming: 'Command timing',
-    baseLead: 'Base lead',
-    armLbl: 'Arm',
-    baseLbl: 'Base',
-    targetGrasp: 'Target grasp time',
-    cmdLegend: 'Command',
-    respLegend: 'Response (schematic)',
-    tauLabel: 'Base lead Δτ',
-    tauSync: 'Synchronized at t<sub>g</sub>',
-    tauLag: 'Base arrives late',
-    tauEarly: 'Base arrives early',
-    tauSnap: 'Sync Δτ*',
     panelBTitle: 'Continuous and discrete encoding',
     actionChunk: 'Action chunk',
     replay: 'Replay',
@@ -79,7 +66,7 @@ const STRINGS = {
     useJoint: 'Joint prediction',
     useCond: 'Latent conditioning',
     modeStatus: {
-      regression: 'Regression · 1 pass',
+      regression: 'Regression · one forward pass',
       diffusion: 'Diffusion · denoising',
       flow: 'Flow matching · v<sub>&theta;</sub>',
       binning: 'Direct · Binning',
@@ -91,30 +78,17 @@ const STRINGS = {
     }
   },
   zh: {
-    ariaRoot: '交互式图 12：移动操作的动作编码，包括时序锚定参考、底盘提前量时序、连续与离散动作块编码以及潜在动作。',
-    mobileTabA: '(a) 时序',
+    ariaRoot: '交互式图 12：移动操作的动作编码，包括时序参考、连续与离散编码以及潜在动作。',
+    mobileTabA: '(a) 时序参考',
     mobileTabB: '(b) 编码',
     mobileTabC: '(c) 潜在动作',
     panelATitle: '时序参考',
-    panelASub: '各目标点的时间参考方式',
     play: '播放',
     pause: '暂停',
-    stepAria: '拖动轨迹时间步',
+    stepAria: '拖动轨迹时间步', startState: '起始状态', latent: '潜在动作',
     absTitle: '绝对目标',
     relTitle: '块内相对',
     delTitle: '单步增量',
-    cmdTiming: '指令时序',
-    baseLead: '底盘提前量',
-    armLbl: '手臂',
-    baseLbl: '底盘',
-    targetGrasp: '目标抓取时刻',
-    cmdLegend: '指令',
-    respLegend: '响应（示意）',
-    tauLabel: '底盘提前量 Δτ',
-    tauSync: '在 t<sub>g</sub> 同步到位',
-    tauLag: '底盘响应滞后',
-    tauEarly: '底盘提前到位',
-    tauSnap: '对齐 Δτ*',
     panelBTitle: '连续与离散编码',
     actionChunk: '动作块',
     replay: '重播',
@@ -160,12 +134,12 @@ const STRINGS = {
     sceneMotionSub: '光流 · 三维几何',
     robotMotion: '机器人运动',
     robotMotionSub: '动作 · 状态 · 对齐',
-    howUsed: '策略使用方式',
+    howUsed: '策略如何使用潜在动作',
     useDirect: '直接预测',
     useDirectNote: 'z：仅用于预训练',
-    useDecode: '潜在解码',
+    useDecode: '潜在动作解码',
     useJoint: '联合预测',
-    useCond: '潜在条件控制',
+    useCond: '潜在动作条件输入',
     modeStatus: {
       regression: '直接回归 · 单次前向',
       diffusion: '扩散生成 · 迭代去噪',
@@ -180,56 +154,12 @@ const STRINGS = {
   }
 };
 
-// Schematic positions along 1D axis from origin O (0..1) for p_0, p_1, p_2, p_3
-const TRAJ_PTS = [0.24, 0.44, 0.72, 0.90];
-
-// Exemplar tokens copied verbatim from action-encoding.webp
+// Figure 12(b), action_encoding_v119.pdf, page 1. Y coordinates (pt) at
+// the 61 endpoints of each vector trace. Each fifth endpoint has a marker.
+// These are illustration coordinates within y=96…116, not measured commands.
+const ARM_TRACE = [103.122,102.252,101.442,100.707,100.072,99.557,99.172,98.922,98.817,98.847,99.012,99.292,99.667,100.127,100.647,101.202,101.772,102.337,102.882,103.387,103.847,104.262,104.622,104.937,105.212,105.462,105.697,105.937,106.192,106.477,106.802,107.177,107.607,108.092,108.632,109.207,109.817,110.432,111.042,111.622,112.147,112.597,112.952,113.187,113.297,113.272,113.097,112.787,112.337,111.767,111.087,110.322,109.497,108.632,107.757,106.892,106.067,105.297,104.597,103.982,103.462];
+const BASE_TRACE = [111.637,111.432,111.207,110.972,110.717,110.447,110.162,109.867,109.562,109.247,108.927,108.602,108.277,107.947,107.617,107.287,106.967,106.647,106.337,106.037,105.742,105.462,105.197,104.947,104.712,104.497,104.302,104.122,103.967,103.827,103.717,103.627,103.557,103.517,103.497,103.502,103.532,103.587,103.662,103.762,103.887,104.032,104.202,104.387,104.592,104.817,105.062,105.317,105.587,105.872,106.172,106.477,106.792,107.112,107.437,107.767,108.097,108.422,108.752,109.072,109.392];
 const EXEMPLAR_TOKENS = ['17', '142', '89', '5', '203', '64', '…'];
-
-// Sampled arm and base trajectories for the shared action chunk (H = 16 steps)
-const CHUNK_N = 16;
-const ARM_REF = Array.from({ length: CHUNK_N }, (_, i) => {
-  const u = i / (CHUNK_N - 1);
-  return 0.50 - 0.24 * Math.sin(u * Math.PI * 1.65) - 0.08 * Math.cos(u * Math.PI * 2.4);
-});
-const BASE_REF = Array.from({ length: CHUNK_N }, (_, i) => {
-  const u = i / (CHUNK_N - 1);
-  return 0.64 - 0.26 * Math.sin(u * Math.PI * 0.92 + 0.12) * 0.85 - 0.10 * u;
-});
-
-// Deterministic noise seeds for user-triggered diffusion / flow matching replay
-const NOISE_ARM = Array.from({ length: CHUNK_N }, (_, i) => Math.sin(i * 4.3 + 1.1) * 0.28 + Math.cos(i * 7.7) * 0.14);
-const NOISE_BASE = Array.from({ length: CHUNK_N }, (_, i) => Math.cos(i * 5.1 + 0.4) * 0.24 + Math.sin(i * 8.3) * 0.12);
-
-function computeDCT(vals) {
-  const N = vals.length;
-  const out = [];
-  for (let k = 0; k < N; k++) {
-    let sum = 0;
-    for (let n = 0; n < N; n++) {
-      sum += vals[n] * Math.cos((Math.PI / N) * (n + 0.5) * k);
-    }
-    out.push(sum * (k === 0 ? Math.sqrt(1 / N) : Math.sqrt(2 / N)));
-  }
-  return out;
-}
-
-function reconstructDCT(coeffs, keepK) {
-  const N = coeffs.length;
-  const out = [];
-  for (let n = 0; n < N; n++) {
-    let sum = 0;
-    for (let k = 0; k < Math.min(keepK, N); k++) {
-      const w = k === 0 ? Math.sqrt(1 / N) : Math.sqrt(2 / N);
-      sum += w * coeffs[k] * Math.cos((Math.PI / N) * (n + 0.5) * k);
-    }
-    out.push(sum);
-  }
-  return out;
-}
-
-const ARM_DCT = computeDCT(ARM_REF);
-const ARM_DCT_RECON = reconstructDCT(ARM_DCT, 6);
 
 function svgEl(tag, attrs = {}) {
   const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -239,21 +169,9 @@ function svgEl(tag, attrs = {}) {
   return el;
 }
 
-function buildCurvePath(xs, ys) {
-  return xs.map((x, i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${ys[i].toFixed(1)}`).join(' ');
-}
-
-function buildStepPath(xs, ys) {
-  let d = `M${xs[0].toFixed(1)},${ys[0].toFixed(1)}`;
-  for (let i = 1; i < xs.length; i++) {
-    const midX = ((xs[i - 1] + xs[i]) / 2).toFixed(1);
-    d += ` H${midX} V${ys[i].toFixed(1)} H${xs[i].toFixed(1)}`;
-  }
-  return d;
-}
-
 export function mount(container, { lang = 'en' } = {}) {
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let forcedReduce = false, reducedMotion = motion.matches;
 
   const state = {
     lang: lang === 'zh' ? 'zh' : 'en',
@@ -261,13 +179,12 @@ export function mount(container, { lang = 'en' } = {}) {
     stepIdx: 2,             // Active p_i in Panel (a), 0..3
     activeAnchor: 'rel',    // 'abs' | 'rel' | 'del'
     playingSteps: false,    // NO autoplay — strictly user Play
-    tauLead: 0.28,          // Base lead Δτ in [0, 0.42]; synced at 0.28
     encMode: 'diffusion',   // 'regression' | 'diffusion' | 'flow' | 'binning' | 'clustering' | 'dct' | 'bspline' | 'vq' | 'fsq'
     groupMode: 'hd',        // 'hd' | 'body' | 'coarse'
     latSrc: 'obs',          // 'obs' | 'traj'
     latExplain: 'robot',    // 'future' | 'scene' | 'robot'
     latUse: 'decode',       // 'direct' | 'decode' | 'joint' | 'cond'
-    animPhase: 1            // Opens static clean (k = 0); plays one-shot on user Replay / click
+    animPhase: 1            // User-initiated trace reveal
   };
 
   const root = document.createElement('div');
@@ -277,75 +194,89 @@ export function mount(container, { lang = 'en' } = {}) {
   container.innerHTML = '';
   container.appendChild(root);
 
-  let stepTimer = null;
-  let rafId = null;
-  let lastFrame = 0;
+  let stepTimer = null, rafId = null, lastFrame = 0;
+  let stepsVisible = false, chunkVisible = false;
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const shown = entry.isIntersecting && entry.intersectionRatio >= .05;
+      if (entry.target === root.querySelector('.f11-section-a')) stepsVisible = shown;
+      if (entry.target === root.querySelector('.f11-chunk-stage')) chunkVisible = shown;
+    }
+    syncClocks();
+  }, { threshold:[0,.05] });
 
-  function stopStepLoop() {
-    if (stepTimer) {
+  function syncClocks() {
+    const allowed = !document.hidden && !reducedMotion;
+    if (allowed && stepsVisible && state.playingSteps) {
+      stepTimer ??= setInterval(() => {
+        state.stepIdx = (state.stepIdx + 1) % 4;
+        updatePanelAAnchors();
+      }, 1500);
+    } else {
       clearInterval(stepTimer);
       stepTimer = null;
     }
+    if (allowed && chunkVisible && state.animPhase < 1) {
+      rafId ??= requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+      lastFrame = 0;
+    }
+  }
+
+  function tick(now) {
+    rafId = null;
+    if (lastFrame) state.animPhase = Math.min(1, state.animPhase + Math.min(80, now-lastFrame)/1900);
+    lastFrame = now;
+    drawTrace();
+    syncClocks();
+  }
+
+  function stopStepLoop() {
     state.playingSteps = false;
     syncPlayBtn();
+    syncClocks();
   }
-
   function startStepLoop() {
-    if (stepTimer) clearInterval(stepTimer);
-    if (reducedMotion) {
-      state.playingSteps = false;
-      syncPlayBtn();
-      return;
-    }
-    state.playingSteps = true;
+    state.playingSteps = !reducedMotion;
     syncPlayBtn();
-    stepTimer = setInterval(() => {
-      if (!state.playingSteps) return;
-      state.stepIdx = (state.stepIdx + 1) % 4;
-      updatePanelAAnchors();
-    }, 1500);
+    syncClocks();
   }
-
   function syncPlayBtn() {
     const t = STRINGS[state.lang];
     const btn = root.querySelector('.f11-play-btn');
-    if (!btn) return;
+    btn.disabled = reducedMotion;
     btn.setAttribute('aria-pressed', String(state.playingSteps));
     btn.textContent = state.playingSteps ? `❚❚ ${t.pause}` : `▶ ${t.play}`;
   }
-
   function runOneShotEncAnim() {
-    if (rafId) cancelAnimationFrame(rafId);
-    if (reducedMotion || (state.encMode !== 'diffusion' && state.encMode !== 'flow')) {
+    state.animPhase = reducedMotion ? 1 : 0;
+    lastFrame = 0;
+    updateChunkPlot();
+  }
+  function preference() {
+    reducedMotion = motion.matches || forcedReduce;
+    root.classList.toggle('reduced', reducedMotion);
+    if (reducedMotion) {
       state.animPhase = 1;
-      updateChunkPlot();
-      return;
+      state.playingSteps = false;
     }
-    state.animPhase = 0;
-    lastFrame = performance.now();
-    const tick = (now) => {
-      const dt = Math.min(0.05, (now - lastFrame) / 1000);
-      lastFrame = now;
-      state.animPhase += dt / 1.9;
-      if (state.animPhase >= 1) {
-        state.animPhase = 1;
-        updateChunkPlot();
-        rafId = null;
-        return;
-      }
-      updateChunkPlot();
-      rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
+    syncPlayBtn();
+    updateChunkPlot();
   }
 
   function render() {
     const t = STRINGS[state.lang];
+    visibility.disconnect();
+    stepsVisible = chunkVisible = false;
+    syncClocks();
+    root.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
     root.setAttribute('aria-label', t.ariaRoot);
     root.dataset.mobileTab = state.mobileTab;
     root.innerHTML = '';
 
-    // Phone <=640px: 3 top tabs (a) Timing | (b) Encoding | (c) Latent
+    // Phone <=640px: 3 top tabs (a) Reference | (b) Encoding | (c) Latent
     const mobileTabs = document.createElement('div');
     mobileTabs.className = 'ifig-seg f11-mobile-tabs';
     mobileTabs.setAttribute('role', 'tablist');
@@ -380,19 +311,10 @@ export function mount(container, { lang = 'en' } = {}) {
     barA.className = 'ifig-bar';
     barA.innerHTML = `
       <h3 class="f11-title"><span class="f11-tag">(a)</span><span>${t.panelATitle}</span></h3>
-      <span class="f11-subtitle">${t.panelASub}</span>
     `;
     secA.appendChild(barA);
 
-    const aGrid = document.createElement('div');
-    aGrid.className = 'f11-a-grid';
-
-    // Left: Scrubber toolbar (.ifig-bar + .ifig-seg + .ifig-btn top-right) + rail + 3 anchoring cards
-    const aLeft = document.createElement('div');
-    aLeft.className = 'f11-a-left';
-
-    const scrubBar = document.createElement('div');
-    scrubBar.className = 'ifig-bar f11-scrub-bar';
+    barA.classList.add('f11-scrub-bar');
 
     const leftGrp = document.createElement('div');
     leftGrp.className = 'ifig-group';
@@ -435,7 +357,7 @@ export function mount(container, { lang = 'en' } = {}) {
     });
     sliderWrap.appendChild(stepRange);
     leftGrp.appendChild(sliderWrap);
-    scrubBar.appendChild(leftGrp);
+
 
     // Transport button top-right in .ifig-bar (user-initiated Play only)
     const playBtn = document.createElement('button');
@@ -447,15 +369,15 @@ export function mount(container, { lang = 'en' } = {}) {
       if (state.playingSteps) stopStepLoop();
       else startStepLoop();
     });
-    scrubBar.appendChild(playBtn);
-    aLeft.appendChild(scrubBar);
+    leftGrp.appendChild(playBtn);
+    barA.appendChild(leftGrp);
 
     const railSvg = svgEl('svg', {
       class: 'f11-rail-svg',
       viewBox: '0 0 460 50',
       'aria-hidden': 'true'
     });
-    aLeft.appendChild(railSvg);
+    secA.appendChild(railSvg);
 
     const cardsWrap = document.createElement('div');
     cardsWrap.className = 'f11-anchor-cards';
@@ -484,79 +406,7 @@ export function mount(container, { lang = 'en' } = {}) {
       });
       cardsWrap.appendChild(card);
     });
-    aLeft.appendChild(cardsWrap);
-    aGrid.appendChild(aLeft);
-
-    // Right: Command Timing with interactive Δτ slider
-    const aRight = document.createElement('div');
-    aRight.className = 'f11-a-right';
-
-    const timingHead = document.createElement('div');
-    timingHead.className = 'f11-timing-head';
-    timingHead.innerHTML = `
-      <span class="f11-timing-title">${t.cmdTiming}</span>
-      <span class="f11-timing-formula">${t.baseLead} &nbsp;&Delta;&tau; = t<sub>arm</sub><sup>cmd</sup> &minus; t<sub>base</sub><sup>cmd</sup> &gt; 0</span>
-    `;
-    aRight.appendChild(timingHead);
-
-    const timingSvg = svgEl('svg', {
-      class: 'f11-timing-svg',
-      viewBox: '0 0 380 152',
-      role: 'img',
-      'aria-label': t.cmdTiming
-    });
-    aRight.appendChild(timingSvg);
-
-    const tauCtrl = document.createElement('div');
-    tauCtrl.className = 'f11-tau-ctrl';
-    tauCtrl.innerHTML = `<label class="f11-tau-lbl" for="f11-tau-input">${t.tauLabel}</label>`;
-    const tauInput = document.createElement('input');
-    tauInput.id = 'f11-tau-input';
-    tauInput.type = 'range';
-    tauInput.min = '0';
-    tauInput.max = '0.42';
-    tauInput.step = '0.01';
-    tauInput.value = String(state.tauLead);
-    tauInput.className = 'f11-tau-slider';
-    tauInput.addEventListener('input', () => {
-      state.tauLead = Number(tauInput.value);
-      updateTimingPlot();
-    });
-    tauCtrl.appendChild(tauInput);
-
-    const tauStatus = document.createElement('span');
-    tauStatus.className = 'f11-tau-status';
-    tauCtrl.appendChild(tauStatus);
-    aRight.appendChild(tauCtrl);
-
-    const tFoot = document.createElement('div');
-    tFoot.className = 'ifig-bar f11-timing-foot';
-    tFoot.innerHTML = `
-      <div class="ifig-legend">
-        <span class="ifig-legend-item">
-          <svg width="18" height="11" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 10 H6 V2 H19" fill="none" stroke="var(--highlight)" stroke-width="1.8"/></svg>
-          <span>${t.cmdLegend}</span>
-        </span>
-        <span class="ifig-legend-item">
-          <svg width="18" height="11" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 10 C8 10 11 2 19 2" fill="none" stroke="var(--planning)" stroke-width="2"/></svg>
-          <span>${t.respLegend}</span>
-        </span>
-      </div>
-    `;
-    const snapBtn = document.createElement('button');
-    snapBtn.type = 'button';
-    snapBtn.className = 'ifig-btn';
-    snapBtn.textContent = t.tauSnap;
-    snapBtn.addEventListener('click', () => {
-      state.tauLead = 0.28;
-      tauInput.value = '0.28';
-      updateTimingPlot();
-    });
-    tFoot.appendChild(snapBtn);
-    aRight.appendChild(tFoot);
-
-    aGrid.appendChild(aRight);
-    secA.appendChild(aGrid);
+    secA.appendChild(cardsWrap);
     root.appendChild(secA);
 
     // ==================== BOTTOM ROW: (b) + (c) ====================
@@ -585,7 +435,6 @@ export function mount(container, { lang = 'en' } = {}) {
       </div>
       <div class="ifig-group">
         <span class="f11-mode-readout"></span>
-        <span class="f11-k-readout"></span>
       </div>
     `;
     const replayBtn = document.createElement('button');
@@ -686,7 +535,7 @@ export function mount(container, { lang = 'en' } = {}) {
     tokBar.innerHTML = `
       <span class="f11-token-lbl">${t.tokensLbl} c<sub>1:M</sub></span>
       <div class="f11-tokens">
-        ${EXEMPLAR_TOKENS.map((v, i) => `<span class="f11-tok" data-idx="${i}">${v}</span>`).join('')}
+        ${EXEMPLAR_TOKENS.map((v, i) => `<span class="f11-tok${i === 1 || i === 4 ? ' is-hi' : ''}">${v}</span>`).join('')}
       </div>
     `;
     brDisc.appendChild(tokBar);
@@ -760,7 +609,7 @@ export function mount(container, { lang = 'en' } = {}) {
           <path d="M1 56 H10 V37 H18" fill="none" stroke="var(--acting)" stroke-width="1.35" opacity="0.72"/>
           <polygon points="15,34 20,37 15,40" fill="var(--acting)"/>
         </svg>
-        <div class="f11-zt-hub" aria-label="Latent z_t">z<sub>t</sub></div>
+        <div class="f11-zt-hub" aria-label="${t.latent} z_t">z<sub>t</sub></div>
       </div>
     `;
     box1.querySelectorAll('[data-lsrc]').forEach((b) => {
@@ -851,7 +700,9 @@ export function mount(container, { lang = 'en' } = {}) {
     root.appendChild(bcGrid);
 
     updatePanelAAnchors();
-    updateTimingPlot();
+    syncPlayBtn();
+    visibility.observe(secA);
+    visibility.observe(chunkStage);
     syncEncSelection();
     syncTokenGrouping();
     syncLatentPanel();
@@ -1019,12 +870,11 @@ export function mount(container, { lang = 'en' } = {}) {
     const rail = root.querySelector('.f11-rail-svg');
     if (rail) {
       const xO = 36;
-      const xSpan = 394;
-      const xs = TRAJ_PTS.map((v) => xO + v * xSpan);
+      const xs = [1,2,3,4].map(k => xO + k * 96);
       const xTarget = xs[i];
       let xStart = xO;
       if (state.activeAnchor === 'rel') xStart = xs[0];
-      else if (state.activeAnchor === 'del') xStart = i > 0 ? xs[i - 1] : xO;
+      else if (state.activeAnchor === 'del') xStart = i > 0 ? xs[i - 1] : xTarget;
 
       rail.innerHTML = '';
       rail.appendChild(svgEl('line', { class: 'f11-rail-axis', x1: xO, y1: 27, x2: 444, y2: 27 }));
@@ -1057,7 +907,7 @@ export function mount(container, { lang = 'en' } = {}) {
           class: `f11-rail-lbl${isActive ? ' is-active' : ''}`,
           x: px, y: 44, 'text-anchor': 'middle'
         });
-        lbl.textContent = `p${idx}`;
+        lbl.textContent = `p${'₀₁₂₃'[idx]}`;
         rail.appendChild(lbl);
       });
     }
@@ -1087,7 +937,7 @@ export function mount(container, { lang = 'en' } = {}) {
           class: `f11-slot-text${isActive ? ' is-active' : ''}`,
           x: cx, y: 12
         });
-        lbl.textContent = `p${idx}`;
+        lbl.textContent = `p${'₀₁₂₃'[idx]}`;
         svg.appendChild(lbl);
       });
 
@@ -1126,275 +976,61 @@ export function mount(container, { lang = 'en' } = {}) {
             class: k === i ? 'f11-arc-active' : 'f11-arc-base'
           }));
         });
-        if (live) live.innerHTML = i === 0 ? 'a<sub>0</sub> = &Delta;p<sub>0</sub>' : `a<sub>${i}</sub> = p<sub>${i}</sub> &minus; p<sub>${i - 1}</sub>`;
+        if (live) live.innerHTML = i === 0 ? STRINGS[state.lang].startState : `a<sub>${i}</sub> = p<sub>${i}</sub> &minus; p<sub>${i - 1}</sub>`;
       }
     });
   }
 
-  function updateTimingPlot() {
-    const t = STRINGS[state.lang];
-    const svg = root.querySelector('.f11-timing-svg');
-    const status = root.querySelector('.f11-tau-status');
-    if (!svg) return;
-    svg.innerHTML = '';
-
-    const x0 = 50;
-    const x1 = 358;
-    const uToX = (u) => x0 + u * (x1 - x0);
-
-    const uArmCmd = 0.44;
-    const uBaseCmd = Math.max(0.04, uArmCmd - state.tauLead);
-    const uGrasp = 0.80;
-
-    const resp = (u, uStart, rise) => {
-      if (u <= uStart) return 0;
-      const s = (u - uStart) / rise;
-      if (s >= 1) return 1;
-      return s * s * s * (10 - 15 * s + 6 * s * s);
-    };
-
-    const armRise = 0.36;
-    const baseRise = 0.64;
-
-    const yArmBase = 60;
-    const yArmHigh = 32;
-    const yBaseBase = 118;
-    const yBaseHigh = 90;
-
-    const aLbl = svgEl('text', { class: 'f11-t-label', x: 4, y: 52 });
-    aLbl.textContent = t.armLbl;
-    svg.appendChild(aLbl);
-
-    const bLbl = svgEl('text', { class: 'f11-t-label', x: 4, y: 110 });
-    bLbl.textContent = t.baseLbl;
-    svg.appendChild(bLbl);
-
-    const xArmC = uToX(uArmCmd);
-    const xBaseC = uToX(uBaseCmd);
-    const xGrasp = uToX(uGrasp);
-
-    svg.appendChild(svgEl('rect', { class: 'f11-t-cmd-area', x: xArmC, y: yArmHigh, width: x1 - xArmC, height: yArmBase - yArmHigh }));
-    svg.appendChild(svgEl('rect', { class: 'f11-t-cmd-area', x: xBaseC, y: yBaseHigh, width: x1 - xBaseC, height: yBaseBase - yBaseHigh }));
-
-    svg.appendChild(svgEl('path', { class: 'f11-t-cmd-line', d: `M${x0} ${yArmBase} H${xArmC.toFixed(1)} V${yArmHigh} H${x1}` }));
-    svg.appendChild(svgEl('path', { class: 'f11-t-cmd-line', d: `M${x0} ${yBaseBase} H${xBaseC.toFixed(1)} V${yBaseHigh} H${x1}` }));
-
-    svg.appendChild(svgEl('line', { class: 'f11-t-lead-dash', x1: xBaseC, y1: 12, x2: xBaseC, y2: yBaseHigh }));
-    svg.appendChild(svgEl('line', { class: 'f11-t-lead-dash', x1: xArmC, y1: 12, x2: xArmC, y2: yArmHigh }));
-
-    if (xArmC - xBaseC > 8) {
-      svg.appendChild(svgEl('line', { x1: xBaseC + 3, y1: 19, x2: xArmC - 3, y2: 19, stroke: 'var(--highlight)', 'stroke-width': 1.2 }));
-      if (xArmC - xBaseC > 24) {
-        svg.appendChild(svgEl('polygon', { points: `${xBaseC + 1},19 ${xBaseC + 6},16.5 ${xBaseC + 6},21.5`, fill: 'var(--highlight)' }));
-        svg.appendChild(svgEl('polygon', { points: `${xArmC - 1},19 ${xArmC - 6},16.5 ${xArmC - 6},21.5`, fill: 'var(--highlight)' }));
-      }
-      const wideEnough = (xArmC - xBaseC) > 36;
-      if (wideEnough) {
-        svg.appendChild(svgEl('rect', { x: (xBaseC + xArmC) / 2 - 12, y: 11, width: 24, height: 15, fill: 'var(--box)' }));
-      }
-      const dtLbl = svgEl('text', {
-        x: (xBaseC + xArmC) / 2, y: wideEnough ? 22 : 12, 'text-anchor': 'middle',
-        'font-family': 'var(--font-mono)', 'font-size': 10.5, 'font-weight': 650, fill: 'var(--highlight)'
-      });
-      dtLbl.textContent = 'Δτ';
-      svg.appendChild(dtLbl);
-    }
-
-    svg.appendChild(svgEl('line', { class: 'f11-t-dash', x1: xGrasp, y1: 23, x2: xGrasp, y2: 132 }));
-    const tgLbl = svgEl('text', {
-      x: xGrasp, y: 15, 'text-anchor': 'middle',
-      'font-family': 'var(--font-sans)', 'font-size': 10.5, 'font-weight': 600, fill: 'var(--planning)'
-    });
-    tgLbl.innerHTML = `${t.targetGrasp} t<tspan baseline-shift="sub" font-size="74%">g</tspan>`;
-    svg.appendChild(tgLbl);
-
-    const steps = 64;
-    const armXs = [], armYs = [], baseXs = [], baseYs = [];
-    for (let s = 0; s <= steps; s++) {
-      const u = s / steps;
-      const x = uToX(u);
-      armXs.push(x);
-      armYs.push(yArmBase - resp(u, uArmCmd, armRise) * (yArmBase - yArmHigh));
-      baseXs.push(x);
-      baseYs.push(yBaseBase - resp(u, uBaseCmd, baseRise) * (yBaseBase - yBaseHigh));
-    }
-
-    const baseAtGrasp = resp(uGrasp, uBaseCmd, baseRise);
-    const isLate = baseAtGrasp < 0.96;
-    const isEarly = state.tauLead > 0.31;
-
-    svg.appendChild(svgEl('path', { class: 'f11-t-resp-line', d: buildCurvePath(armXs, armYs) }));
-    svg.appendChild(svgEl('path', { class: `f11-t-resp-line${isLate ? ' is-late' : ''}`, d: buildCurvePath(baseXs, baseYs) }));
-
-    const yArmAtG = yArmBase - resp(uGrasp, uArmCmd, armRise) * (yArmBase - yArmHigh);
-    const yBaseAtG = yBaseBase - baseAtGrasp * (yBaseBase - yBaseHigh);
-
-    if (isLate) {
-      svg.appendChild(svgEl('line', { x1: xGrasp, y1: yBaseHigh, x2: xGrasp, y2: yBaseAtG, stroke: 'var(--accent)', 'stroke-width': 2.5 }));
-    }
-
-    svg.appendChild(svgEl('circle', { class: 'f11-t-dot', cx: xGrasp, cy: yArmAtG, r: 3.6 }));
-    svg.appendChild(svgEl('circle', { class: `f11-t-dot${isLate ? ' is-late' : ''}`, cx: xGrasp, cy: yBaseAtG, r: 3.6 }));
-
-    svg.appendChild(svgEl('line', { x1: x0, y1: 134, x2: x1 + 6, y2: 134, stroke: 'var(--muted)', 'stroke-width': 1.2 }));
-    svg.appendChild(svgEl('polygon', { points: `${x1 + 6},131 ${x1 + 11},134 ${x1 + 6},137`, fill: 'var(--muted)' }));
-    const tAxis = svgEl('text', { class: 'f11-t-mono', x: x1 + 14, y: 137 });
-    tAxis.textContent = 't';
-    svg.appendChild(tAxis);
-
-    if (status) {
-      status.classList.remove('is-sync', 'is-lag', 'is-early');
-      if (isLate) { status.classList.add('is-lag'); status.innerHTML = t.tauLag; }
-      else if (isEarly) { status.classList.add('is-early'); status.innerHTML = t.tauEarly; }
-      else { status.classList.add('is-sync'); status.innerHTML = t.tauSync; }
-    }
-  }
-
+  // All encodings describe the same printed chunk. Replay only reveals the
+  // published curves. No assumed diffusion steps, fitted bases or codebook.
   function updateChunkPlot() {
     const t = STRINGS[state.lang];
     const svg = root.querySelector('.f11-chunk-svg');
-    const modeReadout = root.querySelector('.f11-mode-readout');
-    const kReadout = root.querySelector('.f11-k-readout');
-    const replayEl = root.querySelector('.f11-replay-btn');
-    if (!svg) return;
-
-    const isCont = state.encMode === 'regression' || state.encMode === 'diffusion' || state.encMode === 'flow';
-    const isAnim = state.encMode === 'diffusion' || state.encMode === 'flow';
-    if (replayEl) replayEl.classList.toggle('is-hidden', !isAnim);
-    if (modeReadout) {
-      modeReadout.innerHTML = t.modeStatus[state.encMode] || state.encMode;
-      modeReadout.classList.toggle('is-disc', !isCont);
-    }
-
-    svg.innerHTML = '';
-    const xStart = 58;
-    const xEnd = 576;
-    const yTop = 10;
-    const yBot = 70;
-
-    const xs = Array.from({ length: CHUNK_N }, (_, i) => xStart + (i / (CHUNK_N - 1)) * (xEnd - xStart));
-    const toY = (v) => yTop + Math.max(0.04, Math.min(0.96, v)) * (yBot - yTop);
-
-    if (state.encMode === 'binning' || state.encMode === 'fsq') {
-      const bins = state.encMode === 'binning' ? 7 : 5;
-      for (let b = 0; b <= bins; b++) {
-        const gy = yTop + (b / bins) * (yBot - yTop);
-        svg.appendChild(svgEl('line', { class: 'f11-bin-grid', x1: xStart, y1: gy, x2: xEnd, y2: gy }));
+    const mode = root.querySelector('.f11-mode-readout');
+    const replay = root.querySelector('.f11-replay-btn');
+    replay.disabled = reducedMotion;
+    mode.innerHTML = t.modeStatus[state.encMode];
+    mode.classList.toggle('is-disc', !['regression','diffusion','flow'].includes(state.encMode));
+    if (svg.childElementCount === 0) {
+      const x = i => 58 + i * 518 / (ARM_TRACE.length - 1);
+      const y = v => 10 + (v - 96) * 3;
+      for (let i=0; i<ARM_TRACE.length; i+=5) {
+        svg.append(svgEl('line', {x1:x(i),x2:x(i),y1:10,y2:70,stroke:'var(--rail)'}));
       }
-    }
-
-    const armLbl = svgEl('text', { x: 10, y: toY(ARM_REF[0]) + 3, 'font-family': 'var(--font-mono)', 'font-size': 10, 'font-weight': 600, fill: 'var(--ink)' });
-    armLbl.textContent = t.armTag;
-    svg.appendChild(armLbl);
-
-    const baseLbl = svgEl('text', { x: 10, y: toY(BASE_REF[0]) + 3, 'font-family': 'var(--font-mono)', 'font-size': 10, 'font-weight': 600, fill: 'var(--acting)' });
-    baseLbl.textContent = t.baseTag;
-    svg.appendChild(baseLbl);
-
-    const armRefYs = ARM_REF.map(toY);
-    const baseRefYs = BASE_REF.map(toY);
-
-    if (state.encMode !== 'regression') {
-      svg.appendChild(svgEl('path', { class: 'f11-curve-arm-ref', d: buildCurvePath(xs, armRefYs) }));
-      svg.appendChild(svgEl('path', { class: 'f11-curve-base-ref', d: buildCurvePath(xs, baseRefYs) }));
-    }
-
-    let armYs = armRefYs;
-    let baseYs = baseRefYs;
-    let readoutText = '';
-
-    if (state.encMode === 'diffusion') {
-      const p = Math.min(1, state.animPhase);
-      const K = 8;
-      const kStep = Math.max(0, Math.round((1 - p) * K));
-      const sigma = Math.pow(kStep / K, 1.35);
-      armYs = ARM_REF.map((v, i) => toY(v + NOISE_ARM[i] * sigma));
-      baseYs = BASE_REF.map((v, i) => toY(v + NOISE_BASE[i] * sigma));
-      readoutText = `k = ${kStep}`;
-    } else if (state.encMode === 'flow') {
-      const p = Math.min(1, state.animPhase);
-      const ease = 1 - Math.pow(1 - p, 2.2);
-      armYs = ARM_REF.map((v, i) => toY(0.5 + NOISE_ARM[i] * 0.9 * (1 - ease) + (v - 0.5) * ease));
-      baseYs = BASE_REF.map((v, i) => toY(0.5 + NOISE_BASE[i] * 0.9 * (1 - ease) + (v - 0.5) * ease));
-      if (ease < 0.95) {
-        for (let i = 1; i < CHUNK_N; i += 3) {
-          svg.appendChild(svgEl('line', {
-            x1: xs[i], y1: armYs[i], x2: xs[i], y2: armRefYs[i],
-            stroke: 'var(--planning)', 'stroke-width': 1, 'stroke-dasharray': '2 2', opacity: 0.65
+      const end = svgEl('text', {x:586,y:44,fill:'var(--muted)'});
+      end.textContent = 't';
+      svg.append(end);
+      for (const [values, part, caption, ink] of [
+        [BASE_TRACE,'base', t.baseTag,'var(--acting)'], [ARM_TRACE,'arm',t.armTag,'var(--ink)'],
+      ]) {
+        const label = svgEl('text', { x:10, y:y(values[0])+4, fill:ink });
+        label.textContent = caption;
+        const path = values.map((v,i) => `${i ? 'L':'M'}${x(i).toFixed(2)} ${y(v).toFixed(2)}`).join('');
+        svg.append(label,
+          svgEl('path', { class:'f11-curve-'+part+'-ref', d:path }),
+          svgEl('path', { class:'f11-curve-'+part, d:path, pathLength:1, 'stroke-dasharray':1 })
+        );
+        for (let i=0; i<values.length; i+=5) {
+          svg.append(svgEl('circle', {
+            cx:x(i), cy:y(values[i]), r:part==='arm' ? 2.7 : 2.25, fill:'var(--box)',
+            stroke:ink, 'stroke-width':1.4, 'data-fraction':i/(values.length-1),
           }));
         }
       }
-      readoutText = `t = ${ease.toFixed(2)}`;
-    } else if (state.encMode === 'regression') {
-      readoutText = '1 pass';
-    } else if (state.encMode === 'binning') {
-      const levels = 7;
-      const quantArm = ARM_REF.map((v) => toY(Math.round(v * levels) / levels));
-      const quantBase = BASE_REF.map((v) => toY(Math.round(v * levels) / levels));
-      svg.appendChild(svgEl('path', { class: 'f11-curve-quant', d: buildStepPath(xs, quantArm) }));
-      svg.appendChild(svgEl('path', { class: 'f11-curve-base', d: buildStepPath(xs, quantBase), opacity: 0.72 }));
-      quantArm.forEach((y, i) => {
-        svg.appendChild(svgEl('circle', { cx: xs[i], cy: y, r: 2.5, fill: 'var(--accent)' }));
-      });
-      readoutText = 'bin(a)';
-    } else if (state.encMode === 'dct') {
-      const reconYs = ARM_DCT_RECON.map(toY);
-      svg.appendChild(svgEl('path', { class: 'f11-curve-quant', d: buildCurvePath(xs, reconYs) }));
-      svg.appendChild(svgEl('path', { class: 'f11-curve-base', d: buildCurvePath(xs, baseRefYs), opacity: 0.65 }));
-      const barBaseX = 468;
-      for (let k = 0; k < 8; k++) {
-        const mag = Math.min(26, Math.abs(ARM_DCT[k]) * 18);
-        svg.appendChild(svgEl('rect', {
-          class: 'f11-dct-bar',
-          x: barBaseX + k * 11, y: 70 - mag, width: 7.5, height: Math.max(2, mag), rx: 1.5,
-          opacity: k < 6 ? 0.9 : 0.22
-        }));
-      }
-      readoutText = '6 / 16 coeffs';
-    } else if (state.encMode === 'bspline') {
-      svg.appendChild(svgEl('path', { class: 'f11-curve-quant', d: buildCurvePath(xs, armRefYs) }));
-      svg.appendChild(svgEl('path', { class: 'f11-curve-base', d: buildCurvePath(xs, baseRefYs), opacity: 0.65 }));
-      [0, 5, 10, 15].forEach((idx, j, arr) => {
-        if (j > 0) {
-          svg.appendChild(svgEl('line', {
-            x1: xs[arr[j - 1]], y1: armRefYs[arr[j - 1]] - 4,
-            x2: xs[idx], y2: armRefYs[idx] - 4,
-            stroke: 'var(--faint)', 'stroke-width': 1, 'stroke-dasharray': '3 2'
-          }));
-        }
-        svg.appendChild(svgEl('rect', {
-          x: xs[idx] - 3.5, y: armRefYs[idx] - 7.5, width: 7, height: 7, rx: 1,
-          fill: 'var(--box)', stroke: 'var(--accent)', 'stroke-width': 1.6
-        }));
-      });
-      readoutText = 'B-spline';
-    } else if (state.encMode === 'clustering' || state.encMode === 'vq' || state.encMode === 'fsq') {
-      const qStep = state.encMode === 'fsq' ? 5 : 6;
-      const snapArm = ARM_REF.map((v) => toY(Math.round(v * qStep) / qStep));
-      svg.appendChild(svgEl('path', { class: 'f11-curve-quant', d: buildCurvePath(xs, snapArm) }));
-      svg.appendChild(svgEl('path', { class: 'f11-curve-base', d: buildCurvePath(xs, baseRefYs), opacity: 0.62 }));
-      snapArm.forEach((y, i) => {
-        if (i % 2 === 0) {
-          svg.appendChild(svgEl('circle', { cx: xs[i], cy: y, r: 3.1, fill: 'var(--box)', stroke: 'var(--accent)', 'stroke-width': 1.5 }));
-        }
-      });
-      readoutText = state.encMode === 'clustering' ? 'k-means' : (state.encMode === 'vq' ? 'VQ / RVQ' : 'FSQ / LFQ');
     }
+    drawTrace();
+    syncClocks();
+  }
 
-    if (isCont) {
-      svg.appendChild(svgEl('path', { class: 'f11-curve-base', d: buildCurvePath(xs, baseYs) }));
-      svg.appendChild(svgEl('path', { class: 'f11-curve-arm', d: buildCurvePath(xs, armYs) }));
-      xs.forEach((x, i) => {
-        svg.appendChild(svgEl('circle', { cx: x, cy: baseYs[i], r: 2.3, fill: 'var(--box)', stroke: 'var(--acting)', 'stroke-width': 1.3 }));
-        svg.appendChild(svgEl('circle', { cx: x, cy: armYs[i], r: 2.5, fill: 'var(--box)', stroke: 'var(--ink)', 'stroke-width': 1.4 }));
-      });
+  function drawTrace() {
+    const svg = root.querySelector('.f11-chunk-svg');
+    const p = state.animPhase;
+    for (const line of svg.querySelectorAll('.f11-curve-arm,.f11-curve-base')) {
+      line.style.strokeDashoffset = 1-p;
     }
-
-    const tEnd = svgEl('text', { x: 586, y: 44, 'font-family': 'var(--font-mono)', 'font-size': 10.5, fill: 'var(--muted)' });
-    tEnd.textContent = 't';
-    svg.appendChild(tEnd);
-
-    if (kReadout) kReadout.textContent = readoutText;
+    for (const dot of svg.querySelectorAll('circle')) {
+      dot.setAttribute('opacity', Number(dot.dataset.fraction) <= p ? 1 : 0);
+    }
   }
 
   function syncEncSelection() {
@@ -1408,21 +1044,7 @@ export function mount(container, { lang = 'en' } = {}) {
       el.setAttribute('aria-pressed', String(el.dataset.grp === state.groupMode));
     });
 
-    root.querySelectorAll('.f11-tok').forEach((tok) => {
-      const idx = Number(tok.dataset.idx);
-      tok.classList.remove('is-hi', 'is-mid', 'is-arm', 'is-torso', 'is-base');
-      if (idx >= 6) return;
-      if (state.groupMode === 'hd') {
-        if (idx === 1 || idx === 4) tok.classList.add('is-hi');
-      } else if (state.groupMode === 'body') {
-        if (idx < 2) tok.classList.add('is-arm');
-        else if (idx < 4) tok.classList.add('is-torso');
-        else tok.classList.add('is-base');
-      } else if (state.groupMode === 'coarse') {
-        if (idx < 2) tok.classList.add('is-hi');
-        else if (idx < 4) tok.classList.add('is-mid');
-      }
-    });
+    // The printed exemplar token IDs stay fixed for all grouping choices.
   }
 
   function syncLatentPanel() {
@@ -1441,9 +1063,19 @@ export function mount(container, { lang = 'en' } = {}) {
     });
   }
 
+  document.addEventListener('visibilitychange',syncClocks);
+  motion.addEventListener('change',preference);
   render();
 
   return {
+    play: startStepLoop,
+    pause() {
+      state.animPhase = 1;
+      stopStepLoop();
+      drawTrace();
+    },
+    replay: runOneShotEncAnim,
+    setReducedMotion(value) { forcedReduce = !!value; preference(); },
     setLang(nextLang) {
       const normalized = nextLang === 'zh' ? 'zh' : 'en';
       if (state.lang === normalized) return;
@@ -1451,9 +1083,12 @@ export function mount(container, { lang = 'en' } = {}) {
       render();
     },
     destroy() {
-      stopStepLoop();
-      if (rafId) cancelAnimationFrame(rafId);
-      container.innerHTML = '';
+      visibility.disconnect();
+      document.removeEventListener('visibilitychange',syncClocks);
+      motion.removeEventListener('change',preference);
+      clearInterval(stepTimer);
+      cancelAnimationFrame(rafId);
+      root.remove();
     }
   };
 }

@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { WORLD as RAW_WORLD, KIN as RAW_KIN, createCoordinator } from './coord.js';
 import { buildMorphi } from './robot.js';
+import { addHeroHint } from './hero-hint.js';
 import { buildRoom } from './room.js';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -483,9 +484,9 @@ function initPickScene() {
 
   if (!stageCard || !viewport || !canvas) return;
 
-  const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const qp = new URLSearchParams(window.location.search);
-  const disableAttract = qp.get('attract') === '0' || prefersReduced();
+  const disableAttract = qp.get('attract') === '0';
 
   function activateStaticFallback() {
     stageCard.classList.add('is-static-fallback');
@@ -493,7 +494,7 @@ function initPickScene() {
     canvas.classList.remove('ready');
   }
 
-  if (prefersReduced() && qp.get('force3d') !== '1') {
+  if (motion.matches && disableAttract && qp.get('force3d') !== '1') {
     activateStaticFallback();
     return;
   }
@@ -690,8 +691,8 @@ function initPickScene() {
   const ui = {
     nextKindIdx: 0,
     hasUserInteracted: false,
-    inView: true,
-    idleElapsed: 0,
+    inView: false,
+    inFocus: false,
     flashInvalidUntil: 0,
     planTargetId: null,
     planStartT: 0,
@@ -833,16 +834,20 @@ function initPickScene() {
   }
 
   function triggerDropAt(worldX, worldZ, isUser = true, clientX = null, clientY = null) {
+    if (isUser) hint?.dismiss();
     const kind = currentNextKind();
     const res = co.drop({ x: worldX, z: worldZ, kind });
     if (res.ok) {
       ui.nextKindIdx = (ui.nextKindIdx + 1) % OBJECT_KINDS.length;
-      ui.idleElapsed = 0;
       if (isUser && !ui.hasUserInteracted) {
         ui.hasUserInteracted = true;
         if (stageHint) stageHint.classList.add('hidden');
       }
-      spawnInkRipple(worldX, worldZ);
+      if (motion.matches) {
+        settlePick();
+        return true;
+      }
+      if (isUser) spawnInkRipple(worldX, worldZ);
       if (ui.hover.active) {
         applyHoverAt(ui.hover.worldX, ui.hover.worldZ, ui.hover.clientX, ui.hover.clientY);
       }
@@ -856,10 +861,15 @@ function initPickScene() {
     return false;
   }
 
+  const hint = disableAttract ? null : addHeroHint({
+    card: stageCard, viewport, capacity: KIN.tray.length, camera, preview: co.preview,
+    drop: (x, z) => triggerDropAt(x, z, false), motion,
+  });
+
   let downInfo = null;
 
   viewport.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch' || motion.matches || e.target.closest('button')) return;
     const hit = raycastFloorStrict(e.clientX, e.clientY);
     if (!hit) {
       clearHoverVisuals();
@@ -911,7 +921,8 @@ function initPickScene() {
     btnReset.addEventListener('click', () => {
       co.reset();
       clearHoverVisuals();
-      ui.idleElapsed = 0;
+      hint?.reset();
+      if (motion.matches) settlePick();
     });
   }
 
@@ -976,6 +987,8 @@ function initPickScene() {
     camRig.narrow = w < 460;
     if (lastState) {
       updateCameraFollow(lastState, 0);
+      hint?.markMoved();
+      hint?.frame(0, lastState, false);
       // Resizing clears the WebGL drawing buffer, including a paused frame.
       if (ui.inView && !document.hidden) renderer.render(scene, camera);
     }
@@ -1071,6 +1084,7 @@ function initPickScene() {
       }
     }
 
+    hint?.count(stowedCount);
     if (railCounts) {
       railCounts.textContent = formatCounts(queuedCount, WORLD.maxQueue, stowedCount);
     }
@@ -1148,7 +1162,8 @@ function initPickScene() {
     applySeg(pacFills.a, pacLbls.a, a, 'lit-a');
     applySeg(pacFills.c, pacLbls.c, c, 'lit-c');
 
-    if (statusLabel) statusLabel.textContent = localizePhaseLabel(state.label);
+    const phaseLabel = localizePhaseLabel(state.label);
+    if (statusLabel && statusLabel.textContent !== phaseLabel) statusLabel.textContent = phaseLabel;
     if (statusDot) {
       let layer = '';
       if (state.phase === 'grasp') layer = 'accent';
@@ -1167,20 +1182,6 @@ function initPickScene() {
     const state = co.update(dt);
     lastState = state;
 
-    if (
-      ui.inView && !document.hidden && !disableAttract &&
-      state.phase === 'idle' &&
-      (state.objects || []).filter(o => !o.held && !o.stowed && !o.gone).length === 0
-    ) {
-      ui.idleElapsed += dt;
-      if (ui.idleElapsed >= 6.0) {
-        ui.idleElapsed = 0;
-        dropAtRandomValidSpot(false);
-      }
-    } else {
-      ui.idleElapsed = 0;
-    }
-
     for (const rp of ripples) {
       if (rp.age < 0.60) {
         rp.age += dt;
@@ -1197,11 +1198,14 @@ function initPickScene() {
       cursorReason.classList.remove('visible');
     }
 
-    morphi.applyState(state, camera.position);
+    // Freeze the facial clock in reduced motion, including the first blink.
+    morphi.applyState(motion.matches ? { ...state, t: 1 } : state, camera.position);
     updateCameraFollow(state, dt, snapCam);
     syncObjectsAndQueue(state);
     syncPlanAndTraces(state);
     syncHudAndPac(state);
+    if (camRig.action > .00001) hint?.markMoved();
+    hint?.frame(dt, state, ui.inFocus);
 
     renderer.render(scene, camera);
 
@@ -1212,10 +1216,27 @@ function initPickScene() {
     }
   }
 
+  // Reduced motion still uses the real controller, presenting only its settled pose.
+  function settlePick() {
+    clearHoverVisuals();
+    for (const rp of ripples) { rp.age = 99; rp.line.visible = false; }
+    for (let i = 0; i < 2400; i++) {
+      if (co.update(.05).phase === 'idle') break;
+    }
+    // Let any residual traces and PAC bars expire in simulation time.
+    for (let i = 0; i < 120; i++) co.update(.05);
+    if (ui.inView && !document.hidden) renderOneFrame(0, performance.now(), true);
+  }
+
   function frameLoop(now) {
     if (!ui.inView || document.hidden) {
       rafId = null;
       return;
+    }
+    // A preference change and a previously scheduled frame can land together.
+    if (motion.matches) {
+      rafId = null;
+      return settlePick();
     }
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
     lastTs = now;
@@ -1225,28 +1246,33 @@ function initPickScene() {
 
   function ensureRunning() {
     if (rafId === null && ui.inView && !document.hidden) {
+      if (motion.matches) return settlePick();
       lastTs = performance.now();
       rafId = requestAnimationFrame(frameLoop);
     }
   }
 
   const io = new IntersectionObserver(([entry]) => {
-    ui.inView = entry.isIntersecting;
+    ui.inView = entry.intersectionRatio >= .05;
+    ui.inFocus = entry.intersectionRatio >= .28;
     if (ui.inView) {
       ensureRunning();
     } else {
-      ui.idleElapsed = 0;
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
         rafId = null;
       }
     }
-  }, { threshold: 0.05 });
+  }, { threshold: [.05, .28] });
   io.observe(viewport);
+  motion.addEventListener('change', () => {
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    rafId = null;
+    ensureRunning();
+  });
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      ui.idleElapsed = 0;
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
         rafId = null;
@@ -1309,6 +1335,7 @@ function initPickScene() {
         stageHint.classList.remove('hidden');
       }
       ui.hasUserInteracted = false;
+      hint?.reset();
       for (const rp of ripples) { rp.age = 99; rp.line.visible = false; }
       renderOneFrame(0.016, performance.now(), true);
     },

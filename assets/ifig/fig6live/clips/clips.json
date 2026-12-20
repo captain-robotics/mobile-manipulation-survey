@@ -1,0 +1,49 @@
+{
+ "_source": "Official clips matched to the paper Fig. 6 photos (see ProjectPage-design/pi-round2 and /tmp/pp-data/fig6vid/manifest.json)",
+ "clips": [
+  {
+   "row": "teleop",
+   "tileIndex": 1,
+   "tile": "Leader–follower",
+   "src": "teleop-leader-follower.mp4",
+   "poster": "teleop-leader-follower.jpg",
+   "source": "Mobile ALOHA (Fu, Zhao, Finn; Stanford)",
+   "pageUrl": "https://www.youtube.com/watch?v=VUxFhtGWD7w",
+   "bytes": 86340,
+   "note": "Same shot as the photo: template match 0.963 at 01:37.7, with crop 984x476 at (176,146) in the 1280x720 source. The video is 'ALOHA Robot at Stanford University' on co-first author Zipeng Fu's channel"
+  },
+  {
+   "row": "teleop",
+   "tileIndex": 2,
+   "tile": "MoCap control",
+   "src": "teleop-mocap-control.mp4",
+   "poster": "teleop-mocap-control.jpg",
+   "source": "TWIST: Teleoperated Whole-Body Imitation System (Ze et al., CoRL 2025)",
+   "pageUrl": "https://yanjieze.com/projects/TWIST/",
+   "bytes": 123373,
+   "note": "Same shot as the photo: template match 0.948 at 00:03.7 (crop 1496x724 at 195,231 of 1920x1080). Project-page clip 'kit13 whole-body reach' (humanoid-teleop.github.io redirects here). The official cli"
+  },
+  {
+   "row": "sim",
+   "tileIndex": 1,
+   "tile": "Procedural scenes",
+   "src": "sim-procedural-scenes.mp4",
+   "poster": "sim-procedural-scenes.jpg",
+   "source": "MoMaGen (Clean Pan task, D2 randomization, external camera; Galaxea R1 in BEHAVIOR/OmniGibson)",
+   "pageUrl": "https://momagen.github.io/",
+   "bytes": 77089,
+   "note": "The photo is a full frame of this video at t≈14.9 s (template-match score 0.976). The paper cites MoMaGen (new25arxiv251018316) in §4.1.4. The clip begins after the camera cut at 10 s, and its last fr"
+  },
+  {
+   "row": "sim",
+   "tileIndex": 2,
+   "tile": "World model",
+   "src": "sim-world-model.mp4",
+   "poster": "sim-world-model.jpg",
+   "source": "Doppel: Render the Robot, Generate the World (arXiv 2611.24925), Doppel-8 model",
+   "pageUrl": "https://doppelwm.github.io/",
+   "bytes": 64476,
+   "note": "The photo is the 'Franka - a lab never seen in training' REAL / PREDICTED BY DOPPEL-8 pair from the 'Settings it has never seen' carousel video: each half matches at 0.967 at ~00:04.5 (left crop 360x3"
+  }
+ ]
+}

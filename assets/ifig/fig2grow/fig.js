@@ -1,16 +1,24 @@
 const WIDTH = 1440, HEIGHT = 838.8, SWEEP = 5200, END = 5600;
+// Rightmost Dec tips in Fig. 2, in branch order. Use the printed groups, not
+// publication dates inferred from links (some point to project pages).
+const DEC_TIPS = [
+  'pieri2026plami', 'tl_ace2026kairos32', 'tl_nav2manip2026',
+  'pi2026pi1', 'tl_amazon2026far1', 'tl_spirit2026v18', 'tl_xsquare2026xrzerog1', 'tl_horizon2026hwm0',
+  'tl_nvlabs_supersonic', 'tl_liu2026supervisualmimic', 'tl_bd2026atlas50hz'
+];
+const PERIOD = 4700, TWINKLE = 1200;
 const copy = {
   en: {
     play: 'Play', pause: 'Pause', replay: 'Replay', reset: 'Show all',
     scrub: 'Scrub timeline growth from 1994 to 2026',
     swipe: 'Swipe to explore 1994 → 2026',
-    key: 'All 3 layers', star: 'Convergence milestone (all 3 layers)'
+    key: 'All 3 layers', star: 'Convergence milestone (all 3 layers)', dec: 'Dec 2026'
   },
   zh: {
     play: '播放', pause: '暂停', replay: '重播', reset: '显示全部',
     scrub: '拖动时间轴查看 1994 至 2026 演进过程',
     swipe: '左右滑动查看 1994 → 2026',
-    key: '三层融合', star: '三层融合节点'
+    key: '三层融合', star: '三层融合节点', dec: '2026 年 12 月'
   }
 };
 
@@ -87,6 +95,7 @@ function buildArt(svg, data, junctions) {
   const pins = svgEl('g', { class: 'f2g-pins' });
   badge.before(pins);
   const glints = [];
+  const tips = [];
   const nodes = all('.tl-nodes > .tl-node').map((el, i) => {
     const n = data.nodes[i];
     const { id, x, cx, cy } = el.dataset;
@@ -102,6 +111,19 @@ function buildArt(svg, data, junctions) {
       node.glint = svgEl('g', { class: 'f2g-glint', display: 'none', ...corner }, pins);
       const star = svgEl('path', { class: 'f2g-star f2g-flash', d: spark }, node.glint);
       glints.push({ marker: node.glint, star, at: node.at, visible: false });
+    }
+    const index = DEC_TIPS.indexOf(id);
+    if (index !== -1) {
+      // Stay inside the source group so spotlight dimming follows the paper.
+      // Trace the printed outline, which can be narrower than the hit target.
+      const outline = svgEl('path', {
+        class: 'f2g-dec-outline', d: el.querySelector('path[stroke]').getAttribute('d')
+      }, el);
+      const star = node.pin?.star || svgEl('path', {
+        class: 'f2g-star f2g-dec-star', d: spark
+      }, svgEl('g', { transform: translate(Math.min(WIDTH - 6, n.x + n.w + 1), n.y - 1) }, el));
+      if (node.pin) node.pin.dec = true;
+      tips.push({ star, outline, pinned: !!node.pin, phase: index * 730 % PERIOD });
     }
     return node;
   });
@@ -141,6 +163,11 @@ function buildArt(svg, data, junctions) {
         ring.setAttribute('opacity', 0);
         star.setAttribute('opacity', 1);
       }
+      if (pin.dec && complete) {
+        pin.breath = null;
+        pin.settled = true;
+        return;
+      }
       const breath = 1 + .04 * Math.sin(idle * Math.PI / 2200 + phase) * clamp(idle/400);
       if (pin.breath !== breath) star.setAttribute('transform', `scale(${.78 * breath})`);
       pin.breath = breath;
@@ -155,6 +182,22 @@ function buildArt(svg, data, junctions) {
     star.setAttribute('opacity', a);
     ring.setAttribute('r', 4 + 10 * pop(b));
     ring.setAttribute('opacity', .45 * a * (1-b));
+  }
+
+  function drawDecember(idle, reduced) {
+    for (const tip of tips) {
+      const age = (idle + PERIOD - tip.phase) % PERIOD;
+      const u = age / TWINKLE;
+      const light = reduced || u >= 1 ? 0 : Math.sin(Math.PI * u) ** 2;
+      if (tip.light === light && tip.reduced === reduced) continue;
+      tip.light = light;
+      tip.reduced = reduced;
+      // The full-sized convergence pin on SuperSONIC stays legible at rest.
+      const size = tip.pinned ? .78 + .16 * light : .625 * (reduced ? .65 : .50 + .65 * light);
+      tip.star.setAttribute('transform', `rotate(${22 * light}) scale(${size})`);
+      if (!tip.pinned) tip.star.setAttribute('opacity', reduced ? .7 : .35 + .65 * light);
+      tip.outline.setAttribute('opacity', .32 * light);
+    }
   }
 
   function drawGlint(g, age) {
@@ -172,11 +215,15 @@ function buildArt(svg, data, junctions) {
 
   const legend = get('.tl-legend');
   let complete = false;
-  function draw(t, settledThrough) {
+  function draw(t, settledThrough, reduced) {
     const x = frontAt(t), era = eraAt(x);
     const idle = Math.max(0, t-END);
     if (t <= END || !complete) {
-      complete = t >= END;
+      if (complete !== (t >= END)) {
+        complete = t >= END;
+        svg.classList.toggle('is-settled', complete);
+        for (const tip of tips) tip.light = null;
+      }
       if (t >= END) ink.removeAttribute('mask');
       else {
         ink.setAttribute('mask', 'url(#f2g-reveal)');
@@ -226,6 +273,7 @@ function buildArt(svg, data, junctions) {
     for (const n of nodes) {
       if (n.pin) drawPin(n.pin, n.at <= settledThrough ? 640 : t-n.at, idle);
     }
+    if (complete) drawDecember(idle, reduced);
     const progress = (idle % 4500) / 3400;
     const { path, length } = tracks[Math.floor(idle / 4500) % tracks.length];
     const color = `var(--${path.dataset.layer})`;
@@ -254,10 +302,12 @@ function controls(toolbar) {
     <path d="${spark}" fill="currentColor"/></svg><span></span>`;
   const summary = document.createElement('span');
   summary.className = 'f2g-summary';
+  const dec = key.cloneNode(true);
+  dec.classList.add('f2g-dec-key');
   function restoreKey() {
     if (meta.contains(key)) return;
     summary.textContent = meta.textContent;
-    meta.replaceChildren(key, summary);
+    meta.replaceChildren(key, dec, summary);
   }
   restoreKey();
   const changes = new MutationObserver(restoreKey);
@@ -284,7 +334,7 @@ function controls(toolbar) {
     </button>`;
   toolbar.append(group, hint);
   return {
-    key, hint, slider: group.querySelector('input'), toggle: group.querySelector('.f2g-toggle'),
+    key, dec, hint, slider: group.querySelector('input'), toggle: group.querySelector('.f2g-toggle'),
     restart: group.querySelector('.f2g-replay'),
     destroy() {
       changes.disconnect();
@@ -323,12 +373,15 @@ export function mount(stage, opts = {}) {
       ui.key.title = lang.star;
       ui.key.setAttribute('aria-label', lang.star);
       ui.key.querySelector('span').textContent = lang.key;
+      ui.dec.setAttribute('aria-label', lang.dec);
+      ui.dec.querySelector('span').textContent = lang.dec;
     }
   }
 
   function paint(seeking = false) {
     if (!art) return;
-    const { x, era } = art.draw(t, settledThrough);
+    const { x, era } = art.draw(t, settledThrough, motion.matches);
+    if (ui.dec.hidden !== (t < END)) ui.dec.hidden = t < END;
     const value = Math.round(x);
     if (+ui.slider.value !== value || seeking) {
       ui.slider.value = value;

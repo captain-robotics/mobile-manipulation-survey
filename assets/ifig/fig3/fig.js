@@ -1,12 +1,8 @@
 /**
- * Fig. 3 — Coordination Mechanisms Across Functional Layers (R1)
+ * Fig. 3 — Coordination Mechanisms Across Functional Layers (R3)
  * Pure ES module, zero dependencies, Ora palette via CSS variables only.
- * No autoplay: opens in full un-dimmed state; clicking any family or Replay
- * triggers one ~1800 ms signal pulse down the composed route.
- *
- * API:
- *   export function mount(container, { lang = 'en', imageSrc } = {})
- *   -> { setLang(lang), destroy() }
+ * The default walkthrough traces functions equally across their alternative
+ * methods. Only an explicit reader choice creates a path.
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -29,18 +25,22 @@ function defaultImageSrc() {
 const COPY = {
   en: {
     ariaRoot: 'Interactive diagram of coordination mechanisms across Planning, Acting, and Controlling layers',
-    replay: 'Replay pulse',
-    hint: 'Click any family to compose a path and trace its signal pulse',
+    play: 'Play', pause: 'Pause', replay: 'Replay',
+    looping: 'Looping', resting: 'Resting', paused: 'Paused', tracing: 'Tracing',
+    selection: 'Your selection (one of many possible routes)', clear: 'Clear',
+    hint: 'Select a method to trace its role in coordination.',
+    overview: 'Systems distribute these functions across components in different ways, and a single component may perform more than one function.',
+    example: 'If the base moves less than intended during the approach, the arm can compensate by extending farther to maintain the desired hand trajectory.',
     goalAndScene: 'Goal and scene',
     subtask: 'Subtask',
     action: 'Action',
     wholeBodyCmds: 'Whole-body commands',
     possibleFlow: 'Possible information flow',
     agentGroup: 'Agent-based methods',
-    layerTabsAria: 'Select functional layer',
     layers: {
       planning: {
         name: 'Planning',
+        walk: 'Choose the next subtask, object and location so later actions remain feasible.',
         sub: 'Task reasoning & planning',
         flowNote: 'Goal and scene → Planning → Subtask',
         vignetteNote: 'Select next subtask: approach handle',
@@ -48,6 +48,7 @@ const COPY = {
       },
       acting: {
         name: 'Acting',
+        walk: 'Coordinate the relative timing and displacement of the body and hand.',
         sub: 'Action generation',
         flowNote: 'Subtask → Acting → Action',
         vignetteNote: 'Generate coordinated trajectory (t … t + n)',
@@ -55,9 +56,10 @@ const COPY = {
       },
       controlling: {
         name: 'Controlling',
+        walk: 'Use real-time feedback to redistribute motion and effort across the body.',
         sub: 'Real-time control',
         flowNote: 'Action → Controlling → Whole-body commands',
-        vignetteNote: 'Track hand & base targets under feedback',
+        vignetteNote: 'If the base moves less than intended, the arm can extend farther.',
         vignetteAlt: 'Controller turning target motion and robot state into whole-body hand and base commands'
       }
     },
@@ -150,18 +152,22 @@ const COPY = {
   },
   zh: {
     ariaRoot: '移动操作各功能层协调机制交互图：规划、动作生成与实时控制',
-    replay: '重播脉冲',
-    hint: '点击任意方法族以组合跨层路径并触发单次信号脉冲',
+    play: '播放', pause: '暂停', replay: '重播',
+    looping: '循环中', resting: '间歇中', paused: '已暂停', tracing: '演示中',
+    selection: '当前组合（众多可行路径之一）', clear: '清除',
+    hint: '选择一种方法，查看它在协同中的作用。',
+    overview: '不同系统将这些功能分配给不同的组件，同一组件也可以承担多项功能。',
+    example: '接近目标时，如果底盘移动的距离不足，机械臂可以进一步前伸，以维持预期的手部轨迹。',
     goalAndScene: '目标与场景',
     subtask: '子任务',
     action: '动作',
     wholeBodyCmds: '全身控制指令',
     possibleFlow: '可能的信息流',
     agentGroup: '基于智能体的方法',
-    layerTabsAria: '选择功能层',
     layers: {
       planning: {
         name: '规划',
+        walk: '选择下一个子任务、操作对象和操作位置，兼顾后续动作的可行性。',
         sub: '任务推理与规划',
         flowNote: '目标与场景 → 规划 → 子任务',
         vignetteNote: '子任务规划：接近抽屉把手',
@@ -169,16 +175,18 @@ const COPY = {
       },
       acting: {
         name: '动作生成',
-        sub: '动作生成',
+        walk: '协调身体与手部运动的相对时序和位移。',
+        sub: '协调身体与手部运动',
         flowNote: '子任务 → 动作生成 → 动作',
         vignetteNote: '生成协调运动轨迹 (t … t + n)',
         vignetteAlt: '策略从 t 到 t+n 生成协调的底盘与手部运动轨迹'
       },
       controlling: {
         name: '实时控制',
-        sub: '实时控制',
+        walk: '根据实时反馈，在身体各部位之间重新分配运动与力。',
+        sub: '根据反馈调整全身指令',
         flowNote: '动作 → 实时控制 → 全身控制指令',
-        vignetteNote: '在实时反馈下跟踪手部与底盘目标',
+        vignetteNote: '若底盘移动距离不足，机械臂可以进一步前伸。',
         vignetteAlt: '控制器根据目标运动和机器人状态输出全身指令'
       }
     },
@@ -272,6 +280,7 @@ const COPY = {
 };
 
 const LAYER_ORDER = ['planning', 'acting', 'controlling'];
+const STAGE = 850, BRIDGE = 250, ACTIVE = 3200, REST = 2200;
 
 const LAYER_FAMILIES = {
   planning: ['explicit', 'llm_planner', 'code_policy'],
@@ -571,7 +580,8 @@ function buildBridgeSvg(uid) {
   const svg = svgEl('svg', { viewBox: '0 0 146 32', class: 'f3-bridge-svg', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
   svg.style.color = 'var(--f3-wire)';
   svg.appendChild(buildMarkerDefs(uid));
-  addArrowPath(svg, 'M 73 0 L 73 30', { dashed: true, markerId: `${uid}-arr` });
+  addArrowPath(svg, 'M 73 0 L 73 30', { dashed: true, markerId: `${uid}-arr`, flow: false });
+  svg.appendChild(svgEl('circle', { cx: 73, cy: 0, r: 3.5, class: 'f3-bead' }));
   return svg;
 }
 
@@ -589,110 +599,82 @@ function buildVignetteSvg(layerId, imageSrc) {
   return svg;
 }
 
-export function mount(container, { lang = 'en', imageSrc } = {}) {
-  const resolvedImageSrc = imageSrc || defaultImageSrc();
+export function mount(container, { lang = 'en', imageSrc, siteRoot, autoplay = true } = {}) {
+  const resolvedImageSrc = imageSrc || (siteRoot
+    ? new URL('assets/figs/coordination-mechanisms.webp', siteRoot).href
+    : defaultImageSrc());
   const uid = `f3-${Math.random().toString(36).slice(2, 8)}`;
   const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointerMq = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   const state = {
     lang: lang === 'zh' ? 'zh' : 'en',
-    selected: { planning: 'llm_planner', acting: 'vla', controlling: 'mb_wbc' },
-    mobLayer: 'planning',
-    focusedLayer: 'planning',
-    focusedFamily: 'llm_planner',
-    activeStage: null,
-    hoverFamily: null
+    selected: {},
+    focusedFamily: null,
+    hoverFamily: null,
+    keyboardFamily: null,
+    started: false,
+    visible: false,
+    paused: !autoplay,
+    mode: 'loop',
+    elapsed: 0
   };
-
-  const timers = new Set();
-  function schedule(fn, ms) {
-    const id = window.setTimeout(() => {
-      timers.delete(id);
-      fn();
-    }, ms);
-    timers.add(id);
-    return id;
-  }
-  function clearTimers() {
-    for (const id of timers) window.clearTimeout(id);
-    timers.clear();
-  }
+  let raf = 0, last = null, stageKey = '', destroyed = false;
 
   container.innerHTML = '';
   const root = document.createElement('div');
   root.className = 'ifig-fig3';
   root.setAttribute('role', 'group');
 
-  // ---------- Top Shared .ifig-bar: Composed Path + One-Shot Replay .ifig-btn ----------
   const bar = document.createElement('div');
   bar.className = 'ifig-bar';
-
-  const pathWrap = document.createElement('div');
-  pathWrap.className = 'f3-path';
-  pathWrap.setAttribute('aria-live', 'polite');
-
+  bar.innerHTML = `
+    <div class="f3-summary">
+      <div class="f3-path"></div>
+      <div class="f3-combination" hidden>
+        <span class="f3-prefix"></span>
+        <div class="ifig-group f3-choices">
+          <button class="ifig-btn f3-clear" type="button"><span></span> ×</button>
+        </div>
+      </div>
+    </div>
+    <div class="ifig-group f3-transport">
+      <button class="ifig-btn f3-toggle" type="button">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M3 2h3v12H3zM10 2h3v12h-3z"/><path d="M4 2l10 6-10 6z"/>
+        </svg><span></span>
+      </button>
+      <button class="ifig-btn f3-replay-btn" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+        </svg>
+        <span class="f3-replay-lbl"></span><span class="f3-status"></span>
+        <span class="f3-progress" aria-hidden="true"></span>
+      </button>
+    </div>`;
+  const pathWrap = bar.querySelector('.f3-path');
+  const combination = bar.querySelector('.f3-combination');
+  const btnClear = bar.querySelector('.f3-clear');
+  const btnToggle = bar.querySelector('.f3-toggle');
+  const btnReplay = bar.querySelector('.f3-replay-btn');
+  const progress = bar.querySelector('.f3-progress');
+  const status = bar.querySelector('.f3-status');
   const pathNodes = {};
-  LAYER_ORDER.forEach((layerId, i) => {
-    const node = document.createElement('span');
+  for (const layerId of LAYER_ORDER) {
+    const node = document.createElement('div');
     node.className = 'f3-path-node';
     node.dataset.layer = layerId;
-    const dot = document.createElement('span');
-    dot.className = `ifig-dot is-${layerId[0]}`;
-    dot.setAttribute('aria-hidden', 'true');
-    const txt = document.createElement('span');
-    node.append(dot, txt);
-    pathNodes[layerId] = { node, txt };
-    pathWrap.appendChild(node);
-    if (i < LAYER_ORDER.length - 1) {
-      const sep = document.createElement('span');
-      sep.className = 'f3-path-sep';
-      sep.setAttribute('aria-hidden', 'true');
-      sep.textContent = '→';
-      pathWrap.appendChild(sep);
-    }
-  });
-
-  const btnReplay = document.createElement('button');
-  btnReplay.type = 'button';
-  btnReplay.className = 'ifig-btn f3-replay-btn';
-  btnReplay.innerHTML = `
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
-    </svg>
-    <span class="f3-replay-lbl"></span>
-  `;
-
-  bar.append(pathWrap, btnReplay);
+    const dot = `<span class="ifig-dot is-${layerId[0]}" aria-hidden="true"></span>`;
+    node.innerHTML = `<strong>${dot}<span></span></strong><span class="f3-walk"></span>`;
+    const choice = document.createElement('span');
+    choice.className = 'f3-choice';
+    choice.dataset.layer = layerId;
+    choice.innerHTML = `${dot}<span></span>`;
+    btnClear.before(choice);
+    pathNodes[layerId] = { node, choice };
+    pathWrap.append(node);
+  }
   root.appendChild(bar);
-
-  // ---------- Phone-only 3-tab .ifig-seg (Planning | Acting | Controlling) ----------
-  const mobLayerSeg = document.createElement('div');
-  mobLayerSeg.className = 'ifig-seg f3-mob-layer-seg';
-  mobLayerSeg.setAttribute('role', 'tablist');
-  const mobLayerBtns = {};
-  LAYER_ORDER.forEach((layerId) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'ifig-seg-btn';
-    btn.setAttribute('role', 'tab');
-    btn.dataset.layer = layerId;
-    const dot = document.createElement('span');
-    dot.className = `ifig-dot is-${layerId[0]}`;
-    dot.setAttribute('aria-hidden', 'true');
-    const lbl = document.createElement('span');
-    btn.append(dot, lbl);
-    btn.addEventListener('click', () => {
-      state.mobLayer = layerId;
-      state.focusedLayer = layerId;
-      state.focusedFamily = state.selected[layerId];
-      updateUi();
-      triggerPulse(layerId);
-    });
-    mobLayerBtns[layerId] = { btn, lbl };
-    mobLayerSeg.appendChild(btn);
-  });
-  root.appendChild(mobLayerSeg);
 
   // ---------- Diagram ----------
   const diagram = document.createElement('div');
@@ -715,13 +697,13 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
   let agentGroupHeadEl;
 
   function selectFamily(layerId, familyId) {
-    state.hoverFamily = null;
     state.selected[layerId] = familyId;
-    state.mobLayer = layerId;
-    state.focusedLayer = layerId;
     state.focusedFamily = familyId;
-    updateUi();
-    triggerPulse(layerId);
+    // Trace only the reader's choice once. Replay explicitly opts into a loop.
+    state.mode = state.paused || reducedMotionMq.matches ? 'still' : 'once';
+    state.started = true;
+    state.elapsed = LAYER_ORDER.indexOf(layerId) * (STAGE + BRIDGE);
+    resetPulse();
   }
 
   function createFamilyCard(layerId, familyId, { isSub = false } = {}) {
@@ -748,24 +730,29 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
 
     btn.addEventListener('click', () => selectFamily(layerId, familyId));
 
-    btn.addEventListener('pointerenter', (e) => {
+    btn.addEventListener('pointerenter', e => {
       if (e.pointerType !== 'mouse' || !finePointerMq.matches) return;
-      state.hoverFamily = { layerId, familyId };
-      if (!reducedMotionMq.matches) {
-        btn.classList.add('is-flowing', 'is-phase-in', 'is-phase-model', 'is-phase-out');
-      }
-      renderReadout(layerId, familyId);
+      state.hoverFamily = familyId;
+      renderReadout();
+      sync();
     });
-
-    btn.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      if (state.hoverFamily && state.hoverFamily.familyId === familyId) {
-        state.hoverFamily = null;
-        if (state.activeStage !== layerId || state.selected[layerId] !== familyId) {
-          btn.classList.remove('is-flowing', 'is-phase-in', 'is-phase-model', 'is-phase-out');
-        }
-        renderReadout(state.focusedLayer, state.focusedFamily);
-      }
+    btn.addEventListener('pointerleave', () => {
+      if (state.hoverFamily !== familyId) return;
+      state.hoverFamily = null;
+      renderReadout();
+      sync();
+    });
+    btn.addEventListener('focus', () => {
+      if (!btn.matches(':focus-visible')) return;
+      state.keyboardFamily = familyId;
+      renderReadout();
+      sync();
+    });
+    btn.addEventListener('blur', () => {
+      if (state.keyboardFamily !== familyId) return;
+      state.keyboardFamily = null;
+      renderReadout();
+      sync();
     });
 
     familyEls[familyId] = { btn, titleSpan, svg, layerId };
@@ -909,7 +896,7 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
       cell.append(bSvg, bLabel);
       bridge.appendChild(cell);
       diagram.appendChild(bridge);
-      bridgeEls[bridgeKey] = { bridge, label: bLabel };
+      bridgeEls[bridgeKey] = { bridge, label: bLabel, bead: bSvg.querySelector('.f3-bead') };
     }
   });
 
@@ -932,28 +919,31 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
 
   container.appendChild(root);
 
-  function renderReadout(layerId, familyId) {
+  function renderReadout() {
     const t = COPY[state.lang];
-    readoutKicker.dataset.layer = layerId;
-    readoutKicker.textContent = t.layers[layerId].name;
-    readoutTitle.textContent = t.families[familyId].title;
-    readoutDesc.textContent = t.families[familyId].desc;
+    const familyId = state.keyboardFamily || state.hoverFamily || state.focusedFamily;
+    const family = t.families[familyId];
+    const layer = familyEls[familyId]?.layerId;
+    readoutKicker.hidden = !layer;
+    readoutKicker.dataset.layer = layer || '';
+    readoutKicker.textContent = layer ? t.layers[layer].name : '';
+    readoutTitle.textContent = family ? family.title : t.overview;
+    readoutDesc.textContent = family ? family.desc : '';
     readoutHint.textContent = t.hint;
   }
 
   function applyTexts() {
     const t = COPY[state.lang];
     root.setAttribute('aria-label', t.ariaRoot);
-    mobLayerSeg.setAttribute('aria-label', t.layerTabsAria);
-
-    btnReplay.title = t.replay;
-    btnReplay.setAttribute('aria-label', t.replay);
+    bar.querySelector('.f3-prefix').textContent = t.selection;
+    btnClear.querySelector('span').textContent = t.clear;
     btnReplay.querySelector('.f3-replay-lbl').textContent = t.replay;
 
     goalSignalEl.textContent = t.goalAndScene;
     cmdSignalEl.textContent = t.wholeBodyCmds;
     legendTextEl.textContent = t.possibleFlow;
     agentGroupHeadEl.textContent = t.agentGroup;
+    vignetteNotes.controlling.title = t.example;
 
     bridgeEls.subtask.label.textContent = t.subtask;
     bridgeEls.action.label.textContent = t.action;
@@ -964,9 +954,11 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
       layerSubEls[layerId].textContent = l.sub;
       vignetteNotes[layerId].textContent = l.vignetteNote;
       vignetteSvgs[layerId].setAttribute('aria-label', l.vignetteAlt);
-      mobLayerBtns[layerId].lbl.textContent = l.name;
       mobSignalNoteEls[layerId].textContent = l.flowNote;
-      pathNodes[layerId].txt.textContent = t.families[state.selected[layerId]].short;
+      const { node, choice } = pathNodes[layerId];
+      node.querySelector('strong span:last-child').textContent = l.name;
+      node.querySelector('.f3-walk').textContent = l.walk;
+      choice.lastElementChild.textContent = t.families[state.selected[layerId]]?.short || '';
     });
 
     for (const [fid, entry] of Object.entries(familyEls)) {
@@ -979,124 +971,211 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
       });
     }
 
-    const rLayer = state.hoverFamily ? state.hoverFamily.layerId : state.focusedLayer;
-    const rFam = state.hoverFamily ? state.hoverFamily.familyId : state.focusedFamily;
-    renderReadout(rLayer, rFam);
+    renderReadout();
+    updateControls();
   }
 
-  function clearFlowClasses() {
-    Object.values(bandEls).forEach((b) => b.classList.remove('is-stage-active'));
-    Object.values(pathNodes).forEach(({ node }) => node.classList.remove('is-pulsing'));
-    Object.values(bridgeEls).forEach(({ bridge }) => bridge.classList.remove('is-active', 'is-flowing'));
-    goalIoEl.classList.remove('is-flowing');
-    goalSignalEl.classList.remove('is-lit');
-    cmdIoEl.classList.remove('is-flowing');
-    cmdSignalEl.classList.remove('is-lit');
-    for (const [fid, { btn }] of Object.entries(familyEls)) {
-      if (state.hoverFamily && state.hoverFamily.familyId === fid) continue;
-      btn.classList.remove('is-flowing', 'is-phase-in', 'is-phase-model', 'is-phase-out');
-    }
-  }
-
-  function updateUi() {
-    LAYER_ORDER.forEach((layerId) => {
-      const selId = state.selected[layerId];
-      const isMobActive = state.mobLayer === layerId;
-      bandEls[layerId].classList.toggle('is-mob-layer-active', isMobActive);
-      mobLayerBtns[layerId].btn.setAttribute('aria-selected', String(isMobActive));
-
-      LAYER_FAMILIES[layerId].forEach((fid) => {
-        const isSel = fid === selId;
+  function updateSelection() {
+    const custom = !!state.focusedFamily;
+    combination.hidden = !custom;
+    pathWrap.classList.toggle('is-replaced', custom);
+    pathWrap.setAttribute('aria-hidden', String(custom));
+    for (const layerId of LAYER_ORDER) {
+      const selected = state.selected[layerId];
+      const { choice } = pathNodes[layerId];
+      choice.hidden = !selected;
+      choice.lastElementChild.textContent = COPY[state.lang].families[selected]?.short || '';
+      for (const fid of LAYER_FAMILIES[layerId]) {
         const { btn } = familyEls[fid];
-        btn.classList.toggle('is-selected', isSel);
-        btn.classList.toggle('is-mob-hidden', !isSel);
-        btn.setAttribute('aria-pressed', String(isSel));
-        mobChipEls[fid].setAttribute('aria-pressed', String(isSel));
-      });
-    });
-    applyTexts();
+        btn.classList.toggle('is-selected', fid === selected);
+        btn.classList.toggle('is-mob-hidden', fid !== state.focusedFamily);
+        btn.setAttribute('aria-pressed', String(fid === selected));
+        mobChipEls[fid].setAttribute('aria-pressed', String(fid === selected));
+      }
+    }
+    renderReadout();
   }
 
-  /** One-shot ~1800 ms signal pulse down the composed route (only on user action) */
-  function triggerPulse(startLayer) {
-    clearTimers();
-    clearFlowClasses();
+  function inspecting() {
+    return state.mode === 'loop' && (state.hoverFamily || state.keyboardFamily);
+  }
 
-    if (reducedMotionMq.matches) {
+  function updateControls() {
+    const t = COPY[state.lang];
+    const reduced = reducedMotionMq.matches;
+    const playing = !state.paused && state.mode !== 'still';
+    btnToggle.hidden = reduced;
+    btnToggle.setAttribute('aria-pressed', String(playing && !reduced));
+    btnToggle.querySelector('span').textContent = playing ? t.pause : t.play;
+    btnReplay.hidden = reduced;
+    const resting = state.elapsed >= ACTIVE;
+    btnReplay.classList.toggle('is-resting', resting);
+    status.textContent = !playing || inspecting() ? t.paused
+      : state.mode === 'once' ? t.tracing : resting ? t.resting : t.looping;
+  }
+
+  // Phases are derived from the same local clock as the Replay indicator.
+  // Touch and desktop share one diagram. Never move the reader's focus.
+  function showStage(layer, phase, bridge, command) {
+    const key = [layer, phase, bridge, command].join('/');
+    if (key === stageKey) return;
+    stageKey = key;
+    for (const id of LAYER_ORDER) {
+      const active = id === layer;
+      bandEls[id].classList.toggle('is-stage-active', active);
+      pathNodes[id].node.classList.toggle('is-pulsing', active);
+      pathNodes[id].choice.classList.toggle('is-pulsing', active);
+      const chosen = state.selected[id];
+      for (const fid of LAYER_FAMILIES[id]) {
+        const flow = active && (!chosen || fid === chosen);
+        const { btn } = familyEls[fid];
+        btn.classList.toggle('is-flowing', flow);
+        btn.classList.toggle('is-phase-in', flow);
+        btn.classList.toggle('is-phase-model', flow && phase >= 1);
+        btn.classList.toggle('is-phase-out', flow && phase >= 2);
+      }
+    }
+    goalIoEl.classList.toggle('is-flowing', layer === 'planning');
+    goalSignalEl.classList.toggle('is-lit', layer === 'planning');
+    cmdIoEl.classList.toggle('is-flowing', command);
+    cmdSignalEl.classList.toggle('is-lit', command);
+    mobSignalNoteEls.controlling.classList.toggle('is-command', command);
+    for (const [id, entry] of Object.entries(bridgeEls)) {
+      entry.bridge.classList.toggle('is-active', bridge === id);
+    }
+    updateControls();
+  }
+
+  function paint() {
+    const t = state.elapsed;
+    const still = !state.started || state.mode === 'still' || reducedMotionMq.matches;
+    const resting = t >= ACTIVE;
+    const fraction = resting ? (t - ACTIVE) / REST : t / ACTIVE;
+    progress.style.transform = `scaleX(${still ? 0 : fraction})`;
+    if (still || resting) {
+      showStage(null, 0, null, false);
       return;
     }
-
-    const startIdx = LAYER_ORDER.indexOf(startLayer);
-    const stages = LAYER_ORDER.slice(startIdx);
-    const stageDur = Math.round(1620 / Math.max(1, stages.length));
-    const bridgeDur = 120;
-
-    let offset = 0;
-    if (startLayer === 'planning') {
-      goalIoEl.classList.add('is-flowing');
-      goalSignalEl.classList.add('is-lit');
-      offset = 90;
+    const index = Math.floor(t / (STAGE + BRIDGE));
+    const age = t - index * (STAGE + BRIDGE);
+    if (age < STAGE) {
+      showStage(LAYER_ORDER[index], Math.floor(3 * age / STAGE), null, false);
+    } else if (index < LAYER_ORDER.length - 1) {
+      const id = index === 0 ? 'subtask' : 'action';
+      showStage(null, 0, id, false);
+      bridgeEls[id].bead.setAttribute('cy', 30 * (age - STAGE) / BRIDGE);
+    } else {
+      showStage(null, 0, null, true);
     }
-
-    stages.forEach((layerId, i) => {
-      const t0 = offset + i * (stageDur + bridgeDur);
-      const fid = state.selected[layerId];
-
-      schedule(() => {
-        clearFlowClasses();
-        state.activeStage = layerId;
-        if (layerId === 'planning') {
-          goalIoEl.classList.add('is-flowing');
-          goalSignalEl.classList.add('is-lit');
-        }
-        bandEls[layerId].classList.add('is-stage-active');
-        pathNodes[layerId].node.classList.add('is-pulsing');
-        familyEls[fid].btn.classList.add('is-flowing', 'is-phase-in');
-      }, t0);
-
-      schedule(() => {
-        familyEls[fid].btn.classList.add('is-phase-model');
-      }, t0 + Math.round(stageDur * 0.32));
-
-      schedule(() => {
-        familyEls[fid].btn.classList.add('is-phase-out');
-      }, t0 + Math.round(stageDur * 0.66));
-
-      if (layerId === 'planning' || layerId === 'acting') {
-        const bridgeKey = layerId === 'planning' ? 'subtask' : 'action';
-        schedule(() => {
-          bridgeEls[bridgeKey].bridge.classList.add('is-active', 'is-flowing');
-        }, t0 + stageDur - 60);
-      } else {
-        schedule(() => {
-          cmdIoEl.classList.add('is-flowing');
-          cmdSignalEl.classList.add('is-lit');
-        }, t0 + stageDur - 60);
-      }
-    });
-
-    const totalMs = offset + stages.length * (stageDur + bridgeDur) + 120;
-    schedule(() => {
-      state.activeStage = null;
-      clearFlowClasses();
-    }, totalMs);
   }
 
-  btnReplay.addEventListener('click', () => {
-    triggerPulse('planning');
-  });
+  function tick(now) {
+    if (last !== null) state.elapsed += now - last;
+    last = now;
+    if (state.mode === 'once' && state.elapsed >= ACTIVE) {
+      state.mode = 'still';
+      state.elapsed = 0;
+      paint();
+      sync();
+      return;
+    }
+    state.elapsed %= ACTIVE + REST;
+    paint();
+    raf = requestAnimationFrame(tick);
+  }
 
-  // Initial render: full, calm, un-dimmed static overview (zero autoplay)
-  updateUi();
+  function sync() {
+    if (destroyed) return;
+    const run = state.started && state.visible && !state.paused && state.mode !== 'still'
+      && !inspecting() && !document.hidden && !reducedMotionMq.matches;
+    root.classList.toggle('is-running', !!run);
+    if (run && !raf) raf = requestAnimationFrame(tick);
+    if (!run && raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      last = null;
+    }
+    updateControls();
+  }
+
+  function resetPulse() {
+    last = null;
+    stageKey = '';
+    updateSelection();
+    paint();
+    sync();
+  }
+
+  function replay() {
+    if (reducedMotionMq.matches) return;
+    state.paused = false;
+    state.started = true;
+    state.mode = 'loop';
+    state.elapsed = 0;
+    resetPulse();
+  }
+
+  function play() {
+    if (reducedMotionMq.matches) return;
+    if (state.mode === 'still') return replay();
+    state.paused = false;
+    state.started = true;
+    paint();
+    sync();
+  }
+
+  function pause() {
+    state.paused = true;
+    sync();
+  }
+
+  function motionChanged() {
+    state.elapsed = 0;
+    if (state.mode === 'once') state.mode = 'still';
+    resetPulse();
+  }
+
+  btnReplay.addEventListener('click', replay);
+  btnToggle.addEventListener('click', () => state.paused || state.mode === 'still' ? play() : pause());
+  btnClear.addEventListener('click', () => {
+    state.focusedFamily = null;
+    state.selected = {};
+    state.mode = 'loop';
+    state.elapsed = 0;
+    state.started = !state.paused;
+    resetPulse();
+    if (!btnToggle.hidden) btnToggle.focus({ preventScroll: true });
+    else root.focus({ preventScroll: true });
+  });
+  root.tabIndex = -1;
+  const observer = new IntersectionObserver(([entry]) => {
+    state.visible = entry.intersectionRatio >= .05;
+    if (!state.started && !state.paused && entry.intersectionRatio >= .28) {
+      state.started = true;
+      paint();
+    }
+    sync();
+  }, { threshold: [.05, .28] });
+
+  applyTexts();
+  resetPulse();
+  observer.observe(root);
+  document.addEventListener('visibilitychange', sync);
+  reducedMotionMq.addEventListener('change', motionChanged);
 
   return {
     setLang(nextLang) {
       state.lang = nextLang === 'zh' ? 'zh' : 'en';
       applyTexts();
     },
+    play, pause, replay,
     destroy() {
-      clearTimers();
-      container.innerHTML = '';
+      destroyed = true;
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      reducedMotionMq.removeEventListener('change', motionChanged);
+      cancelAnimationFrame(raf);
+      root.remove();
     }
   };
 }

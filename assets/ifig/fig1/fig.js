@@ -1,553 +1,474 @@
-// Interactive Fig. 1 — Survey Overview (Intro.webp, 3600x2025)
-// Pure ES module, zero dependencies. Opens un-dimmed with no autoplay; maps Q1/Q2/Q3
-// columns and 8 navigable hotspots in exact pixel space using shared .ifig-* controls.
+// Fig. 1 · Guided reading of the overview, Intro.pdf (2026-12-20).
+import { chapters } from './narration.js';
 
-const IMG_W = 3600;
-const IMG_H = 2025;
-
-// Site strings copied verbatim from ProjectPage-site/mobile-manipulation-survey/app.js (I18N)
-const QUESTIONS = {
-  q1: {
-    id: 'q1',
-    cssVar: '--f1-q1',
-    dotClass: 'f1-dot-q1',
-    shortEn: 'Q1 · When',
-    shortZh: '问题一 · 何时',
-    headEn: 'Q1 · When is coordination essential?',
-    headZh: '问题一 · 何时需要全身协调？',
-    sectionEn: '§1 Door-Opening Demo',
-    sectionZh: '§1 开门交互示例',
-    jumpEn: 'Go to door demo →',
-    jumpZh: '前往开门示例 →',
-    href: '#door-demo',
-    bannerBox: { x: 133, y: 58, w: 612, h: 126 },
-    colBox: { x: 133, y: 58, w: 612, h: 1940, rx: 28 },
-  },
-  q2: {
-    id: 'q2',
-    cssVar: '--f1-q2',
-    dotClass: 'f1-dot-q2',
-    shortEn: 'Q2 · How',
-    shortZh: '问题二 · 如何',
-    headEn: 'Q2 · How should coordination be achieved?',
-    headZh: '问题二 · 如何实现全身协调？',
-    sectionEn: '§3–5 Mechanisms, Data & Representations',
-    sectionZh: '§3–5 协调机制、数据与表示',
-    jumpEn: 'Go to mechanisms →',
-    jumpZh: '前往协调机制 →',
-    href: '#framework',
-    bannerBox: { x: 766, y: 58, w: 1982, h: 126 },
-    colBox: { x: 766, y: 58, w: 1982, h: 1940, rx: 28 },
-  },
-  q3: {
-    id: 'q3',
-    cssVar: '--f1-q3',
-    dotClass: 'f1-dot-q3',
-    shortEn: 'Q3 · What',
-    shortZh: '问题三 · 收益',
-    headEn: 'Q3 · What benefits does coordination bring?',
-    headZh: '问题三 · 全身协调带来哪些收益？',
-    sectionEn: '§6–8 Benchmarks, Applications & Challenges',
-    sectionZh: '§6–8 基准、应用与开放挑战',
-    jumpEn: 'Go to benchmarks →',
-    jumpZh: '前往基准评测 →',
-    href: '#evaluation',
-    bannerBox: { x: 2768, y: 58, w: 726, h: 126 },
-    colBox: { x: 2768, y: 58, w: 726, h: 1940, rx: 28 },
-  },
+const W = 3600, H = 2074;
+const full = [0, 0, W, H];
+// Left, top, right, bottom on intro-latest.webp. The frames include the
+// small gutters around the source panels so the slight zoom preserves text.
+const panels = {
+  'q1.poor':           [[16, 156, 647, 789],     1, '#door-demo',            'Poor Stance',                 '站位不当'],
+  'q1.planned':        [[16, 790, 647, 1423],    1, '#door-demo',            'Planned Stance',              '规划站位'],
+  'q1.wider':          [[16, 1424, 647, 2058],   1, '#door-demo',            'Wider Pull',                 '更大幅度开门'],
+  'q2.pac':            [[700, 238, 1612, 917],   3, '#framework',            'PAC & Functional Expansion',  'PAC 与功能扩展'],
+  'q2.routes':         [[1623, 238, 2780, 917],  3, '#framework-generalists','Possible Routes',             '可能的路线'],
+  'q2.data':           [[688, 1040, 1311, 2062], 4, '#data-sources',         'Data Sources',                '数据来源'],
+  'q2.processing':     [[1312, 1040, 2059, 2062],4, '#data-processing',      'Processing & Observation',   '处理与观测'],
+  'q2.representation': [[2070, 1040, 2786, 2062],5, '#representations',      'Representation & Embodiments','表示与本体'],
+  'q3.benchmarks':     [[2815, 141, 3591, 805],  6, '#evaluation',           'Benchmarks & Evaluation',     '基准与评测'],
+  'q3.applications':   [[2815, 806, 3591, 1420], 7, '#industry',             'Applications',               '应用'],
+  'q3.challenges':     [[2815, 1421, 3591, 2066],8, '#frontiers',            'Open Challenges',            '开放挑战'],
+  'all':               [full, null, null, 'Overview', '全景总览'],
 };
 
-// 8 navigable hotspots (Q1 door opening + 4 center hotspots + 3 right hotspots)
-// Exact coordinates measured in Intro.webp (3600x2025) pixel space
-const HOTSPOTS = [
-  {
-    id: 'q1',
-    q: 'q1',
-    href: '#door-demo',
-    sectionEn: '§1 Door-Opening Demo',
-    sectionZh: '§1 开门交互示例',
-    jumpEn: 'Go to door demo →',
-    jumpZh: '前往开门示例 →',
-    shape: 'rect',
-    rect: { x: 133, y: 193, w: 612, h: 1805, rx: 24 },
-  },
-  {
-    id: 'pac',
-    q: 'q2',
-    href: '#framework',
-    sectionEn: '§3 PAC Functional Taxonomy',
-    sectionZh: '§3 PAC 功能分类框架',
-    jumpEn: 'Go to PAC taxonomy →',
-    jumpZh: '前往 PAC 分类 →',
-    shape: 'rect',
-    rect: { x: 794, y: 288, w: 420, h: 616, rx: 20 },
-  },
-  {
-    id: 'boundaries',
-    q: 'q2',
-    href: '#boundary-squeeze',
-    sectionEn: '§3 Shifting Module Boundaries & Perspectives',
-    sectionZh: '§3 跨层边界演化与两种视角',
-    jumpEn: 'Go to shifting boundaries →',
-    jumpZh: '前往边界演化 →',
-    shape: 'rect',
-    rect: { x: 1218, y: 288, w: 1502, h: 616, rx: 20 },
-  },
-  {
-    id: 'data',
-    q: 'q2',
-    href: '#data',
-    sectionEn: '§4 Data Acquisition and Processing',
-    sectionZh: '§4 数据采集与处理',
-    jumpEn: 'Go to data pipeline →',
-    jumpZh: '前往数据章节 →',
-    shape: 'polygon',
-    points: '794,1040 2068,1040 2068,1456 1366,1456 1366,1976 794,1976',
-  },
-  {
-    id: 'representations',
-    q: 'q2',
-    href: '#representations',
-    sectionEn: '§5 Observation and Action Representations',
-    sectionZh: '§5 观测与动作表示',
-    jumpEn: 'Go to representations →',
-    jumpZh: '前往表示章节 →',
-    shape: 'polygon',
-    points: '2096,1040 2720,1040 2720,1976 1390,1976 1390,1470 2096,1470',
-  },
-  {
-    id: 'benchmarks',
-    q: 'q3',
-    href: '#evaluation',
-    sectionEn: '§6 Benchmarks and Evaluation',
-    sectionZh: '§6 基准与评测',
-    jumpEn: 'Go to benchmarks →',
-    jumpZh: '前往基准评测 →',
-    shape: 'rect',
-    rect: { x: 2770, y: 193, w: 722, h: 614, rx: 22 },
-  },
-  {
-    id: 'applications',
-    q: 'q3',
-    href: '#industry',
-    sectionEn: '§7 Representative Applications',
-    sectionZh: '§7 代表性应用',
-    jumpEn: 'Go to applications →',
-    jumpZh: '前往代表性应用 →',
-    shape: 'rect',
-    rect: { x: 2770, y: 820, w: 722, h: 562, rx: 22 },
-  },
-  {
-    id: 'challenges',
-    q: 'q3',
-    href: '#frontiers',
-    sectionEn: '§8 Open Challenges and Future Directions',
-    sectionZh: '§8 开放挑战与未来方向',
-    jumpEn: 'Go to open challenges →',
-    jumpZh: '前往开放挑战 →',
-    shape: 'rect',
-    rect: { x: 2770, y: 1395, w: 722, h: 602, rx: 22 },
-  },
-];
-
-const STRINGS = {
+const steps = chapters.flatMap(({id, title, steps}) => steps.map(line => {
+  const [box, section, href, en, zh] = panels[line.region];
+  return { ...line, chapter: id, title, box, section, href, label: { en, zh } };
+}));
+const last = steps.length - 1;
+const starts = chapters.map(ch => steps.findIndex(step => step.chapter === ch.id));
+const headings = [[0, 0, 669, 139], [670, 0, 2809, 139], [2810, 0, W, 139]];
+const copy = {
   en: {
-    ariaRoot: 'Interactive overview of the survey organized around Q1 (When), Q2 (How), and Q3 (What), with clickable hotspots mapped to survey sections.',
-    all: 'Full overview',
-    defaultLead: 'Survey overview',
-    defaultDesc: 'Hover or click any column or panel to inspect its guiding question and jump to that section.',
+    name: 'Figure 1 guided overview', overview: 'Overview', chapters: ['When', 'How', 'What benefits'],
+    intro: 'Mobile manipulation from a coordination perspective.',
+    previous: 'Previous step', next: 'Next step', play: 'Play', pause: 'Pause', replay: 'Replay',
+    jump: n => `Jump to §${n} →`, step: 'Step', tour: 'Guided tour',
   },
   zh: {
-    ariaRoot: '综述全景交互导览图：围绕问题一（何时）、问题二（如何）与问题三（收益）划分区域，点击各子模块可跳转至对应章节。',
-    all: '全景总览',
-    defaultLead: '综述全景导览',
-    defaultDesc: '悬停或点击任意栏目或子模块，查看对应的核心问题并跳转至相关章节。',
+    name: '图 1 综述导览', overview: '全景总览', chapters: ['何时', '如何', '什么收益'],
+    intro: '从协同视角看移动操作。',
+    previous: '上一步', next: '下一步', play: '播放', pause: '暂停', replay: '重播',
+    jump: n => `前往第 ${n} 节 →`, step: '步骤', tour: '分步导览',
   },
 };
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
+const two = n => String(n).padStart(2, '0');
+const percent = (n, total) => `${100 * n / total}%`;
+const clamp = p => Math.max(0, Math.min(1, p));
 
-function svgEl(tag, attrs = {}) {
-  const el = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    el.setAttribute(k, String(v));
+// Parametric cubic-bezier(.4, 0, .2, 1), shared by the aperture and zoom.
+function morph(t) {
+  if (t <= 0 || t >= 1) return clamp(t);
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 12; ++i) {
+    const u = (lo + hi) / 2;
+    if (u * (1.2 + u * (-1.8 + 1.6 * u)) < t) lo = u;
+    else hi = u;
   }
+  return hi * hi * (3 - 2 * hi);
+}
+
+function button(parent, classes, onClick) {
+  const el = document.createElement('button');
+  el.className = classes;
+  el.type = 'button';
+  el.addEventListener('click', onClick);
+  parent.append(el);
   return el;
 }
 
-export function mount(container, options = {}) {
-  const {
-    lang: initLang = 'en',
-    imageSrc = new URL('../../../../ProjectPage-site/mobile-manipulation-survey/assets/figs/Intro.webp', import.meta.url).href,
-    onNavigate = null,
-  } = options;
-
-  let currentLang = initLang === 'zh' ? 'zh' : 'en';
-  let selectedFocus = null; // opens un-dimmed on Full overview
-  let hoveredFocus = null;
-
-  const uid = `f1-${Math.random().toString(36).slice(2, 8)}`;
-  const supportsHover = () =>
-    Boolean(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
-
+let serial = 0;
+export function mount(container, opts = {}) {
+  const base = new URL(opts.siteRoot || './', document.baseURI);
+  const imageSrc = new URL(opts.imageSrc || 'assets/figs/intro-latest.webp', base).href;
+  const reduce = matchMedia(opts.reducedMotion ? 'all' : '(prefers-reduced-motion: reduce)');
+  let reduced = reduce.matches;
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  const uid = `fig1-tour-${++serial}`;
   const root = document.createElement('div');
   root.className = 'ifig-fig1';
+  root.tabIndex = 0;
   root.setAttribute('role', 'group');
-  container.innerHTML = '';
-  container.appendChild(root);
+  root.setAttribute('aria-keyshortcuts', 'Space ArrowLeft ArrowRight');
+  root.innerHTML = `
+    <div class="ifig-bar">
+      <div class="ifig-group f1-chapters"></div>
+      <div class="ifig-group f1-transport">
+        <span class="f1-counter"></span>
+        <button type="button" class="ifig-btn icon-only f1-prev">←</button>
+        <button type="button" class="ifig-btn f1-play"></button>
+        <button type="button" class="ifig-btn icon-only f1-next">→</button>
+        <button type="button" class="ifig-btn f1-replay"></button>
+      </div>
+    </div>
+    <div class="f1-canvas">
+      <img width="${W}" height="${H}" class="f1-base-img" alt="">
+      <svg class="f1-overlay" aria-hidden="true" viewBox="0 0 ${W} ${H}">
+        <defs>
+          <mask id="${uid}-veil" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">
+            <path d="M0 0H${W}V${H}H0Z" fill="white"/>
+            <rect id="${uid}-window" rx="32" vector-effect="non-scaling-stroke"/>
+          </mask>
+          <clipPath id="${uid}-crop"><use href="#${uid}-window"/></clipPath>
+        </defs>
+        <g class="f1-light" opacity="0">
+          <rect class="f1-veil" width="${W}" height="${H}" mask="url(#${uid}-veil)"/>
+          <g clip-path="url(#${uid}-crop)">
+            <image width="${W}" height="${H}"/>
+          </g>
+          <use class="f1-frame" href="#${uid}-window" fill="none"/>
+        </g>
+      </svg>
+      <span class="f1-tag" aria-hidden="true"></span>
+    </div>
+    <div class="ifig-readout f1-caption">
+      <div class="f1-line">
+        <div class="f1-script" aria-live="polite" aria-atomic="true">
+          <div class="f1-meta"></div>
+          <div class="f1-sentence"></div>
+        </div>
+        <a class="ifig-readout-link"></a>
+      </div>
+      <div class="f1-track"></div>
+    </div>`;
+  container.replaceChildren(root);
+  const find = selector => root.querySelector(selector);
+  const canvas = find('.f1-canvas');
+  const img = find('img');
+  const crop = find('image');
+  const aperture = find('mask rect');
+  const light = find('.f1-light');
+  const tag = find('.f1-tag');
+  const jump = find('.ifig-readout-link');
+  const toggle = find('.f1-play');
+  const prev = find('.f1-prev'), next = find('.f1-next'), restart = find('.f1-replay');
+  const pills = find('.f1-chapters');
+  const track = find('.f1-track');
+  const overview = button(pills, 'ifig-chip', () => seek(-1));
+  const ticks = [];
+  const hits = [];
+  let lang = opts.lang === 'zh' ? 'zh' : 'en';
+  let index = -1, fraction = 0, playing = false;
+  let pending = opts.autoplay !== false && !reduced;
+  let ratio = 0, raf = 0, previousTime = null, destroyed = false;
+  let box = full, opacity = 0, zoom = 1, glide = null;
 
-  function readTokens() {
-    const rs = getComputedStyle(root);
-    const ds = getComputedStyle(document.documentElement);
-    const get = (n) => rs.getPropertyValue(n).trim() || ds.getPropertyValue(n).trim();
-    return {
-      q1: get('--f1-q1'),
-      q2: get('--f1-q2'),
-      q3: get('--f1-q3'),
-    };
-  }
+  const groups = chapters.map((chapter, c) => {
+    const start = starts[c];
+    const go = () => seek(start);
+    const chip = button(pills, 'ifig-chip', go);
+    chip.dataset.chapter = chapter.id;
+    chip.innerHTML = '<i class="ifig-dot"></i><span></span><span></span>';
+    watchHover(chip, start);
+    const segment = document.createElement('div');
+    segment.className = 'f1-segment';
+    segment.dataset.chapter = chapter.id;
+    segment.style.flexGrow = chapter.steps.length;
+    const title = button(segment, 'f1-title', go);
+    const rail = document.createElement('div');
+    rail.className = 'f1-rail';
+    segment.append(rail);
+    track.append(segment);
+    chapter.steps.forEach(({region}, j) => {
+      const i = start + j;
+      const tick = button(rail, 'f1-tick', () => seek(i));
+      tick.dataset.region = region;
+      tick.innerHTML = '<i></i>';
+      ticks.push(tick);
+    });
+    return { chip, title, segment };
+  });
 
-  let tokens = readTokens();
-
-  // --- Shared toolbar (.ifig-bar) ---
-  const bar = document.createElement('div');
-  bar.className = 'ifig-bar';
-  const qGroup = document.createElement('div');
-  qGroup.className = 'ifig-group';
-  bar.appendChild(qGroup);
-
-  // --- Canvas ---
-  const canvas = document.createElement('div');
-  canvas.className = 'f1-canvas';
-
-  const img = document.createElement('img');
-  img.className = 'f1-base-img';
-  img.src = imageSrc;
-  img.width = IMG_W;
-  img.height = IMG_H;
-  img.alt = '';
-  img.setAttribute('aria-hidden', 'true');
-
-  const overlay = svgEl('svg', { viewBox: `0 0 ${IMG_W} ${IMG_H}`, class: 'f1-overlay' });
-  canvas.append(img, overlay);
-
-  // --- Single-strip shared readout (.ifig-readout) ---
-  const readout = document.createElement('div');
-  readout.className = 'ifig-readout';
-  readout.setAttribute('aria-live', 'polite');
-
-  root.append(bar, canvas, readout);
-
-  const qChipMap = new Map();
-  const frameElMap = new Map();
-  let maskCutoutLayer = null;
-
-  function emitNavigate(item, event) {
+  function navigate(i, event) {
+    const step = steps[i];
+    seek(i);
     const detail = {
-      id: item.id,
-      question: item.q,
-      section: currentLang === 'zh' ? item.sectionZh : item.sectionEn,
-      href: item.href,
+      id: step.region, question: step.chapter, href: step.href,
+      section: `§${step.section} ${step.label[lang]}`,
     };
-    if (typeof onNavigate === 'function') {
-      onNavigate({ ...detail, event });
-    }
+    opts.onNavigate?.({ ...detail, event });
     root.dispatchEvent(new CustomEvent('fig1:navigate', { bubbles: true, detail }));
   }
 
-  function buildControls() {
-    qGroup.innerHTML = '';
-    qChipMap.clear();
-    const s = STRINGS[currentLang];
-
-    const allBtn = document.createElement('button');
-    allBtn.type = 'button';
-    allBtn.className = 'ifig-chip';
-    allBtn.textContent = s.all;
-    allBtn.addEventListener('click', () => {
-      selectedFocus = null;
-      hoveredFocus = null;
-      syncState();
+  // A page can scroll under a parked pointer. Only intentional movement
+  // across a fine pointer target should interrupt the tour.
+  function watchHover(el, i) {
+    let entered = false;
+    el.addEventListener('pointermove', event => {
+      if (entered || !hover.matches || event.pointerType === 'touch') return;
+      entered = true;
+      seek(i);
     });
-    qGroup.appendChild(allBtn);
-    qChipMap.set('all', allBtn);
-
-    ['q1', 'q2', 'q3'].forEach((qid) => {
-      const q = QUESTIONS[qid];
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ifig-chip';
-      const dot = document.createElement('span');
-      dot.className = `ifig-dot ${q.dotClass}`;
-      btn.append(dot, document.createTextNode(currentLang === 'zh' ? q.shortZh : q.shortEn));
-
-      btn.addEventListener('pointerenter', () => {
-        if (!supportsHover()) return;
-        hoveredFocus = { kind: 'q', id: qid };
-        syncState();
-      });
-      btn.addEventListener('pointerleave', () => {
-        if (!supportsHover()) return;
-        if (hoveredFocus && hoveredFocus.kind === 'q' && hoveredFocus.id === qid) hoveredFocus = null;
-        syncState();
-      });
-      btn.addEventListener('click', () => {
-        selectedFocus =
-          selectedFocus && selectedFocus.kind === 'q' && selectedFocus.id === qid
-            ? null
-            : { kind: 'q', id: qid };
-        syncState();
-      });
-
-      qGroup.appendChild(btn);
-      qChipMap.set(qid, btn);
-    });
+    el.addEventListener('pointerleave', () => { entered = false; });
   }
 
-  function makeShapeEl(spec, attrs = {}) {
-    if (spec.shape === 'polygon') {
-      return svgEl('polygon', { points: spec.points, ...attrs });
-    }
-    const r = spec.rect || spec;
-    return svgEl('rect', { x: r.x, y: r.y, width: r.w, height: r.h, rx: r.rx || 20, ...attrs });
-  }
-
-  function buildOverlay() {
-    overlay.innerHTML = '';
-    frameElMap.clear();
-
-    const defs = svgEl('defs');
-    const mask = svgEl('mask', { id: `${uid}-mask` });
-    mask.appendChild(svgEl('rect', { x: 0, y: 0, width: IMG_W, height: IMG_H, fill: '#ffffff' }));
-    maskCutoutLayer = svgEl('g');
-    mask.appendChild(maskCutoutLayer);
-    defs.appendChild(mask);
-    overlay.appendChild(defs);
-
-    overlay.appendChild(
-      svgEl('rect', {
-        class: 'f1-veil',
-        x: 0,
-        y: 0,
-        width: IMG_W,
-        height: IMG_H,
-        mask: `url(#${uid}-mask)`,
-      }),
-    );
-
-    const frameLayer = svgEl('g');
-    const hitLayer = svgEl('g');
-
-    ['q1', 'q2', 'q3'].forEach((qid) => {
-      const q = QUESTIONS[qid];
-      const f = svgEl('rect', {
-        class: 'f1-frame',
-        x: q.colBox.x,
-        y: q.colBox.y,
-        width: q.colBox.w,
-        height: q.colBox.h,
-        rx: q.colBox.rx,
-        stroke: tokens[qid],
-      });
-      frameLayer.appendChild(f);
-      frameElMap.set(`q:${qid}`, f);
-
-      const hit = svgEl('rect', {
-        class: 'f1-hit',
-        x: q.bannerBox.x,
-        y: q.bannerBox.y,
-        width: q.bannerBox.w,
-        height: q.bannerBox.h,
-        rx: 20,
-        fill: 'transparent',
-        tabindex: '0',
-        role: 'button',
-        'aria-label': currentLang === 'zh' ? q.headZh : q.headEn,
-      });
-      hit.addEventListener('pointerenter', () => {
-        if (!supportsHover()) return;
-        hoveredFocus = { kind: 'q', id: qid };
-        syncState();
-      });
-      hit.addEventListener('pointerleave', () => {
-        if (!supportsHover()) return;
-        if (hoveredFocus && hoveredFocus.kind === 'q' && hoveredFocus.id === qid) hoveredFocus = null;
-        syncState();
-      });
-      hit.addEventListener('click', (event) => {
-        selectedFocus = { kind: 'q', id: qid };
-        syncState();
-        emitNavigate({ id: qid, q: qid, sectionEn: q.sectionEn, sectionZh: q.sectionZh, href: q.href }, event);
-      });
-      hit.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectedFocus = { kind: 'q', id: qid };
-          syncState();
-          emitNavigate({ id: qid, q: qid, sectionEn: q.sectionEn, sectionZh: q.sectionZh, href: q.href }, e);
-        }
-      });
-      hitLayer.appendChild(hit);
-    });
-
-    HOTSPOTS.forEach((sp) => {
-      const f = makeShapeEl(sp, { class: 'f1-frame', stroke: tokens[sp.q] });
-      frameLayer.appendChild(f);
-      frameElMap.set(`spot:${sp.id}`, f);
-
-      const hit = makeShapeEl(sp, {
-        class: 'f1-hit',
-        fill: 'transparent',
-        tabindex: '0',
-        role: 'button',
-        'aria-label':
-          currentLang === 'zh'
-            ? `${QUESTIONS[sp.q].headZh} — ${sp.sectionZh}`
-            : `${QUESTIONS[sp.q].headEn} — ${sp.sectionEn}`,
-      });
-
-      hit.addEventListener('pointerenter', () => {
-        if (!supportsHover()) return;
-        hoveredFocus = { kind: 'spot', id: sp.id };
-        syncState();
-      });
-      hit.addEventListener('pointerleave', () => {
-        if (!supportsHover()) return;
-        if (hoveredFocus && hoveredFocus.kind === 'spot' && hoveredFocus.id === sp.id) hoveredFocus = null;
-        syncState();
-      });
-      hit.addEventListener('click', (event) => {
-        const alreadySelected = selectedFocus && selectedFocus.kind === 'spot' && selectedFocus.id === sp.id;
-        selectedFocus = { kind: 'spot', id: sp.id };
-        syncState();
-        if (alreadySelected || supportsHover()) {
-          emitNavigate(sp, event);
-        }
-      });
-      hit.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectedFocus = { kind: 'spot', id: sp.id };
-          syncState();
-          emitNavigate(sp, e);
-        }
-      });
-      hitLayer.appendChild(hit);
-    });
-
-    overlay.append(frameLayer, hitLayer);
-  }
-
-  function renderReadout(focus) {
-    const s = STRINGS[currentLang];
-    readout.innerHTML = '';
-
-    const body = document.createElement('div');
-    body.className = 'f1-readout-body';
-
-    if (!focus) {
-      const strong = document.createElement('strong');
-      strong.textContent = s.defaultLead;
-      const sep = document.createElement('span');
-      sep.className = 'f1-readout-sep';
-      sep.textContent = '·';
-      const desc = document.createElement('span');
-      desc.textContent = s.defaultDesc;
-      body.append(strong, sep, desc);
-      readout.appendChild(body);
-      return;
-    }
-
-    const qId = focus.kind === 'q' ? focus.id : HOTSPOTS.find((x) => x.id === focus.id).q;
-    const q = QUESTIONS[qId];
-    const item = focus.kind === 'q' ? { ...q, q: q.id } : HOTSPOTS.find((x) => x.id === focus.id);
-
-    const qSpan = document.createElement('span');
-    qSpan.className = 'f1-readout-q';
-    const dot = document.createElement('span');
-    dot.className = `ifig-dot ${q.dotClass}`;
-    qSpan.append(dot, document.createTextNode(currentLang === 'zh' ? q.headZh : q.headEn));
-
-    const sep = document.createElement('span');
-    sep.className = 'f1-readout-sep';
-    sep.textContent = '—';
-
-    const sec = document.createElement('strong');
-    sec.textContent = currentLang === 'zh' ? item.sectionZh : item.sectionEn;
-
-    body.append(qSpan, sep, sec);
-
+  function hotspot(i, bounds, heading = false) {
+    const [x, y, x2, y2] = bounds;
     const link = document.createElement('a');
-    link.className = 'ifig-readout-link';
-    link.href = item.href;
-    link.textContent = currentLang === 'zh' ? item.jumpZh : item.jumpEn;
-    link.addEventListener('click', (event) => {
-      emitNavigate(item, event);
+    link.className = 'f1-hit';
+    link.href = steps[i].href;
+    link.dataset.region = heading ? steps[i].chapter : steps[i].region;
+    Object.assign(link.style, {
+      left: percent(x, W), top: percent(y, H),
+      width: percent(x2 - x, W), height: percent(y2 - y, H),
     });
-
-    readout.append(body, link);
+    watchHover(link, i);
+    link.addEventListener('focus', () => {
+      if (!link.matches(':focus-visible')) return;
+      if (heading) seek(-1);
+      else if (i === index) pause();
+      else seek(i);
+    });
+    link.addEventListener('click', event => navigate(i, event));
+    canvas.append(link);
+    hits.push({ link, i, heading });
   }
 
-  function syncState() {
-    const focus = hoveredFocus || selectedFocus;
-    root.classList.toggle('has-focus', Boolean(focus));
+  // Keep the three image headers navigable and extend the §3 and §4–5
+  // hit areas through the shared section titles without enlarging the cutout.
+  starts.forEach((i, c) => hotspot(i, headings[c], true));
+  steps.forEach(({ box, region, section }, i) => {
+    if (region === 'all') return;
+    const hit = box.slice();
+    if (section === 3) hit[1] = 141;
+    if (section === 4 || section === 5) hit[1] = 945;
+    hotspot(i, hit);
+  });
 
-    const activeQ = focus ? (focus.kind === 'q' ? focus.id : HOTSPOTS.find((x) => x.id === focus.id)?.q) : null;
-    qChipMap.forEach((btn, key) => {
-      const act = key === 'all' ? !focus : activeQ === key;
-      btn.setAttribute('aria-pressed', String(act));
+  function draw() {
+    const [x, y, right, bottom] = box;
+    aperture.setAttribute('x', x);
+    aperture.setAttribute('y', y);
+    aperture.setAttribute('width', right - x);
+    aperture.setAttribute('height', bottom - y);
+    light.setAttribute('opacity', opacity);
+    const dx = (1 - zoom) * (right + x) / 2;
+    const dy = (1 - zoom) * (bottom + y) / 2;
+    crop.setAttribute('transform', `matrix(${zoom} 0 0 ${zoom} ${dx} ${dy})`);
+    tag.style.opacity = glide ? clamp((glide.ms - 360) / 160) * opacity : opacity;
+  }
+
+  function target(step) {
+    const active = !!step?.href;
+    const to = active ? step.box : full;
+    tag.style.left = percent(to[0], W);
+    tag.style.top = percent(to[1], H);
+    if (reduced || !visible() || (box === to && !glide)) {
+      glide = null;
+      box = to;
+      opacity = +active;
+      zoom = active && !reduced ? 1.016 : 1;
+    } else {
+      glide = { from: box, to, opacity, zoom, end: +active, ms: 0 };
+    }
+    draw();
+  }
+
+  function move(dt) {
+    const g = glide;
+    g.ms += dt;
+    const p = morph(g.ms / 520);
+    box = p === 1 ? g.to : g.from.map((value, j) => value + (g.to[j] - value) * p);
+    opacity = g.opacity + (g.end - g.opacity) * p;
+    // The duplicate stays registered while traversing the paper, then lifts
+    // locally by 1.6% once the moving window reaches its destination.
+    zoom = 1 + (g.zoom - 1) * (1 - clamp(p * 4)) + .016 * g.end * clamp((p - .7) / .3);
+    if (p === 1) glide = null;
+    draw();
+  }
+
+  function progress() {
+    if (index >= 0) ticks[index].firstChild.style.transform = `scaleX(${fraction})`;
+  }
+
+  function transport() {
+    const t = copy[lang];
+    const label = playing ? t.pause : t.play;
+    toggle.hidden = reduced;
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('aria-pressed', String(playing));
+    toggle.textContent = `${playing ? 'Ⅱ' : '▶'} ${label}`;
+  }
+
+  function render() {
+    const t = copy[lang], step = steps[index];
+    const active = !!step?.href;
+    root.classList.toggle('is-reduced', reduced);
+    root.dataset.chapter = step?.chapter || 'all';
+    root.dataset.region = step?.region || 'all';
+    overview.setAttribute('aria-pressed', String(!active));
+    groups.forEach(({ chip, segment }, c) => {
+      const current = step?.chapter === chapters[c].id;
+      chip.setAttribute('aria-pressed', String(active && current));
+      segment.classList.toggle('is-current', current);
     });
+    ticks.forEach((tick, i) => {
+      if (i === index) tick.setAttribute('aria-current', 'step');
+      else tick.removeAttribute('aria-current');
+      tick.firstChild.style.transform = `scaleX(${i < index ? 1 : 0})`;
+    });
+    progress();
+    const count = `${two(index + 1)} / ${two(steps.length)}`;
+    find('.f1-counter').textContent = step ? `${t.step} ${count}` : t.tour;
+    const label = active ? `§${step.section} · ${step.label[lang]}` : t.overview;
+    tag.textContent = active ? `§${step.section}` : '';
+    find('.f1-meta').textContent = step
+      ? `${count} · ${step.chapter.toUpperCase()} ${step.title[lang]} · ${label}`
+      : t.name;
+    find('.f1-sentence').textContent = step?.[lang] || t.intro;
+    jump.hidden = !active;
+    if (active) {
+      jump.href = step.href;
+      jump.textContent = t.jump(step.section);
+    } else jump.removeAttribute('href');
+    transport();
+  }
 
-    if (maskCutoutLayer) {
-      maskCutoutLayer.innerHTML = '';
-      if (focus) {
-        if (focus.kind === 'q') {
-          const b = QUESTIONS[focus.id].colBox;
-          maskCutoutLayer.appendChild(
-            svgEl('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: b.rx, fill: '#000000' }),
-          );
-        } else {
-          const sp = HOTSPOTS.find((x) => x.id === focus.id);
-          const qBanner = QUESTIONS[sp.q].bannerBox;
-          maskCutoutLayer.appendChild(
-            svgEl('rect', { x: qBanner.x, y: qBanner.y, width: qBanner.w, height: qBanner.h, rx: 20, fill: '#000000' }),
-          );
-          maskCutoutLayer.appendChild(makeShapeEl(sp, { fill: '#000000' }));
-        }
+  function setLang(value) {
+    lang = value === 'zh' ? 'zh' : 'en';
+    const t = copy[lang];
+    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    root.setAttribute('aria-label', t.name);
+    overview.textContent = t.overview;
+    img.alt = chapters.map(ch => ch.title[lang]).join(' ');
+    prev.setAttribute('aria-label', t.previous);
+    next.setAttribute('aria-label', t.next);
+    restart.textContent = `↻ ${t.replay}`;
+    restart.setAttribute('aria-label', t.replay);
+    groups.forEach(({ chip, title }, c) => {
+      const id = chapters[c].id.toUpperCase();
+      chip.children[1].textContent = id;
+      chip.children[2].textContent = `· ${t.chapters[c]}`;
+      chip.setAttribute('aria-label', `${id} · ${chapters[c].title[lang]}`);
+      title.textContent = `${'①②③'[c]} ${t.chapters[c]}`;
+    });
+    hits.forEach(({ link, i, heading }) => {
+      const step = steps[i];
+      const label = heading ? step.title[lang] : step.label[lang];
+      link.setAttribute('aria-label', `${label} · ${t.jump(step.section)}`);
+    });
+    ticks.forEach((tick, i) => {
+      const label = `${t.step} ${i + 1} · ${steps[i].label[lang]}`;
+      tick.title = label;
+      tick.setAttribute('aria-label', label);
+    });
+    render();
+  }
+
+  function visible() {
+    return !destroyed && ratio >= .05 && !document.hidden;
+  }
+
+  function schedule() {
+    if (visible() && !reduced && (playing || glide)) {
+      if (!raf) raf = requestAnimationFrame(frame);
+    } else {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      previousTime = null;
+    }
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!visible() || reduced) return;
+    const dt = previousTime === null ? 0 : Math.max(0, now - previousTime);
+    previousTime = now;
+    if (glide) move(dt);
+    if (playing) {
+      const duration = Math.max(2800, steps[index][lang].length * (lang === 'zh' ? 120 : 55));
+      fraction = clamp(fraction + dt / duration);
+      progress();
+      if (fraction === 1) {
+        if (index < last) seek(index + 1, true);
+        else pause();
       }
     }
-
-    const activeKey = focus ? `${focus.kind}:${focus.id}` : null;
-    frameElMap.forEach((el, key) => {
-      el.classList.toggle('is-active', key === activeKey);
-    });
-
-    renderReadout(focus);
+    schedule();
   }
 
-  function applyLang() {
-    root.setAttribute('aria-label', STRINGS[currentLang].ariaRoot);
-    tokens = readTokens();
-    buildControls();
-    buildOverlay();
-    syncState();
+  function seek(i, run = false) {
+    pending = false;
+    playing = run && !reduced;
+    index = i;
+    fraction = 0;
+    previousTime = null;
+    render();
+    target(steps[index]);
+    schedule();
   }
 
-  applyLang();
+  function pause() {
+    playing = pending = false;
+    transport();
+    schedule();
+  }
 
+  function play() {
+    if (index === -1 || (index === last && fraction === 1)) return seek(0, true);
+    if (reduced) return;
+    playing = true;
+    transport();
+    schedule();
+  }
+
+  const replay = () => seek(0, true);
+  const togglePlay = () => playing ? pause() : play();
+  const forward = () => seek(index === last ? 0 : index + 1);
+  const back = () => seek(index <= 0 ? last : index - 1);
+  toggle.addEventListener('click', togglePlay);
+  restart.addEventListener('click', replay);
+  next.addEventListener('click', forward);
+  prev.addEventListener('click', back);
+  jump.addEventListener('click', event => navigate(index, event));
+  root.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.isComposing) return;
+    if (event.key === 'ArrowLeft') back();
+    else if (event.key === 'ArrowRight') forward();
+    else if (event.key === ' ' && !reduced) {
+      if (!event.repeat) togglePlay();
+    } else return;
+    event.preventDefault();
+    // Keep Enter on the newly selected destination and avoid a lingering
+    // focus outline on a different region as the window moves.
+    if (event.target.matches('.f1-hit, .ifig-readout-link')) {
+      const selected = hits.find(hit => !hit.heading && hit.i === index);
+      const focus = event.key === ' ' ? toggle : selected?.link || ticks[index];
+      focus.focus({ preventScroll: true });
+    }
+  });
+
+  function wake() {
+    if (pending && visible() && ratio >= .28 && img.naturalWidth) replay();
+    else schedule();
+  }
+  function onMotionChange(event) {
+    reduced = event.matches;
+    if (reduced) seek(-1);
+    else {
+      render();
+      target(steps[index]);
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    ratio = entries[entries.length - 1].intersectionRatio;
+    wake();
+  }, { threshold: [0, .05, .28] });
+
+  img.addEventListener('load', wake, { once: true });
+  img.src = imageSrc;
+  crop.setAttribute('href', imageSrc);
+  setLang(lang);
+  observer.observe(root);
+  document.addEventListener('visibilitychange', wake);
+  reduce.addEventListener('change', onMotionChange);
   return {
-    setLang(nextLang) {
-      currentLang = nextLang === 'zh' ? 'zh' : 'en';
-      applyLang();
-    },
+    setLang, play, pause, replay,
     selectRegion(kind, id) {
-      if (kind === 'q' && QUESTIONS[id]) selectedFocus = { kind: 'q', id };
-      else if (kind === 'spot' && HOTSPOTS.some((x) => x.id === id)) selectedFocus = { kind: 'spot', id };
-      else selectedFocus = null;
-      syncState();
+      const aliases = { q1: 'q1.poor', boundaries: 'q2.routes', representations: 'q2.representation' };
+      const i = kind === 'q'
+        ? steps.findIndex(s => s.chapter === id)
+        : steps.findIndex(s => s.region === (aliases[id] || id) || s.region.split('.')[1] === id);
+      seek(i);
     },
     destroy() {
-      container.innerHTML = '';
+      destroyed = true;
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', wake);
+      reduce.removeEventListener('change', onMotionChange);
+      img.removeEventListener('load', wake);
+      schedule();
+      root.remove();
     },
   };
 }

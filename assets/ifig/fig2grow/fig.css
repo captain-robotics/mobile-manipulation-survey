@@ -44,6 +44,16 @@
   stroke-linejoin: round;
   paint-order: stroke;
 }
+.ifig-fig2grow .f2g-art:not(.is-settled) :is(.f2g-dec-star, .f2g-dec-outline) {
+  display: none;
+}
+.ifig-fig2grow .f2g-dec-outline {
+  stroke-width: 2;
+  stroke: var(--highlight);
+  fill: var(--highlight);
+  fill-opacity: .18;
+}
+.ifig-fig2grow .f2g-dec-star { stroke-width: 1.6; }
 .ifig-fig2grow .f2g-transport { margin-inline-start: auto; flex-wrap: nowrap; }
 .ifig-fig2grow .f2g-toggle { min-width: 80px; }
 .ifig-fig2grow .f2g-toggle[hidden],
@@ -111,7 +121,17 @@
   white-space: nowrap;
 }
 .ifig-fig2grow .f2g-key svg { color: var(--highlight); }
+.ifig-fig2grow .f2g-dec-key[hidden] { display: inline-flex; visibility: hidden; }
+.ifig-fig2grow .f2g-dec-key svg { transform: scale(.68); opacity: .8; }
 .ifig-fig2grow .f2g-summary { font: 400 11px/1.5 var(--font-mono); }
+@media (min-width: 641px) {
+  .ifig-fig2grow .timeline-filter-meta {
+    flex-flow: row wrap;
+    justify-content: center;
+    column-gap: 10px;
+  }
+  .ifig-fig2grow .f2g-summary { flex-basis: 100%; }
+}
 .ifig-fig2grow .timeline-toolbar:has([data-pac="all"][aria-pressed="true"]) .f2g-summary {
   position: absolute;
   width: 1px;

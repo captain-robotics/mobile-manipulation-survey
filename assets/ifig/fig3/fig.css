@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Fig. 3 — Coordination Mechanisms Across Functional Layers (R1)
+   Fig. 3 — Coordination Mechanisms Across Functional Layers (R3)
    Scoped strictly under .ifig-fig3 · Uses shared .ifig-* control vocabulary
    ========================================================================== */
 
@@ -37,51 +37,93 @@
   box-sizing: border-box;
 }
 
-/* ---------- Composed-Path Summary Strip inside .ifig-bar ---------- */
-.ifig-fig3 .f3-path {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
+/* Functional walkthrough, replaced only by the reader's own selections. */
+.ifig-fig3 [hidden] { display: none; }
+.ifig-fig3 [data-layer="planning"] { --layer: var(--f3-p); --layer-ink: var(--f3-p); }
+.ifig-fig3 [data-layer="acting"] { --layer: var(--f3-a); --layer-ink: var(--f3-a); }
+.ifig-fig3 [data-layer="controlling"] { --layer: var(--f3-c); --layer-ink: var(--f3-c-ink); }
+.ifig-fig3 .f3-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 660px;
   min-width: 0;
-  font-family: var(--font-mono, 'Geist Mono', monospace);
-  font-size: 11.5px;
-  line-height: 1.2;
-  color: var(--muted, #615C55);
 }
-
+.ifig-fig3 .f3-path,
+.ifig-fig3 .f3-combination {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.ifig-fig3 .f3-path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.ifig-fig3 .f3-path.is-replaced { visibility: hidden; }
+.ifig-fig3 .f3-path-node,
+.ifig-fig3 .f3-choice {
+  border: 1px solid var(--rail);
+  border-radius: 6px;
+  background: var(--panel);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
 .ifig-fig3 .f3-path-node {
-  display: inline-flex;
+  padding: 7px 10px;
+  font: 400 12px/1.4 var(--font-sans);
+  color: var(--muted);
+}
+.ifig-fig3 .f3-path-node strong,
+.ifig-fig3 .f3-choice:not([hidden]) {
+  display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: 5px;
-  background: var(--box, #FBFAF6);
-  border: 1px solid var(--rail, #E7E3D9);
-  color: var(--ink, #1D1B18);
-  font-weight: 500;
-  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  gap: 6px;
+  color: var(--layer-ink);
+  font-weight: 600;
+  font-size: 13px;
 }
-
-.ifig-fig3 .f3-path-node.is-pulsing {
-  border-color: var(--accent, #CF5F33);
-  background: var(--accent-soft, color-mix(in srgb, var(--accent, #CF5F33) 10%, transparent));
-  color: var(--accent-text, #A8461F);
+.ifig-fig3 .f3-walk { display: block; margin-top: 2px; }
+.ifig-fig3 .ifig-dot { background: var(--layer); }
+.ifig-fig3 .is-pulsing {
+  border-color: var(--layer);
+  background: color-mix(in srgb, var(--layer) 8%, var(--box));
 }
-
-.ifig-fig3 .f3-path-sep {
-  color: var(--faint, #958F85);
-  user-select: none;
+.ifig-fig3 .f3-combination:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
 }
-
-.ifig-fig3 .ifig-dot.is-p { background: var(--f3-p); }
-.ifig-fig3 .ifig-dot.is-a { background: var(--f3-a); }
-.ifig-fig3 .ifig-dot.is-c { background: var(--f3-c); }
-
-/* Mobile-only 3-layer segmented switcher (hidden on desktop) */
-.ifig-fig3 .f3-mob-layer-seg {
-  display: none;
+.ifig-fig3 .f3-prefix { font: 500 13px/1.4 var(--font-sans); color: var(--muted); }
+.ifig-fig3 .f3-choice { padding: 6px 10px; line-height: 18px; }
+.ifig-fig3 .f3-choice:not([hidden]) + .f3-choice:not([hidden])::before {
+  content: '→';
+  position: absolute;
+  margin-inline-start: -28px;
+  color: var(--faint);
 }
+.ifig-fig3 .f3-choice:not([hidden]) + .f3-choice:not([hidden]) { margin-inline-start: 18px; }
+.ifig-fig3 .f3-transport { margin-inline-start: auto; }
+.ifig-fig3 .f3-toggle { min-width: 80px; }
+.ifig-fig3 .f3-toggle[aria-pressed="true"] path:last-child,
+.ifig-fig3 .f3-toggle[aria-pressed="false"] path:first-child { display: none; }
+.ifig-fig3 .f3-replay-btn { position: relative; overflow: hidden; }
+.ifig-fig3 .f3-status {
+  min-width: 8ch;
+  border-inline-start: 1px solid var(--stroke);
+  padding-inline-start: 7px;
+  font-size: 11px;
+  color: var(--accent-text);
+}
+.ifig-fig3 .f3-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  transform-origin: left;
+  background: var(--accent);
+}
+.ifig-fig3 .is-resting .f3-progress { background: var(--faint); }
+.ifig-fig3 .is-resting .f3-status,
+.ifig-fig3:not(.is-running) .f3-status { color: var(--muted); }
 
 /* ---------- Diagram Canvas ---------- */
 .ifig-fig3 .f3-diagram {
@@ -141,7 +183,8 @@
 }
 
 .ifig-fig3 .f3-bridge-label {
-  position: relative;
+  position: absolute;
+  left: calc(50% + 10px);
   z-index: 1;
   padding: 2px 8px;
   border-radius: 999px;
@@ -153,6 +196,8 @@
   white-space: nowrap;
   transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
 }
+.ifig-fig3 .f3-bead { display: none; fill: var(--accent); stroke: var(--box); stroke-width: 1; }
+.ifig-fig3 .f3-bridge.is-active .f3-bead { display: block; }
 
 .ifig-fig3 .f3-bridge.is-active .f3-bridge-label {
   border-color: var(--accent, #CF5F33);
@@ -392,10 +437,7 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--f3-c) 45%, transparent);
 }
 
-.ifig-fig3 .f3-family.is-flowing {
-  border-color: var(--accent, #CF5F33) !important;
-  box-shadow: inset 0 0 0 1px var(--accent, #CF5F33) !important;
-}
+.ifig-fig3 .f3-family.is-flowing { border-color: var(--layer); }
 
 @media (hover: hover) and (pointer: fine) {
   .ifig-fig3 .f3-family:hover {
@@ -506,7 +548,7 @@
 
 .ifig-fig3 .f3-wire-dash { stroke-dasharray: 3.5 3; }
 
-/* One-shot signal pulse animation */
+/* The media query and the JS clock also suspend CSS motion. */
 .ifig-fig3 .f3-flow {
   fill: none;
   stroke: var(--accent, #CF5F33);
@@ -519,7 +561,6 @@
 }
 
 .ifig-fig3 .f3-family.is-flowing .f3-flow,
-.ifig-fig3 .f3-bridge.is-flowing .f3-flow,
 .ifig-fig3 .f3-spine-io.is-flowing .f3-flow {
   opacity: 1;
   animation: f3DashRun 720ms linear infinite;
@@ -561,6 +602,9 @@
   from { stroke-dashoffset: 120; }
   to { stroke-dashoffset: 0; }
 }
+.ifig-fig3:not(.is-running) :is(.f3-flow, .f3-mpc-loco) {
+  animation-play-state: paused !important;
+}
 
 /* Readout kicker colors inside shared .ifig-readout */
 .ifig-fig3 .f3-readout-kicker {
@@ -577,8 +621,9 @@
 .ifig-fig3 .f3-readout-hint {
   font-family: var(--font-mono, 'Geist Mono', monospace);
   font-size: 11px;
-  color: var(--faint, #958F85);
+  color: var(--muted);
 }
+.ifig-fig3 .ifig-readout { gap: 4px; }
 
 /* ---------- Intermediate Breakpoint (641px – 960px) ---------- */
 @media (max-width: 960px) {
@@ -593,76 +638,30 @@
 
 /* ---------- Phone Layout (<= 640px, target ~720px height) ---------- */
 @media (max-width: 640px) {
-  /* Pin 1-line composed-path summary + compact Replay icon button */
-  .ifig-fig3 .ifig-bar {
-    flex-wrap: nowrap;
-    gap: 6px;
-    min-height: 36px;
-    margin-bottom: 8px;
-  }
-
-  .ifig-fig3 .f3-path {
-    flex: 1 1 0;
-    flex-wrap: nowrap;
-    overflow: hidden;
-    gap: 4px;
-    font-size: 10.5px;
-  }
-
+  .ifig-fig3 .ifig-bar { gap: 8px; margin-bottom: 8px; }
+  .ifig-fig3 .f3-path { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .ifig-fig3 .f3-path-node {
-    padding: 4px 6px;
-    gap: 4px;
-    min-width: 0;
-    overflow: hidden;
-  }
-
-  .ifig-fig3 .f3-path-node span:last-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .ifig-fig3 .f3-replay-lbl {
-    display: none;
-  }
-
-  .ifig-fig3 .f3-replay-btn {
-    width: 36px;
-    padding: 0;
-    flex: none;
-  }
-
-  /* 3-tab .ifig-seg (Planning | Acting | Controlling) */
-  .ifig-fig3 .f3-mob-layer-seg {
-    display: flex;
-    width: 100%;
-    margin-bottom: 10px;
-  }
-
-  .ifig-fig3 .f3-mob-layer-seg .ifig-seg-btn {
-    flex: 1 1 0;
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
     align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 0 6px;
+    gap: 6px;
+    padding: 6px 8px;
+    font-size: 11.5px;
   }
+  .ifig-fig3 .f3-path-node strong { font-size: 12px; gap: 4px; }
+  .ifig-fig3 .f3-walk { margin-top: 0; }
+  .ifig-fig3 .f3-choice:not([hidden]) { font-size: 12px; padding: 5px 7px; }
+  .ifig-fig3 .f3-choice:not([hidden]) + .f3-choice:not([hidden]) { margin-inline-start: 0; }
+  .ifig-fig3 .f3-choice:not([hidden]) + .f3-choice:not([hidden])::before { content: none; }
 
-  /* Show only the active layer band on phone */
-  .ifig-fig3 .f3-bridge,
-  .ifig-fig3 .f3-rail {
-    display: none;
-  }
-
+  /* Keep all three layers visible without choosing a default method. */
+  .ifig-fig3 .f3-rail { display: none; }
+  .ifig-fig3 .f3-bridge { grid-template-columns: minmax(0, 1fr); height: 28px; }
+  .ifig-fig3 .f3-bridge-cell { width: 146px; margin: auto; }
   .ifig-fig3 .f3-band {
-    display: none;
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     padding: 10px;
-  }
-
-  .ifig-fig3 .f3-band.is-mob-layer-active {
-    display: grid;
   }
 
   /* Compact top row: small vignette + layer heading/signal flow side-by-side */
@@ -700,6 +699,11 @@
     padding: 4px 8px;
     border-radius: 5px;
     background: var(--box, #FBFAF6);
+  }
+  .ifig-fig3 .is-stage-active .f3-mob-signal-note,
+  .ifig-fig3 .f3-mob-signal-note.is-command {
+    color: var(--accent-text);
+    background: var(--accent-soft);
   }
 
   /* Family selector .ifig-chip strip */
@@ -749,10 +753,6 @@
     margin: 0 auto;
   }
 
-  .ifig-fig3 .f3-readout-hint {
-    display: none;
-  }
-
   .ifig-fig3 .ifig-readout {
     margin-top: 8px;
     padding: 8px 11px;
@@ -762,6 +762,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ifig-fig3 * { transition: none !important; }
   .ifig-fig3 .f3-flow,
   .ifig-fig3 .f3-mpc-loco {
     animation: none !important;

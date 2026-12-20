@@ -1,4 +1,4 @@
-// Fig. 14 — applications in the figure, evidence in Appendix Table B.1.
+// Fig. 15 — applications in the figure, evidence in Appendix Table B.1.
 import { domains, embodimentZh, taskZh } from './labels.js';
 
 const sectors = ['Everyday Services', 'Dynamic Interaction', 'Professional Operations'];
@@ -9,6 +9,8 @@ const namesZh = {
 };
 const tour = ['Manufacturing', 'Logistics', 'Household', 'Sports', 'Construction & Field',
   'Retail', 'Food & Beverage', 'Public Spaces', 'Maintenance', 'Healthcare'];
+const dwell = 3400;
+const rise = [{opacity: 0, transform: 'translateY(10px)'}, {opacity: 1, transform: 'translateY(0)'}];
 const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 function node(tag, cls, text) {
@@ -62,7 +64,8 @@ export function mount(container, opts = {}) {
   let sector = '', status = '', locked = null, spotlight = null, expanded = false;
   let visible = false, entered = false, over = false, focused = false;
   let paused = opts.autoplay === false, pending = !paused && !reduced();
-  let timer, entrance;
+  let entrance, clock;
+  const motion = new Set();
   root.lang = t('en', 'zh-CN');
   root.setAttribute('role', 'group');
   root.setAttribute('aria-busy', 'true');
@@ -74,6 +77,11 @@ export function mount(container, opts = {}) {
         <button type="button" class="ifig-btn" data-action="reset"></button>
         <button type="button" class="ifig-btn" data-action="play"></button>
         <button type="button" class="ifig-btn" data-action="replay"></button>
+      </div>
+      <div class="atlas-tour">
+        <span class="atlas-step"></span>
+        <span class="atlas-track" aria-hidden="true"><i></i></span>
+        <strong></strong>
       </div>
     </div>
     <div class="atlas-split">
@@ -97,6 +105,7 @@ export function mount(container, opts = {}) {
   const mix = $('.atlas-mix'), preview = $('.atlas-preview'), more = $('[data-action="more"]');
   const playBtn = $('[data-action="play"]'), replayBtn = $('[data-action="replay"]');
   const link = $('.atlas-footer a');
+  const tourLine = $('.atlas-tour'), step = $('.atlas-step'), track = $('.atlas-track i');
   const hero = new Image();
   hero.src = src;
   container.append(root);
@@ -136,7 +145,10 @@ export function mount(container, opts = {}) {
       count.append(node('span', 'ifig-dot'), node('span', '', records.length));
       const label = node('span', 'atlas-labels');
       label.append(node('strong'), node('span', 'atlas-model', d.system), badge(featured.evidence));
-      el.append(shot, count, label);
+      const progress = node('span', 'atlas-progress');
+      progress.setAttribute('aria-hidden', 'true');
+      progress.append(node('i'));
+      el.append(shot, count, label, progress);
       grid.append(el);
       return {...d, records, featured, el};
     });
@@ -203,7 +215,29 @@ export function mount(container, opts = {}) {
     return (!sector || sector === r.sector) && (!status || status === r.evidence);
   }
 
-  function render(animate = true) {
+  function options() {
+    return tour.map(name => tiles.find(d => d.titleEn === name)).filter(d => d.records.some(matches));
+  }
+
+  function summary() {
+    if (!ready) return;
+    const choices = options();
+    const at = choices.indexOf(spotlight);
+    const manual = locked || reduced() || !choices.length || (paused && !spotlight);
+    const label = manual ? t('Domains', '应用类别') : t('Tour', '巡览');
+    const index = at < 0 ? '' : String(at + 1).padStart(2, '0') + ' / ';
+    step.textContent = label + ' · ' + index + (locked ? 1 : choices.length);
+    tourLine.lastElementChild.textContent = heading.firstElementChild.textContent;
+  }
+
+  function animate(el, frames, duration, delay = 0, easing = ease, fill = 'backwards') {
+    const animation = el.animate(frames, {duration, delay, easing, fill});
+    motion.add(animation);
+    if (fill === 'backwards') animation.onfinish = () => motion.delete(animation);
+    return animation;
+  }
+
+  function render(animateChange = true) {
     const active = locked || spotlight;
     const found = (active ? active.records : rows).filter(matches);
     const n = found.length;
@@ -249,17 +283,51 @@ export function mount(container, opts = {}) {
     more.hidden = n <= 4;
     more.setAttribute('aria-expanded', String(expanded));
     more.textContent = expanded ? t('Show less ↑', '收起 ↑') : t('Show all ' + systems(n) + ' ↓', '显示全部 ' + systems(n) + ' ↓');
-    if (animate && visible && !reduced()) {
-      for (const el of [heading, preview, list]) {
-        el.animate([{opacity: 0.1}, {opacity: 1}], {duration: spotlight ? 260 : 200, easing: ease});
+    summary();
+    if (animateChange && visible && !reduced()) {
+      if (spotlight) {
+        animate(heading, rise, 260);
+        animate(preview, rise, 260, 30);
+        Array.from(list.children).forEach((row, i) => animate(row, rise, 260, 45 * i));
+        animate(spotlight.el, [{transform:'translateY(0)'}, {transform:'translateY(-3px)', offset:.36},
+          {transform:'translateY(0)'}], 560, 0, 'ease-in-out');
+      } else {
+        for (const el of [heading, preview, list]) animate(el, [{opacity: .1}, {opacity: 1}], 200);
       }
     }
   }
 
-  // Only the one-shot entrance and a single four-second timeout advance the scene.
+  // The toolbar line itself is the tour clock. Photo, tile line and dossier
+  // share the same animation timeline, including hover and offscreen holds.
   function unschedule() {
-    clearTimeout(timer);
-    timer = undefined;
+    if (clock) { clock.onfinish = null; clock.cancel(); clock = null; }
+    for (const a of motion) a.cancel();
+    motion.clear();
+  }
+
+  function schedule() {
+    const choices = options();
+    if (!choices.length || (spotlight && choices.length === 1)) {
+      paused = true;
+      transport();
+      summary();
+      return;
+    }
+    const duration = spotlight ? dwell : 800;
+    const fill = [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}];
+    clock = track.animate(fill, {duration, fill:'both'});
+    if (spotlight) {
+      const el = spotlight.el;
+      animate(el.querySelector('.atlas-progress i'), fill, dwell, 0, 'linear', 'both');
+      animate(el.querySelector('.atlas-shot svg'),
+        [{transform:'scale(1)'}, {transform:'scale(1.06) translate(-1.4%, -.65%)'}],
+        dwell, 0, 'ease-out', 'both');
+    }
+    for (const el of [heading, preview, list]) {
+      animate(el, [{opacity:1,transform:'translateY(0)'}, {opacity:0,transform:'translateY(-6px)'}],
+        140, duration - 140, 'ease-in', 'forwards');
+    }
+    clock.onfinish = advance;
   }
 
   function sync() {
@@ -269,34 +337,43 @@ export function mount(container, opts = {}) {
     if (!ready) return;
     const playing = inView && !paused && !reduced();
     if (pending && entered && playing) reveal();
-    if (entrance) {
-      for (const a of entrance) {
-        if (a.playState === 'finished') continue;
-        if (!playing) a.pause();
-        else if (a.playState === 'paused') a.play();
+    const running = playing && entered && !pending && !entrance && !over && !focused && !locked;
+    const update = (anim, run) => {
+      if (anim.playState === 'finished') return;
+      if (!run && anim.playState !== 'paused') anim.pause();
+      else if (run && anim.playState === 'paused') anim.play();
+    };
+    if (entrance) entrance.forEach(a => update(a, playing));
+    if (running && !clock) schedule();
+    if (clock) update(clock, running);
+    // Finish manual edits and incoming text on hover. Don't strand a reader
+    // looking at an empty dossier during the very short outgoing fade.
+    for (const a of motion) {
+      const timing = a.effect.getTiming();
+      const isExit = timing.fill === 'forwards';
+      if (isExit && !running && a.currentTime >= timing.delay) {
+        a.cancel();
+        motion.delete(a);
+      } else {
+        update(a, timing.fill === 'backwards' ? inView : running);
       }
     }
-    if (!playing || !entered || pending || entrance || over || focused || locked) {
-      unschedule();
-    } else if (!timer) {
-      timer = setTimeout(advance, 4000);
-    }
+    summary();
   }
 
   function advance() {
-    timer = undefined;
-    const options = tour.map(name => tiles.find(d => d.titleEn === name)).filter(d => d.records.some(matches));
-    if (!options.length) return pause();
-    spotlight = options[(options.indexOf(spotlight) + 1) % options.length];
+    const choices = options();
+    unschedule();
+    if (!choices.length) return pause();
+    spotlight = choices[(choices.indexOf(spotlight) + 1) % choices.length];
     render();
-    if (options.length > 1) sync();
-    else pause();
+    sync();
   }
 
   function settle() {
     pending = false;
     root.classList.remove('is-waiting');
-    entrance?.forEach(a => a.cancel());
+    entrance?.forEach(a => { a.onfinish = null; a.cancel(); });
     entrance = null;
     unschedule();
   }
@@ -310,7 +387,6 @@ export function mount(container, opts = {}) {
       entrance.push(anim);
       return anim;
     };
-    const rise = [{opacity: 0, transform: 'translateY(10px)'}, {opacity: 1, transform: 'translateY(0)'}];
     tiles.forEach(({el}, i) => start(el, rise, i * 55, 320));
     start(mix, [{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], 160, 480);
     start(heading, rise, 160, 320);
@@ -330,7 +406,7 @@ export function mount(container, opts = {}) {
   function play() {
     if (reduced()) return;
     paused = false;
-    if (locked) { spotlight = locked; locked = null; render(false); }
+    if (locked) { unschedule(); spotlight = locked; locked = null; render(false); }
     sync();
   }
 
@@ -420,10 +496,10 @@ export function mount(container, opts = {}) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       visible = entry.intersectionRatio >= 0.05;
-      if (entry.intersectionRatio >= 0.28) entered = true;
+      if (entry.intersectionRatio >= (matchMedia('(max-width:640px)').matches ? .16 : .28)) entered = true;
     }
     sync();
-  }, {threshold: [0.05, 0.28]});
+  }, {threshold: [.05, .16, .28]});
   observer.observe(root);
 
   labels();

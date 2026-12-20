@@ -507,3 +507,9 @@
 @media (prefers-reduced-motion:reduce) {
   .ifig-durations .dur-tick { animation:none; display:none; }
 }
+
+.ifig-durations .dur-tray-head { flex-wrap:wrap; row-gap:2px; text-align:left; }
+.ifig-durations .dur-tray-head .dur-th-main { font-weight:inherit; flex:1 1 auto; min-width:0; }
+.ifig-durations .dur-tray-head .dur-th-main span { margin-left:.3em; }
+.ifig-durations .dur-tray-head small { flex:1 0 100%; order:3; font:400 11px/1.35 var(--font-mono); letter-spacing:.02em; color:var(--faint); }
+html[lang^="zh"] .ifig-durations .dur-tray-head .dur-th-main span { margin-left:.15em; }

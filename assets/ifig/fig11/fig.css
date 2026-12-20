@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Fig. 11 — Action Encoding (Revision R1)
+   Fig. 12 — Action encoding (v119)
    Scoped under .ifig-fig11 · Flattened Ora framing · Shared .ifig-* controls
    ========================================================================== */
 
@@ -10,10 +10,6 @@
   --f11-disc-soft: color-mix(in srgb, var(--accent) 8%, var(--box));
   --f11-lat: var(--acting);
   --f11-lat-soft: color-mix(in srgb, var(--pastel-acting) 20%, var(--box));
-  --f11-cmd: var(--highlight);
-  --f11-cmd-fill: color-mix(in srgb, var(--highlight) 13%, transparent);
-  --f11-resp: var(--planning);
-
   display: flex;
   flex-direction: column;
   font-family: var(--font-sans);
@@ -68,37 +64,19 @@
   color: var(--accent-text);
 }
 
-.ifig-fig11 .f11-subtitle {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* ---------- Section (a): Temporal Reference + Command Timing ---------- */
-.ifig-fig11 .f11-a-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-  gap: 16px;
-  align-items: stretch;
-}
-
-.ifig-fig11 .f11-a-left {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
+/* ---------- Section (a): Temporal reference ---------- */
 .ifig-fig11 .f11-scrub-bar {
-  margin-bottom: 0;
-  padding: 6px 10px;
-  background: var(--panel);
-  border-radius: 6px;
+  margin-bottom: 8px;
+  gap: 8px;
 }
+.ifig-fig11 .f11-scrub-bar .ifig-group { gap: 12px; }
+.ifig-fig11 button:disabled { opacity: .5; cursor: default; }
+.ifig-fig11.reduced * { transition: none !important; animation: none !important; }
 
 .ifig-fig11 .f11-scrub-slider-wrap {
   display: inline-flex;
   align-items: center;
-  flex: 1 1 110px;
+  width: 150px;
   max-width: 190px;
 }
 
@@ -106,12 +84,13 @@
   width: 100%;
   accent-color: var(--accent);
   cursor: pointer;
-  height: 4px;
+  height: 20px;
 }
 
 /* Borderless 1D trajectory rail */
 .ifig-fig11 .f11-rail-svg {
   width: 100%;
+  margin: 0 0 8px;
   height: 50px;
   display: block;
   background: var(--panel);
@@ -184,7 +163,7 @@
 
 .ifig-fig11 .f11-anchor-svg {
   width: 100%;
-  height: 58px;
+  height: 62px;
   display: block;
 }
 
@@ -205,7 +184,7 @@
 
 .ifig-fig11 .f11-slot-text {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   fill: var(--ink);
   text-anchor: middle;
 }
@@ -243,108 +222,6 @@
   font-size: 10.5px;
   color: var(--accent-text);
   font-weight: 600;
-}
-
-/* Section (a) right: Command Timing */
-.ifig-fig11 .f11-a-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-  padding-left: 16px;
-  border-left: 1px solid var(--rail);
-  min-width: 0;
-}
-
-.ifig-fig11 .f11-timing-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 10px;
-}
-
-.ifig-fig11 .f11-timing-title {
-  font-size: 13px;
-  font-weight: 620;
-  color: var(--ink);
-}
-
-.ifig-fig11 .f11-timing-formula {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--f11-cmd);
-  font-weight: 600;
-}
-
-.ifig-fig11 .f11-timing-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.ifig-fig11 .f11-t-label {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
-  fill: var(--ink);
-}
-
-.ifig-fig11 .f11-t-mono {
-  font-family: var(--font-mono);
-  font-size: 9.8px;
-  fill: var(--muted);
-}
-
-.ifig-fig11 .f11-t-cmd-area { fill: var(--f11-cmd-fill); }
-.ifig-fig11 .f11-t-cmd-line { fill: none; stroke: var(--f11-cmd); stroke-width: 1.8; }
-.ifig-fig11 .f11-t-resp-line { fill: none; stroke: var(--f11-resp); stroke-width: 2.1; stroke-linecap: round; }
-.ifig-fig11 .f11-t-resp-line.is-late { stroke: var(--accent); }
-.ifig-fig11 .f11-t-dash { stroke: var(--planning); stroke-width: 1.2; stroke-dasharray: 4 3; }
-.ifig-fig11 .f11-t-lead-dash { stroke: var(--f11-cmd); stroke-width: 1.1; stroke-dasharray: 3 3; }
-.ifig-fig11 .f11-t-dot { fill: var(--box); stroke: var(--planning); stroke-width: 1.8; }
-.ifig-fig11 .f11-t-dot.is-late { stroke: var(--accent); }
-
-/* Borderless slider row */
-.ifig-fig11 .f11-tau-ctrl {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  padding: 7px 10px;
-  background: var(--panel);
-  border-radius: 6px;
-}
-
-.ifig-fig11 .f11-tau-lbl {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.ifig-fig11 .f11-tau-slider {
-  flex: 1 1 100px;
-  min-width: 80px;
-  accent-color: var(--highlight);
-  cursor: pointer;
-}
-
-.ifig-fig11 .f11-tau-status {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.ifig-fig11 .f11-tau-status.is-sync { color: var(--controlling-text); }
-.ifig-fig11 .f11-tau-status.is-lag { color: var(--accent-text); }
-.ifig-fig11 .f11-tau-status.is-early { color: var(--highlight); }
-
-.ifig-fig11 .f11-timing-foot {
-  margin-bottom: 0;
-  min-height: 32px;
 }
 
 /* ---------- Bottom Grid: (b) + (c) Separated by var(--rail) ---------- */
@@ -407,16 +284,6 @@
 
 .ifig-fig11 .f11-mode-readout.is-disc { color: var(--f11-disc); }
 
-.ifig-fig11 .f11-k-readout {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.ifig-fig11 .f11-replay-btn.is-hidden {
-  display: none;
-}
-
 .ifig-fig11 .f11-chunk-svg {
   width: 100%;
   height: 78px;
@@ -429,9 +296,7 @@
 .ifig-fig11 .f11-curve-base-ref { fill: none; stroke: color-mix(in srgb, var(--acting) 26%, transparent); stroke-width: 1.4; stroke-dasharray: 4 3; }
 .ifig-fig11 .f11-curve-arm { fill: none; stroke: var(--ink); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 .ifig-fig11 .f11-curve-base { fill: none; stroke: var(--acting); stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
-.ifig-fig11 .f11-curve-quant { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.ifig-fig11 .f11-bin-grid { stroke: var(--rail); stroke-width: 0.8; }
-.ifig-fig11 .f11-dct-bar { fill: color-mix(in srgb, var(--accent) 68%, var(--box)); }
+.ifig-fig11 .f11-chunk-svg text { font: 550 11.5px var(--font-mono); }
 
 .ifig-fig11 .f11-b-cols {
   display: grid;
@@ -614,11 +479,6 @@
 }
 
 .ifig-fig11 .f11-tok.is-hi { background: var(--accent); color: var(--box); }
-.ifig-fig11 .f11-tok.is-mid { background: color-mix(in srgb, var(--accent) 22%, var(--box)); color: var(--accent-text); }
-.ifig-fig11 .f11-tok.is-arm { background: color-mix(in srgb, var(--planning) 16%, var(--box)); color: var(--planning); }
-.ifig-fig11 .f11-tok.is-torso { background: color-mix(in srgb, var(--highlight) 20%, var(--box)); color: var(--highlight); }
-.ifig-fig11 .f11-tok.is-base { background: color-mix(in srgb, var(--controlling) 18%, var(--box)); color: var(--controlling-text); }
-
 /* How tokens are grouped (interactive target buttons) */
 .ifig-fig11 .f11-group-cols {
   display: grid;
@@ -770,6 +630,8 @@
   transition: background-color var(--dur-ui) ease;
 }
 
+.ifig-fig11 .f11-zt-hub sub { transform: translateY(.3em); }
+
 .ifig-fig11 .f11-zt-hub.is-pretrain {
   background: var(--box);
   color: var(--acting);
@@ -841,15 +703,6 @@
 
 /* ---------- Tablet ---------- */
 @media (max-width: 980px) {
-  .ifig-fig11 .f11-a-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ifig-fig11 .f11-a-right {
-    padding-left: 0;
-    padding-top: 12px;
-    border-left: none;
-    border-top: 1px solid var(--rail);
-  }
   .ifig-fig11 .f11-bc-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -883,12 +736,17 @@
     min-height: 30px;
   }
   .ifig-fig11 .f11-scrub-bar {
-    flex-wrap: nowrap;
-    padding: 5px 8px;
+    flex-wrap: wrap;
+    padding: 0;
+  }
+  .ifig-fig11 .f11-scrub-bar .ifig-group {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
   }
   .ifig-fig11 .f11-scrub-bar .ifig-seg-btn {
     height: 28px;
-    padding: 0 9px;
+    padding: 0 7px;
   }
   .ifig-fig11 .f11-scrub-bar .ifig-btn {
     height: 30px;
@@ -897,34 +755,11 @@
   .ifig-fig11 .f11-scrub-slider-wrap {
     display: none;
   }
-  .ifig-fig11 .f11-rail-svg {
-    height: 42px;
-  }
-  .ifig-fig11 .f11-a-left {
-    gap: 7px;
-  }
-  .ifig-fig11 .f11-a-right {
-    gap: 6px;
-    padding-top: 10px;
-  }
-  .ifig-fig11 .f11-timing-foot {
-    flex-wrap: nowrap;
-    gap: 6px;
-  }
-  .ifig-fig11 .f11-timing-foot .ifig-legend {
-    gap: 7px;
-    font-size: 10px;
-  }
-  .ifig-fig11 .f11-timing-foot .ifig-btn {
-    height: 28px;
-    padding: 0 8px;
-    font-size: 10.5px;
-    flex-shrink: 0;
-  }
-  .ifig-fig11 .f11-tau-ctrl {
-    padding: 6px 8px;
-    gap: 5px 8px;
-  }
+  .ifig-fig11 .f11-rail-svg { height: 42px; }
+  .ifig-fig11 .f11-rail-lbl { font-size: 14px; }
+  .ifig-fig11 .f11-chunk-svg text { font-size: 18px; }
+  .ifig-fig11 .f11-quant-sub { min-height: 2.4em; }
+  .ifig-fig11 .f11-quant-col { padding-inline: 3px; }
   .ifig-fig11[data-mobile-tab="a"] .f11-bc-grid {
     display: none;
   }
@@ -954,7 +789,7 @@
     gap: 3px;
   }
   .ifig-fig11 .f11-anchor-svg {
-    height: 40px;
+    height: 48px;
   }
   .ifig-fig11 .f11-chunk-stage {
     padding: 8px 9px;
@@ -1000,6 +835,12 @@
   }
 }
 
+@media (max-width: 370px) {
+  .ifig-fig11 .f11-mobile-tabs .ifig-seg-btn { font-size: 10px; padding-inline: 2px; }
+  .ifig-fig11 .f11-scrub-bar .ifig-seg-btn { padding-inline: 5px; }
+  .ifig-fig11 .f11-quant-cols { gap: 4px; }
+  .ifig-fig11 .f11-q-btn, .ifig-fig11 .f11-quant-h { font-size: 10px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .ifig-fig11 * {
     transition: none !important;

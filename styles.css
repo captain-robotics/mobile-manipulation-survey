@@ -3865,3 +3865,35 @@ html[lang^="zh"] .act-marker { text-transform: none; letter-spacing: 0.04em; }
   .brand:hover .brand-mark .mm-core { transform-box: view-box; transform-origin: 32px 35px; transform: scale(1.1); }
 }
 @media (max-width: 640px) { .brand a.brand-mark { width: 30px; } .brand-mark svg { width: 30px; height: 30px; } }
+
+/* Abstract: justified (PI review 2) */
+#abstract > .prose { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+html[lang^="zh"] #abstract > .prose { text-justify: inter-character; hyphens: manual; }
+
+/* Simulation film framing (PI review 2, item 12) */
+.sim-film-figure { display: flex; flex-direction: column; gap: 4px; }
+.sim-film-tag { max-width: var(--prose-w); margin: 28px auto 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+html[lang^="zh"] .sim-film-tag { text-transform: none; letter-spacing: 0.04em; }
+.sim-film-lead { margin-bottom: 16px; }
+.sim-film-figure > figcaption { margin-top: 8px; }
+.fig-lead { margin-top: 4px; margin-bottom: 14px; color: var(--muted); }
+
+/* Keep caption line height stable around log10 subscripts */
+figcaption sub, figcaption sup { line-height: 0; }
+
+/* Fig. 4: animated diagram delegated to assets/ifig/fig4expand; keep the case cards */
+figure#boundary-squeeze.ifig-ready .boundary-toolbar,
+figure#boundary-squeeze.ifig-ready .boundary-canvas,
+figure#boundary-squeeze.ifig-ready .boundary-progress-track { display: none; }
+figure#boundary-squeeze.ifig-ready .boundary-detail { margin-top: 14px; }
+
+/* Fig. 5 evidence ledger: tie the two columns to the debate's camps (PI review 2, item 9) */
+.ledger-lead { max-width: var(--prose-w); margin: 28px auto 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
+.evidence-ledger .ledger-col { border-top: 3px solid var(--rail); padding-top: 14px; }
+.evidence-ledger .ledger-generalist { border-top-color: var(--planning); }
+.evidence-ledger .ledger-specialist { border-top-color: var(--acting); }
+.ledger-kicker { display: inline-block; margin-bottom: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
+html[lang^="zh"] .ledger-kicker { text-transform: none; letter-spacing: 0.03em; }
+.ledger-generalist .ledger-kicker { color: var(--planning); }
+.ledger-specialist .ledger-kicker { color: var(--acting); }
+.ledger-kicker:hover { text-decoration: underline; text-underline-offset: 3px; }

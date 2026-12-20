@@ -129,7 +129,7 @@
   "leadZh": "仍是开放问题",
   "zh": "这些端到端比较同时反映了动作表示、控制接口、推理延迟和训练数据的差异，因此原生动作或底盘–手臂协调各自贡献了多少收益仍不清楚。随着通才模型不断进步，实时、灵巧的移动操作最终是否需要动作原生的基础模型，仍是开放问题。"
  },
- "caption": "Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools, commands, or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can call a learned policy as a tool.",
- "captionZh": "使用工具的通才与动作原生的专才。通才通过工具、指令或程序来协调运动（左）；机器人专才则在语言之外学习原生地预测动作（右）。两种设计都允许跨层能力：专才可以跨任务推理，通才也可以把学习得到的策略当作工具调用。",
+ "caption": "Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can predict motion directly.",
+ "captionZh": "使用工具的通才 VS 动作原生的专才。通才通过工具或程序协调运动（左）；机器人专才在学习语言的同时学会原生地预测动作（右）。两种设计都允许跨层能力：专才可以跨任务推理，通才也可以直接预测运动。",
  "_zhNote": "ZH strings are translations by Claude of the verbatim EN lines; leadZh is the matching phrase inside zh."
 }

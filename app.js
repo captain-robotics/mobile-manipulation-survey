@@ -68,7 +68,7 @@ function ifigGo(href, event) {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
-const IFIG_VER = 'v=20261220-pi2';
+const IFIG_VER = 'v=20261220-r3e';
 function mountInteractiveFigure(fig) {
   const name = fig.dataset.ifig;
   const base = `assets/ifig/${name}/`;
@@ -97,10 +97,30 @@ function mountInteractiveFigure(fig) {
       onNavigate: detail => ifigGo(detail && detail.href, detail && detail.event),
       siteRoot: new URL('./', document.baseURI).href,
       autoplay: true,
+      onPaper: id => (typeof window.openPaperModal === 'function' ? window.openPaperModal(id) : null),
     });
     IFIG_INSTANCES.push(instance);
     fig.classList.add('ifig-ready');
   }).catch(err => console.warn('[ifig] could not load', name, err));
+}
+function mountLazyEnhancer(anchorId, name, getHosts) {
+  const anchor = document.getElementById(anchorId);
+  if (!anchor || anchor.dataset.enhanced) return;
+  anchor.dataset.enhanced = name;
+  const start = () => {
+    const { stage, toolbar } = getHosts();
+    if (!stage) return;
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `assets/ifig/${name}/fig.css?${IFIG_VER}` });
+    document.head.appendChild(link);
+    import(`./assets/ifig/${name}/fig.js?${IFIG_VER}`).then(mod => {
+      IFIG_INSTANCES.push(mod.mount(stage, { lang: CURRENT_LANG, siteRoot: new URL('./', document.baseURI).href, toolbar, autoplay: true }));
+    }).catch(err => console.warn('[ifig] enhancer unavailable', name, err));
+  };
+  if (!('IntersectionObserver' in window)) return start();
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(); }
+  }, { rootMargin: '900px 0px' });
+  io.observe(anchor);
 }
 function mountTimelineGrowth() {
   const stage = document.getElementById('timelineStage');
@@ -125,6 +145,9 @@ function mountTimelineGrowth() {
     if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(); }
   }, { rootMargin: '900px 0px' });
   io.observe(stage);
+}
+function initDoorView() {
+  if (document.getElementById('doorView3D')) mountLazyEnhancer('door-demo', 'doorview', () => ({ stage: document.getElementById('doorView3D'), toolbar: null }));
 }
 function initActs() {
   const secs = document.querySelectorAll('.article-section > .act-marker');
@@ -164,8 +187,8 @@ function formatQuestionHeads() {
     );
   });
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { formatQuestionHeads(); initActs(); initInteractiveFigures(); });
-else { formatQuestionHeads(); initActs(); initInteractiveFigures(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { formatQuestionHeads(); initActs(); initInteractiveFigures(); initDoorView(); });
+else { formatQuestionHeads(); initActs(); initInteractiveFigures(); initDoorView(); }
 
 /* ---------- Bilingual Copy ---------- */
 const I18N = {
@@ -200,7 +223,7 @@ const I18N = {
     heroLegendBase: 'Base',
     heroLegendHand: 'Hand',
     heroDropObj: 'Drop object',
-    heroCounts: (q, maxQ, stowed) => `Queue ${q}/${maxQ} · Stowed ${stowed}`,
+    heroCounts: (q, maxQ) => `Queue ${q}/${maxQ}`,
     heroPosterAlt: 'Mobile manipulator coordinating base, waist, and arm to pick up objects from the floor',
     heroCanvasAria: 'Interactive 3D mobile manipulator floor pick-up demonstration. Use the Drop object button to trigger a pick via keyboard.',
     heroPosterCaption: 'Whole-body coordination: base, waist, and arm act together to pick objects from the floor.',
@@ -226,8 +249,7 @@ const I18N = {
     },
     backToTop: 'Back to top',
     btnAbstract: 'Abstract',
-    abstractP1: 'In mobile manipulation, the body’s position and motion shape what the hand can do, while the task of the hand, in turn, shapes where and how the body moves. To open a door, a robot may select a stance that keeps the handle within reach throughout the swing or reposition its body as it pulls, adapting its motion to changing contact forces. Prior surveys have examined mobile manipulation through the lenses of robotic embodiments, planning formulations, and knowledge representations, while broader surveys of robotic manipulation have emphasized learning paradigms and model architectures. Comparatively little attention has been devoted to how different systems address the same coordination requirements and how their architectural choices shape the learning and execution of coordinated behaviors. Meanwhile, robot-use agents increasingly generate actions directly, learned policies acquire reasoning capabilities, and whole-body controllers assume greater responsibility for motion generation. As the boundaries between reasoning, action generation, and control become increasingly blurred, a fundamental question arises: how should coordination responsibilities be distributed across a robotic system?',
-    abstractP2: 'Motivated by this question, we revisit mobile manipulation from a coordination perspective across wheeled, legged, and hybrid robots. We introduce a functional taxonomy spanning task planning, action generation, and feedback control, and examine competing perspectives on how these functions are distributed and integrated across emerging architectures. We further investigate how data acquisition and processing, together with observation and action representations, capture the spatial and temporal dependencies between mobility and manipulation. By examining existing benchmarks alongside real-world applications, we identify gaps between demonstrated capabilities and the demands of sustained physical interaction. Open challenges include long-horizon autonomy, dynamic whole-body coordination, safe interaction under uncertainty, cross-embodiment transfer, data scaling and continual learning, and coordination-aware evaluation. Ultimately, this survey aims to advance our understanding of when whole-body coordination is essential, how it should be achieved, and what benefits it brings to real-world robotic systems.',
+    abstractP1: 'We focus on whole-body coordination, a central problem in mobile manipulation. Previous surveys have examined different aspects of this problem, often in isolation. The position and motion of a robot’s body shape what its hands can do. What the hands need to do, in turn, often determines where and how the body should move. Even when navigation and manipulation are performed in sequence, the two can be tightly coupled. A robot may have to plan its approach with the entire subsequent manipulation in mind. We examine how wheeled, legged, and hybrid robots address this problem, with particular interest in <em>how coordination responsibilities should be distributed across a robotic system</em>. Robot-use agents can now generate motion commands directly, while learned policies increasingly participate in task planning. We therefore distinguish <strong>Planning, Acting, and Controlling (PAC)</strong> as functions that different system components can perform. We also study how robots learn to coordinate their movements from demonstrations. What a policy needs to learn depends, in part, on what its controller can already do. For instance, a policy may need to predict both base and arm motions, or simply provide a hand trajectory for a whole-body controller to follow. In reviewing existing benchmarks and real-world applications, we find that the benefits of coordination are often difficult to assess from task success alone. Two robots may perform the same motion equally well, yet only one may be able to recover from an unexpected disturbance. We discuss the open challenges in achieving reliable whole-body coordination and identifying when and how it improves the performance of mobile manipulators. <strong>We hope this survey will encourage researchers across different areas of robotics to recognize the coordination problems they share and explore new ways of solving them.</strong>',
     btnCode: 'GitHub',
     plateTitle: 'FIG. 1 — OVERVIEW',
     plateHint: 'Click figure to inspect full resolution',
@@ -270,13 +292,13 @@ const I18N = {
     covStripBackOverview: '← All categories',
     s1Title: 'Introduction',
     backgroundTitle: 'Background',
-    s1P1: 'As shown in Fig. 1 (left), door opening illustrates a progression from uncoordinated positioning to continuous whole-body coordination: (1) a poor stance loses reach partway through the pull; (2) a manipulation-aware planned stance enables a short opening from a fixed base; and (3) repositioning and rotating the body during the pull enables a wide opening.',
-    s1P2: 'Across wheeled manipulators, quadrupeds, bipedal humanoids, and wheel-legged hybrids, deciding how coordination responsibilities should be distributed across a robotic system unfolds into three questions:',
-    q1Head: 'Q1 · When is coordination essential?',
+    s1P1: 'As illustrated in Fig. 1 (left), in door opening, (1) a poor stance leaves the handle out of reach partway through the pull; (2) a well-chosen stance permits a limited opening from a fixed base; and (3) repositioning the body during the pull enables a wider opening. Coordination thus takes different forms, from manipulation-aware positioning to continuous physical interaction.',
+    s1P2: 'Recent advances loosen the one-to-one mapping from planning, action generation, and real-time control to planner, policy, and controller, so the same coordination requirement can be met by different allocations of responsibility. We organize the survey around three complementary questions:',
+    q1Head: 'Q1 · When is whole-body coordination essential?',
     q1Body: 'When does choosing a single stance before contact suffice, and when must the body and hand adjust together throughout interaction?',
-    q2Head: 'Q2 · How should coordination be achieved?',
-    q2Body: 'How are decisions shared across planning, acting, and controlling, and how do data and representations capture their coupling?',
-    q3Head: 'Q3 · What benefits does coordination bring?',
+    q2Head: 'Q2 · How should whole-body coordination be achieved?',
+    q2Body: 'How are coordination responsibilities shared across planning, acting, and controlling, and how do data and representations shape what must be learned?',
+    q3Head: 'Q3 · What benefits does whole-body coordination bring to real-world robotic systems?',
     qGo1: 'Door demo · Fig. 1 left',
     qKicker: 'Three guiding questions',
     qHint: 'Jump to section',
@@ -285,49 +307,52 @@ const I18N = {
     qTag3: 'Q3',
     qGo2: 'Sections 3–5',
     qGo3: 'Sections 6–8',
-    q3Body: 'Beyond task success, how does coordination improve execution efficiency, contact safety, disturbance recovery, and sustained operation?',
+    q3Body: 'If task success alone cannot isolate what coordination contributes, how can evaluation reveal benefits such as disturbance recovery and sustained operation?',
     s2Title: "Mechanisms of Coordination between Mobility and Manipulation",
     s2TimelineTitle: "Advancements in Mobile Manipulation",
-    s2TimelineLead: 'From 1994 to 2026, mobile manipulation has evolved across model-based control, robot learning, foundation models, and robot-use agents. From a coordination perspective, these methods span three logical functions: Planning determines task sequences and spatial goals, Acting generates coordinated body and hand motion targets, and Controlling regulates execution under real-time state and contact feedback. Because PAC describes functional roles rather than fixed modules, a single method can span multiple layers.',
+    s2TimelineLead: 'From 1994 to 2026, mobile manipulation has advanced from model-based motion coordination toward learned behaviors, foundation-model-enhanced task reasoning, and robot-use agents that act through software interfaces; these approaches coexist and address the dependencies between mobility and manipulation through different mechanisms. From a coordination perspective, they span three complementary functions: Planning determines task sequences and spatial goals, Acting generates coordinated mobility and manipulation actions, and Controlling regulates their execution through real-time feedback. Together, PAC offers a common basis for comparing how systems organize coordination.',
     s2Mechanisms: "Coordination Mechanisms at Each Functional Layer",
     s2StacksTitle: "One Module Can Span Multiple Functional Layers",
-    s2StacksLead: 'Planning, Acting, and Controlling need not map one-to-one onto separate modules. Which module coordinates the body and limbs depends on what each upstream interface specifies and leaves open: the less an upstream interface prescribes about body motion, the more coordination decisions shift downstream.',
+    s2StacksLead: 'Mobile manipulation requires Planning, Acting, and Controlling, yet these functions need not map one-to-one onto separate modules. Which module coordinates the base and arm depends on what each upstream interface specifies and leaves open: a planning agent can command motions directly, a learned policy can revise subtasks, and a whole-body controller can allocate arm and base motion from hand targets alone.',
     bexpTabsAria: 'Module boundary expansion',
     bexpSvgTitle: 'Functional expansion across layers in mobile manipulation',
-    bexpSvgDesc: 'Dashed lines separate the conventional layers. Animated curves and arrows show how responsibilities expand across layers: the planning agent sets pose or velocity targets, the learned policy reasons about progress and revises the plan, and the whole-body controller generates arm and base motion given only a hand target.',
+    bexpSvgDesc: 'Dashed lines mark conventional layer boundaries; solid arrows mark cross-layer roles. A planning agent can predict motion via tools or code, a learned policy can reason, plan, and revise via chain-of-thought, memory, or search, and a whole-body controller can predict motion via optimization, reinforcement learning policies, or motion priors.',
     bexpHitAgentAria: 'Focus Planning agent boundary expansion',
     bexpHitPolicyAria: 'Focus Learned policy boundary expansion',
     bexpHitCtrlAria: 'Focus Whole-body controller boundary expansion',
     bexpAgentHead: 'Planning agent',
     bexpAgentRole: 'Planning',
-    bexpAgentTask1: 'Reason about the task',
+    bexpAgentTask1: 'Reason, plan, and revise',
     bexpAgentTask2: 'and plan subtasks',
     bexpPolicyHead: 'Learned policy',
     bexpPolicyRole: 'Acting',
-    bexpPolicyTask: 'Predict arm and base motion',
+    bexpPolicyTask: 'Predict motion',
     bexpCtrlHead: 'Whole-body controller',
     bexpCtrlRole: 'Controlling',
     bexpCtrlTask1: 'Track motion targets',
     bexpCtrlTask2: 'Maintain balance',
-    bexpExpAgent1: 'Set pose or velocity targets',
-    bexpExpAgent2: 'via an LLM or its code',
-    bexpExpPolicy1: 'Reason about progress',
-    bexpExpPolicy2: 'and revise the plan',
-    bexpExpCtrl1: 'Generate arm and base motion',
-    bexpExpCtrl2: 'given only a hand target',
+    bexpExpAgent1: 'Predict motion',
+    bexpExpAgent2: 'via tools or code',
+    bexpExpPolicy1: 'Reason, plan, and revise',
+    bexpExpPolicy2: 'via CoT, memory, or search',
+    bexpExpCtrl1: 'Predict motion',
+    bexpExpCtrl2: 'via optimization, RL, or motion priors',
     generalTitle: 'Generalist Agents or Robotics Specialists?',
-    generalLead: 'When an upstream model must coordinate both body and limb motions, how does it acquire that expertise: can a generalist foundation model rely on tools, commands, and code, or must a model learn robot actions as a native modality alongside language? Robot training and native action output remain distinct—a robot-trained model can emit structured text commands, and a generalist can invoke a learned policy as a tool.',
-    toolHead: 'The case for tool-using generalists',
-    toolBody: 'Across 15 RoboCasa365 tasks (150 trials) in PLAMI, a tool-equipped agent achieved 68% success, and adding a learned policy tool raised success to 80%; keeping the policy while removing direct agent control dropped success to 52%. MobileRUA similarly pairs navigation primitives with direct base, torso, and hand commands.',
-    policyHead: 'The case for action-native specialists',
-    policyBody: 'Ora encodes a short bimanual action chunk in five tokens executed at 30 Hz alongside language reasoning. In π1, physical throughput reaches 30.6 successes/hr (vs. 4.6 and 2.3 for tool-using VLMs), and replacing action-native pretraining with a similarly sized Qwen3-VL backbone under matched downstream training lowers long-horizon throughput from 9.8 to 3.4 successes/hr.',
-    generalNote: 'These end-to-end comparisons reflect action representation together with control interfaces, inference latency, and training data; how much of the gain comes specifically from native actions or base–arm coordination remains an open question.',
+    generalLead: 'A policy that specifies only a hand trajectory leaves base timing to a controller. When an upstream model must choose both motions, how does it acquire that expertise: can a generalist rely on tools and code, or must a foundation model learn robot actions as a native modality? The debate centers on the foundation model itself: robot training and native action output are distinct—a robot-trained model can emit structured text commands, and a generalist can invoke a learned policy as a tool.',
+    ledgerLead: 'The evidence behind each side of the debate in Fig. 5:',
+    ledgerGen: 'Generalist · turns 1–2, 4, 7–9',
+    ledgerSpec: 'Specialist · turns 3, 5–6, 10',
+    toolHead: 'The case for the generalist',
+    toolBody: 'A generalist can decide how the robot should move while delegating low-level execution to tools and planners: in RoboDojo, a frozen GPT-6-Astra selects end-effector poses for a motion planner, and MobileRUA extends this interface to base velocity and torso–arm commands. In OpenRUA, a generated program stops a pull upon slip or stall without waiting for another model call. In PLAMI’s RoboCasa365 ablations, invoking a learned policy improves success, yet removing the agent’s direct motion control degrades it; EBench Instruction shows the same complementarity.',
+    policyHead: 'The case for the robotics specialist',
+    policyBody: 'A rule can halt a pull when hand progress stalls, but freeing a sticking drawer may require adjusting wrist angle, pulling force, and base speed together; the Ora authors argue such skills can be learned from demonstrations more efficiently than by writing and testing programs from scratch. Ora reasons in language or emits five tokens that decode into a short bimanual action chunk executed at 30 Hz. In π1, frontier generalists that outscore it on dozens of vision–language benchmarks trail sharply in robot task throughput through tool interfaces, and under matched downstream action training, swapping its action-native pretraining for a similarly sized vision–language backbone substantially lowers long-horizon performance.',
+    generalNote: 'These end-to-end comparisons reflect action representation alongside control interfaces, inference latency, and training data, leaving open how much gain stems from native actions or base–arm coordination. As generalist models advance, whether real-time, dexterous mobile manipulation ultimately requires an action-native foundation model remains open.',
     dataTitle: 'Data Acquisition and Processing',
-    dataLead: 'Carrying a tray with both hands around a corner couples turning path, wrist compensation, and tray stability. Which of those coordination signals a robot can learn from depends on what each source records and how processing aligns heterogeneous streams in time and space.',
+    dataLead: 'A mobile manipulator can reach the same object by moving its base, extending its arm, or both, and when it carries a tray around a corner, different base–arm combinations can trace nearly identical tray paths. Interpreting a trajectory requires knowing who generated the motion and which signals were measured rather than inferred.',
     tabSources: 'Data Sources',
     tabPipeline: "Data Processing",
-    sourcesBody: 'Training data come from four complementary sources: human videos offer broad scene and task scale; sensorized demonstrations add tracked hand, body, or contact measurements; robot teleoperation records embodiment-matched states and commands; and simulation provides controllable scene state and repeatable rare events.',
-    processBody: 'Heterogeneous streams often run on separate clocks and moving body frames—and when wheels or feet slip, realized motion diverges from commanded actions. Screening, temporal alignment, 3D reconstruction, kinematic adaptation, and multi-track validation turn raw logs into supervision that preserves body–hand coordination.',
+    sourcesBody: 'Four sources supply supervision. Robot teleoperation ties the target robot’s motion to its physical consequences but costs operator time and hardware; sensorized human demonstrations record body or tool motion, and sometimes contact, without a robot on site; human videos cover diverse tasks at low cost but not forces; and simulation allows controlled comparisons of different actions.',
+    processBody: 'Processing turns raw recordings into supervision that preserves the spatial and temporal relationships between body and hand motion and links coordinated actions to task outcomes. Action vectors can mix commands and measurements, and an apparent lag can combine clock offset with real actuator delay; screening, alignment, reconstruction, adaptation, filtering, annotation, and curation address these in turn.',
     datasetsTitle: "Appendix A · Supplementary Dataset Catalog",
     applicationsTitle: "Appendix B · Supplementary Application Catalog",
     tableB1: "Table B.1",
@@ -340,22 +365,22 @@ const I18N = {
       'Robot Teleoperation': { label: 'Robot Teleoperation', hint: 'Joint state · Base commands' },
       'Simulation Data': { label: 'Simulation Data', hint: 'Simulated states · Expert trajectories' },
     },
-    datasetsNote: 'Select a source to view its records and open a dataset name for the citation. Counts cover the versions reported by the authors and may include stationary segments. ✓ available · ✗ absent · ? unverified · — unspecified or unverified · † sum of distinct parts · ≈ approximate.',
+    datasetsNote: 'Tables A.1–A.4 group 146 entries by source of supervision; one method can appear in several groups, and teleoperation in a virtual scene counts as simulation. Counts keep the original units and may include fixed-base tasks. Select a source to view its records and open a dataset name for the citation. ✓ available · ✗ absent · — unspecified · † sum of reported parts · ∼ approximate · * subset or platform-dependent.',
     s3Title: 'Observation and Action Representations',
-    s3Lead: 'Turning or advancing the body changes both the onboard viewpoint and the arm’s reachable workspace. Head cameras capture broad scene context during approach, wrist cameras and tactile cues resolve fine alignment at contact, and spatial or task memory relates earlier observations to the robot’s current pose.',
+    s3Lead: 'As a mobile manipulator approaches a workbench, a hole may come within reach just as the gripper obscures it. A head camera covers the approach, a wrist camera and force sensing resolve contact, reachability masks signal when to reposition, and memory recalls what the robot saw and what it already tried.',
     tabRepr: "Action Parameterization",
     tabFrames: 'Reference Frames',
     tabEncoding: 'Action Encoding',
-    actionBody: 'An action parameterization defines what the policy commands and what the controller must infer. When turning with a tray, a policy can command base velocities and arm joints directly, or specify task-space gripper targets and delegate whole-body allocation to a controller.',
-    frameBody: 'A reference frame determines which relative motions a policy must represent: a world frame preserves shared scene goals from different starts, a base frame highlights arm compensation on slopes, a gripper frame isolates bimanual relative motion during pouring, an object frame aligns articulated paths, and a camera frame couples reach direction to visual observations.',
-    encodingBody: 'Action encoding specifies how targets are anchored over time and represented for learning. Within an action chunk, targets may be absolute poses, offsets from the chunk start, or stepwise increments—and advancing base commands by a lead time Δτ can offset slower base response so base and hand arrive together.',
+    actionBody: 'Action parameterization involves two choices. For each body part, a policy specifies joint motion or a task-space target: to raise a peg to a hole, it can set lift height and arm joint angles or give only a gripper pose. For the whole robot, it commands body parts directly or supplies motion targets that a whole-body controller coordinates.',
+    frameBody: 'A reference frame determines which motion a trajectory describes and can remove motion incidental to the task: a world frame relates different starts to a shared goal, a base frame exposes arm compensation for uphill pitch, a TCP frame cancels motion shared by both hands during pouring, a hinge frame aligns handle paths across cabinet positions, and a camera frame gives human and robot reaches a common visual reference.',
+    encodingBody: 'Action encoding determines how a policy represents the motion it predicts. Targets in a chunk may be absolute, relative to the measured starting state, or stepwise increments; the choice shapes how errors propagate, and both UMI and Feng et al. found an advantage for a common starting state. Actions may be continuous values, discrete tokens, or latent actions learned from video or motion data.',
     s4Title: "Benchmarks and Evaluation",
     applicationsSectionTitle: "Application Progress and Emerging Requirements",
-    s4Lead: 'Two robots can both place a mug on the same shelf while one takes a longer route or knocks over a nearby glass. Task success alone cannot separate those runs—or tell us whether demonstrated skills carry over to sustained real-world workflows.',
-    performanceTitle: "Performance on Mobile Manipulation Benchmarks",
-    performanceBody: 'The survey compares reported task success across seven simulated capability dimensions: long-horizon planning, active perception, memory, whole-body coordination, fine manipulation, instruction generalization, and human–robot interaction. Only three settings report both agent-based and non-agent-based entries: in the 2026 BEHAVIOR-1K Challenge (long-horizon planning), top entries reached 48.2% and 41.2% full-task success, whereas on EBench Instruction the order reversed at 44.6% and 60.0%.',
+    s4Lead: 'Two robots can both open a door and pass through it: one pushes the door from a stationary stance and then walks through, while the other keeps a hand on the door as it steps forward. Success is compatible with either strategy, so we examine where mobile manipulators are tested, how they are scored, and what evidence links coordination to better performance.',
+    performanceTitle: "Benchmark Performance Analysis",
+    performanceBody: 'The survey compares task success in one simulated setting for each of seven capabilities: long-horizon planning, active perception, memory, whole-body coordination, fine manipulation, instruction generalization, and human–robot interaction. Only three settings report both agent-based and non-agent-based systems: agents lead on BEHAVIOR-1K 2026 (48.2% vs. 41.2%) and RoboCasa-Mem (24.2% vs. 16.2%) but trail on EBench paraphrased instructions (44.6% vs. 60.0%), and differences in data and control interfaces prevent attributing these gaps to agents alone.',
     coverageTitle: "Evaluation Metrics",
-    coverageBody: 'Across all 39 benchmarks, every suite reports task success and 21 track partial progress, whereas only 6 assess collisions and 4 assess stability. Select a metric category to inspect individual metrics, and filter by embodiment to compare coverage.',
+    coverageBody: 'Two robots may place a mug on the same shelf while one takes a longer route or knocks over a nearby glass. Of the 39 benchmarks, 37 cover task success and 20 partial progress, but only 6 assess collisions and 4 stability. Select a metric category to inspect individual metrics, and filter by embodiment to compare coverage.',
     legExplicit: 'Covered',
     legNone: 'No report',
     thEmb: 'Embodiment',
@@ -371,29 +396,29 @@ const I18N = {
     thAdapt: 'Adaptability',
     metricOverview: 'Overview',
     metricGroup: 'Metric category',
-    benchNote: 'Table 1 covers 11 metrics in five categories. A category is covered when at least one of its metrics is defined or reported, even for a subset of tasks. S = simulation · R = real robot · S+R = both · ᶠ = families · — = unreported.',
+    benchNote: 'Table 1 covers 11 metric categories across five dimensions. A metric is marked when the benchmark defines or reports it; in the overview, a dimension is marked when at least one of its metrics is. S = simulation · R = physical trials · S+R = both · ᶠ = task or scene families · — = count not reported.',
     industryTitle: "Representative Applications and Demonstrations",
-    industryBody: 'Enterprise releases have progressed from early exploration (2022–2024) and expansion (2025) to rapid acceleration (2026). <a href="#applications">Appendix B</a> catalogs 40 representative systems across everyday services, professional operations, and dynamic interaction—comprising 23 controlled demonstrations, 10 field trials, and 7 operational deployments.',
+    industryBody: 'Industry-led releases have moved from early exploration (2022–2024) through expansion (2025) to accelerated development (2026). <a href="#applications">Appendix B</a> catalogs 40 representative systems across everyday services, professional operations, and dynamic interaction (23 controlled demonstrations, 10 field trials, and 7 operational deployments), in which mobility connects distributed operations and establishes feasible configurations for manipulation.',
     thDomain: 'Application',
     thSystem: 'Robot / System',
     thDemoTask: 'Demonstrated Task',
     thReadiness: 'Status',
-    industryEvidenceNote: 'A demo takes place in a controlled setting, a field trial tests the system on site, and deployment denotes routine operational use. Reported status describes operating setting rather than autonomy level or coordination skill.',
+    industryEvidenceNote: 'Reported deployment status distinguishes demonstrations in controlled settings (Demo), trials or pilot operations in real-world operational environments (Field trial), and systems routinely used in operational settings (Deployed). It describes the reported context of operation rather than a standardized assessment of autonomy or coordination capability.',
     applicationRequirementsTitle: 'Emerging Application Requirements',
     requirementWorkflowTitle: 'From bounded tasks to integrated workflows',
-    requirementWorkflowBody: 'Reorganize movement and manipulation around an overarching work objective as objects, appliances, orders, and workspaces change—such as end-to-end laundry management or multi-stage warehouse fulfillment.',
-    requirementContactTitle: 'From localized manipulation to context-dependent interaction',
-    requirementContactBody: 'Adapt stance, body posture, and tool contact continuously to people, equipment geometry, and extended work surfaces—from bedside assistance and rack maintenance to wall and ceiling finishing.',
+    requirementWorkflowBody: 'Maintain a work objective while adapting manipulation targets, movement destinations, and operation sequences to the evolving state of objects, appliances, orders, and workspaces—as in household laundry management or warehouse fulfillment.',
+    requirementContactTitle: 'From localized manipulation to context-dependent physical interaction',
+    requirementContactBody: 'Preserve geometric, contact, and safety constraints as interaction unfolds, adapting position, posture, and end-effector behavior to a patient in bedside assistance, to equipment geometry in maintenance, or to a surface’s shape in finishing.',
     requirementOperationTitle: 'From task completion to sustained operation',
-    requirementOperationBody: 'Evaluate work throughput, operational continuity, safety boundaries, recovery from interruptions, and the frequency of human handoffs across ongoing workflows.',
-    s5Title: "Open Challenges and Future Directions",
-    s5Lead: 'Two robots can trace the same tool path with equally small tracking error while one retains room to absorb a workpiece shift and the other has already exhausted its reach. In sustained operation, the value of coordination often lies in the options a robot preserves after a successful action.',
+    requirementOperationBody: 'Recognize when mobility or manipulation is no longer feasible, then resume work or seek help; judge operation by throughput, continuity, recovery from interruptions, safety, and the frequency of human intervention, not task success alone.',
+    s5Title: "Open Challenges and the Road Ahead",
+    s5Lead: 'Two robots can follow the same tool path with equally small tracking errors, yet one can still correct a workpiece shift while the other has reached its arm’s limit and must break contact to reposition. In sustained operation, the value of coordination often lies in what a robot can still do after a successful action.',
     conclusionTitle: 'Conclusion',
-    conclusionBody: 'Effective mobile manipulation depends not only on modeling mobility and manipulation jointly, but on how their spatial, temporal, and physical interdependencies are distributed across Planning, Acting, and Controlling. Those architectural choices—shaped by task constraints, robotic embodiments, and inter-module interfaces—directly govern what representations must express and what data must supply. Advancing from isolated demonstrations to reliable, generalizable, and sustained real-world operation calls for tighter cross-layer coordination, morphology-aware transfer across data sources and embodiments, consistent spatiotemporal state across extended interactions, and diagnostic evaluation that attributes coordination gains beyond aggregate task success.',
+    conclusionBody: 'Effective coordination in mobile manipulation depends not only on whether mobility and manipulation are modeled jointly, but on how their interdependencies are addressed across task reasoning and planning, action generation, and real-time control. Systems distribute these responsibilities according to task requirements, robotic embodiments, and available control interfaces—choices closely tied to the representations that capture spatial and temporal dependencies and to the data from which coordinated behaviors are learned. Translating individual capabilities into reliable, sustained autonomous operation calls for effective coordination across functional layers, efficient transfer across data sources and embodiments, consistent spatiotemporal representations throughout extended interactions, and evaluation that reveals the contributions of coordination beyond overall task success.',
     citationDraftNote: 'Draft citation. The author list and publication identifier are pending.',
     fig1Lbl: 'Fig. 1.',
-    fig1Cap: 'Mobile manipulation from a coordination perspective: door opening illustrates when whole-body coordination is essential (left); the PAC taxonomy, shifting module boundaries, data, and representations explain how it is achieved (center); benchmarks, real-world applications, and open challenges examine what benefits it brings (right).',
-    fig2Cap: 'Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations.',
+    fig1Cap: 'Mobile manipulation from a coordination perspective. Left — When Is It Essential? In door opening, a poor stance loses reach, a planned stance enables a short pull, and coordinated body repositioning enables a wider pull. Center — How Should It Be Achieved? Section 3 organizes coordination into Planning, Acting, and Controlling (PAC), highlighting evolving functional boundaries and contrasting generalist agent and robotics specialist perspectives. Sections 4 and 5 examine data sources, processing, and representations across embodiments. Right — What Benefits Does It Bring? Section 6 compares agent-based and non-agent-based performance across three jointly reported capabilities, omitting unpaired axes (see Fig. 13 for full results). The comparisons reflect setting-specific performance rather than isolated coordination gains. Sections 7 and 8 review application progress and six open challenges.',
+    fig2Cap: 'Temporal evolution of coordination in mobile manipulation. The three main trunks represent the three core functions of mobile manipulation: Planning (P), Acting (A), and Controlling (C). Planning determines what to do and where to act through task decomposition, skill selection, and base placement. Acting translates task objectives into motion targets, trajectories, or action sequences. Controlling realizes these motion targets through feedback control, whole-body coordination, balance regulation, and contact management. Methods are classified according to the functions they explicitly address, based on their methodological contributions and demonstrated capabilities. General-purpose whole-body controllers are also included for their relevance to mobile manipulation. Time progresses from left to right, with individual branches grouping methods by year or month interval. Within each branch, methods are arranged chronologically from the trunk toward the tips. Node background colors indicate functional coverage. Light blue, light cyan, and light green denote methods addressing P, A, and C individually, respectively. Light purple and light orange denote methods spanning P+A and A+C, respectively, with branches connecting them to both corresponding trunks. For white-background nodes, blue and green dots indicate P+C, while three colored dots indicate P+A+C. These nodes are attached to the trunk corresponding to their primary contribution.',
     fig2Lbl: 'Fig. 2.',
     timelineOverlayAria: 'Interactive paper nodes on the PAC evolution timeline',
     timelineHint: 'Hover any paper to preview · click for details & BibTeX, or ⌘/Ctrl-click to open directly.',
@@ -402,9 +427,9 @@ const I18N = {
     tlClickHintMac: "Click for details · ⌘-click to open source ↗",
     tlClickHintWin: "Click for details · Ctrl-click to open source ↗",
     tlZoom: 'Inspect full resolution',
-    fig3Cap: 'Coordination mechanisms across functional layers: in Planning, explicit planners and LLM agents select subtasks or generate programs; in Acting, visuomotor policies, VLAs, WAMs, and LLMs generate coordinated motion targets; in Controlling, model-based, learned, and hybrid whole-body controllers realize targets under real-time feedback.',
+    fig3Cap: 'Coordination mechanisms in mobile manipulation. Each row illustrates how mobility and manipulation are coordinated within a given function and compares typical architectures of representative methods. Dashed arrows between the three functions indicate possible information flow. (a) In Planning (top), explicit planners select the next subtask through search or optimization. Agent-based methods use a large language model (LLM) to select the next subtask or generate an executable program. (b) In the illustrated examples of Acting (middle), visuomotor policies map observations to action chunks, vision–language–action models (VLAs) use an action expert conditioned on vision and language, world–action models (WAMs) combine action generation with future frame prediction, and LLMs can generate action chunks directly from observations and instructions. (c) In Controlling (bottom), model-based, learned, and hybrid whole-body control (WBC) methods generate whole-body commands from the robot state and task references. The hybrid example combines model-based allocation with learned locomotion.',
     fig3Lbl: 'Fig. 3.',
-    fig4Cap: 'Functional expansion across layers in mobile manipulation. Dashed lines mark conventional boundaries: a planning agent (↓) can generate motion targets directly or through code, a learned policy (↑) can assess task progress and revise its plan, and a whole-body controller (↑) can determine coordinated arm and base motion from an end-effector target alone.',
+    fig4Cap: 'Functional expansion across layers in mobile manipulation. Dashed lines mark conventional layer boundaries. Each solid arrow marks a cross-layer role and its enabling mechanisms. A planning agent (↓) can predict motion via tools or code. A learned policy (↑) can reason, plan, and revise via chain-of-thought (CoT), memory, or search. A whole-body controller (↑) can predict motion via optimization, reinforcement learning (RL) policies, or motion priors.',
     fig4Lbl: 'Fig. 4.',
     bexpAll: 'Overview',
     bexpPause: 'Pause',
@@ -419,30 +444,33 @@ const I18N = {
     bexpPhaseController: '3/3 · Controller ↑',
     bexpPhaseFull: 'All boundaries expanded',
     bexpClickHint: 'Inspect example',
-    fig5Cap: 'Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools, commands, or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can call a learned policy as a tool.',
+    fig5Cap: 'Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can predict motion directly.',
     fig5Lbl: 'Fig. 5.',
-    fig6Cap: 'Data sources and their trade-offs in mobile manipulation: collection-scale pyramid (left), representative acquisition setups linked to Appendix Tables A.1–A.4 (middle), and qualitative comparison across five coordination-relevant dimensions (right).',
+    fig6Cap: 'Data sources and their trade-offs in mobile manipulation. Left: Data pyramid. Wider tiers indicate a greater potential volume of collected or generated data. Middle: Acquisition examples. Each row pairs representative acquisition methods with the relevant subsection and the corresponding dataset table in Appendix A. Right: Qualitative comparison. The radar chart compares the four sources in terms of scalability (ease of expanding data collection), diversity (range of tasks and environments), reusability (transfer across tasks or platforms), robot alignment (compatibility with the target robot’s embodiment and action space), and physical fidelity (how faithfully the data capture real-world motion and contact dynamics). Markers with identical ratings are slightly offset for clarity.',
     fig6Lbl: 'Fig. 6.',
-    fig7Cap: 'Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion.',
-    simFilmLbl: 'Simulation film.',
-    simFilmCap: 'The 45 simulation datasets of Table A.4, one scene after another, shown with frames from each dataset’s official project page, paper, or video.',
+    fig7Cap: 'Sensing a human demonstration of turning with a tray. Wearable cameras capture the scene and hand–object interactions. We classify recordings used solely for their video content as human videos. Handheld grippers provide tool poses and gripper states as the hands move the tray. Hand interfaces measure finger motion, touch, or surface electromyographic signals. Whole-body sensing relates hand motion to posture, gait, and changes in support during the turn. Foot contact inferred from markers and directly measured contact forces provide different supervision.',
+    durLead: 'Fig. 6 compares the four data sources; Fig. 7 adds the reported durations of the 80 datasets that give them; the film below then shows the simulation datasets of Table A.4 in motion.',
+    simFilmTag: 'TABLE A.4 IN MOTION · 45 SIMULATION DATASETS · 166 FRAMES',
+    simFilmLead: 'Beyond recorded demonstrations, simulation lets actions and their consequences be controlled and compared. The reel below gathers real frames from the simulation datasets of Table A.4, in table order—one scene after another.',
+    simFilmLbl: 'Film reel · Table A.4.',
+    simFilmCap: 'The 45 simulation datasets of Table A.4 shown with frames from each dataset’s official project page, paper, or video. Hover or tap a frame to pause and read its fields.',
     figDurLbl: 'Fig. 7.',
-    figDurCap: 'Reported dataset durations. Each outer sector represents one of the 80 entries with a duration in Tables A.1–A.4. The darker fill extends radially in proportion to log<sub>10</sub>(1&#8202;+&#8202;<i>h</i>) for <i>h</i> hours. Durations may include concurrent views, augmented trajectories, or tasks involving only locomotion or manipulation. Hours therefore do not directly measure the number of whole-body demonstrations.',
+    figDurCap: 'Overview of mobile manipulation datasets with reported durations. Only entries with a value in the <em>Hours</em> column of Tables A.1–A.4 are included. The four colors distinguish human video, sensorized demonstrations, real-robot teleoperation, and simulation. Each outermost sector represents one dataset entry. The radial extent of the darker fill is proportional to log<sub>10</sub>(1&#8202;+&#8202;<i>h</i>), where <i>h</i> denotes the reported duration in hours.',
     figDurAlt: 'Reported dataset durations: a sunburst of the 80 entries with a reported duration in Tables A.1–A.4, grouped by data source and subgroup, with radial fill proportional to log10(1 + h).',
     fig7Lbl: 'Fig. 8.',
-    fig8Cap: 'End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation.',
+    fig8Cap: 'End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets. (1) Screening checks images, fields, units, and frames. (2) Alignment synchronizes streams while preserving response delays. (3) Reconstruction recovers motion from joint states, registered sensors, or images. (4) Adaptation retargets actions and adjusts viewpoints. (5) Filtering checks anomalies and pauses across signals. (6) Annotation links concurrent motions to events and outcomes. Here the cup is initially out of reach. Videos used only for semantics skip (2)–(5). (7) Curation validates actions and transitions, retains usable observations, and flags data for repair or quarantine.',
     fig8Lbl: 'Fig. 9.',
-    fig9Cap: 'Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller.',
+    fig9Cap: 'Action parameterization for mobile manipulation. (a) Joint-space (blue) and task-space (green) primitives by body part. DoF denotes physical degrees of freedom; D denotes the number of encoded scalars per step. (b) Direct body-part control specifies subsystem commands, whereas motion-target interfaces leave coordination to a whole-body controller. Examples cover end-effector targets, selected whole-body targets, and human skeletons.',
     fig9Lbl: 'Fig. 10.',
-    fig10Cap: 'Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy.',
+    fig10Cap: 'Reference frames for mobile manipulation. Each row identifies a reference frame (left), illustrates a task characteristic (middle), and shows what the selected frame reveals (right). (a) World. A fixed world frame relates different mug starting positions to a shared goal. (b) Base. The arm compensates for uphill base pitch θ to keep the tray level in the world. The right panel aligns the base poses to reveal the relative tray rotation −θ. (c) TCP. Using the moving tool center point (TCP) of the mug-holding gripper as the reference removes motion shared by both hands, retaining the pitcher’s relative motion. (d) Object. The two trials (1, solid; 2, dashed) differ by a cabinet translation Δx. Their circular handle paths coincide in the hinge frame. (e) Camera. Human and robot reaches approach from opposite sides but point toward the handle in their respective initial camera images. Red, green, and blue denote the x-, y-, and z-axes, respectively. Purple dashed lines connect frame origins to the points being described; arrows indicate schematic motion.',
     fig10Lbl: 'Fig. 11.',
-    fig11Cap: 'Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes.',
+    fig11Cap: 'Action encoding for mobile manipulation. (a) A chunk may contain absolute targets, offsets from its measured starting state, or stepwise increments. (b) Continuous values and discrete tokens are alternative encodings of an action chunk. Tokenization operates on raw controls, trajectory coefficients, or learned features, and tokens may be grouped by time, body part, or detail. (c) Latents learned from visual transitions or motion data support pretraining, action decoding, joint latent–action prediction, or latent-conditioned control.',
     fig11Lbl: 'Fig. 12.',
-    fig12Cap: 'Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting.',
+    fig12Cap: 'Task success rates across seven capabilities in simulated mobile manipulation. Filled circles show the task success rates of the five leading entries in each setting. Circle fill colors indicate method families. To reduce overlap, some circles are shifted along contours of equal success rate. Dashed and solid lines connect the best agent-based and non-agent-based results, respectively. The surrounding bars show the highest success rate for each group. Numbers inside the bars indicate each method’s rank among all entries compared within that setting. Where no result is reported for a group, its line is interrupted and its bar is left empty. Detailed results, evaluation settings, and data sources are provided in Table C.1.',
     fig12Lbl: 'Fig. 13.',
-    fig13Cap: 'Chronological timeline of enterprise technical releases in mobile manipulation (2022–2026), tracing publicly documented systems across early exploration (2022–2024), expansion (2025), and surge (2026). Release dates reflect public disclosure rather than deployment scale.',
+    fig13Cap: 'Chronological timeline of enterprise technical releases in mobile manipulation. The figure compiles industry-led releases accompanied by publicly accessible technical documentation (papers, technical reports, or formal engineering blogs detailing methods or evaluations) that explicitly demonstrate or evaluate coupled mobility and manipulation on mobile-base or whole-body platforms. Entries are ordered by public release date along a staged, non-linear progression curve spanning three developmental phases: early exploration (2022–2024), expansion (2025), and surge (2026).',
     fig13Lbl: 'Fig. 14.',
-    fig14Cap: 'Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1.',
+    fig14Cap: 'Representative real-world applications of mobile manipulation. Applications are categorized into everyday services (household, retail, and food and beverage), professional operations (logistics, manufacturing, healthcare, construction, and maintenance), and dynamic interaction (sports and public-space services). Across these domains, mobility connects spatially distributed manipulation tasks and establishes or maintains feasible configurations for physical interaction. The examples span research demonstrations, field trials, and operational deployments.',
     fig14Lbl: 'Fig. 15.',
     citeTitle: 'Citation',
     copyBib: 'Copy BibTeX',
@@ -486,7 +514,7 @@ const I18N = {
     heroLegendBase: '底盘',
     heroLegendHand: '末端',
     heroDropObj: '放置物体',
-    heroCounts: (q, maxQ, stowed) => `排队 ${q}/${maxQ} · 已收纳 ${stowed}`,
+    heroCounts: (q, maxQ) => `排队 ${q}/${maxQ}`,
     heroPosterAlt: '移动操作机器人协同底盘、腰部与机械臂从地面拾取物体',
     heroCanvasAria: '交互式三维移动操作机器人地面拾取演示。可使用“放置物体”按钮通过键盘触发拾取。',
     heroPosterCaption: '全身协调：底盘、腰部与机械臂协同动作，从地面拾取物体。',
@@ -512,8 +540,7 @@ const I18N = {
     },
     backToTop: '返回顶部',
     btnAbstract: '摘要',
-    abstractP1: '在移动操作中，身体的位置与运动决定了手能完成什么动作；反过来，手部任务也决定了身体应当移动到何处、如何移动。以开门为例，机器人既可以选择在门板摆动全程都使把手处于臂展之内的起始站位，也可以在拉门的同时调整机身位置，以顺应不断变化的接触力。既有移动操作综述主要从机器人本体构型、运动规划形式或知识表示切入，更广泛的机器人操作综述则侧重学习范式与模型架构；相比之下，不同系统如何满足同一协调需求、架构选择又如何影响协调行为的学习与执行，仍缺乏系统梳理。与此同时，机器人使用智能体（RUA）日益直接生成动作，学习策略逐步融合任务推理能力，全身控制器也承担起更多运动生成职责。随着推理、动作生成与控制之间的边界日益模糊，一个核心问题随之浮现：协调职责应当如何在机器人系统中分配？',
-    abstractP2: '围绕这一问题，本文从协调视角重新审视轮式、足式与混合构型机器人的移动操作研究。我们提出涵盖任务规划（Planning）、动作生成（Acting）与反馈控制（Controlling）的功能分类框架，剖析新兴架构中功能职责分配与整合的不同路线；进一步考察数据采集与处理、观测与动作表示如何刻画移动与操作之间的时空依赖关系；结合现有评测基准与实际应用，揭示既有演示能力与长期持续物理交互需求之间的差距，并归纳长程自主、动态全身协调、不确定性下的安全交互、跨本体迁移、数据扩展与持续学习以及协调感知评测等六大开放挑战。本文旨在厘清何时需要全身协调、如何实现全身协调，以及它能为真实机器人系统带来哪些实质收益。',
+    abstractP1: '本文聚焦移动操作中的一个核心问题：全身协同。既有综述已从不同侧面考察过这一问题，但往往彼此孤立。机器人身体的位置与运动决定了手能做什么；反过来，手需要做什么，也常常决定身体应当移动到何处、如何移动。即使导航与操作先后进行，二者也可能紧密耦合：机器人可能需要着眼于后续的整个操作过程来规划接近方式。我们考察轮式、足式与混合构型机器人如何应对这一问题，尤其关注<em>协调职责应当如何在机器人系统中分配</em>。机器人使用智能体如今已能直接生成运动指令，学习策略也越来越多地参与任务规划；因此，我们将<strong>规划（Planning）、动作生成（Acting）与实时控制（Controlling），即 PAC</strong>，区分为可由不同系统组件承担的功能。我们还研究机器人如何从示教中学会协调自身运动。策略需要学什么，部分取决于其控制器已经能做什么：例如，策略可能需要同时预测底盘与手臂运动，也可能只需给出一条手部轨迹，交由全身控制器跟踪。在梳理现有评测基准与实际应用时，我们发现仅凭任务成功率往往难以评估协调带来的收益：两台机器人可能把同一动作完成得同样好，却只有一台能从意外扰动中恢复。我们讨论实现可靠的全身协同、以及判断它何时并如何提升移动操作机器人性能所面临的开放挑战。<strong>我们希望本综述能促使机器人学不同领域的研究者认识到彼此共有的协调问题，并探索解决这些问题的新途径。</strong>',
     btnCode: 'GitHub',
     plateTitle: '图 1 — 全文总览',
     plateHint: '点击插图全屏缩放查看',
@@ -556,13 +583,13 @@ const I18N = {
     covStripBackOverview: '← 返回总览',
     s1Title: '引言',
     backgroundTitle: '研究背景',
-    s1P1: '如图 1（左）所示，开门任务清晰呈现了全身协调的三级递进：（1）站位不当时，拉门中途把手便会摆出固定臂展；（2）接触前规划合理站位，可在基座不动的情况下将门小幅拉开；（3）在拉门过程中持续协同后撤并转动机身，才能避开门板扫掠并将门大幅拉开。',
-    s1P2: '无论是轮式移动操作机器人、四足机器人、双足人形机器人还是轮腿混合机器人，“如何在机器人系统中分配协调职责”都可展开为以下三个问题：',
-    q1Head: '问题一 · 何时需要全身协调？',
+    s1P1: '如图 1（左）所示，以开门为例：（1）站位不当时，拉门中途把手便会超出可达范围；（2）选好站位后，基座不动也能把门拉开一段；（3）在拉门过程中调整身体位置，则能把门拉得更开。可见，协调有多种形式，从考虑操作的站位选择到持续的物理交互。',
+    s1P2: '近期进展松动了规划、动作生成与实时控制同规划器、策略、控制器之间的一一对应关系，同一协调需求因而可以由不同的职责分配来满足。本文围绕以下三个互补的问题展开：',
+    q1Head: '问题一 · 何时需要全身协同？',
     q1Body: '哪些任务只需在接触前选好单一站位，哪些任务又要求机身与末端在交互全程持续协同调整？',
-    q2Head: '问题二 · 如何实现全身协调？',
-    q2Body: '规划、动作生成与实时控制如何分担协调决策？数据与表示又如何刻画二者的时空耦合？',
-    q3Head: '问题三 · 全身协调带来哪些收益？',
+    q2Head: '问题二 · 如何实现全身协同？',
+    q2Body: '协调职责如何在规划、动作生成与实时控制之间分担？数据与表示又如何决定策略需要学习什么？',
+    q3Head: '问题三 · 全身协同能为真实机器人系统带来哪些收益？',
     qGo1: '开门演示 · 图 1 左',
     qKicker: '核心三问 · 综述脉络',
     qHint: '点击跳转至对应章节',
@@ -571,49 +598,52 @@ const I18N = {
     qTag3: '问题三',
     qGo2: '第 3–5 节',
     qGo3: '第 6–8 节',
-    q3Body: '除任务成功率外，全身协调如何提升执行效率、接触安全性、抗扰恢复与长期连续作业能力？',
+    q3Body: '若仅凭任务成功率无法单独识别协调的贡献，评测又该如何揭示抗扰恢复、长期持续作业等收益？',
     s2Title: "移动与操作之间的协调机制",
     s2TimelineTitle: "移动操作研究进展",
-    s2TimelineLead: '从 1994 至 2026 年，移动操作经历了基于模型的控制、机器人学习、基础模型到机器人使用智能体（RUA）的演进。从协调视角看，这些方法覆盖三项逻辑功能：规划（Planning）确定任务序列与空间目标，动作生成（Acting）生成协调的机身与末端运动目标，实时控制（Controlling）依据实时状态与接触反馈调节全身执行。由于 PAC 划分的是功能角色而非固定模块，单一方法可以同时覆盖多个层级。',
+    s2TimelineLead: '从 1994 年到 2026 年，移动操作从基于模型的运动协调，逐步走向学习得到的行为、基础模型增强的任务推理，以及通过软件接口直接操控机器人的机器人使用智能体（RUA）；这些方法并存，并以不同机制处理移动与操作之间的依赖关系。从协调视角看，它们覆盖三项互补功能：规划（Planning）确定任务序列与空间目标，动作生成（Acting）生成协调的移动与操作动作，实时控制（Controlling）通过实时反馈调节其执行。三者合称 PAC，为比较不同系统如何组织协调提供了共同基础。',
     s2Mechanisms: "各功能层的协调机制",
     s2StacksTitle: "一个模块可以跨越多个功能层",
-    s2StacksLead: '规划、动作生成与实时控制不必与独立模块一一对应。究竟由哪个模块来协调机身与肢体，取决于上游接口规定了什么、又留出了哪些自由度：上游接口对全身运动规定得越少，协调决策就越向下游转移。',
+    s2StacksLead: '移动操作需要规划、动作生成与实时控制，但这些功能不必与独立模块一一对应。究竟由哪个模块协调底盘与手臂，取决于上游接口规定了什么、又留下了什么：规划智能体可以直接下达运动指令，学习策略可以修正子任务，全身控制器仅凭手部目标即可分配手臂与底盘运动。',
     bexpTabsAria: '模块跨层边界扩展',
     bexpSvgTitle: '移动操作中的跨层功能扩展',
-    bexpSvgDesc: '虚线分隔传统三层边界。动态曲线与箭头展示职责如何跨层扩展：规划智能体可直接设定姿态或速度目标，学习策略可判断进展并调整计划，全身控制器仅凭手部末端目标即可协调生成手臂与底盘运动。',
+    bexpSvgDesc: '虚线标示传统层级边界，实线箭头标示跨层角色：规划智能体可借助工具或代码预测运动，学习策略可借助思维链、记忆或搜索进行推理、规划与修正，全身控制器可借助优化、强化学习策略或运动先验预测运动。',
     bexpHitAgentAria: '聚焦规划智能体的跨层扩展',
     bexpHitPolicyAria: '聚焦学习策略的跨层扩展',
     bexpHitCtrlAria: '聚焦全身控制器的跨层扩展',
     bexpAgentHead: '规划智能体',
     bexpAgentRole: '规划',
-    bexpAgentTask1: '推理任务目标',
+    bexpAgentTask1: '推理、规划与修正',
     bexpAgentTask2: '并规划子任务序列',
     bexpPolicyHead: '学习策略',
     bexpPolicyRole: '动作生成',
-    bexpPolicyTask: '预测手臂与底盘运动',
+    bexpPolicyTask: '预测运动',
     bexpCtrlHead: '全身控制器',
     bexpCtrlRole: '实时控制',
     bexpCtrlTask1: '跟踪运动目标',
     bexpCtrlTask2: '维持全身平衡',
-    bexpExpAgent1: '设定姿态或速度目标',
-    bexpExpAgent2: '经由大模型或所写程序',
-    bexpExpPolicy1: '判断任务执行进展',
-    bexpExpPolicy2: '并动态调整规划方案',
-    bexpExpCtrl1: '协调生成手臂与底盘运动',
-    bexpExpCtrl2: '仅需给定手部末端目标',
-    generalTitle: '通用智能体还是机器人专用模型？',
-    generalLead: '当上游模型需要同时协调机身与肢体运动时，这种能力从何而来：通用基础模型能否依靠工具调用、指令与程序完成协调，还是必须将机器人动作作为原生模态与语言一同学习？机器人领域训练与原生动作输出并不等同——经机器人训练的模型仍可输出结构化文本指令，通用智能体也可将学习策略作为工具调用。',
-    toolHead: '工具调用型通用智能体的论据',
-    toolBody: '在 PLAMI 的 15 项 RoboCasa365 任务（150 次试验）中，配备工具集的智能体成功率为 68%，引入学习策略工具后升至 80%；若保留该策略却移除智能体的直接控制，成功率则降至 52%。MobileRUA 同样将导航原语与底盘、躯干及手部的直接控制相结合。',
-    policyHead: '动作原生型专用模型的论据',
-    policyBody: 'Ora 在保留语言推理的同时，仅用 5 个词元即可编码一段以 30 Hz 执行的双臂动作块。在 π1 实验中，实机吞吐量达 30.6 次成功/小时（工具调用型视觉语言模型仅为 4.6 与 2.3 次）；在下游动作训练一致的长程任务子集上，将动作原生预训练替换为同规模 Qwen3-VL 骨干后，每小时成功次数从 9.8 降至 3.4。',
-    generalNote: '上述端到端对比同时受动作表示、控制接口、推理延迟与训练数据影响；其中究竟有多少收益直接来自原生动作模态或底盘—手臂协调，仍是待解的开放问题。',
+    bexpExpAgent1: '预测运动',
+    bexpExpAgent2: '借助工具或代码',
+    bexpExpPolicy1: '推理、规划与修正',
+    bexpExpPolicy2: '借助思维链、记忆或搜索',
+    bexpExpCtrl1: '预测运动',
+    bexpExpCtrl2: '借助优化、强化学习或运动先验',
+    generalTitle: '通才智能体还是机器人专才？',
+    generalLead: '只给出手部轨迹的策略，会把底盘运动的时机留给控制器决定。当上游模型必须同时选择两种运动时，它如何获得这种能力：通才能否依靠工具和代码，还是基础模型必须把机器人动作作为一种原生模态来学习？争论的焦点在基础模型本身：机器人训练与原生动作输出是两回事——经过机器人训练的模型也可以输出结构化文本指令，通才也可以把学习策略当作工具调用。',
+    ledgerLead: '图 5 辩论双方所依据的证据：',
+    ledgerGen: '通才 · 第 1–2、4、7–9 轮',
+    ledgerSpec: '专才 · 第 3、5–6、10 轮',
+    toolHead: '通才的论据',
+    toolBody: '通才可以决定机器人应当如何运动，同时把底层执行交给工具和规划器：在 RoboDojo 中，冻结的 GPT-6-Astra 选择末端执行器位姿，交由运动规划器执行；MobileRUA 则把这一接口扩展到底盘速度与躯干–手臂指令。在 OpenRUA 中，生成的程序一旦检测到打滑或停滞便停止拉动，无需等待下一次模型调用。在 PLAMI 的 RoboCasa365 消融实验中，调用学习策略可提高成功率，但去掉智能体的直接运动控制会使性能下降；EBench Instruction 也呈现同样的互补性。',
+    policyHead: '机器人专才的论据',
+    policyBody: '当手部进展停滞时，一条规则就能让拉动停下；但要拉开卡住的抽屉，可能需要同时调整手腕角度、拉力与底盘速度。Ora 的作者认为，从示教中学习这类技能，可能比从零编写并测试程序更高效。Ora 可以用语言推理，也可以输出五个 token，解码为一段以 30 Hz 执行的短双臂动作块。π1 的结果显示，在数十项视觉–语言基准上得分更高的前沿通才，通过工具接口操控机器人时任务吞吐量明显落后；在下游动作训练一致的条件下，把 π1 的动作原生预训练换成同等规模的视觉–语言主干，长程任务性能也大幅下降。',
+    generalNote: '这些端到端比较同时反映了动作表示、控制接口、推理延迟和训练数据的差异，因此原生动作或底盘–手臂协调各自贡献了多少收益仍不清楚。随着通才模型不断进步，实时、灵巧的移动操作最终是否需要动作原生的基础模型，仍是开放问题。',
     dataTitle: '数据采集与处理',
-    dataLead: '双手端托盘转过拐角的过程同时耦合了转向轨迹、手腕姿态补偿与托盘稳定性。机器人能从中学习到哪些协调信号，取决于各数据源记录了哪些物理量，以及处理流程如何在时空上对齐异构数据流。',
+    dataLead: '移动操作机器人可以移动底盘、伸展手臂或二者结合来够到同一物体；端托盘转过拐角时，底盘与手臂的不同组合也可能产生几乎相同的托盘轨迹。要解读一条轨迹，必须知道运动由谁产生，以及哪些信号是实测的、哪些是推断的。',
     tabSources: '数据来源',
     tabPipeline: "数据处理",
-    sourcesBody: '训练数据来自四类互补来源：人类视频具备广泛的场景与任务规模；传感器示范补充追踪到的手部、全身或接触测量；机器人遥操作记录与本体匹配的状态及控制指令；仿真则提供可控的完整场景状态并能反复生成罕见情形。',
-    processBody: '异构数据流往往运行在独立时钟与随动机身坐标系下；当车轮或足端打滑时，实际运动还会偏离控制指令。通过筛选、时序对齐、三维重建、运动学适配与多轨标注验证，可将原始记录转化为保留机身—手部协调关系的监督信号。',
+    sourcesBody: '训练监督来自四类数据源。机器人遥操作将目标机器人的运动与其物理后果直接关联，但耗费操作员时间与硬件；传感器示教无需机器人在场即可记录身体或工具运动，有时还包括接触；人类视频以低成本覆盖多样任务，却无法记录作用力；仿真则支持在受控条件下比较不同动作的后果。',
+    processBody: '数据处理将原始记录转化为监督信号，既要保留机身与手部运动之间的时空关系，也要将协调动作与任务结果关联起来。动作向量可能混合控制指令与实测量，表面延迟也可能同时包含时钟偏差与真实的执行器延迟；筛选、对齐、重建、适配、过滤、标注与治理依次应对这些问题。',
     datasetsTitle: "附录 A · 补充数据集目录",
     applicationsTitle: "附录 B · 补充应用目录",
     tableB1: "表 B.1",
@@ -622,26 +652,26 @@ const I18N = {
     datasetCount: count => `${count} 条记录`,
     datasetSources: {
       'Human Videos': { label: '人类视频', hint: '人与物体的交互' },
-      'Sensorized Demonstrations': { label: '传感器示范', hint: '手持传感器 · 夹爪与身体位姿' },
+      'Sensorized Demonstrations': { label: '传感器示教', hint: '手持传感器 · 夹爪与身体位姿' },
       'Robot Teleoperation': { label: '机器人遥操作', hint: '关节状态 · 底盘指令' },
       'Simulation Data': { label: '仿真数据', hint: '仿真状态 · 专家轨迹' },
     },
-    datasetsNote: '选择来源展开记录，点击数据集名称查看文献与 BibTeX。数据规模按原作者报告的版本统计，可能包含静止片段。✓ 提供 · ✗ 缺失 · ? 待核实 · — 未报告或未核实 · † 分项相加 · ≈ 约数。',
+    datasetsNote: '表 A.1–A.4 按监督来源对 146 个条目分组；同一方法可出现在多个组中，虚拟场景中的遥操作归入仿真。数据规模保留原始单位，可能包含固定基座任务。选择来源展开记录，点击数据集名称查看文献与 BibTeX。✓ 提供 · ✗ 缺失 · — 未说明 · † 分项相加 · ∼ 约数 · * 部分记录或因平台而异。',
     s3Title: '观测与动作表示',
-    s3Lead: '机身的转向或推进会同时改变车载相机视角和机械臂可达工作空间。接近阶段由头部相机捕捉全局场景上下文，接触阶段由腕部相机与触觉线索完成精细对齐，空间或任务记忆则将早期观测与机器人当前位姿关联起来。',
+    s3Lead: '移动操作机器人接近工作台时，孔位可能恰在进入可达范围的同时被夹爪遮挡。头部相机覆盖接近过程，腕部相机与力觉感知分辨接触细节，可达性掩码提示何时需要重新站位，记忆则帮助机器人回想先前看到的情形与已经尝试过的动作。',
     tabRepr: "动作参数化",
     tabFrames: '参考系',
     tabEncoding: '动作编码',
-    actionBody: '动作参数化定义了策略直接指令哪些变量、又由控制器推断哪些运动。端托盘转向时，策略既可以直接指令底盘速度与双臂关节角，也可以只指定任务空间的双夹爪目标，将全身运动分配交给控制器。',
-    frameBody: '参考系决定了策略需要表征哪些相对运动：世界系保留不同起点下的共同空间目标，底盘系凸显斜坡上的手臂姿态补偿，夹爪系分离倒水时的双手相对运动，物体（铰链）系对齐铰接轨迹，相机系则将伸手方向与视觉观测直接耦合。',
-    encodingBody: '动作编码规定了目标在时间上的锚定方式与学习表示形式。在一个动作块内，目标可以表示为绝对位姿、相对块起点的偏移或单步增量；将底盘指令提前 Δτ 下发，可抵消底盘较慢的响应，使底盘与手部同时到位。',
+    actionBody: '动作参数化涉及两项选择。对每个身体部位，策略可指定关节运动或任务空间目标：要把销钉抬到孔的高度，既可设定升降高度与手臂关节角，也可只给出夹爪位姿。对整台机器人，策略可直接指令各身体部位，也可给出运动目标，交由全身控制器协调。',
+    frameBody: '参考系决定了一条轨迹描述的是哪种运动，并能去除与任务无关的公共运动：世界系将不同起点关联到同一目标，底盘系揭示手臂对上坡俯仰的补偿，TCP 系在倒水时抵消双手的共同运动，铰链系使不同柜体位置下的把手轨迹重合，相机系则为人手与机器人的伸手动作提供共同的视觉参照。',
+    encodingBody: '动作编码决定策略如何表示其预测的运动。动作块中的目标可以是绝对值、相对实测起始状态的偏移或逐步增量；这一选择影响误差传播，UMI 与 Feng 等人均发现以共同起始状态为参照更具优势。动作可编码为连续值、离散词元，或从视频与运动数据中学到的潜在动作。',
     s4Title: "基准与评测",
     applicationsSectionTitle: "应用进展与新兴需求",
-    s4Lead: '两台机器人都能把杯子放到同一层货架上，但其中一台可能绕了远路，或碰倒了旁边的玻璃杯。仅凭任务成功率无法区分这两次执行，也无法判断演示中的技能能否迁移到长期连续的实际工作流。',
-    performanceTitle: "移动操作基准上的表现",
-    performanceBody: '综述对比了七项仿真能力维度上的任务成功率：长程规划、主动感知、记忆、全身协调、精细操作、指令泛化与人机交互。其中仅三项设置同时报告了智能体与非智能体方法的结果：在 2026 年 BEHAVIOR-1K 挑战赛（长程规划）中，两组最佳完整任务成功率分别为 48.2% 与 41.2%；而在 EBench 指令泛化评测中，领先顺序反转为 44.6% 与 60.0%。',
+    s4Lead: '两台机器人都能开门并穿过门口：一台先原地站定推开门再走过去，另一台则边迈步边用手扶住门。两种策略都能成功，因此我们考察移动操作机器人在哪里接受测试、如何评分，以及有哪些证据将协调与性能提升联系起来。',
+    performanceTitle: "基准性能分析",
+    performanceBody: '综述在七项能力上各选一个仿真设置比较任务成功率：长程规划、主动感知、记忆、全身协调、精细操作、指令泛化与人机交互。仅有三个设置同时报告了基于智能体与非智能体的系统：智能体在 2026 年 BEHAVIOR-1K（48.2% VS 41.2%）与 RoboCasa-Mem（24.2% VS 16.2%）上领先，在 EBench 改述指令测试中落后（44.6% VS 60.0%）；由于训练数据与控制接口不同，这些差距不能仅归因于智能体。',
     coverageTitle: "评测指标",
-    coverageBody: '在全部 39 个评测基准中，所有套件均报告任务成功率，21 个追踪子阶段进度，但仅 6 个评估碰撞、4 个评估稳定性。选择指标类别可查看具体细项，并按本体类型筛选比较覆盖情况。',
+    coverageBody: '两台机器人可能都把杯子放上了同一层货架，但其中一台绕了远路，或碰倒了旁边的玻璃杯。在 39 个评测基准中，37 个涵盖任务成功率、20 个涵盖阶段性进度，而评估碰撞与稳定性的分别仅有 6 个和 4 个。选择指标类别可查看具体指标，并可按本体类型筛选比较覆盖情况。',
     legExplicit: '已覆盖',
     legNone: '未报告',
     thEmb: '本体',
@@ -657,29 +687,29 @@ const I18N = {
     thAdapt: '适应性',
     metricOverview: '总览',
     metricGroup: '指标类别',
-    benchNote: '表 1 涵盖五类共 11 项指标。只要某基准定义或报告了某类别中的至少一项指标（即使仅针对部分任务），即记为已覆盖。S = 仿真 · R = 实机 · S+R = 仿真与实机 · ᶠ = 任务族 · — = 未报告。',
+    benchNote: '表 1 涵盖五个维度下的 11 类指标。基准定义或报告了某项指标即标记为覆盖；在总览中，只要某维度下至少一项指标被覆盖，该维度即标记为覆盖。S = 仿真 · R = 实机试验 · S+R = 二者兼有 · ᶠ = 任务或场景族 · — = 数量未报告。',
     industryTitle: "代表性应用与演示",
-    industryBody: '企业技术发布经历了早期探索（2022—2024）、扩展（2025）与加速推进（2026）三个阶段。<a href="#applications">附录 B</a> 收录了日常服务、专业作业与动态交互三大领域的 40 项代表性系统，包括 23 项受控演示、10 项现场试验与 7 项实际部署。',
+    industryBody: '企业主导的技术发布经历了早期探索（2022—2024）、扩展（2025）与加速发展（2026）三个阶段。<a href="#applications">附录 B</a> 收录了日常服务、专业作业与动态交互三大领域的 40 项代表性系统（23 项受控演示、10 项现场试验、7 项实际部署）；在这些应用中，移动将分散的作业连接起来，并为操作建立可行构型。',
     thDomain: '应用场景',
     thSystem: '机器人 / 系统',
     thDemoTask: '演示任务',
     thReadiness: '部署状态',
-    industryEvidenceNote: '演示在受控环境中完成，现场试验在实际作业场地开展，已部署代表投入日常运行。所列状态描述的是运行场景，并不直接量化自主等级或协调能力。',
+    industryEvidenceNote: '所报告的部署状态分为三类：受控环境中的演示（演示）、真实作业环境中的试验或试运行（现场试验），以及在作业场景中日常使用的系统（已部署）。该状态描述的是公开报告的运行情境，而非对自主程度或协调能力的标准化评估。',
     applicationRequirementsTitle: '新兴应用需求',
     requirementWorkflowTitle: '从受限任务走向完整工作流',
-    requirementWorkflowBody: '随着物品、设备、订单与工作空间状态变化，围绕整体作业目标动态重组移动与操作序列——如跨工位洗衣管理或多环节仓储履约。',
-    requirementContactTitle: '从局部操作走向情境依赖交互',
-    requirementContactBody: '在任务推进过程中根据人员姿态、设备几何与大范围作业表面持续调整站位、全身姿态与工具接触——如床旁护理、机柜维护与墙顶面施工。',
+    requirementWorkflowBody: '在物品、设备、订单与工作空间状态不断变化时，始终围绕作业目标，动态调整操作对象、移动目的地与作业顺序——如家庭洗衣管理或仓储订单履约。',
+    requirementContactTitle: '从局部操作走向情境依赖的物理交互',
+    requirementContactBody: '在交互推进中持续维持几何、接触与安全约束，根据床旁护理中的患者、设备维护中的设备几何或表面施工中作业面的形状，调整站位、身体姿态与末端执行器行为。',
     requirementOperationTitle: '从单次完成走向持续稳定运行',
-    requirementOperationBody: '在持续运行的业务流程中综合评估作业吞吐量、连续性、安全边界、中断恢复能力与人工接管频率。',
+    requirementOperationBody: '识别移动或操作何时已不可行，进而恢复作业或寻求协助；以吞吐量、连续性、中断恢复、安全性与人工干预频率评估运行能力，而不只看任务成功。',
     s5Title: "开放挑战与未来方向",
-    s5Lead: '两台机器人可以以同样微小的跟踪误差走完同一条工具轨迹：一台仍留有调整余地来吸收工件偏移，另一台却已伸展到极限，只能断开接触重新挪位。在持续作业中，协调的价值往往体现在一次成功动作之后机器人还保有哪些可行选择。',
+    s5Lead: '两台机器人可以以同样微小的跟踪误差走完同一条工具轨迹：一台仍能修正工件偏移，另一台却已伸到手臂极限，只能断开接触重新挪位。在持续作业中，协调的价值往往体现在一次成功动作之后机器人还能做什么。',
     conclusionTitle: '结论',
-    conclusionBody: '高效的移动操作不仅取决于是否对移动与操作进行联合建模，更取决于如何在规划、动作生成与实时控制三层之间分配并消解二者的空间、时间与物理耦合。这些受任务约束、机器人本体与模块接口共同塑造的架构选择，直接决定了表示需要刻画哪些依赖关系、数据又需要提供何种监督。要推动移动操作从孤立技能与受控演示走向可靠、可泛化、可持续的真实环境运行，未来仍需深化跨层协调、实现跨数据源与跨本体的形态感知迁移、在长程交互中维持一致的时空状态，并建立能在总体成功率之外归因协调收益的诊断式评测体系。',
+    conclusionBody: '移动操作中的有效协调，不仅取决于是否对移动与操作进行联合建模，更取决于如何在任务推理与规划、动作生成与实时控制之间处理二者的相互依赖。不同系统依据任务需求、机器人本体与可用控制接口分配协调职责；这些架构选择与刻画空间、时间依赖的表示方式，以及习得协调行为所依赖的数据密切相关。要将单项能力转化为可靠、可持续的自主运行，未来研究需要实现跨功能层的有效协调、跨数据源与跨本体的高效迁移、在长时程交互中保持一致的时空表示，并发展能够在总体任务成功率之外揭示协调贡献的评测方法。',
     citationDraftNote: '以下为草稿引用，作者名单与正式发表标识待补。',
     fig1Lbl: '图 1',
-    fig1Cap: '协调视角下的移动操作：以开门说明何时需要全身协调（左）；围绕 PAC 功能分类、跨层边界演化以及数据与表示阐述如何实现协调（中）；结合评测基准、实际应用与开放问题考察协调带来的收益（右）。',
-    fig2Cap: '移动操作协调方法的时间演进（1994—2026）。时间从左向右推进，同一分支内由主干向末端按时间排列；节点底色与圆点标示该方法覆盖规划（P）、动作生成（A）、实时控制（C）或它们的多层组合。',
+    fig1Cap: '协调视角下的移动操作。左——何时需要？以开门为例，站位不当会失去可达性，规划好的站位可实现短程拉门，协同调整身体位置则能把门拉得更开。中——如何实现？第 3 节将协调组织为规划、动作生成与实时控制（PAC），突出不断演变的功能边界，并对比通才智能体与机器人专才两种视角；第 4、5 节考察跨本体的数据来源、数据处理与表示。右——带来什么收益？第 6 节在三项同时报告的能力上比较基于智能体与非智能体方法的性能，省略未成对报告的维度（完整结果见图 13）；这些比较反映的是特定设置下的性能，而非单独的协同增益。第 7、8 节回顾应用进展与六项开放挑战。',
+    fig2Cap: '移动操作中协调的时间演进。三条主干代表移动操作的三项核心功能：规划（P）、动作生成（A）与实时控制（C）。规划通过任务分解、技能选择与底盘位姿选择，决定做什么以及在何处操作；动作生成将任务目标转化为运动目标、轨迹或动作序列；实时控制通过反馈控制、全身协同、平衡调节与接触管理来实现这些运动目标。方法依据其方法学贡献与已展示的能力，按其明确涉及的功能归类；通用全身控制器因与移动操作相关也一并收录。时间从左向右推进，各分支按年份或月份区间归组方法；同一分支内，方法由主干向末梢按时间排列。节点底色表示功能覆盖：浅蓝、浅青与浅绿分别表示单独涉及 P、A、C 的方法；浅紫与浅橙分别表示跨越 P+A 与 A+C 的方法，其分支同时连接两条对应主干。白底节点中，蓝、绿两点表示 P+C，三色圆点表示 P+A+C；这些节点挂接在其主要贡献对应的主干上。',
     fig2Lbl: '图 2',
     timelineOverlayAria: 'PAC 演进时间线上的交互论文节点',
     timelineHint: '悬停任意论文可预览，点击查看详情与 BibTeX，按住 ⌘/Ctrl 点击直达原文。',
@@ -688,9 +718,9 @@ const I18N = {
     tlClickHintMac: "点击查看详情与 BibTeX · ⌘+点击直达原文 ↗",
     tlClickHintWin: "点击查看详情与 BibTeX · Ctrl+点击直达原文 ↗",
     tlZoom: '全屏缩放查看原图',
-    fig3Cap: '各功能层的协调机制：规划层通过显式规划器或大模型智能体选择子任务、生成可执行程序；动作生成层通过视觉运动策略、VLA、WAM 或大模型生成协调的运动目标；实时控制层通过基于模型、学习式或混合式全身控制器利用实时反馈完成跟踪执行。',
+    fig3Cap: '移动操作中的协调机制。每一行展示在某一功能内移动与操作如何协调，并比较代表性方法的典型架构；三项功能之间的虚线箭头表示可能的信息流。（a）在规划层（上），显式规划器通过搜索或优化选择下一个子任务；基于智能体的方法利用大语言模型（LLM）选择下一个子任务或生成可执行程序。（b）在动作生成层的示例中（中），视觉运动策略将观测映射为动作块；视觉–语言–动作模型（VLA）使用以视觉和语言为条件的动作专家；世界–动作模型（WAM）将动作生成与未来帧预测相结合；LLM 则可直接根据观测与指令生成动作块。（c）在实时控制层（下），基于模型、学习式与混合式全身控制（WBC）方法依据机器人状态与任务参考生成全身指令；混合示例将基于模型的分配与学习式移动控制相结合。',
     fig3Lbl: '图 3',
-    fig4Cap: '移动操作中的跨层功能扩展。虚线标示传统层级边界：规划智能体（↓）可直接或通过程序生成运动目标，学习策略（↑）可评估任务进展并修正计划，全身控制器（↑）仅凭末端执行器目标即可协调生成手臂与底盘运动。',
+    fig4Cap: '移动操作中的跨层功能扩展。虚线标示传统层级边界；每个实线箭头标示一种跨层角色及其实现机制。规划智能体（↓）可借助工具或代码预测运动；学习策略（↑）可借助思维链（CoT）、记忆或搜索进行推理、规划与修正；全身控制器（↑）可借助优化、强化学习（RL）策略或运动先验预测运动。',
     fig4Lbl: '图 4',
     bexpAll: '总览',
     bexpPause: '暂停',
@@ -705,30 +735,33 @@ const I18N = {
     bexpPhaseController: '3/3 · 控制层上探 ↑',
     bexpPhaseFull: '三层边界全部展开',
     bexpClickHint: '查看案例',
-    fig5Cap: '使用工具的通才与动作原生的专才。通才通过工具、指令或程序来协调运动（左）；机器人专才则在语言之外学习原生地预测动作（右）。两种设计都允许跨层能力：专才可以跨任务推理，通才也可以把学习得到的策略当作工具调用。',
+    fig5Cap: '使用工具的通才 VS 动作原生的专才。通才通过工具或程序协调运动（左）；机器人专才在学习语言的同时学会原生地预测动作（右）。两种设计都允许跨层能力：专才可以跨任务推理，通才也可以直接预测运动。',
     fig5Lbl: '图 5',
-    fig6Cap: '移动操作数据来源及其权衡：潜在采集规模金字塔（左）、对应论文附录表 A.1–A.4 的代表性采集设置（中），以及五个协调相关维度的定性对比雷达图（右）。',
+    fig6Cap: '移动操作数据来源及其权衡。左：数据金字塔。层级越宽，表示可采集或可生成数据的潜在规模越大。中：采集示例。每一行将代表性采集方式与相关小节及附录 A 中对应的数据集表格相对应。右：定性对比。雷达图从五个方面比较四类数据来源：可扩展性（扩大数据采集的难易程度）、多样性（任务与环境的覆盖范围）、可复用性（跨任务或跨平台迁移）、机器人对齐度（与目标机器人本体及动作空间的兼容程度）以及物理保真度（数据对真实世界运动与接触动力学的还原程度）。评级相同的标记略作错开以便辨识。',
     fig6Lbl: '图 6',
-    fig7Cap: '传感器示范的硬件与测量信号。可穿戴相机提供视觉观测（仅含相机的记录归入人类视频），手持夹爪、手部接口与全身追踪设备则分别采集工具位姿、手部运动学、触觉或力信号以及全身运动。',
-    simFilmLbl: '仿真影像',
-    simFilmCap: '表 A.4 中的 45 个仿真数据集逐幕放映，画面取自各数据集官方项目页、论文或视频。',
+    fig7Cap: '对“端托盘转身”这一人类示教的传感测量。可穿戴相机记录场景与手—物交互；仅以视频内容使用的记录归入人类视频。手持夹爪在双手移动托盘时提供工具位姿与夹爪状态。手部接口测量手指运动、触觉或表面肌电信号。全身感知将手部运动与转身过程中的姿态、步态及支撑变化关联起来。由标记点推断的足部接触与直接测得的接触力提供的是不同的监督。',
+    durLead: '图 6 比较了四类数据来源；图 7 进一步给出其中 80 个数据集所报告的时长；下方的胶片则以动态画面展示表 A.4 中的仿真数据集。',
+    simFilmTag: '附录表 A.4 动态放映 · 45 个仿真数据集 · 166 帧真实画面',
+    simFilmLead: '与录制的示范不同，仿真可以控制并比较不同动作及其后果。下方胶片按表 A.4 的顺序汇集了各个仿真数据集的真实画面，一幕接一幕放映。',
+    simFilmLbl: '胶片 · 表 A.4',
+    simFilmCap: '表 A.4 中的 45 个仿真数据集，画面取自各数据集官方项目页、论文或视频。悬停或轻点任意一帧即可暂停并查看其字段。',
     figDurLbl: '图 7',
-    figDurCap: '报告的数据集时长。每个外圈扇区对应表 A.1–A.4 中报告了时长的 80 个条目之一。较深的填充沿径向延伸，长度与 log<sub>10</sub>(1&#8202;+&#8202;<i>h</i>) 成正比，<i>h</i> 为小时数。时长可能包含并发视角、增广轨迹，或仅涉及移动、仅涉及操作的任务，因此小时数并不能直接衡量全身示范的数量。',
+    figDurCap: '报告时长的移动操作数据集概览。仅纳入表 A.1–A.4 中 <em>Hours</em>（时长）列有数值的条目。四种颜色分别表示人类视频、传感器示教、真实机器人遥操作与仿真。最外圈的每个扇区代表一个数据集条目。较深填充的径向长度与 log<sub>10</sub>(1&#8202;+&#8202;<i>h</i>) 成正比，其中 <i>h</i> 为报告的时长（小时）。',
     figDurAlt: '报告的数据集时长：表 A.1–A.4 中 80 个报告了时长的条目组成的旭日图，按数据来源与子类分组，径向填充与 log10(1 + h) 成正比。',
     fig7Lbl: '图 8',
-    fig8Cap: '异构移动操作数据集的端到端处理与治理管线，涵盖按来源筛选、时序对齐、三维重建、运动学适配、信号过滤、分层多轨标注与最终验证。',
+    fig8Cap: '异构移动操作数据集的端到端处理与治理管线。（1）筛选：检查图像、字段、单位与坐标系。（2）对齐：同步各数据流，同时保留响应延迟。（3）重建：从关节状态、已配准的传感器或图像中恢复运动。（4）适配：重定向动作并调整视角。（5）过滤：跨信号检查异常与停顿。（6）标注：将并发运动与事件及结果关联；图中杯子起初位于可达范围之外。仅用于语义的视频跳过（2）–（5）。（7）治理：验证动作与状态转移，保留可用观测，并标记需要修复或隔离的数据。',
     fig8Lbl: '图 9',
-    fig9Cap: '移动操作的动作参数化：（a）头部、躯干、手臂、手部及底盘或下肢在关节空间与任务空间中的动作原语；（b）直接控制子系统与经由全身控制器实现任务空间运动目标的对比。',
+    fig9Cap: '移动操作的动作参数化。（a）按身体部位划分的关节空间（蓝色）与任务空间（绿色）动作原语。DoF 表示物理自由度；D 表示每步编码的标量数。（b）直接的身体部位控制下达各子系统指令，而运动目标接口则将协调交给全身控制器；示例涵盖末端执行器目标、选定的全身目标以及人体骨架。',
     fig9Lbl: '图 10',
-    fig10Cap: '移动操作中的五种参考系——世界系、底盘系、夹爪系、物体或铰链系以及相机系——展示不同坐标系各自向策略突出的任务约束结构。',
+    fig10Cap: '移动操作中的参考系。每一行依次给出参考系（左）、所示任务特征（中）以及所选参考系揭示的信息（右）。（a）世界系：固定的世界系将杯子的不同起始位置关联到同一目标。（b）底盘系：底盘上坡俯仰 θ 时，手臂进行补偿以使托盘在世界中保持水平；右图对齐各底盘位姿，揭示托盘的相对转动 −θ。（c）TCP 系：以握杯夹爪的运动工具中心点（TCP）为参考，可去除双手的共同运动，保留水壶的相对运动。（d）物体系：两次试验（1 为实线，2 为虚线）的柜体相差平移 Δx，二者的圆弧把手轨迹在铰链系中重合。（e）相机系：人手与机器人从相反方向伸手，但在各自初始相机图像中都指向把手。红、绿、蓝分别表示 x、y、z 轴；紫色虚线连接坐标系原点与所描述的点，箭头表示示意运动。',
     fig10Lbl: '图 11',
-    fig11Cap: '移动操作的动作编码：（a）目标时序锚定方式（绝对目标、起点偏移、单步增量）及底盘指令提前量 Δτ；（b）连续轨迹、离散词元与潜在动作编码。',
+    fig11Cap: '移动操作的动作编码。（a）一个动作块可以包含绝对目标、相对于实测起始状态的偏移，或逐步增量。（b）连续值与离散词元是动作块的两种可选编码；词元化可作用于原始控制量、轨迹系数或学习得到的特征，词元可按时间、身体部位或细节层级分组。（c）从视觉变化或运动数据中学到的潜变量可用于预训练、动作解码、潜变量与动作的联合预测，或以潜变量为条件的控制。',
     fig11Lbl: '图 12',
-    fig12Cap: '七项移动操作仿真能力维度上的任务成功率。圆点表示各设置下排名前五的结果，虚线与实线分别追踪智能体与非智能体方法的领先表现；零点空心圆或空白柱表示该类别未报告结果，排名仅在同一设置内可比。',
+    fig12Cap: '仿真移动操作七项能力上的任务成功率。实心圆表示各设置中排名前五条目的任务成功率，圆的填充色表示方法类别；为减少重叠，部分圆沿等成功率等值线略作移动。虚线与实线分别连接基于智能体与非智能体方法的最佳结果。外围柱条表示每组的最高成功率，柱内数字为该方法在本设置全部参评条目中的排名。若某组未报告结果，其连线中断、柱条留空。详细结果、评测设置与数据来源见表 C.1。',
     fig12Lbl: '图 13',
-    fig13Cap: '移动操作企业技术发布时间线（2022—2026），梳理附有公开技术文档的系统在早期探索（2022—2024）、扩展（2025）与爆发（2026）三阶段的演进。发布时间仅代表公开披露节点，并不衡量实际部署规模。',
+    fig13Cap: '移动操作企业技术发布时间线。本图汇总了附有公开技术文档（详述方法或评测的论文、技术报告或正式工程博客）、并在移动底盘或全身平台上明确展示或评测移动与操作耦合能力的企业发布。各条目按公开发布日期排列在一条分阶段的非线性演进曲线上，涵盖早期探索（2022—2024）、扩展（2025）与爆发（2026）三个发展阶段。',
     fig13Lbl: '图 14',
-    fig14Cap: '移动操作在日常服务（家庭、零售、餐饮）、专业作业（物流、制造、维护、医疗、建筑）与动态交互（运动、公共空间服务）中的代表性实际应用，对应论文附录表 B.1。',
+    fig14Cap: '移动操作的代表性实际应用。应用分为日常服务（家庭、零售、餐饮）、专业作业（物流、制造、医疗、建筑与维护）以及动态交互（运动、公共空间服务）三类。在这些领域中，移动将空间上分散的操作任务连接起来，并为物理交互建立或维持可行构型。示例涵盖研究演示、现场试验与实际部署。',
     fig14Lbl: '图 15',
     citeTitle: '引用',
     copyBib: '复制 BibTeX',
@@ -748,26 +781,26 @@ const BOUNDARY_TRENDS = [
   {
     id: 'agent', tabEn: 'Planning agent', tabZh: '规划智能体',
     dirEn: 'Planning → Acting', dirZh: '规划 → 动作生成', arrow: '↓',
-    titleEn: 'Agents command motion and synthesize feedback loops', titleZh: '智能体直接下发动作并编写闭环反馈',
-    en: 'OpenRUA writes a Python loop for drawer opening that checks finger separation and hand displacement after each short pull, stopping if the grip slips or stalls without another model call. MobileRUA projects dual-arm reachability masks onto camera views to pair navigation primitives with direct base, torso, and hand commands.',
-    zh: 'OpenRUA 为拉抽屉编写闭环程序，在每次短拉后检查夹爪开度与末端位移，一旦抓握滑脱或停滞即刻停机，无需再次调用模型；MobileRUA 则将双臂可达域掩码投影至相机画面，把导航原语与底盘、躯干及手部的直接运动指令结合起来。',
-    papers: ['chu2026openrua', 'song2026mobilerua', 'tang2026pear']
+    titleEn: 'Finer tools and code move coordination into explicit reasoning', titleZh: '更细的工具与可执行代码把协调移入显式推理',
+    en: 'A multimodal LLM can coordinate movement via tools or code: invoking pose or perception tools, as in PEAR and Fast-RUA, or synthesizing local control loops, as in OpenRUA’s Python feedback code after a missed grasp. MobileRUA projects dual-arm reachability masks onto the camera view to guide arm choice and base repositioning, falling back to direct base, torso, and hand commands when blocked.',
+    zh: '多模态大模型可以借助工具或代码协调运动：既可调用位姿或感知工具（如 PEAR 与 Fast-RUA），也可合成局部控制回路，如 OpenRUA 在抓取失败后编写的 Python 反馈代码。MobileRUA 将双臂可达域掩码投影到相机画面上，以指导选臂与底盘重定位，受阻时则改用底盘、躯干与手部的直接指令。',
+    papers: ['tang2026pear', 'guo2026fastrua', 'chu2026openrua', 'song2026mobilerua']
   },
   {
     id: 'policy', tabEn: 'Learned policy', tabZh: '学习策略',
     dirEn: 'Acting → Planning', dirZh: '动作生成 → 规划', arrow: '↑',
-    titleEn: 'Policies infer subtasks and revise strategies from memory', titleZh: '策略推断子任务并借助记忆调整方案',
-    en: 'In π0.5, a single model infers semantic subtasks at a lower rate and outputs continuous base and arm actions at a higher rate. Augmented with short-term visual and long-term language memory, π0.6-MEM recalls unsuccessful attempts to adapt its strategy—such as reversing a refrigerator-door pull—while τ0-VLA pairs a low-level policy with high-level reasoning and world models.',
-    zh: 'π0.5 用单一模型以较低频率推断语义子任务、以较高频率输出连续底盘与手臂动作；引入短期视觉与长期语言记忆后，π0.6-MEM 能回顾失败尝试并改变拉冰箱门的方向；τ0-VLA 则将底层策略与高层推理模型和世界模型协同起来。',
+    titleEn: 'A hierarchy of decisions need not require separate models', titleZh: '决策分层不一定需要分层的独立模型',
+    en: 'π0.5 uses one model to infer semantic subtasks at a lower frequency and generate continuous base and arm actions at a higher frequency. Fine-tuned on corrective demonstrations, π0.6-MEM uses short-term visual and long-term language memory to recall failures and adapt its strategy, such as reversing a refrigerator-door pull. τ0-VLA instead uses a multi-model hierarchy, pairing a low-level policy with separate reasoning models and a world model.',
+    zh: 'π0.5 用同一个模型以较低频率推断语义子任务、以较高频率生成连续的底盘与手臂动作。π0.6-MEM 在纠错示教上微调后，借助短期视觉记忆与长期语言记忆回忆失败并调整策略，例如改变拉冰箱门的方向。τ0-VLA 则采用多模型层级，将底层策略与独立的推理模型和一个世界模型配合使用。',
     papers: ['pi2025pi05', 'torne2026mem', 'cai2026tau0vla']
   },
   {
     id: 'controller', tabEn: 'Whole-body controller', tabZh: '全身控制器',
     dirEn: 'Controlling → Acting', dirZh: '实时控制 → 动作生成', arrow: '↑',
-    titleEn: 'Controllers allocate whole-body motion from hand targets', titleZh: '控制器由手部目标自主分配全身运动',
-    en: 'When upstream targets omit body references, coordination shifts downstream: HoMeR allocates base and arm motion from end-effector poses via constrained inverse kinematics, UMI-on-Legs learns via RL to anticipate leg stepping from future hand trajectories, PolyMorphWBC adapts base motion to arm morphology, and Whole-Body UMI expands hand-only trajectories into full-body references.',
-    zh: '当上游接口省略机身参考时，协调职责便下移至控制器：HoMeR 通过带约束逆运动学由末端位姿分配底盘与手臂动作，UMI-on-Legs 用强化学习根据未来手部轨迹预判迈步与姿态，PolyMorphWBC 使底盘配合机械臂构型自适应运动，Whole-Body UMI 则将纯手部轨迹扩展为全身参考轨迹。',
-    papers: ['sundaresan2026homer', 'ha2025umionlegs', 'li2026polymorphwbc', 'nai2026wholebodyumi']
+    titleEn: 'The less upstream prescribes, the more coordination shifts downstream', titleZh: '上游规定越少，协调决策越向下游转移',
+    en: 'When base references are omitted, HoMeR allocates base and arm motion from end-effector poses via constrained inverse kinematics, UMI-on-Legs learns via RL to anticipate leg stepping and posture from future end-effector trajectories, and PolyMorphWBC adapts base motion to the mounted arm’s morphology. Whole-Body UMI and SP-HLM place a motion generator ahead of the tracker to expand hand-only or sparse targets into full-body references.',
+    zh: '当底盘参考被省略时，HoMeR 通过带约束的逆运动学由末端位姿分配底盘与手臂运动，UMI-on-Legs 通过强化学习依据未来末端轨迹预判迈步与姿态，PolyMorphWBC 使底盘运动适应所搭载机械臂的构型。Whole-Body UMI 与 SP-HLM 则在跟踪器之前加入运动生成器，把纯手部轨迹或稀疏目标扩展为全身参考轨迹。',
+    papers: ['sundaresan2026homer', 'ha2025umionlegs', 'li2026polymorphwbc', 'nai2026wholebodyumi', 'ch3v2ref170']
   }
 ];
 
@@ -777,14 +810,14 @@ const CHALLENGES = [
     num: '01',
     titleEn: 'Long-horizon spatiotemporal coordination',
     titleZh: '长程时空协调',
-    qEn: 'Will an action that succeeds now eliminate the last viable approach several steps later?',
-    qZh: '当下顺利完成的动作，会不会堵死几步之后唯一可行的接近路线？',
-    nowEn: 'Planners and memory modules can select a collision-free placement and track object locations across rooms.',
-    nowZh: '现有规划器与记忆模块可以选择无碰撞的放置位置，并在跨房间移动中跟踪物体位置。',
-    gapEn: 'Placing an object can block the only viable approach to a shelf steps later, or a localization pause can miss a moving target.',
-    gapZh: '眼前的放置位置可能挡住几步之后接近货架的唯一通道，途中停顿定位也可能错过运动目标的拦截窗口。',
-    dirEn: 'Compare equally easy placements that leave different numbers of viable downstream approaches under a fixed compute budget.',
-    dirZh: '在固定计算预算下对比执行难度相同但留给后续步骤可行接近路线数不同的方案，检验规划器能否识别关键瓶颈。',
+    qEn: 'How far ahead must a robot preserve its options?',
+    qZh: '机器人需要为后续步骤保留多远的余地？',
+    nowEn: 'Planning under uncertainty, reachability-guided active perception, and memory of scenes and object states help anticipate downstream dependencies, but their value depends on the decision at stake.',
+    nowZh: '不确定性下的规划、以可达性为导向的主动感知，以及对场景与物体状态的记忆，都有助于预判下游依赖，但其作用取决于当前面临的决策。',
+    gapEn: 'A placement may block the only approach to a shelf several steps later, or a pause to localize may miss a moving object; the number of steps says little about when such a loss becomes irreversible.',
+    gapZh: '一次放置可能堵死几步之后通往货架的唯一路线，途中为定位而停顿也可能错过运动物体；任务步数很难说明这种损失从何时起变得不可逆。',
+    dirEn: 'At a fixed compute budget, compare equally easy placements that leave different numbers of viable approaches, and test whether selective verification beats a uniformly longer planning horizon.',
+    dirZh: '在固定计算预算下，对比执行难度相同但留下可行接近路线数量不同的放置方案，检验选择性核验是否优于统一延长规划视野。',
     papers: ['kaelbling2013integrated', 'sec4jauhri2024actpermoma', 'sec4liu2025dynamem']
   },
   {
@@ -792,14 +825,14 @@ const CHALLENGES = [
     num: '02',
     titleEn: 'Whole-body contact and dynamic coordination',
     titleZh: '全身接触与动态协调',
-    qEn: 'While pulling a cart, can the robot sustain the required force as it takes a step?',
-    qZh: '拉动推车时，机器人能否在迈步过渡中持续维持所需拉力？',
-    nowEn: 'A robot may be able to sustain the required pulling or pushing force in both its initial and final stances.',
-    nowZh: '机器人在起始站姿与结束站姿下，往往都能分别提供所需的推拉接触力。',
-    gapEn: 'Unloading one foot shifts support and can destabilize a legged robot, while pushing harder on wheels can leave too little traction to steer.',
-    gapZh: '足式机器人抬脚卸载会改变支撑条件并诱发失衡；轮式底盘增大推力时，也可能因牵引力不足而难以转向。',
-    dirEn: 'At matched hand-tracking accuracy, vary the direction and onset of unexpected loads across support transitions to test when new contacts are required.',
-    dirZh: '在末端跟踪精度一致的前提下，于支撑切换过程中改变突发载荷的方向与时刻，检验何时必须从力重分配转向改变接触点。',
+    qEn: 'When does anticipating a load outweigh the flexibility of reacting to it?',
+    qZh: '何时预先应对载荷的收益，会超过临场应变的灵活性？',
+    nowEn: 'Mobile ALOHA predicts base and arm actions jointly, while HoMeR and UMI-on-Legs leave hand targets to a whole-body controller; multicontact planners, force-sensing policies such as MuSe, and force-adaptive controllers address contact and load.',
+    nowZh: 'Mobile ALOHA 联合预测底盘与手臂动作，HoMeR 与 UMI-on-Legs 则将手部目标交给全身控制器；多接触规划器、MuSe 等力觉策略与力自适应控制器分别应对接触与载荷。',
+    gapEn: 'A robot that can pull a cart in both its initial and final stances may lose balance as it unloads one foot, and pushing harder on wheels can leave too little traction to steer.',
+    gapZh: '拉动推车时，机器人在起始与结束站姿下都能维持拉力，却可能在抬起一只脚时失去平衡；轮式平台加大推力，也可能因牵引力不足而难以转向。',
+    dirEn: 'At matched hand-tracking accuracy, vary the direction and onset of unexpected loads across a support transition to find when the robot must change contacts rather than redistribute forces.',
+    dirZh: '在手部跟踪精度一致的前提下，于支撑切换过程中改变突发载荷的方向与时刻，找出何时必须改变接触点，而非仅在现有接触间重新分配力。',
     papers: ['sleiman2023versatile', 'ciebielski2025task', 'zou2026forpc']
   },
   {
@@ -807,14 +840,14 @@ const CHALLENGES = [
     num: '03',
     titleEn: 'Safe coordination under uncertainty',
     titleZh: '不确定性下的安全协调',
-    qEn: 'When contact forces build, is there time to pause and replan—or must the controller act locally?',
-    qZh: '接触力持续累积时，还来得及停下重规划，还是必须由底层就地响应？',
-    nowEn: 'Before contact, a robot can pause to re-observe a fixture, or run a local loop that halts pulling if hand progress stalls.',
-    nowZh: '接触发生前，机器人可以停下重新观察夹具，或运行局部反馈循环在拉动停滞时立即停机。',
-    gapEn: 'Holding a spring-loaded door already consumes effort, leaving little disturbance margin—and body compensation can exhaust the space needed to withdraw a tool.',
-    gapZh: '撑住带回弹力的门本就占用出力裕度，等待期间难以抵御扰动；靠移动机身维持工具轨迹，还可能耗尽安全退刀空间。',
-    dirEn: 'Decouple target-update latency from retreat-margin estimates under varying contact loads to test what faster local loops can safely decide.',
-    dirZh: '在不同接触负载下解耦测试目标更新延迟与剩余可退空间估计，界定高频局部回路可安全自主决策的范围。',
+    qEn: 'Once a tool engages a surface, who may revise the target, and how long can the robot wait?',
+    qZh: '工具一旦接触作业面，应由谁来修正目标？机器人又能等待多久？',
+    nowEn: 'In OpenRUA, an agent-written program stops pulling when hand progress stalls, without another model call; MobileRUA lets an agent command both base and hands; π0.5 and π1 reason and act at different rates.',
+    nowZh: '在 OpenRUA 中，智能体编写的程序会在手部进展停滞时停止拉动，无需再次调用模型；MobileRUA 允许智能体同时指挥底盘与双手；π0.5 与 π1 以不同频率进行推理与动作生成。',
+    gapEn: 'After contact, a small heading error can threaten balance or traction; holding a spring-loaded door takes sustained effort that leaves little capacity to resist a further disturbance; and preserving the tool path by moving the body can use up the space needed to withdraw.',
+    gapZh: '接触发生后，微小的航向误差就可能威胁平衡或牵引；撑住带回弹力的门需要持续出力，几乎没有余力抵御新的扰动；靠移动机身维持工具轨迹，还可能耗尽撤回工具所需的空间。',
+    dirEn: 'Vary access to an estimate of the directions in which the body can still retreat, independently of target-update delay, to test whether earlier warning compensates for slower decisions.',
+    dirZh: '独立于目标更新延迟，改变“机身仍可向哪些方向后撤”这一估计是否可用，检验更早的预警能否弥补更慢的决策。',
     papers: ['chu2026openrua', 'song2026mobilerua', 'mmencrtc']
   },
   {
@@ -822,14 +855,14 @@ const CHALLENGES = [
     num: '04',
     titleEn: 'Cross-embodiment representations of coordination',
     titleZh: '跨本体的协调表示',
-    qEn: 'Which parts of a demonstration reflect task constraints, and which depend on the demonstrator’s body?',
-    qZh: '示范中哪些部分由任务几何决定，哪些又取决于示范者自身的身体结构？',
-    nowEn: 'A hinge constrains a lid’s path regardless of embodiment, while policies can transfer hand-and-gaze targets or share parameters across robots.',
-    nowZh: '铰链对盖子轨迹的约束与本体无关；现有方法可迁移手眼目标，或在不同形态机器人之间共享策略参数。',
-    gapEn: 'Prescribing full-body motion can rule out viable strategies for a new robot, yet omitting body contact hides whether a resting hand bore weight.',
-    gapZh: '完整规定全身动作会排除新本体的可行策略，但完全删去机身接触又无法区分扶在台面上的手是在借力支撑还是仅作轻触。',
-    dirEn: 'Hold object trajectories fixed while varying support needs across platforms to test whether pose, contact timing, and load cues prevent transfer errors.',
-    dirZh: '固定物体运动轨迹并改变不同平台的支撑需求，检验位姿、接触时序与载荷信息能否同时避免漏掉必要支撑和照搬多余支撑。',
+    qEn: 'Which parts of a demonstrated solution should another body preserve?',
+    qZh: '示范中的解法，哪些部分应由另一种身体保留下来？',
+    nowEn: 'HoMMI transfers hand and gaze targets and leaves the body to a robot-specific controller; CrossFormer shares policy parameters across robots with different observation and action spaces.',
+    nowZh: 'HoMMI 迁移手部与注视目标，由机器人专属控制器协调全身；CrossFormer 则在观测与动作空间各异的机器人之间共享策略参数。',
+    gapEn: 'Prescribing full-body motion can rule out feasible alternatives, yet removing it can hide a contact the demonstration relied on: a resting hand looks the same whether it bears weight or merely touches.',
+    gapZh: '完整规定全身动作会排除可行的替代方案，完全去除身体运动又可能掩盖示范所依赖的接触：搭在台面上的手，无论是在承重还是仅仅轻触，看起来都几乎一样。',
+    dirEn: 'Hold object trajectories fixed while varying support needs across platforms, and test whether pose, contact timing, and load cues prevent both omitting a needed brace and copying an unneeded one.',
+    dirZh: '固定物体轨迹并改变不同平台的支撑需求，检验位姿、接触时序与载荷信息能否同时避免漏掉必要支撑和照搬多余支撑。',
     papers: ['xu2026hommi', 'sec4doshi2025crossformer']
   },
   {
@@ -837,14 +870,14 @@ const CHALLENGES = [
     num: '05',
     titleEn: 'Data scaling and continual learning',
     titleZh: '数据扩展与持续学习',
-    qEn: 'Can separate navigation and fixed-base logs replace synchronized experience—and who supplied each correction?',
-    qZh: '分离的导航与固定基座日志能否替代同步全身经验？轨迹中的修正又由谁做出？',
-    nowEn: 'Co-training with fixed-base demonstrations can improve mobile tasks, and downstream grasp outcomes can refine upstream approach choices.',
-    nowZh: '联合固定基座示范训练有助于提升移动操作性能，下游抓取成败也能反哺上游接近与停靠决策。',
-    gapEn: 'Separate logs omit wrist compensation during loaded turns, trajectories alone cannot separate operator, policy, and controller corrections, and updated approaches can shift grasp views.',
-    gapZh: '分离数据缺少负重转弯时的手腕补偿；单凭轨迹无法区分修正来自操作员、策略还是控制器；更新接近策略还可能使抓取面对陌生视角。',
-    dirEn: 'Record commands at every interface alongside measured motion, test held-out speed–load pairs under fixed budgets, and evaluate updated skills from shared states.',
-    dirZh: '同步记录各层接口指令与实测运动，在固定预算下测试未见过的速度—负载组合，并从同一中间状态交叉评测更新前后的策略。',
+    qEn: 'Can a robot compose navigation and fixed-base skills when a familiar speed and a familiar load first occur together?',
+    qZh: '熟悉的速度与熟悉的载荷首次同时出现时，机器人能否组合导航技能与固定基座技能？',
+    nowEn: 'In Mobile ALOHA, co-training with fixed-base data improved Wipe Wine success where pretraining then fine-tuning did not; M4M and Nav4Manip use manipulation outcomes to improve mobility decisions.',
+    nowZh: '在 Mobile ALOHA 的 Wipe Wine 任务中，与固定基座数据联合训练提升了成功率，先预训练再微调则没有；M4M 与 Nav4Manip 利用操作结果改进移动决策。',
+    gapEn: 'Separate logs omit wrist motion as the base turns under load, trajectories cannot show whether operator, policy, or controller made a correction, and a revised approach can give the grasping policy an unfamiliar view.',
+    gapZh: '分离的日志缺少底盘负重转弯时的手腕运动；仅凭轨迹无法判断修正来自操作员、策略还是控制器；改进后的接近方式还可能让抓取策略面对陌生视角。',
+    dirEn: 'Vary the share of joint demonstrations under a fixed budget, record commands at every interface with measured motion, and test old and new grasping policies from the same saved states.',
+    dirZh: '在固定预算下改变联合示范的占比，同步记录各层接口指令与实测运动，并从相同的保存状态出发交叉测试新旧抓取策略。',
     papers: ['fu2025mobilealoha', 'm4m', 'nav4manip']
   },
   {
@@ -854,12 +887,12 @@ const CHALLENGES = [
     titleZh: '评测移动与操作的协调能力',
     qEn: 'Does task success actually require coordination—and which decision caused a failure, delay, or collision?',
     qZh: '任务成功是否真正考验了协调能力？失败、延迟或碰撞又源于哪一步决策？',
-    nowEn: 'Benchmarks increasingly span multi-room tasks and diverse scenes, with several suites adding stage progress or stability metrics.',
-    nowZh: '评测基准已拓展至跨房间任务与多样化场景，部分套件还引入了分阶段进度或稳定性指标。',
-    gapEn: 'When almost any nearby stance permits a grasp, task success reveals little about approach planning—and aggregate scores leave repositioning delays and collisions unattributed.',
-    gapZh: '当目标附近几乎任意站位都能抓取时，成功率难以反映接近规划水平；单一总分也无法归因反复挪位耗时与底盘碰撞的根源。',
-    dirEn: 'Vary feasible approach margins within the same task while logging synchronized base, arm, object, and contact-force trajectories for counterfactual attribution.',
-    dirZh: '在同一任务中系统收紧可行接近裕度，并全程同步记录底盘、手臂、物体轨迹与接触力，支持单变量反事实归因评测。',
+    nowEn: 'Of the 39 benchmarks, 15 include time metrics, 3 measure travel distance, 6 assess collisions, and 4 assess stability; OVMM’s stage scores show where a sequence broke down.',
+    nowZh: '在 39 个评测基准中，15 个包含时间类指标，3 个衡量行驶距离，6 个评估碰撞，4 个评估稳定性；OVMM 的分阶段得分能显示任务在哪一环中断。',
+    gapEn: 'When almost any nearby stance permits a grasp, success says little about approach planning; a failed pick may trace back to an earlier approach pose; and if the final drawer opening defines success, repositioning delays and base collisions go unpenalized.',
+    gapZh: '当附近几乎任意站位都能完成抓取时，成功率难以反映接近规划；一次失败的拾取可能源于几步之前选定的接近位姿；若仅以抽屉最终开度判定成功，反复挪位的延迟与底盘碰撞都不会受罚。',
+    dirEn: 'Vary how tightly mobility and manipulation constrain each other, such as the required drawer opening versus the available floor space, while logging synchronized base, arm, object, and contact-force trajectories and changing one decision at a time.',
+    dirZh: '系统改变移动与操作相互约束的松紧程度（如抽屉所需开度与可用地面空间），同步记录底盘、手臂、物体轨迹与接触力，并每次只改变一项决策。',
     papers: ['sec5zhu2026locoman', 'yenamandra2023homerobot']
   }
 ];
@@ -1241,14 +1274,14 @@ function updateSimCopy() {
   const isZh = CURRENT_LANG === 'zh';
   const map = {
     poor: isZh
-      ? '固定于未规划站位时，把手在约 20° 处摆出臂展。'
-      : 'An unplanned fixed stance loses the handle around 20°.',
+      ? '站位不当时，拉门中途把手便会超出可达范围。'
+      : 'A poor stance leaves the handle out of reach partway through the pull.',
     planned: isZh
-      ? '接触前调整站位可在基座不动下安全拉开至 42°。'
-      : 'A planned pre-contact stance reaches 42° from a fixed base.',
+      ? '选好站位后，基座不动也能把门拉开一段。'
+      : 'A well-chosen stance permits a limited opening from a fixed base.',
     wider: isZh
-      ? '拉门中持续后撤并转向，将可达包络延展至 84°。'
-      : 'Stepping back and rotating during the pull carries reach to 84°.',
+      ? '在拉门过程中调整身体位置，可以把门拉得更开。'
+      : 'Repositioning the body during the pull enables a wider opening.',
   };
   el.textContent = map[state.simMode] || map.poor;
 }
@@ -1722,7 +1755,9 @@ function initBoundaryFigure() {
     });
   });
 
-  if (prefersReducedMotion()) {
+  // The animated diagram now lives in assets/ifig/fig4expand; keep only the case cards here.
+  const delegated = fig.dataset.ifig === 'fig4expand';
+  if (delegated || prefersReducedMotion()) {
     boundaryAnim.cycleElapsed = 3000;
     boundaryAnim.userPaused = true;
     boundaryAnim.playing = false;
@@ -1738,7 +1773,7 @@ function initBoundaryFigure() {
 
   const observer = new IntersectionObserver(([entry]) => {
     boundaryAnim.inView = entry.isIntersecting;
-    if (state.activeStack !== 'all') return;
+    if (state.activeStack !== 'all' || delegated) return;
     if (entry.isIntersecting) {
       if (!boundaryAnim.userPaused && !prefersReducedMotion()) {
         startBoundaryOverview(false);
@@ -1809,7 +1844,7 @@ function renderStacks() {
     state.activeStack === 'all' ? s.progress : undefined
   );
 
-  document.getElementById('toolRefs').innerHTML = renderInlineRefs(['pieri2026plami', 'song2026mobilerua']);
+  document.getElementById('toolRefs').innerHTML = renderInlineRefs(['zhang2026astra', 'song2026mobilerua', 'chu2026openrua', 'pieri2026plami']);
   document.getElementById('policyRefs').innerHTML = renderInlineRefs(['xue2026ora', 'pi2026pi1']);
 }
 
@@ -1839,12 +1874,12 @@ const DATA_NOTES = {
     '表 A.3 · 相机代号：E 第一人称、X 外部、W 腕部、H 头部、S 场景、C 胸前、P 全景；* 表示仅部分记录提供，片段单位沿用原数据集报告口径。'
   ],
   'Sensorized Demonstrations': [
-    'A.2 · S / B = single hand / both hands. Sensors exclude scene cameras and contact channels. Contact denotes recorded tactile, pressure or force signals.',
-    '表 A.2 · 传感器栏不含场景相机与接触通道；接触栏列出实际记录的触觉、压力、力或六维力/力矩信号。'
+    'A.2 · S / B = one hand or tool / both. Sensors exclude scene cameras and contact channels. Contact lists measured tactile, pressure, or force/torque signals; contact inferred from markers is excluded.',
+    '表 A.2 · 传感器栏不含场景相机与接触通道；接触栏仅列出实测的触觉、压力或力/力矩信号，不含由标记点推断的接触。'
   ],
   'Robot Teleoperation': [
-    'A.1 · S / B = single arm / both arms. EEF = end effector. Motion includes logged robot states or actions. For mixed collections (ᵐ), the fields describe the robot component.',
-    '表 A.1 · 相机代号：H 头部、W 腕部、E 第一人称、X 外部、F 前视、R 后视、S 场景；运动记录含状态或动作日志，混合采集（ᵐ）仅描述机器人部分。'
+    'A.1 · S / B = single / dual arm. EEF = end effector. Motion fields may store commands, measurements, or derived targets. ᵐ = includes stationary tasks, other platforms, or policy rollouts.',
+    '表 A.1 · 相机代号：H 头部、W 腕部、E 第一人称、X 外部、F 前视、R 后视、S 场景；运动字段可能存储控制指令、实测量或推导目标；ᵐ 表示包含静止任务、其他平台或策略执行数据。'
   ],
   'Simulation Data': [
     'A.4 · ᶠ counts task families. PC = point cloud. RL = reinforcement learning. MPC = model predictive control.',
@@ -2997,7 +3032,7 @@ async function init() {
     const [pRes, tRes, tlRes] = await Promise.all([
       fetch('data/papers.json?v=20261219-3'),
       fetch('data/tables.json?v=20261219'),
-      fetch('data/timeline-nodes.json?v=20261219-3')
+      fetch('data/timeline-nodes.json?v=20261220-r3')
     ]);
     const pData = await pRes.json();
     TABLES = await tRes.json();
@@ -3041,6 +3076,7 @@ async function init() {
         stateKey: 'industryPacFilter',
         isIndustry: true,
       });
+      mountLazyEnhancer('industry-timeline', 'fig14grow', () => ({ stage: document.querySelector('#industry-timeline .timeline-stage'), toolbar: document.getElementById('industryTimelineToolbar') }));
     }
 
     renderStacks();

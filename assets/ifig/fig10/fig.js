@@ -5,7 +5,7 @@ import { KIN, WORLD, createCoordinator, forwardKinematics } from '../../js/hero/
 
 const copy = {
   en: {
-    group: 'Reference Frames', task: 'Task characteristics', advantage: 'Frame advantages',
+    group: 'Reference frame', task: 'Task characteristics', advantage: 'Frame advantages',
     play: 'Play', pause: 'Pause', goal: 'Goal', hinge: 'Hinge',
     rows: [
       ['World', 'Global motion', 'Global spatial consistency'],
@@ -21,7 +21,7 @@ const copy = {
     rows: [
       ['世界系', '全局运动', '全局空间一致性'],
       ['底盘系', '底盘与机械臂耦合', '底盘与机械臂解耦'],
-      ['夹爪系', '末端执行器接触', '末端执行器动作对齐'],
+      ['TCP 系', '末端执行器接触', '末端执行器动作对齐'],
       ['物体系', '物体运动约束', '以物体为中心的动作'],
       ['相机系', '视觉引导下的伸手动作', '第一视角动作对齐'],
     ],
@@ -564,6 +564,8 @@ export function mount(container, {lang = 'en'} = {}) {
   const headings = root.querySelectorAll('.ifig-readout span');
   const text = root.querySelectorAll('strong');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let forceReduced = false;
+  const prefersReduced = () => reduced.matches || forceReduced;
   const drive = approach();
   const layer = view.querySelector('.frames-annotations');
   const draw = annotations(layer,drive);
@@ -581,7 +583,7 @@ export function mount(container, {lang = 'en'} = {}) {
   function playback() {
     const action = paused ? 'play' : 'pause';
     const label = copy[langKey][action];
-    play.hidden = reduced.matches || !!fallback;
+    play.hidden = prefersReduced() || !!fallback;
     play.title = label;
     play.setAttribute('aria-label',label);
     path(play.querySelector('path'),icons[action]);
@@ -603,7 +605,7 @@ export function mount(container, {lang = 'en'} = {}) {
   function select(i) {
     start = q;
     initialView = position;
-    transition = reduced.matches || paused ? 0 : tween;
+    transition = prefersReduced() || paused ? 0 : tween;
     selected = i;
     elapsed = paused ? reducedPoses[i]*halfCycle : 0;
     last = null;
@@ -635,27 +637,27 @@ export function mount(container, {lang = 'en'} = {}) {
       scene = makeView(canvas,key=>tokens.getPropertyValue(key).trim());
       if (!scene) {
         fallback = document.createElement('img');
-        fallback.src = new URL('../../figs/reference-frames.webp',import.meta.url);
+        fallback.src = new URL('../../figs/reference-frames-latest.webp',import.meta.url);
         fallback.className = 'frames-static';
         canvas.replaceWith(fallback);
         layer.remove();
-        view.style.aspectRatio = '2600/2339';
+        view.style.aspectRatio = '2600/2007';
         update();
         return;
       }
     }
-    if (!reduced.matches && !paused && last!==null) elapsed += Math.min(.066,(now-last)/1000);
+    if (!prefersReduced() && !paused && last!==null) elapsed += Math.min(.066,(now-last)/1000);
     last = now;
-    const phase = reduced.matches ? reducedPoses[selected] : loopPhase(elapsed-transition);
-    const t = !transition || reduced.matches ? 1 : smooth(elapsed/transition);
+    const phase = prefersReduced() ? reducedPoses[selected] : loopPhase(elapsed-transition);
+    const t = !transition || prefersReduced() ? 1 : smooth(elapsed/transition);
     q = blend(start,motion(drive,selected,phase),t);
     const targetView = viewpoint(selected,q);
     position = t===1 ? targetView : targetView.map((v,i)=>lerp(initialView[i],v,t));
     // A hidden tab panel reports a 0×0 box; projecting into it yields NaN geometry.
     if (width < 2 || height < 2) return;
-    const frame = scene.render(q,reduced.matches ? .25 : elapsed+.3,position,width,height);
+    const frame = scene.render(q,prefersReduced() ? .25 : elapsed+.3,position,width,height);
     draw(frame,selected,langKey,width,height,phase,t);
-    if (!paused && !reduced.matches) queue();
+    if (!paused && !prefersReduced()) queue();
   }
   play.onclick = () => {
     paused = !paused;
@@ -679,6 +681,7 @@ export function mount(container, {lang = 'en'} = {}) {
   setLang(lang);
   return {
     setLang,
+    setReducedMotion(value) { forceReduced = !!value; preference(); },
     destroy() {
       disposed = true;
       stop();

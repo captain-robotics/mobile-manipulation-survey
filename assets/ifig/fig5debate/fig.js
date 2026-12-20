@@ -1,5 +1,7 @@
 // Figure 5 — Tool-Using Generalists vs. Action-Native Specialists
 // Paper text, emphasis and speaker order all come from debate-script.json.
+import { createBalance } from './balance.js';
+
 const SIDES = ['generalist', 'specialist'];
 const POSES = ['listening', 'thinking', 'nod', 'talking-a', 'talking-b', 'emphatic'];
 const CADENCE_MS = [130, 195, 145, 250, 125, 180, 240];
@@ -25,7 +27,7 @@ const COPY = {
   en: {
     question: 'Open question', opening: 'Opening', closing: 'Closing · Remains open',
     turn: 'Turn', transcript: 'Transcript', play: 'Play', pause: 'Pause', replay: 'Replay',
-    previous: 'Previous turn', next: 'Next turn', rail: 'Debate turns', vs: 'vs.',
+    previous: 'Previous turn', next: 'Next turn', rail: 'Debate turns', vs: 'VS',
     generalist: ['The Generalist', 'Tool-Using LLM', 'Call tools or write code', 'via tools / code'],
     specialist: ['The Robotics Specialist', 'Action-Native Policy', 'Reason and predict actions', 'native actions'],
     short: { generalist: 'Generalist', specialist: 'Specialist' },
@@ -34,7 +36,7 @@ const COPY = {
   zh: {
     question: '开放议题 · 译文', opening: '开场', closing: '结语 · 仍是开放问题',
     turn: '第', transcript: '完整实录', play: '播放', pause: '暂停', replay: '重播',
-    previous: '上一轮', next: '下一轮', rail: '辩论轮次', vs: '对',
+    previous: '上一轮', next: '下一轮', rail: '辩论轮次', vs: 'VS',
     generalist: ['通才', '使用工具的 LLM', '调用工具或编写代码', '通过工具 / 代码'],
     specialist: ['机器人专才', '动作原生策略', '推理并预测动作', '原生动作'],
     short: { generalist: '通才', specialist: '机器人专才' },
@@ -66,7 +68,8 @@ function icon(key, weight = 1.9) {
 }
 
 function podium(side) {
-  return `<div class="db-slot" data-side="${side}" aria-hidden="true">
+  return `<div class="db-rack" data-side="${side}" aria-hidden="true"></div>
+    <div class="db-slot" data-side="${side}" aria-hidden="true">
       <div class="db-actor" data-side="${side}"><div class="db-portrait"></div></div>
     </div>
     <div class="db-podium" data-side="${side}">
@@ -123,7 +126,7 @@ export function mount(container, opts = {}) {
   let timer, leaveTimer, lastTick = 0, elapsed = 0;
   // 0 = moderator, 1..first-1 = opening lines, first..end-1 = turns, end = closing.
   let lines, first, end, step = 0;
-  let stage, speech, cards, list, pips, bar, transport;
+  let stage, speech, cards, list, pips, bar, transport, balance, frame;
   const actors = {};
   const find = selector => root.querySelector(selector);
   const job = key => find(`[data-job="${key}"]`);
@@ -160,7 +163,7 @@ export function mount(container, opts = {}) {
       <div class="db-stage">
         ${podium('generalist')}
         <div class="db-speech" aria-live="polite" aria-atomic="true"></div>
-        <div class="db-vs" aria-hidden="true"><span></span></div>
+        <div class="db-scale" aria-hidden="true"></div>
         ${podium('specialist')}
       </div>
       <div class="db-foot ifig-bar">
@@ -170,6 +173,7 @@ export function mount(container, opts = {}) {
       </div>
       <ol class="db-transcript" hidden></ol>`;
     stage = find('.db-stage');
+    balance = createBalance(stage, lines, first, end);
     speech = find('.db-speech');
     list = find('.db-transcript');
     bar = find('.db-rail');
@@ -276,7 +280,7 @@ export function mount(container, opts = {}) {
     root.setAttribute('aria-label', data.question[lang]);
     find('.db-question .db-kicker').textContent = c.question;
     find('.db-prompt').textContent = data.question[lang];
-    find('.db-vs span').textContent = c.vs;
+    balance.setLang(lang, c);
     for (const key of ['previous', 'next', 'replay', 'transcript']) {
       const btn = job(key);
       btn.setAttribute('aria-label', c[key]);
@@ -319,6 +323,9 @@ export function mount(container, opts = {}) {
     bubble.dataset.side = line.speaker;
     const heading = element('div', 'db-kicker', label(i));
     if (i < end) {
+      const ribbon = element('div', 'db-ribbon', lang === 'zh' ? line.leadZh : line.lead);
+      ribbon.setAttribute('aria-hidden', 'true');
+      bubble.append(ribbon);
       const cadence = element('span', 'db-cadence');
       cadence.setAttribute('aria-hidden', 'true');
       cadence.append(...Array.from({length: 3}, () => element('i', '')));
@@ -339,6 +346,7 @@ export function mount(container, opts = {}) {
     root.classList.toggle('db-ending', step === end);
     root.classList.toggle('db-animated', playing);
     stage.dataset.active = active;
+    balance.show(step, active, playing && !reduced, elapsed, millis());
     cards.forEach((bubble, i) => {
       if (!bubble) return;
       const shown = i === step || (!compact && opening && i < step);
@@ -424,11 +432,17 @@ export function mount(container, opts = {}) {
   }
   function sync() {
     clearTimeout(timer);
+    cancelAnimationFrame(frame);
     if (!visible || document.hidden || !playing) {
       clearTimeout(leaveTimer);
       hovering = false;
     }
     const running = playing && visible && !document.hidden && !hovering && !reduced;
+    // Preserve the fraction of a mouth beat already spent in a weight drop
+    // when leaving the viewport, hovering the text or pressing Pause.
+    if (!running && root.classList.contains('db-running') && root.classList.contains('db-animated')) {
+      elapsed = Math.min(millis(), elapsed + Math.max(0, performance.now() - lastTick));
+    }
     root.classList.toggle('db-running', running);
     root.classList.toggle('db-reading', hovering || !playing);
     transport.hidden = reduced;
@@ -442,7 +456,14 @@ export function mount(container, opts = {}) {
     if (running) {
       lastTick = performance.now();
       schedule();
+      if (step && step < end) frame = requestAnimationFrame(moveBeam);
     }
+  }
+  // Use the dialogue clock for the brief weight drop and beam response.
+  // At closing there is no frame loop and the pivot stays exactly level.
+  function moveBeam(now) {
+    balance.draw(elapsed + Math.max(0, now - lastTick));
+    frame = requestAnimationFrame(moveBeam);
   }
   function unhold() {
     hovering = false;
@@ -508,6 +529,7 @@ export function mount(container, opts = {}) {
     play, pause, replay,
     destroy() {
       signal.abort();
+      cancelAnimationFrame(frame);
       clearTimeout(timer);
       clearTimeout(leaveTimer);
       observer?.disconnect();

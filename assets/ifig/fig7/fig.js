@@ -85,7 +85,7 @@ const STRINGS = {
     overviewText: 'Hover or tap any hardware row or body sensor to trace its measurement stream.',
   },
   zh: {
-    ariaRoot: '传感器示范硬件与测量信号交互图：围绕“端托盘转身”任务展示可穿戴相机、手持夹爪、手部接口与全身感知四条信号流。',
+    ariaRoot: '传感器示教硬件与测量信号交互图：围绕“端托盘转身”任务展示可穿戴相机、手持夹爪、手部接口与全身感知四条信号流。',
     all: '全部通道',
     overviewLead: '端托盘转身',
     overviewText: '悬停或点击任意硬件行或身体传感器位点，查看对应的测量信号流。',

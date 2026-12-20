@@ -1,0 +1,419 @@
+{
+ "source": "/tmp/ol-latest2/Sections/appendix.tex tab:benchmark-results (Overleaf 2026-12-20 night)",
+ "note": "Leaderboard results reflect the standings on 17 December 2026.",
+ "bands": [
+  {
+   "id": "a",
+   "capability": "Long-Horizon Planning",
+   "benchmark": "BEHAVIOR-1K 2026",
+   "protocol": "100 tasks, 20 hidden instances per task",
+   "metric": "Full-task SR",
+   "rows": [
+    {
+     "rank": 1,
+     "method": "The North Star",
+     "family": "Hybrid system",
+     "group": "Agent-based",
+     "sr": 48.2,
+     "srText": "48.2",
+     "scoreUrl": "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard",
+     "controlInterface": "Robot action vectors or action chunks"
+    },
+    {
+     "rank": 2,
+     "method": "IF1001",
+     "family": "WAM",
+     "group": "Non-agent-based",
+     "sr": 41.2,
+     "srText": "41.2",
+     "scoreUrl": "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard",
+     "controlInterface": "Robot action vectors or action chunks"
+    },
+    {
+     "rank": 3,
+     "method": "Cyber",
+     "family": "WAM",
+     "group": "Non-agent-based",
+     "sr": 39.6,
+     "srText": "39.6",
+     "scoreUrl": "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard",
+     "controlInterface": "Robot action vectors or action chunks"
+    },
+    {
+     "rank": 4,
+     "method": "Anyverse",
+     "family": "Hybrid system",
+     "group": "Agent-based",
+     "sr": 32.0,
+     "srText": "32.0",
+     "scoreUrl": "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard",
+     "controlInterface": "Robot action vectors or action chunks"
+    },
+    {
+     "rank": 5,
+     "method": "Autolab",
+     "family": "WAM",
+     "group": "Non-agent-based",
+     "sr": 30.9,
+     "srText": "30.9",
+     "scoreUrl": "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard",
+     "controlInterface": "Robot action vectors or action chunks"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "capability": "Active Perception",
+   "benchmark": "RMMBench",
+   "protocol": "30 composite scenarios × 3 episodes, no BEV map",
+   "metric": "Task SR (proxy)",
+   "rows": [
+    {
+     "rank": 1,
+     "method": "GPT-6-Astra",
+     "family": "Agent",
+     "group": "Agent-based",
+     "sr": 40.0,
+     "srText": "40.00",
+     "scoreUrl": "https://arxiv.org/html/2610.05414v2#S4.T4",
+     "controlInterface": "Discrete skills"
+    },
+    {
+     "rank": 2,
+     "method": "Gemini-3-Flash",
+     "family": "Agent",
+     "group": "Agent-based",
+     "sr": 21.11,
+     "srText": "21.11",
+     "scoreUrl": "https://arxiv.org/html/2610.05414v2#S4.T4",
+     "controlInterface": "Discrete skills"
+    },
+    {
+     "rank": 3,
+     "method": "Gemini-3-Pro",
+     "family": "Agent",
+     "group": "Agent-based",
+     "sr": 17.78,
+     "srText": "17.78",
+     "scoreUrl": "https://arxiv.org/html/2610.05414v2#S4.T4",
+     "controlInterface": "Discrete skills"
+    },
+    {
+     "rank": 4,
+     "method": "Doubao-SEED-2.0-Pro",
+     "family": "Agent",
+     "group": "Agent-based",
+     "sr": 11.11,
+     "srText": "11.11",
+     "scoreUrl": "https://arxiv.org/html/2610.05414v2#S4.T4",
+     "controlInterface": "Discrete skills"
+    },
+    {
+     "rank": 5,
+     "method": "Gemini-2.5-Pro",
+     "family": "Agent",
+     "group": "Agent-based",
+     "sr": 10.0,
+     "srText": "10.00",
+     "scoreUrl": "https://arxiv.org/html/2610.05414v2#S4.T4",
+     "controlInterface": "Discrete skills"
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "capability": "Memory",
+   "benchmark": "RoboCasa-Mem",
+   "protocol": "9 tasks × 50 held-out seeds",
+   "metric": "Mean task SR",
+   "rows": [
+    {
+     "rank": 1,
+     "method": "HMAP",
+     "family": "Hybrid system",
+     "group": "Agent-based",
+     "sr": 24.2,
+     "srText": "24.2",
+     "scoreUrl": "https://sihhangchen.github.io/RoboCasa-Mem/#results",
+     "controlInterface": "13-D actions at 20 Hz"
+    },
+    {
+     "rank": 2,
+     "method": "π0.5",
+     "family": "VLA",
+     "group": "Non-agent-based",
+     "sr": 16.2,
+     "srText": "16.2",
+     "scoreUrl": "https://sihhangchen.github.io/RoboCasa-Mem/#results",
+     "controlInterface": "13-D actions at 20 Hz"
+    },
+    {
+     "rank": 3,
+     "method": "DP",
+     "family": "Other learned policy",
+     "group": "Non-agent-based",
+     "sr": 2.0,
+     "srText": "2",
+     "scoreUrl": "https://arxiv.org/html/2611.06475v1#S5.T3",
+     "controlInterface": "13-D actions at 20 Hz"
+    },
+    {
+     "rank": 3,
+     "method": "MemER-style",
+     "family": "Hybrid system",
+     "group": "Agent-based",
+     "sr": 2.0,
+     "srText": "2",
+     "scoreUrl": "https://arxiv.org/html/2611.06475v1#S5.T3",
+     "controlInterface": "13-D actions at 20 Hz"
+    },
+    {
+     "rank": 5,
+     "method": "ACT",
+     "family": "Other learned policy",
+     "group": "Non-agent-based",
+     "sr": 0.0,
+     "srText": "0",
+     "scoreUrl": "https://arxiv.org/html/2611.06475v1#S5.T3",
+     "controlInterface": "13-D actions at 20 Hz"
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "capability": "Fine Manipulation",
+   "benchmark": "HumanoidDojo-Dex",
+   "protocol": "S01–S04, 20 episodes per task, no tactile feedback",
+   "metric": "Mean task SR",
+   "rows": [
+    {
+     "rank": 1,
+     "method": "XR-1",
+     "family": "VLA",
+     "group": "Non-agent-based",
+     "sr": 31.3,
+     "srText": "31.3",
+     "scoreUrl": "https://humanoiddojo.github.io/leaderboard/#dex",
+     "controlInterface": "SONIC and Wuji hand actions"
+    },
+    {
+     "rank": 2,
+     "method": "π0.5",
+     "family": "VLA",
+     "group": "Non-agent-based",
+     "sr": 27.5,
+     "srText": "27.5",
+     "scoreUrl": "https://humanoiddojo.github.io/leaderboard/#dex",
+     "controlInterface": "SONIC and Wuji hand actions"
+    },
+    {
+     "rank": 3,
+     "method": "Fast-WAM",
+     "family": "WAM",
+     "group": "Non-agent-based",
+     "sr": 22.5,
+     "srText": "22.5",
+     "scoreUrl": "https://humanoiddojo.github.io/leaderboard/#dex",
+     "controlInterface": "SONIC and Wuji hand actions"
+    },
+    {
+     "rank": 4,
+     "method": "Ψ0",
+     "family": "VLA",
+     "group": "Non-agent-based",
+     "sr": 16.3,
+     "srText": "16.3",
+     "scoreUrl": "https://humanoiddojo.github.io/leaderboard/#dex",
+     "controlInterface": "SONIC and Wuji hand actions"
+    },
+    {
+     "rank": 5,
+     "method": "Xiaomi-Robotics-1",
+     "family": "VLA",
+     "group": "Non-agent-based",
+     "sr": 10.0,
+     "srText": "10.0",
+     "scoreUrl": "https://humanoiddojo.github.io/leaderboard/#dex",
+     "controlInterface": "SONIC and Wuji hand actions"
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "capability": "Whole-Body Coordination",
+   "benchmark": "LocoMan",
+   "protocol": "Tasks 71–85, 20 configurations per task",
+   "metric": "Mean task SR",
+   "rows": [
+    {
+     "rank": 1,
+     "method": "WB-WAM",
+     "family": "WAM",
+     "group": "Non-agent-based",
+     "sr": 55.67,
+     "srText": "55.67",
+     "scoreUrl": "https://zhutengjie.github.io/LocoMan_page/#benchmark",
+     "controlInterface": "SONIC tokens and hand-closure commands"
+    },
+    {
+     "rank": 2,
+     "method": "π0.5",
+     "family": "VLA",
+     "group": "Non-agent-based",
+     "sr": 40.0,
+     "srText": "40.00",
+     "scoreUrl": "https://zhutengjie.github.io/LocoMan_page/#benchmark",
+     "controlInterface": "SONIC tokens and hand-closure commands"
+    },
+    {
+     "rank": 3,
+     "method": "MotionWAM",
+     "family": "WAM",
+     "group": "Non-agent-based",
+     "sr": 34.67,
+     "srText": "34.67",
+     "scoreUrl": "https://zhutengjie.github.io/LocoMan_page/#benchmark",
+     "controlInterface": "SONIC tokens and hand-closure commands"
+    },
+    {
+     "rank": 4,
+     "method": "GR00T N1.7",
+     "family": "VLA",
+     "group": "Non-agent-based",
+     "sr": 31.0,
+     "srText": "31.00",
+     "scoreUrl": "https://zhutengjie.github.io/LocoMan_page/#benchmark",
+     "controlInterface": "SONIC tokens and hand-closure commands"
+    },
+    {
+     "rank": 5,
+     "method": "OpenWAM",
+     "family": "WAM",
+     "group": "Non-agent-based",
+     "sr": 24.67,
+     "srText": "24.67",
+     "scoreUrl": "https://zhutengjie.github.io/LocoMan_page/#benchmark",
+     "controlInterface": "SONIC tokens and hand-closure commands"
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "capability": "Human–Robot Interaction",
+   "benchmark": "Habitat 3.0 Social Rearrangement",
+   "protocol": "10 simulated partners, 3 training seeds",
+   "metric": "Team SR",
+   "rows": [
+    {
+     "rank": 1,
+     "method": "Plan-Pop3",
+     "family": "Other learned policy",
+     "group": "Non-agent-based",
+     "sr": 71.79,
+     "srText": "71.79",
+     "scoreUrl": "https://arxiv.org/pdf/2310.13724#page=22",
+     "controlInterface": "Oracle skills"
+    },
+    {
+     "rank": 2,
+     "method": "Plan-Pop4",
+     "family": "Other learned policy",
+     "group": "Non-agent-based",
+     "sr": 71.32,
+     "srText": "71.32",
+     "scoreUrl": "https://arxiv.org/pdf/2310.13724#page=22",
+     "controlInterface": "Oracle skills"
+    },
+    {
+     "rank": 3,
+     "method": "Plan-Pop2",
+     "family": "Other learned policy",
+     "group": "Non-agent-based",
+     "sr": 70.23,
+     "srText": "70.23",
+     "scoreUrl": "https://arxiv.org/pdf/2310.13724#page=22",
+     "controlInterface": "Oracle skills"
+    },
+    {
+     "rank": 4,
+     "method": "Learn-Single",
+     "family": "Other learned policy",
+     "group": "Non-agent-based",
+     "sr": 50.94,
+     "srText": "50.94",
+     "scoreUrl": "https://arxiv.org/pdf/2310.13724#page=22",
+     "controlInterface": "Oracle skills"
+    },
+    {
+     "rank": 5,
+     "method": "Plan-Pop1",
+     "family": "Other learned policy",
+     "group": "Non-agent-based",
+     "sr": 50.44,
+     "srText": "50.44",
+     "scoreUrl": "https://arxiv.org/pdf/2310.13724#page=22",
+     "controlInterface": "Oracle skills"
+    }
+   ]
+  },
+  {
+   "id": "g",
+   "capability": "Instruction Generalization",
+   "benchmark": "EBench Instruction",
+   "protocol": "26 tasks (19 mobile, 7 tabletop) × 5 episodes",
+   "metric": "Instruction SR",
+   "rows": [
+    {
+     "rank": 1,
+     "method": "OpenWAM-α",
+     "family": "WAM",
+     "group": "Non-agent-based",
+     "sr": 60.0,
+     "srText": "60.0",
+     "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
+     "controlInterface": "Policy actions"
+    },
+    {
+     "rank": 2,
+     "method": "InternW0-Δ",
+     "family": "WAM",
+     "group": "Non-agent-based",
+     "sr": 52.3,
+     "srText": "52.3",
+     "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
+     "controlInterface": "Policy actions"
+    },
+    {
+     "rank": 3,
+     "method": "Qwen-RobotManip",
+     "family": "VLA",
+     "group": "Non-agent-based",
+     "sr": 51.5,
+     "srText": "51.5",
+     "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
+     "controlInterface": "Policy actions"
+    },
+    {
+     "rank": 4,
+     "method": "π0.5",
+     "family": "VLA",
+     "group": "Non-agent-based",
+     "sr": 46.2,
+     "srText": "46.2",
+     "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
+     "controlInterface": "Policy actions"
+    },
+    {
+     "rank": 5,
+     "method": "GPT-6-Astra (direct)",
+     "family": "Agent",
+     "group": "Agent-based",
+     "sr": 44.6,
+     "srText": "44.6",
+     "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
+     "controlInterface": "Policy actions"
+    }
+   ]
+  }
+ ]
+}

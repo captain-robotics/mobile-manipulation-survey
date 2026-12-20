@@ -645,7 +645,7 @@ export function mount(container, opts = {}) {
     canvas.setAttribute('aria-label',t('Dataset universe. Use arrow keys to explore, Enter for details.','数据集全景。按方向键浏览，回车键查看详情。'));
     for (const [i, b] of root.querySelectorAll('[data-dir]').entries()) b.setAttribute('aria-label',
       i ? t('Next dataset','下一个数据集') : t('Previous dataset','上一个数据集'));
-    trayHead.innerHTML = `${noHours()} <span>· ${rest.length}</span>`;
+    trayHead.innerHTML = t(`<b class="dur-th-main">The other ${rest.length} entries <span>report no duration</span></b><small>Not in the sunburst · listed by source</small>`,`<b class="dur-th-main">其余 ${rest.length} 条<span>未报告时长</span></b><small>未纳入旭日图 · 按来源列出</small>`);
     key.replaceChildren();
     counts.replaceChildren();
     for (const [s, [yes,no]] of model.counts.entries()) {

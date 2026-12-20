@@ -38,7 +38,7 @@ const STAGES = [
     scopeEn: 'By source',
     scopeZh: '按来源处理',
     detailEn: 'Teleoperation & Simulation: forward kinematics & transforms. Sensorized demos: motion sensing & registration. Human videos: camera, body, hand & object poses.',
-    detailZh: '遥操作与仿真：正运动学与坐标变换；传感器示范：运动感知与配准；人类视频：相机、人体、手部与物体位姿估计。',
+    detailZh: '遥操作与仿真：正运动学与坐标变换；传感器示教：运动感知与配准；人类视频：相机、人体、手部与物体位姿估计。',
     box: { x: 134, y: 1218, w: 3412, h: 464 },
   },
   {

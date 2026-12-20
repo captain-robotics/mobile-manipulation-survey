@@ -14,7 +14,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/mona-sans-latin-standard-normal.woff2" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/geist-mono-latin-wght-normal.woff2" />
 
-  <link rel="stylesheet" href="styles.css?v=20261220-pi2" />
+  <link rel="stylesheet" href="styles.css?v=20261220-r3" />
   <script type="importmap">
   {
     "imports": {
@@ -153,7 +153,7 @@
             </div>
 
             <div class="pick-rail-right">
-              <span class="pick-rail-counts" id="railCounts">Queue 0/3 · Stowed 0</span>
+              <span class="pick-rail-counts" id="railCounts">Queue 0/3</span>
               <button type="button" class="pick-rail-btn" id="btnDropRandom" data-i18n="heroDropObj">Drop object</button>
             </div>
           </div>
@@ -179,7 +179,7 @@
             <li><a href="#representations" data-section="5" data-i18n="s3Title">Observation and Action Representations</a></li>
             <li><a href="#evaluation" data-section="6" data-i18n="s4Title">Benchmarks and Evaluation</a></li>
             <li><a href="#industry" data-section="7" data-i18n="applicationsSectionTitle">Application Progress and Emerging Requirements</a></li>
-            <li><a href="#frontiers" data-section="8" data-i18n="s5Title">Open Challenges and Future Directions</a></li>
+            <li><a href="#frontiers" data-section="8" data-i18n="s5Title">Open Challenges and the Road Ahead</a></li>
             <li><a href="#conclusion" data-section="9" data-i18n="conclusionTitle">Conclusion</a></li>
             <li class="toc-divider"><a href="#cite" data-i18n="citeTitle">Citation</a></li>
             <li><a href="#datasets" data-i18n="datasetsTitle">Appendix A · Supplementary Dataset Catalog</a></li>
@@ -193,17 +193,16 @@
 
         <section class="article-section" id="abstract">
           <h2 data-i18n="btnAbstract">Abstract</h2>
-          <p class="prose" data-i18n="abstractP1">In mobile manipulation, the body’s position and motion shape what the hand can do, while the task of the hand, in turn, shapes where and how the body moves. To open a door, a robot may select a stance that keeps the handle within reach throughout the swing or reposition its body as it pulls, adapting its motion to changing contact forces. Prior surveys have examined mobile manipulation through the lenses of robotic embodiments, planning formulations, and knowledge representations, while broader surveys of robotic manipulation have emphasized learning paradigms and model architectures. Comparatively little attention has been devoted to how different systems address the same coordination requirements and how their architectural choices shape the learning and execution of coordinated behaviors. Meanwhile, robot-use agents increasingly generate actions directly, learned policies acquire reasoning capabilities, and whole-body controllers assume greater responsibility for motion generation. As the boundaries between reasoning, action generation, and control become increasingly blurred, a fundamental question arises: how should coordination responsibilities be distributed across a robotic system?</p>
-          <p class="prose" data-i18n="abstractP2">Motivated by this question, we revisit mobile manipulation from a coordination perspective across wheeled, legged, and hybrid robots. We introduce a functional taxonomy spanning task planning, action generation, and feedback control, and examine competing perspectives on how these functions are distributed and integrated across emerging architectures. We further investigate how data acquisition and processing, together with observation and action representations, capture the spatial and temporal dependencies between mobility and manipulation. By examining existing benchmarks alongside real-world applications, we identify gaps between demonstrated capabilities and the demands of sustained physical interaction. Open challenges include long-horizon autonomy, dynamic whole-body coordination, safe interaction under uncertainty, cross-embodiment transfer, data scaling and continual learning, and coordination-aware evaluation. Ultimately, this survey aims to advance our understanding of when whole-body coordination is essential, how it should be achieved, and what benefits it brings to real-world robotic systems.</p>
+          <p class="prose" data-i18n-html="abstractP1">We focus on whole-body coordination, a central problem in mobile manipulation. Previous surveys have examined different aspects of this problem, often in isolation. The position and motion of a robot’s body shape what its hands can do. What the hands need to do, in turn, often determines where and how the body should move. Even when navigation and manipulation are performed in sequence, the two can be tightly coupled. A robot may have to plan its approach with the entire subsequent manipulation in mind. We examine how wheeled, legged, and hybrid robots address this problem, with particular interest in <em>how coordination responsibilities should be distributed across a robotic system</em>. Robot-use agents can now generate motion commands directly, while learned policies increasingly participate in task planning. We therefore distinguish <strong>Planning, Acting, and Controlling (PAC)</strong> as functions that different system components can perform. We also study how robots learn to coordinate their movements from demonstrations. What a policy needs to learn depends, in part, on what its controller can already do. For instance, a policy may need to predict both base and arm motions, or simply provide a hand trajectory for a whole-body controller to follow. In reviewing existing benchmarks and real-world applications, we find that the benefits of coordination are often difficult to assess from task success alone. Two robots may perform the same motion equally well, yet only one may be able to recover from an unexpected disturbance. We discuss the open challenges in achieving reliable whole-body coordination and identifying when and how it improves the performance of mobile manipulators. <strong>We hope this survey will encourage researchers across different areas of robotics to recognize the coordination problems they share and explore new ways of solving them.</strong></p>
 
           <!-- Full-width Roadmap Exhibit (Fig. 1) right after Abstract -->
           <figure class="clean-figure exhibit-stage stage-wide" id="fig-overview" data-ifig="fig1">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/Intro.webp?v=20261219" aria-labelledby="fig-overview-caption">
-              <img src="assets/figs/Intro.webp?v=20261219" alt="Mobile manipulation from a coordination perspective: door opening illustrates when whole-body coordination is essential (left); the PAC taxonomy, shifting module boundaries, data, and representations explain how it is achieved (center); benchmarks, real-world applications, and open challenges examine what benefits it brings (right)." data-alt="fig1Cap" width="3600" height="2025" loading="lazy" decoding="async" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/intro-latest.webp?v=20261220n" aria-labelledby="fig-overview-caption">
+              <img src="assets/figs/intro-latest.webp?v=20261220n" alt="Mobile manipulation from a coordination perspective. Left — When Is It Essential? In door opening, a poor stance loses reach, a planned stance enables a short pull, and coordinated body repositioning enables a wider pull. Center — How Should It Be Achieved? Section 3 organizes coordination into Planning, Acting, and Controlling (PAC), highlighting evolving functional boundaries and contrasting generalist agent and robotics specialist perspectives. Sections 4 and 5 examine data sources, processing, and representations across embodiments. Right — What Benefits Does It Bring? Section 6 compares agent-based and non-agent-based performance across three jointly reported capabilities, omitting unpaired axes (see Fig. 13 for full results). The comparisons reflect setting-specific performance rather than isolated coordination gains. Sections 7 and 8 review application progress and six open challenges." data-alt="fig1Cap" width="3600" height="2074" loading="lazy" decoding="async" />
             </button>
             <figcaption id="fig-overview-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig1Lbl">Fig. 1.</strong> <span data-i18n="fig1Cap">Mobile manipulation from a coordination perspective: door opening illustrates when whole-body coordination is essential (left); the PAC taxonomy, shifting module boundaries, data, and representations explain how it is achieved (center); benchmarks, real-world applications, and open challenges examine what benefits it brings (right).</span></span>
-              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/Intro.webp?v=20261219" data-caption-id="fig-overview-caption" data-i18n="btnInspect">Inspect</button>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig1Lbl">Fig. 1.</strong> <span data-i18n="fig1Cap">Mobile manipulation from a coordination perspective. Left — When Is It Essential? In door opening, a poor stance loses reach, a planned stance enables a short pull, and coordinated body repositioning enables a wider pull. Center — How Should It Be Achieved? Section 3 organizes coordination into Planning, Acting, and Controlling (PAC), highlighting evolving functional boundaries and contrasting generalist agent and robotics specialist perspectives. Sections 4 and 5 examine data sources, processing, and representations across embodiments. Right — What Benefits Does It Bring? Section 6 compares agent-based and non-agent-based performance across three jointly reported capabilities, omitting unpaired axes (see Fig. 13 for full results). The comparisons reflect setting-specific performance rather than isolated coordination gains. Sections 7 and 8 review application progress and six open challenges.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/intro-latest.webp?v=20261220n" data-caption-id="fig-overview-caption" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
         </section>
@@ -212,7 +211,7 @@
         <section class="article-section" id="perspective">
           <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act1">Act I · When</span><span class="act-marker-count">01 / 06</span></div>
           <h2 data-i18n="s1Title">Introduction</h2>
-          <p class="prose" data-i18n="s1P1">As shown in Fig. 1 (left), door opening illustrates a progression from uncoordinated positioning to continuous whole-body coordination: (1) a poor stance loses reach partway through the pull; (2) a manipulation-aware planned stance enables a short opening from a fixed base; and (3) repositioning and rotating the body during the pull enables a wide opening.</p>
+          <p class="prose" data-i18n="s1P1">As illustrated in Fig. 1 (left), in door opening, (1) a poor stance leaves the handle out of reach partway through the pull; (2) a well-chosen stance permits a limited opening from a fixed base; and (3) repositioning the body during the pull enables a wider opening. Coordination thus takes different forms, from manipulation-aware positioning to continuous physical interaction.</p>
 
           <!-- Interactive Door-Opening Stance-Envelope Diagram (20° / 42° / 84°) -->
           <div class="exhibit-stage stage-wide demo-stage-panel" id="door-demo">
@@ -324,6 +323,7 @@
                   </g>
                 </svg>
               </div>
+              <div id="doorView3D" hidden></div>
 
               <div class="door-side-panel">
                 <div class="door-steps" role="group" aria-label="Coordination modes">
@@ -369,7 +369,7 @@
             </div>
           </div>
 
-          <p class="prose" style="margin-top:28px;" data-i18n="s1P2">Across wheeled manipulators, quadrupeds, bipedal humanoids, and wheel-legged hybrids, deciding how coordination responsibilities should be distributed across a robotic system unfolds into three questions:</p>
+          <p class="prose" style="margin-top:28px;" data-i18n="s1P2">Recent advances loosen the one-to-one mapping from planning, action generation, and real-time control to planner, policy, and controller, so the same coordination requirement can be met by different allocations of responsibility. We organize the survey around three complementary questions:</p>
 
           <!-- The survey's three guiding questions (design: Neon, "Monograph Triptych") -->
           <nav class="q-triptych stage-wide" aria-label="Three guiding questions of the survey">
@@ -384,7 +384,7 @@
                 <span class="q-triptych-id" data-i18n="qTag1" aria-hidden="true">Q1</span>
                 <span class="q-triptych-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
               </div>
-              <h4 class="q-triptych-head q-head" data-i18n="q1Head">Q1 · When is coordination essential?</h4>
+              <h4 class="q-triptych-head q-head" data-i18n="q1Head">Q1 · When is whole-body coordination essential?</h4>
               <div class="q-triptych-rule" aria-hidden="true"></div>
               <p class="q-triptych-body" data-i18n="q1Body">When does choosing a single stance before contact suffice, and when must the body and hand adjust together throughout interaction?</p>
               <span class="q-triptych-go"><span data-i18n="qGo1">Door demo · Fig. 1 left</span><span class="q-triptych-arrow" aria-hidden="true">↑</span></span>
@@ -396,9 +396,9 @@
                 <span class="q-triptych-id" data-i18n="qTag2" aria-hidden="true">Q2</span>
                 <span class="q-triptych-bars" aria-hidden="true"><i></i><i class="on"></i><i></i></span>
               </div>
-              <h4 class="q-triptych-head q-head" data-i18n="q2Head">Q2 · How should coordination be achieved?</h4>
+              <h4 class="q-triptych-head q-head" data-i18n="q2Head">Q2 · How should whole-body coordination be achieved?</h4>
               <div class="q-triptych-rule" aria-hidden="true"></div>
-              <p class="q-triptych-body" data-i18n="q2Body">How are decisions shared across planning, acting, and controlling, and how do data and representations capture their coupling?</p>
+              <p class="q-triptych-body" data-i18n="q2Body">How are coordination responsibilities shared across planning, acting, and controlling, and how do data and representations shape what must be learned?</p>
               <span class="q-triptych-go"><span data-i18n="qGo2">Sections 3–5</span><span class="q-triptych-arrow" aria-hidden="true">↓</span></span>
             </a>
           </li>
@@ -408,9 +408,9 @@
                 <span class="q-triptych-id" data-i18n="qTag3" aria-hidden="true">Q3</span>
                 <span class="q-triptych-bars" aria-hidden="true"><i></i><i></i><i class="on"></i></span>
               </div>
-              <h4 class="q-triptych-head q-head" data-i18n="q3Head">Q3 · What benefits does coordination bring?</h4>
+              <h4 class="q-triptych-head q-head" data-i18n="q3Head">Q3 · What benefits does whole-body coordination bring to real-world robotic systems?</h4>
               <div class="q-triptych-rule" aria-hidden="true"></div>
-              <p class="q-triptych-body" data-i18n="q3Body">Beyond task success, how does coordination improve execution efficiency, contact safety, disturbance recovery, and sustained operation?</p>
+              <p class="q-triptych-body" data-i18n="q3Body">If task success alone cannot isolate what coordination contributes, how can evaluation reveal benefits such as disturbance recovery and sustained operation?</p>
               <span class="q-triptych-go"><span data-i18n="qGo3">Sections 6–8</span><span class="q-triptych-arrow" aria-hidden="true">↓</span></span>
             </a>
           </li>
@@ -422,7 +422,7 @@
         <section class="article-section" id="background">
           <h2 data-i18n="backgroundTitle">Background</h2>
           <h3 id="framework-timeline" data-i18n="s2TimelineTitle">Advancements in Mobile Manipulation</h3>
-          <p class="prose" data-i18n="s2TimelineLead">From 1994 to 2026, mobile manipulation has evolved across model-based control, robot learning, foundation models, and robot-use agents. From a coordination perspective, these methods span three logical functions: Planning determines task sequences and spatial goals, Acting generates coordinated body and hand motion targets, and Controlling regulates execution under real-time state and contact feedback. Because PAC describes functional roles rather than fixed modules, a single method can span multiple layers.</p>
+          <p class="prose" data-i18n="s2TimelineLead">From 1994 to 2026, mobile manipulation has advanced from model-based motion coordination toward learned behaviors, foundation-model-enhanced task reasoning, and robot-use agents that act through software interfaces; these approaches coexist and address the dependencies between mobility and manipulation through different mechanisms. From a coordination perspective, they span three complementary functions: Planning determines task sequences and spatial goals, Acting generates coordinated mobility and manipulation actions, and Controlling regulates their execution through real-time feedback. Together, PAC offers a common basis for comparing how systems organize coordination.</p>
 
           <figure class="clean-figure exhibit-stage stage-wide timeline-figure" id="timeline">
             <div class="timeline-toolbar" id="timelineToolbar">
@@ -431,17 +431,17 @@
             </div>
             <div class="clean-figure-frame timeline-frame">
               <div class="timeline-stage" id="timelineStage">
-                <img src="assets/figs/timeline.webp?v=20261219" alt="Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations." data-alt="fig2Cap" width="3600" height="2097" loading="lazy" decoding="async" />
+                <img src="assets/figs/timeline.webp?v=20261219" alt="Temporal evolution of coordination in mobile manipulation. The three main trunks represent the three core functions of mobile manipulation: Planning (P), Acting (A), and Controlling (C). Planning determines what to do and where to act through task decomposition, skill selection, and base placement. Acting translates task objectives into motion targets, trajectories, or action sequences. Controlling realizes these motion targets through feedback control, whole-body coordination, balance regulation, and contact management. Methods are classified according to the functions they explicitly address, based on their methodological contributions and demonstrated capabilities. General-purpose whole-body controllers are also included for their relevance to mobile manipulation. Time progresses from left to right, with individual branches grouping methods by year or month interval. Within each branch, methods are arranged chronologically from the trunk toward the tips. Node background colors indicate functional coverage. Light blue, light cyan, and light green denote methods addressing P, A, and C individually, respectively. Light purple and light orange denote methods spanning P+A and A+C, respectively, with branches connecting them to both corresponding trunks. For white-background nodes, blue and green dots indicate P+C, while three colored dots indicate P+A+C. These nodes are attached to the trunk corresponding to their primary contribution." data-alt="fig2Cap" width="3600" height="2097" loading="lazy" decoding="async" />
                 <svg class="timeline-overlay" id="timelineOverlay" viewBox="0 0 1440 838.8" preserveAspectRatio="none" aria-label="Interactive paper nodes on the PAC evolution timeline"></svg>
               </div>
               <div class="timeline-tooltip" id="timelineTooltip" role="tooltip" hidden></div>
             </div>
             <figcaption id="timeline-caption">
               <span class="fig-cap-body">
-                <strong class="fig-lbl" data-i18n="fig2Lbl">Fig. 2.</strong> <span data-i18n="fig2Cap">Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations.</span>
+                <strong class="fig-lbl" data-i18n="fig2Lbl">Fig. 2.</strong> <span data-i18n="fig2Cap">Temporal evolution of coordination in mobile manipulation. The three main trunks represent the three core functions of mobile manipulation: Planning (P), Acting (A), and Controlling (C). Planning determines what to do and where to act through task decomposition, skill selection, and base placement. Acting translates task objectives into motion targets, trajectories, or action sequences. Controlling realizes these motion targets through feedback control, whole-body coordination, balance regulation, and contact management. Methods are classified according to the functions they explicitly address, based on their methodological contributions and demonstrated capabilities. General-purpose whole-body controllers are also included for their relevance to mobile manipulation. Time progresses from left to right, with individual branches grouping methods by year or month interval. Within each branch, methods are arranged chronologically from the trunk toward the tips. Node background colors indicate functional coverage. Light blue, light cyan, and light green denote methods addressing P, A, and C individually, respectively. Light purple and light orange denote methods spanning P+A and A+C, respectively, with branches connecting them to both corresponding trunks. For white-background nodes, blue and green dots indicate P+C, while three colored dots indicate P+A+C. These nodes are attached to the trunk corresponding to their primary contribution.</span>
                 <span class="timeline-cap-hint" data-i18n="timelineHint">Hover any paper to preview · click for details &amp; BibTeX, or ⌘/Ctrl-click to open directly.</span>
               </span>
-              <button type="button" class="fig-inspect-btn timeline-zoom-btn" id="btnTimelineZoom" data-lightbox="assets/figs/timeline.webp?v=20261219" data-alt-text="Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations." title="Inspect full resolution" aria-label="Inspect full resolution" data-i18n="btnInspect">Inspect</button>
+              <button type="button" class="fig-inspect-btn timeline-zoom-btn" id="btnTimelineZoom" data-lightbox="assets/figs/timeline.webp?v=20261219" data-alt-text="Temporal evolution of coordination in mobile manipulation. The three main trunks represent the three core functions of mobile manipulation: Planning (P), Acting (A), and Controlling (C). Planning determines what to do and where to act through task decomposition, skill selection, and base placement. Acting translates task objectives into motion targets, trajectories, or action sequences. Controlling realizes these motion targets through feedback control, whole-body coordination, balance regulation, and contact management. Methods are classified according to the functions they explicitly address, based on their methodological contributions and demonstrated capabilities. General-purpose whole-body controllers are also included for their relevance to mobile manipulation. Time progresses from left to right, with individual branches grouping methods by year or month interval. Within each branch, methods are arranged chronologically from the trunk toward the tips. Node background colors indicate functional coverage. Light blue, light cyan, and light green denote methods addressing P, A, and C individually, respectively. Light purple and light orange denote methods spanning P+A and A+C, respectively, with branches connecting them to both corresponding trunks. For white-background nodes, blue and green dots indicate P+C, while three colored dots indicate P+A+C. These nodes are attached to the trunk corresponding to their primary contribution." title="Inspect full resolution" aria-label="Inspect full resolution" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
         </section>
@@ -454,18 +454,18 @@
 
           <figure class="clean-figure exhibit-stage stage-wide" id="coordination-mechanisms" data-ifig="fig3">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" aria-labelledby="coordination-mechanisms-caption">
-              <img src="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" alt="Coordination mechanisms across functional layers: in Planning, explicit planners and LLM agents select subtasks or generate programs; in Acting, visuomotor policies, VLAs, WAMs, and LLMs generate coordinated motion targets; in Controlling, model-based, learned, and hybrid whole-body controllers realize targets under real-time feedback." data-alt="fig3Cap" width="2600" height="1529" loading="lazy" decoding="async" />
+              <img src="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" alt="Coordination mechanisms in mobile manipulation. Each row illustrates how mobility and manipulation are coordinated within a given function and compares typical architectures of representative methods. Dashed arrows between the three functions indicate possible information flow. (a) In Planning (top), explicit planners select the next subtask through search or optimization. Agent-based methods use a large language model (LLM) to select the next subtask or generate an executable program. (b) In the illustrated examples of Acting (middle), visuomotor policies map observations to action chunks, vision–language–action models (VLAs) use an action expert conditioned on vision and language, world–action models (WAMs) combine action generation with future frame prediction, and LLMs can generate action chunks directly from observations and instructions. (c) In Controlling (bottom), model-based, learned, and hybrid whole-body control (WBC) methods generate whole-body commands from the robot state and task references. The hybrid example combines model-based allocation with learned locomotion." data-alt="fig3Cap" width="2600" height="1529" loading="lazy" decoding="async" />
             </button>
             <figcaption id="coordination-mechanisms-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig3Lbl">Fig. 3.</strong> <span data-i18n="fig3Cap">Coordination mechanisms across functional layers: in Planning, explicit planners and LLM agents select subtasks or generate programs; in Acting, visuomotor policies, VLAs, WAMs, and LLMs generate coordinated motion targets; in Controlling, model-based, learned, and hybrid whole-body controllers realize targets under real-time feedback.</span></span>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig3Lbl">Fig. 3.</strong> <span data-i18n="fig3Cap">Coordination mechanisms in mobile manipulation. Each row illustrates how mobility and manipulation are coordinated within a given function and compares typical architectures of representative methods. Dashed arrows between the three functions indicate possible information flow. (a) In Planning (top), explicit planners select the next subtask through search or optimization. Agent-based methods use a large language model (LLM) to select the next subtask or generate an executable program. (b) In the illustrated examples of Acting (middle), visuomotor policies map observations to action chunks, vision–language–action models (VLAs) use an action expert conditioned on vision and language, world–action models (WAMs) combine action generation with future frame prediction, and LLMs can generate action chunks directly from observations and instructions. (c) In Controlling (bottom), model-based, learned, and hybrid whole-body control (WBC) methods generate whole-body commands from the robot state and task references. The hybrid example combines model-based allocation with learned locomotion.</span></span>
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
 
           <h3 id="framework-stacks" data-i18n="s2StacksTitle">One Module Can Span Multiple Functional Layers</h3>
-          <p class="prose" data-i18n="s2StacksLead">Planning, Acting, and Controlling need not map one-to-one onto separate modules. Which module coordinates the body and limbs depends on what each upstream interface specifies and leaves open: the less an upstream interface prescribes about body motion, the more coordination decisions shift downstream.</p>
+          <p class="prose" data-i18n="s2StacksLead">Mobile manipulation requires Planning, Acting, and Controlling, yet these functions need not map one-to-one onto separate modules. Which module coordinates the base and arm depends on what each upstream interface specifies and leaves open: a planning agent can command motions directly, a learned policy can revise subtasks, and a whole-body controller can allocate arm and base motion from hand targets alone.</p>
 
-          <figure class="clean-figure exhibit-stage stage-wide boundary-stage" id="boundary-squeeze">
+          <figure class="clean-figure exhibit-stage stage-wide boundary-stage" id="boundary-squeeze" data-ifig="fig4expand">
             <div class="boundary-panel">
               <div class="boundary-toolbar">
                 <div class="pill-selector left boundary-tabs" id="stackTabs" role="group" aria-label="Module boundary expansion"></div>
@@ -488,7 +488,7 @@
               <div class="boundary-canvas">
                 <svg id="boundaryExpSvg" class="bexp-svg" viewBox="0 0 1160 414" role="img" aria-labelledby="bexpSvgTitle bexpSvgDesc">
                   <title id="bexpSvgTitle" data-i18n="bexpSvgTitle">Functional expansion across layers in mobile manipulation</title>
-                  <desc id="bexpSvgDesc" data-i18n="bexpSvgDesc">Dashed lines separate the conventional layers. Animated curves and arrows show how responsibilities expand across layers: the planning agent sets pose or velocity targets, the learned policy reasons about progress and revises the plan, and the whole-body controller generates arm and base motion given only a hand target.</desc>
+                  <desc id="bexpSvgDesc" data-i18n="bexpSvgDesc">Dashed lines separate the conventional layers. Animated curves and arrows show how responsibilities expand across layers: the planning agent sets pose or velocity targets, the learned policy reasons about progress and revises the plan, and the whole-body controller generates arm and base motion via optimization, RL, or motion priors.</desc>
                   <defs>
                     <clipPath id="bexpField"><rect x="4" y="4" width="1152" height="406" rx="10"/></clipPath>
                     <pattern id="bexpDots" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -559,7 +559,7 @@
                         <text x="30" y="74" text-anchor="start" font-size="19.5" font-weight="600" class="bexp-head-ink" data-i18n="bexpAgentHead">Planning agent</text>
                       </g>
                       <g id="bexpTaskAgent">
-                        <text x="536" y="51" text-anchor="middle" font-size="16" font-weight="500" class="bexp-task-ink" data-i18n="bexpAgentTask1">Reason about the task</text>
+                        <text x="536" y="51" text-anchor="middle" font-size="16" font-weight="500" class="bexp-task-ink" data-i18n="bexpAgentTask1">Reason, plan, and revise</text>
                         <text x="536" y="73" text-anchor="middle" font-size="15.5" font-weight="400" class="bexp-task-muted" data-i18n="bexpAgentTask2">and plan subtasks</text>
                       </g>
                     </g>
@@ -577,7 +577,7 @@
                           <circle cx="-46" cy="0" r="3.2" fill="var(--box)" class="bexp-accent-policy" stroke-width="1.6"/>
                           <circle cx="46" cy="0" r="3.2" fill="var(--acting)"/>
                         </g>
-                        <text x="966" y="224" text-anchor="middle" font-size="16" font-weight="500" class="bexp-task-ink" data-i18n="bexpPolicyTask">Predict arm and base motion</text>
+                        <text x="966" y="224" text-anchor="middle" font-size="16" font-weight="500" class="bexp-task-ink" data-i18n="bexpPolicyTask">Predict motion</text>
                       </g>
                     </g>
 
@@ -598,16 +598,16 @@
 
                     <!-- Expanding Territory Annotations -->
                     <g id="bexpExpTextAgent" class="bexp-exp-text">
-                      <text x="546" y="146" text-anchor="middle" font-size="17.5" font-weight="600" class="bexp-ink-agent" data-i18n="bexpExpAgent1">Set pose or velocity targets</text>
-                      <text x="546" y="169" text-anchor="middle" font-size="14.5" font-weight="400" class="bexp-task-muted" data-i18n="bexpExpAgent2">via an LLM or its code</text>
+                      <text x="546" y="146" text-anchor="middle" font-size="17.5" font-weight="600" class="bexp-ink-agent" data-i18n="bexpExpAgent1">Predict motion</text>
+                      <text x="546" y="169" text-anchor="middle" font-size="14.5" font-weight="400" class="bexp-task-muted" data-i18n="bexpExpAgent2">via tools or code</text>
                     </g>
                     <g id="bexpExpTextPolicy" class="bexp-exp-text">
-                      <text x="968" y="60" text-anchor="middle" font-size="17.5" font-weight="600" class="bexp-ink-policy" data-i18n="bexpExpPolicy1">Reason about progress</text>
-                      <text x="968" y="83" text-anchor="middle" font-size="14.5" font-weight="400" class="bexp-task-muted" data-i18n="bexpExpPolicy2">and revise the plan</text>
+                      <text x="968" y="60" text-anchor="middle" font-size="17.5" font-weight="600" class="bexp-ink-policy" data-i18n="bexpExpPolicy1">Reason, plan, and revise</text>
+                      <text x="968" y="83" text-anchor="middle" font-size="14.5" font-weight="400" class="bexp-task-muted" data-i18n="bexpExpPolicy2">via CoT, memory, or search</text>
                     </g>
                     <g id="bexpExpTextCtrl" class="bexp-exp-text">
-                      <text x="568" y="257" text-anchor="middle" font-size="17.5" font-weight="600" class="bexp-ink-ctrl" data-i18n="bexpExpCtrl1">Generate arm and base motion</text>
-                      <text x="568" y="280" text-anchor="middle" font-size="14.5" font-weight="400" class="bexp-task-muted" data-i18n="bexpExpCtrl2">given only a hand target</text>
+                      <text x="568" y="257" text-anchor="middle" font-size="17.5" font-weight="600" class="bexp-ink-ctrl" data-i18n="bexpExpCtrl1">Predict motion</text>
+                      <text x="568" y="280" text-anchor="middle" font-size="14.5" font-weight="400" class="bexp-task-muted" data-i18n="bexpExpCtrl2">via optimization, RL, or motion priors</text>
                     </g>
 
                     <!-- Interactive Territory Hit Targets -->
@@ -632,89 +632,95 @@
               <div class="boundary-detail" id="stackDetailPanel"></div>
             </div>
             <figcaption id="boundary-squeeze-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">Functional expansion across layers in mobile manipulation. Dashed lines mark conventional boundaries: a planning agent (↓) can generate motion targets directly or through code, a learned policy (↑) can assess task progress and revise its plan, and a whole-body controller (↑) can determine coordinated arm and base motion from an end-effector target alone.</span></span>
-              <button type="button" class="fig-inspect-btn" id="btnBoundaryZoom" data-lightbox="assets/figs/functional-expansion.webp?v=pac-14-v1" data-alt-text="Functional expansion across layers in mobile manipulation. Dashed lines mark conventional boundaries: a planning agent (↓) can generate motion targets directly or through code, a learned policy (↑) can assess task progress and revise its plan, and a whole-body controller (↑) can determine coordinated arm and base motion from an end-effector target alone." title="Inspect static figure" aria-label="Inspect static figure" data-i18n="btnInspect">Inspect</button>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">Functional expansion across layers in mobile manipulation. Dashed lines mark conventional layer boundaries. Each solid arrow marks a cross-layer role and its enabling mechanisms. A planning agent (↓) can predict motion via tools or code. A learned policy (↑) can reason, plan, and revise via chain-of-thought (CoT), memory, or search. A whole-body controller (↑) can predict motion via optimization, reinforcement learning (RL) policies, or motion priors.</span></span>
+              <button type="button" class="fig-inspect-btn" id="btnBoundaryZoom" data-lightbox="assets/figs/functional-expansion.webp?v=20261220n" data-alt-text="Functional expansion across layers in mobile manipulation. Dashed lines mark conventional layer boundaries. Each solid arrow marks a cross-layer role and its enabling mechanisms. A planning agent (↓) can predict motion via tools or code. A learned policy (↑) can reason, plan, and revise via chain-of-thought (CoT), memory, or search. A whole-body controller (↑) can predict motion via optimization, reinforcement learning (RL) policies, or motion priors." title="Inspect static figure" aria-label="Inspect static figure" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
 
           <h3 id="framework-generalists" data-i18n="generalTitle">Generalist Agents or Robotics Specialists?</h3>
-          <p class="prose" data-i18n="generalLead">When an upstream model must coordinate both body and limb motions, how does it acquire that expertise: can a generalist foundation model rely on tools, commands, and code, or must a model learn robot actions as a native modality alongside language? Robot training and native action output remain distinct—a robot-trained model can emit structured text commands, and a generalist can invoke a learned policy as a tool.</p>
+          <p class="prose" data-i18n="generalLead">A policy that specifies only a hand trajectory leaves base timing to a controller. When an upstream model must choose both motions, how does it acquire that expertise: can a generalist rely on tools and code, or must a foundation model learn robot actions as a native modality? The debate centers on the foundation model itself: robot training and native action output are distinct—a robot-trained model can emit structured text commands, and a generalist can invoke a learned policy as a tool.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="generalist-specialist" data-ifig="fig5debate">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/generalist-specialist.webp?v=20261220" aria-labelledby="generalist-specialist-caption">
-              <img src="assets/figs/generalist-specialist.webp?v=20261220" width="1344" height="756" loading="lazy" decoding="async" alt="Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools, commands, or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can call a learned policy as a tool." data-alt="fig5Cap" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/generalist-specialist.webp?v=20261220n" aria-labelledby="generalist-specialist-caption">
+              <img src="assets/figs/generalist-specialist.webp?v=20261220n" width="1344" height="756" loading="lazy" decoding="async" alt="Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can predict motion directly." data-alt="fig5Cap" />
             </button>
             <figcaption id="generalist-specialist-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools, commands, or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can call a learned policy as a tool.</span></span>
-              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/generalist-specialist.webp?v=20261220" data-i18n="btnInspect">Inspect</button>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can predict motion directly.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/generalist-specialist.webp?v=20261220n" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
-          <div class="hairline-3col general-comparison">
-            <div class="h-col">
-              <h4 data-i18n="toolHead">The case for tool-using generalists</h4>
-              <p data-i18n="toolBody">Across 15 RoboCasa365 tasks (150 trials) in PLAMI, a tool-equipped agent achieved 68% success, and adding a learned policy tool raised success to 80%; keeping the policy while removing direct agent control dropped success to 52%. MobileRUA similarly pairs navigation primitives with direct base, torso, and hand commands.</p>
+          <p class="ledger-lead" data-i18n="ledgerLead">The evidence behind each side of the debate in Fig. 5:</p>
+          <div class="hairline-3col general-comparison evidence-ledger">
+            <div class="h-col ledger-col ledger-generalist">
+              <a class="ledger-kicker" href="#generalist-specialist" data-i18n="ledgerGen">Generalist · turns 1–2, 4, 7–9</a>
+              <h4 data-i18n="toolHead">The case for the generalist</h4>
+              <p data-i18n="toolBody">A generalist can decide how the robot should move while delegating low-level execution to tools and planners: in RoboDojo, a frozen GPT-6-Astra selects end-effector poses for a motion planner, and MobileRUA extends this interface to base velocity and torso–arm commands. In OpenRUA, a generated program stops a pull upon slip or stall without waiting for another model call. In PLAMI’s RoboCasa365 ablations, invoking a learned policy improves success, yet removing the agent’s direct motion control degrades it; EBench Instruction shows the same complementarity.</p>
               <div id="toolRefs"></div>
             </div>
-            <div class="h-col">
-              <h4 data-i18n="policyHead">The case for action-native specialists</h4>
-              <p data-i18n="policyBody">Ora encodes a short bimanual action chunk in five tokens executed at 30 Hz alongside language reasoning. In π1, physical throughput reaches 30.6 successes/hr (vs. 4.6 and 2.3 for tool-using VLMs), and replacing action-native pretraining with a similarly sized Qwen3-VL backbone under matched downstream training lowers long-horizon throughput from 9.8 to 3.4 successes/hr.</p>
+            <div class="h-col ledger-col ledger-specialist">
+              <a class="ledger-kicker" href="#generalist-specialist" data-i18n="ledgerSpec">Specialist · turns 3, 5–6, 10</a>
+              <h4 data-i18n="policyHead">The case for the robotics specialist</h4>
+              <p data-i18n="policyBody">A rule can halt a pull when hand progress stalls, but freeing a sticking drawer may require adjusting wrist angle, pulling force, and base speed together; the Ora authors argue such skills can be learned from demonstrations more efficiently than by writing and testing programs from scratch. Ora reasons in language or emits five tokens that decode into a short bimanual action chunk executed at 30 Hz. In π1, frontier generalists that outscore it on dozens of vision–language benchmarks trail sharply in robot task throughput through tool interfaces, and under matched downstream action training, swapping its action-native pretraining for a similarly sized vision–language backbone substantially lowers long-horizon performance.</p>
               <div id="policyRefs"></div>
             </div>
           </div>
-          <p class="table-note" data-i18n="generalNote">These end-to-end comparisons reflect action representation together with control interfaces, inference latency, and training data; how much of the gain comes specifically from native actions or base–arm coordination remains an open question.</p>
+          <p class="table-note" data-i18n="generalNote">These end-to-end comparisons reflect action representation alongside control interfaces, inference latency, and training data, leaving open how much gain stems from native actions or base–arm coordination. As generalist models advance, whether real-time, dexterous mobile manipulation ultimately requires an action-native foundation model remains open.</p>
         </section>
 
         <section class="article-section" id="data">
           <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act3">Act III · Data</span><span class="act-marker-count">03 / 06</span></div>
           <h2 data-i18n="dataTitle">Data Acquisition and Processing</h2>
-          <p class="prose" data-i18n="dataLead">Carrying a tray with both hands around a corner couples turning path, wrist compensation, and tray stability. Which of those coordination signals a robot can learn from depends on what each source records and how processing aligns heterogeneous streams in time and space.</p>
+          <p class="prose" data-i18n="dataLead">A mobile manipulator can reach the same object by moving its base, extending its arm, or both, and when it carries a tray around a corner, different base–arm combinations can trace nearly identical tray paths. Interpreting a trajectory requires knowing who generated the motion and which signals were measured rather than inferred.</p>
           <div class="pill-selector" id="dataTabs" role="group">
             <button type="button" class="sel-btn active" data-tab="tab-sources" aria-controls="tab-sources" aria-pressed="true" data-i18n="tabSources">Data Sources</button>
             <button type="button" class="sel-btn" data-tab="tab-pipeline" aria-controls="tab-pipeline" aria-pressed="false" data-i18n="tabPipeline">Data Processing</button>
           </div>
           <div class="tab-panel active" id="tab-sources">
-            <p class="prose" data-i18n="sourcesBody">Training data come from four complementary sources: human videos offer broad scene and task scale; sensorized demonstrations add tracked hand, body, or contact measurements; robot teleoperation records embodiment-matched states and commands; and simulation provides controllable scene state and repeatable rare events.</p>
+            <p class="prose" data-i18n="sourcesBody">Four sources supply supervision. Robot teleoperation ties the target robot’s motion to its physical consequences but costs operator time and hardware; sensorized human demonstrations record body or tool motion, and sometimes contact, without a robot on site; human videos cover diverse tasks at low cost but not forces; and simulation allows controlled comparisons of different actions.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="data-sources" data-ifig="fig6live">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-sources.webp?v=20261219" aria-labelledby="data-sources-caption">
-              <img src="assets/figs/data-sources.webp?v=20261219" alt="Data sources and their trade-offs in mobile manipulation: collection-scale pyramid (left), representative acquisition setups linked to Appendix Tables A.1–A.4 (middle), and qualitative comparison across five coordination-relevant dimensions (right)." data-alt="fig6Cap" width="3200" height="1269" loading="lazy" decoding="async" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-sources.webp?v=20261220n" aria-labelledby="data-sources-caption">
+              <img src="assets/figs/data-sources.webp?v=20261220n" alt="Data sources and their trade-offs in mobile manipulation. Left: Data pyramid. Wider tiers indicate a greater potential volume of collected or generated data. Middle: Acquisition examples. Each row pairs representative acquisition methods with the relevant subsection and the corresponding dataset table in Appendix A. Right: Qualitative comparison. The radar chart compares the four sources in terms of scalability (ease of expanding data collection), diversity (range of tasks and environments), reusability (transfer across tasks or platforms), robot alignment (compatibility with the target robot’s embodiment and action space), and physical fidelity (how faithfully the data capture real-world motion and contact dynamics). Markers with identical ratings are slightly offset for clarity." data-alt="fig6Cap" width="3200" height="1269" loading="lazy" decoding="async" />
             </button>
             <figcaption id="data-sources-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig6Lbl">Fig. 6.</strong> <span data-i18n="fig6Cap">Data sources and their trade-offs in mobile manipulation: collection-scale pyramid (left), representative acquisition setups linked to Appendix Tables A.1–A.4 (middle), and qualitative comparison across five coordination-relevant dimensions (right).</span></span>
-              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/data-sources.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig6Lbl">Fig. 6.</strong> <span data-i18n="fig6Cap">Data sources and their trade-offs in mobile manipulation. Left: Data pyramid. Wider tiers indicate a greater potential volume of collected or generated data. Middle: Acquisition examples. Each row pairs representative acquisition methods with the relevant subsection and the corresponding dataset table in Appendix A. Right: Qualitative comparison. The radar chart compares the four sources in terms of scalability (ease of expanding data collection), diversity (range of tasks and environments), reusability (transfer across tasks or platforms), robot alignment (compatibility with the target robot’s embodiment and action space), and physical fidelity (how faithfully the data capture real-world motion and contact dynamics). Markers with identical ratings are slightly offset for clarity.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/data-sources.webp?v=20261220n" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
+          <p class="prose fig-lead" data-i18n="durLead">Fig. 6 compares the four data sources; Fig. 7 adds the reported durations of the 80 datasets that give them; the film below then shows the simulation datasets of Table A.4 in motion.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="dataset-durations" data-ifig="durations">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/dataset-durations.webp?v=20261220" aria-labelledby="dataset-durations-caption">
               <img src="assets/figs/dataset-durations.webp?v=20261220" alt="Reported dataset durations: a sunburst of the 80 entries with a reported duration in Tables A.1–A.4, grouped by data source and subgroup, with radial fill proportional to log10(1 + h)." data-alt="figDurAlt" width="1690" height="1743" loading="lazy" decoding="async" />
             </button>
             <figcaption id="dataset-durations-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="figDurLbl">Fig. 7.</strong> <span data-i18n-html="figDurCap">Reported dataset durations. Each outer sector represents one of the 80 entries with a duration in Tables A.1–A.4. The darker fill extends radially in proportion to log<sub>10</sub>(1&#8202;+&#8202;<i>h</i>) for <i>h</i> hours. Durations may include concurrent views, augmented trajectories, or tasks involving only locomotion or manipulation. Hours therefore do not directly measure the number of whole-body demonstrations.</span></span>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="figDurLbl">Fig. 7.</strong> <span data-i18n-html="figDurCap">Overview of mobile manipulation datasets with reported durations. Only entries with a value in the <em>Hours</em> column of Tables A.1–A.4 are included. The four colors distinguish human video, sensorized demonstrations, real-robot teleoperation, and simulation. Each outermost sector represents one dataset entry. The radial extent of the darker fill is proportional to log<sub>10</sub>(1&#8202;+&#8202;<i>h</i>), where <i>h</i> denotes the reported duration in hours.</span></span>
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/dataset-durations.webp?v=20261220" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
+          <p class="sim-film-tag" data-i18n="simFilmTag">TABLE A.4 IN MOTION · 45 SIMULATION DATASETS · 166 FRAMES</p>
+          <p class="prose sim-film-lead" data-i18n="simFilmLead">Beyond recorded demonstrations, simulation lets actions and their consequences be controlled and compared. The reel below gathers real frames from the simulation datasets of Table A.4, in table order—one scene after another.</p>
           <figure class="clean-figure exhibit-stage stage-wide sim-film-figure" id="sim-film" data-ifig="simfilm">
             <figcaption id="sim-film-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="simFilmLbl">Simulation film.</strong> <span data-i18n="simFilmCap">The 45 simulation datasets of Table A.4, one scene after another, shown with frames from each dataset’s official project page, paper, or video.</span></span>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="simFilmLbl">Film reel · Table A.4.</strong> <span data-i18n="simFilmCap">The 45 simulation datasets of Table A.4 shown with frames from each dataset’s official project page, paper, or video. Hover or tap a frame to pause and read its fields.</span></span>
             </figcaption>
           </figure>
           <figure class="clean-figure exhibit-stage stage-wide" id="sensorized-demonstrations" data-ifig="fig7">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/sensorized-demonstrations.webp?v=20261219" aria-labelledby="sensorized-demonstrations-caption">
-              <img src="assets/figs/sensorized-demonstrations.webp?v=20261219" alt="Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion." data-alt="fig7Cap" width="2600" height="1362" loading="lazy" decoding="async" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/sensorized-demonstrations.webp?v=20261220n" aria-labelledby="sensorized-demonstrations-caption">
+              <img src="assets/figs/sensorized-demonstrations.webp?v=20261220n" alt="Sensing a human demonstration of turning with a tray. Wearable cameras capture the scene and hand–object interactions. We classify recordings used solely for their video content as human videos. Handheld grippers provide tool poses and gripper states as the hands move the tray. Hand interfaces measure finger motion, touch, or surface electromyographic signals. Whole-body sensing relates hand motion to posture, gait, and changes in support during the turn. Foot contact inferred from markers and directly measured contact forces provide different supervision." data-alt="fig7Cap" width="2600" height="1362" loading="lazy" decoding="async" />
             </button>
             <figcaption id="sensorized-demonstrations-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig7Lbl">Fig. 8.</strong> <span data-i18n="fig7Cap">Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion.</span></span>
-              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/sensorized-demonstrations.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig7Lbl">Fig. 8.</strong> <span data-i18n="fig7Cap">Sensing a human demonstration of turning with a tray. Wearable cameras capture the scene and hand–object interactions. We classify recordings used solely for their video content as human videos. Handheld grippers provide tool poses and gripper states as the hands move the tray. Hand interfaces measure finger motion, touch, or surface electromyographic signals. Whole-body sensing relates hand motion to posture, gait, and changes in support during the turn. Foot contact inferred from markers and directly measured contact forces provide different supervision.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/sensorized-demonstrations.webp?v=20261220n" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
           </div>
           <div class="tab-panel" id="tab-pipeline">
-            <p class="prose" data-i18n="processBody">Heterogeneous streams often run on separate clocks and moving body frames—and when wheels or feet slip, realized motion diverges from commanded actions. Screening, temporal alignment, 3D reconstruction, kinematic adaptation, and multi-track validation turn raw logs into supervision that preserves body–hand coordination.</p>
+            <p class="prose" data-i18n="processBody">Processing turns raw recordings into supervision that preserves the spatial and temporal relationships between body and hand motion and links coordinated actions to task outcomes. Action vectors can mix commands and measurements, and an apparent lag can combine clock offset with real actuator delay; screening, alignment, reconstruction, adaptation, filtering, annotation, and curation address these in turn.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="data-processing" data-ifig="fig8">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-processing.webp?v=pac-14-v1" aria-labelledby="data-processing-caption">
-              <img src="assets/figs/data-processing.webp?v=pac-14-v1" alt="End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation." data-alt="fig8Cap" width="3601" height="4079" loading="lazy" decoding="async" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-processing.webp?v=20261220n" aria-labelledby="data-processing-caption">
+              <img src="assets/figs/data-processing.webp?v=20261220n" alt="End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets. (1) Screening checks images, fields, units, and frames. (2) Alignment synchronizes streams while preserving response delays. (3) Reconstruction recovers motion from joint states, registered sensors, or images. (4) Adaptation retargets actions and adjusts viewpoints. (5) Filtering checks anomalies and pauses across signals. (6) Annotation links concurrent motions to events and outcomes. Here the cup is initially out of reach. Videos used only for semantics skip (2)–(5). (7) Curation validates actions and transitions, retains usable observations, and flags data for repair or quarantine." data-alt="fig8Cap" width="3601" height="4079" loading="lazy" decoding="async" />
             </button>
             <figcaption id="data-processing-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig8Lbl">Fig. 9.</strong> <span data-i18n="fig8Cap">End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation.</span></span>
-              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/data-processing.webp?v=pac-14-v1" data-i18n="btnInspect">Inspect</button>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig8Lbl">Fig. 9.</strong> <span data-i18n="fig8Cap">End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets. (1) Screening checks images, fields, units, and frames. (2) Alignment synchronizes streams while preserving response delays. (3) Reconstruction recovers motion from joint states, registered sensors, or images. (4) Adaptation retargets actions and adjusts viewpoints. (5) Filtering checks anomalies and pauses across signals. (6) Annotation links concurrent motions to events and outcomes. Here the cup is initially out of reach. Videos used only for semantics skip (2)–(5). (7) Curation validates actions and transitions, retains usable observations, and flags data for repair or quarantine.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/data-processing.webp?v=20261220n" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
           </div>
@@ -723,45 +729,45 @@
         <section class="article-section" id="representations">
           <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act4">Act IV · Representations</span><span class="act-marker-count">04 / 06</span></div>
           <h2 data-i18n="s3Title">Observation and Action Representations</h2>
-          <p class="prose" data-i18n="s3Lead">Turning or advancing the body changes both the onboard viewpoint and the arm’s reachable workspace. Head cameras capture broad scene context during approach, wrist cameras and tactile cues resolve fine alignment at contact, and spatial or task memory relates earlier observations to the robot’s current pose.</p>
+          <p class="prose" data-i18n="s3Lead">As a mobile manipulator approaches a workbench, a hole may come within reach just as the gripper obscures it. A head camera covers the approach, a wrist camera and force sensing resolve contact, reachability masks signal when to reposition, and memory recalls what the robot saw and what it already tried.</p>
           <div class="pill-selector" id="reprTabs" role="group">
             <button type="button" class="sel-btn active" data-tab="tab-repr" aria-controls="tab-repr" aria-pressed="true" data-i18n="tabRepr">Action Parameterization</button>
             <button type="button" class="sel-btn" data-tab="tab-frames" aria-controls="tab-frames" aria-pressed="false" data-i18n="tabFrames">Reference Frames</button>
             <button type="button" class="sel-btn" data-tab="tab-encoding" aria-controls="tab-encoding" aria-pressed="false" data-i18n="tabEncoding">Action Encoding</button>
           </div>
           <div class="tab-panel active" id="tab-repr">
-            <p class="prose" data-i18n="actionBody">An action parameterization defines what the policy commands and what the controller must infer. When turning with a tray, a policy can command base velocities and arm joints directly, or specify task-space gripper targets and delegate whole-body allocation to a controller.</p>
-          <figure class="clean-figure exhibit-stage stage-wide" id="action-spaces" data-ifig="fig9">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-spaces.webp?v=20261219" aria-labelledby="action-spaces-caption">
-              <img src="assets/figs/action-spaces.webp?v=20261219" alt="Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller." data-alt="fig9Cap" width="2600" height="1582" loading="lazy" decoding="async" />
+            <p class="prose" data-i18n="actionBody">Action parameterization involves two choices. For each body part, a policy specifies joint motion or a task-space target: to raise a peg to a hole, it can set lift height and arm joint angles or give only a gripper pose. For the whole robot, it commands body parts directly or supplies motion targets that a whole-body controller coordinates.</p>
+          <figure class="clean-figure exhibit-stage stage-wide" id="action-spaces" data-ifig="fig10live">
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-spaces.webp?v=20261220n" aria-labelledby="action-spaces-caption">
+              <img src="assets/figs/action-spaces.webp?v=20261220n" alt="Action parameterization for mobile manipulation. (a) Joint-space (blue) and task-space (green) primitives by body part. DoF denotes physical degrees of freedom; D denotes the number of encoded scalars per step. (b) Direct body-part control specifies subsystem commands, whereas motion-target interfaces leave coordination to a whole-body controller. Examples cover end-effector targets, selected whole-body targets, and human skeletons." data-alt="fig9Cap" width="2600" height="1582" loading="lazy" decoding="async" />
             </button>
             <figcaption id="action-spaces-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig9Lbl">Fig. 10.</strong> <span data-i18n="fig9Cap">Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller.</span></span>
-              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/action-spaces.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig9Lbl">Fig. 10.</strong> <span data-i18n="fig9Cap">Action parameterization for mobile manipulation. (a) Joint-space (blue) and task-space (green) primitives by body part. DoF denotes physical degrees of freedom; D denotes the number of encoded scalars per step. (b) Direct body-part control specifies subsystem commands, whereas motion-target interfaces leave coordination to a whole-body controller. Examples cover end-effector targets, selected whole-body targets, and human skeletons.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/action-spaces.webp?v=20261220n" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
           </div>
           <div class="tab-panel" id="tab-frames">
-            <p class="prose" data-i18n="frameBody">A reference frame determines which relative motions a policy must represent: a world frame preserves shared scene goals from different starts, a base frame highlights arm compensation on slopes, a gripper frame isolates bimanual relative motion during pouring, an object frame aligns articulated paths, and a camera frame couples reach direction to visual observations.</p>
+            <p class="prose" data-i18n="frameBody">A reference frame determines which motion a trajectory describes and can remove motion incidental to the task: a world frame relates different starts to a shared goal, a base frame exposes arm compensation for uphill pitch, a TCP frame cancels motion shared by both hands during pouring, a hinge frame aligns handle paths across cabinet positions, and a camera frame gives human and robot reaches a common visual reference.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="reference-frames" data-ifig="fig10">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/reference-frames.webp?v=20261219" aria-labelledby="reference-frames-caption">
-              <img src="assets/figs/reference-frames.webp?v=20261219" alt="Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy." data-alt="fig10Cap" width="2600" height="2339" loading="lazy" decoding="async" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/reference-frames-latest.webp?v=20261220n" aria-labelledby="reference-frames-caption">
+              <img src="assets/figs/reference-frames-latest.webp?v=20261220n" alt="Reference frames for mobile manipulation. Each row identifies a reference frame (left), illustrates a task characteristic (middle), and shows what the selected frame reveals (right). (a) World. A fixed world frame relates different mug starting positions to a shared goal. (b) Base. The arm compensates for uphill base pitch θ to keep the tray level in the world. The right panel aligns the base poses to reveal the relative tray rotation −θ. (c) TCP. Using the moving tool center point (TCP) of the mug-holding gripper as the reference removes motion shared by both hands, retaining the pitcher’s relative motion. (d) Object. The two trials (1, solid; 2, dashed) differ by a cabinet translation Δx. Their circular handle paths coincide in the hinge frame. (e) Camera. Human and robot reaches approach from opposite sides but point toward the handle in their respective initial camera images. Red, green, and blue denote the x-, y-, and z-axes, respectively. Purple dashed lines connect frame origins to the points being described; arrows indicate schematic motion." data-alt="fig10Cap" width="2600" height="2007" loading="lazy" decoding="async" />
             </button>
             <figcaption id="reference-frames-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig10Lbl">Fig. 11.</strong> <span data-i18n="fig10Cap">Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy.</span></span>
-              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/reference-frames.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig10Lbl">Fig. 11.</strong> <span data-i18n="fig10Cap">Reference frames for mobile manipulation. Each row identifies a reference frame (left), illustrates a task characteristic (middle), and shows what the selected frame reveals (right). (a) World. A fixed world frame relates different mug starting positions to a shared goal. (b) Base. The arm compensates for uphill base pitch θ to keep the tray level in the world. The right panel aligns the base poses to reveal the relative tray rotation −θ. (c) TCP. Using the moving tool center point (TCP) of the mug-holding gripper as the reference removes motion shared by both hands, retaining the pitcher’s relative motion. (d) Object. The two trials (1, solid; 2, dashed) differ by a cabinet translation Δx. Their circular handle paths coincide in the hinge frame. (e) Camera. Human and robot reaches approach from opposite sides but point toward the handle in their respective initial camera images. Red, green, and blue denote the x-, y-, and z-axes, respectively. Purple dashed lines connect frame origins to the points being described; arrows indicate schematic motion.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/reference-frames-latest.webp?v=20261220n" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
           </div>
           <div class="tab-panel" id="tab-encoding">
-            <p class="prose" data-i18n="encodingBody">Action encoding specifies how targets are anchored over time and represented for learning. Within an action chunk, targets may be absolute poses, offsets from the chunk start, or stepwise increments—and advancing base commands by a lead time Δτ can offset slower base response so base and hand arrive together.</p>
+            <p class="prose" data-i18n="encodingBody">Action encoding determines how a policy represents the motion it predicts. Targets in a chunk may be absolute, relative to the measured starting state, or stepwise increments; the choice shapes how errors propagate, and both UMI and Feng et al. found an advantage for a common starting state. Actions may be continuous values, discrete tokens, or latent actions learned from video or motion data.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="action-encoding" data-ifig="fig11">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-encoding.webp?v=20261219" aria-labelledby="action-encoding-caption">
-              <img src="assets/figs/action-encoding.webp?v=20261219" alt="Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes." data-alt="fig11Cap" width="2600" height="1771" loading="lazy" decoding="async" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-encoding-latest.webp?v=20261220n" aria-labelledby="action-encoding-caption">
+              <img src="assets/figs/action-encoding-latest.webp?v=20261220n" alt="Action encoding for mobile manipulation. (a) A chunk may contain absolute targets, offsets from its measured starting state, or stepwise increments. (b) Continuous values and discrete tokens are alternative encodings of an action chunk. Tokenization operates on raw controls, trajectory coefficients, or learned features, and tokens may be grouped by time, body part, or detail. (c) Latents learned from visual transitions or motion data support pretraining, action decoding, joint latent–action prediction, or latent-conditioned control." data-alt="fig11Cap" width="2600" height="1688" loading="lazy" decoding="async" />
             </button>
             <figcaption id="action-encoding-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig11Lbl">Fig. 12.</strong> <span data-i18n="fig11Cap">Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes.</span></span>
-              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/action-encoding.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig11Lbl">Fig. 12.</strong> <span data-i18n="fig11Cap">Action encoding for mobile manipulation. (a) A chunk may contain absolute targets, offsets from its measured starting state, or stepwise increments. (b) Continuous values and discrete tokens are alternative encodings of an action chunk. Tokenization operates on raw controls, trajectory coefficients, or learned features, and tokens may be grouped by time, body part, or detail. (c) Latents learned from visual transitions or motion data support pretraining, action decoding, joint latent–action prediction, or latent-conditioned control.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/action-encoding-latest.webp?v=20261220n" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
           </div>
@@ -770,11 +776,11 @@
         <section class="article-section" id="evaluation">
           <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act5">Act V · Evaluation</span><span class="act-marker-count">05 / 06</span></div>
           <h2 data-i18n="s4Title">Benchmarks and Evaluation</h2>
-          <p class="prose" data-i18n="s4Lead">Two robots can both place a mug on the same shelf while one takes a longer route or knocks over a nearby glass. Task success alone cannot separate those runs—or tell us whether demonstrated skills carry over to sustained real-world workflows.</p>
+          <p class="prose" data-i18n="s4Lead">Two robots can both open a door and pass through it: one pushes the door from a stationary stance and then walks through, while the other keeps a hand on the door as it steps forward. Success is compatible with either strategy, so we examine where mobile manipulators are tested, how they are scored, and what evidence links coordination to better performance.</p>
 
           <div id="panel-bench">
             <h3 data-i18n="coverageTitle">Evaluation Metrics</h3>
-            <p class="prose" data-i18n="coverageBody">Across all 39 benchmarks, every suite reports task success and 21 track partial progress, whereas only 6 assess collisions and 4 assess stability. Select a metric category to inspect individual metrics, and filter by embodiment to compare coverage.</p>
+            <p class="prose" data-i18n="coverageBody">Two robots may place a mug on the same shelf while one takes a longer route or knocks over a nearby glass. Of the 39 benchmarks, 37 cover task success and 20 partial progress, but only 6 assess collisions and 4 stability. Select a metric category to inspect individual metrics, and filter by embodiment to compare coverage.</p>
             <div class="stage-wide table-stage">
               <div class="table-controls-row">
                 <div class="pill-selector left" id="benchEmbPills"></div>
@@ -801,18 +807,18 @@
                   <tbody id="benchmarksTbody"></tbody>
                 </table>
               </div>
-              <p class="table-note" data-i18n-html="benchNote">Table 1 covers 11 metrics in five categories. A category is covered when at least one of its metrics is defined or reported, even for a subset of tasks. S = simulation · R = real robot · S+R = both · ᶠ = families · — = unreported.</p>
+              <p class="table-note" data-i18n-html="benchNote">Table 1 covers 11 metric categories across five dimensions. A metric is marked when the benchmark defines or reports it; in the overview, a dimension is marked when at least one of its metrics is. S = simulation · R = physical trials · S+R = both · ᶠ = task or scene families · — = count not reported.</p>
             </div>
 
-            <h3 data-i18n="performanceTitle">Performance on Mobile Manipulation Benchmarks</h3>
-            <p class="prose" data-i18n="performanceBody">The survey compares reported task success across seven simulated capability dimensions: long-horizon planning, active perception, memory, whole-body coordination, fine manipulation, instruction generalization, and human–robot interaction. Only three settings report both agent-based and non-agent-based entries: in the 2026 BEHAVIOR-1K Challenge (long-horizon planning), top entries reached 48.2% and 41.2% full-task success, whereas on EBench Instruction the order reversed at 44.6% and 60.0%.</p>
-            <figure class="clean-figure exhibit-stage stage-wide" id="benchmark-results" data-ifig="fig12">
-              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/benchmark-results.webp?v=20261219" aria-labelledby="benchmark-results-caption">
-                <img src="assets/figs/benchmark-results.webp?v=20261219" alt="Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting." data-alt="fig12Cap" width="3600" height="2724" loading="lazy" decoding="async" />
+            <h3 data-i18n="performanceTitle">Benchmark Performance Analysis</h3>
+            <p class="prose" data-i18n="performanceBody">The survey compares task success in one simulated setting for each of seven capabilities: long-horizon planning, active perception, memory, whole-body coordination, fine manipulation, instruction generalization, and human–robot interaction. Only three settings report both agent-based and non-agent-based systems: agents lead on BEHAVIOR-1K 2026 (48.2% vs. 41.2%) and RoboCasa-Mem (24.2% vs. 16.2%) but trail on EBench paraphrased instructions (44.6% vs. 60.0%), and differences in data and control interfaces prevent attributing these gaps to agents alone.</p>
+            <figure class="clean-figure exhibit-stage stage-wide" id="benchmark-results" data-ifig="fig13bars">
+              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/benchmark-results.webp?v=20261220n" aria-labelledby="benchmark-results-caption">
+                <img src="assets/figs/benchmark-results.webp?v=20261220n" alt="Task success rates across seven capabilities in simulated mobile manipulation. Filled circles show the task success rates of the five leading entries in each setting. Circle fill colors indicate method families. To reduce overlap, some circles are shifted along contours of equal success rate. Dashed and solid lines connect the best agent-based and non-agent-based results, respectively. The surrounding bars show the highest success rate for each group. Numbers inside the bars indicate each method’s rank among all entries compared within that setting. Where no result is reported for a group, its line is interrupted and its bar is left empty. Detailed results, evaluation settings, and data sources are provided in Table C.1." data-alt="fig12Cap" width="3600" height="2724" loading="lazy" decoding="async" />
               </button>
               <figcaption id="benchmark-results-caption">
-                <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig12Lbl">Fig. 13.</strong> <span data-i18n="fig12Cap">Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting.</span></span>
-                <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/benchmark-results.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+                <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig12Lbl">Fig. 13.</strong> <span data-i18n="fig12Cap">Task success rates across seven capabilities in simulated mobile manipulation. Filled circles show the task success rates of the five leading entries in each setting. Circle fill colors indicate method families. To reduce overlap, some circles are shifted along contours of equal success rate. Dashed and solid lines connect the best agent-based and non-agent-based results, respectively. The surrounding bars show the highest success rate for each group. Numbers inside the bars indicate each method’s rank among all entries compared within that setting. Where no result is reported for a group, its line is interrupted and its bar is left empty. Detailed results, evaluation settings, and data sources are provided in Table C.1.</span></span>
+                <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/benchmark-results.webp?v=20261220n" data-i18n="btnInspect">Inspect</button>
               </figcaption>
             </figure>
           </div>
@@ -823,7 +829,7 @@
           <h2 data-i18n="applicationsSectionTitle">Application Progress and Emerging Requirements</h2>
           <div id="panel-industry">
             <h3 data-i18n="industryTitle">Representative Applications and Demonstrations</h3>
-            <p class="prose" data-i18n-html="industryBody">Enterprise releases have progressed from early exploration (2022–2024) and expansion (2025) to rapid acceleration (2026). <a href="#applications">Appendix B</a> catalogs 40 representative systems across everyday services, professional operations, and dynamic interaction—comprising 23 controlled demonstrations, 10 field trials, and 7 operational deployments.</p>
+            <p class="prose" data-i18n-html="industryBody">Industry-led releases have moved from early exploration (2022–2024) through expansion (2025) to accelerated development (2026). <a href="#applications">Appendix B</a> catalogs 40 representative systems across everyday services, professional operations, and dynamic interaction (23 controlled demonstrations, 10 field trials, and 7 operational deployments), in which mobility connects distributed operations and establishes feasible configurations for manipulation.</p>
             <figure class="clean-figure exhibit-stage stage-wide timeline-figure" id="industry-timeline">
               <div class="timeline-toolbar" id="industryTimelineToolbar">
                 <div class="pill-selector left timeline-pac-pills" id="industryTimelinePacPills" role="group" aria-label="Spotlight releases by PAC layer"></div>
@@ -832,7 +838,7 @@
               <div class="clean-figure-frame timeline-frame">
                 <div class="timeline-scroll">
                   <div class="timeline-stage">
-                    <img src="assets/figs/industry-timeline.webp?v=20261219" alt="Chronological timeline of enterprise technical releases in mobile manipulation (2022–2026), tracing publicly documented systems across early exploration (2022–2024), expansion (2025), and surge (2026). Release dates reflect public disclosure rather than deployment scale." data-alt="fig13Cap" width="3600" height="1830" loading="lazy" decoding="async" />
+                    <img src="assets/figs/industry-timeline.webp?v=20261220n" alt="Chronological timeline of enterprise technical releases in mobile manipulation. The figure compiles industry-led releases accompanied by publicly accessible technical documentation (papers, technical reports, or formal engineering blogs detailing methods or evaluations) that explicitly demonstrate or evaluate coupled mobility and manipulation on mobile-base or whole-body platforms. Entries are ordered by public release date along a staged, non-linear progression curve spanning three developmental phases: early exploration (2022–2024), expansion (2025), and surge (2026)." data-alt="fig13Cap" width="3600" height="1830" loading="lazy" decoding="async" />
                     <svg class="timeline-overlay" id="industryTimelineOverlay" viewBox="0 0 1680 854" preserveAspectRatio="none" aria-labelledby="industry-timeline-caption"></svg>
                   </div>
                 </div>
@@ -840,41 +846,43 @@
               </div>
               <figcaption id="industry-timeline-caption">
                 <span class="fig-cap-body">
-                  <strong class="fig-lbl" data-i18n="fig13Lbl">Fig. 14.</strong> <span data-i18n="fig13Cap">Chronological timeline of enterprise technical releases in mobile manipulation (2022–2026), tracing publicly documented systems across early exploration (2022–2024), expansion (2025), and surge (2026). Release dates reflect public disclosure rather than deployment scale.</span>
+                  <strong class="fig-lbl" data-i18n="fig13Lbl">Fig. 14.</strong> <span data-i18n="fig13Cap">Chronological timeline of enterprise technical releases in mobile manipulation. The figure compiles industry-led releases accompanied by publicly accessible technical documentation (papers, technical reports, or formal engineering blogs detailing methods or evaluations) that explicitly demonstrate or evaluate coupled mobility and manipulation on mobile-base or whole-body platforms. Entries are ordered by public release date along a staged, non-linear progression curve spanning three developmental phases: early exploration (2022–2024), expansion (2025), and surge (2026).</span>
                   <span class="timeline-cap-hint" data-i18n="industryTimelineHint">Hover a release to preview · click for details, or ⌘/Ctrl-click to open the source.</span>
                   <span class="timeline-cap-hint timeline-swipe-hint" data-i18n="industrySwipeHint">Swipe horizontally to explore · tap a release for details.</span>
                 </span>
-                <button type="button" class="fig-inspect-btn timeline-zoom-btn" data-lightbox="assets/figs/industry-timeline.webp?v=20261219" title="Inspect full resolution" aria-label="Inspect full resolution" data-i18n="btnInspect">Inspect</button>
+                <button type="button" class="fig-inspect-btn timeline-zoom-btn" data-lightbox="assets/figs/industry-timeline.webp?v=20261220n" title="Inspect full resolution" aria-label="Inspect full resolution" data-i18n="btnInspect">Inspect</button>
               </figcaption>
             </figure>
             <figure class="clean-figure exhibit-stage stage-wide" id="application-domains" data-ifig="fig14atlas">
               <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/application.webp?v=20261219" aria-labelledby="application-domains-caption">
-                <img src="assets/figs/application.webp?v=20261219" alt="Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1." data-alt="fig14Cap" width="3601" height="2635" loading="lazy" decoding="async" />
+                <img src="assets/figs/application.webp?v=20261219" alt="Representative real-world applications of mobile manipulation. Applications are categorized into everyday services (household, retail, and food and beverage), professional operations (logistics, manufacturing, healthcare, construction, and maintenance), and dynamic interaction (sports and public-space services). Across these domains, mobility connects spatially distributed manipulation tasks and establishes or maintains feasible configurations for physical interaction. The examples span research demonstrations, field trials, and operational deployments." data-alt="fig14Cap" width="3601" height="2635" loading="lazy" decoding="async" />
               </button>
               <figcaption id="application-domains-caption">
-                <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig14Lbl">Fig. 15.</strong> <span data-i18n="fig14Cap">Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1.</span></span>
+                <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig14Lbl">Fig. 15.</strong> <span data-i18n="fig14Cap">Representative real-world applications of mobile manipulation. Applications are categorized into everyday services (household, retail, and food and beverage), professional operations (logistics, manufacturing, healthcare, construction, and maintenance), and dynamic interaction (sports and public-space services). Across these domains, mobility connects spatially distributed manipulation tasks and establishes or maintains feasible configurations for physical interaction. The examples span research demonstrations, field trials, and operational deployments.</span></span>
                 <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/application.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
               </figcaption>
             </figure>
             <h3 data-i18n="applicationRequirementsTitle">Emerging Application Requirements</h3>
             <div class="hairline-3col">
-              <div class="h-col"><h4 data-i18n="requirementWorkflowTitle">From bounded tasks to integrated workflows</h4><p data-i18n="requirementWorkflowBody">Reorganize movement and manipulation around an overarching work objective as objects, appliances, orders, and workspaces change—such as end-to-end laundry management or multi-stage warehouse fulfillment.</p></div>
-              <div class="h-col"><h4 data-i18n="requirementContactTitle">From localized manipulation to context-dependent interaction</h4><p data-i18n="requirementContactBody">Adapt stance, body posture, and tool contact continuously to people, equipment geometry, and extended work surfaces—from bedside assistance and rack maintenance to wall and ceiling finishing.</p></div>
-              <div class="h-col"><h4 data-i18n="requirementOperationTitle">From task completion to sustained operation</h4><p data-i18n="requirementOperationBody">Evaluate work throughput, operational continuity, safety boundaries, recovery from interruptions, and the frequency of human handoffs across ongoing workflows.</p></div>
+              <div class="h-col"><h4 data-i18n="requirementWorkflowTitle">From bounded tasks to integrated workflows</h4><p data-i18n="requirementWorkflowBody">Maintain a work objective while adapting manipulation targets, movement destinations, and operation sequences to the evolving state of objects, appliances, orders, and workspaces—as in household laundry management or warehouse fulfillment.</p></div>
+              <div class="h-col"><h4 data-i18n="requirementContactTitle">From localized manipulation to context-dependent physical interaction</h4><p data-i18n="requirementContactBody">Preserve geometric, contact, and safety constraints as interaction unfolds, adapting position, posture, and end-effector behavior to a patient in bedside assistance, to equipment geometry in maintenance, or to a surface’s shape in finishing.</p></div>
+              <div class="h-col"><h4 data-i18n="requirementOperationTitle">From task completion to sustained operation</h4><p data-i18n="requirementOperationBody">Recognize when mobility or manipulation is no longer feasible, then resume work or seek help; judge operation by throughput, continuity, recovery from interruptions, safety, and the frequency of human intervention, not task success alone.</p></div>
             </div>
           </div>
         </section>
 
 
         <section class="article-section" id="frontiers">
-          <h2 data-i18n="s5Title">Open Challenges and Future Directions</h2>
-          <p class="prose" data-i18n="s5Lead">Two robots can trace the same tool path with equally small tracking error while one retains room to absorb a workpiece shift and the other has already exhausted its reach. In sustained operation, the value of coordination often lies in the options a robot preserves after a successful action.</p>
-          <div class="accordion-list" id="challengesAccordion"></div>
+          <h2 data-i18n="s5Title">Open Challenges and the Road Ahead</h2>
+          <p class="prose" data-i18n="s5Lead">Two robots can follow the same tool path with equally small tracking errors, yet one can still correct a workpiece shift while the other has reached its arm’s limit and must break contact to reposition. In sustained operation, the value of coordination often lies in what a robot can still do after a successful action.</p>
+          <figure class="clean-figure exhibit-stage stage-wide frontiers-figure" id="frontiers-finale" data-ifig="frontiers6">
+            <div class="clean-figure-frame accordion-list" id="challengesAccordion"></div>
+          </figure>
         </section>
 
         <section class="article-section" id="conclusion">
           <h2 data-i18n="conclusionTitle">Conclusion</h2>
-          <p class="prose" data-i18n="conclusionBody">Effective mobile manipulation depends not only on modeling mobility and manipulation jointly, but on how their spatial, temporal, and physical interdependencies are distributed across Planning, Acting, and Controlling. Those architectural choices—shaped by task constraints, robotic embodiments, and inter-module interfaces—directly govern what representations must express and what data must supply. Advancing from isolated demonstrations to reliable, generalizable, and sustained real-world operation calls for tighter cross-layer coordination, morphology-aware transfer across data sources and embodiments, consistent spatiotemporal state across extended interactions, and diagnostic evaluation that attributes coordination gains beyond aggregate task success.</p>
+          <p class="prose" data-i18n="conclusionBody">Effective coordination in mobile manipulation depends not only on whether mobility and manipulation are modeled jointly, but on how their interdependencies are addressed across task reasoning and planning, action generation, and real-time control. Systems distribute these responsibilities according to task requirements, robotic embodiments, and available control interfaces—choices closely tied to the representations that capture spatial and temporal dependencies and to the data from which coordinated behaviors are learned. Translating individual capabilities into reliable, sustained autonomous operation calls for effective coordination across functional layers, efficient transfer across data sources and embodiments, consistent spatiotemporal representations throughout extended interactions, and evaluation that reveals the contributions of coordination beyond overall task success.</p>
         </section>
 
         <section class="article-section" id="cite">
@@ -897,7 +905,7 @@
           </h2>
           <div class="stage-wide table-stage">
             <div id="datasetGroups" class="dataset-groups"></div>
-            <p class="table-note dataset-note" data-i18n-html="datasetsNote">Select a source to view its records and open a dataset name for the citation. Counts cover the versions reported by the authors and may include stationary segments. ✓ available · ✗ absent · ? unverified · — unspecified or unverified · † sum of distinct parts · ≈ approximate.</p>
+            <p class="table-note dataset-note" data-i18n-html="datasetsNote">Tables A.1–A.4 group 146 entries by source of supervision; one method can appear in several groups, and teleoperation in a virtual scene counts as simulation. Counts keep the original units and may include fixed-base tasks. Select a source to view its records and open a dataset name for the citation. ✓ available · ✗ absent · — unspecified · † sum of reported parts · ∼ approximate · * subset or platform-dependent.</p>
           </div>
         </section>
 
@@ -926,7 +934,7 @@
                 <tbody id="industryTbody"></tbody>
               </table>
             </div>
-            <p class="table-note" id="industryEvidenceNote" data-i18n="industryEvidenceNote">A demo takes place in a controlled setting, a field trial tests the system on site, and deployment denotes routine operational use. Reported status describes operating setting rather than autonomy level or coordination skill.</p>
+            <p class="table-note" id="industryEvidenceNote" data-i18n="industryEvidenceNote">Reported deployment status distinguishes demonstrations in controlled settings (Demo), trials or pilot operations in real-world operational environments (Field trial), and systems routinely used in operational settings (Deployed). It describes the reported context of operation rather than a standardized assessment of autonomy or coordination capability.</p>
           </div>
         </section>
 
@@ -1034,7 +1042,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261220-pi2"></script>
-  <script type="module" src="assets/js/hero/scene.js?v=20261220-m4"></script>
+  <script src="app.js?v=20261220-r3"></script>
+  <script type="module" src="assets/js/hero/scene.js?v=20261220-r3"></script>
 </body>
 </html>

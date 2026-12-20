@@ -1,0 +1,193 @@
+.door-workbench.door-dual {
+  --dv-color: var(--accent);
+  --dv-text: var(--accent-text);
+  --dv-bg: var(--sim-pill-fail);
+  display: grid;
+  grid-template-columns: minmax(0,52fr) minmax(0,48fr);
+  grid-template-areas: 'steps controls' 'plan room' 'scrub scrub' 'caption caption';
+  align-items: stretch;
+  gap: 14px 18px;
+}
+.door-dual[data-stance="planned"] {
+  --dv-color: var(--planning);
+  --dv-text: var(--planning);
+  --dv-bg: var(--sim-pill-info);
+}
+.door-dual[data-stance="wider"] {
+  --dv-color: var(--controlling);
+  --dv-text: var(--controlling-text);
+  --dv-bg: var(--sim-pill-good);
+}
+.door-dual .door-side-panel,
+.door-dual .door-side-foot { display: contents; }
+.door-dual .door-cycle-btn { display: none; }
+.door-dual .door-steps {
+  grid-area: steps / steps / controls / controls;
+  display: flex;
+  flex-flow: row wrap;
+  gap: 6px;
+  padding-right: 225px;
+  border: 0;
+}
+.door-dual .door-steps .mode-pill {
+  width: auto;
+  min-height: 36px;
+  padding: 6px 12px;
+  gap: 8px;
+  font-size: 13px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--box);
+}
+.door-dual .door-steps .mode-pill.active {
+  color: var(--dv-text);
+  border-color: var(--dv-color);
+  background: var(--dv-bg);
+}
+.door-dual .door-mode-dot { opacity: 1; }
+.door-dual .door-mode-deg { font-size: 11.5px; }
+.door-dual .dv-transport {
+  grid-area: controls;
+  justify-self: end;
+  align-self: center;
+  display: flex;
+  gap: 8px;
+}
+.door-dual .dv-transport button { min-height: 36px; border-radius: 999px; }
+.door-dual button:focus-visible,
+.door-dual input:focus-visible { outline: 2px solid var(--dv-text); outline-offset: 2px; }
+.door-dual .door-canvas,
+.door-dual .dv-perspective {
+  grid-area: plan;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  gap: 7px;
+}
+.door-dual .dv-perspective { grid-area: room; }
+.door-dual .dv-heading {
+  color: var(--muted);
+  font: 11px/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .055em;
+}
+.door-dual .door-canvas svg,
+.door-dual .dv-room {
+  display: block;
+  width: 100%;
+  height: clamp(300px,26vw,378px);
+  position: relative;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--box);
+}
+.door-dual .door-canvas svg { background: var(--surface); }
+.door-dual .door-canvas svg text { font-size: 15px; }
+.door-dual #simMark42 text { transform: translateX(38px); }
+.door-dual #simMark84 text { transform: translateY(14px); }
+.door-dual #simMark20 text { transform: translateX(8px); }
+.door-dual .dv-room canvas { position: absolute; width: 100%; height: 100%; }
+.door-dual .dv-status {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  font: 500 11.5px/1.5 var(--font-mono);
+  border-radius: 999px;
+  background: var(--header-bg);
+  border: 1px solid var(--dv-color);
+  color: var(--dv-text);
+}
+.door-dual[data-stance="wider"] .dv-status { left: auto; right: 10px; top: 10px; bottom: auto; }
+.door-dual:has(.dv-target:not([hidden])) .door-reach-status[data-state="ok"] { display: none; }
+.door-dual:has(.dv-target:not([hidden])) .dv-status {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.door-dual:has(.dv-target:not([hidden])) .dv-status::before { background: var(--accent); }
+.door-dual .dv-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--dv-color);
+  border-radius: 50%;
+}
+.door-dual .dv-target {
+  position: absolute;
+  width: 29px;
+  height: 29px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 0 1px var(--header-bg);
+}
+.door-dual .door-scrub { grid-area: scrub; gap: 0; }
+.door-dual .door-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg,var(--dv-color) var(--dv-progress),var(--stroke) var(--dv-progress));
+}
+.door-dual .door-slider::-moz-range-progress { background: var(--dv-color); }
+.door-dual .door-takeaway {
+  grid-area: caption;
+  border-left: 3px solid var(--dv-color);
+  padding: 2px 0 2px 12px;
+  max-width: none;
+  color: var(--ink-body);
+}
+@media (max-width: 959px) {
+  .door-workbench.door-dual {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: 'steps' 'room' 'plan' 'scrub' 'controls' 'caption';
+    gap: 8px;
+  }
+  .door-dual .door-steps { grid-area: steps; padding-right: 0; }
+  .door-dual .dv-transport { justify-self: center; }
+  .door-dual .dv-room { height: clamp(240px,48vw,348px); }
+  .door-dual .door-canvas svg { height: clamp(210px,40vw,316px); }
+}
+@media (max-width: 640px) {
+  .door-dual .dv-heading { font-size: 10.5px; }
+  .door-dual :is(.door-canvas,.dv-perspective) { gap: 4px; }
+  .door-dual .door-steps {
+    display: grid;
+    grid-template-columns: .88fr 1.02fr 1.2fr;
+    gap: 4px;
+  }
+  .door-dual .door-steps .mode-pill {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 3px;
+    font-size: 11.5px;
+    text-align: center;
+    border-radius: var(--radius-sm);
+    gap: 2px;
+  }
+  .door-dual .door-mode-dot { display: none; }
+  .door-dual .door-mode-label { margin: auto 0; }
+  .door-dual .dv-status { font-size: 10px; padding: 3px 7px; left: 7px; bottom: 7px; }
+  .door-dual .dv-target { width: 21px; height: 21px; }
+  .door-dual .door-scrub-head { flex-wrap: wrap; }
+  .door-dual .door-canvas svg text { font-size: 17px; }
+  .door-dual .door-takeaway { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .door-dual .dv-target:not([hidden]) { animation: doorview-loss 440ms ease-out paused; }
+  .door-dual.dv-active .dv-target:not([hidden]) { animation-play-state: running; }
+}
+@keyframes doorview-loss {
+  from { opacity: .38; transform: translate(-50%,-50%) scale(1.5); }
+  to { opacity: 1; transform: translate(-50%,-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door-dual .dv-transport { display: none; }
+  .door-dual .door-steps { padding: 0; }
+}

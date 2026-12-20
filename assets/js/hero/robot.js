@@ -11,7 +11,7 @@ const clamp = THREE.MathUtils.clamp;
 function finishes(css) {
   const color = (token) => new THREE.Color(css(token));
   const material = (token, roughness, metalness = 0, extra = {}) => new THREE.MeshPhysicalMaterial({
-    color: color(token), roughness, metalness, ...extra,
+    color: color(token), roughness, metalness, userData: { token }, ...extra,
   });
 
   // Fine vertical brushing on the alloy. One repeating strip.
@@ -496,7 +496,7 @@ function buildLift(root, m) {
 // ---------- expressions ----------
 // Neutral between tasks, focused while it works, happy for a moment after it
 // finishes a stow. Blinks are deterministic in controller time.
-const FOCUS = new Set(['plan', 'approach', 'reach', 'grasp', 'lift']);
+const FOCUS = new Set(['plan', 'approach', 'reach', 'grasp', 'lift', 'pull', 'step', 'wipe']);
 function createFace(face) {
   const now = { open: 1, squint: 0, happy: 0, look: 0 };
   let lastT = null, lastPhase = 'idle', happyUntil = -1;
@@ -507,7 +507,8 @@ function createFace(face) {
     if (lastT !== null && t < lastT) happyUntil = -1;
     lastT = t;
     // Smile once the stow move has finished and the arm is back.
-    if (lastPhase === 'stow' && state.phase !== 'stow') happyUntil = t + 2.2;
+    if ((lastPhase === 'stow' && state.phase !== 'stow' && !state.mode) ||
+        (lastPhase !== 'complete' && state.phase === 'complete')) happyUntil = t + 2.2;
     lastPhase = state.phase;
     const happy = t < happyUntil ? 1 : 0;
     const squint = !happy && FOCUS.has(state.phase) ? 1 : 0;
@@ -516,7 +517,7 @@ function createFace(face) {
     const blink = (t % period) < 0.15 ? Math.sin((t % period) / 0.15 * Math.PI) : 0;
     now.happy = approach(now.happy, happy, 14, dt);
     // Only look up at the viewer when nothing else is queued.
-    now.look = approach(now.look, happy && state.phase === 'idle' ? 1 : 0, 4.5, dt);
+    now.look = approach(now.look, happy && (state.phase === 'idle' || state.phase === 'complete') ? 1 : 0, 4.5, dt);
     now.squint = approach(now.squint, squint, 10, dt);
     const open = (1 - 0.34 * now.squint) * (1 - 0.92 * blink) * (1 - now.happy);
     for (let i = 0; i < 2; i++) {
@@ -630,5 +631,10 @@ export function buildMorphi(kin, css, shadowTex) {
     group.quaternion.copy(gear.quaternion).multiply(base.quaternion);
     group.rotateY(yaw - gear.rotation.y);
   }
-  return { root, applyState, seatOnTray };
+  function recolor() {
+    for (const finish of Object.values(m)) {
+      if (finish.userData?.token) finish.color.set(css(finish.userData.token));
+    }
+  }
+  return { root, applyState, seatOnTray, recolor };
 }

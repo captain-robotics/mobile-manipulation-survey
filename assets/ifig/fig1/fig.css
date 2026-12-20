@@ -1,104 +1,550 @@
-/* Figure 1 · one window and a guided caption track. */
+/* Figure 1 · native three-column overview with a guided camera.
+   Every colour is a site token (Neon R6 §0 / §G); new-palette tokens fall
+   back to tokens that already exist so the swap and dark theme just work. */
 .ifig-fig1 {
-  --f1-color: var(--muted);
-  --f1-text: var(--muted);
+  --f1-card: var(--card, var(--box));
+  --f1-focus: var(--accent);
+  --f1-q1: var(--accent);
+  --f1-q2: var(--planning);
+  --f1-q3: var(--controlling);
+  --f1-fail: var(--signal-fail, var(--accent));
+  --f1-fail-text: var(--signal-fail-text, var(--accent-text));
+  --f1-plum: var(--plum, color-mix(in srgb, var(--planning) 58%, var(--accent)));
+  --f1-acting-text: var(--acting-text, var(--acting));
+  --f1-src-teleop: var(--src-teleop, var(--controlling));
+  --f1-src-sensorized: var(--src-sensorized, var(--f1-plum));
+  --f1-src-human: var(--src-human, var(--highlight));
+  --f1-src-sim: var(--src-sim, var(--planning));
+  --f1-color: var(--f1-focus);
+  --f1-text: var(--accent-text);
   width: 100%;
   min-width: 0;
   font-family: var(--font-sans);
   color: var(--ink);
   container-type: inline-size;
+  outline: none;
 }
-.ifig-fig1[data-chapter="q1"], .ifig-fig1 [data-chapter="q1"] {
-  --f1-color: var(--accent);
-  --f1-text: var(--accent-text);
-}
-.ifig-fig1[data-chapter="q2"], .ifig-fig1 [data-chapter="q2"] {
-  --f1-color: var(--planning);
-  --f1-text: var(--planning);
-}
-.ifig-fig1[data-chapter="q3"], .ifig-fig1 [data-chapter="q3"] {
-  --f1-color: var(--controlling);
-  --f1-text: var(--controlling-text);
-}
-.ifig-fig1 [hidden] { display: none; }
-.ifig-fig1:focus-visible, .ifig-fig1 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
+.ifig-fig1[data-chapter="q1"], .ifig-fig1 [data-chapter="q1"] { --f1-color: var(--f1-q1); --f1-text: var(--accent-text); }
+.ifig-fig1[data-chapter="q2"], .ifig-fig1 [data-chapter="q2"] { --f1-color: var(--f1-q2); --f1-text: var(--planning); }
+.ifig-fig1[data-chapter="q3"], .ifig-fig1 [data-chapter="q3"] { --f1-color: var(--f1-q3); --f1-text: var(--controlling-text); }
+.ifig-fig1 [hidden] { display: none !important; }
+.ifig-fig1:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+
+/* ---------- toolbar ---------- */
 .ifig-fig1 .ifig-dot { background: var(--f1-color); }
 .ifig-fig1 .ifig-chip[data-chapter][aria-pressed="true"] {
   color: var(--f1-text);
   border-color: var(--f1-color);
-  background: color-mix(in srgb, var(--f1-color) 9%, var(--box));
+  background: color-mix(in srgb, var(--f1-color) 10%, var(--f1-card));
 }
+.ifig-fig1 .f1-transport { margin-left: auto; }
 .ifig-fig1 .f1-counter {
-  margin-right: 6px;
-  font: 450 11.5px/1 var(--font-mono);
+  margin-right: 4px;
+  font: 500 11.5px/1 var(--font-mono);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ifig-fig1 .f1-hold {
+  font: 500 10.5px/1 var(--font-mono);
+  color: var(--accent-text);
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.ifig-fig1 .f1-hold:empty { display: none; }
+.ifig-fig1 .f1-hold::before { content: 'Ⅱ '; opacity: .7; }
+.ifig-fig1 .f1-play { min-width: 86px; }
+.ifig-fig1 .f1-play .f1-i-pause, .ifig-fig1 .f1-play.is-playing .f1-i-play { display: none; }
+.ifig-fig1 .f1-play.is-playing .f1-i-pause { display: inline; }
+.ifig-fig1.is-held .f1-play { border-style: dashed; }
+
+/* ---------- viewport + camera stage ---------- */
+.ifig-fig1 .f1-window { position: relative; }
+.ifig-fig1 .f1-sizer { display: none; }
+.ifig-fig1 .f1-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1214 / 704;
+  overflow: hidden;
+  border: 1px solid var(--line, var(--rail));
+  border-radius: var(--radius-md, 10px);
+  background: var(--panel);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  contain: layout paint;
+}
+.ifig-fig1 .f1-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  font-size: 11px;
+  line-height: 1.25;
+}
+.ifig-fig1 .f1-stage.is-flying { will-change: transform; }
+.ifig-fig1 .f1-stage > * { position: absolute; box-sizing: border-box; }
+.ifig-fig1 .f1-stage img { display: block; pointer-events: none; }
+.ifig-fig1 .f1-stage [data-region] { cursor: pointer; }
+
+/* Region tones */
+.ifig-fig1 .f1-stage [data-region^="q1"] { --f1-tone: var(--f1-q1); }
+.ifig-fig1 .f1-stage [data-region^="q2"] { --f1-tone: var(--f1-q2); }
+.ifig-fig1 .f1-stage [data-region^="q3"] { --f1-tone: var(--f1-q3); }
+
+/* Focus / dim states (opacity only: no veil, no filter) */
+.ifig-fig1 .f1-stage > [data-region] {
+  transition: opacity 420ms ease, border-color 320ms ease, box-shadow 320ms ease,
+    background-color 320ms ease, color 320ms ease, transform 420ms cubic-bezier(.2, .7, .2, 1);
+}
+.ifig-fig1[data-mode="global"] .f1-stage > [data-state="dim"] { opacity: .55; }
+.ifig-fig1[data-mode="local"] .f1-stage > [data-state="dim"] { opacity: .5; }
+.ifig-fig1 .f1-stage > [data-state="sib"] { opacity: .72; }
+
+/* Column + section plates */
+.ifig-fig1 .f1-frame {
+  border: 1.5px solid var(--stroke);
+  border-radius: 10px;
+  background: var(--f1-card);
+}
+.ifig-fig1 .f1-frame.is-ghost {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 12px;
+}
+.ifig-fig1 .f1-frame[data-state="focus"] {
+  border-color: var(--f1-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--f1-focus) 18%, transparent);
+}
+.ifig-fig1 .f1-frame.is-ghost[data-state="focus"] { background: color-mix(in srgb, var(--f1-focus) 4%, transparent); }
+.ifig-fig1 .f1-frame[data-state="path"]:not(.is-ghost) { border-color: color-mix(in srgb, var(--f1-focus) 38%, var(--stroke)); }
+
+/* Column headers */
+.ifig-fig1 .f1-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--stroke);
+  border-top: 3px solid var(--f1-tone);
+  border-radius: 8px;
+  background: var(--f1-card);
+  color: var(--ink);
+  font: 650 15.5px/1.1 var(--font-sans);
+  letter-spacing: -.005em;
+  white-space: nowrap;
+}
+.ifig-fig1 .f1-head b {
+  font: 600 11px/1 var(--font-mono);
+  color: var(--f1-tone);
+  letter-spacing: .04em;
+}
+.ifig-fig1 .f1-head.is-lift {
+  transform: translateY(-2px) scale(1.035);
+  background: color-mix(in srgb, var(--f1-tone) 12%, var(--f1-card));
+  border-color: color-mix(in srgb, var(--f1-tone) 55%, var(--stroke));
+  border-top-color: var(--f1-tone);
+  box-shadow: 0 8px 20px -10px var(--shadow-float);
+}
+.ifig-fig1 .f1-chev {
+  font: 400 22px/1 var(--font-sans);
+  color: var(--faint);
+  pointer-events: none;
+}
+.ifig-fig1 .f1-chev-sm { font-size: 17px; }
+
+/* Section title bands */
+.ifig-fig1 .f1-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--stroke);
+  border-radius: 10px 10px 0 0;
+  background: color-mix(in srgb, var(--f1-tone) 7%, var(--f1-card));
+  color: var(--ink);
+  font: 640 14px/1 var(--font-sans);
+  white-space: nowrap;
+  transform-origin: 50% 100%;
+}
+.ifig-fig1 .f1-band b {
+  font: 600 12.5px/1 var(--font-mono);
+  color: var(--f1-tone);
+}
+.ifig-fig1 .f1-band.is-lift,
+.ifig-fig1 .f1-band[data-state="focus"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-bottom-color: color-mix(in srgb, var(--f1-focus) 40%, var(--stroke));
+}
+.ifig-fig1 .f1-band.is-lift { transform: translateY(-3px) scale(1.04); border-radius: 9px; box-shadow: 0 6px 16px -9px var(--shadow-float); }
+.ifig-fig1 .f1-band.is-lift b, .ifig-fig1 .f1-band[data-state="focus"] b { color: var(--accent-text); }
+
+/* Inner boxes */
+.ifig-fig1 .f1-box {
+  border: 1px solid var(--stroke);
+  border-radius: 9px;
+  background: var(--box);
+  overflow: hidden;
+}
+.ifig-fig1 .f1-box.is-bare { border-color: transparent; background: transparent; overflow: visible; }
+.ifig-fig1 .f1-box[data-state="focus"]:not(.is-bare) {
+  border-color: var(--f1-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--f1-focus) 20%, transparent), 0 8px 22px -10px var(--shadow-float);
+  transform: scale(1.015);
+}
+.ifig-fig1 .f1-data[data-state="focus"] {
+  border-color: var(--f1-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--f1-focus) 20%, transparent);
+  border-radius: 10px;
+}
+.ifig-fig1 .f1-box-title {
+  position: absolute;
+  left: 0; right: 0; top: 8px;
+  text-align: center;
+  font: 660 12.5px/1.1 var(--font-sans);
+  color: var(--ink);
+}
+.ifig-fig1 .f1-box-band {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 27px;
+  display: flex; align-items: center; justify-content: center;
+  border-bottom: 1px solid var(--stroke);
+  background: color-mix(in srgb, var(--planning) 7%, var(--f1-card));
+  color: var(--planning);
+  font: 650 11.5px/1 var(--font-sans);
+  white-space: nowrap;
+}
+
+/* ---------- Q1 door cards ---------- */
+.ifig-fig1 .f1-card { background: var(--box); }
+.ifig-fig1 .f1-card-title {
+  position: absolute;
+  left: 0; right: 0; top: 9px;
+  text-align: center;
+  font: 660 14px/1 var(--font-sans);
+  color: var(--ink);
+}
+.ifig-fig1 .f1-door { position: absolute; left: 26px; top: 26px; width: 146px; height: 146px; }
+.ifig-fig1 .f1-door img, .ifig-fig1 .f1-door svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ifig-fig1 .f1-mark-path { fill: var(--f1-plum); }
+.ifig-fig1 .f1-mark-x { fill: var(--f1-fail); }
+.ifig-fig1 .f1-badge {
+  position: absolute;
+  left: 50%; bottom: 9px;
+  transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 20px;
+  padding: 0 9px;
+  border: 1.2px solid var(--f1-badge);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--f1-badge) 10%, var(--f1-card));
+  color: var(--f1-badge-text, var(--f1-badge));
+  font: 650 11px/1 var(--font-sans);
+  white-space: nowrap;
+}
+.ifig-fig1 .f1-badge b { font-weight: 800; }
+.ifig-fig1 .f1-badge.is-fail { --f1-badge: var(--f1-fail); --f1-badge-text: var(--f1-fail-text); }
+.ifig-fig1 .f1-badge.is-plan { --f1-badge: var(--planning); }
+.ifig-fig1 .f1-badge.is-ctrl { --f1-badge: var(--controlling); --f1-badge-text: var(--controlling-text); }
+
+/* ---------- §3 PAC strata ---------- */
+.ifig-fig1 .f1-strata { position: absolute; left: 10px; top: 30px; width: 270px; height: 156px; overflow: visible; }
+.ifig-fig1 .f1-st-p { fill: color-mix(in srgb, var(--planning) 8%, var(--f1-card)); }
+.ifig-fig1 .f1-st-a { fill: color-mix(in srgb, var(--acting) 8%, var(--f1-card)); }
+.ifig-fig1 .f1-st-c { fill: color-mix(in srgb, var(--controlling) 8%, var(--f1-card)); }
+.ifig-fig1 .f1-st-frame { fill: none; stroke: color-mix(in srgb, var(--planning) 26%, var(--stroke)); stroke-width: 1.2; }
+.ifig-fig1 .f1-st-line { stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 3; }
+.ifig-fig1 .f1-lobe { stroke-width: 1.5; stroke-linejoin: round; }
+.ifig-fig1 .f1-lobe-a { fill: color-mix(in srgb, var(--planning) 18%, var(--f1-card)); stroke: var(--planning); }
+.ifig-fig1 .f1-lobe-p { fill: color-mix(in srgb, var(--acting) 18%, var(--f1-card)); stroke: var(--acting); }
+.ifig-fig1 .f1-lobe-c { fill: color-mix(in srgb, var(--controlling) 18%, var(--f1-card)); stroke: var(--controlling); }
+.ifig-fig1 .f1-arr { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ifig-fig1 .f1-arr-p { stroke: var(--planning); }
+.ifig-fig1 .f1-arr-a { stroke: var(--acting); }
+.ifig-fig1 .f1-arr-c { stroke: var(--controlling); }
+.ifig-fig1 .f1-fill-p { fill: var(--planning); }
+.ifig-fig1 .f1-fill-a { fill: var(--acting); }
+.ifig-fig1 .f1-fill-c { fill: var(--controlling); }
+.ifig-fig1 .f1-ink-p { fill: var(--planning); }
+.ifig-fig1 .f1-ink-a { fill: var(--f1-acting-text); }
+.ifig-fig1 .f1-ink-c { fill: var(--controlling-text); }
+.ifig-fig1 .f1-st-letter { fill: var(--f1-card); font: 700 15px/1 var(--font-sans); }
+.ifig-fig1 .f1-st-name { font: 700 13px/1 var(--font-sans); }
+.ifig-fig1 .f1-st-sub { fill: var(--muted); font: 450 8.8px/1 var(--font-sans); }
+.ifig-fig1 .f1-lobe-label { font: 680 10.5px/1 var(--font-sans); }
+.ifig-fig1 .f1-legend {
+  position: absolute;
+  left: 12px; right: 8px; bottom: 7px;
+  display: flex; align-items: center; gap: 5px;
+  font: italic 450 8.8px/1 var(--font-sans);
   color: var(--muted);
   white-space: nowrap;
 }
-.ifig-fig1 .f1-transport { margin-left: auto; }
-.ifig-fig1 .icon-only { font-size: 16px; }
-.ifig-fig1 .f1-play { min-width: 80px; }
+.ifig-fig1 .f1-dash { width: 18px; border-top: 1.2px dashed var(--faint); }
+.ifig-fig1 .f1-updown { margin-left: 14px; font-style: normal; color: var(--planning); letter-spacing: -2px; }
 
-.ifig-fig1 .f1-canvas {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3600 / 2074;
-  background: var(--fig-mat);
-  border-radius: 6px;
-  outline: 1px solid var(--stroke);
-  overflow: hidden;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.ifig-fig1 .f1-base-img, .ifig-fig1 .f1-overlay {
+/* ---------- §3 routes ---------- */
+.ifig-fig1 .f1-route { position: absolute; left: 14px; right: 14px; }
+.ifig-fig1 .f1-route.is-gen { top: 32px; --f1-r: var(--planning); --f1-r-text: var(--planning); }
+.ifig-fig1 .f1-route.is-spec { top: 122px; --f1-r: var(--acting); --f1-r-text: var(--f1-acting-text); }
+.ifig-fig1 .f1-route.is-spec::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+  left: 0; right: 0; top: -12px;
+  border-top: 1px solid var(--stroke);
 }
-.ifig-fig1 .f1-veil {
-  fill: var(--backdrop);
-  fill-opacity: .64;
-}
-.ifig-fig1 .f1-frame {
-  stroke: var(--f1-color);
-  stroke-width: 2.5px;
-}
-.ifig-fig1 .f1-tag {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0;
-  padding: 3px 6px;
-  border-radius: 5px;
-  color: var(--page);
-  background: var(--f1-text);
-  font: 550 11px/1.15 var(--font-mono);
-  letter-spacing: .015em;
+.ifig-fig1 .f1-route-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; white-space: nowrap; }
+.ifig-fig1 .f1-route-head strong { font: 700 13px/1.1 var(--font-sans); color: var(--ink); }
+.ifig-fig1 .f1-route-head em { font: 500 10.2px/1.1 var(--font-sans); font-style: normal; color: var(--f1-r-text); }
+.ifig-fig1 .f1-route-flow { display: flex; align-items: center; margin-top: 10px; gap: 0; }
+.ifig-fig1 .f1-node {
+  display: inline-flex; align-items: center; gap: 3px;
+  height: 32px;
+  padding: 0 6px 0 6px;
+  border: 1.3px solid var(--f1-n);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--f1-n) 8%, var(--f1-card));
+  font: 650 10px/1 var(--font-sans);
+  color: var(--ink);
   white-space: nowrap;
-  transform: translate(0, -56%);
 }
-.ifig-fig1 .f1-hit {
-  display: block;
+.ifig-fig1 .f1-node.is-p { --f1-n: var(--planning); width: 158px; }
+.ifig-fig1 .f1-node.is-a { --f1-n: var(--acting); width: 158px; }
+.ifig-fig1 .f1-node.is-c { --f1-n: var(--controlling); width: 112px; justify-content: center; }
+.ifig-fig1 .f1-node > span { margin-left: 3px; overflow: hidden; text-overflow: ellipsis; }
+.ifig-fig1 .f1-l {
+  display: inline-grid; place-items: center;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  font: 700 8.5px/1 var(--font-sans);
+  font-style: normal;
+  color: var(--f1-card);
+}
+.ifig-fig1 .f1-l + .f1-l { margin-left: -1px; }
+.ifig-fig1 .f1-p { background: var(--planning); }
+.ifig-fig1 .f1-a { background: var(--acting); }
+.ifig-fig1 .f1-c { background: var(--controlling); }
+.ifig-fig1 .f1-via {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px 8px;
+  text-align: center;
+  font: italic 450 9px/1 var(--font-sans);
+  color: var(--f1-r-text);
+  white-space: nowrap;
+}
+.ifig-fig1 .f1-via::after {
+  content: '';
   position: absolute;
-  border-radius: 7px;
-  touch-action: manipulation;
-  cursor: pointer;
+  left: 6px; right: 6px; bottom: 2px;
+  border-top: 1.4px solid var(--ink);
 }
-.ifig-fig1 .f1-hit:focus-visible {
-  outline: 2px dashed var(--ink);
-  outline-offset: -4px;
+.ifig-fig1 .f1-via::before {
+  content: '';
+  position: absolute;
+  right: 4px; bottom: -1.2px;
+  border: 3.6px solid transparent;
+  border-left: 6px solid var(--ink);
+  border-right: 0;
 }
 
-/* Caption and clickable rail stay on the same paper panel as the toolbar. */
+/* ---------- §4 data pyramid ---------- */
+.ifig-fig1 .f1-tier {
+  position: absolute;
+  left: 0;
+  width: 196px;
+  display: grid;
+  grid-template-rows: 18px 1fr;
+  background: var(--f1-src);
+}
+.ifig-fig1 .f1-tier[data-src="teleop"] { --f1-src: var(--f1-src-teleop); }
+.ifig-fig1 .f1-tier[data-src="sensorized"] { --f1-src: var(--f1-src-sensorized); }
+.ifig-fig1 .f1-tier[data-src="human"] { --f1-src: var(--f1-src-human); }
+.ifig-fig1 .f1-tier[data-src="sim"] { --f1-src: var(--f1-src-sim); }
+.ifig-fig1 .f1-tier-band {
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--f1-src) 14%, var(--f1-card));
+  color: color-mix(in srgb, var(--f1-src) 82%, var(--ink));
+  font: 680 10.4px/1 var(--font-sans);
+  white-space: nowrap;
+  border-bottom: 1.5px solid var(--f1-src);
+}
+.ifig-fig1 .f1-tier img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- §4 processing & observation ---------- */
+.ifig-fig1 .f1-pill {
+  position: absolute;
+  left: 18px; right: 18px;
+  height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.3px solid color-mix(in srgb, var(--planning) 45%, var(--stroke));
+  border-radius: 11px;
+  background: var(--f1-card);
+  font: 650 10.6px/1 var(--font-sans);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.ifig-fig1 .f1-vline {
+  position: absolute;
+  left: calc(50% - .75px);
+  width: 1.5px;
+  background: var(--planning);
+}
+.ifig-fig1 .f1-vline::after {
+  content: '';
+  position: absolute;
+  left: -3px; bottom: -4px;
+  border: 3.75px solid transparent;
+  border-top: 5px solid var(--planning);
+  border-bottom: 0;
+}
+.ifig-fig1 .f1-scene { position: absolute; border-radius: 8px; overflow: hidden; }
+.ifig-fig1 .f1-scene img { width: 100%; height: 100%; object-fit: cover; }
+.ifig-fig1 .f1-body {
+  position: absolute;
+  padding: 2px 4px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--f1-card) 86%, transparent);
+  font: 700 10.5px/1 var(--font-sans);
+}
+.ifig-fig1 .f1-body.is-head { color: var(--controlling-text); }
+.ifig-fig1 .f1-body.is-waist { color: var(--f1-plum); }
+.ifig-fig1 .f1-body.is-base { color: var(--planning); }
+.ifig-fig1 .f1-cam {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 3px 6px;
+  border: 1.3px solid var(--f1-cam);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--f1-cam) 12%, var(--f1-card));
+  color: color-mix(in srgb, var(--f1-cam) 70%, var(--ink));
+  font: 680 9.4px/1 var(--font-sans);
+  white-space: nowrap;
+}
+.ifig-fig1 .f1-cam.is-cam { --f1-cam: var(--planning); }
+.ifig-fig1 .f1-cam.is-eef { --f1-cam: var(--highlight); }
+
+/* ---------- §5 representation & embodiments ---------- */
+.ifig-fig1 .f1-glyphs {
+  position: absolute;
+  left: 8px; right: 8px; top: 66px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  font: 650 11px/1 var(--font-sans);
+  color: var(--ink);
+}
+.ifig-fig1 .f1-glyphs > span { display: grid; justify-items: center; gap: 5px; }
+.ifig-fig1 .f1-glyph { display: block; width: 38px; height: 27px; color: var(--ink); }
+.ifig-fig1 .f1-glyph svg { width: 100%; height: 100%; overflow: visible; }
+.ifig-fig1 .f1-glyph .f1-gnode { fill: var(--f1-card); stroke: var(--ink); }
+.ifig-fig1 .f1-ax-x { stroke: var(--f1-fail); }
+.ifig-fig1 .f1-ax-y { stroke: var(--controlling); }
+.ifig-fig1 .f1-ax-z { stroke: var(--planning); }
+.ifig-fig1 .f1-ax-o { fill: var(--muted); }
+.ifig-fig1 .f1-enc-a { fill: var(--planning); }
+.ifig-fig1 .f1-enc-b { fill: color-mix(in srgb, var(--planning) 50%, var(--f1-card)); }
+.ifig-fig1 .f1-enc-c { fill: var(--acting); }
+.ifig-fig1 .f1-enc-d { fill: color-mix(in srgb, var(--acting) 50%, var(--f1-card)); }
+.ifig-fig1 .f1-embodiments {
+  position: absolute;
+  left: 6px; right: 6px; top: 152px; bottom: 4px;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+  font: 650 10.8px/1 var(--font-sans);
+  color: var(--ink);
+}
+.ifig-fig1 .f1-embodiments > span { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 2px; min-height: 0; }
+.ifig-fig1 .f1-embodiments img { height: 58px; width: auto; max-width: 100%; object-fit: contain; align-self: end; }
+
+/* ---------- §6 radar ---------- */
+.ifig-fig1 .f1-radar { position: absolute; left: 0; top: 0; width: 240px; height: 176px; overflow: visible; }
+.ifig-fig1 .f1-rd-ring { fill: none; stroke: var(--stroke); stroke-width: .8; }
+.ifig-fig1 .f1-rd-ring:first-child { fill: color-mix(in srgb, var(--planning) 3%, var(--f1-card)); }
+.ifig-fig1 .f1-rd-spoke { stroke: var(--stroke); stroke-width: .7; }
+.ifig-fig1 .f1-rd-tick { fill: var(--faint); font: 450 6.8px/1 var(--font-mono); }
+.ifig-fig1 .f1-rd-label { fill: var(--ink); font: 620 8.2px/1 var(--font-sans); }
+.ifig-fig1 polyline.f1-rd-agent { fill: none; stroke: var(--f1-plum); stroke-width: 1.8; stroke-dasharray: 4 2.5; }
+.ifig-fig1 polyline.f1-rd-non { fill: color-mix(in srgb, var(--acting) 10%, transparent); stroke: var(--acting); stroke-width: 1.8; }
+.ifig-fig1 circle.f1-rd-agent { fill: var(--f1-plum); stroke: var(--f1-card); stroke-width: .8; }
+.ifig-fig1 circle.f1-rd-non { fill: var(--acting); stroke: var(--f1-card); stroke-width: .8; }
+.ifig-fig1 .f1-rd-legend {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: center; gap: 16px;
+  padding-top: 5px;
+  border-top: 1px solid var(--rail);
+  font: 650 9.4px/1 var(--font-sans);
+}
+.ifig-fig1 .f1-rd-legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.ifig-fig1 .f1-rd-legend i { width: 16px; border-top: 2px solid; }
+.ifig-fig1 .f1-rd-legend .is-agent { color: var(--f1-plum); }
+.ifig-fig1 .f1-rd-legend .is-agent i { border-top-style: dashed; }
+.ifig-fig1 .f1-rd-legend .is-non { color: var(--f1-acting-text); }
+
+/* ---------- §7 applications ---------- */
+.ifig-fig1 .f1-apps > * { position: absolute; }
+.ifig-fig1 .f1-app-arc { left: 0; top: 0; width: 240px; height: 162px; overflow: visible; }
+.ifig-fig1 .f1-app-arc path { fill: none; stroke: color-mix(in srgb, var(--planning) 50%, transparent); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.ifig-fig1 .f1-app {
+  display: grid;
+  grid-template-rows: 1fr 17px;
+  border: 1.3px solid color-mix(in srgb, var(--planning) 38%, var(--stroke));
+  border-radius: 8px;
+  background: var(--f1-card);
+  overflow: hidden;
+  font: 680 9.6px/17px var(--font-sans);
+  color: var(--ink);
+  text-align: center;
+  white-space: nowrap;
+}
+.ifig-fig1 .f1-app img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+.ifig-fig1 .f1-deploy {
+  transform: translate(-50%, -50%);
+  padding: 3px 8px;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: var(--f1-card);
+  font: 500 9px/1 var(--font-sans);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- §8 challenges ---------- */
+.ifig-fig1 .f1-chal { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 6px; }
+.ifig-fig1 .f1-ch {
+  display: grid;
+  grid-template-rows: 30px 1fr;
+  justify-items: center;
+  align-content: start;
+  padding: 8px 4px 4px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: var(--box);
+  font: 650 8.6px/1.2 var(--font-sans);
+  color: var(--ink);
+  text-align: center;
+}
+.ifig-fig1 .f1-ch i { width: 22px; height: 22px; color: var(--ink); }
+.ifig-fig1 .f1-ch svg { width: 100%; height: 100%; }
+.ifig-fig1.is-zh .f1-ch { font-size: 9.4px; }
+
+/* Hover affordance: regions are clickable */
+@media (hover: hover) and (pointer: fine) {
+  .ifig-fig1 .f1-box:not(.is-bare):hover,
+  .ifig-fig1 .f1-head:hover,
+  .ifig-fig1 .f1-band:hover { border-color: color-mix(in srgb, var(--f1-focus) 55%, var(--stroke)); }
+  .ifig-fig1 .f1-frame:not(.is-ghost):hover { border-color: color-mix(in srgb, var(--f1-focus) 35%, var(--stroke)); }
+}
+
+/* ---------- caption + step track ---------- */
 .ifig-fig1 .f1-caption {
   display: block;
   margin-top: 10px;
   padding: 10px 8px 0;
-  background: var(--panel);
+  background: transparent;
   border: 0;
 }
 .ifig-fig1 .f1-line {
@@ -107,6 +553,7 @@
   gap: 6px 20px;
   padding-left: 14px;
   border-left: 3px solid var(--f1-color);
+  transition: border-color 320ms ease;
 }
 .ifig-fig1 .f1-script { flex: 1; min-width: 0; }
 .ifig-fig1 .f1-meta {
@@ -114,7 +561,7 @@
   font: 600 11px/1.4 var(--font-mono);
   color: var(--f1-text);
   text-transform: uppercase;
-  letter-spacing: .06em;
+  letter-spacing: .05em;
 }
 .ifig-fig1 .f1-sentence {
   color: var(--ink);
@@ -122,10 +569,7 @@
   font: 460 16px/1.42 var(--font-sans);
   text-wrap: pretty;
 }
-.ifig-fig1 .ifig-readout-link {
-  padding: 9px 0;
-  align-self: center;
-}
+.ifig-fig1 .ifig-readout-link { padding: 9px 0; align-self: center; }
 .ifig-fig1 .f1-track, .ifig-fig1 .f1-rail { display: flex; }
 .ifig-fig1 .f1-track { gap: 16px; margin-top: 8px; }
 .ifig-fig1 .f1-segment { flex-basis: 0; min-width: 0; }
@@ -139,14 +583,14 @@
   touch-action: manipulation;
 }
 .ifig-fig1 .f1-title {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font: 450 11.5px/1.25 var(--font-mono);
   white-space: nowrap;
   text-align: left;
 }
-.ifig-fig1 .is-current .f1-title {
-  color: var(--f1-text);
-  font-weight: 600;
-}
+.ifig-fig1 .is-current .f1-title { color: var(--f1-text); font-weight: 600; }
 .ifig-fig1 .f1-rail { gap: 4px; }
 .ifig-fig1 .f1-tick {
   flex: 1;
@@ -156,6 +600,7 @@
   position: relative;
   border-radius: 4px;
 }
+.ifig-fig1 .f1-tick.is-global { flex: 1.4; }
 .ifig-fig1 .f1-tick::before, .ifig-fig1 .f1-tick i {
   content: '';
   grid-area: 1 / 1;
@@ -163,30 +608,25 @@
   border-radius: 3px;
   background: var(--stroke);
 }
-.ifig-fig1 .f1-tick[aria-current]::before {
-  background: color-mix(in srgb, var(--f1-color) 34%, var(--panel));
-}
-.ifig-fig1 .f1-tick i {
-  background: var(--f1-color);
-  transform-origin: left;
-  opacity: .57;
-}
+.ifig-fig1 .f1-tick.is-global::before, .ifig-fig1 .f1-tick.is-global i { height: 8px; border-radius: 3px; }
+.ifig-fig1 .f1-tick[aria-current]::before { background: color-mix(in srgb, var(--f1-color) 30%, var(--panel)); }
+.ifig-fig1 .f1-tick i { background: var(--f1-color); transform-origin: left; opacity: .57; transform: scaleX(0); }
 .ifig-fig1 .f1-tick[aria-current] i { opacity: 1; }
+.ifig-fig1 .f1-title:focus-visible, .ifig-fig1 .f1-tick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .ifig-fig1 .f1-title:hover { color: var(--f1-text); }
   .ifig-fig1 .f1-tick:hover::before { background: var(--f1-color); }
 }
 
+/* ---------- responsive ---------- */
 @container (max-width: 840px) {
-  .ifig-fig1 .f1-tag, .ifig-fig1 .f1-counter { display: none; }
+  .ifig-fig1 .f1-counter { display: none; }
   .ifig-fig1 .f1-caption { padding-inline: 2px; }
   .ifig-fig1 .f1-meta { font-size: 10.5px; }
   .ifig-fig1 .f1-sentence { font-size: 15px; }
 }
 @container (max-width: 735px) {
   .ifig-fig1 .ifig-bar { margin-bottom: 9px; }
-  .ifig-fig1 .f1-chapters .ifig-chip span:last-child { display: none; }
-  .ifig-fig1 .f1-frame { stroke-width: 1.6px; }
   .ifig-fig1 .f1-line { flex-wrap: wrap; padding-left: 10px; gap: 0; }
   .ifig-fig1 .f1-script { flex-basis: 100%; }
   .ifig-fig1 .ifig-readout-link { padding: 6px 0 3px; }
@@ -195,30 +635,71 @@
   .ifig-fig1 .f1-rail { gap: 2px; }
   .ifig-fig1 .f1-title { font: 500 11px/1.5 var(--font-sans); }
 }
+/* Phone: no camera zoom (PI, 2026-12-21). Instead of shrinking the whole stage to
+   ~0.28x, the viewport becomes a sideways-pannable window: fig.js keeps the stage at
+   >= 676 px wide (~0.56x), sizes .f1-sizer to it (that sets the window height,
+   ~400 px), and pans to each step's region unless the reader has just panned. */
+@container (max-width: 640px) {
+  .ifig-fig1 .f1-viewport {
+    aspect-ratio: auto;
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-behavior: auto;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--faint) 55%, transparent) transparent;
+  }
+  .ifig-fig1 .f1-viewport::-webkit-scrollbar { height: 4px; }
+  .ifig-fig1 .f1-viewport::-webkit-scrollbar-track { background: transparent; }
+  .ifig-fig1 .f1-viewport::-webkit-scrollbar-thumb { border-radius: 2px; background: color-mix(in srgb, var(--faint) 55%, transparent); }
+  .ifig-fig1 .f1-sizer { display: block; width: 676px; height: 399px; pointer-events: none; visibility: hidden; }
+  /* Edge fades show there is more figure to either side. */
+  .ifig-fig1 .f1-window.is-pan::before,
+  .ifig-fig1 .f1-window.is-pan::after {
+    content: '';
+    position: absolute;
+    top: 1px; bottom: 1px;
+    width: 26px;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .ifig-fig1 .f1-window.is-pan::before {
+    left: 1px;
+    border-radius: var(--radius-md, 10px) 0 0 var(--radius-md, 10px);
+    background: linear-gradient(to right, var(--panel), color-mix(in srgb, var(--panel) 0%, transparent));
+  }
+  .ifig-fig1 .f1-window.is-pan::after {
+    right: 1px;
+    border-radius: 0 var(--radius-md, 10px) var(--radius-md, 10px) 0;
+    background: linear-gradient(to left, var(--panel), color-mix(in srgb, var(--panel) 0%, transparent));
+  }
+  .ifig-fig1 .f1-window.is-start::before, .ifig-fig1 .f1-window.is-end::after { opacity: 0; }
+}
 @container (max-width: 560px) {
   .ifig-fig1 .ifig-bar { display: contents; }
-  .ifig-fig1 .f1-chapters, .ifig-fig1 .f1-transport {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 5px;
-  }
-  .ifig-fig1 .f1-chapters { margin-bottom: 10px; }
-  .ifig-fig1 .f1-chapters .ifig-chip { flex: 1; justify-content: center; padding: 0 6px; }
-  .ifig-fig1 .f1-transport { justify-content: center; margin: 0 auto 10px; }
+  .ifig-fig1 .f1-chapters, .ifig-fig1 .f1-transport { display: flex; flex-wrap: nowrap; gap: 5px; }
+  .ifig-fig1 .f1-chapters { margin-bottom: 8px; }
+  .ifig-fig1 .f1-chapters .ifig-chip { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 4px; overflow: hidden; }
+  .ifig-fig1 .f1-chapters .ifig-chip span { overflow: hidden; text-overflow: ellipsis; }
+  .ifig-fig1 .f1-chip-all { flex: .9 1 0 !important; }
+  .ifig-fig1 .f1-chip-q { display: none; }
+  .ifig-fig1 .f1-transport { justify-content: center; margin: 0 auto 10px; flex-wrap: wrap; }
   .ifig-fig1 .f1-transport .ifig-btn { flex: 1; padding: 0 5px; }
   .ifig-fig1 .f1-transport .icon-only { flex: .6; }
-  .ifig-fig1 .f1-transport .f1-replay { min-width: 74px; }
+  .ifig-fig1 .f1-hold { order: 9; flex-basis: 100%; text-align: center; margin-top: 4px; }
   .ifig-fig1 .f1-caption { margin-top: 6px; padding: 8px 0 0; }
   .ifig-fig1 .f1-meta { letter-spacing: .01em; }
   .ifig-fig1 .f1-sentence { font-size: 14.5px; }
   .ifig-fig1 .f1-rail { gap: 1.5px; }
 }
-@container (max-width: 275px) {
-  .ifig-fig1 .f1-title { font-size: 10px; }
-  .ifig-fig1 .f1-track { gap: 5px; }
+@container (max-width: 380px) {
   .ifig-fig1 .f1-chapters .ifig-dot { display: none; }
+  .ifig-fig1 .f1-title { font-size: 10px; }
+  .ifig-fig1 .f1-track { gap: 6px; }
 }
-.ifig-fig1.is-reduced .f1-veil,
-.ifig-fig1.is-reduced .f1-tag,
-.ifig-fig1.is-reduced .f1-light image { display: none; }
-.ifig-fig1.is-reduced * { transition: none; }
+.ifig-fig1.is-reduced *, .ifig-fig1.is-reduced .f1-stage > [data-region] { transition: none !important; }
+.ifig-fig1.is-reduced .f1-box[data-state="focus"], .ifig-fig1.is-reduced .is-lift { transform: none !important; }

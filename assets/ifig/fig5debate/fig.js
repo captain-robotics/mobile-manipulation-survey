@@ -1,5 +1,6 @@
 // Figure 5 — Tool-Using Generalists vs. Action-Native Specialists
-// Paper text, emphasis and speaker order all come from debate-script.json.
+// Paper text, emphasis, rounds and speaker order all come from debate-script.json:
+// moderator question -> openings -> five rounds (one per dimension) -> closing.
 import { createBalance } from './balance.js';
 
 const SIDES = ['generalist', 'specialist'];
@@ -8,7 +9,6 @@ const CADENCE_MS = [130, 195, 145, 250, 125, 180, 240];
 const CYCLE_MS = CADENCE_MS.reduce((sum, ms) => sum + ms, 0);
 const COUNTER_MS = 350;
 const REACT_IN = 0.18, REACT_OUT = 0.88;
-const NOD_TURNS = [5, 8, 9];
 
 // Read the mouth from the line clock. A listener cue between two phonemes
 // must not advance the speaker's mouth or shorten the seventh, closed beat.
@@ -26,8 +26,10 @@ function mouthBeat(elapsed) {
 const COPY = {
   en: {
     question: 'Open question', opening: 'Opening', closing: 'Closing · Remains open',
-    turn: 'Turn', transcript: 'Transcript', play: 'Play', pause: 'Pause', replay: 'Replay',
-    previous: 'Previous turn', next: 'Next turn', rail: 'Debate turns', vs: 'VS',
+    transcript: 'Transcript', play: 'Play', pause: 'Pause', replay: 'Replay',
+    previous: 'Previous turn', next: 'Next turn', rail: 'Debate rounds', vs: 'VS',
+    roundOf: (n, total) => `Round ${n} of ${total}`, roundShort: n => `Round ${n}`,
+    weight: n => `R${n}`, figure: 'Fig. 5',
     generalist: ['The Generalist', 'Tool-Using LLM', 'Call tools or write code', 'via tools / code'],
     specialist: ['The Robotics Specialist', 'Action-Native Policy', 'Reason and predict actions', 'native actions'],
     short: { generalist: 'Generalist', specialist: 'Specialist' },
@@ -35,8 +37,10 @@ const COPY = {
   },
   zh: {
     question: '开放议题 · 译文', opening: '开场', closing: '结语 · 仍是开放问题',
-    turn: '第', transcript: '完整实录', play: '播放', pause: '暂停', replay: '重播',
-    previous: '上一轮', next: '下一轮', rail: '辩论轮次', vs: 'VS',
+    transcript: '完整实录', play: '播放', pause: '暂停', replay: '重播',
+    previous: '上一条发言', next: '下一条发言', rail: '辩论回合', vs: 'VS',
+    roundOf: (n, total) => `第 ${n} 轮 · 共 ${total} 轮`, roundShort: n => `第 ${n} 轮`,
+    weight: n => `第${n}轮`, figure: '图 5',
     generalist: ['通才', '使用工具的 LLM', '调用工具或编写代码', '通过工具 / 代码'],
     specialist: ['机器人专才', '动作原生策略', '推理并预测动作', '原生动作'],
     short: { generalist: '通才', specialist: '机器人专才' },
@@ -105,6 +109,13 @@ function sentence(line, lang) {
   return el;
 }
 
+// "Sec3-3 + Sec3-2" -> §3.3 · §3.2; "Sec3-system §3.1 VLAs" -> §3.1.
+function sections(src = '') {
+  const found = [...src.matchAll(/§(\d+\.\d+)|Sec(\d+)-(\d+)\b/g)]
+    .map(([, s, a, b]) => '§' + (s || `${a}.${b}`));
+  return [...new Set(found)];
+}
+
 let serial = 0;
 export function mount(container, opts = {}) {
   const site = opts.siteRoot || new URL('../../../', import.meta.url);
@@ -124,33 +135,58 @@ export function mount(container, opts = {}) {
   let pending = opts.autoplay !== false && !reduced;
   let preview = !pending, visible = false, playing = false, hovering = false;
   let timer, leaveTimer, lastTick = 0, elapsed = 0;
-  // 0 = moderator, 1..first-1 = opening lines, first..end-1 = turns, end = closing.
-  let lines, first, end, step = 0;
-  let stage, speech, cards, list, pips, bar, transport, balance, frame;
+  // lines: 0 = moderator question, 1..first-1 = openings, then for every round
+  // one round card followed by its turns, and end = closing.
+  let lines, rounds, first, end, step = 0;
+  let stage, speech, cards, list, entries, bar, segs, pipAt, endPip, transport, balance, frame;
   const actors = {};
   const find = selector => root.querySelector(selector);
   const job = key => find(`[data-job="${key}"]`);
   const copy = () => COPY[lang];
   const current = () => lines[step];
+  const speaking = line => line.kind === 'opening' || line.kind === 'turn';
   const openingStart = () => compact ? 1 : first - 1;
-  const millis = () => step === 0 ? 1150 : step === end ? 1200 :
-    Math.min(9000, Math.max(2600, current()[lang].length * (lang === 'zh' ? 120 : 55)));
+  const counter = () => first > 2 && step === first - 1;
+  function millis() {
+    const line = current(), length = line[lang].length;
+    if (line.kind === 'question') return 1150;
+    if (line.kind === 'closing') return 1200;
+    if (line.kind === 'round') return 2300 + length * (lang === 'zh' ? 75 : 24);
+    return Math.min(13000, Math.max(2600, length * (lang === 'zh' ? 120 : 55)));
+  }
+  const roundTitle = line => rounds[line.round].title[lang];
 
   function label(i) {
-    const c = copy();
-    if (!i) return c.question;
-    if (i === end) return c.closing;
-    const n = i - first + 1;
-    const count = `${String(n).padStart(2, '0')} / ${data.turns.length}`;
-    const phase = n <= 0 ? c.opening : `${c.turn} ${count}${lang === 'zh' ? ' 轮' : ''}`;
-    return `${c.short[lines[i].speaker]} · ${phase}`;
+    const c = copy(), line = lines[i];
+    switch (line.kind) {
+      case 'question': return c.question;
+      case 'closing': return c.closing;
+      case 'opening': return `${c.short[line.speaker]} · ${c.opening}`;
+      case 'round': return `${c.roundOf(line.round + 1, rounds.length)} · ${roundTitle(line)}`;
+      default: return `${c.short[line.speaker]} · ${roundTitle(line)} · ${line.n}/${line.count}`;
+    }
+  }
+
+  function build(script) {
+    lines = [{ ...script.question, kind: 'question' }];
+    for (const line of script.openings) lines.push({ ...line, kind: 'opening' });
+    first = lines.length;
+    let t = 0;
+    rounds = script.rounds.map((round, r) => {
+      const start = lines.length;
+      lines.push({ kind: 'round', speaker: 'moderator', round: r, en: round.kicker.en, zh: round.kicker.zh });
+      round.turns.forEach((turn, k) => lines.push({
+        ...turn, kind: 'turn', round: r, n: k + 1, count: round.turns.length, t: ++t
+      }));
+      return { ...round, start, stop: lines.length - 1 };
+    });
+    lines.push({ ...script.closing, kind: 'closing' });
+    end = lines.length - 1;
   }
 
   function init(script) {
     data = script;
-    lines = [data.question, ...data.openings, ...data.turns, data.closing];
-    first = data.openings.length + 1;
-    end = lines.length - 1;
+    build(script);
     compact = root.getBoundingClientRect().width <= 640;
     step = pending ? 0 : openingStart();
     root.innerHTML = `
@@ -168,12 +204,11 @@ export function mount(container, opts = {}) {
       </div>
       <div class="db-foot ifig-bar">
         <div class="db-rail" role="group"></div>
-        <span class="db-position" aria-hidden="true"></span>
         ${button('transcript')}
       </div>
-      <ol class="db-transcript" hidden></ol>`;
+      <div class="db-transcript" role="region" hidden></div>`;
     stage = find('.db-stage');
-    balance = createBalance(stage, lines, first, end);
+    balance = createBalance(stage, lines);
     speech = find('.db-speech');
     list = find('.db-transcript');
     bar = find('.db-rail');
@@ -199,15 +234,38 @@ export function mount(container, opts = {}) {
         }
       }
     }
-    pips = lines.slice(first).map(({ speaker }, k) => {
-      const pip = element('button', 'db-pip');
-      pip.type = 'button';
-      pip.dataset.side = speaker;
-      pip.append(element('span', ''));
-      pip.addEventListener('click', () => seek(first + k), events);
-      bar.append(pip);
-      return pip;
+    // One segment per round: a labelled head that jumps to the round card,
+    // then one pip per turn. A final pip marks the open-question closing.
+    pipAt = [];
+    segs = rounds.map((round, r) => {
+      const seg = element('div', 'db-seg');
+      seg.dataset.round = round.id;
+      const head = element('button', 'db-seg-head');
+      head.type = 'button';
+      head.append(element('b', '', String(r + 1)), element('span', ''));
+      head.addEventListener('click', () => seek(round.start), events);
+      const track = element('div', 'db-seg-pips');
+      for (let i = round.start + 1; i <= round.stop; i++) {
+        const pip = element('button', 'db-pip');
+        pip.type = 'button';
+        pip.dataset.side = lines[i].speaker;
+        pip.append(element('span', ''));
+        pip.addEventListener('click', (k => () => seek(k))(i), events);
+        track.append(pip);
+        pipAt[i] = pip;
+      }
+      seg.append(head, track);
+      bar.append(seg);
+      return { seg, head, track, round };
     });
+    endPip = element('button', 'db-pip db-endpip');
+    endPip.type = 'button';
+    endPip.dataset.side = 'moderator';
+    endPip.append(element('span', ''));
+    endPip.addEventListener('click', () => seek(end), events);
+    bar.append(endPip);
+    pipAt[end] = endPip;
+
     localize();
     root.setAttribute('aria-busy', 'false');
     transport.addEventListener('click', () => playing ? pause() : play(), events);
@@ -224,8 +282,13 @@ export function mount(container, opts = {}) {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
       job(event.key === 'ArrowLeft' ? 'previous' : 'next').click();
-      if (event.target.closest('.db-pip') && step >= first) pips[step - first].focus();
+      if (event.target.closest('.db-rail')) {
+        const line = current();
+        (line.kind === 'round' ? segs[line.round].head : pipAt[step])?.focus();
+      }
     }, events);
+    // Hovering the spoken card holds the line for reading; leaving the card or
+    // the figure resumes it. Only a real mouse resting on the card can hold.
     speech.addEventListener('pointerover', event => {
       if (!fine.matches || event.pointerType !== 'mouse' || !playing || step === end ||
           !event.target.closest('.db-card')) return;
@@ -240,6 +303,8 @@ export function mount(container, opts = {}) {
       clearTimeout(leaveTimer);
       leaveTimer = setTimeout(unhold, 500);
     }, events);
+    root.addEventListener('pointerleave', () => { if (hovering) unhold(); }, events);
+    window.addEventListener('blur', () => { if (hovering) unhold(); }, events);
 
     observer = new IntersectionObserver(entries => {
       const ratio = entries.at(-1).intersectionRatio;
@@ -280,7 +345,15 @@ export function mount(container, opts = {}) {
     root.setAttribute('aria-label', data.question[lang]);
     find('.db-question .db-kicker').textContent = c.question;
     find('.db-prompt').textContent = data.question[lang];
-    balance.setLang(lang, c);
+    balance.setLang(lang, c, i => {
+      const line = lines[i];
+      if (line.kind === 'opening') return { small: c.opening, tag: '', title: c.opening };
+      return {
+        small: `${roundTitle(line)} · ${line.n}/${line.count}`,
+        tag: c.weight(line.round + 1),
+        title: `${c.roundShort(line.round + 1)} · ${roundTitle(line)}`
+      };
+    });
     for (const key of ['previous', 'next', 'replay', 'transcript']) {
       const btn = job(key);
       btn.setAttribute('aria-label', c[key]);
@@ -297,25 +370,87 @@ export function mount(container, opts = {}) {
       }
     }
     bar.setAttribute('aria-label', c.rail);
-    pips.forEach((pip, k) => {
-      const title = label(first + k);
+    for (const { head, round } of segs) {
+      const title = label(round.start);
+      head.querySelector('span').textContent = round.title[lang];
+      head.title = `${title} — ${round.kicker[lang]}`;
+      head.setAttribute('aria-label', head.title);
+    }
+    pipAt.forEach((pip, i) => {
+      if (!pip) return;
+      const title = label(i);
       pip.title = title;
       pip.setAttribute('aria-label', title);
     });
     // The cards share one grid cell. Its intrinsic height follows the longest
-    // real line, so the pips stay under the reader's finger as the speaker changes.
-    cards = lines.map((_, i) => i ? card(i) : null);
+    // real line, so the rail stays under the reader's finger as the speaker changes.
+    cards = lines.map((line, i) => !i ? null : line.kind === 'round' ? roundCard(i) : card(i));
     const openings = element('div', 'db-openings');
     openings.append(...cards.slice(1, first));
     speech.replaceChildren(openings, ...cards.slice(first));
-    list.setAttribute('aria-label', c.transcript);
-    list.replaceChildren(...lines.map((line, i) => {
-      const item = element('li', 'db-entry');
-      item.dataset.side = line.speaker;
-      item.append(element('div', 'db-kicker', label(i)), sentence(line, lang));
-      return item;
-    }));
+    transcript();
     render();
+  }
+
+  // Rounds become headed groups; every line keeps its section and cite keys.
+  function transcript() {
+    const c = copy();
+    list.setAttribute('aria-label', c.transcript);
+    entries = [];
+    const entry = (i, kicker) => {
+      const line = lines[i], item = element('li', 'db-entry');
+      item.dataset.side = line.speaker;
+      const body = element('div', 'db-body');
+      body.append(sentence(line, lang));
+      const refs = [...(line.from ? [c.figure] : []), ...sections(line.src)];
+      if (refs.length || line.cite?.length) {
+        const meta = element('div', 'db-cite');
+        if (refs.length) meta.append(element('span', '', refs.join(' · ')));
+        if (line.cite?.length) {
+          const keys = element('span', 'db-keys', `[${line.cite.join(', ')}]`);
+          meta.append(keys);
+        }
+        item.dataset.cite = (line.cite || []).join(' ');
+        body.append(meta);
+      }
+      item.append(element('div', 'db-kicker', kicker), body);
+      entries[i] = item;
+      return item;
+    };
+    const lead = element('ol', 'db-tgroup');
+    for (let i = 0; i < first; i++) lead.append(entry(i, label(i)));
+    const groups = rounds.map((round, r) => {
+      const group = element('section', 'db-tround');
+      const head = element('div', 'db-thead');
+      head.dataset.side = 'moderator';
+      head.append(element('span', 'db-kicker', c.roundOf(r + 1, rounds.length)),
+        element('b', '', round.title[lang]), element('span', 'db-tq', round.kicker[lang]));
+      entries[round.start] = head;
+      const turns = element('ol', 'db-tgroup');
+      for (let i = round.start + 1; i <= round.stop; i++) {
+        turns.append(entry(i, `${c.short[lines[i].speaker]} · ${lines[i].n}/${lines[i].count}`));
+      }
+      group.append(head, turns);
+      return group;
+    });
+    const tail = element('ol', 'db-tgroup');
+    tail.append(entry(end, label(end)));
+    list.replaceChildren(lead, ...groups, tail);
+  }
+
+  function roundCard(i) {
+    const line = lines[i], round = rounds[line.round];
+    const bubble = element('div', 'db-card db-round');
+    bubble.dataset.side = 'moderator';
+    const dots = element('div', 'db-round-dots');
+    dots.setAttribute('aria-hidden', 'true');
+    dots.append(...rounds.map((_, r) => {
+      const dot = element('i', r < line.round ? 'db-past' : r === line.round ? 'db-now' : '');
+      return dot;
+    }));
+    bubble.append(dots, element('div', 'db-kicker', copy().roundOf(line.round + 1, rounds.length)),
+      element('div', 'db-round-title', round.title[lang]), element('div', 'db-round-q', line[lang]));
+    return bubble;
   }
 
   function card(i) {
@@ -339,11 +474,13 @@ export function mount(container, opts = {}) {
   }
 
   function render() {
+    const line = current();
     const opening = step < first;
-    const active = preview && !compact ? 'moderator' : current().speaker;
+    const active = preview && !compact ? 'moderator' : line.speaker;
     root.classList.toggle('db-reduced', reduced);
     root.classList.toggle('db-intro', !step);
     root.classList.toggle('db-ending', step === end);
+    root.classList.toggle('db-roundcard', line.kind === 'round');
     root.classList.toggle('db-animated', playing);
     stage.dataset.active = active;
     balance.show(step, active, playing && !reduced, elapsed, millis());
@@ -356,17 +493,31 @@ export function mount(container, opts = {}) {
     });
     job('previous').disabled = step <= openingStart();
     job('next').disabled = step === end;
-    find('.db-position').textContent = opening ? copy().opening : label(step);
-    pips.forEach((pip, k) => {
-      const i = first + k;
+    // The round in focus: the one being argued, or round 1 while the openings run.
+    const focus = step === end ? -1 : opening ? 0 : line.round;
+    for (const { seg, head, round } of segs) {
+      const r = rounds.indexOf(round);
+      const inside = step >= round.start && step <= round.stop;
+      seg.classList.toggle('db-on', inside);
+      seg.classList.toggle('db-focus', r === focus);
+      seg.classList.toggle('db-past', step > round.stop);
+      const count = round.stop - round.start;
+      const k = inside ? step - round.start : step > round.stop ? count + 1 : 0;
+      seg.style.setProperty('--fill', k ? `${Math.min(100, (k - .5) / count * 100)}%` : '0%');
+      if (step === round.start) head.setAttribute('aria-current', 'step');
+      else head.removeAttribute('aria-current');
+    }
+    pipAt.forEach((pip, i) => {
+      if (!pip) return;
       pip.classList.toggle('db-done', i < step);
       if (i === step) pip.setAttribute('aria-current', 'step');
       else pip.removeAttribute('aria-current');
     });
-    for (const [i, item] of [...list.children].entries()) {
+    entries.forEach((item, i) => {
+      if (!item) return;
       if (i === step || (!compact && preview && i > 0 && i < step)) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
-    }
+    });
     paintPoses();
     sync();
   }
@@ -374,14 +525,15 @@ export function mount(container, opts = {}) {
   function paintPoses() {
     const line = current();
     const portion = elapsed / millis();
-    if (step >= first && step < end) {
-      pips[step - first].style.setProperty('--read', Math.min(100, portion * 100) + '%');
-    }
+    if (line.kind === 'turn') pipAt[step].style.setProperty('--read', Math.min(100, portion * 100) + '%');
     for (const side of SIDES) {
       const subject = actors[side];
       let pose = 'listening', mouth = '';
-      if (step === end) {
+      if (line.kind === 'closing') {
         if (playing && portion < 1) pose = 'nod';
+      } else if (line.kind === 'round') {
+        // Both weigh the new question before the first reply.
+        pose = 'thinking';
       } else if (side === line.speaker && (!preview || compact)) {
         pose = 'talking-a';
         if (playing) {
@@ -392,10 +544,11 @@ export function mount(container, opts = {}) {
           else if (Math.floor(elapsed / 1540) % 2) pose = 'talking-b';
           mouth = mouthBeat(elapsed).pose;
         }
-      } else if (step === 2 && (elapsed >= COUNTER_MS || (preview && compact))) {
+      } else if (counter() && (elapsed >= COUNTER_MS || (preview && compact))) {
         pose = 'thinking';
-      } else if (step >= first && (!playing || (portion > REACT_IN && portion < REACT_OUT))) {
-        pose = NOD_TURNS.includes(step - first + 1) ? 'nod' : 'thinking';
+      } else if (line.kind === 'turn' && (!playing || (portion > REACT_IN && portion < REACT_OUT))) {
+        // The listener weighs each point and acknowledges the one that closes a round.
+        pose = line.n === line.count ? 'nod' : 'thinking';
       }
       if (subject.dataset.pose !== pose) subject.dataset.pose = pose;
       if (subject.dataset.mouth !== mouth) subject.dataset.mouth = mouth;
@@ -420,10 +573,11 @@ export function mount(container, opts = {}) {
     const duration = millis(), left = duration - elapsed;
     if (step === end && left <= 0) return; // Leave just the visible, pausable idle breath.
     let delay = left;
-    if (step > 0 && step < end) {
+    const line = current();
+    if (speaking(line)) {
       delay = Math.min(delay, mouthBeat(elapsed).remaining);
-      const cues = step === 2 ? [COUNTER_MS] :
-        step >= first ? [Math.floor(duration * REACT_IN) + 1, duration * REACT_OUT] : [];
+      const cues = counter() ? [COUNTER_MS] :
+        line.kind === 'turn' ? [Math.floor(duration * REACT_IN) + 1, duration * REACT_OUT] : [];
       for (const cue of cues) {
         if (cue > elapsed) delay = Math.min(delay, cue - elapsed);
       }
@@ -445,6 +599,7 @@ export function mount(container, opts = {}) {
     }
     root.classList.toggle('db-running', running);
     root.classList.toggle('db-reading', hovering || !playing);
+    root.classList.toggle('db-holding', hovering && playing);
     transport.hidden = reduced;
     transport.setAttribute('aria-pressed', String(playing));
     const action = playing ? 'pause' : 'play';
@@ -456,16 +611,17 @@ export function mount(container, opts = {}) {
     if (running) {
       lastTick = performance.now();
       schedule();
-      if (step && step < end) frame = requestAnimationFrame(moveBeam);
+      if (speaking(current())) frame = requestAnimationFrame(moveBeam);
     }
   }
   // Use the dialogue clock for the brief weight drop and beam response.
-  // At closing there is no frame loop and the pivot stays exactly level.
+  // On round cards and at closing there is no frame loop and the beam rests level.
   function moveBeam(now) {
     balance.draw(elapsed + Math.max(0, now - lastTick));
     frame = requestAnimationFrame(moveBeam);
   }
   function unhold() {
+    clearTimeout(leaveTimer);
     hovering = false;
     sync();
   }
@@ -507,8 +663,9 @@ export function mount(container, opts = {}) {
       return response.json();
     }).then(script => {
       if (!signal.signal.aborted) init(script);
-    }).catch(() => {
+    }).catch(err => {
       if (signal.signal.aborted) return;
+      console.warn('[fig5debate]', err);
       error = true;
       root.setAttribute('aria-busy', 'false');
       root.setAttribute('role', 'alert');

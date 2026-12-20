@@ -1,6 +1,6 @@
 /* ==========================================================================
    Mobile Manipulation: A Survey from a Coordination Perspective
-   Ora Palette (Light) · Self-Hosted Mona Sans + Geist Mono
+   Grid Robotics Palette (Light + Night) · Self-Hosted Mona Sans + Geist Mono
    ========================================================================== */
 
 /* ---------- Self-Hosted Variable Fonts (OFL-1.1, Zero External CDN) ---------- */
@@ -42,42 +42,83 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ---------- Design Tokens: Ora Light Palette (tokens_ora_1220.md) ---------- */
+/* ---------- Design Tokens: Grid Robotics Light Palette (R6_SPECS §0.4) ---------- */
 :root {
-  --page: #FBFAF7;
-  --panel: #F4F2EC;
-  --box: #FBFAF6;
-  --ink: #1D1B18;
-  --muted: #615C55;
-  --faint: #958F85;
-  --grid: #D6D0C3;
-  --rail: #E7E3D9;
-  --stroke: #DDD7CA;
+  color-scheme: light;
+  --page: #FFFFFF;
+  --panel: #F5F7FB;
+  --box: #F7F8FB;
+  --card: #FFFFFF;
+  --ink: #17233C;
+  --ink-body: #2B3952;
+  --muted: #59677B;
+  --faint: #8A97AB;
+  --grid: #D7DFEB;
+  --rail: #E5EAF1;
+  --stroke: #DFE5ED;
 
-  /* PAC Layer Colours (blue / teal / green at Ora's chroma) */
-  --planning: #37649E;
-  --acting: #2C7C83;
-  --controlling: #3D936A;
-  --controlling-text: #2C6E4F;
-  --pastel-planning: #B3CBE2;
-  --pastel-acting: #B5D9D6;
-  --pastel-controlling: #C8D78F;
+  /* PAC Layer Colours (distinct from Royal Blue UI accent) */
+  --planning: #2563C9;
+  --acting: #0E8FA6;
+  --acting-text: #0B7387;
+  --controlling: #1D8A67;
+  --controlling-text: #156E52;
+  --pastel-planning: #D9E8FC;
+  --pastel-acting: #D5F0F5;
+  --pastel-controlling: #D6F2E6;
+  --plum: #6C5CE0;
 
-  /* Interaction Accent (terracotta) & Highlight (ochre) */
-  --accent: #CF5F33;
-  --accent-text: #A8461F;
-  --highlight: #B07C06;
+  /* Grid Robotics Royal Blue UI Accent & Semantic Highlights */
+  --accent: #4263EB;
+  --accent-text: #294CC8;
+  --accent-fill: #4263EB;
+  --accent-fill-border: #3352D6;
+  --accent-fill-ink: #FFFFFF;
+  --accent-soft: rgba(66, 99, 235, 0.09); /* translucent: also used as an overlay on images (e.g. Fig. 10 robot rings) */
+  --highlight: #C18024;
+  --signal-good: #25856D;
+  --signal-fail: #D14D3A;
+  --signal-fail-text: #B33A2A;
+  --trace-base: #1D8A67;
+  --trace-hand: #D96838;
+
+  /* Data Sources (Figs. 1, 6, 7) */
+  --src-teleop: #1D8A67;
+  --src-teleop-pastel: #DCF4EA;
+  --src-teleop-ink: #13664C;
+  --src-sensorized: #6C5CE0;
+  --src-sensorized-pastel: #ECE8FE;
+  --src-sensorized-ink: #4E3EC2;
+  --src-human: #D46234;
+  --src-human-pastel: #FCE8DF;
+  --src-human-ink: #A6451E;
+  --src-sim: #2E64DC;
+  --src-sim-pastel: #E1EBFE;
+  --src-sim-ink: #214AB3;
+
+  /* Twinkling Stars (Figs. 2, 14 — R6_SPECS §B.2) */
+  --star-fill: #E09612;
+  --star-stroke: #FFFFFF;
+  --star-core: #FFFDF4;
+  --star-halo-0: #FFD35C;
+  --star-halo-0-op: 0.60;
+  --star-halo-1: #E09612;
+  --star-halo-1-op: 0.22;
+  --star-glow-shadow: drop-shadow(0 0 2.5px rgba(224, 150, 18, 0.56));
+  --star-outline-fill: #E09612;
+  --star-outline-op-peak: 0.42;
 
   /* Semantic Structural Aliases */
   --bg: var(--page);
   --stage: var(--panel);
-  --stage-hover: var(--rail);
+  --stage-hover: #EEF2F8;
   --surface: var(--box);
-  --header-bg: color-mix(in srgb, var(--page) 92%, transparent);
+  --header-bg: rgba(255, 255, 255, 0.88);
   --dot-ink: var(--grid);
-  --ink-body: color-mix(in srgb, var(--ink) 88%, var(--muted));
   --line: var(--rail);
   --line-strong: var(--stroke);
+  --selection-bg: #E0E8FF;
+  --accent-ink: var(--accent-text);
 
   --pac-p: var(--planning);
   --pac-p-soft: color-mix(in srgb, var(--planning) 11%, transparent);
@@ -89,20 +130,17 @@
   --pac-ac: color-mix(in srgb, var(--acting) 50%, var(--controlling));
   --pac-pc: color-mix(in srgb, var(--planning) 50%, var(--controlling));
 
-  --accent-ink: var(--accent-text);
-  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
-
   --signal-warn: var(--highlight);
   --signal-warn-bg: color-mix(in srgb, var(--highlight) 11%, transparent);
-  --signal-fail: var(--accent);
-  --signal-fail-bg: color-mix(in srgb, var(--accent) 10%, transparent);
+  --signal-fail-bg: color-mix(in srgb, var(--signal-fail) 10%, transparent);
 
   /* Overlays, Shadows & Exhibit-Specific Semantic Tokens */
-  --backdrop: color-mix(in srgb, var(--ink) 46%, transparent);
-  --backdrop-strong: color-mix(in srgb, var(--ink) 56%, transparent);
-  --shadow-float: color-mix(in srgb, var(--ink) 14%, transparent);
-  --bexp-hover: color-mix(in srgb, var(--box) 35%, transparent);
-  --tl-scrim: color-mix(in srgb, var(--page) 74%, transparent);
+  --backdrop: rgba(19, 32, 59, 0.52);
+  --backdrop-strong: rgba(19, 32, 59, 0.64);
+  --shadow-float: rgba(23, 35, 60, 0.12);
+  --bexp-hover: color-mix(in srgb, var(--card) 45%, transparent);
+  --tl-scrim: rgba(255, 255, 255, 0.78);
+  --tooltip-bg: rgba(255, 255, 255, 0.96);
 
   /* Door Simulation SVG Tokens */
   --sim-grid: color-mix(in srgb, var(--ink) 5%, transparent);
@@ -113,26 +151,26 @@
   --sim-wheel: var(--muted);
   --sim-ws-good: color-mix(in srgb, var(--controlling) 7%, transparent);
   --sim-sector-good: color-mix(in srgb, var(--controlling) 11%, transparent);
-  --sim-pill-good: color-mix(in srgb, var(--controlling) 11%, var(--box));
-  --sim-ws-fail: color-mix(in srgb, var(--accent) 6%, transparent);
-  --sim-sector-fail: color-mix(in srgb, var(--accent) 10%, transparent);
-  --sim-pill-fail: color-mix(in srgb, var(--accent) 10%, var(--box));
+  --sim-pill-good: color-mix(in srgb, var(--controlling) 11%, var(--card));
+  --sim-ws-fail: color-mix(in srgb, var(--signal-fail) 6%, transparent);
+  --sim-sector-fail: color-mix(in srgb, var(--signal-fail) 10%, transparent);
+  --sim-pill-fail: color-mix(in srgb, var(--signal-fail) 10%, var(--card));
   --sim-ws-info: color-mix(in srgb, var(--planning) 6%, transparent);
   --sim-sector-info: color-mix(in srgb, var(--planning) 10%, transparent);
-  --sim-pill-info: color-mix(in srgb, var(--planning) 10%, var(--box));
+  --sim-pill-info: color-mix(in srgb, var(--planning) 10%, var(--card));
 
   /* Boundary Squeeze SVG Tokens (Architectural Strata & Lobe Tints) */
   --bexp-surface: var(--box);
-  --bexp-agent-fill: color-mix(in srgb, var(--pastel-planning) 16%, var(--box));
-  --bexp-agent-lobe: color-mix(in srgb, var(--pastel-planning) 44%, var(--box));
+  --bexp-agent-fill: color-mix(in srgb, var(--pastel-planning) 22%, var(--card));
+  --bexp-agent-lobe: color-mix(in srgb, var(--pastel-planning) 60%, var(--card));
   --bexp-agent-ink: color-mix(in srgb, var(--planning) 84%, var(--ink));
   --bexp-agent-accent: var(--planning);
-  --bexp-policy-fill: color-mix(in srgb, var(--pastel-acting) 16%, var(--box));
-  --bexp-policy-lobe: color-mix(in srgb, var(--pastel-acting) 44%, var(--box));
+  --bexp-policy-fill: color-mix(in srgb, var(--pastel-acting) 22%, var(--card));
+  --bexp-policy-lobe: color-mix(in srgb, var(--pastel-acting) 60%, var(--card));
   --bexp-policy-ink: color-mix(in srgb, var(--acting) 84%, var(--ink));
   --bexp-policy-accent: var(--acting);
-  --bexp-ctrl-fill: color-mix(in srgb, var(--pastel-controlling) 16%, var(--box));
-  --bexp-ctrl-lobe: color-mix(in srgb, var(--pastel-controlling) 44%, var(--box));
+  --bexp-ctrl-fill: color-mix(in srgb, var(--pastel-controlling) 22%, var(--card));
+  --bexp-ctrl-lobe: color-mix(in srgb, var(--pastel-controlling) 60%, var(--card));
   --bexp-ctrl-ink: var(--controlling-text);
   --bexp-ctrl-accent: var(--controlling);
   --bexp-dashed: var(--faint);
@@ -141,64 +179,66 @@
 
   /* Compatibility aliases for JS & existing modules */
   --wash: var(--panel);
-  --wash-hover: var(--rail);
+  --wash-hover: var(--stage-hover);
   --good: var(--controlling-text);
   --good-bg: var(--pac-c-soft);
   --warn: var(--signal-warn);
   --warn-bg: var(--signal-warn-bg);
-  --fail: var(--accent-text);
+  --fail: var(--signal-fail-text);
   --fail-bg: var(--signal-fail-bg);
   --s0: var(--planning);
   --s1: var(--acting);
   --s2: var(--controlling);
 
-  /* Figure gallery mat */
+  /* Figure gallery mat (raster paper figures stay on white in both themes) */
   --fig-mat: #FFFFFF;
+  --fig-mat-border: var(--line);
+  /* Dark scrim under white labels on photos (same in both themes). */
+  --photo-scrim: #17233C;
 
-  /* Hero 3D Pick-Up Scene Tokens (Ora Light) */
-  --obj-obs: #B3CBE2;
-  --obj-reason: #C8D78F;
-  --obj-act: #ECA07A;
-  --obj-model: #E8C464;
-  --scene-wall: #ECE8DF;
-  --scene-wall-cap: #DDD6C8;
-  --scene-baseboard: #CFC8B9;
-  --scene-floor: #F8F6F0;
-  --scene-floor-side: #E5E0D4;
-  --scene-shell: #F6F5F0;
-  --scene-trim: #D4D0C7;
-  --scene-skirt: #46494F;
-  --scene-rubber: #26292E;
-  --scene-joint: #31353B;
-  --scene-gripper: #23262B;
-  --scene-visor: #121519;
+  /* Hero 3D Pick-Up Scene Tokens (Cool Light Studio) */
+  --obj-obs: #B9D1F5;
+  --obj-reason: #A9DCC6;
+  --obj-act: #F2A584;
+  --obj-model: #F1CD6A;
+  --scene-wall: #EEF2F7;
+  --scene-wall-cap: #DFE5ED;
+  --scene-baseboard: #CFD7E3;
+  --scene-floor: #F7F9FC;
+  --scene-floor-side: #E5EAF1;
+  --scene-shell: #F8FAFD;
+  --scene-trim: #D2DAE6;
+  --scene-skirt: #434A56;
+  --scene-rubber: #252A33;
+  --scene-joint: #2F3541;
+  --scene-gripper: #222731;
+  --scene-visor: #11151C;
   --scene-eye: #DCF7FF;
   --scene-eye-glow: #7CE0FA;
-  /* Hero robot "Bento": soft ivory shells over visible mechanisms. */
-  --robot-shell: #F7F5EF;
-  --robot-alloy: #C9C4BA;
-  --robot-joint: #5B554E;
-  --robot-rubber: #393632;
-  --robot-eye: #2A2622;
-  --robot-liner: #B5CEC0;
-  --robot-rim: #DDD7CA;
-  --robot-bolt: #756E66;
-  --robot-sage-soft: #78AF92;
-  --robot-blush: #E29274;
+  /* Hero robot "Bento": cool white shells over visible mechanisms. */
+  --robot-shell: #F8FAFD;
+  --robot-alloy: #C7D0DE;
+  --robot-joint: #4A5568;
+  --robot-rubber: #343A45;
+  --robot-eye: #1F2633;
+  --robot-liner: #A7D9C8;
+  --robot-rim: #DFE5ED;
+  --robot-bolt: #6B7587;
+  --robot-sage-soft: #5CA98E;
+  --robot-blush: #E4907B;
   --scene-oak: #C79560;
   --scene-oak-dark: #8E5F32;
   --scene-oak-light: #DFBA8C;
-  --scene-pot: #DFD8CB;
-  --scene-soil: #4C433A;
-  --scene-leaf: #6A8B6B;
-  --scene-leaf-alt: #5B7B5D;
-  --scene-light-sky: #FFFDF8;
-  --scene-light-ground: #D8D2C6;
-  --scene-light-key: #FFF9EE;
-  --scene-light-fill: #F3F6FA;
-  --scene-light-rim: #E9F2F8;
-  --scene-shadow-ink: #1D1B18;
-  --tooltip-bg: color-mix(in srgb, var(--box) 94%, transparent);
+  --scene-pot: #DCE2EA;
+  --scene-soil: #4A4540;
+  --scene-leaf: #5E8E70;
+  --scene-leaf-alt: #4F7D61;
+  --scene-light-sky: #FFFFFF;
+  --scene-light-ground: #DDE4EE;
+  --scene-light-key: #FFFDFB;
+  --scene-light-fill: #EEF3FA;
+  --scene-light-rim: #E4EEFF;
+  --scene-shadow-ink: #17233C;
 
   /* Typography: Self-hosted Mona Sans + Geist Mono + System CJK stack */
   --font-display: 'Mona Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
@@ -217,9 +257,16 @@
   --prose-w: 680px;
   --stage-w: 1160px;
   --nav-h: 56px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
+  /* R6b shell grid (Neon R6b_LAYOUT §0): masthead, cover, games and the reading
+     shell share one edge; the article column holds prose and figures at one width. */
+  --shell-max: 1308px;
+  --shell-pad: 40px;
+  --toc-w: 220px;
+  --layout-gap: 48px;
+  --content-max: 1040px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
 
   --dur-micro: 140ms;
   --dur-ui: 220ms;
@@ -228,6 +275,129 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --hover-duration: 160ms;
   --hover-ease: var(--ease-snap);
+}
+
+/* ---------- Design Tokens: Night Sky (html[data-theme="dark"], R6_SPECS §0.4) ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #101722;
+  --panel: #1A2433;
+  --box: #172131;
+  --card: #192334;
+  --ink: #E8EEF8;
+  --ink-body: #C6D2E5;
+  --muted: #A6B4C9;
+  --faint: #6F7E96;
+  --grid: #2A364A;
+  --rail: #303B4D;
+  --stroke: #3B485E;
+
+  --planning: #68A8FA;
+  --acting: #45C4D6;
+  --acting-text: #5AD0E0;
+  --controlling: #5ED0A5;
+  --controlling-text: #74DBB5;
+  --pastel-planning: #1D3559;
+  --pastel-acting: #153A45;
+  --pastel-controlling: #163D33;
+  --plum: #A89BFF;
+
+  --accent: #9DB2FF;
+  --accent-text: #9DB2FF;
+  --accent-fill: #4263EB;
+  --accent-fill-border: #718AFF;
+  --accent-soft: rgba(66, 99, 235, 0.20);
+  --highlight: #E4B364;
+  --signal-good: #6AC6A9;
+  --signal-fail: #F08A78;
+  --signal-fail-text: #F5A394;
+  --trace-base: #5ED0A5;
+  --trace-hand: #F08A5D;
+
+  --src-teleop: #5ED0A5;
+  --src-teleop-pastel: #163B32;
+  --src-teleop-ink: #99E8CA;
+  --src-sensorized: #A89BFF;
+  --src-sensorized-pastel: #27224B;
+  --src-sensorized-ink: #CFC8FF;
+  --src-human: #F09266;
+  --src-human-pastel: #3E231B;
+  --src-human-ink: #F9C1A6;
+  --src-sim: #7BA6FF;
+  --src-sim-pastel: #1B2F55;
+  --src-sim-ink: #B5CEFF;
+
+  --star-fill: #FFD866;
+  --star-stroke: #2D230A;
+  --star-core: #FFFFFF;
+  --star-halo-0: #FFF3B0;
+  --star-halo-0-op: 0.90;
+  --star-halo-1: #F2B632;
+  --star-halo-1-op: 0.42;
+  --star-glow-shadow: drop-shadow(0 0 3.5px rgba(255, 216, 102, 0.92)) drop-shadow(0 0 8px rgba(242, 182, 50, 0.52));
+  --star-outline-fill: #E4B364;
+  --star-outline-op-peak: 0.56;
+
+  --stage-hover: #202D42;
+  --header-bg: rgba(16, 23, 34, 0.88);
+  --selection-bg: #354775;
+
+  --pac-p-soft: color-mix(in srgb, var(--planning) 16%, transparent);
+  --pac-a-soft: color-mix(in srgb, var(--acting) 16%, transparent);
+  --pac-c-soft: color-mix(in srgb, var(--controlling) 16%, transparent);
+  --signal-warn-bg: color-mix(in srgb, var(--highlight) 16%, transparent);
+  --signal-fail-bg: color-mix(in srgb, var(--signal-fail) 16%, transparent);
+
+  --backdrop: rgba(7, 11, 20, 0.72);
+  --backdrop-strong: rgba(7, 11, 20, 0.84);
+  --shadow-float: rgba(0, 0, 0, 0.46);
+  --bexp-hover: color-mix(in srgb, var(--card) 55%, transparent);
+  --tl-scrim: rgba(16, 23, 34, 0.80);
+  --tooltip-bg: rgba(25, 35, 52, 0.96);
+  --fig-mat: #FAFBFD;
+  --fig-mat-border: #303B4D;
+  --photo-scrim: #0B1019;
+
+  /* Boundary Squeeze SVG Dark Tints */
+  --bexp-agent-fill: color-mix(in srgb, var(--planning) 14%, var(--card));
+  --bexp-agent-lobe: color-mix(in srgb, var(--planning) 28%, var(--card));
+  --bexp-agent-ink: #A5CCFF;
+  --bexp-policy-fill: color-mix(in srgb, var(--acting) 14%, var(--card));
+  --bexp-policy-lobe: color-mix(in srgb, var(--acting) 28%, var(--card));
+  --bexp-policy-ink: #84DCE8;
+  --bexp-ctrl-fill: color-mix(in srgb, var(--controlling) 14%, var(--card));
+  --bexp-ctrl-lobe: color-mix(in srgb, var(--controlling) 28%, var(--card));
+  --bexp-ctrl-ink: #92E3C4;
+
+  /* Door Simulation SVG Dark Tints */
+  --sim-grid: rgba(232, 238, 248, 0.06);
+  --sim-door-fill: #9E7B56;
+  --sim-door-stroke: #CCA882;
+  --sim-ws-fail: color-mix(in srgb, var(--signal-fail) 8%, transparent);
+  --sim-sector-fail: color-mix(in srgb, var(--signal-fail) 14%, transparent);
+  --sim-pill-fail: color-mix(in srgb, var(--signal-fail) 14%, var(--card));
+
+  /* 3D Studio Scene (Cool Dark Studio) */
+  --scene-wall: #1A2433;
+  --scene-wall-cap: #263348;
+  --scene-baseboard: #141C29;
+  --scene-floor: #1F2B3D;
+  --scene-floor-side: #131B28;
+  --scene-shell: #EEF2F8;
+  --scene-trim: #A7B4C9;
+  --scene-pot: #3A4658;
+  --scene-light-sky: #9DB2FF;
+  --scene-light-ground: #222F44;
+  --scene-light-key: #F4F7FF;
+  --scene-light-fill: #647CA8;
+  --scene-light-rim: #8EA8FF;
+  --scene-shadow-ink: #070B12;
+  --robot-shell: #EEF2F8;
+  --robot-alloy: #A7B4C9;
+  --robot-joint: #4A5568;
+  --robot-liner: #5CA98E;
+  --robot-rim: #6F7E96;
+  --robot-sage-soft: #6AC6A9;
 }
 
 :root[lang="zh-CN"] {
@@ -277,7 +447,7 @@ html[lang="zh-CN"] body {
 }
 
 ::selection {
-  background: var(--accent-soft);
+  background: var(--selection-bg);
   color: var(--ink);
 }
 
@@ -304,9 +474,9 @@ img {
 
 .wrap {
   width: 100%;
-  max-width: calc(var(--stage-w) + 48px);
+  max-width: calc(var(--shell-max) + var(--shell-pad) * 2);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--shell-pad);
 }
 
 /* ---------- Whisper-Light Warm-Paper Masthead ---------- */
@@ -437,9 +607,9 @@ img {
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  background: var(--stage);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  background: var(--box);
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
   padding: 2px;
   width: 102px;
   height: 40px;
@@ -451,9 +621,10 @@ img {
   bottom: 2px;
   left: 2px;
   width: calc(50% - 6px);
-  border-radius: 4px;
-  background: var(--surface);
+  border-radius: 999px;
+  background: var(--card);
   border: 1px solid var(--line);
+  box-shadow: 0 1px 5px rgba(37, 54, 83, 0.08);
   transition: transform var(--dur-ui) var(--ease-out);
   pointer-events: none;
 }
@@ -476,6 +647,52 @@ img {
 
 .lang-pill button.active {
   color: var(--ink);
+}
+
+/* Round Moon / Sun theme toggle (R6_SPECS §A.2) */
+.nav-theme-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--stroke);
+  background: #F4F6F9;
+  color: var(--ink);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.nav-theme-btn:hover {
+  background: #EAF0F9;
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--stroke));
+}
+.nav-theme-btn:hover .theme-ico-spark { fill: var(--highlight); }
+.nav-theme-btn .theme-ico {
+  grid-area: 1 / 1;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-theme-btn .theme-ico-sun { opacity: 0; transform: rotate(-35deg) scale(0.72); }
+.nav-theme-btn .theme-ico-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+html[data-theme="dark"] .nav-theme-btn {
+  background: #1A2433;
+  border-color: #303B4D;
+  color: var(--ink);
+}
+html[data-theme="dark"] .nav-theme-btn:hover {
+  background: #2A374D;
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  color: var(--highlight);
+}
+html[data-theme="dark"] .nav-theme-btn .theme-ico-moon { opacity: 0; transform: rotate(35deg) scale(0.72); }
+html[data-theme="dark"] .nav-theme-btn .theme-ico-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+@media (max-width: 500px) {
+  .nav-theme-btn { width: 34px; height: 34px; }
+  .nav-theme-btn svg { width: 16px; height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-theme-btn .theme-ico { transition: opacity 120ms linear; transform: none !important; }
 }
 
 /* ---------- Monograph Cover / Split Hero (Layout B) ---------- */
@@ -627,19 +844,19 @@ html[lang="zh-CN"] .cover-display-sub {
   min-height: 38px;
   padding: 0 15px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--stroke));
+  background: transparent;
+  color: var(--accent-text);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   transition: background-color var(--dur-micro) ease, border-color var(--dur-micro) ease, color var(--dur-micro) ease;
 }
 
 .action-btn:hover {
   text-decoration: none;
-  background: var(--stage);
-  border-color: var(--ink);
+  background: var(--accent-soft);
+  border-color: var(--accent);
 }
 
 .action-btn.solid {
@@ -968,140 +1185,191 @@ html[lang="zh-CN"] .cover-display-sub {
   padding: 20px 22px;
 }
 
-/* ---------- Editorial Reading Shell (Symmetric 680px Spine / 1160px Breakout) ---------- */
+/* ---------- Reading shell: always-visible left TOC + one unified article column (R6b §0, §C) ---------- */
 .reading-shell {
-  padding: 0 24px 48px;
+  padding: 0 0 64px;
+  border-top: 1px solid var(--line);
 }
 
 .reading-layout {
-  max-width: var(--stage-w);
+  width: 100%;
+  max-width: calc(var(--shell-max) + var(--shell-pad) * 2);
   margin: 0 auto;
+  padding-inline: var(--shell-pad);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.toc-aside,
-.article-main {
-  grid-area: 1 / 1;
+  grid-template-columns: var(--toc-w) minmax(0, 1fr);
+  column-gap: var(--layout-gap);
+  align-items: start;
 }
 
 .article-main {
+  grid-column: 2;
   min-width: 0;
   width: 100%;
+  max-width: var(--content-max);
+  /* Modules query the column they actually sit in. */
+  container-type: inline-size;
+  container-name: article-col;
+  /* Legacy width tokens: everything in the column now spans it. */
+  --prose-w: 100%;
+  --stage-w: 100%;
+  --content-w: 100%;
 }
 
-/* Sticky Left Margin TOC (Desktop ≥1200px) */
+/* Sticky left TOC: its own column, so it never overlaps the article. */
 .toc-aside {
-  justify-self: start;
-  align-self: start;
+  grid-column: 1;
+  grid-row: 1;
   position: sticky;
-  top: calc(var(--nav-h) + 28px);
-  width: 200px;
-  max-height: calc(100vh - var(--nav-h) - 56px);
+  top: calc(var(--nav-h) + 20px);
+  width: var(--toc-w);
+  max-height: calc(100vh - var(--nav-h) - 40px);
+  max-height: calc(100dvh - var(--nav-h) - 40px);
+  margin-top: 48px;
   overflow-y: auto;
-  z-index: 1;
-  padding: 8px 0;
-  scrollbar-width: none;
-  transition: opacity 200ms ease;
+  overscroll-behavior: contain;
+  padding: 2px 0 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
 }
 
-.toc-aside::-webkit-scrollbar { display: none; }
+.toc-rail { position: relative; padding-left: 0; }
 
-.toc-aside.toc-yielded {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.toc-rail {
-  position: relative;
-  padding-left: 14px;
-}
-
-.toc-progress-track {
-  position: absolute;
-  left: 0;
-  top: 4px;
-  bottom: 4px;
-  width: 1.5px;
-  background: var(--line);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.toc-progress-bar {
-  width: 100%;
-  height: 100%;
-  background: var(--ink);
-  transform-origin: top center;
-  transform: scaleY(0);
-  transition: transform 100ms linear;
-}
-
-.toc-list {
+.toc-list,
+.toc-sublist {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
+.toc-list { display: flex; flex-direction: column; gap: 1px; }
+
+.toc-list > li.toc-group-label {
+  display: block;
+  margin: 14px 0 3px;
+  padding-left: 12px;
+  font: 600 10px/1.25 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--faint);
+  transition: color 150ms ease;
+}
+html[lang^="zh"] .toc-list > li.toc-group-label { text-transform: none; letter-spacing: 0.03em; font-size: 10.5px; }
+.toc-list > li.toc-group-label.is-act-active { color: var(--accent-text); }
 
 .toc-list li.toc-divider {
-  margin-top: 10px;
+  margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
 }
 
 .toc-list a {
   display: block;
-  padding: 3px 0;
-  font-size: 13px;
-  line-height: 1.4;
+  padding: 5px 10px 5px 12px;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
   color: var(--muted);
   text-decoration: none;
-  transition: color var(--dur-micro) ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
-
 .toc-list a[data-section] {
   display: grid;
   grid-template-columns: 1.35rem minmax(0, 1fr);
 }
-
 .toc-list a[data-section]::before {
   content: attr(data-section);
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.65;
-  color: var(--muted);
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.toc-list a:hover { background: var(--panel); color: var(--ink); }
+.toc-list a.active {
+  color: var(--accent-text);
+  font-weight: 600;
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+.toc-list a.active::before { color: var(--accent-text); }
+
+/* Parts of Acts III and IV, opened under the current act. */
+.toc-sublist {
+  display: none;
+  margin: 2px 0 6px calc(12px + 1.35rem);
+  border-left: 1px solid var(--line);
+}
+.toc-list li.has-sub.is-open > .toc-sublist { display: block; }
+.toc-sublist a {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+  padding: 3px 8px 3px 10px;
+  border-left: 0;
+  margin-left: -1px;
+  border-radius: 0 5px 5px 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.toc-sublist a::before {
+  content: attr(data-sub);
+  font: 500 10.5px/1.55 var(--font-mono);
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.toc-sublist a.active {
+  color: var(--accent-text);
+  font-weight: 600;
+  background: transparent;
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.toc-sublist a.active::before { color: var(--accent-text); }
+
+/* Reading progress hairline under the list */
+.toc-progress {
+  position: sticky;
+  bottom: -16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 8px 2px 10px 12px;
+  background: var(--page);
+}
+.toc-progress-track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.toc-progress-bar {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 120ms linear;
+}
+.toc-progress-pct {
+  flex: none;
+  min-width: 3ch;
+  font: 500 10.5px/1 var(--font-mono);
+  color: var(--faint);
+  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.toc-list a:hover {
-  color: var(--ink);
-}
-
-.toc-list a.active {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.toc-list a.active::before {
-  color: var(--pac-a);
-}
-
-/* ---------- Article Sections & Centered 680px Prose Spine ---------- */
+/* ---------- Article sections: one column, flush left ---------- */
 .article-section {
-  padding: 72px 0;
+  padding: 52px 0;
   position: relative;
 }
 
-.article-section + .article-section::before {
-  content: '';
-  display: block;
-  max-width: var(--prose-w);
-  height: 1px;
-  background: var(--line);
-  margin: -72px auto 72px;
+.article-section + .article-section {
+  border-top: 1px solid var(--line);
 }
 
 .article-section > h2,
@@ -1166,17 +1434,20 @@ html[lang="zh-CN"] .article-section h2 {
 
 /* Strictly left-aligned prose, ZERO justification, ZERO auto-hyphenation */
 .prose {
-  font-size: 17.5px;
-  line-height: 1.72;
+  font-size: 16.5px;
+  line-height: 1.78;
+  letter-spacing: -0.004em;
   color: var(--ink-body);
   text-align: left;
   hyphens: none;
-  margin: 0 auto 20px;
+  text-wrap: pretty;
+  margin: 0 0 18px;
 }
 
 html[lang="zh-CN"] .prose {
-  font-size: 16.5px;
-  line-height: 1.85;
+  font-size: 16px;
+  line-height: 1.92;
+  letter-spacing: 0;
 }
 
 .prose strong {
@@ -1327,7 +1598,7 @@ html[lang="zh-CN"] .prose {
 
 /* ---------- Interactive figures ---------- */
 /* Shared control vocabulary for every interactive figure (Neon review R1). */
-/* Shared Interactive Figure Chrome (.ifig-*) — Ora Light Tokens Only */
+/* Shared Interactive Figure Chrome (.ifig-*) — Site Tokens Only (Light + Night) */
 
 /* 1. Top toolbar: borderless flex strip inside .exhibit-stage */
 .ifig-bar {
@@ -1554,7 +1825,7 @@ html[lang="zh-CN"] .q-triptych-eyebrow {
 .q-triptych-item:first-child .q-triptych-col { padding-left: 0; padding-right: 34px; }
 .q-triptych-item:last-child .q-triptych-col { padding-left: 34px; padding-right: 0; }
 
-/* Crisp 2.5px terracotta top bar over the ink rule on hover/focus */
+/* Crisp 2.5px accent top bar over the ink rule on hover/focus */
 .q-triptych-col::before {
   content: "";
   position: absolute;
@@ -1889,7 +2160,12 @@ html[lang="zh-CN"] .h-col h4 {
   transform: scale(1.15);
 }
 
-.door-mode-dot.dot-poor { background: var(--accent); }
+.door-mode-dot.dot-poor { background: var(--signal-fail); }
+/* Static door-SVG failure marks are authored with the old accent; the fail
+   signal is no longer the UI accent, so remap them (JS-painted attrs win). */
+#doorSimSvg [stroke="var(--accent)"] { stroke: var(--signal-fail); }
+#doorSimSvg [fill="var(--accent)"] { fill: var(--signal-fail); }
+#doorSimSvg [fill="var(--accent-text)"] { fill: var(--signal-fail-text); }
 .door-mode-dot.dot-planned { background: var(--planning); }
 .door-mode-dot.dot-wider { background: var(--controlling); }
 
@@ -1907,7 +2183,7 @@ html[lang="zh-CN"] .h-col h4 {
 }
 
 .door-steps .mode-pill.active .door-mode-deg { font-weight: 500; }
-.door-steps .mode-pill[data-mode="poor"].active .door-mode-deg { color: var(--accent-text); }
+.door-steps .mode-pill[data-mode="poor"].active .door-mode-deg { color: var(--signal-fail-text); }
 .door-steps .mode-pill[data-mode="planned"].active .door-mode-deg { color: var(--planning); }
 .door-steps .mode-pill[data-mode="wider"].active .door-mode-deg { color: var(--controlling-text); }
 
@@ -1966,7 +2242,7 @@ html[lang="zh-CN"] .h-col h4 {
   color: var(--muted);
 }
 
-.door-reach-status[data-state="fail"] { color: var(--accent-text); }
+.door-reach-status[data-state="fail"] { color: var(--signal-fail-text); }
 .door-reach-status[data-state="planned"] { color: var(--planning); }
 .door-reach-status[data-state="good"] { color: var(--controlling-text); }
 
@@ -2062,7 +2338,7 @@ html[lang="zh-CN"] .h-col h4 {
   color: var(--ink);
 }
 
-.door-tick[data-angle="20"].is-active { color: var(--accent-text); }
+.door-tick[data-angle="20"].is-active { color: var(--signal-fail-text); }
 .door-tick[data-angle="42"].is-active { color: var(--planning); }
 .door-tick[data-angle="84"].is-active { color: var(--controlling-text); }
 
@@ -2963,7 +3239,7 @@ html[lang="zh-CN"] .h-col h4 {
 
 .cov-bar-btn[data-tone="comp"] { --bar-tone: var(--controlling); }
 .cov-bar-btn[data-tone="eff"] { --bar-tone: var(--acting); }
-.cov-bar-btn[data-tone="safe"] { --bar-tone: var(--accent); }
+.cov-bar-btn[data-tone="safe"] { --bar-tone: var(--signal-fail); }
 .cov-bar-btn[data-tone="acc"] { --bar-tone: var(--planning); }
 .cov-bar-btn[data-tone="adapt"] { --bar-tone: var(--planning); }
 
@@ -3337,7 +3613,7 @@ html[lang="zh-CN"] .h-col h4 {
   gap: 10px;
 }
 
-/* ---------- Mobile Bottom Chapter Pill & Sheet (<1200px) ---------- */
+/* ---------- Mobile Bottom Chapter Pill & Sheet (<960px) ---------- */
 .mobile-toc-bar {
   display: none;
   position: fixed;
@@ -3488,6 +3764,20 @@ html[lang="zh-CN"] .h-col h4 {
   color: var(--muted);
   min-width: 1.2rem;
 }
+
+/* Act group labels in the drawer, mirroring the desktop TOC. */
+.mobile-toc-list li.mobile-toc-group {
+  margin: 10px 0 0;
+  padding: 0 6px 2px;
+  font: 600 10.5px/1.3 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+html[lang^="zh"] .mobile-toc-list li.mobile-toc-group { text-transform: none; letter-spacing: 0.03em; font-size: 11px; }
+.mobile-toc-list li.mobile-toc-group:first-child { margin-top: 0; }
+.mobile-toc-list li.mobile-toc-divider { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.mobile-toc-list a.active { color: var(--accent-text); background: var(--accent-soft); }
 
 /* ---------- Modals, Lightbox & Reading List Drawer ---------- */
 .modal-backdrop {
@@ -3681,7 +3971,7 @@ html[lang="zh-CN"] .h-col h4 {
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* ---------- Responsive Breakpoints ---------- */
-@media (max-width: 1199px) {
+@media (max-width: 959.98px) {
   .toc-aside { display: none; }
   .mobile-toc-bar { display: block; }
   .site-footer { padding-bottom: 84px; }
@@ -3696,17 +3986,25 @@ html[lang="zh-CN"] .h-col h4 {
   .cover-meta { white-space: normal; }
 }
 
-@media (max-width: 920px) {
+@container article-col (max-width: 680px) {
   .door-workbench {
     grid-template-columns: 1fr;
     gap: 16px;
   }
+}
+/* Table 1 coverage bars: 5 across needs ~150 px each; follow the article column. */
+@container article-col (max-width: 860px) {
+  .cov-bars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container article-col (max-width: 600px) {
   .cov-bars {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 820px) {
+@container article-col (max-width: 700px) {
   .hairline-3col,
   .hairline-3col.general-comparison,
   .boundary-overview-grid {
@@ -3716,7 +4014,7 @@ html[lang="zh-CN"] .h-col h4 {
 }
 
 @media (max-width: 760px) {
-  .wrap, .cover-hero, .reading-shell { padding-left: 16px; padding-right: 16px; }
+  .cover-hero { padding-left: 16px; padding-right: 16px; }
   .monograph-cover { padding: 14px 0 28px; }
   .cover-header { padding: 0; }
   .cover-meta { font-size: 11px; margin-bottom: 8px; }
@@ -3734,8 +4032,7 @@ html[lang="zh-CN"] .h-col h4 {
   .pick-rail { padding: 9px 12px; gap: 8px; }
   .pick-legend { gap: 10px; font-size: 10.5px; }
   .pick-rail-counts { display: none; }
-  .article-section { padding: 48px 0; }
-  .article-section + .article-section::before { margin: -48px auto 48px; }
+  .article-section { padding: 42px 0; }
   .exhibit-stage { padding: 14px; }
   .clean-figure figcaption { flex-direction: column; gap: 10px; }
   .acc-contrast { grid-template-columns: 1fr; gap: 16px; }
@@ -3866,9 +4163,8 @@ html[lang^="zh"] .act-marker { text-transform: none; letter-spacing: 0.04em; }
 }
 @media (max-width: 640px) { .brand a.brand-mark { width: 30px; } .brand-mark svg { width: 30px; height: 30px; } }
 
-/* Abstract: justified (PI review 2) */
-#abstract > .prose { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
-html[lang^="zh"] #abstract > .prose { text-justify: inter-character; hyphens: manual; }
+/* Abstract: left aligned on the wide column (R6b §C.1: no justification rivers at 1040 px) */
+#abstract > .prose { text-align: left; hyphens: none; }
 
 /* Simulation film framing (PI review 2, item 12) */
 .sim-film-figure { display: flex; flex-direction: column; gap: 4px; }
@@ -4058,4 +4354,64 @@ html[lang="en"] .handoff-cue { text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) {
   .act-partbar.folio-sweep .partbar-tab { animation: none !important; }
   .tab-panel.active, .partbar-inner, .partbar-tab { transition: none !important; }
+}
+
+/* ==========================================================================
+   R6b layout (Neon R6b_LAYOUT §0, §C, §D): breakpoints + one unified column.
+   Loaded last in this file so it settles the older 680 px / 1160 px rules.
+   ========================================================================== */
+@media (max-width: 1387.98px) {
+  :root { --shell-pad: 32px; --toc-w: 204px; --layout-gap: 36px; }
+}
+@media (max-width: 1199.98px) {
+  :root { --shell-pad: 24px; --toc-w: 184px; --layout-gap: 28px; }
+}
+@media (max-width: 1023.98px) {
+  :root { --shell-pad: 20px; --toc-w: 176px; --layout-gap: 24px; }
+}
+@media (max-width: 679.98px) {
+  :root { --shell-pad: 16px; }
+}
+
+/* Footer edge matches the shell. */
+.footer-row {
+  max-width: calc(var(--shell-max) + var(--shell-pad) * 2);
+  padding-inline: var(--shell-pad);
+}
+
+/* Every editorial element spans 100% of the right column; nothing breaks out over the TOC. */
+.article-main :where(
+  .act-marker, .part-opener, .editorial-insight, .survey-compare,
+  .stage-wide, .clean-figure, .table-stage, .eval-overview,
+  .questions-lead-head, .q-triptych, .act-partbar, .prose, .table-note,
+  .hairline-3col, .stacks-takeaways, .demo-stage-panel, .pill-selector,
+  .sim-film-tag, .ledger-lead,
+  .article-section > h2, .article-section > h3,
+  #panel-bench > h3, #panel-industry > h3,
+  .accordion-list, .cite-head, .cite-pre
+) {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+.article-main :where(.stage-wide, .clean-figure, .table-stage, .eval-overview, .questions-lead-head,
+  .q-triptych, .hairline-3col, .act-marker, .part-opener, .editorial-insight, .survey-compare) { width: 100%; }
+.article-main .hairline-3col { max-width: none !important; }
+.article-main .ql-lead { max-width: none; }
+.article-section h2 { margin-left: 0; margin-right: 0; }
+.article-section h3 { margin-left: 0; margin-right: 0; }
+
+/* §D.2 Part bar: a full-width chapter index inside the column; once stuck it
+   centres as a capsule in the same column, so it never crosses the TOC. */
+html[data-bar="b"] .article-main .act-partbar.stage-wide {
+  width: 100%;
+  max-width: none;
+  margin: 20px 0 18px;
+}
+
+/* Below 960 px the TOC folds into the bottom drawer and the column takes the shell
+   (the masthead act dropdown is in assets/css/r6-chrome.css §C.2). */
+@media (max-width: 959.98px) {
+  .reading-layout { display: block; }
+  .article-main { max-width: none; }
 }

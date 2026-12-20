@@ -2,15 +2,15 @@
  * Scoped under .ifig-fig7; uses shared .ifig-* controls from styles.css. */
 
 .ifig-fig7 {
-  --f7-cam: var(--acting, #2C7C83);
-  --f7-grip: var(--planning, #37649E);
-  --f7-hand: #6A5CA3;
-  --f7-body: var(--accent, #CF5F33);
+  --f7-cam: var(--acting);
+  --f7-grip: var(--planning);
+  --f7-hand: var(--plum);
+  --f7-body: var(--src-human);
 
   position: relative;
   width: 100%;
-  color: var(--ink, #1D1B18);
-  font-family: var(--font-sans, 'Mona Sans', system-ui, sans-serif);
+  color: var(--ink);
+  font-family: var(--font-sans);
 }
 
 .ifig-fig7 *,
@@ -29,8 +29,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 2600 / 1362;
-  background: var(--fig-mat, #FFFFFF);
-  border: 1px solid var(--stroke, #DDD7CA);
+  background: var(--fig-mat);
+  border: 1px solid var(--stroke);
   border-radius: 6px;
   overflow: hidden;
   user-select: none;
@@ -56,7 +56,7 @@
 }
 
 .ifig-fig7 .f7-veil {
-  fill: var(--box, #FBFAF6);
+  fill: var(--box);
   fill-opacity: 0;
   transition: fill-opacity 220ms ease;
   pointer-events: none;
@@ -71,7 +71,7 @@
 }
 
 .ifig-fig7 .f7-hit:focus-visible {
-  outline: 2px solid var(--accent, #CF5F33);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -189,14 +189,14 @@
 }
 
 .ifig-fig7 .f7-flow-arrow {
-  color: var(--faint, #958F85);
-  font-family: var(--font-mono, 'Geist Mono', monospace);
+  color: var(--faint);
+  font-family: var(--font-mono);
 }
 
 .ifig-fig7 .f7-flow-sig {
-  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--muted, #615C55);
+  color: var(--muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

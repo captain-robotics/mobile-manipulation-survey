@@ -10,9 +10,9 @@
 }
 
 .ifig-fig14atlas [data-band="0"] { --band: var(--planning); }
-.ifig-fig14atlas [data-band="1"] { --band: var(--accent); }
+.ifig-fig14atlas [data-band="1"] { --band: var(--src-human); }
 .ifig-fig14atlas [data-band="2"] { --band: var(--acting); }
-.ifig-fig14atlas [data-level="0"] { --level: var(--accent); --tone: var(--accent-text); }
+.ifig-fig14atlas [data-level="0"] { --level: var(--src-human); --tone: var(--src-human-ink); }
 .ifig-fig14atlas [data-level="1"] { --level: var(--highlight); --tone: color-mix(in srgb, var(--level) 74%, var(--ink)); }
 .ifig-fig14atlas [data-level="2"] { --level: var(--controlling); --tone: var(--controlling-text); }
 
@@ -104,8 +104,8 @@
   min-width: 0;
   padding: 0;
   border: none;
-  background: var(--ink);
-  color: var(--fig-mat);
+  background: var(--photo-scrim);
+  color: #FFFFFF;
   text-align: left;
   border-radius: var(--atlas-edge);
 }
@@ -160,7 +160,7 @@
 .ifig-fig14atlas .atlas-labels::before {
   content: "";
   z-index: -1;
-  background: linear-gradient(transparent, color-mix(in srgb, var(--ink) 76%, transparent) 56%, color-mix(in srgb, var(--ink) 94%, transparent));
+  background: linear-gradient(transparent, color-mix(in srgb, var(--photo-scrim) 76%, transparent) 56%, color-mix(in srgb, var(--photo-scrim) 94%, transparent));
   transition: opacity 240ms var(--ease-editorial);
 }
 .ifig-fig14atlas .atlas-labels strong {
@@ -203,7 +203,7 @@
   color: color-mix(in srgb, var(--fig-mat) 78%, transparent);
 }
 .ifig-fig14atlas .atlas-tile.is-muted .atlas-labels::before {
-  background: linear-gradient(transparent, color-mix(in srgb, var(--ink) 58%, transparent) 58%, color-mix(in srgb, var(--ink) 78%, transparent));
+  background: linear-gradient(transparent, color-mix(in srgb, var(--photo-scrim) 58%, transparent) 58%, color-mix(in srgb, var(--photo-scrim) 78%, transparent));
 }
 .ifig-fig14atlas .atlas-tile.is-muted :is(.atlas-count, .atlas-badge) { opacity: .72; }
 .ifig-fig14atlas.no-image .atlas-tile .atlas-labels { color: var(--ink-body); }

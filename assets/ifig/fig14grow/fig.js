@@ -17,8 +17,18 @@ const distanceAt = ms => ms >= sweep ? 1 : ms <= 0 ? 0 : bezier(inverse(ms / swe
 const timeAt = pos => bezier(inverse(pos, 0, 1), .35, .25) * sweep;
 // The latest month's releases keep twinkling once the curve has grown,
 // with the same star grammar as the December works in Fig. 2.
-const PERIOD = 4700, TWINKLE = 1200;
-const spark = 'M0 -8 Q1.3 -1.3 8 0 Q1.3 1.3 0 8 Q-1.3 1.3 -8 0 Q-1.3 -1.3 0 -8Z';
+const PERIOD = 4400, TWINKLE = 1350, STAGGER = 680;
+// Lit star (R6 spec B.1): soft corona, diagonal sub-rays, main rays and a white
+// pinpoint core. fig.css drives every layer from one --lit value (0 rest … 1 peak).
+const rays = 'M0 -11 Q.95 -.95 11 0 Q.95 .95 0 11 Q-.95 .95 -11 0 Q-.95 -.95 0 -11Z';
+const subRays = 'M0 -7 Q.7 -.7 7 0 Q.7 .7 0 7 Q-.7 .7 -7 0 Q-.7 -.7 0 -7Z';
+const litStar = '<circle class="star-halo" r="15" fill="url(#ig14-star-halo)"/>' +
+  '<path class="star-rays-sub" d="' + subRays + '"/><path class="star-rays" d="' + rays + '"/>' +
+  '<circle class="star-core" r="2.2"/>';
+// The arrowhead rides the growing tip; drawn along +x with the curve's end
+// tucked into its notch (about 2x the printed head; SVG units scale with the figure).
+const head = 'M8.6 0 L-10.4 -8.7 Q-6.1 -3.8 -6.1 0 Q-6.1 3.8 -10.4 8.7Z';
+const TANGENT = 9;
 
 export function mount(stage, opts = {}) {
   const root = stage.closest('figure');
@@ -51,7 +61,7 @@ export function mount(stage, opts = {}) {
   foot.className = 'ig-foot';
   foot.innerHTML = `<div class="ig-eras"><span></span><span></span><span></span></div>
     <div class="ig-track">2022<input type="range" min="0" max="10000" step="1">2026</div>
-    <span class="ig-dec-key" aria-hidden="true"><svg viewBox="-9 -9 18 18" width="13" height="13" aria-hidden="true"><path d="${spark}"/></svg><span></span></span>`;
+    <span class="ig-dec-key" aria-hidden="true"><svg viewBox="-12 -12 24 24" width="15" height="15" aria-hidden="true"><path class="star-rays" d="${rays}"/><circle class="star-core" r="2.1"/></svg><span></span></span>`;
   decKey = foot.querySelector('.ig-dec-key');
   const range = foot.querySelector('input'), legend = [...foot.querySelector('.ig-eras').children];
   const names = () => t(['Early', 'Expansion', 'Surge'], ['早期探索', '扩展', '爆发']);
@@ -109,6 +119,16 @@ export function mount(stage, opts = {}) {
     return point;
   }
 
+  // Orient the arrowhead along the curve's tangent at the drawn length.
+  function aim(pos) {
+    const at = pos * length;
+    const back = trace.getPointAtLength(Math.max(0, at - TANGENT));
+    const front = trace.getPointAtLength(Math.min(length, Math.max(at, TANGENT)));
+    const point = trace.getPointAtLength(at);
+    const angle = Math.atan2(front.y - back.y, front.x - back.x) * 180 / Math.PI;
+    arrow.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') rotate(' + angle + ')');
+  }
+
   function draw() {
     if (!art) return;
     const pos = distanceAt(elapsed);
@@ -157,7 +177,7 @@ export function mount(stage, opts = {}) {
       }
     }
     trace.style.strokeDashoffset = (1-pos) * length;
-    arrow.style.opacity = clamp((pos-.995)/.005);
+    aim(pos);
     tip.style.opacity = instant ? 0 : clamp((1-pos)*160);
     const point = position(tip,pos);
     // Paint only the last 28 units. The same x occurs on multiple arms,
@@ -193,16 +213,14 @@ export function mount(stage, opts = {}) {
 
   function twinkle(idle) {
     latest.forEach((d, i) => {
-      const age = idle == null ? PERIOD : (idle + PERIOD - i * 730 % PERIOD) % PERIOD;
+      const age = idle == null ? PERIOD : (idle + PERIOD - i * STAGGER % PERIOD) % PERIOD;
       const u = age / TWINKLE;
-      const light = idle == null || u >= 1 ? 0 : Math.sin(Math.PI * u) ** 2;
-      if (d.light === light && d.still === (idle == null)) return;
+      // Reduced motion holds a steady, half-lit star.
+      const light = idle == null ? .48 : u >= 1 ? 0 : Math.sin(Math.PI * u) ** 1.6;
+      if (d.light === light) return;
       d.light = light;
-      d.still = idle == null;
-      const size = .625 * (d.still ? .65 : .5 + .65 * light);
-      d.star.setAttribute('transform', 'rotate(' + 22 * light + ') scale(' + size + ')');
-      d.star.setAttribute('opacity', d.still ? .7 : .35 + .65 * light);
-      d.outline.setAttribute('opacity', .32 * light);
+      d.star.style.setProperty('--lit', light.toFixed(3));
+      d.outline.style.opacity = idle == null ? 0 : 'calc(var(--star-outline-op-peak) * ' + light.toFixed(3) + ')';
     });
   }
 
@@ -279,14 +297,20 @@ export function mount(stage, opts = {}) {
     boundaries = ['2025','2026'].map(y => marks.find(m => m.el.dataset.mark === y).at);
     eras = [...svg.querySelectorAll('.ig-era')];
     trace = svg.querySelector('.ig-trace');
-    arrow = svg.querySelector('.ig-arrow');
-    if (!trace || !arrow || !releases.length || eras.length !== 3) throw Error('Invalid industry figure');
+    const printed = svg.querySelector('.ig-arrow');
+    if (!trace || !printed || !releases.length || eras.length !== 3) throw Error('Invalid industry figure');
     const ns = 'http://www.w3.org/2000/svg';
     gradient = document.createElementNS(ns,'linearGradient');
     gradient.id = 'ig14-tail';
     gradient.setAttribute('gradientUnits','userSpaceOnUse');
     gradient.innerHTML = '<stop offset="0" stop-opacity="0"/><stop offset="1"/>';
     svg.querySelector('defs').append(gradient);
+    // Star corona; stop colours come from the --star-* tokens in fig.css.
+    const halo = document.createElementNS(ns,'radialGradient');
+    halo.id = 'ig14-star-halo';
+    halo.innerHTML = '<stop offset="0" class="star-halo-c0"/><stop offset=".46" class="star-halo-c1"/>' +
+      '<stop offset="1" class="star-halo-c2"/>';
+    svg.querySelector('defs').append(halo);
     trail = trace.cloneNode(false);
     trail.setAttribute('class','ig-trail');
     trail.setAttribute('stroke','url(#ig14-tail)');
@@ -297,7 +321,12 @@ export function mount(stage, opts = {}) {
     bead = document.createElementNS(ns,'circle');
     bead.classList.add('ig-bead');
     bead.setAttribute('r','4.5');
-    svg.append(tip,bead);
+    // Replace the printed end-only arrow with one that is always present.
+    arrow = document.createElementNS(ns,'path');
+    arrow.setAttribute('class','ig-head');
+    arrow.setAttribute('d',head);
+    printed.remove();
+    svg.append(tip,arrow,bead);
     art = svg;
     overlay.before(art);
     // Mark the most recent month once the figure is in the DOM, so getBBox works.
@@ -312,9 +341,9 @@ export function mount(stage, opts = {}) {
         .forEach(([k, v]) => outline.setAttribute(k, v));
       const pin = document.createElementNS(ns, 'g');
       pin.setAttribute('transform', 'translate(' + Math.min(1290, box.x + box.width + 3) + ' ' + (box.y - 2) + ')');
-      const star = document.createElementNS(ns, 'path');
-      star.setAttribute('class', 'ig-dec-star');
-      star.setAttribute('d', spark);
+      const star = document.createElementNS(ns, 'g');
+      star.setAttribute('class', 'lit-star');
+      star.innerHTML = litStar;
       pin.append(star);
       g.append(outline, pin);
       r.el.append(g);

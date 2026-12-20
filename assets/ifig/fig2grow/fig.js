@@ -6,7 +6,7 @@ const DEC_TIPS = [
   'pi2026pi1', 'tl_amazon2026far1', 'tl_spirit2026v18', 'tl_xsquare2026xrzerog1', 'tl_horizon2026hwm0',
   'tl_nvlabs_supersonic', 'tl_liu2026supervisualmimic', 'tl_bd2026atlas50hz'
 ];
-const PERIOD = 4700, TWINKLE = 1200;
+const PERIOD = 4400, TWINKLE = 1350, STAGGER = 680;
 const copy = {
   en: {
     play: 'Play', pause: 'Pause', replay: 'Replay', reset: 'Show all',
@@ -41,6 +41,13 @@ const pop = t => ease(t, .22, 1, .36, 1);
 const glint = t => ease(t, .16, 1, .3, 1);
 const translate = (x, y) => `translate(${x} ${y})`;
 const spark = 'M0 -8 Q1.3 -1.3 8 0 Q1.3 1.3 0 8 Q-1.3 1.3 -8 0 Q-1.3 -1.3 0 -8Z';
+// Lit star for the newest works (R6 spec B.1): corona, diagonal sub-rays, main
+// rays and a white pinpoint core. fig.css drives every layer from one --lit value.
+const rays = 'M0 -11 Q.95 -.95 11 0 Q.95 .95 0 11 Q-.95 .95 -11 0 Q-.95 -.95 0 -11Z';
+const subRays = 'M0 -7 Q.7 -.7 7 0 Q.7 .7 0 7 Q-.7 .7 -7 0 Q-.7 -.7 0 -7Z';
+const litStar = '<circle class="star-halo" r="15" fill="url(#f2g-star-halo)"/>' +
+  `<path class="star-rays-sub" d="${subRays}"/><path class="star-rays" d="${rays}"/>` +
+  '<circle class="star-core" r="2.2"/>';
 
 function svgEl(name, attrs = {}, parent) {
   const el = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -65,6 +72,9 @@ function buildArt(svg, data, junctions) {
   }, defs);
   svgEl('stop', { offset: 0, 'stop-color': 'white' }, gradient);
   svgEl('stop', { offset: 1, 'stop-color': 'white', 'stop-opacity': 0 }, gradient);
+  // Star corona; stop colours come from the --star-* tokens in fig.css.
+  const halo = svgEl('radialGradient', { id: 'f2g-star-halo' }, defs);
+  ['c0', 'c1', 'c2'].forEach((c, i) => svgEl('stop', { offset: [0, .46, 1][i], class: 'star-halo-' + c }, halo));
   const mask = svgEl('mask', {
     id: 'f2g-reveal', maskUnits: 'userSpaceOnUse', x: -WIDTH, y: -HEIGHT, width: 3 * WIDTH, height: 3 * HEIGHT
   }, defs);
@@ -123,11 +133,16 @@ function buildArt(svg, data, junctions) {
       const outline = svgEl('path', {
         class: 'f2g-dec-outline', d: el.querySelector('path[stroke]').getAttribute('d')
       }, el);
-      const star = node.pin?.star || svgEl('path', {
-        class: 'f2g-star f2g-dec-star', d: spark
-      }, svgEl('g', { transform: translate(Math.min(WIDTH - 6, n.x + n.w + 1), n.y - 1) }, el));
-      if (node.pin) node.pin.dec = true;
-      tips.push({ star, outline, pinned: !!node.pin, phase: index * 730 % PERIOD });
+      // A convergence pin that is also a Dec work swaps its flat star for the lit one once settled.
+      const host = node.pin?.marker ||
+        svgEl('g', { transform: translate(Math.min(WIDTH - 6, n.x + n.w + 1), n.y - 1) }, el);
+      const star = svgEl('g', { class: 'lit-star f2g-dec-star', transform: `scale(${node.pin ? .9 : .8})` }, host);
+      star.innerHTML = litStar;
+      if (node.pin) {
+        node.pin.dec = true;
+        host.classList.add('f2g-pin-dec');
+      }
+      tips.push({ star, outline, phase: index * STAGGER % PERIOD });
     }
     return node;
   });
@@ -192,15 +207,13 @@ function buildArt(svg, data, junctions) {
     for (const tip of tips) {
       const age = (idle + PERIOD - tip.phase) % PERIOD;
       const u = age / TWINKLE;
-      const light = reduced || u >= 1 ? 0 : Math.sin(Math.PI * u) ** 2;
+      // Scintillation envelope; reduced motion holds a steady, half-lit star.
+      const light = reduced ? .48 : u >= 1 ? 0 : Math.sin(Math.PI * u) ** 1.6;
       if (tip.light === light && tip.reduced === reduced) continue;
       tip.light = light;
       tip.reduced = reduced;
-      // The full-sized convergence pin on SuperSONIC stays legible at rest.
-      const size = tip.pinned ? .78 + .16 * light : .625 * (reduced ? .65 : .50 + .65 * light);
-      tip.star.setAttribute('transform', `rotate(${22 * light}) scale(${size})`);
-      if (!tip.pinned) tip.star.setAttribute('opacity', reduced ? .7 : .35 + .65 * light);
-      tip.outline.setAttribute('opacity', .32 * light);
+      tip.star.style.setProperty('--lit', light.toFixed(3));
+      tip.outline.style.opacity = reduced ? 0 : `calc(var(--star-outline-op-peak) * ${light.toFixed(3)})`;
     }
   }
 
@@ -308,6 +321,8 @@ function controls(toolbar) {
   summary.className = 'f2g-summary';
   const dec = key.cloneNode(true);
   dec.classList.add('f2g-dec-key');
+  dec.querySelector('svg').outerHTML = `<svg viewBox="-12 -12 24 24" width="15" height="15" aria-hidden="true">
+    <path class="star-rays" d="${rays}"/><circle class="star-core" r="2.1"/></svg>`;
   function restoreKey() {
     if (meta.contains(key)) return;
     summary.textContent = meta.textContent;

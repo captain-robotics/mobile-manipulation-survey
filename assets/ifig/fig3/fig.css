@@ -4,26 +4,26 @@
    ========================================================================== */
 
 .ifig-fig3 {
-  --f3-p: var(--planning, #37649E);
-  --f3-a: var(--acting, #2C7C83);
-  --f3-c: var(--controlling, #3D936A);
-  --f3-c-ink: var(--controlling-text, #2C6E4F);
+  --f3-p: var(--planning);
+  --f3-a: var(--acting);
+  --f3-c: var(--controlling);
+  --f3-c-ink: var(--controlling-text);
 
-  --f3-p-bg: color-mix(in srgb, var(--pastel-planning, #B3CBE2) 22%, var(--box, #FBFAF6));
-  --f3-p-head: color-mix(in srgb, var(--pastel-planning, #B3CBE2) 46%, var(--box, #FBFAF6));
+  --f3-p-bg: color-mix(in srgb, var(--pastel-planning) 22%, var(--box));
+  --f3-p-head: color-mix(in srgb, var(--pastel-planning) 46%, var(--box));
 
-  --f3-a-bg: color-mix(in srgb, var(--pastel-acting, #B5D9D6) 24%, var(--box, #FBFAF6));
-  --f3-a-head: color-mix(in srgb, var(--pastel-acting, #B5D9D6) 48%, var(--box, #FBFAF6));
+  --f3-a-bg: color-mix(in srgb, var(--pastel-acting) 24%, var(--box));
+  --f3-a-head: color-mix(in srgb, var(--pastel-acting) 48%, var(--box));
 
-  --f3-c-bg: color-mix(in srgb, var(--pastel-controlling, #C8D78F) 22%, var(--box, #FBFAF6));
-  --f3-c-head: color-mix(in srgb, var(--pastel-controlling, #C8D78F) 44%, var(--box, #FBFAF6));
+  --f3-c-bg: color-mix(in srgb, var(--pastel-controlling) 22%, var(--box));
+  --f3-c-head: color-mix(in srgb, var(--pastel-controlling) 44%, var(--box));
 
-  --f3-card-bg: var(--box, #FBFAF6);
-  --f3-pill-bg: color-mix(in srgb, var(--panel, #F4F2EC) 80%, var(--box, #FBFAF6));
-  --f3-wire: color-mix(in srgb, var(--muted, #615C55) 76%, var(--faint, #958F85));
+  --f3-card-bg: var(--box);
+  --f3-pill-bg: color-mix(in srgb, var(--panel) 80%, var(--box));
+  --f3-wire: color-mix(in srgb, var(--muted) 76%, var(--faint));
 
-  font-family: var(--font-sans, 'Mona Sans', system-ui, sans-serif);
-  color: var(--ink, #1D1B18);
+  font-family: var(--font-sans);
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -188,11 +188,11 @@
   z-index: 1;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--panel, #F4F2EC);
-  border: 1px solid var(--rail, #E7E3D9);
+  background: var(--panel);
+  border: 1px solid var(--rail);
   font-size: 11px;
   font-weight: 600;
-  color: var(--ink, #1D1B18);
+  color: var(--ink);
   white-space: nowrap;
   transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
 }
@@ -200,9 +200,9 @@
 .ifig-fig3 .f3-bridge.is-active .f3-bead { display: block; }
 
 .ifig-fig3 .f3-bridge.is-active .f3-bridge-label {
-  border-color: var(--accent, #CF5F33);
-  color: var(--accent-text, #A8461F);
-  background: var(--accent-soft, color-mix(in srgb, var(--accent, #CF5F33) 10%, transparent));
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: var(--accent-soft);
 }
 
 /* Left Robot Vignette Column */
@@ -229,10 +229,10 @@
 }
 
 .ifig-fig3 .f3-vignette-note {
-  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-family: var(--font-mono);
   font-size: 10.5px;
   line-height: 1.3;
-  color: var(--muted, #615C55);
+  color: var(--muted);
   text-align: center;
 }
 
@@ -258,15 +258,15 @@
   font-size: 12px;
   font-weight: 600;
   line-height: 1.25;
-  color: var(--ink, #1D1B18);
+  color: var(--ink);
   padding: 2px 7px;
   border-radius: 5px;
   transition: color 180ms ease, background-color 180ms ease;
 }
 
 .ifig-fig3 .f3-spine-signal.is-lit {
-  color: var(--accent-text, #A8461F);
-  background: var(--accent-soft, color-mix(in srgb, var(--accent, #CF5F33) 10%, transparent));
+  color: var(--accent-text);
+  background: var(--accent-soft);
 }
 
 .ifig-fig3 .f3-layer-box {
@@ -275,7 +275,7 @@
   background: var(--f3-card-bg);
   overflow: hidden;
   text-align: center;
-  border: 1px solid var(--rail, #E7E3D9);
+  border: 1px solid var(--rail);
   transition: border-color 180ms ease;
 }
 
@@ -298,7 +298,7 @@
   padding: 5px 6px 6px;
   font-size: 11px;
   line-height: 1.28;
-  color: var(--muted, #615C55);
+  color: var(--muted);
 }
 
 .ifig-fig3 .f3-legend {
@@ -307,10 +307,10 @@
   justify-content: center;
   gap: 5px;
   margin-top: 2px;
-  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-family: var(--font-mono);
   font-size: 9.5px;
   line-height: 1.25;
-  color: var(--muted, #615C55);
+  color: var(--muted);
 }
 
 .ifig-fig3 .f3-legend svg { flex: none; }
@@ -360,7 +360,7 @@
   display: flex;
   flex-direction: column;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--f3-p-head) 26%, var(--box, #FBFAF6));
+  background: color-mix(in srgb, var(--f3-p-head) 26%, var(--box));
   padding: 0;
   overflow: hidden;
   min-width: 0;
@@ -409,7 +409,7 @@
   padding: 0;
   margin: 0;
   border-radius: 6px;
-  border: 1px solid var(--stroke, #DDD7CA);
+  border: 1px solid var(--stroke);
   background: var(--f3-card-bg);
   overflow: hidden;
   cursor: pointer;
@@ -418,7 +418,7 @@
 }
 
 .ifig-fig3 .f3-family:focus-visible {
-  outline: 2px solid var(--accent, #CF5F33);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -441,7 +441,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .ifig-fig3 .f3-family:hover {
-    border-color: var(--ink, #1D1B18);
+    border-color: var(--ink);
   }
 }
 
@@ -451,7 +451,7 @@
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
-  border-bottom: 1px solid var(--rail, #E7E3D9);
+  border-bottom: 1px solid var(--rail);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -460,7 +460,7 @@
 }
 
 .ifig-fig3 .f3-band[data-layer="planning"] .f3-fam-head { background: var(--f3-p-head); color: var(--f3-p); }
-.ifig-fig3 .f3-family.is-sub .f3-fam-head { background: color-mix(in srgb, var(--f3-p-head) 48%, var(--box, #FBFAF6)); font-size: 11.5px; }
+.ifig-fig3 .f3-family.is-sub .f3-fam-head { background: color-mix(in srgb, var(--f3-p-head) 48%, var(--box)); font-size: 11.5px; }
 .ifig-fig3 .f3-band[data-layer="acting"] .f3-fam-head { background: var(--f3-a-head); color: var(--f3-a); }
 .ifig-fig3 .f3-band[data-layer="controlling"] .f3-fam-head { background: var(--f3-c-head); color: var(--f3-c-ink); }
 
@@ -468,7 +468,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--accent, #CF5F33);
+  background: var(--accent);
   opacity: 0;
   transform: scale(0.4);
   transition: opacity 160ms ease, transform 160ms ease;
@@ -498,32 +498,32 @@
 /* SVG Typography & Primitives */
 .ifig-fig3 .f3-svg-pill {
   fill: var(--f3-pill-bg);
-  stroke: var(--stroke, #DDD7CA);
+  stroke: var(--stroke);
   stroke-width: 1;
   transition: fill 180ms ease, stroke 180ms ease;
 }
 
 .ifig-fig3 .f3-svg-frame {
   fill: color-mix(in srgb, var(--f3-card-bg) 82%, transparent);
-  stroke: var(--rail, #E7E3D9);
+  stroke: var(--rail);
   stroke-width: 1.1;
   transition: fill 180ms ease, stroke 180ms ease;
 }
 
 .ifig-fig3 .f3-svg-model {
   fill: var(--f3-card-bg);
-  stroke: var(--stroke, #DDD7CA);
+  stroke: var(--stroke);
   stroke-width: 1.15;
   transition: fill 180ms ease, stroke 180ms ease;
 }
 
-.ifig-fig3 .f3-band[data-layer="planning"] .f3-svg-model { stroke: color-mix(in srgb, var(--f3-p) 48%, var(--stroke, #DDD7CA)); }
-.ifig-fig3 .f3-band[data-layer="acting"] .f3-svg-model { stroke: color-mix(in srgb, var(--f3-a) 48%, var(--stroke, #DDD7CA)); }
-.ifig-fig3 .f3-band[data-layer="controlling"] .f3-svg-model { stroke: color-mix(in srgb, var(--f3-c) 50%, var(--stroke, #DDD7CA)); }
+.ifig-fig3 .f3-band[data-layer="planning"] .f3-svg-model { stroke: color-mix(in srgb, var(--f3-p) 48%, var(--stroke)); }
+.ifig-fig3 .f3-band[data-layer="acting"] .f3-svg-model { stroke: color-mix(in srgb, var(--f3-a) 48%, var(--stroke)); }
+.ifig-fig3 .f3-band[data-layer="controlling"] .f3-svg-model { stroke: color-mix(in srgb, var(--f3-c) 50%, var(--stroke)); }
 
 .ifig-fig3 .f3-svg-txt {
-  font-family: var(--font-sans, 'Mona Sans', system-ui, sans-serif);
-  fill: var(--ink, #1D1B18);
+  font-family: var(--font-sans);
+  fill: var(--ink);
   font-size: 11px;
   font-weight: 500;
   text-anchor: middle;
@@ -531,7 +531,7 @@
 }
 
 .ifig-fig3 .f3-svg-txt-sm { font-size: 10px; }
-.ifig-fig3 .f3-svg-txt-muted { fill: var(--muted, #615C55); font-style: italic; font-size: 10px; }
+.ifig-fig3 .f3-svg-txt-muted { fill: var(--muted); font-style: italic; font-size: 10px; }
 .ifig-fig3 .f3-svg-txt-model { font-weight: 600; font-size: 11.5px; }
 
 .ifig-fig3 .f3-band[data-layer="planning"] .f3-svg-txt-model { fill: var(--f3-p); }
@@ -551,7 +551,7 @@
 /* The media query and the JS clock also suspend CSS motion. */
 .ifig-fig3 .f3-flow {
   fill: none;
-  stroke: var(--accent, #CF5F33);
+  stroke: var(--accent);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -567,27 +567,27 @@
 }
 
 .ifig-fig3 .f3-family.is-phase-in .f3-node-in {
-  stroke: var(--accent, #CF5F33);
-  fill: var(--accent-soft, color-mix(in srgb, var(--accent, #CF5F33) 10%, transparent));
+  stroke: var(--accent);
+  fill: var(--accent-soft);
 }
 
 .ifig-fig3 .f3-family.is-phase-model .f3-node-model {
-  stroke: var(--accent, #CF5F33);
+  stroke: var(--accent);
   stroke-width: 1.5;
-  fill: var(--accent-soft, color-mix(in srgb, var(--accent, #CF5F33) 9%, transparent));
+  fill: var(--accent-soft);
 }
 
 .ifig-fig3 .f3-family.is-phase-out .f3-node-out {
-  stroke: var(--accent, #CF5F33);
-  fill: var(--accent-soft, color-mix(in srgb, var(--accent, #CF5F33) 11%, transparent));
+  stroke: var(--accent);
+  fill: var(--accent-soft);
 }
 
-.ifig-fig3 .f3-mpc-axis { stroke: color-mix(in srgb, var(--f3-c) 60%, var(--muted, #615C55)); stroke-width: 1; fill: none; }
+.ifig-fig3 .f3-mpc-axis { stroke: color-mix(in srgb, var(--f3-c) 60%, var(--muted)); stroke-width: 1; fill: none; }
 .ifig-fig3 .f3-mpc-cmd { stroke: var(--f3-c-ink); stroke-width: 1.3; stroke-dasharray: 3 2; fill: none; }
 .ifig-fig3 .f3-mpc-loco { stroke: var(--f3-a); stroke-width: 1.7; fill: none; stroke-linecap: round; }
 
 .ifig-fig3 .f3-family.is-phase-model .f3-mpc-loco {
-  stroke: var(--accent, #CF5F33);
+  stroke: var(--accent);
   stroke-dasharray: 120;
   stroke-dashoffset: 120;
   animation: f3DrawCurve 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -608,7 +608,7 @@
 
 /* Readout kicker colors inside shared .ifig-readout */
 .ifig-fig3 .f3-readout-kicker {
-  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
   margin-right: 7px;
@@ -619,7 +619,7 @@
 .ifig-fig3 .f3-readout-kicker[data-layer="controlling"] { color: var(--f3-c-ink); }
 
 .ifig-fig3 .f3-readout-hint {
-  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
 }
@@ -693,12 +693,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    font-family: var(--font-mono, 'Geist Mono', monospace);
+    font-family: var(--font-mono);
     font-size: 10.5px;
-    color: var(--muted, #615C55);
+    color: var(--muted);
     padding: 4px 8px;
     border-radius: 5px;
-    background: var(--box, #FBFAF6);
+    background: var(--box);
   }
   .ifig-fig3 .is-stage-active .f3-mob-signal-note,
   .ifig-fig3 .f3-mob-signal-note.is-command {

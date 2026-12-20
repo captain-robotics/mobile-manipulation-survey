@@ -16,7 +16,7 @@ const SOURCES = [
   {
     id: 'sensorized', source: 'Sensorized Demonstrations',
     title: ['Sensorized demos', '传感器示教'], short: ['Sensorized', '传感器示教'],
-    lines: ['Sensorized<br>demos', '传感器<br>示教'],
+    lines: ['Sensorized<br>demos', '传感器示教'],
     ratings: 'MHMHM',
     examples: [
       ['Wearable camera', '可穿戴相机', 776, 423, 255, 168],
@@ -96,16 +96,51 @@ const BEAT = 2800;
 const MORPH = 460;
 const LANDING = MORPH + 320;
 
+// The data pyramid is one square-based truncated pyramid sliced into four equal
+// rows (row 106, slice 94, gap 12) and pulled apart, so every tier's front edges
+// lie on one unbroken slope: the front face widens linearly from 38 to 184 units
+// (4.84 : 1) and the flat crown leaves room for the apex label inside its tier.
+// A thin lit top bevel and a shaded right bevel (axonometric dx = .136 w,
+// dy = .048 w) keep the rear-right edge collinear too, while the front face stays
+// flat so every label sits on an even tint. Each tier is its own SVG row aligned
+// with its example strip, so the geometry is computed in the shared 232 x 106 frame.
+const PYR = {
+  vbW: 232, vbH: 106,
+  cx: 95,
+  halfTop: 19,
+  halfBot: 92,
+  y0: 6,
+  height: 94,
+  kx: 0.136,
+  ky: 0.048,
+  markerX: 218,
+};
 function pyramid(i) {
-  const top = [0, 34, 52, 68][i], bottom = [31, 50, 66, 82][i];
-  const start = 93 + (top+bottom)/2;
-  return `<svg viewBox="0 0 196 116" preserveAspectRatio="none" aria-hidden="true">
-    <path class="face" d="M${85-top} 8H${85+top}L${85+bottom} 114H${85-bottom}Z"/>
-    <path class="edge" d="M${85+top} 8l8 -5L${93+bottom} 109l-8 5Z"/>
-    ${i ? `<path class="cap" d="M${85-top} 8l8 -5H${93+top}l-8 5Z"/>` : ''}
-    <path class="line" pathLength="1" d="M${start} 58H196"/>
-    <circle class="bead" r="3.5" cx="${start}" cy="58" style="--reach:${184-start}px"/>
-    ${marker(i, 184, 58)}
+  const { vbW, vbH, cx, halfTop, halfBot, y0, height, kx, ky, markerX } = PYR;
+  const y1 = y0 + height;
+  const span = 4 * vbH - (vbH - height);
+  const w0 = halfTop + (halfBot - halfTop) * (i * vbH) / span;
+  const w1 = halfTop + (halfBot - halfTop) * (i * vbH + height) / span;
+  const f = n => +n.toFixed(2);
+  const L0 = f(cx - w0), R0 = f(cx + w0), L1 = f(cx - w1), R1 = f(cx + w1);
+  const TLx = f(L0 + w0 * kx), TRx = f(R0 + w0 * kx), Ty = f(y0 - w0 * ky);
+  const BRx = f(R1 + w1 * kx), By = f(y1 - w1 * ky);
+  const mid = f(y0 + height / 2);
+  const start = f(TRx + (BRx - TRx) * (mid - Ty) / (By - Ty));
+  const top = `M${L0} ${y0}L${TLx} ${Ty}H${TRx}L${R0} ${y0}Z`;
+  const face = `M${L0} ${y0}H${R0}L${R1} ${y1}H${L1}Z`;
+  const side = `M${R0} ${y0}L${TRx} ${Ty}L${BRx} ${By}L${R1} ${y1}Z`;
+  const seams = `M${L0} ${y0}H${R0}L${R1} ${y1}M${R0} ${y0}L${TRx} ${Ty}`;
+  const rim = `M${L0} ${y0}L${TLx} ${Ty}H${TRx}L${BRx} ${By}L${R1} ${y1}H${L1}Z`;
+  return `<svg viewBox="0 0 ${vbW} ${vbH}" preserveAspectRatio="none" aria-hidden="true">
+    <path class="top" d="${top}"/>
+    <path class="face" d="${face}"/>
+    <path class="shade" d="${side}"/>
+    <path class="seam" d="${seams}"/>
+    <path class="rim" d="${rim}"/>
+    <path class="line" pathLength="1" d="M${start} ${mid}H${vbW}"/>
+    <circle class="bead" r="3.5" cx="${start}" cy="${mid}" style="--reach:${f(markerX - start)}px"/>
+    ${marker(i, markerX, mid)}
   </svg>`;
 }
 

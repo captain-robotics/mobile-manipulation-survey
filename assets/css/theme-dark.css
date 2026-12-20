@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Night sky theme — component overrides that tokens alone don't cover.
+   Tokens live in styles.css (html[data-theme="dark"] block, R6_SPECS §0.4).
+   Every rule here is scoped to html[data-theme="dark"] so Light is untouched.
+   ========================================================================== */
+
+/* ---------- Midnight wash + starfield canvas (§A.3) ---------- */
+html[data-theme="dark"] {
+  background: #101722;
+}
+html[data-theme="dark"] body { background: transparent; }
+
+#nightStarfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 360ms ease;
+}
+#nightStarfield { display: none; } /* page starfield removed (PI, 2026-12-21) */
+html[data-theme="dark"] :is(.monograph-cover, .reading-shell, .site-footer) {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #nightStarfield { transition: none; }
+}
+
+/* Panels that used the page colour as an opaque fill now let the sky through
+   only where they are pure layout; real surfaces take the card tone. */
+html[data-theme="dark"] .table-stage { background: var(--card); }
+html[data-theme="dark"] body.has-stuck-partbar .masthead::after {
+  background: linear-gradient(to bottom, #101722 30%, transparent);
+}
+
+/* ---------- Masthead ---------- */
+html[data-theme="dark"] .masthead.scrolled {
+  background: var(--header-bg);
+  border-bottom-color: var(--line);
+}
+html[data-theme="dark"] .lang-thumb {
+  background: #303E55;
+  border-color: #3B485E;
+  box-shadow: none;
+}
+
+/* ---------- Buttons ---------- */
+html[data-theme="dark"] :is(.action-btn.solid, .modal-action-btn.primary) {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill-border);
+  color: #FFFFFF;
+}
+html[data-theme="dark"] :is(.action-btn.solid, .modal-action-btn.primary):hover {
+  background: color-mix(in srgb, var(--accent-fill) 88%, #FFFFFF);
+  border-color: var(--accent-fill-border);
+}
+html[data-theme="dark"] .action-btn.solid .btn-dot { background: #FFFFFF; }
+
+/* ---------- Raster paper figures: lit white mats, never inverted (§A.4) ---------- */
+html[data-theme="dark"] :is(.clean-figure-frame img, .lightbox-dialog img) {
+  background: var(--fig-mat);
+}
+html[data-theme="dark"] .clean-figure-frame:has(> img),
+html[data-theme="dark"] .clean-figure-frame:has(> picture) {
+  background: var(--fig-mat);
+  border: 1px solid var(--fig-mat-border);
+  border-radius: 10px;
+}
+html[data-theme="dark"] .cover-emblems {
+  filter: brightness(0.96) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+}
+
+/* ---------- Focus rings ---------- */
+html[data-theme="dark"] :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--accent);
+}
+
+/* ---------- Scrollbars & form controls follow color-scheme ---------- */
+html[data-theme="dark"] input[type="range"] { accent-color: var(--accent); }
+
+/* Neon R6 review: calm the light sub-illustration inside Fig. 1 on dark. */
+html[data-theme="dark"] .ifig-fig1 .f1-obs-art { filter: brightness(0.90) contrast(1.04); }

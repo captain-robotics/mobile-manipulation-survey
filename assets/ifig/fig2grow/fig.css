@@ -44,16 +44,106 @@
   stroke-linejoin: round;
   paint-order: stroke;
 }
-.ifig-fig2grow .f2g-art:not(.is-settled) :is(.f2g-dec-star, .f2g-dec-outline) {
+.ifig-fig2grow .f2g-art:not(.is-settled) :is(.f2g-dec-star, .f2g-dec-outline),
+.ifig-fig2grow .f2g-art.is-settled .f2g-pin-dec > .f2g-star {
   display: none;
 }
 .ifig-fig2grow .f2g-dec-outline {
   stroke-width: 2;
-  stroke: var(--highlight);
-  fill: var(--highlight);
+  stroke: var(--star-outline-fill);
+  fill: var(--star-outline-fill);
   fill-opacity: .18;
+  opacity: 0;
 }
-.ifig-fig2grow .f2g-dec-star { stroke-width: 1.6; }
+/* Lit stars on the newest works (R6 spec §B). Colours come from the --star-* tokens in
+   styles.css (light + dark); the §B.3 rest/peak envelope is module-local. fig.js sets
+   --lit per star (0 rest → 1 peak); every layer animates transform/opacity only. */
+.ifig-fig2grow {
+  --star-rays-rest: .72;
+  --star-halo-rest: .34;
+  --star-halo-peak: .92;
+  --star-rays-from: .62;
+  --star-rays-gain: .56;
+  --star-halo-from: .72;
+  --star-halo-gain: .7;
+  --star-core-gain: .43;
+  --star-turn: 14deg;
+  --star-glint: var(--star-core);
+  --star-glint-peak: .68;
+}
+/* Dark theme: these stars are the figure's night sky (PI: "漫天繁星"), so they must be
+   clearly brighter than in light mode while still sitting on the white plate below.
+   A white-on-white glow vanishes, so the plate-scoped override saturates the corona
+   (opaque warm-gold centre), widens it, doubles the amber bloom, and turns the diagonal
+   glint gold so it shows on the plate. Deliberate local override of the styles.css
+   dark --star-* values; the toolbar key star outside the plate keeps the shared ones. */
+html[data-theme="dark"] .ifig-fig2grow {
+  --star-rays-rest: .9;
+  --star-halo-rest: .62;
+  --star-halo-peak: 1;
+  --star-rays-from: .74;
+  --star-rays-gain: .58;
+  --star-halo-from: .88;
+  --star-halo-gain: .58;
+  --star-core-gain: .62;
+  --star-turn: 22deg;
+  --star-glint-peak: 1;
+}
+html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
+  --star-fill: #FFD23F;
+  --star-stroke: #7A4E00;
+  --star-core: #FFFFFF;
+  --star-glint: #FFB81F;
+  --star-halo-0: #FFE37A;
+  --star-halo-0-op: .92;
+  --star-halo-1: #F7B21E;
+  --star-halo-1-op: .5;
+  --star-glow-shadow: drop-shadow(0 0 2px rgba(255, 196, 40, 1)) drop-shadow(0 0 7px rgba(247, 168, 20, .85));
+}
+/* Dark theme (R6 §A.4): the timeline stays on the white --fig-mat plate, framed by
+   --fig-mat-border, so the paper's black logos and printed year labels keep their
+   contrast. Marks drawn on the plate therefore use the light-theme values (styles.css
+   :root) of the few tokens they read; the toolbar and tooltip around it stay dark. */
+html[data-theme="dark"] .ifig-fig2grow .timeline-frame { border-color: var(--fig-mat-border); }
+html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
+  background: var(--fig-mat);
+  --page: var(--fig-mat);
+  --box: var(--fig-mat);
+  --accent: #4263EB;
+  --highlight: #C18024;
+  --grid: #D7DFEB;
+  --muted: #59677B;
+  --pac-p: #2563C9;
+  --pac-a: #0E8FA6;
+  --pac-c: #1D8A67;
+  --pac-pa: color-mix(in srgb, #2563C9 50%, #0E8FA6);
+  --pac-ac: color-mix(in srgb, #0E8FA6 50%, #1D8A67);
+  --pac-pc: color-mix(in srgb, #2563C9 50%, #1D8A67);
+}
+.ifig-fig2grow .star-halo-c0 { stop-color: var(--star-halo-0); stop-opacity: var(--star-halo-0-op); }
+.ifig-fig2grow .star-halo-c1 { stop-color: var(--star-halo-1); stop-opacity: var(--star-halo-1-op); }
+.ifig-fig2grow .star-halo-c2 { stop-color: var(--star-halo-1); stop-opacity: 0; }
+.ifig-fig2grow .lit-star { --lit: 0; pointer-events: none; }
+.ifig-fig2grow .lit-star .star-halo {
+  transform: scale(calc(var(--star-halo-from) + var(--star-halo-gain) * var(--lit)));
+  opacity: calc(var(--star-halo-rest) + (var(--star-halo-peak) - var(--star-halo-rest)) * var(--lit));
+}
+.ifig-fig2grow .lit-star .star-rays {
+  fill: var(--star-fill);
+  stroke: var(--star-stroke);
+  stroke-width: .85;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: var(--star-glow-shadow);
+  transform: rotate(calc(var(--star-turn) * var(--lit))) scale(calc(var(--star-rays-from) + var(--star-rays-gain) * var(--lit)));
+  opacity: calc(var(--star-rays-rest) + (1 - var(--star-rays-rest)) * var(--lit));
+}
+.ifig-fig2grow .lit-star .star-rays-sub {
+  fill: var(--star-glint);
+  transform: rotate(45deg) scale(calc(var(--star-rays-from) + var(--star-rays-gain) * var(--lit)));
+  opacity: calc(var(--star-glint-peak) * var(--lit));
+}
+.ifig-fig2grow .lit-star .star-core { fill: var(--star-core); transform: scale(calc(.85 + var(--star-core-gain) * var(--lit))); }
 .ifig-fig2grow .f2g-transport { margin-inline-start: auto; flex-wrap: nowrap; }
 .ifig-fig2grow .f2g-toggle { min-width: 80px; }
 .ifig-fig2grow .f2g-toggle[hidden],
@@ -122,7 +212,9 @@
 }
 .ifig-fig2grow .f2g-key svg { color: var(--highlight); }
 .ifig-fig2grow .f2g-dec-key[hidden] { display: inline-flex; visibility: hidden; }
-.ifig-fig2grow .f2g-dec-key svg { transform: scale(.68); opacity: .8; }
+.ifig-fig2grow .f2g-dec-key svg { overflow: visible; filter: var(--star-glow-shadow); }
+.ifig-fig2grow .f2g-dec-key .star-rays { fill: var(--star-fill); stroke: var(--star-stroke); stroke-width: .85; paint-order: stroke; }
+.ifig-fig2grow .f2g-dec-key .star-core { fill: var(--star-core); }
 .ifig-fig2grow .f2g-summary { font: 400 11px/1.5 var(--font-mono); }
 @media (min-width: 641px) {
   .ifig-fig2grow .timeline-filter-meta {
@@ -138,6 +230,21 @@
   height: 1px;
   clip-path: inset(50%);
   overflow: hidden;
+}
+/* R6b §D.3: below an 860 px article column the timeline keeps an 880 px stage
+   and pans, instead of shrinking its labels. Phones keep the wider 960 px stage below. */
+@container article-col (max-width: 860px) {
+  .ifig-fig2grow .f2g-pane {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-behavior: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--grid) transparent;
+  }
+  .ifig-fig2grow .f2g-pane:not(.f2g-at-end) {
+    mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+  }
+  .ifig-fig2grow .timeline-stage { min-width: 880px; }
 }
 @media (max-width: 640px) {
   .ifig-fig2grow .f2g-pane {

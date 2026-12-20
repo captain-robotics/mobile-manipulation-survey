@@ -4,7 +4,7 @@ import { scene, ease } from '../fig10live/scene.js';
 
 const groups = ['Agent-based','Non-agent-based'];
 const family = {
-  Agent: ['plum','智能体'], VLA: ['planning','VLA'], WAM: ['accent','WAM'],
+  Agent: ['plum','智能体'], VLA: ['planning','VLA'], WAM: ['src-human','WAM'],
   'Other learned policy': ['highlight','其他学习策略'], 'Hybrid system': ['controlling','混合系统']
 };
 const namesZh = {
@@ -58,7 +58,7 @@ function radar(bands, label, title) {
       const offset = [0,-9,9,-18,18].find(x=>!shifts.some((y,j)=>Math.abs(x-y)<9 && Math.abs(row.sr-b.rows[j].sr)<6));
       shifts.push(offset);
       const [x,y] = point(i,row.sr,offset);
-      return `<circle cx="${x}" cy="${y}" r="4" stroke="white" stroke-width="1" fill="${tone(row)}"><title>#${row.rank} ${safe(row.method)} · ${pct(row)}</title></circle>`;
+      return `<circle cx="${x}" cy="${y}" r="4" style="stroke:var(--card)" stroke-width="1" fill="${tone(row)}"><title>#${row.rank} ${safe(row.method)} · ${pct(row)}</title></circle>`;
     }).join('');
     const [x,y] = point(i,121);
     return `<g data-band="${i}" role="button" tabindex="0" aria-label="${safe(label(b))}">

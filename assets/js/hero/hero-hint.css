@@ -1,168 +1,119 @@
-.has-pick-game {
-  container-type: inline-size;
+.game-card { container-type: inline-size; }
+.game-card :is(button,input) { cursor: pointer; }
+.game-card :is(button,input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
-.has-pick-game .pick-hint { display: none; }
-.has-pick-game .game-hud,
-.has-pick-game .pick-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 12px;
+.game-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.game-viewport.floor-valid { cursor: crosshair; }
+.game-viewport.floor-blocked { cursor: not-allowed; }
+.game-viewport[data-mode="wipe"].task-valid { cursor: ew-resize; }
+.game-cta-btn[aria-disabled="true"] { opacity: .6; cursor: default; }
+.game-card.is-static-fallback :is(.game-card-foot,.game-reset-btn,.game-cue,.game-canvas) { display: none; }
+.game-card.is-static-fallback .game-viewport:not(:has(img)) {
+  aspect-ratio: auto;
+  min-height: 64px;
+}
+.playground-legend .pick-swatch-base { background: var(--trace-base); }
+.playground-legend .pick-swatch-hand { background: var(--trace-hand); }
+.game-angle {
+  width: 54%;
+  margin: 0;
+  height: 34px;
+  accent-color: var(--accent);
+  touch-action: pan-y;
+}
+.game-panel-hit {
+  position: absolute;
+  touch-action: none;
+}
+.game-target {
+  position: absolute;
+  pointer-events: none;
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 1px var(--card), inset 0 0 0 1px var(--card);
+  border-radius: 50%;
+}
+.game-target::after {
+  position: absolute;
+  content: "";
+  inset: -3px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+.game-card[data-game="pick"] .game-target {
+  transform: scaleY(.55);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.game-card[data-game="fridge"] .game-target {
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+.game-target.engaged {
+  width: 20px;
+  height: 20px;
+  margin: -10px;
+  border-width: 1.5px;
+}
+.game-target.engaged::after { display: none; }
+.game-card[data-game="fridge"] .game-target::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+}
+.game-card .game-status.is-idle .pick-status-dot {
+  position: relative;
+  background: var(--accent);
+}
+.game-status.is-success .pick-status-dot { display: none; }
+.game-card .game-hud {
+  display: flex;
+  gap: 5px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  padding: 7px 10px;
   border-radius: 999px;
-  border: 1px solid var(--stroke);
   background: var(--header-bg);
-  font: 11.5px/1.4 var(--font-mono);
-  white-space: nowrap;
-  color: var(--ink);
+  pointer-events: none;
 }
-.has-pick-game .pick-status {
-  gap: 6px;
-  font-size: 11px;
-  color: var(--muted);
-}
-.has-pick-game .game-slots { display: flex; gap: 4px; }
-.has-pick-game .game-slots i {
+.game-status.is-success ~ .game-hud { display: none; }
+.game-hud i {
   width: 9px;
   height: 9px;
   border: 1.5px solid var(--accent);
   border-radius: 50%;
 }
-.has-pick-game .game-slots .filled { background: var(--accent); }
-.has-pick-game .game-hud b { font-weight: 550; }
-.has-pick-game .game-turn {
-  border-left: 1px solid var(--stroke);
-  padding-left: 10px;
-  color: var(--accent-text);
-  font: 600 12px/1.2 var(--font-sans);
-}
-.has-pick-game .pick-rail-right { gap: 8px; }
-.has-pick-game .pick-rail-btn,
-.has-pick-game .pick-reset-btn {
-  border-radius: 999px;
-  background: var(--box);
-  border: 1px solid var(--stroke);
-  font: 550 12px/1 var(--font-sans);
-  white-space: nowrap;
-  min-height: 36px;
-}
-.has-pick-game .pick-rail-btn {
-  gap: 4px;
-  color: var(--accent-text);
-  background: color-mix(in srgb, var(--box), var(--accent) 8%);
-  border: 1.5px solid var(--accent);
-  font-weight: 650;
-}
-.has-pick-game .pick-rail-btn::before { content: '+'; font-size: 16px; }
-.has-pick-game button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) {
-  .has-pick-game .pick-rail-btn:hover { background: var(--accent-text); color: var(--page); }
-  .has-pick-game .pick-reset-btn:hover { border-color: var(--ink); color: var(--ink); }
-}
-.has-pick-game .game-guide {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  pointer-events: none;
-}
-.has-pick-game .game-guide > * {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  opacity: 0;
-}
-.has-pick-game .game-guide .game-pointer {
-  margin: -2px;
-  transform-origin: 2px 2px;
-  visibility: hidden;
-}
-.has-pick-game :is([data-phase="glide"], [data-phase="press"]) .game-pointer { visibility: visible; }
-.has-pick-game .game-spot {
-  width: 88px;
-  height: 88px;
-  margin: -44px;
-  transform: scaleY(.48);
-}
-.has-pick-game .game-spot i {
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-}
-.has-pick-game .game-coach {
-  width: max-content;
-  background: var(--ink);
-  color: var(--page);
-  padding: 8px 13px;
-  border-radius: 9px;
-  box-shadow: 0 4px 12px var(--shadow-float);
-  transform: translate(-50%, calc(-100% - 32px));
-  font-size: 12.5px;
-  line-height: 1.3;
-  text-align: center;
-}
-.has-pick-game .game-coach strong { font-weight: 550; }
-.has-pick-game .game-coach span {
-  font: 11px/1.4 var(--font-mono);
-  color: var(--grid);
-  margin-left: 5px;
-}
-.has-pick-game .game-coach::after {
-  content: '';
-  position: absolute;
-  inset: 100% auto auto 50%;
-  transform: translate(-50%, -1px);
-  border: 7px solid transparent;
-  border-top-color: var(--ink);
-}
-.has-pick-game [data-phase="press"] .game-spot,
-.has-pick-game [data-phase="coach"] :is(.game-spot, .game-coach) { opacity: 1; }
-.has-pick-game [data-phase="coach"] .game-spot::after,
-.has-pick-game [data-phase="done"] .game-spot::after {
-  content: '';
-  position: absolute;
-  inset: 35px 39px;
-  background: var(--accent);
-  border-radius: 50%;
-}
-.has-pick-game :is([data-phase="coach"], [data-phase="done"]) .game-spot i:first-child {
-  transform: scale(.48);
-  opacity: 1;
-  border-width: 4px;
-}
-.has-pick-game :is([data-phase="coach"], [data-phase="done"]) .game-spot i:last-child {
-  transform: scale(.9);
-  opacity: .42;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .has-pick-game :is([data-phase="coach"], [data-phase="done"]) :is(.game-coach, .game-spot) {
-    transition: opacity 200ms ease;
-  }
-}
-@container (max-width: 590px) {
-  .has-pick-game .game-turn span,
-  .has-pick-game .pick-rail-counts { display: none; }
-}
-@container (max-width: 550px) {
-  .has-pick-game .game-coach span { display: block; font-size: 10px; margin: 1px 0 0; }
-}
-@container (max-width: 465px) {
-  .has-pick-game .pick-status {
+.game-hud i.filled { background: var(--accent); }
+@media (prefers-reduced-motion:no-preference) {
+  .game-target::after { animation: game-ring 1.7s ease-out infinite; }
+  @keyframes game-ring { to { transform: scale(1.72); opacity: 0; } }
+  .game-status.is-idle .pick-status-dot::after {
+    content: "";
     position: absolute;
-    clip-path: inset(50%);
+    inset: -2px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    animation: heroDotPulse 2s ease-out infinite;
   }
-  .has-pick-game .game-hud:not(.is-full) .game-turn span { display: inline; }
-  .has-pick-game .game-hud { font-size: 10.5px; gap: 7px; padding: 5px 9px; }
-  .has-pick-game .game-turn { font-size: 11px; padding-left: 7px; }
-  .has-pick-game .game-coach { transform: translate(-50%, calc(-100% - 21px)); font-size: 11.5px; padding: 6px 10px; }
-  .has-pick-game .game-spot { transform: scale(.78, .36); }
-  .has-pick-game .pick-rail { padding: 8px 10px; gap: 6px; }
-  .has-pick-game .pick-rail-right { gap: 6px; }
-  .has-pick-game .pick-rail-btn { padding: 0 10px; }
+  @keyframes heroDotPulse {
+    from { transform: scale(.8); opacity: .78; }
+    to { transform: scale(2.35); opacity: 0; }
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .has-pick-game :is(.pick-canvas,.pick-poster,.pick-status-dot) { transition: none; }
+@media (pointer:coarse) {
+  .game-card :is(button,.game-angle) { min-height: 42px; }
 }
-@container (max-width: 330px) {
-  .has-pick-game .game-hud:not(.is-full) .game-turn span { display: none; }
-  .has-pick-game .pick-legend { flex-direction: column; gap: 2px; }
+@media (prefers-reduced-motion:reduce) {
+  .game-card :is(.pick-poster,.pick-status-dot,.game-cue) { transition: none; }
 }

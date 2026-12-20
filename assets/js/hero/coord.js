@@ -97,7 +97,7 @@ export function forwardKinematics(q) {
   // At rest the elbow hangs close to the flank; it swings outward as the arm works.
   const hintR = add(add(mul(UP, -0.55 * (1 - swivel) * (1 - swivel/2)),
     mul(f, (0.35 + 0.185 * swivel) * (swivel - 1))), mul(r, 0.55 - 0.33 * ((1 - swivel) * (1 - swivel/2)) ** 2));
-  const armR = solveArm(SR, WR, L1, L2, hintR);
+  const armR = solveArm(SR, WR, L1, L2, q.elbowHint ?? hintR);
   const toolR = add(armR.W, mul(hdR, L3));
   // The relaxed wrist clears the chassis as the waist lowers. Keep the tool
   // coaxial with the forearm, including when counterbalancing a floor reach.
@@ -739,3 +739,5 @@ export function createCoordinator(opts = {}) {
 }
 
 export const PARAMS = P;
+// Shared motion primitives for the two constrained-contact tasks.
+export { drive, ramp, carry, posture, headState, trackHead };

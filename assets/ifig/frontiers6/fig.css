@@ -1,8 +1,8 @@
 .ifig-frontiers6 {
-  --f6-plum: var(--plum, #6B5EA6);
+  --f6-plum: var(--plum);
   --f6-gap: 14px;
   --f6-play: paused;
-  --f6-ease: var(--ease-out, cubic-bezier(.22, 1, .36, 1));
+  --f6-ease: var(--ease-out);
   container: frontiers6 / inline-size;
   color: var(--ink);
   font: 400 14px/1.5 var(--font-sans);
@@ -11,7 +11,7 @@
 .ifig-frontiers6.f6-running { --f6-play: running; }
 .ifig-frontiers6 [data-num="01"] { --f6-tone: var(--planning); }
 .ifig-frontiers6 [data-num="02"] { --f6-tone: var(--acting); }
-.ifig-frontiers6 [data-num="03"] { --f6-tone: var(--accent); --f6-text: var(--accent-text); }
+.ifig-frontiers6 [data-num="03"] { --f6-tone: var(--src-human); --f6-text: var(--src-human-ink); }
 .ifig-frontiers6 [data-num="04"] { --f6-tone: var(--f6-plum); }
 .ifig-frontiers6 [data-num="05"] { --f6-tone: var(--controlling); --f6-text: var(--controlling-text); }
 .ifig-frontiers6 [data-num="06"] {
@@ -41,7 +41,7 @@
   transition: background var(--dur-ui), border-color var(--dur-ui), box-shadow var(--dur-ui);
 }
 .ifig-frontiers6 .f6-card.f6-active {
-  background: var(--fig-mat);
+  background: var(--card);
   border-color: var(--f6-tone);
   box-shadow: inset 0 0 0 .6px var(--f6-tone), 0 7px 16px color-mix(in srgb, var(--ink) 6%, transparent);
 }
@@ -147,7 +147,7 @@
   border: 1px solid var(--stroke);
   border-top: 2px solid var(--f6-tone);
   border-radius: 12px;
-  background: var(--fig-mat);
+  background: var(--card);
 }
 .ifig-frontiers6 .f6-head {
   border-bottom: 1px solid var(--rail);
@@ -222,7 +222,7 @@
 @media (hover: hover) and (pointer: fine) {
   .ifig-frontiers6 .f6-card:not(.f6-active):has(.f6-open:hover) {
     border-color: color-mix(in srgb, var(--f6-tone) 45%, var(--stroke));
-    background: var(--fig-mat);
+    background: var(--card);
   }
   .ifig-frontiers6 .f6-jump:hover,
   .ifig-frontiers6 :is(a, button).f6-chip:hover {

@@ -59,17 +59,19 @@ function ifigGo(href, event) {
   const target = href && href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
   if (!target) return;
   if (event && typeof event.preventDefault === 'function') event.preventDefault();
-  // Open the tab that holds the target, if any, before scrolling to it.
-  const panel = target.closest('.tab-panel');
-  if (panel && !panel.classList.contains('active')) {
-    const tab = document.querySelector(`[aria-controls="${panel.id}"]`);
-    if (tab) tab.click();
-  }
+  // Acts III and IV no longer hide parts behind tabs (R6), so every target is in the page.
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
-const IFIG_VER = 'v=20261220-r5j';
+const IFIG_VER = 'v=20261221-r6';
 function mountInteractiveFigure(fig) {
+  // One mount per figure: the lazy observer and jump links (e.g. the evaluation
+  // overview selecting a Fig. 13 band) may both ask for it.
+  if (fig._ifigMount) return fig._ifigMount;
+  fig._ifigMount = mountInteractiveFigureOnce(fig);
+  return fig._ifigMount;
+}
+function mountInteractiveFigureOnce(fig) {
   const name = fig.dataset.ifig;
   const base = `assets/ifig/${name}/`;
   const ver = IFIG_VER;
@@ -82,7 +84,7 @@ function mountInteractiveFigure(fig) {
     link.onload = link.onerror = () => resolve();
     document.head.appendChild(link);
   });
-  Promise.all([cssReady, import(`./${base}fig.js?${ver}`)]).then(([, mod]) => {
+  return Promise.all([cssReady, import(`./${base}fig.js?${ver}`)]).then(([, mod]) => {
     const host = document.createElement('div');
     host.className = 'ifig-host';
     fig.insertBefore(host, frame || fig.firstChild);
@@ -101,6 +103,8 @@ function mountInteractiveFigure(fig) {
     });
     IFIG_INSTANCES.push(instance);
     fig.classList.add('ifig-ready');
+    fig.dispatchEvent(new CustomEvent('mm:ifigready', { detail: { name, instance } }));
+    return instance;
   }).catch(err => console.warn('[ifig] could not load', name, err));
 }
 function mountLazyEnhancer(anchorId, name, getHosts) {
@@ -292,8 +296,8 @@ const I18N = {
     covStripBackOverview: '← All categories',
     s1Title: 'Introduction',
     backgroundTitle: 'Background',
-    s1P1: 'As illustrated in Fig. 1 (left), in door opening, (1) a poor stance leaves the handle out of reach partway through the pull; (2) a well-chosen stance permits a limited opening from a fixed base; and (3) repositioning the body during the pull enables a wider opening. Coordination thus takes different forms, from manipulation-aware positioning to continuous physical interaction.',
-    s1P2: 'Recent advances loosen the one-to-one mapping from planning, action generation, and real-time control to planner, policy, and controller, so the same coordination requirement can be met by different allocations of responsibility. We organize the survey around three complementary questions:',
+    s1P1: "Mobile manipulation extends robotic capabilities beyond fixed workspaces by integrating mobility with physical interaction across spatially distributed environments. Consider door opening (Fig. 1, left—try it below). As a hinged door swings open, its handle traces an arc that the robot can follow through different combinations of mobility and manipulation. From a poorly chosen stance, the robot grasps the handle but soon reaches the limit of its arm’s workspace; a better stance lets it pull the door partway open without moving its base; to open the door wider, it must move back while keeping its grasp, adjusting its arm as the door moves.",
+    s1P2: "This example reveals a fundamental dependency in mobile manipulation: where a robot should stop depends on what it needs to do next, and how it should move depends on the interaction it needs to maintain. Even when navigation and manipulation are executed sequentially, they may need to be planned jointly. We use <strong>whole-body coordination</strong> to describe how a mobile manipulator resolves these spatial, temporal, and physical dependencies, from manipulation-aware positioning to continuous coordination during physical interaction.",
     q1Head: 'Q1 · When is whole-body coordination essential?',
     q1Body: 'When does choosing a single stance before contact suffice, and when must the body and hand adjust together throughout interaction?',
     q2Head: 'Q2 · How should whole-body coordination be achieved?',
@@ -310,7 +314,7 @@ const I18N = {
     q3Body: 'If task success alone cannot isolate what coordination contributes, how can evaluation reveal benefits such as disturbance recovery and sustained operation?',
     s2Title: "Mechanisms of Coordination between Mobility and Manipulation",
     s2TimelineTitle: "Advancements in Mobile Manipulation",
-    s2TimelineLead: 'From 1994 to 2026, mobile manipulation has advanced from model-based motion coordination toward learned behaviors, foundation-model-enhanced task reasoning, and robot-use agents that act through software interfaces; these approaches coexist and address the dependencies between mobility and manipulation through different mechanisms. From a coordination perspective, they span three complementary functions: Planning determines task sequences and spatial goals, Acting generates coordinated mobility and manipulation actions, and Controlling regulates their execution through real-time feedback. Together, PAC offers a common basis for comparing how systems organize coordination.',
+    s2TimelineLead: "Over three decades, the problem has been approached from several directions. Work on action-related places and on task and motion planning made mobility part of planning the manipulation itself, not merely a way to reach its starting point. Physical interaction—pushing a heavy cart, opening articulated objects, keeping a legged body stable under contact forces—showed that geometric reachability alone cannot establish feasibility. Learning made it possible to acquire coordination without prescribing every relationship, from unified whole-body policies to Mobile ALOHA’s whole-body demonstrations and UMI-on-Legs, which leaves body motion to a whole-body controller. Most recently, foundation models let tasks be specified by what to accomplish rather than by a sequence of motions. Fig. 2 places these developments on one timeline across Planning, Acting, and Controlling: the early problems have not disappeared; they now have to be solved in a much broader range of circumstances.",
     s2Mechanisms: "Coordination Mechanisms at Each Functional Layer",
     s2StacksTitle: "One Module Can Span Multiple Functional Layers",
     s2StacksLead: 'Mobile manipulation requires Planning, Acting, and Controlling, yet these functions need not map one-to-one onto separate modules. Which module coordinates the base and arm depends on what each upstream interface specifies and leaves open: a planning agent can command motions directly, a learned policy can revise subtasks, and a whole-body controller can allocate arm and base motion from hand targets alone.',
@@ -338,21 +342,21 @@ const I18N = {
     bexpExpCtrl1: 'Predict motion',
     bexpExpCtrl2: 'via optimization, RL, or motion priors',
     generalTitle: 'Generalist Agents or Robotics Specialists?',
-    generalLead: 'A policy that specifies only a hand trajectory leaves base timing to a controller. When an upstream model must choose both motions, how does it acquire that expertise: can a generalist rely on tools and code, or must a foundation model learn robot actions as a native modality? The debate centers on the foundation model itself: robot training and native action output are distinct—a robot-trained model can emit structured text commands, and a generalist can invoke a learned policy as a tool.',
+    generalLead: "Section 3.2 showed that coordination can move between modules. Its sharpest form concerns the model at the top of the system. Foundation models now arrive from two directions: frontier multimodal LLMs that already know a great deal about objects, space, and language, and robot foundation models trained to output actions. When an upstream model must decide how both the base and the hand move, where should that motor expertise live—in tools and code that a generalist calls, or inside a model that learns robot actions as a native modality?",
     ledgerLead: 'The evidence behind each side of the debate in Fig. 5:',
-    ledgerGen: 'Generalist · turns 1–2, 4, 7–9',
-    ledgerSpec: 'Specialist · turns 3, 5–6, 10',
+    ledgerGen: "Generalist · left of Fig. 5",
+    ledgerSpec: "Robotics specialist · right of Fig. 5",
     toolHead: 'The case for the generalist',
-    toolBody: 'A generalist can decide how the robot should move while delegating low-level execution to tools and planners: in RoboDojo, a frozen GPT-6-Astra selects end-effector poses for a motion planner, and MobileRUA extends this interface to base velocity and torso–arm commands. In OpenRUA, a generated program stops a pull upon slip or stall without waiting for another model call. In PLAMI’s RoboCasa365 ablations, invoking a learned policy improves success, yet removing the agent’s direct motion control degrades it; EBench Instruction shows the same complementarity.',
+    toolBody: "Frontier multimodal LLMs bring broad world knowledge, spatial reasoning, and in-context adaptability without task-specific retraining. Frozen models adapt from in-context demonstrations in GPT-Policy, select motion-planned end-effector poses in RoboDojo, coordinate base velocity and torso–arm motion in MobileRUA, synthesize closed-loop feedback code in OpenRUA, and invoke learned motor policies as tools in PLAMI and EBench Instruction. Robot datasets have not yet shown predictable scaling, whereas general-purpose models already scale reliably. Latency, the long-standing objection, is shrinking: Skydive streams video in and actions out with sub-second reactions, and Fast-RUA brings command generation below one second.",
     policyHead: 'The case for the robotics specialist',
-    policyBody: 'A rule can halt a pull when hand progress stalls, but freeing a sticking drawer may require adjusting wrist angle, pulling force, and base speed together; the Ora authors argue such skills can be learned from demonstrations more efficiently than by writing and testing programs from scratch. Ora reasons in language or emits five tokens that decode into a short bimanual action chunk executed at 30 Hz. In π1, frontier generalists that outscore it on dozens of vision–language benchmarks trail sharply in robot task throughput through tool interfaces, and under matched downstream action training, swapping its action-native pretraining for a similarly sized vision–language backbone substantially lowers long-horizon performance.',
-    generalNote: 'These end-to-end comparisons reflect action representation alongside control interfaces, inference latency, and training data, leaving open how much gain stems from native actions or base–arm coordination. As generalist models advance, whether real-time, dexterous mobile manipulation ultimately requires an action-native foundation model remains open.',
+    policyBody: "Native actions preserve open-world semantics and high-level reasoning while enabling high-frequency, coupled control: Ora interleaves language reasoning with five-token action chunks decoded at 30 Hz, and π1, which begins action prediction during multimodal pretraining, substantially outperforms tool-using frontier generalists in physical execution throughput. Coupled base–arm adjustments—wrist angle, pulling force, and base speed as contact changes—call for fast sensorimotor reflexes rather than chain-of-thought deliberation. The data bottleneck is also easing: Narcissus reconstructs physically faithful digital twins from ordinary videos, making simulated experience a practical engine for scaling action-native models.",
+    generalNote: "As both low-latency generalist serving and scalable embodied simulation advance, whether real-time, dexterous mobile manipulation will ultimately converge on tool-using generalists or action-native foundation models remains an open question.",
     dataTitle: 'Data Acquisition and Processing',
-    dataLead: 'A mobile manipulator can reach the same object by moving its base, extending its arm, or both, and when it carries a tray around a corner, different base–arm combinations can trace nearly identical tray paths. Interpreting a trajectory requires knowing who generated the motion and which signals were measured rather than inferred.',
+    dataLead: "Learning mobility–manipulation coordination requires data that reveal not only whether a task succeeded, but how body and hand motion produced the outcome. A robot can reach the same object by moving its base, extending its arm, or both; when it carries a tray around a corner, similar tray paths can still leave a cup sliding. A trajectory alone may therefore hide both how motion was allocated across the body and what happened to the load. How a system divides responsibility between policy and controller (Act II) also determines which decisions need supervision. Collection must establish who generated the motion and which body, hand, contact, and object signals were measured rather than inferred; processing must align these signals in time and space while preserving their physical dependencies and their relation to success or failure. Part 01 compares four sources of supervision—robot teleoperation, sensorized human demonstrations, human videos, and simulation (Fig. 6); Part 02 follows one record through screening, alignment, reconstruction, adaptation, filtering, annotation, and curation (Fig. 9).",
     tabSources: 'Data Sources',
     tabPipeline: "Data Processing",
-    sourcesBody: 'Four sources supply supervision. Robot teleoperation ties the target robot’s motion to its physical consequences but costs operator time and hardware; sensorized human demonstrations record body or tool motion, and sometimes contact, without a robot on site; human videos cover diverse tasks at low cost but not forces; and simulation allows controlled comparisons of different actions.',
-    processBody: 'Processing turns raw recordings into supervision that preserves the spatial and temporal relationships between body and hand motion and links coordinated actions to task outcomes. Action vectors can mix commands and measurements, and an apparent lag can combine clock offset with real actuator delay; screening, alignment, reconstruction, adaptation, filtering, annotation, and curation address these in turn.',
+    sourcesBody: "Four sources supply supervision, and one method may combine several. Robot teleoperation ties the target robot’s motion to its physical consequences but costs operator time and hardware; sensorized human demonstrations record body or tool motion—and sometimes contact—without a robot on site; human videos cover diverse tasks at low cost but not forces; and simulation lets demonstration volume and scene diversity vary independently. Drawing on the data pyramid for embodied manipulation, Fig. 6 compares them along five dimensions.",
+    processBody: "Before raw recordings can supervise robot learning, processing must preserve the spatial, temporal, and physical dependencies between mobility and manipulation and link coordinated behaviors to task outcomes. Fig. 9 arranges this work as screening and alignment, reconstruction and adaptation, and filtering, annotation, and validation, and follows one episode through it: a robot approaches a cup, misses it on the first reach, repositions its base, and reaches again.",
     datasetsTitle: "Appendix A · Supplementary Dataset Catalog",
     applicationsTitle: "Appendix B · Supplementary Application Catalog",
     tableB1: "Table B.1",
@@ -449,7 +453,7 @@ const I18N = {
     fig6Cap: 'Data sources and their trade-offs in mobile manipulation. Left: Data pyramid. Wider tiers indicate a greater potential volume of collected or generated data. Middle: Acquisition examples. Each row pairs representative acquisition methods with the relevant subsection and the corresponding dataset table in Appendix A. Right: Qualitative comparison. The radar chart compares the four sources in terms of scalability (ease of expanding data collection), diversity (range of tasks and environments), reusability (transfer across tasks or platforms), robot alignment (compatibility with the target robot’s embodiment and action space), and physical fidelity (how faithfully the data capture real-world motion and contact dynamics). Markers with identical ratings are slightly offset for clarity.',
     fig6Lbl: 'Fig. 6.',
     fig7Cap: 'Sensing a human demonstration of turning with a tray. Wearable cameras capture the scene and hand–object interactions. We classify recordings used solely for their video content as human videos. Handheld grippers provide tool poses and gripper states as the hands move the tray. Hand interfaces measure finger motion, touch, or surface electromyographic signals. Whole-body sensing relates hand motion to posture, gait, and changes in support during the turn. Foot contact inferred from markers and directly measured contact forces provide different supervision.',
-    durLead: 'Fig. 6 compares the four data sources; Fig. 7 adds the reported durations of the 80 datasets that give them; the film below then shows the simulation datasets of Table A.4 in motion.',
+    durLead: "Fig. 6 compares what the four sources can provide and the trade-offs among them. Fig. 7 then adds the reported durations of the 80 datasets that state one, so the scale of these records can be compared; the reel after it shows the simulation datasets of Table A.4 in motion.",
     simFilmTag: 'TABLE A.4 IN MOTION · 45 SIMULATION DATASETS · 166 FRAMES',
     simFilmLead: 'Beyond recorded demonstrations, simulation lets actions and their consequences be controlled and compared. The reel below gathers real frames from the simulation datasets of Table A.4, in table order—one scene after another.',
     simFilmLbl: 'Film reel · Table A.4.',
@@ -482,6 +486,114 @@ const I18N = {
     copySavedBib: 'Copy All BibTeX',
     downloadBib: '.bib',
     clearSaved: 'Clear',
+    // R6 copy (Claude, 2026-12-21)
+    actTheme1: "When coordination is essential",
+    actTheme2: "Who in the system coordinates",
+    actTheme3: "Where coordination is learned from",
+    actTheme4: "What a policy sees and outputs",
+    actTheme5: "How the benefits are measured",
+    actTheme6: "What it brings in practice",
+    actShort1: "When",
+    actShort2: "How",
+    actShort3: "Data",
+    actShort4: "Repr.",
+    actShort5: "Eval.",
+    actShort6: "Impact",
+    actQ1: "Q1",
+    actQ2: "Q2",
+    actQ3: "Q3",
+    s1P3: "Advances in mobile manipulation have reshaped both the mechanisms of coordination and where its responsibilities sit. Model-based approaches explicitly account for geometric and physical constraints, while learning-based approaches acquire coordinated behaviors from demonstrations and interaction. More recently, the functional scope of individual components has expanded: robot-use agents increasingly generate actions directly, learned policies incorporate task reasoning, and whole-body controllers take on more of motion generation. The one-to-one mapping from planning, action generation, and real-time control to planner, policy, and controller has loosened, so the same coordination requirement can be met by different allocations of responsibility.",
+    qBlockKicker: "The survey’s arc · three questions",
+    introBridge: "Existing surveys mostly slice the field by embodiment, planning method, or learning paradigm (see <a href=\"#background-why\">Background</a>), which leaves a basic question open: <em>how should coordination responsibilities be distributed across a robotic system?</em> Answering it means first understanding what coordination a task requires, then how a system meets that requirement, and finally what its approach brings in practice. The three questions below extend the door example from a single task to when coordination is needed, how systems provide it, and what it changes in practice; each card jumps to its part of the page.",
+    bgLead: "This section explains what we mean by coordination, traces how the problem has been approached over three decades, and positions this survey relative to existing reviews.",
+    bgFoundTitle: "What Counts as Coordination",
+    bgFoundP1: "Mobility lets a robot choose the conditions under which it manipulates. To retrieve an object from a shelf, several base positions may bring it within reach, but only some leave enough clearance to pull it out after grasping, so where the robot stands depends on what it intends to do there. The same holds for perception: a grasp hidden from one viewpoint can become visible after a short move. How a robot uses this freedom depends on its embodiment. A wheeled robot mainly adjusts its base pose; a legged robot can also raise, lower, or tilt its torso and shift its support contacts; on some quadrupeds, the same leg alternates between supporting the body and handling objects. What matters to whole-body coordination is therefore not which parts of the robot move, but how mobility and manipulation influence each other.",
+    bgFoundP2: "This also sets the scope of the survey. A robot that drives to a predefined spot and then runs a fixed-base grasping skill completes a mobile manipulation task, yet nothing in the system coordinates where it stops with how it grasps. If the stopping point is chosen for the grasp that follows, coordination has already taken place before contact. If the robot must keep hold of an object while its base or support changes—as when pulling a door open—coordination must continue throughout execution. This survey is concerned with the last two cases.",
+    bgWhyTitle: "Why Another Survey?",
+    bgWhyP1: "Mobile manipulation requires more than combining navigation with an arm. Where a robot stops affects what it can reach, while contact, stability, and task forces constrain how its body should move—from opening a door to pushing a heavy cart—so reachability alone cannot capture these dependencies. Existing surveys offer complementary views of the problem (table below). What remains less explicit across them is how coordination responsibilities are distributed among a system’s components as tasks and architectures change: two robots with very different bodies may use the same principle to coordinate mobility and manipulation, while two systems with similar policy architectures may rely on quite different forms of coordination.",
+    scTitle: "How existing surveys organize the field, and what a coordination view adds",
+    scTag: "4 lenses + ours",
+    scColLens: "Lens",
+    scColFocus: "Organizes the field by",
+    scColGap: "Seen from coordination",
+    sc1Lens: "Motion planning · wheeled mobile manipulation",
+    sc1Focus: "Motion feasibility and decision-making",
+    sc1Gap: "Where to stand and how to move, studied for particular platforms",
+    sc2Lens: "Legged and humanoid robots",
+    sc2Focus: "Physical constraints of each embodiment",
+    sc2Gap: "The same coordination principle can recur across very different bodies",
+    sc3Lens: "Knowledge representations",
+    sc3Focus: "The knowledge a method represents and uses",
+    sc3Gap: "What a system knows, rather than which component coordinates",
+    sc4Lens: "Manipulation and foundation models",
+    sc4Focus: "Skill acquisition and generalization; mobile manipulation is one application among many",
+    sc4Gap: "Similar architectures may rely on quite different forms of coordination",
+    sc5Lens: "This survey",
+    sc5Focus: "Coordination functions: Planning, Acting, and Controlling (PAC)",
+    sc5Gap: "How systems meet the same coordination requirement, and how responsibility is split among agents, policies, and controllers",
+    bgWhyKicker: "Why now",
+    bgWhyP2: "This question has become pressing as traditional module boundaries blur: robot-use agents issue motion commands through tools or code, learned policies help plan tasks, and whole-body controllers handle more of the coordinated motion, so a system’s module types no longer tell us who coordinates the base and the arm. We therefore organize the survey around when mobility–manipulation coordination is needed, how Planning, Acting, and Controlling provide it, and what it implies for data, representations, and evaluation.",
+    s2Lead: "Coordination arises when where and when the body moves changes what the hand can do, while the manipulation goal in turn constrains body motion and contact. We analyze this coupling by function rather than by module name: <strong>Planning</strong> selects tasks, skills, and where to act; <strong>Acting</strong> generates coordinated body and hand movements; and <strong>Controlling</strong> regulates them through state and contact feedback. Systems distribute these functions differently, and a single component may perform more than one. Fig. 3 compares how each function handles the coupling, Fig. 4 shows how responsibilities shift among agents, policies, and controllers, and Fig. 5 asks which kind of foundation model should hold them.",
+    s2MechLead: "Each function faces a different coordination decision. In Planning, the intended manipulation constrains where the robot moves, while obstacles along the way may require it to manipulate other objects first. In Acting, the robot determines the relative timing and displacement of body and hand during a skill. In Controlling, feedback redistributes motion and effort across the body as its state or contacts change. Even after choosing a base pose that puts a drawer handle within reach, the robot still has to decide when to extend the arm relative to the base; if the base moves less than intended, the arm can extend farther to keep the hand on its path.",
+    stacksWhyKicker: "Why the boundaries are moving now",
+    stacksWhyBody: "Traditional pipelines gave the planner, the policy, and the controller fixed interfaces, and each interface implied one function. Foundation models have loosened this from three sides at once: multimodal LLMs that call fine-grained tools or write code reach down into motion, vision–language–action models that reason over subtasks reach up into planning, and controllers built on optimization, reinforcement learning, or motion priors complete motion that nobody specified upstream. A component therefore spans layers whenever it makes decisions normally attributed to more than one function: choosing motion left unspecified upstream counts as Acting, whereas tracking a supplied reference with feedback remains Controlling. <strong>What decides who coordinates the base and the arm is what each interface specifies and what it leaves open. The functional layers do not disappear; responsibilities move between components.</strong>",
+    stacksIns1H: "Planning agent ↓ into Acting",
+    stacksIns1B: "Finer tools and executable code move coordination out of fixed skills and into explicit reasoning; interface design governs how deeply an agent can control base–arm coupling (PEAR, Fast-RUA, OpenRUA, MobileRUA).",
+    stacksIns2H: "Learned policy ↑ into Planning",
+    stacksIns2B: "A hierarchy of decisions does not necessarily require a hierarchy of separate models: π0.5 infers subtasks and generates base–arm actions in one model, and π0.6-MEM recalls failures to adapt its strategy, while τ0-VLA keeps a multi-model hierarchy. How much reasoning belongs inside one policy remains open.",
+    stacksIns3H: "Whole-body controller ↑ into Acting",
+    stacksIns3B: "The less an upstream policy prescribes about body motion, the more coordination decisions shift downstream: HoMeR allocates base and arm motion from end-effector poses, UMI-on-Legs anticipates stepping from hand trajectories, and SuperSONIC decodes compact intention tokens into whole-body motion.",
+    generalInsightKicker: "What is really at stake",
+    generalInsight: "The divide is not between robot-trained and general-purpose models: a robot-trained model can still emit structured text commands, and a generalist can invoke a learned policy as a tool. What differs is <strong>where action knowledge resides</strong>. Fig. 5 stages the case in three rounds—generalization and scene understanding, real-time reaction, and data and scaling—each argued with evidence from the survey.",
+    evalArc: "This act answers three questions in turn: how performance is scored (five dimensions), which capabilities are tested (seven), and what the current evidence says.",
+    evalDimsKicker: "Part 1 · How we score",
+    evalDimsTitle: "Five evaluation dimensions",
+    evalDimsMeta: "39 benchmarks · 11 metric categories",
+    evalDimsWhy: "Two robots may place a mug on the same shelf, yet one takes a longer route or knocks over a nearby glass; a success criterion based only on where the mug ends up scores both the same. We therefore sort the metrics of 39 benchmarks into 11 categories across five dimensions. A benchmark counts for a category if it defines or reports at least one matching metric, and the dimensions can overlap.",
+    dimCompQ: "Did it finish, and how far did it get?",
+    dimCompCats: "Task success · partial progress",
+    dimEffQ: "At what cost in time, distance, and compute?",
+    dimEffCats: "Time · distance · computation",
+    dimSafeQ: "Did it avoid collisions and stay balanced?",
+    dimSafeCats: "Collision · stability",
+    dimAccQ: "Did it choose the right target and reach it precisely?",
+    dimAccCats: "Decision · spatial",
+    dimAdaptQ: "Does it hold up on new objects, scenes, and disturbances?",
+    dimAdaptCats: "Generalization · robustness",
+    evalCapsKicker: "Part 2 · What we test",
+    evalCapsTitle: "Seven capabilities",
+    evalCapsWhy: "Reported results cannot be compared across all 39 benchmarks, so we organize the analysis around seven capabilities drawn from task requirements that recur across them. For each, we pick one simulated setting whose tasks clearly demand it and where several methods report results on the same tasks.",
+    capGroup1: "Multistage tasks across work areas",
+    capGroup1Why: "The robot must sequence subgoals, seek out information, and use earlier observations after its viewpoint changes.",
+    capGroup2: "Physical interaction",
+    capGroup2Why: "Controlling fingertip contacts and object pose takes fine manipulation; keeping balance while manipulating takes whole-body coordination.",
+    capGroup3: "People and language",
+    capGroup3Why: "The robot must adjust the division of labor to a partner’s actions and recognize different ways of stating the same goal.",
+    capNoteA: "Subtask order changes physical difficulty: standing the bags in a box first means the robot need not hold each one.",
+    capNoteB: "Without the map, all eight models lost success; some still fail after the target is in view.",
+    capNoteC: "Explicitly recording object attributes, relations, and progress (HMAP) gave the best mean success.",
+    capNoteD: "With the same five-fingered hand, no policy leads on every task.",
+    capNoteE: "All policies share the SONIC controller; WB-WAM leads π0.5 by 15.7 points.",
+    capNoteF: "With unfamiliar partners the ranking flips: Learn-Single falls from 98.5% to 50.9%.",
+    capNoteG: "Success under paraphrase cannot separate language errors from execution failures.",
+    capGapStat: "3 / 7",
+    capGapHead: "head-to-head settings",
+    capGapBody: "Only three settings report both agent-based and non-agent-based systems, and differences in data and control interfaces prevent attributing their gaps to agents alone.",
+    evalTakeKicker: "Part 3 · Where things stand",
+    evalTakeTitle: "A long way to go",
+    evalTake1H: "Success hides how",
+    evalTake1B: "37 of 39 benchmarks score task success, but only 6 check collisions and 4 stability, and 27 of those 37 cover neither. A robot that keeps balance and stable contact can score the same as one that finishes after repeated collisions or near falls.",
+    evalTake2H: "Far from reliable",
+    evalTake2B: "In Fig. 13, the leading success rate is at most 60% in six of the seven settings—24.2% for memory and 31.3% for fine manipulation.",
+    evalTake3H: "Gains are hard to attribute",
+    evalTake3B: "Agents lead on BEHAVIOR-1K (48.2% vs. 41.2%) and RoboCasa-Mem (24.2% vs. 16.2%) but trail on paraphrased EBench instructions (44.6% vs. 60.0%); differences in data and interfaces keep these comparisons setting-specific rather than isolated coordination gains.",
+    evalTake4H: "What would help",
+    evalTake4B: "Evaluate base stability and manipulation accuracy throughout execution, together with recovery rates under perturbations of increasing magnitude—a more direct assessment of whole-body coordination.",
+    // R6 same-pose copy (Claude)
+    samePoseKicker: "Interactive · same gripper pose, different bodies",
+    samePoseTitle: "One gripper pose, four whole-body postures",
+    samePoseLead: "A task-space action fixes only where the gripper should be. Here the same grasp on the same object is reached from four whole-body configurations—different base stances, lift heights, waist pitches, and arm postures. A policy that outputs this gripper pose leaves the choice among them to the whole-body controller; a joint-space policy has to commit to one of them itself.",
+    samePoseCap: "Same gripper pose, different whole-body postures (illustrative simulation). Four inverse-kinematics solutions of the page’s mobile manipulator reach an identical gripper pose on the same object; readouts are computed from each solution. A task-space target leaves this redundancy to the whole-body controller, whereas joint-space actions specify one configuration directly (Sec. 5.2).",
   },
   zh: {
     pageTitle: '移动操作中的全身协同：何时需要、如何实现、带来什么？',
@@ -583,8 +695,8 @@ const I18N = {
     covStripBackOverview: '← 返回总览',
     s1Title: '引言',
     backgroundTitle: '研究背景',
-    s1P1: '如图 1（左）所示，以开门为例：（1）站位不当时，拉门中途把手便会超出可达范围；（2）选好站位后，基座不动也能把门拉开一段；（3）在拉门过程中调整身体位置，则能把门拉得更开。可见，协调有多种形式，从考虑操作的站位选择到持续的物理交互。',
-    s1P2: '近期进展松动了规划、动作生成与实时控制同规划器、策略、控制器之间的一一对应关系，同一协调需求因而可以由不同的职责分配来满足。本文围绕以下三个互补的问题展开：',
+    s1P1: "移动操作把移动能力与物理交互结合起来，让机器人走出固定的工作区，在空间分布的环境中完成任务。以开门为例（图 1 左，下方可以亲手试试）：铰链门打开时，把手沿一段圆弧运动，机器人可以用移动与操作的不同组合来跟随它。站位选得不好，机器人虽然抓住了把手，很快就会碰到手臂工作空间的极限；站位选得好，底盘不动也能把门拉开一段；要把门开得更大，就必须在保持抓握的同时向后移动，并随着门的转动调整手臂。",
+    s1P2: "这个例子揭示了移动操作中的一个根本依赖：机器人该停在哪里，取决于它接下来要做什么；它该怎样移动，取决于它需要维持怎样的交互。即使导航与操作先后执行，二者也可能需要一起规划。我们用<strong>全身协同</strong>来指代移动操作机器人如何化解这些空间、时间与物理上的依赖——从考虑后续操作的站位选择，到物理交互过程中的持续协调。",
     q1Head: '问题一 · 何时需要全身协同？',
     q1Body: '哪些任务只需在接触前选好单一站位，哪些任务又要求机身与末端在交互全程持续协同调整？',
     q2Head: '问题二 · 如何实现全身协同？',
@@ -601,7 +713,7 @@ const I18N = {
     q3Body: '若仅凭任务成功率无法单独识别协调的贡献，评测又该如何揭示抗扰恢复、长期持续作业等收益？',
     s2Title: "移动与操作之间的协调机制",
     s2TimelineTitle: "移动操作研究进展",
-    s2TimelineLead: '从 1994 年到 2026 年，移动操作从基于模型的运动协调，逐步走向学习得到的行为、基础模型增强的任务推理，以及通过软件接口直接操控机器人的机器人使用智能体（RUA）；这些方法并存，并以不同机制处理移动与操作之间的依赖关系。从协调视角看，它们覆盖三项互补功能：规划（Planning）确定任务序列与空间目标，动作生成（Acting）生成协调的移动与操作动作，实时控制（Controlling）通过实时反馈调节其执行。三者合称 PAC，为比较不同系统如何组织协调提供了共同基础。',
+    s2TimelineLead: "三十年来，人们从多个方向切入这一问题。关于“与动作相关的位置”和任务与运动规划的研究，让移动成为规划操作本身的一部分，而不只是到达起点的手段。物理交互——推动沉重的推车、打开铰接物体、在接触力下保持足式身体稳定——表明仅凭几何可达性无法判断动作是否可行。学习让协同无需逐条规定即可习得：从统一的全身策略，到 Mobile ALOHA 的全身示范，再到把身体运动交给全身控制器的 UMI-on-Legs。最近，基础模型让人们可以只说明要完成什么，而不必规定一连串动作。图 2 把这些进展按规划、动作生成与实时控制放在同一条时间线上：早期发现的问题并没有消失，只是如今要在广得多的情形中解决。",
     s2Mechanisms: "各功能层的协调机制",
     s2StacksTitle: "一个模块可以跨越多个功能层",
     s2StacksLead: '移动操作需要规划、动作生成与实时控制，但这些功能不必与独立模块一一对应。究竟由哪个模块协调底盘与手臂，取决于上游接口规定了什么、又留下了什么：规划智能体可以直接下达运动指令，学习策略可以修正子任务，全身控制器仅凭手部目标即可分配手臂与底盘运动。',
@@ -629,21 +741,21 @@ const I18N = {
     bexpExpCtrl1: '预测运动',
     bexpExpCtrl2: '借助优化、强化学习或运动先验',
     generalTitle: '通才智能体还是机器人专才？',
-    generalLead: '只给出手部轨迹的策略，会把底盘运动的时机留给控制器决定。当上游模型必须同时选择两种运动时，它如何获得这种能力：通才能否依靠工具和代码，还是基础模型必须把机器人动作作为一种原生模态来学习？争论的焦点在基础模型本身：机器人训练与原生动作输出是两回事——经过机器人训练的模型也可以输出结构化文本指令，通才也可以把学习策略当作工具调用。',
+    generalLead: "第 3.2 节表明，协同职责可以在模块之间迁移；这个问题最尖锐的形式，落在系统最上游的那个模型身上。如今的基础模型来自两个方向：一边是已掌握大量物体、空间与语言知识的前沿多模态大模型，另一边是被训练来直接输出动作的机器人基础模型。当上游模型需要同时决定底盘和手怎么动时，这种运动能力应当放在哪里——放在通才可以调用的工具和代码里，还是放进一个把机器人动作当作原生模态来学习的模型内部？",
     ledgerLead: '图 5 辩论双方所依据的证据：',
-    ledgerGen: '通才 · 第 1–2、4、7–9 轮',
-    ledgerSpec: '专才 · 第 3、5–6、10 轮',
+    ledgerGen: "通才 · 图 5 左侧",
+    ledgerSpec: "机器人专才 · 图 5 右侧",
     toolHead: '通才的论据',
-    toolBody: '通才可以决定机器人应当如何运动，同时把底层执行交给工具和规划器：在 RoboDojo 中，冻结的 GPT-6-Astra 选择末端执行器位姿，交由运动规划器执行；MobileRUA 则把这一接口扩展到底盘速度与躯干–手臂指令。在 OpenRUA 中，生成的程序一旦检测到打滑或停滞便停止拉动，无需等待下一次模型调用。在 PLAMI 的 RoboCasa365 消融实验中，调用学习策略可提高成功率，但去掉智能体的直接运动控制会使性能下降；EBench Instruction 也呈现同样的互补性。',
+    toolBody: "前沿多模态大模型具备广泛的世界知识、空间推理与上下文适应能力，无需针对任务重新训练。冻结的模型在 GPT-Policy 中从上下文示范中调整，在 RoboDojo 中选择经运动规划的末端位姿，在 MobileRUA 中协调底盘速度与躯干–手臂运动，在 OpenRUA 中合成闭环反馈代码，还在 PLAMI 和 EBench Instruction 中把学习得到的运动策略当作工具调用。机器人数据集尚未显现可预测的缩放规律，而通用模型已表现出可靠的缩放。长期以来最大的质疑——延迟——也在缩小：Skydive 以“视频持续输入、动作持续输出”的方式做到亚秒级反应，Fast-RUA 把指令生成压到一秒以内。",
     policyHead: '机器人专才的论据',
-    policyBody: '当手部进展停滞时，一条规则就能让拉动停下；但要拉开卡住的抽屉，可能需要同时调整手腕角度、拉力与底盘速度。Ora 的作者认为，从示教中学习这类技能，可能比从零编写并测试程序更高效。Ora 可以用语言推理，也可以输出五个 token，解码为一段以 30 Hz 执行的短双臂动作块。π1 的结果显示，在数十项视觉–语言基准上得分更高的前沿通才，通过工具接口操控机器人时任务吞吐量明显落后；在下游动作训练一致的条件下，把 π1 的动作原生预训练换成同等规模的视觉–语言主干，长程任务性能也大幅下降。',
-    generalNote: '这些端到端比较同时反映了动作表示、控制接口、推理延迟和训练数据的差异，因此原生动作或底盘–手臂协调各自贡献了多少收益仍不清楚。随着通才模型不断进步，实时、灵巧的移动操作最终是否需要动作原生的基础模型，仍是开放问题。',
+    policyBody: "原生动作在保留开放世界语义与高层推理的同时，支持高频、耦合的控制：Ora 把语言推理与以 30 Hz 解码的五 token 动作块交替输出；π1 在多模态预训练阶段就开始学习动作预测，在物理执行吞吐量上大幅超过使用工具的前沿通才模型。随接触变化而同时调整手腕角度、拉力与底盘速度这类耦合动作，需要的是快速的感觉运动反射，而不是思维链式的深思熟虑。数据瓶颈也在缓解：Narcissus 能从普通视频中重建物理上可信的数字孪生，让仿真经验成为扩展动作原生模型的实用引擎。",
+    generalNote: "随着低延迟的通才服务与可扩展的具身仿真同时进步，实时、灵巧的移动操作最终会走向使用工具的通才，还是动作原生的基础模型，仍是一个开放问题。",
     dataTitle: '数据采集与处理',
-    dataLead: '移动操作机器人可以移动底盘、伸展手臂或二者结合来够到同一物体；端托盘转过拐角时，底盘与手臂的不同组合也可能产生几乎相同的托盘轨迹。要解读一条轨迹，必须知道运动由谁产生，以及哪些信号是实测的、哪些是推断的。',
+    dataLead: "要学会移动与操作的协同，数据不仅要说明任务是否成功，还要揭示身体与手的运动是怎样带来这个结果的。机器人可以移动底盘、伸展手臂或二者结合来够到同一物体；端着托盘转过拐角时，相似的托盘轨迹下，杯子仍可能滑动。因此，仅凭一条轨迹，既可能看不出运动在身体各部分之间如何分配，也看不出负载发生了什么。系统如何在策略与控制器之间划分职责（第二幕），也决定了哪些决策需要监督。采集时必须弄清运动由谁产生，以及身体、手、接触和物体的哪些信号是实测而非推断的；处理时则要在时间与空间上对齐这些信号，同时保住它们之间的物理依赖，以及它们与任务成败的联系。第 01 部分比较四类监督来源——机器人遥操作、传感器化人类示范、人类视频与仿真（图 6）；第 02 部分跟随一条记录，依次经过筛查、对齐、重建、适配、过滤、标注与整理（图 9）。",
     tabSources: '数据来源',
     tabPipeline: "数据处理",
-    sourcesBody: '训练监督来自四类数据源。机器人遥操作将目标机器人的运动与其物理后果直接关联，但耗费操作员时间与硬件；传感器示教无需机器人在场即可记录身体或工具运动，有时还包括接触；人类视频以低成本覆盖多样任务，却无法记录作用力；仿真则支持在受控条件下比较不同动作的后果。',
-    processBody: '数据处理将原始记录转化为监督信号，既要保留机身与手部运动之间的时空关系，也要将协调动作与任务结果关联起来。动作向量可能混合控制指令与实测量，表面延迟也可能同时包含时钟偏差与真实的执行器延迟；筛选、对齐、重建、适配、过滤、标注与治理依次应对这些问题。',
+    sourcesBody: "监督信号有四类来源，一种方法也可以组合多种来源。机器人遥操作把目标机器人的运动与其物理后果联系起来，但要付出操作员时间与硬件成本；传感器化人类示范无需机器人在场，就能记录身体或工具的运动，有时还包括接触；人类视频以低成本覆盖多样任务，但不含力信息；仿真则让示范数量与场景多样性可以各自独立地调节。借鉴具身操作的数据金字塔，图 6 从五个维度比较这四类来源。",
+    processBody: "原始录制数据要能监督机器人学习，处理过程必须保住移动与操作之间的空间、时间与物理依赖，并把协同行为与任务结果联系起来。图 9 把这项工作组织为筛查与对齐、重建与适配，以及过滤、标注与验证，并用一个片段贯穿始终：机器人靠近杯子，第一次没够到，调整底盘位置后再次伸手。",
     datasetsTitle: "附录 A · 补充数据集目录",
     applicationsTitle: "附录 B · 补充应用目录",
     tableB1: "表 B.1",
@@ -740,7 +852,7 @@ const I18N = {
     fig6Cap: '移动操作数据来源及其权衡。左：数据金字塔。层级越宽，表示可采集或可生成数据的潜在规模越大。中：采集示例。每一行将代表性采集方式与相关小节及附录 A 中对应的数据集表格相对应。右：定性对比。雷达图从五个方面比较四类数据来源：可扩展性（扩大数据采集的难易程度）、多样性（任务与环境的覆盖范围）、可复用性（跨任务或跨平台迁移）、机器人对齐度（与目标机器人本体及动作空间的兼容程度）以及物理保真度（数据对真实世界运动与接触动力学的还原程度）。评级相同的标记略作错开以便辨识。',
     fig6Lbl: '图 6',
     fig7Cap: '对“端托盘转身”这一人类示教的传感测量。可穿戴相机记录场景与手—物交互；仅以视频内容使用的记录归入人类视频。手持夹爪在双手移动托盘时提供工具位姿与夹爪状态。手部接口测量手指运动、触觉或表面肌电信号。全身感知将手部运动与转身过程中的姿态、步态及支撑变化关联起来。由标记点推断的足部接触与直接测得的接触力提供的是不同的监督。',
-    durLead: '图 6 比较了四类数据来源；图 7 进一步给出其中 80 个数据集所报告的时长；下方的胶片则以动态画面展示表 A.4 中的仿真数据集。',
+    durLead: "图 6 比较了四类数据来源能提供什么、各自如何取舍。图 7 进一步加入其中 80 个报告了时长的数据集，便于比较这些数据的规模；随后的胶片则以动态画面展示表 A.4 中的仿真数据集。",
     simFilmTag: '附录表 A.4 动态放映 · 45 个仿真数据集 · 166 帧真实画面',
     simFilmLead: '与录制的示范不同，仿真可以控制并比较不同动作及其后果。下方胶片按表 A.4 的顺序汇集了各个仿真数据集的真实画面，一幕接一幕放映。',
     simFilmLbl: '胶片 · 表 A.4',
@@ -773,6 +885,114 @@ const I18N = {
     copySavedBib: '复制全部 BibTeX',
     downloadBib: '下载 .bib',
     clearSaved: '清空',
+    // R6 copy (Claude, 2026-12-21)
+    actTheme1: "何时需要全身协同",
+    actTheme2: "由谁来协同",
+    actTheme3: "从哪里学会协同",
+    actTheme4: "策略看到什么、输出什么",
+    actTheme5: "收益如何衡量",
+    actTheme6: "在实践中带来什么",
+    actShort1: "何时",
+    actShort2: "机制",
+    actShort3: "数据",
+    actShort4: "表示",
+    actShort5: "评测",
+    actShort6: "应用",
+    actQ1: "问题一",
+    actQ2: "问题二",
+    actQ3: "问题三",
+    s1P3: "移动操作的进展，既改变了协同的实现机制，也改变了协同职责在系统中的位置。基于模型的方法显式处理几何与物理约束，基于学习的方法则从示范与交互中习得协同行为。近来，单个组件的功能范围不断扩大：机器人使用智能体越来越多地直接生成动作，学习策略开始承担任务推理，全身控制器也接过了更多运动生成的工作。规划、动作生成、实时控制与规划器、策略、控制器之间原本一一对应的关系因此松动，同一协同需求可以由不同的职责分配来满足。",
+    qBlockKicker: "全文脉络 · 三个问题",
+    introBridge: "然而，已有综述大多按本体形态、规划方法或学习范式来切分这一领域（见<a href=\"#background-why\">研究背景</a>），一个基本问题因此悬而未决：<em>协同职责应当如何在机器人系统中分配？</em>回答它，需要先弄清任务需要怎样的协同，再看系统如何满足这一需求，最后看它的做法在实践中带来什么。下面三个问题把开门这一个例子推广开来：何时需要协同、系统如何提供协同、协同在实践中改变了什么。点击卡片即可跳到对应部分。",
+    bgLead: "本节先说明我们所说的协同指什么，再梳理三十年来这一问题的研究脉络，最后说明本综述与已有综述的关系。",
+    bgFoundTitle: "什么算作协同",
+    bgFoundP1: "移动让机器人可以自己选择在什么条件下进行操作。要从货架上取一件物品，好几个底盘位置都能让它够得着，但只有其中一部分在抓取后还留有足够空间把物品拿出来——所以机器人站在哪里，取决于它打算在那里做什么。感知也是如此：从一个视角看不到的抓取点，移动一小段后就可能看见。机器人如何利用这种自由，取决于它的本体：轮式机器人主要调整底盘位姿；足式机器人还能抬高、降低或倾斜躯干，并改变支撑接触；有些四足机器人甚至让同一条腿在支撑身体与操作物体之间切换。因此，全身协同关心的不是机器人的哪些部位在动，而是移动与操作如何相互影响。",
+    bgFoundP2: "这也划定了本综述的范围。一台机器人开到预设位置、再执行固定底座的抓取技能，同样完成了移动操作任务，但系统里没有任何环节在协调它停在哪里与怎么抓。如果停靠点是为随后的抓取而选，协同在接触之前就已发生；如果机器人在底盘或支撑变化时必须一直握住物体——比如拉开一扇门——协同就必须贯穿整个执行过程。本综述关注的正是后两种情况。",
+    bgWhyTitle: "为什么还需要这篇综述？",
+    bgWhyP1: "移动操作不只是把导航和一条机械臂拼在一起。机器人停在哪里，决定了它能够到什么；接触、稳定性与任务所需的力，又约束着身体该怎样移动——从开门到推动沉重的推车都是如此，仅凭可达性刻画不了这些依赖。已有综述从不同角度提供了互补的视角（见下表）。这些视角较少明确讨论的，是随着任务与系统架构的变化，协同职责如何在系统各组件之间分配：身体结构迥异的两台机器人，可能用同一条原则协调移动与操作；而策略架构相近的两个系统，依赖的协同形式却可能大不相同。",
+    scTitle: "已有综述如何组织这一领域，协同视角又补上了什么",
+    scTag: "4 种视角 + 本文",
+    scColLens: "视角",
+    scColFocus: "组织方式",
+    scColGap: "从协同角度看",
+    sc1Lens: "运动规划 · 轮式移动操作",
+    sc1Focus: "运动可行性与决策",
+    sc1Gap: "站在哪里、怎么移动，按具体平台研究",
+    sc2Lens: "足式与人形机器人",
+    sc2Focus: "各类本体的物理约束",
+    sc2Gap: "同一协同原则可能出现在迥异的身体上",
+    sc3Lens: "知识表示",
+    sc3Focus: "方法所表示和使用的知识",
+    sc3Gap: "关注系统知道什么，而非由哪个组件来协同",
+    sc4Lens: "操作与基础模型",
+    sc4Focus: "技能获取与泛化；移动操作只是众多应用之一",
+    sc4Gap: "相近的架构可能依赖迥异的协同形式",
+    sc5Lens: "本综述",
+    sc5Focus: "协同功能：规划、动作生成与实时控制（PAC）",
+    sc5Gap: "不同系统如何满足同一协同需求，职责又如何在智能体、策略与控制器之间分配",
+    bgWhyKicker: "为何是现在",
+    bgWhyP2: "随着传统模块边界变得模糊，这个问题愈发迫切：机器人使用智能体通过工具或代码直接下达运动指令，学习策略参与任务规划，全身控制器承担更多协同运动——仅看系统由哪些类型的模块组成，已经说不清究竟是谁在协调底盘与手臂。因此，本综述围绕三个方面展开：何时需要移动与操作的协同，规划、动作生成与实时控制如何提供协同，以及它对数据、表示与评测意味着什么。",
+    s2Lead: "身体在何处、何时移动，会改变手能做什么；反过来，操作目标也约束着身体的运动与接触——协同就产生于这种相互约束。我们按功能而不是模块名称来分析这种耦合：<strong>规划</strong>选择任务、技能和动手的位置；<strong>动作生成</strong>产生身体与手相互配合的运动；<strong>实时控制</strong>则依据状态与接触反馈来调节这些运动。不同系统分配这些功能的方式各不相同，一个组件也可能同时承担多项功能。图 3 比较每项功能如何处理这种耦合，图 4 展示职责如何在智能体、策略与控制器之间迁移，图 5 则讨论应由哪类基础模型来承担这些职责。",
+    s2MechLead: "每项功能面对的协同决策各不相同。在规划中，预期的操作约束着机器人往哪里移动，而路上的障碍也可能要求它先去操作别的物体；在动作生成中，机器人要确定技能执行过程中身体与手的相对时机和位移；在实时控制中，反馈会随着状态或接触的变化，在全身重新分配运动与出力。即便已选好能够到抽屉把手的底盘位姿，机器人仍要决定手臂相对底盘何时伸出；若底盘移动得比预期少，手臂可以多伸一些，让手保持在预定轨迹上。",
+    stacksWhyKicker: "为什么边界此时在移动",
+    stacksWhyBody: "传统流水线给规划器、策略和控制器规定了固定的接口，每个接口都对应一项功能。基础模型同时从三个方向松动了这种对应：能调用细粒度工具或编写代码的多模态大模型向下伸进运动层；能对子任务进行推理的视觉–语言–动作模型向上伸进规划层；基于优化、强化学习或运动先验的控制器，则能补全上游没有指定的运动。因此，只要一个组件做出了通常归属于不止一项功能的决策，它就跨越了功能层：替上游决定未被指定的运动属于动作生成，而依据反馈跟踪给定的参考轨迹仍属于实时控制。<strong>决定由谁协调底盘与手臂的，是每个接口规定了什么、又留下了什么。功能层并没有消失，迁移的是职责。</strong>",
+    stacksIns1H: "规划智能体 ↓ 伸入动作生成",
+    stacksIns1B: "更细粒度的工具与可执行代码，把协同从固定技能中移到显式推理里；接口设计决定了智能体能在多大程度上掌控底盘–手臂耦合（PEAR、Fast-RUA、OpenRUA、MobileRUA）。",
+    stacksIns2H: "学习策略 ↑ 伸入规划",
+    stacksIns2B: "决策分层并不一定需要模型分层：π0.5 用一个模型既推断子任务又生成底盘–手臂动作，π0.6-MEM 借助记忆回想失败、调整策略，而 τ0-VLA 仍采用多模型分层。多少任务推理应放进单个策略，仍是开放问题。",
+    stacksIns3H: "全身控制器 ↑ 伸入动作生成",
+    stacksIns3B: "上游策略对身体运动规定得越少，协同决策就越向下游转移：HoMeR 由末端位姿分配底盘与手臂运动，UMI-on-Legs 依据手部轨迹预判迈步，SuperSONIC 则把紧凑的意图 token 解码为全身运动。",
+    generalInsightKicker: "真正的分歧",
+    generalInsight: "分歧并不在于是否用机器人数据训练：经过机器人训练的模型同样可以输出结构化文本指令，通才也可以把学习得到的策略当作工具调用。真正不同的是<strong>动作知识存放在哪里</strong>。图 5 把这场争论拆成三个回合——泛化与场景理解、实时性、数据与规模化——双方都用综述中的证据发言。",
+    evalArc: "本幕依次回答三个问题：如何评分（五个维度）、测哪些能力（七项），以及现有证据说明了什么。",
+    evalDimsKicker: "第一部分 · 如何评分",
+    evalDimsTitle: "五个评测维度",
+    evalDimsMeta: "39 个基准 · 11 类指标",
+    evalDimsWhy: "两台机器人可能都把杯子放上了同一层货架，但其中一台绕了远路，或碰倒了旁边的玻璃杯；只看杯子最终位置的成功判据会给二者打同样的分。因此，我们把 39 个基准的评测指标归入五个维度下的 11 类。某个基准只要定义或报告了某类中的至少一项指标，就计入该类；各维度之间可以有重叠。",
+    dimCompQ: "完成了吗？完成到哪一步？",
+    dimCompCats: "任务成功 · 阶段进度",
+    dimEffQ: "耗费了多少时间、路程与算力？",
+    dimEffCats: "时间 · 距离 · 计算开销",
+    dimSafeQ: "有没有碰撞？有没有失稳？",
+    dimSafeCats: "碰撞 · 稳定性",
+    dimAccQ: "选对目标了吗？到位了吗？",
+    dimAccCats: "决策 · 空间",
+    dimAdaptQ: "换了物体、场景或受到扰动，还行吗？",
+    dimAdaptCats: "泛化 · 鲁棒性",
+    evalCapsKicker: "第二部分 · 测什么",
+    evalCapsTitle: "七项能力",
+    evalCapsWhy: "39 个基准上的结果无法一一横向比较，因此我们从反复出现的任务需求中提炼出七项能力来组织分析。每项能力选一个仿真设置：其任务明确考验这项能力，且有多种方法在同一组任务上报告了结果。",
+    capGroup1: "跨区域的多阶段任务",
+    capGroup1Why: "机器人要排列子目标、主动获取信息，并在视角变化后利用先前的观测。",
+    capGroup2: "物理交互",
+    capGroup2Why: "控制指尖接触与物体位姿需要精细操作；一边操作一边保持平衡需要全身协同。",
+    capGroup3: "人与语言",
+    capGroup3Why: "机器人要根据同伴的行为调整分工，并识别同一目标的不同说法。",
+    capNoteA: "子任务的顺序会改变物理难度：先把纸袋立在箱子里，机器人就不必逐个扶着它们。",
+    capNoteB: "去掉地图后，八个模型的成功率全部下降；有的即便目标已在视野中仍会失败。",
+    capNoteC: "显式记录物体属性、空间关系与任务进度的 HMAP 平均成功率最高。",
+    capNoteD: "在同一五指手配置下，没有哪个策略在所有任务上都领先。",
+    capNoteE: "所有策略共用 SONIC 底层控制器；WB-WAM 比 π0.5 高 15.7 个百分点。",
+    capNoteF: "换成陌生同伴后排名反转：Learn-Single 从 98.5% 跌到 50.9%。",
+    capNoteG: "仅凭改述指令下的成功率，分不清是语言理解出错还是物理执行失败。",
+    capGapStat: "3 / 7",
+    capGapHead: "设置可正面比较",
+    capGapBody: "只有三个设置同时报告了基于智能体与非智能体的系统；由于训练数据与控制接口不同，差距不能只归因于智能体。",
+    evalTakeKicker: "第三部分 · 现状与启示",
+    evalTakeTitle: "任重道远",
+    evalTake1H: "成功掩盖了过程",
+    evalTake1B: "39 个基准中有 37 个评测任务成功，但只有 6 个检查碰撞、4 个检查稳定性，且这 37 个中有 27 个两者都不涉及。一台全程保持平衡与稳定接触的机器人，可能和一台反复碰撞、险些摔倒才完成任务的机器人拿到同样的分数。",
+    evalTake2H: "离可靠还很远",
+    evalTake2B: "在图 13 中，七个设置里有六个的最高成功率不超过 60%——记忆只有 24.2%，精细操作只有 31.3%。",
+    evalTake3H: "收益难以归因",
+    evalTake3B: "智能体在 BEHAVIOR-1K（48.2% 对 41.2%）和 RoboCasa-Mem（24.2% 对 16.2%）上领先，却在 EBench 改述指令上落后（44.6% 对 60.0%）；由于数据与接口不同，这些比较只反映特定设置下的表现，而非单独的协同收益。",
+    evalTake4H: "下一步",
+    evalTake4B: "在整个执行过程中评测底盘稳定性与操作精度，并测量逐级加大的扰动下的恢复率——这才能更直接地评估全身协同。",
+    // R6 same-pose copy (Claude)
+    samePoseKicker: "交互演示 · 同一个末端，不同的姿态",
+    samePoseTitle: "同一个夹爪位姿，四种全身姿态",
+    samePoseLead: "任务空间动作只规定夹爪应该到哪里。这里，同一个物体上的同一个抓取位姿，由四种全身构型达成——底盘站位、升降高度、腰部前倾和手臂姿态各不相同。输出这个夹爪位姿的策略，把在它们之间做选择的任务留给全身控制器；关节空间策略则必须自己选定其中一种。",
+    samePoseCap: "同一个夹爪位姿，不同的全身姿态（示意仿真）。本页移动操作机器人的四个逆运动学解，在同一物体上达到完全相同的夹爪位姿；各项读数均由对应的解计算得出。任务空间目标把这种冗余留给全身控制器去处理，而关节空间动作直接指定其中一种构型（第 5.2 节）。",
   }
 };
 
@@ -1135,13 +1355,13 @@ function paintSim({ bx, by, bAngle, doorAngle, requested = doorAngle, ghostAngle
   const palette = state.simMode === 'wider'
     ? { stroke: cssVar('--controlling'), wsFill: cssVar('--sim-ws-good'), sectorFill: cssVar('--sim-sector-good'), dot: cssVar('--controlling'), ink: cssVar('--controlling-text') }
     : (state.simMode === 'poor'
-      ? { stroke: cssVar('--accent'), wsFill: cssVar('--sim-ws-fail'), sectorFill: cssVar('--sim-sector-fail'), dot: cssVar('--accent'), ink: cssVar('--accent-text') }
+      ? { stroke: cssVar('--signal-fail'), wsFill: cssVar('--sim-ws-fail'), sectorFill: cssVar('--sim-sector-fail'), dot: cssVar('--signal-fail'), ink: cssVar('--signal-fail-text') }
       : {
-          stroke: cssVar(clampedFail ? '--accent' : '--planning'),
+          stroke: cssVar(clampedFail ? '--signal-fail' : '--planning'),
           wsFill: cssVar(clampedFail ? '--sim-ws-fail' : '--sim-ws-info'),
           sectorFill: cssVar(clampedFail ? '--sim-sector-fail' : '--sim-sector-info'),
-          dot: cssVar(clampedFail ? '--accent' : '--planning'),
-          ink: cssVar(clampedFail ? '--accent-text' : '--planning'),
+          dot: cssVar(clampedFail ? '--signal-fail' : '--planning'),
+          ink: cssVar(clampedFail ? '--signal-fail-text' : '--planning'),
         });
 
   const ws = document.getElementById('simWorkspace');
@@ -1220,7 +1440,7 @@ function paintSim({ bx, by, bAngle, doorAngle, requested = doorAngle, ghostAngle
   const grip = document.getElementById('simGripper');
   grip.setAttribute('cx', ik.gx.toFixed(1));
   grip.setAttribute('cy', ik.gy.toFixed(1));
-  grip.setAttribute('fill', cssVar(ik.clamped ? '--accent' : '--acting'));
+  grip.setAttribute('fill', cssVar(ik.clamped ? '--signal-fail' : '--acting'));
 
   const gapGroup = document.getElementById('simReachGapGroup');
   if (gapGroup) {
@@ -2684,79 +2904,93 @@ const ACT_FOLIOS = {
   },
 };
 const ACT_FOLIO_STATE = [];
+/* R6: lazy interactive figures above the target mount while a smooth scroll is
+   in flight and change the page height, so the browser's smooth scroll lands
+   short of the target. Once it settles, re-align only if the page height has
+   changed since the previous attempt; if the reader scrolls, stop at once. */
+function r6ScrollTo(el, targetY, onTick) {
+  if (!el) return;
+  const place = () => Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - (typeof targetY === 'function' ? targetY() : targetY)));
+  const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+  window.scrollTo({ top: place(), behavior });
+  if (behavior === 'auto') { if (onTick) onTick(); return; }
+  let cancel = false, left = 4, seenH = -1, timer = null, polling = null;
+  const events = ['wheel', 'touchstart', 'keydown'];
+  const finish = () => { clearTimeout(timer); clearInterval(polling); events.forEach(t => window.removeEventListener(t, cancelNow)); window.removeEventListener('scrollend', step); };
+  const cancelNow = () => { cancel = true; finish(); };
+  events.forEach(t => window.addEventListener(t, cancelNow, { passive: true }));
+  function step() {
+    if (cancel) return;
+    if (onTick) onTick();
+    const h = document.documentElement.scrollHeight;
+    const at = place();
+    if (Math.abs(at - window.scrollY) <= 2 || left-- <= 0 || h === seenH) return finish();
+    seenH = h;
+    window.scrollTo({ top: at, behavior: 'instant' });
+    // Another figure may mount right after; check again on the next frames.
+    clearTimeout(timer);
+    timer = setTimeout(step, 260);
+  }
+  window.addEventListener('scrollend', step);
+  timer = setTimeout(step, 2200);
+}
 function folioText(pair) { return pair[CURRENT_LANG === 'zh' ? 1 : 0]; }
 function folioIdx(i) { return String(i + 1).padStart(2, '0'); }
 
 function initActFolios() {
   const reduce = prefersReducedMotion();
   // Louie chose the editorial chapter index (variant B); the CSS keys off data-bar.
+  // R6 (PI #16, #17): every part stays in the page in reading order; the bar is a
+  // scroll-spy that follows the reader and jumps to a part's opener on click.
   document.documentElement.dataset.bar = 'b';
   document.querySelectorAll('.act-partbar[data-folio]').forEach(host => {
     const cfg = ACT_FOLIOS[host.dataset.folio];
     if (!cfg) return;
     const section = host.closest('section');
     const panels = cfg.parts.map(p => document.getElementById(p.tab));
-    const st = { host, cfg, section, panels, active: Math.max(0, panels.findIndex(p => p && p.classList.contains('active'))) };
+    const st = { host, cfg, section, panels, active: 0, lockUntil: 0 };
     ACT_FOLIO_STATE.push(st);
+    panels.forEach(panel => {
+      if (!panel) return;
+      panel.removeAttribute('role');
+      panel.removeAttribute('hidden');
+      panel.removeAttribute('aria-labelledby');
+      panel.classList.add('active');
+    });
 
     host.insertAdjacentHTML('beforebegin', '<div class="act-partbar-sentinel" aria-hidden="true"></div>');
-    host.innerHTML = `<div class="partbar-inner">
+    host.innerHTML = `<nav class="partbar-inner">
         <span class="pb-act" aria-hidden="true"></span>
-        <div class="partbar-tabs" role="tablist" style="--parts:${cfg.parts.length}">
-          ${cfg.parts.map((p, i) => `<button type="button" class="partbar-tab" role="tab" id="folio-${p.tab}" data-tab="${p.tab}" aria-controls="${p.tab}">
+        <div class="partbar-tabs" style="--parts:${cfg.parts.length}">
+          ${cfg.parts.map((p, i) => `<button type="button" class="partbar-tab" id="folio-${p.tab}" data-tab="${p.tab}" aria-controls="${p.tab}">
             <span class="pb-idx">${folioIdx(i)}</span><span class="pb-title"></span><span class="pb-short" aria-hidden="true"></span><span class="pb-fig"></span>
           </button>`).join('')}
         </div>
         <span class="partbar-count" aria-hidden="true"><span class="pb-count-text"></span><span class="pb-ticks">${cfg.parts.map(() => '<i></i>').join('')}</span></span>
-      </div>`;
+      </nav>`;
     st.cards = [...host.querySelectorAll('.partbar-tab')];
-    panels.forEach((panel, i) => {
-      if (!panel) return;
-      panel.setAttribute('role', 'tabpanel');
-      panel.setAttribute('aria-labelledby', st.cards[i].id);
-      const hand = document.createElement('div');
-      hand.className = 'act-handoff stage-wide';
-      hand.dataset.part = String(i);
-      panel.appendChild(hand);
-    });
-    st.handoffs = panels.map(p => p && p.querySelector(':scope > .act-handoff'));
 
-    const go = (i, fromBelow) => {
-      const stuck = isPartbarStuck(st);
-      activateFolio(st, i, true);
-      // Land on the start of the new part, directly under the bar, instead of
-      // leaving the reader deep inside a panel that just changed.
-      if (fromBelow || stuck) {
-        const panel = st.panels[i];
-        const y = panel.getBoundingClientRect().top + window.scrollY - partbarOffset(st);
-        window.scrollTo({ top: Math.max(0, y), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-      }
+    const go = i => {
+      const panel = st.panels[i];
+      if (!panel) return;
+      activateFolio(st, i);
+      // Hold the spy until the smooth scroll lands so the highlight does not flicker.
+      st.lockUntil = performance.now() + 2300;
+      r6ScrollTo(panel, () => partbarOffset(st), () => { st.lockUntil = Math.max(st.lockUntil, performance.now() + 600); });
+      if (history.replaceState) history.replaceState(null, '', `#${panel.id}`);
     };
     st.cards.forEach((card, i) => {
-      card.addEventListener('click', () => go(i, false));
+      card.addEventListener('click', () => go(i));
       card.addEventListener('keydown', e => {
         const n = st.cards.length;
         let j = null;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
-        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
-        else if (e.key === 'Home') j = 0;
-        else if (e.key === 'End') j = n - 1;
+        if (e.key === 'ArrowRight') j = Math.min(n - 1, i + 1);
+        else if (e.key === 'ArrowLeft') j = Math.max(0, i - 1);
         if (j === null) return;
         e.preventDefault();
-        go(j, false);
         st.cards[j].focus({ preventScroll: true });
       });
     });
-    st.handoffs.forEach(hand => hand && hand.addEventListener('click', e => {
-      const b = e.target.closest('[data-go]');
-      if (!b) return;
-      if (b.dataset.go === 'next-act') {
-        const target = document.querySelector(cfg.next);
-        if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-        return;
-      }
-      go(Number(b.dataset.go), true);
-    }));
 
     if (!reduce && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(entries => {
@@ -2769,7 +3003,7 @@ function initActFolios() {
       io.observe(host);
     }
     renderActFolio(st);
-    activateFolio(st, st.active, false);
+    activateFolio(st, 0);
   });
 
   let ticking = false;
@@ -2779,10 +3013,17 @@ function initActFolios() {
     requestAnimationFrame(() => {
       ticking = false;
       let any = false;
+      const now = performance.now();
       ACT_FOLIO_STATE.forEach(st => {
         const stuck = isPartbarStuck(st);
         st.host.classList.toggle('is-stuck', stuck);
-        any = any || stuck;
+        any = any || (stuck && st.section.getBoundingClientRect().bottom > partbarTop(st) + 48);
+        if (now < st.lockUntil) return;
+        // Active part = the last part whose top has crossed the reading line under the bar.
+        const triggerY = partbarTop(st) + st.host.querySelector('.partbar-inner').offsetHeight + 92;
+        let idx = 0;
+        st.panels.forEach((panel, j) => { if (panel && panel.getBoundingClientRect().top <= triggerY) idx = j; });
+        if (idx !== st.active) activateFolio(st, idx);
       });
       document.body.classList.toggle('has-stuck-partbar', any);
     });
@@ -2790,7 +3031,8 @@ function initActFolios() {
   // The bar is stuck once its sentinel passes under the masthead and the act is still on screen.
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-  window.addEventListener('mm:langchange', () => ACT_FOLIO_STATE.forEach(st => { renderActFolio(st); activateFolio(st, st.active, false); }));
+  window.addEventListener('scrollend', () => { ACT_FOLIO_STATE.forEach(st => { if (performance.now() > st.lockUntil) st.lockUntil = 0; }); onScroll(); });
+  window.addEventListener('mm:langchange', () => ACT_FOLIO_STATE.forEach(st => { renderActFolio(st); activateFolio(st, st.active); }));
   onScroll();
 }
 
@@ -2798,7 +3040,9 @@ function partbarTop(st) {
   return parseFloat(getComputedStyle(st.host).top) || 66;
 }
 function partbarOffset(st) {
-  return partbarTop(st) + st.host.querySelector('.partbar-inner').offsetHeight + 16;
+  // Measured against the stuck capsule, which is what sits above the part after the jump.
+  const h = parseFloat(cssVar('--partbar-h')) || st.host.querySelector('.partbar-inner').offsetHeight;
+  return partbarTop(st) + h + 18;
 }
 // The sentinel sits in flow just above the bar, so a bar that changes shape
 // when it sticks cannot flip its own state back and forth.
@@ -2806,7 +3050,8 @@ function isPartbarStuck(st) {
   const sentinel = st.host.previousElementSibling;
   const top = sentinel ? sentinel.getBoundingClientRect().bottom : st.host.getBoundingClientRect().top;
   const sec = st.section.getBoundingClientRect();
-  return top < partbarTop(st) && sec.bottom > partbarTop(st) + st.host.offsetHeight + 40;
+  // Stay a slim capsule until the act has scrolled off entirely (Neon R6 review).
+  return top < partbarTop(st) && sec.bottom > 0;
 }
 
 function renderActFolio(st) {
@@ -2815,51 +3060,329 @@ function renderActFolio(st) {
   const dict = I18N[CURRENT_LANG];
   const n = cfg.parts.length;
   host.querySelector('.pb-act').textContent = zh ? `${cfg.act[1]} · ${n} 部分` : `${cfg.act[0]} · ${n} parts`;
-  host.querySelector('.partbar-tabs').setAttribute('aria-label', zh ? `${cfg.act[1]}的组成部分` : `${cfg.act[0]} parts`);
+  host.querySelector('.partbar-inner').setAttribute('aria-label', zh ? `${cfg.act[1]}的组成部分` : `${cfg.act[0]} parts`);
   cfg.parts.forEach((p, i) => {
     const c = cards[i];
     c.querySelector('.pb-title').textContent = dict[p.title];
     c.querySelector('.pb-short').textContent = folioText(p.short);
     c.querySelector('.pb-fig').textContent = folioText(p.fig);
-  });
-  st.handoffs.forEach((hand, i) => {
-    if (!hand) return;
-    const prev = i > 0 ? cfg.parts[i - 1] : null;
-    const next = i < n - 1 ? cfg.parts[i + 1] : null;
-    const back = prev
-      ? `<button type="button" class="handoff-back" data-go="${i - 1}">← ${folioIdx(i - 1)} ${esc(dict[prev.title])} · ${esc(folioText(prev.fig))}</button>`
-      : `<span class="handoff-cue">${zh ? `第 ${i + 1} / ${n} 部分 · 读完` : `Part ${i + 1} / ${n} complete`}</span>`;
-    if (next) {
-      hand.classList.remove('is-last');
-      hand.innerHTML = `${back}<button type="button" class="handoff-btn" data-go="${i + 1}">${zh ? '下一节' : 'Next'} · ${esc(dict[next.title])} · ${esc(folioText(next.fig))} <b aria-hidden="true">→</b></button>`;
-    } else {
-      hand.classList.add('is-last');
-      hand.innerHTML = `${back}<button type="button" class="handoff-next-act" data-go="next-act">${esc(folioText(cfg.nextLabel))} <b aria-hidden="true">↓</b></button>`;
-    }
+    const opener = document.querySelector(`[data-part-fig="${p.tab}"]`);
+    if (opener) opener.textContent = folioText(p.fig);
   });
 }
 
-function activateFolio(st, i, animate) {
-  const { cfg, host, cards, panels } = st;
+function activateFolio(st, i) {
+  const { cfg, host, cards } = st;
   const n = cfg.parts.length;
-  const changed = st.active !== i;
   st.active = i;
   cards.forEach((c, j) => {
     const on = j === i;
     c.classList.toggle('is-active', on);
-    c.setAttribute('aria-selected', String(on));
-    c.tabIndex = on ? 0 : -1;
+    if (on) c.setAttribute('aria-current', 'location');
+    else c.removeAttribute('aria-current');
   });
   host.querySelector('.pb-count-text').textContent = `${i + 1} / ${n}`;
   host.querySelectorAll('.pb-ticks i').forEach((t, j) => t.classList.toggle('on', j === i));
-  panels.forEach((p, j) => {
-    if (!p) return;
-    const on = j === i;
-    if (on && !p.classList.contains('active') && animate && changed && !prefersReducedMotion()) {
-      p.classList.add('is-entering');
-      p.classList.add('active');
-      requestAnimationFrame(() => requestAnimationFrame(() => p.classList.remove('is-entering')));
-    } else p.classList.toggle('active', on);
+}
+
+/* ---------- R6 page chrome: act rail + act openers (PI #9) ----------
+   The masthead carries a six-act rail (dropdown below 1080 px); the current act
+   follows the scroll and every pill jumps to its act opener. */
+const R6_LOCAL = {
+  en: {
+    actsTour: 'Acts',
+    actRailAria: 'Survey acts',
+    benchMeta: (n, m) => `${n} benchmarks · ${m} metric categories`,
+    toTable: 'Table 1',
+    toFig: 'Fig. 13',
+    agent: 'Agent',
+    nonAgent: 'Non-agent',
+    nr: 'N/R',
+    notReported: 'not reported',
+    capLegendAgent: 'Best agent-based',
+    capLegendNon: 'Best non-agent-based',
+    overviewAria: 'Evaluation overview: five dimensions, seven capabilities, and where things stand',
+    capNames: null,
+  },
+  zh: {
+    actsTour: '导览',
+    actRailAria: '综述六幕',
+    benchMeta: (n, m) => `${n} 个基准 · ${m} 类指标`,
+    toTable: '表 1',
+    toFig: '图 13',
+    agent: '智能体',
+    nonAgent: '非智能体',
+    nr: '未报告',
+    notReported: '未报告',
+    capLegendAgent: '最佳智能体方法',
+    capLegendNon: '最佳非智能体方法',
+    overviewAria: '评测总览：五个维度、七项能力与现状',
+    // Same names as the Fig. 13 module (assets/ifig/fig13bars) so the two read alike.
+    capNames: { a: '长程规划', b: '主动感知', c: '记忆', d: '精细操作', e: '全身协调', f: '人机交互', g: '指令泛化' },
+  },
+};
+function r6t() { return R6_LOCAL[CURRENT_LANG === 'zh' ? 'zh' : 'en']; }
+const ACT_SECTION_IDS = ['perspective', 'framework', 'data', 'representations', 'evaluation', 'industry'];
+
+function initActRail() {
+  const center = document.getElementById('mastheadCenter');
+  if (!center) return;
+  const pills = [...center.querySelectorAll('.act-nav-pill')];
+  const btn = document.getElementById('mastheadActBtn');
+  const menu = document.getElementById('mastheadActMenu');
+  const items = [...menu.querySelectorAll('.act-menu-item')];
+  const secs = ACT_SECTION_IDS.map(id => document.getElementById(id));
+  let current = -1;
+
+  const paintBtn = () => {
+    const dict = I18N[CURRENT_LANG];
+    const num = btn.querySelector('.mab-num');
+    const lbl = btn.querySelector('.mab-lbl');
+    if (current < 0) { num.textContent = '01–06'; lbl.textContent = r6t().actsTour; }
+    else { num.textContent = `${folioIdx(current)}/06`; lbl.textContent = dict[`actShort${current + 1}`]; }
+    document.getElementById('mastheadActs').setAttribute('aria-label', r6t().actRailAria);
+    btn.setAttribute('aria-label', `${r6t().actRailAria}: ${current < 0 ? r6t().actsTour : dict[`act${current + 1}`]}`);
+  };
+  const setCurrent = i => {
+    if (i === current) return;
+    current = i;
+    pills.forEach((p, j) => {
+      p.classList.toggle('is-current', j === i);
+      p.classList.toggle('is-past', j < i);
+      if (j === i) p.setAttribute('aria-current', 'location'); else p.removeAttribute('aria-current');
+    });
+    items.forEach((p, j) => p.classList.toggle('is-current', j === i));
+    center.dataset.current = String(i + 1);
+    paintBtn();
+  };
+  let lockUntil = 0;
+  const compute = () => {
+    if (performance.now() < lockUntil) return;
+    const line = (parseFloat(cssVar('--nav-h')) || 56) + Math.min(260, window.innerHeight * 0.3);
+    let idx = -1;
+    secs.forEach((sec, j) => { if (sec && sec.getBoundingClientRect().top <= line) idx = j; });
+    setCurrent(idx);
+  };
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; compute(); });
+  }, { passive: true });
+  window.addEventListener('resize', compute, { passive: true });
+  window.addEventListener('scrollend', () => { if (performance.now() > lockUntil) lockUntil = 0; compute(); });
+  window.addEventListener('mm:langchange', paintBtn);
+
+  const closeMenu = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  const jump = (e, i) => {
+    const sec = secs[i];
+    if (!sec) return;
+    e.preventDefault();
+    closeMenu();
+    setCurrent(i);
+    lockUntil = performance.now() + 2300;
+    const marker = sec.querySelector(':scope > .act-marker') || sec;
+    r6ScrollTo(marker, (parseFloat(cssVar('--nav-h')) || 56) + 10, () => { lockUntil = Math.max(lockUntil, performance.now() + 600); });
+    if (history.replaceState) history.replaceState(null, '', `#${sec.id}`);
+  };
+  pills.forEach((p, i) => p.addEventListener('click', e => jump(e, i)));
+  items.forEach((p, i) => p.addEventListener('click', e => jump(e, i)));
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) (items[Math.max(0, current)] || items[0]).focus({ preventScroll: true });
+  });
+  document.addEventListener('click', e => { if (!menu.hidden && !center.contains(e.target)) closeMenu(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus({ preventScroll: true }); }
+  });
+  compute();
+  paintBtn();
+}
+
+/* ---------- R6 evaluation overview (PI #18, #19) ----------
+   Five dimensions (counts from Table 1 data), seven capabilities in the three
+   clusters the paper argues for (best results from the Fig. 13 data), and the
+   take-aways. Cards jump to Table 1 / Fig. 13 and select the matching view. */
+const EVAL_DIMS = [
+  { id: 'completion', group: 'thComp', copy: 'dimComp', cats: ['success', 'progress'] },
+  { id: 'efficiency', group: 'thEff', copy: 'dimEff', cats: ['time', 'distance', 'cost'] },
+  { id: 'safety', group: 'thSafe', copy: 'dimSafe', cats: ['collision', 'stability'] },
+  { id: 'accuracy', group: 'thAcc', copy: 'dimAcc', cats: ['decision', 'position'] },
+  { id: 'adaptability', group: 'thAdapt', copy: 'dimAdapt', cats: ['generalization', 'robustness'] },
+];
+const EVAL_CAP_CLUSTERS = [
+  { key: 'capGroup1', tone: 'planning', bands: ['a', 'b', 'c'] },
+  { key: 'capGroup2', tone: 'controlling', bands: ['d', 'e'] },
+  { key: 'capGroup3', tone: 'acting', bands: ['f', 'g'] },
+];
+const EVAL_FIG13_URL = 'assets/ifig/fig13bars/benchmark-topn.json';
+let EVAL_FIG13 = null;
+let EVAL_FIG13_PROMISE = null;
+function loadEvalFig13() {
+  if (!EVAL_FIG13_PROMISE) {
+    EVAL_FIG13_PROMISE = fetch(EVAL_FIG13_URL).then(r => {
+      if (!r.ok) throw Error('fig13 data');
+      return r.json();
+    }).then(d => { EVAL_FIG13 = d; return d; });
+  }
+  return EVAL_FIG13_PROMISE;
+}
+function evalBest(band, group) {
+  return band.rows.filter(r => r.group === group).reduce((best, r) => (!best || r.sr > best.sr ? r : best), null);
+}
+function capitalizeFirst(text) {
+  return CURRENT_LANG === 'zh' || !text ? text : text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function renderEvalOverview() {
+  const host = document.getElementById('evalOverview');
+  if (!host || !TABLES.benchmarks || !TABLES.benchmarks.length) return;
+  const d = I18N[CURRENT_LANG];
+  const L = r6t();
+  const lang = CURRENT_LANG === 'zh' ? 1 : 0;
+  const rows = TABLES.benchmarks;
+  const total = rows.length;
+  const catCount = Object.values(METRIC_GROUPS).reduce((n, g) => n + Object.keys(g).length, 0);
+  const has = (row, key) => row.metrics && row.metrics[key] === 'full';
+  host.setAttribute('aria-label', L.overviewAria);
+
+  const dimCards = EVAL_DIMS.map((dim, i) => {
+    const covered = rows.filter(r => dim.cats.some(k => has(r, k))).length;
+    const pct = total ? Math.round((covered / total) * 100) : 0;
+    const catNames = String(d[`${dim.copy}Cats`] || '').split(' · ');
+    const cats = dim.cats.map((k, j) => {
+      const name = capitalizeFirst(catNames[j] || METRIC_GROUPS[dim.group][k][lang]);
+      return `<span class="edc-cat"><span>${esc(name)}</span><b>${rows.filter(r => has(r, k)).length}</b></span>`;
+    }).join('');
+    return `<button type="button" class="eval-dim-card" data-dim="${dim.id}" data-group="${dim.group}" aria-label="${esc(`${d[dim.group]} · ${covered}/${total} · ${L.toTable}`)}">
+        <span class="edc-top"><span class="edc-idx">D${i + 1}</span><span class="edc-name">${esc(d[dim.group])}</span></span>
+        <span class="edc-stat"><b>${covered}</b><span>/${total}</span><em>${pct}%</em></span>
+        <span class="edc-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>
+        <span class="edc-q">${esc(d[`${dim.copy}Q`])}</span>
+        <span class="edc-cats">${cats}</span>
+        <span class="edc-go" aria-hidden="true">${esc(L.toTable)} →</span>
+      </button>`;
+  }).join('');
+
+  let capsHtml = '';
+  const bands = EVAL_FIG13 && Array.isArray(EVAL_FIG13.bands) ? EVAL_FIG13.bands : null;
+  if (bands) {
+    const byId = Object.fromEntries(bands.map((b, i) => [b.id, { ...b, index: i }]));
+    const both = bands.filter(b => evalBest(b, 'Agent-based') && evalBest(b, 'Non-agent-based'));
+    const capItem = id => {
+      const b = byId[id];
+      if (!b) return '';
+      const name = (L.capNames && L.capNames[id]) || b.capability;
+      const track = (group, cls, label) => {
+        const r = evalBest(b, group);
+        return `<span class="ecap-row ${cls}"><span class="ecap-who">${esc(label)}</span>${r
+          ? `<span class="ecap-track"><i style="width:${r.sr}%"></i></span><b>${esc(r.srText)}%</b><span class="ecap-method">${esc(r.method)}</span>`
+          : `<span class="ecap-track is-nr" title="${esc(L.notReported)}"></span><b class="is-nr">${esc(L.nr)}</b><span class="ecap-method"></span>`}</span>`;
+      };
+      const noteKey = `capNote${id.toUpperCase()}`;
+      return `<button type="button" class="eval-cap-item" data-band="${esc(id)}" data-band-index="${b.index}">
+          <span class="ecap-head"><span class="ecap-id">${esc(id)}</span><span class="ecap-name">${esc(name)}</span><span class="ecap-bench">${esc(b.benchmark)}</span></span>
+          ${track('Agent-based', 'is-agent', L.agent)}
+          ${track('Non-agent-based', 'is-non', L.nonAgent)}
+          ${d[noteKey] ? `<span class="ecap-note">${esc(d[noteKey])}</span>` : ''}
+        </button>`;
+    };
+    const clusters = EVAL_CAP_CLUSTERS.map((c, i) => `<div class="eval-cap-cluster" data-cluster="${i + 1}" data-tone="${c.tone}" style="--cluster-n:${c.bands.length}">
+        <div class="ecl-head"><span class="ecl-num">${i + 1}</span><div><h4 class="ecl-title">${esc(d[c.key])}</h4><p class="ecl-why">${esc(d[`${c.key}Why`])}</p></div></div>
+        <div class="ecl-items">${c.bands.map(capItem).join('')}</div>
+      </div>`);
+    const gap = `<div class="eval-gap-card">
+        <span class="egc-stat">${both.length} / ${bands.length}</span>
+        <span class="egc-head">${esc(d.capGapHead)}</span>
+        <p class="egc-body">${esc(d.capGapBody)}</p>
+        <table class="egc-matrix">
+          <thead><tr><th scope="col"></th><th scope="col"><span class="is-agent">${esc(L.agent)}</span></th><th scope="col"><span class="is-non">${esc(L.nonAgent)}</span></th></tr></thead>
+          <tbody>${bands.map(b => {
+            const a = evalBest(b, 'Agent-based');
+            const n = evalBest(b, 'Non-agent-based');
+            const cell = (r, cls) => `<td class="${cls}${r ? ' is-on' : ''}"><i aria-hidden="true"></i><span>${r ? esc(r.srText) + '%' : esc(L.nr)}</span></td>`;
+            return `<tr class="${a && n ? 'is-both' : ''}"><th scope="row"><b>${esc(b.id)}</b> ${esc((L.capNames && L.capNames[b.id]) || b.capability)}</th>${cell(a, 'is-agent')}${cell(n, 'is-non')}</tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>`;
+    capsHtml = `<section class="eval-band eval-caps-band">
+        <header class="eval-band-head">
+          <div><span class="eval-kicker">${esc(d.evalCapsKicker)}</span><h3 class="eval-band-title">${esc(d.evalCapsTitle)}</h3></div>
+          <span class="eval-cap-legend"><span class="is-agent">${esc(L.capLegendAgent)}</span><span class="is-non">${esc(L.capLegendNon)}</span><span class="is-nr">${esc(L.nr)}</span></span>
+        </header>
+        <p class="eval-band-why">${esc(d.evalCapsWhy)}</p>
+        <div class="eval-caps-grid">
+          ${clusters[0]}
+          <div class="eval-caps-row">${clusters[1]}${clusters[2]}${gap}</div>
+        </div>
+      </section>`;
+  }
+
+  const takes = [1, 2, 3, 4].map(i => `<div class="eval-takeaway-item"><h4 class="eval-takeaway-stat">${esc(d[`evalTake${i}H`])}</h4><p class="eval-takeaway-body">${esc(d[`evalTake${i}B`])}</p></div>`).join('');
+
+  host.innerHTML = `<section class="eval-band eval-dims-band">
+      <header class="eval-band-head">
+        <div><span class="eval-kicker">${esc(d.evalDimsKicker)}</span><h3 class="eval-band-title">${esc(d.evalDimsTitle)}</h3></div>
+        <span class="eval-band-meta">${esc(L.benchMeta(total, catCount))}</span>
+      </header>
+      <div class="eval-dims-grid">${dimCards}</div>
+      <p class="eval-why-bar">${esc(d.evalDimsWhy)}</p>
+    </section>
+    ${capsHtml}
+    <section class="eval-takeaway">
+      <span class="eval-takeaway-kicker">${esc(d.evalTakeKicker)}</span>
+      <h3 class="eval-takeaway-title">${esc(d.evalTakeTitle)}</h3>
+      <div class="eval-takeaway-grid">${takes}</div>
+    </section>`;
+
+  if (!host.dataset.wired) {
+    host.dataset.wired = '1';
+    host.addEventListener('click', e => {
+      const dim = e.target.closest('.eval-dim-card');
+      if (dim) return evalJumpToTable(dim.dataset.group);
+      const cap = e.target.closest('.eval-cap-item');
+      if (cap) evalJumpToFig13(Number(cap.dataset.bandIndex));
+    });
+  }
+  if (!bands && !EVAL_FIG13_PROMISE) loadEvalFig13().then(renderEvalOverview).catch(err => console.warn('[eval overview]', err));
+}
+
+function evalScrollTo(el) {
+  r6ScrollTo(el, (parseFloat(cssVar('--nav-h')) || 56) + 12);
+}
+function evalJumpToTable(group) {
+  if (!METRIC_GROUPS[group]) return;
+  state.metricGroup = group;
+  state.benchMetricFocus = null;
+  renderBenchmarksTable();
+  const target = document.querySelector('#panel-bench .table-stage') || document.getElementById('panel-bench');
+  evalScrollTo(target);
+  const pill = document.querySelector(`#benchMetricPills [data-group="${group}"]`);
+  if (pill) {
+    pill.classList.add('r6-flash');
+    setTimeout(() => pill.classList.remove('r6-flash'), 1600);
+  }
+}
+// Fig. 13 (assets/ifig/fig13bars) has no selection API; selecting a band uses the
+// module's own band chip, exactly as a reader would. Mount it first if needed.
+function evalJumpToFig13(index) {
+  const fig = document.getElementById('benchmark-results');
+  if (!fig) return;
+  evalScrollTo(fig);
+  const pick = () => {
+    const chip = fig.querySelector(`.bm-switch [data-band="${index}"]`);
+    if (!chip) return false;
+    if (chip.getAttribute('aria-pressed') !== 'true') chip.click();
+    return true;
+  };
+  if (pick()) return;
+  Promise.resolve(fig.dataset.ifig ? mountInteractiveFigure(fig) : null).then(() => {
+    let tries = 0;
+    const wait = () => { if (!pick() && ++tries < 60) setTimeout(wait, 100); };
+    wait();
   });
 }
 
@@ -3283,6 +3806,7 @@ async function init() {
     renderFrontiers();
     renderDatasetGroups();
     renderBenchmarksTable();
+    renderEvalOverview();
     renderIndustryTable();
     updateSavedUI();
   } catch (err) {
@@ -3309,9 +3833,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Ensure light-only palette even if an older visit stored "dark"
-  document.documentElement.removeAttribute('data-theme');
-  try { localStorage.removeItem('mm_survey_theme'); } catch {}
+  // Theme is owned by assets/js/theme.js (light default, opt-in dark). Repaint the door SVG on toggle.
+  window.addEventListener('mm:themechange', () => renderDoorSim(state.simT || 0));
 
   // Language switcher (also respects ?lang=zh URL param!)
   document.querySelectorAll('#langPill button').forEach(btn => {
@@ -3373,6 +3896,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   // Only data and representations use tab panels (Acts III and IV).
   initActFolios();
+  initActRail();
+  window.addEventListener('mm:langchange', renderEvalOverview);
 
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {
@@ -3450,16 +3975,18 @@ document.addEventListener('DOMContentLoaded', () => {
     updateSavedUI();
   });
 
-  // Deterministic Sticky TOC Scrollspy + Auto-Yield + Mobile Bottom Sheet
+  // Sticky TOC scrollspy (always visible ≥ 960 px, R6b §C.2) + mobile bottom sheet.
+  // Section links sit at the top level; Acts III/IV parts sit in .toc-sublist.
   const masthead = document.getElementById('masthead');
   const tocAside = document.getElementById('tocAside');
-  const tocLinks = Array.from(document.querySelectorAll('#tocList a'));
+  const tocLinks = Array.from(document.querySelectorAll('#tocList > li > a'));
+  const tocSubLinks = Array.from(document.querySelectorAll('#tocList .toc-sublist a'));
+  const tocGroupLabels = Array.from(document.querySelectorAll('#tocList > li.toc-group-label'));
   const tocIds = tocLinks.map(link => link.hash.slice(1));
   const tocEls = tocIds.map(id => document.getElementById(id)).filter(Boolean);
-  // Anything that breaks out of the 680 px column can collide with the TOC.
-  const wideStages = Array.from(document.querySelectorAll('.article-main .stage-wide, .article-main .hairline-3col'));
 
   const progBar = document.getElementById('tocProgressBar');
+  const progPct = document.getElementById('tocProgressPct');
   const mobileTocBar = document.getElementById('mobileTocBar');
   const mobileTocBtn = document.getElementById('btnMobileToc');
   const mobileTocBackdrop = document.getElementById('mobileTocBackdrop');
@@ -3485,8 +4012,18 @@ document.addEventListener('DOMContentLoaded', () => {
   syncMobileTocList = function() {
     if (!mobileTocList) return;
     mobileTocList.replaceChildren();
-    tocLinks.forEach(src => {
+    // Same act grouping as the desktop TOC.
+    document.querySelectorAll('#tocList > li').forEach(srcLi => {
       const li = document.createElement('li');
+      if (srcLi.classList.contains('toc-group-label')) {
+        li.className = 'mobile-toc-group';
+        li.textContent = srcLi.textContent;
+        mobileTocList.appendChild(li);
+        return;
+      }
+      const src = srcLi.querySelector(':scope > a');
+      if (!src) return;
+      if (srcLi.classList.contains('toc-divider')) li.className = 'mobile-toc-divider';
       const a = document.createElement('a');
       a.href = src.getAttribute('href');
       if (src.dataset.section) a.dataset.section = src.dataset.section;
@@ -3504,6 +4041,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // TOC jumps: the same settle-and-realign scroll as the act rail and part bars, so lazy
+  // figures mounting mid-flight cannot leave the reader short of the target; parts of
+  // Acts III/IV land below the stuck part bar.
+  const tocJump = e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+    const el = document.getElementById(a.hash.slice(1));
+    if (!el) return;
+    e.preventDefault();
+    const st = ACT_FOLIO_STATE.find(s => s.panels.includes(el));
+    const offset = st ? () => partbarOffset(st) : () => (parseFloat(cssVar('--nav-h')) || 56) + 28;
+    r6ScrollTo(el, offset);
+    if (history.replaceState) history.replaceState(null, '', a.hash);
+  };
+  document.getElementById('tocList')?.addEventListener('click', tocJump);
+  if (mobileTocList) mobileTocList.addEventListener('click', tocJump);
+
   if (mobileTocBtn) mobileTocBtn.addEventListener('click', openMobileToc);
   if (btnCloseMobileToc) btnCloseMobileToc.addEventListener('click', closeMobileToc);
   if (mobileTocBackdrop) {
@@ -3520,6 +4074,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   syncMobileTocList();
 
+  let lastTocFocus = null;
   function updateScrollUI() {
     const y = window.scrollY;
     if (masthead) masthead.classList.toggle('scrolled', y > 16);
@@ -3527,7 +4082,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const h = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = h > 0 ? Math.max(0, Math.min(1, y / h)) : 0;
-    if (progBar) progBar.style.transform = `scaleY(${ratio.toFixed(4)})`;
+    if (progBar) progBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    if (progPct) progPct.textContent = `${Math.round(ratio * 100)}%`;
     if (mobileTocProgress) mobileTocProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
     if (mobileTocPct) mobileTocPct.textContent = `${Math.round(ratio * 100)}%`;
 
@@ -3553,14 +4109,40 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       a.setAttribute('aria-current', 'location');
-      const sidebar = a.closest('.toc-aside');
-      if (sidebar) {
-        const bounds = sidebar.getBoundingClientRect();
-        const link = a.getBoundingClientRect();
-        if (link.bottom > bounds.bottom) sidebar.scrollTop += link.bottom - bounds.bottom + 12;
-        if (link.top < bounds.top) sidebar.scrollTop -= bounds.top - link.top + 12;
-      }
     });
+
+    // Act group label + open sublist for the current act; part highlight inside it.
+    const activeAct = activeLink ? activeLink.dataset.act : null;
+    tocGroupLabels.forEach(lbl => lbl.classList.toggle('is-act-active', !!activeAct && lbl.dataset.act === activeAct));
+    tocLinks.forEach(a => {
+      const li = a.parentElement;
+      if (li.classList.contains('has-sub')) li.classList.toggle('is-open', a === activeLink);
+    });
+    let activeSub = null;
+    if (activeLink && activeLink.parentElement.classList.contains('has-sub')) {
+      activeLink.parentElement.querySelectorAll('.toc-sublist a').forEach(sa => {
+        const el = document.getElementById(sa.hash.slice(1));
+        if (el && el.getBoundingClientRect().top + y <= threshold) activeSub = sa;
+      });
+    }
+    tocSubLinks.forEach(sa => {
+      const on = sa === activeSub;
+      if (on === sa.classList.contains('active')) return;
+      sa.classList.toggle('active', on);
+      if (on) sa.setAttribute('aria-current', 'location');
+      else sa.removeAttribute('aria-current');
+    });
+    // Keep the highlighted entry inside the TOC's own scroll box.
+    const focusLink = activeSub || activeLink;
+    if (tocAside && focusLink && focusLink !== lastTocFocus) {
+      lastTocFocus = focusLink;
+      const bounds = tocAside.getBoundingClientRect();
+      const link = focusLink.getBoundingClientRect();
+      if (bounds.height > 0) {
+        if (link.bottom > bounds.bottom - 8) tocAside.scrollTop += link.bottom - bounds.bottom + 40;
+        else if (link.top < bounds.top + 8) tocAside.scrollTop -= bounds.top - link.top + 40;
+      }
+    }
 
     if (activeLink && mobileTocCurrent) {
       mobileTocCurrent.textContent = activeLink.dataset.section
@@ -3572,23 +4154,6 @@ document.addEventListener('DOMContentLoaded', () => {
         a.classList.toggle('active', a.hash === '#' + activeId);
       });
     }
-
-    // Desktop TOC auto-yield when a wide 1160px stage intersects its vertical band
-    if (tocAside && window.innerWidth >= 1200) {
-      const tocRect = tocAside.getBoundingClientRect();
-      let overlaps = false;
-      for (const stage of wideStages) {
-        if (stage.offsetParent === null) continue;
-        const r = stage.getBoundingClientRect();
-        if (r.left < tocRect.right + 8 && r.bottom > tocRect.top + 8 && r.top < tocRect.bottom - 8) {
-          overlaps = true;
-          break;
-        }
-      }
-      tocAside.classList.toggle('toc-yielded', overlaps);
-    } else if (tocAside) {
-      tocAside.classList.remove('toc-yielded');
-    }
   }
 
   window.addEventListener('scroll', updateScrollUI, { passive: true });
@@ -3597,7 +4162,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   init().then(() => {
     const qp = new URLSearchParams(window.location.search);
-    if (qp.get('lang') === 'zh') applyLanguage('zh');
+    // Always apply: several R6 copy keys have no inline English fallback in index.html.
+    applyLanguage(qp.get('lang') === 'zh' ? 'zh' : 'en');
     // Dynamic tables and translations can shift the initial fragment target.
     const target = document.getElementById(location.hash.slice(1));
     if (target?.closest('.article-main')) {

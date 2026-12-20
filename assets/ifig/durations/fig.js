@@ -234,9 +234,16 @@ const morph = curve(.4, 0, .2, 1), editorial = curve(.22, 1, .36, 1);
 function makeSphere(canvas, model) {
   const ctx = canvas.getContext('2d');
   const styles = getComputedStyle(canvas);
-  const palette = {};
+  let palette = {};
   const color = k => palette[k] ??= styles.getPropertyValue('--'+k).trim();
-  const inks = sources.map(k => color('src-'+k));
+  let inks = sources.map(k => color('src-'+k));
+  let lastLayout = null;
+  // Theme flip: drop cached token colours, then the caller repaints faces.
+  function retheme() {
+    palette = {};
+    inks = sources.map(k => color('src-'+k));
+    if (lastLayout) resize(lastLayout);
+  }
   const w = 156, h = 118, cols = 16;
   const atlas = document.createElement('canvas');
   atlas.width = cols * (w + 4);
@@ -294,6 +301,7 @@ function makeSphere(canvas, model) {
   const drawOrder = model.all.slice();
   let width, height, chartX, chartY, stacked, globe, zoom, dpr, bg, shade;
   function resize(layout) {
+    lastLayout = layout;
     width = layout.width;
     stacked = layout.stacked;
     height = layout.height;
@@ -448,7 +456,7 @@ function makeSphere(canvas, model) {
              Math.abs((y-py)*xx-(x-px)*xy) < det*hh/2;
     });
   }
-  return {paint, resize, draw, hit};
+  return {paint, resize, draw, hit, retheme};
 }
 
 const dwell = 3200, flightMs = 2200;
@@ -1010,6 +1018,12 @@ export function mount(container, opts = {}) {
   }
   for (const event of ['pointerup','pointercancel','lostpointercapture']) listen(canvas,event,release);
   listen(reduceQuery,'change',changeMotion);
+  listen(window,'mm:themechange',() => {
+    if (!sphere) return;
+    sphere.retheme();
+    for (const d of model.all) sphere.paint(d);
+    paint();
+  });
   const resize = new ResizeObserver(measure);
   resize.observe(stage);
   const io = new IntersectionObserver(([entry]) => {

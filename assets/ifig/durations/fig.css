@@ -1,11 +1,9 @@
 .ifig-durations {
   /* Source inks for the sphere. The four sector / track / fill triplets
      below follow the PDF vector paths in dataset-hours-revised.pdf. */
-  --src-teleop: var(--controlling);
-  --src-sensorized: #6B5EA6;
-  --src-human: var(--accent);
-  --src-sim: var(--planning);
-  --dur-ink: #122340;
+  /* --src-* come from the site tokens (styles.css §0.3). */
+  --dur-ink: var(--ink);
+  --dur-gap: var(--card);
   container: durations / inline-size;
   width: 100%;
   min-width: 0;
@@ -119,7 +117,7 @@
 .ifig-durations .dur-chart text:not(:has(textPath)) { dominant-baseline:central; }
 .ifig-durations .dur-source { fill:var(--dur-dark); cursor:pointer; }
 .ifig-durations .dur-source path:not([id]), .ifig-durations .dur-wedge path {
-  stroke:white;
+  stroke:var(--dur-gap);
 }
 .ifig-durations .dur-source[aria-pressed=true] path:first-child {
   stroke:var(--dur-dark);
@@ -518,3 +516,18 @@
 .ifig-durations .dur-tray-head .dur-th-main span { margin-left:.3em; }
 .ifig-durations .dur-tray-head small { flex:1 0 100%; order:3; font:400 11px/1.35 var(--font-mono); letter-spacing:.02em; color:var(--faint); }
 html[lang^="zh"] .ifig-durations .dur-tray-head .dur-th-main span { margin-left:.15em; }
+
+/* Night theme (R6_SPECS §A.4): deep sector tints, bright source inks. */
+html[data-theme="dark"] .ifig-durations { --dur-gap: var(--panel); }
+html[data-theme="dark"] .ifig-durations [data-src="teleop"] {
+  --dur-sector: #163B32; --dur-pale: #122B25; --dur-bar: #5ED0A5; --dur-dark: #99E8CA;
+}
+html[data-theme="dark"] .ifig-durations [data-src="sensorized"] {
+  --dur-sector: #27224B; --dur-pale: #1C1936; --dur-bar: #A89BFF; --dur-dark: #CFC8FF;
+}
+html[data-theme="dark"] .ifig-durations [data-src="human"] {
+  --dur-sector: #3E231B; --dur-pale: #2B1813; --dur-bar: #F09266; --dur-dark: #F9C1A6;
+}
+html[data-theme="dark"] .ifig-durations [data-src="sim"] {
+  --dur-sector: #1B2F55; --dur-pale: #15223D; --dur-bar: #7BA6FF; --dur-dark: #B5CEFF;
+}

@@ -1,6 +1,5 @@
 .ifig-fig13bars {
-  --plum: #6b5ea6;
-  --white: color-mix(in srgb, var(--box) 42%, white);
+  --white: var(--card);
   container-type: inline-size;
   font: 450 13px/1.35 var(--font-sans);
   color: var(--ink);
@@ -110,7 +109,7 @@
 .ifig-fig13bars .bm-radar text { font: 520 15px var(--font-mono); fill: var(--ink); }
 .ifig-fig13bars .bm-radar .bm-scale { font-size: 11px; fill: var(--muted); }
 .ifig-fig13bars .bm-radar g[aria-pressed=true] .bm-letter { fill: var(--accent); stroke: var(--accent); }
-.ifig-fig13bars .bm-radar g[aria-pressed=true] text { fill: white; }
+.ifig-fig13bars .bm-radar g[aria-pressed=true] text { fill: var(--card); }
 .ifig-fig13bars .bm-radar g:focus-visible { outline: none; }
 .ifig-fig13bars .bm-radar g:focus-visible .bm-letter { stroke: var(--ink); stroke-width: 3; }
 .ifig-fig13bars .bm-key button {

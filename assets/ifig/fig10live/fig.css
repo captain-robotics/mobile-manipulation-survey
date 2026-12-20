@@ -1,6 +1,6 @@
 .ifig-fig10live {
-  --plum: #6b5ea6;
-  --white: color-mix(in srgb, var(--box) 42%, white);
+  --white: var(--card);
+  --ac-portrait-bg: #EEF2F7;
   container-type: inline-size;
   color: var(--ink);
   font: 450 13px/1.3 var(--font-sans);
@@ -127,7 +127,7 @@
   padding: 0; border: 1px solid var(--stroke); color: var(--muted); border-radius: 5px; background: var(--white);
   font: 500 12px var(--font-mono); width: 29px; height: 26px;
 }
-.ifig-fig10live .ac-counts button[aria-pressed=true] { background: var(--acting); border-color: var(--acting); color: white; }
+.ifig-fig10live .ac-counts button[aria-pressed=true] { background: var(--acting); border-color: var(--acting); color: var(--card); }
 @media (hover:hover) and (pointer:fine) {
   .ifig-fig10live .ac-counts button:hover { border-color: var(--acting); }
   .ifig-fig10live .ac-stack span:hover::after {
@@ -208,3 +208,7 @@
   .ifig-fig10live .ac-row[data-part] .ac-entry strong { font-size: 10px; }
   .ifig-fig10live .ac-counts button { width: 24px; }
 }
+
+/* Cool-slate backing keeps robot silhouettes crisp in both themes. */
+.ifig-fig10live .ac-portrait { background: var(--ac-portrait-bg); }
+html[data-theme="dark"] .ifig-fig10live { --ac-portrait-bg: #233046; }

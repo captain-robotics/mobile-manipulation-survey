@@ -1,6 +1,6 @@
 .door-workbench.door-dual {
-  --dv-color: var(--accent);
-  --dv-text: var(--accent-text);
+  --dv-color: var(--signal-fail);
+  --dv-text: var(--signal-fail-text);
   --dv-bg: var(--sim-pill-fail);
   display: grid;
   grid-template-columns: minmax(0,52fr) minmax(0,48fr);
@@ -109,10 +109,10 @@
 .door-dual[data-stance="wider"] .dv-status { left: auto; right: 10px; top: 10px; bottom: auto; }
 .door-dual:has(.dv-target:not([hidden])) .door-reach-status[data-state="ok"] { display: none; }
 .door-dual:has(.dv-target:not([hidden])) .dv-status {
-  color: var(--accent-text);
-  border-color: var(--accent);
+  color: var(--signal-fail-text);
+  border-color: var(--signal-fail);
 }
-.door-dual:has(.dv-target:not([hidden])) .dv-status::before { background: var(--accent); }
+.door-dual:has(.dv-target:not([hidden])) .dv-status::before { background: var(--signal-fail); }
 .door-dual .dv-status::before {
   content: '';
   width: 7px;
@@ -124,7 +124,7 @@
   position: absolute;
   width: 29px;
   height: 29px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--signal-fail);
   border-radius: 50%;
   transform: translate(-50%,-50%);
   box-shadow: 0 0 0 1px var(--header-bg);
@@ -141,7 +141,8 @@
   max-width: none;
   color: var(--ink-body);
 }
-@media (max-width: 959px) {
+/* R6b §D.3: follow the article column (2-up down to a 680 px column). */
+@container article-col (max-width: 680px) {
   .door-workbench.door-dual {
     grid-template-columns: minmax(0,1fr);
     grid-template-areas: 'steps' 'room' 'plan' 'scrub' 'controls' 'caption';
@@ -152,7 +153,7 @@
   .door-dual .dv-room { height: clamp(240px,48vw,348px); }
   .door-dual .door-canvas svg { height: clamp(210px,40vw,316px); }
 }
-@media (max-width: 640px) {
+@container article-col (max-width: 600px) {
   .door-dual .dv-heading { font-size: 10.5px; }
   .door-dual :is(.door-canvas,.dv-perspective) { gap: 4px; }
   .door-dual .door-steps {

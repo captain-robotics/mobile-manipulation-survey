@@ -1,5 +1,6 @@
 // The fulcrum follows the current voice. Weight heights are normalized within
 // each camp so the completed stacks match, irrespective of the turn split.
+// Round cards and the moderator carry no weight: the beam settles level there.
 const SIDES = ['generalist', 'specialist'];
 const ARM = 155, CX = 230, CY = 86, PLATE = 121, STACK = 106;
 const FALL_START = 180, FALL_MS = 320;
@@ -83,43 +84,45 @@ function makePlacard(rack, i) {
   return sign;
 }
 
-export function createBalance(stage, lines, first, end) {
+export function createBalance(stage, lines) {
   const { container, pans, tilt } = scale(stage);
   const racks = SIDES.map(side => stage.querySelector(`.db-rack[data-side="${side}"]`));
-  const counts = SIDES.map(side => lines.slice(first, end).filter(l => l.speaker === side).length);
+  const spoken = line => line.kind === 'opening' || line.kind === 'turn';
+  const counts = SIDES.map(side => lines.filter(l => l.kind === 'turn' && l.speaker === side).length);
   const heights = [0, 0];
   const items = lines.map((line, i) => {
-    if (i === 0 || i === end) return null;
+    if (!spoken(line)) return null;
     const side = SIDES.indexOf(line.speaker);
-    const turn = i - first + 1;
     const sign = makePlacard(racks[side], i);
-    const weight = turn > 0 ? makeWeight(pans[side], heights[side]++, counts[side], turn) : null;
-    return { side, sign, weight, line, turn };
+    const weight = line.kind === 'turn' ? makeWeight(pans[side], heights[side]++, counts[side], line.t) : null;
+    return { side, sign, weight, line };
   });
+  const closing = lines.at(-1);
   let maxLength, step, peak, duration, falling, animated, seated;
 
-  function setLang(lang, copy) {
+  // describe(i) -> { small, tag, title } for the placard and the weight.
+  function setLang(lang, copy, describe) {
     const zh = lang === 'zh';
     const leadKey = zh ? 'leadZh' : 'lead';
     container.querySelector('.db-vs').textContent = copy.vs;
-    const lead = lines[end][leadKey];
+    const lead = closing[leadKey];
     container.querySelector('.db-equilibrium').textContent =
       (zh ? lead : lead[0].toUpperCase() + lead.slice(1)) + ' · 0°';
     maxLength = 1;
-    for (const item of items) {
-      if (!item) continue;
-      const { line, turn, weight, sign } = item;
+    items.forEach((item, i) => {
+      if (!item) return;
+      const { line, weight, sign } = item;
       const phrase = line[leadKey];
-      const turnLabel = zh ? `第 ${turn} 轮` : `${copy.turn} ${String(turn).padStart(2, '0')}`;
-      sign.querySelector('small').textContent = turn > 0 ? turnLabel : copy.opening;
+      const { small, tag, title } = describe(i);
+      sign.querySelector('small').textContent = small;
       sign.querySelector('b').textContent = phrase;
       if (weight) {
-        weight.querySelector('title').textContent = turnLabel + ' · ' + phrase;
-        weight.querySelector('text').textContent = zh ? `第${turn}轮` : `T${turn}`;
+        weight.querySelector('title').textContent = title + ' · ' + phrase;
+        weight.querySelector('text').textContent = tag;
       }
       item.length = phrase.length;
       maxLength = Math.max(maxLength, item.length);
-    }
+    });
   }
 
   function show(index, speaker, autoplay, time, length) {
@@ -131,17 +134,19 @@ export function createBalance(stage, lines, first, end) {
     animated = autoplay;
     const now = items[step];
     const current = speaker === 'moderator' ? null : now;
+    const preview = !current && lines[step].kind === 'opening';
     peak = current ? (current.side ? 1 : -1) * (4 + 3 * current.length / maxLength) : 0;
     // Stepping to any turn reconstructs the exact history, including when
-    // rewinding, replaying, changing language or skipping a run of turns.
+    // rewinding, replaying, changing language or jumping to another round.
     const depth = [0, 0];
-    for (let i = end - 1; i >= 1; i--) {
+    for (let i = items.length - 1; i >= 0; i--) {
+      if (!items[i]) continue;
       const { sign, side, weight } = items[i];
       const seen = i <= step;
       const level = seen ? depth[side]++ : -1;
-      const raised = (i === step && current) || (step < first && !current);
+      const raised = (i === step && current) || preview;
       sign.dataset.state = !seen ? 'future' : level > 0 ? 'stored' : raised ? 'raised' : 'lowered';
-      sign.style.setProperty('--depth', Math.max(0, level));
+      sign.style.setProperty('--depth', Math.min(3, Math.max(0, level)));
       if (weight) {
         weight.style.display = seen ? '' : 'none';
         weight.classList.toggle('db-latest', i === step);
@@ -165,7 +170,7 @@ export function createBalance(stage, lines, first, end) {
     }
     // A damped response to contact, then a slow breathing motion as the
     // beam comes back to level. The next turn always starts from neutral.
-    const contact = step < first ? 0 : FALL_START + FALL_MS - 70;
+    const contact = items[step]?.weight ? FALL_START + FALL_MS - 70 : 0;
     const u = clamp((time - contact) / 600);
     const spring = seated || u === 1 ? 1 :
       1 - Math.exp(-5.5 * u) * (Math.cos(4 * u) + 1.375 * Math.sin(4 * u));

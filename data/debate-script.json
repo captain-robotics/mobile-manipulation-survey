@@ -1,135 +1,144 @@
 {
- "_source": "Latest Overleaf pull (2026-12-20), Sections/Sec3-3.tex, paragraphs 'The case for the generalist' and 'The case for the robotics specialist', plus the Fig. 5 bubbles (Figs/fig_33_coordination.png). Every 'en' string is VERBATIM from the paper (citations removed). 'lead' is a verbatim substring of 'en' that may be shown bold/large. ZH strings must be faithful translations; mark them as translations, do not add claims.",
+ "_source": "Classmate's condensed draft (A1–A3, B1–B3, final; 2026-12-21), reviewed and tightened by Claude against the latest Overleaf Sections/Sec3-3.tex ('The case for the generalist' / 'The case for the robotics specialist'). Wording stays within the paper's claims (e.g. 'under a second', not 'real time'; 'more natural inductive bias', not 'far more natural'). ZH by Claude.",
  "question": {
   "speaker": "moderator",
-  "en": "Can a generalist rely on tools and code, or must a foundation model learn robot actions as a native modality?",
-  "cite": [],
-  "zh": "通才能否依靠工具和代码完成协调，还是基础模型必须把机器人动作作为一种原生模态来学习？"
+  "en": "When an upstream model must choose both base and hand motion, how does it acquire that expertise: can a generalist rely on tools and code, or must a foundation model learn robot actions as a native modality?",
+  "zh": "当上游模型必须同时决定底盘和手的运动时，它如何获得这种能力：通才能否依靠工具和代码，还是基础模型必须把机器人动作作为一种原生模态来学习？",
+  "cite": []
  },
  "openings": [
   {
    "speaker": "generalist",
    "lead": "Generalists with tools suffice!",
    "en": "Generalists with tools suffice! They can coordinate motion through tools and code.",
-   "from": "Fig. 5 bubble",
    "leadZh": "通才 + 工具就够了！",
-   "zh": "通才 + 工具就够了！它可以通过工具和代码来协调运动。"
+   "zh": "通才 + 工具就够了！它可以通过工具和代码来协调运动。",
+   "from": "Fig. 5 bubble"
   },
   {
    "speaker": "specialist",
    "lead": "Native actions are essential!",
    "en": "Native actions are essential! Dexterous coordination demands a model that learns to act.",
-   "from": "Fig. 5 bubble",
    "leadZh": "原生动作必不可少！",
-   "zh": "原生动作必不可少！灵巧的协调需要一个学会行动的模型。"
+   "zh": "原生动作必不可少！灵巧的协调需要一个学会行动的模型。",
+   "from": "Fig. 5 bubble"
   }
  ],
- "turns": [
+ "rounds": [
   {
-   "speaker": "generalist",
-   "lead": "delegating low-level execution to external tools and planners",
-   "en": "A generalist can decide how the robot should move while delegating low-level execution to external tools and planners.",
-   "cite": [
-    "cheng2026context"
-   ],
-   "leadZh": "把底层执行交给外部工具和规划器",
-   "zh": "通才可以决定机器人应当如何运动，同时把底层执行交给外部工具和规划器。"
+   "id": "generalization",
+   "title": {
+    "en": "Generalization & scene understanding",
+    "zh": "泛化与场景理解"
+   },
+   "kicker": {
+    "en": "Whose knowledge carries over to new tasks and scenes?",
+    "zh": "谁的知识能迁移到新任务、新场景？"
+   },
+   "turns": [
+    {
+     "speaker": "generalist",
+     "en": "Frontier multimodal LLMs already bring broad world knowledge, spatial reasoning, and in-context adaptability to robot control—without task-specific retraining.",
+     "zh": "前沿多模态大模型已经把广泛的世界知识、空间推理与上下文适应能力带进了机器人控制，而且无需针对任务重新训练。",
+     "lead": "broad world knowledge, spatial reasoning, and in-context adaptability",
+     "leadZh": "广泛的世界知识、空间推理与上下文适应能力",
+     "cite": [
+      "cheng2026context",
+      "zhang2026astra",
+      "song2026mobilerua"
+     ],
+     "src": "Sec3-3"
+    },
+    {
+     "speaker": "specialist",
+     "en": "Making actions a native modality of a vision–language model keeps open-world semantics and reasoning while enabling high-frequency, coupled physical control.",
+     "zh": "把动作作为视觉–语言模型的原生模态，既保留开放世界语义与推理能力，又能实现高频、耦合的物理控制。",
+     "lead": "keeps open-world semantics and reasoning",
+     "leadZh": "保留开放世界语义与推理能力",
+     "cite": [
+      "xue2026ora",
+      "pi2026pi1"
+     ],
+     "src": "Sec3-3"
+    }
+   ]
   },
   {
-   "speaker": "generalist",
-   "lead": "a motion planner turns into joint trajectories",
-   "en": "In RoboDojo, a frozen GPT-6-Astra selects end-effector poses that a motion planner turns into joint trajectories; MobileRUA extends this interface to base velocity and torso–arm commands alongside navigation primitives.",
-   "cite": [
-    "zhang2026astra",
-    "song2026mobilerua"
-   ],
-   "leadZh": "由运动规划器转化为关节轨迹",
-   "zh": "在 RoboDojo 中，冻结的 GPT-6-Astra 选择末端执行器位姿，再由运动规划器转化为关节轨迹；MobileRUA 将这一接口扩展到底盘速度和躯干–手臂指令，并配合导航原语使用。"
+   "id": "realtime",
+   "title": {
+    "en": "Real-time reaction",
+    "zh": "实时性"
+   },
+   "kicker": {
+    "en": "Can a language model react fast enough?",
+    "zh": "语言模型反应够快吗？"
+   },
+   "turns": [
+    {
+     "speaker": "generalist",
+     "en": "The latency gap is closing fast: streaming interfaces such as Skydive react in under a second through continuous video-in, action-out serving, and post-trained agents such as Fast-RUA bring command generation below one second.",
+     "zh": "延迟差距正在快速缩小：Skydive 等流式接口的反应时间已在一秒以内，靠的是“视频持续输入、动作持续输出”的服务方式；Fast-RUA 等经过后训练的智能体，也把指令生成压到了一秒以内。",
+     "lead": "streaming interfaces such as Skydive react in under a second",
+     "leadZh": "Skydive 等流式接口的反应时间已在一秒以内",
+     "cite": [
+      "openai2026skydive",
+      "guo2026fastrua"
+     ],
+     "src": "Sec3-3"
+    },
+    {
+     "speaker": "specialist",
+     "en": "Speed is not the whole story: coupled base–arm adjustments—wrist angle, pulling force, and base speed as contact changes—rely on fast sensorimotor reflexes rather than lengthy reasoning, so learning actions directly is the more natural inductive bias.",
+     "zh": "速度并不是全部：随接触变化而同时调整手腕角度、拉力与底盘速度这类底盘–手臂耦合动作，依靠的是快速的感觉运动反射，而不是冗长的推理；因此，直接学习动作是更自然的归纳偏置。",
+     "lead": "rely on fast sensorimotor reflexes rather than lengthy reasoning",
+     "leadZh": "依靠的是快速的感觉运动反射，而不是冗长的推理",
+     "cite": [],
+     "src": "Sec3-3"
+    }
+   ]
   },
   {
-   "speaker": "specialist",
-   "lead": "adjusting wrist angle, pulling force, and base speed together",
-   "en": "A rule can halt pulling when hand progress stalls, yet freeing a sticking drawer may require adjusting wrist angle, pulling force, and base speed together as contact changes.",
-   "cite": [],
-   "leadZh": "同时调整手腕角度、拉力和底盘速度",
-   "zh": "当手部进展停滞时，一条规则可以让拉动停下来；但要拉开一个卡住的抽屉，可能需要随着接触变化同时调整手腕角度、拉力和底盘速度。"
-  },
-  {
-   "speaker": "generalist",
-   "lead": "an agent can synthesize closed-loop feedback on the fly",
-   "en": "Beyond invoking fixed primitives, an agent can synthesize closed-loop feedback on the fly: in OpenRUA, a generated program monitors finger separation and end-effector progress along the pull direction after each short pull, stopping immediately upon slip or stall without waiting for another model call.",
-   "cite": [
-    "chu2026openrua"
-   ],
-   "leadZh": "即时合成闭环反馈",
-   "zh": "智能体不只调用固定原语，还可以即时合成闭环反馈：在 OpenRUA 中，生成的程序在每次短拉之后监测手指开合与末端执行器沿拉动方向的进展，一旦打滑或停滞便立即停止，无需等待下一次模型调用。"
-  },
-  {
-   "speaker": "specialist",
-   "lead": "learning such skills from demonstrations can be more efficient",
-   "en": "The Ora authors argue that learning such skills from demonstrations can be more efficient than writing and testing programs from scratch.",
-   "cite": [
-    "xue2026ora"
-   ],
-   "leadZh": "从示范中学习这类技能",
-   "zh": "Ora 的作者认为，从示范中学习这类技能，可能比从零开始编写并测试程序更高效。"
-  },
-  {
-   "speaker": "specialist",
-   "lead": "Native actions also encode high-frequency multi-joint coordination compactly",
-   "en": "Native actions also encode high-frequency multi-joint coordination compactly: Ora reasons in language or emits five tokens decoding into a short bimanual action chunk executed at 30 Hz.",
-   "cite": [
-    "xue2026ora"
-   ],
-   "leadZh": "原生动作还能紧凑地编码高频多关节协调",
-   "zh": "原生动作还能紧凑地编码高频多关节协调：Ora 用语言推理，或输出五个 token，解码为一段以 30 Hz 执行的短双臂动作块。"
-  },
-  {
-   "speaker": "generalist",
-   "lead": "the toolset itself can incorporate learned motor skills",
-   "en": "Crucially, the toolset itself can incorporate learned motor skills alongside hand-crafted primitives.",
-   "cite": [],
-   "leadZh": "工具集本身可以在手工设计的原语之外纳入学习得到的运动技能",
-   "zh": "关键在于，工具集本身可以在手工设计的原语之外纳入学习得到的运动技能。"
-  },
-  {
-   "speaker": "generalist",
-   "lead": "explicit agent control and learned policies play complementary roles",
-   "en": "In PLAMI's RoboCasa365 ablations, letting a tool-using agent invoke a learned policy improves overall success—particularly on familiar atomic and composite skills—yet removing the agent's direct motion control degrades performance even when the policy is retained, indicating that explicit agent control and learned policies play complementary roles.",
-   "cite": [
-    "pieri2026plami"
-   ],
-   "leadZh": "显式的智能体控制与学习策略作用互补",
-   "zh": "在 PLAMI 的 RoboCasa365 消融实验中，让使用工具的智能体调用学习策略可提高总体成功率——在熟悉的原子技能和组合技能上尤为明显；但即便保留该策略，去掉智能体的直接运动控制仍会降低性能，表明显式的智能体控制与学习策略作用互补。"
-  },
-  {
-   "speaker": "generalist",
-   "lead": "outperforms either component alone",
-   "en": "EBench Instruction exhibits the same complementarity (Section 6.3), where allowing GPT-6-Astra to invoke π0.5 outperforms either component alone.",
-   "cite": [],
-   "leadZh": "优于任一组件单独使用",
-   "zh": "EBench Instruction 也呈现同样的互补性（第 6.3 节）：允许 GPT-6-Astra 调用 π0.5，效果优于任一组件单独使用。"
-  },
-  {
-   "speaker": "specialist",
-   "lead": "the gap between general vision–language ability and physical execution",
-   "en": "Evidence from π1 further highlights the gap between general vision–language ability and physical execution: frontier generalists that outscore π1 across dozens of vision–language benchmarks trail sharply in robot task throughput when acting through tool interfaces, and on a long-horizon task subset under matched downstream action training, replacing π1's action-native pretraining with a similarly sized vision–language backbone substantially lowers performance.",
-   "cite": [
-    "pi2026pi1"
-   ],
-   "leadZh": "通用视觉–语言能力与物理执行之间的差距",
-   "zh": "来自 π1 的证据进一步凸显了通用视觉–语言能力与物理执行之间的差距：在数十项视觉–语言基准上得分超过 π1 的前沿通才模型，通过工具接口执行时，机器人任务吞吐量明显落后；在下游动作训练条件相同的长时程任务子集上，把 π1 的动作原生预训练换成规模相近的视觉–语言骨干，性能会显著下降。"
+   "id": "scaling",
+   "title": {
+    "en": "Data & scaling",
+    "zh": "数据与规模化"
+   },
+   "kicker": {
+    "en": "Which path scales?",
+    "zh": "哪条路能规模化？"
+   },
+   "turns": [
+    {
+     "speaker": "generalist",
+     "en": "Robot data has not yet shown predictable scaling laws, whereas general-purpose models already scale reliably—so channeling general intelligence through better tool and control interfaces is the more fundamental path.",
+     "zh": "机器人数据尚未显现可预测的缩放规律，而通用模型已经能可靠地缩放——因此，借助更好的工具与控制接口来释放通用智能，是更根本的路径。",
+     "lead": "general-purpose models already scale reliably",
+     "leadZh": "通用模型已经能可靠地缩放",
+     "cite": [],
+     "src": "Sec3-3"
+    },
+    {
+     "speaker": "specialist",
+     "en": "The data bottleneck is easing too: real-to-sim-to-real frameworks such as Narcissus reconstruct physically faithful digital twins from ordinary videos, making simulated experience a practical engine for scaling action-native models.",
+     "zh": "数据瓶颈也在缓解：Narcissus 等“实景–仿真–实景”框架能从普通视频中重建物理上可信的数字孪生，让仿真经验成为扩展动作原生模型的实用引擎。",
+     "lead": "The data bottleneck is easing too",
+     "leadZh": "数据瓶颈也在缓解",
+     "cite": [
+      "sec4cao2026narcissus"
+     ],
+     "src": "Sec3-3"
+    }
+   ]
   }
  ],
  "closing": {
   "speaker": "moderator",
-  "lead": "remains open",
-  "en": "These end-to-end comparisons reflect action representation alongside control interfaces, inference latency, and training data, leaving open how much gain stems from native actions or base–arm coordination. As generalist models advance, whether real-time, dexterous mobile manipulation ultimately requires an action-native foundation model remains open.",
-  "cite": [],
-  "leadZh": "仍是开放问题",
-  "zh": "这些端到端比较同时反映了动作表示、控制接口、推理延迟和训练数据的差异，因此原生动作或底盘–手臂协调各自贡献了多少收益仍不清楚。随着通才模型不断进步，实时、灵巧的移动操作最终是否需要动作原生的基础模型，仍是开放问题。"
+  "lead": "remains an open question",
+  "en": "As both paradigms advance—low-latency generalist serving and scalable embodied simulation—whether real-time, dexterous mobile manipulation will converge on tool-using generalists or action-native specialists remains an open question.",
+  "leadZh": "仍是一个开放问题",
+  "zh": "两条路线都在快速推进——一边是低延迟的通才服务，一边是可扩展的具身仿真；实时、灵巧的移动操作最终会走向使用工具的通才，还是动作原生的专才，仍是一个开放问题。",
+  "cite": []
  },
  "caption": "Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can predict motion directly.",
- "captionZh": "使用工具的通才 VS 动作原生的专才。通才通过工具或程序协调运动（左）；机器人专才在学习语言的同时学会原生地预测动作（右）。两种设计都允许跨层能力：专才可以跨任务推理，通才也可以直接预测运动。",
- "_zhNote": "ZH strings are translations by Claude of the verbatim EN lines; leadZh is the matching phrase inside zh."
+ "captionZh": "使用工具的通才 VS 动作原生的专才。通才通过工具或程序协调运动（左）；机器人专才在学习语言的同时学会原生地预测动作（右）。两种设计都允许跨层能力：专才可以跨任务推理，通才也可以直接预测运动。"
 }

@@ -190,7 +190,7 @@ function furniture(scene, css, texture) {
   const light = material('scene-oak-light'), enamel = material('robot-liner');
   const trim = material('robot-sage-soft'), metal = material('robot-joint',.38,.32);
   const dark = material('robot-rubber'), ivory = material('scene-floor');
-  const stone = material('scene-floor-side'), terra = material('accent',.3);
+  const stone = material('scene-floor-side'), terra = material('trace-hand',.3);
   const plate = material('robot-shell',.28);
   function mesh(parent,geometry,mat,x,y,z,cast=true) {
     const m = new THREE.Mesh(geometry,mat);
@@ -674,10 +674,18 @@ export function mount(container, {lang = 'en'} = {}) {
     resume();
   }, { threshold: 0.1 });
   function preference() { select(selected); }
+  // Materials and lights read the site tokens once; rebuild on a theme flip.
+  function retheme() {
+    if (fallback || !scene) return;
+    scene.dispose();
+    scene = null;
+    resume();
+  }
   resizer.observe(view);
   observer.observe(view);
   document.addEventListener('visibilitychange',resume);
   reduced.addEventListener('change',preference);
+  window.addEventListener('mm:themechange',retheme);
   setLang(lang);
   return {
     setLang,
@@ -689,6 +697,7 @@ export function mount(container, {lang = 'en'} = {}) {
       resizer.disconnect();
       document.removeEventListener('visibilitychange',resume);
       reduced.removeEventListener('change',preference);
+      window.removeEventListener('mm:themechange',retheme);
       scene?.dispose();
       root.remove();
     },

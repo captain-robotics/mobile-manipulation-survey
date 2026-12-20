@@ -1,13 +1,12 @@
-/* ==========================================================================
-   Interactive 3D Mobile Manipulator Hero — "Drop it, the robot picks it up"
-   Site-integrated renderer driven strictly by ./coord.js (WORLD, KIN, STATE).
-   Deferred after first paint, with live EN/ZH i18n and the Ora light palette.
-   ========================================================================== */
+// Three independent simulations share one WebGL drawing buffer and environment.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { WORLD as RAW_WORLD, KIN as RAW_KIN, createCoordinator } from './coord.js';
 import { buildMorphi } from './robot.js';
 import { addHeroHint } from './hero-hint.js';
+import { addGame } from './games.js';
+import { FRIDGE } from './game-motion.js';
+import { gameCopy, gamePhase, localizeGames } from './games-i18n.js';
 import { buildRoom } from './room.js';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -18,27 +17,6 @@ const OBJECT_KINDS = ['cube', 'cup', 'ball', 'can'];
 const BASE_TRACE_SECS = 5.8;
 const HAND_TRACE_SECS = 3.8;
 
-const FALLBACK_PHASE_LABELS = {
-  'Choosing where to stand': 'Choosing where to stand',
-  'Driving over': 'Driving over',
-  'Bending while driving': 'Bending while driving',
-  'Reaching down': 'Reaching down',
-  'Grasping': 'Grasping',
-  'Lifting': 'Lifting',
-  'Stowing': 'Stowing',
-  'Waiting for a drop': 'Waiting for a drop',
-};
-
-const FALLBACK_REASONS = {
-  outside: 'Outside floor area',
-  furniture: 'Blocked by furniture',
-  robot: 'Too close to the robot',
-  crowded: 'Too close to another object',
-  'no-stance': 'No room to stand',
-  unreachable: 'Cannot reach that spot',
-  'queue-full': 'Queue full (max 3)',
-};
-
 function getI18nDict() {
   if (typeof window.MM_I18N_GET === 'function') {
     const res = window.MM_I18N_GET();
@@ -47,21 +25,13 @@ function getI18nDict() {
   return null;
 }
 
-function localizePhaseLabel(rawLabel) {
-  const dict = getI18nDict();
-  const key = rawLabel || 'Waiting for a drop';
-  return (dict?.heroPhaseLabels && dict.heroPhaseLabels[key]) || FALLBACK_PHASE_LABELS[key] || key;
+function localizePhaseLabel(label) {
+  return getI18nDict()?.heroPhaseLabels?.[label] || label;
 }
 
 function localizeReason(reason) {
   const dict = getI18nDict();
-  return (dict?.heroReasons && dict.heroReasons[reason]) || FALLBACK_REASONS[reason] || (dict?.heroReasonDefault || 'Cannot drop here');
-}
-
-function formatCounts(queued, maxQ, stowed) {
-  const dict = getI18nDict();
-  if (dict && typeof dict.heroCounts === 'function') return dict.heroCounts(queued, maxQ, stowed);
-  return `Queue ${queued}/${maxQ} · Stowed ${stowed}`;
+  return dict?.heroReasons?.[reason] || dict?.heroReasonDefault || reason;
 }
 
 /* ---------- Normalizers Matching coord.js WORLD & KIN ---------- */
@@ -456,69 +426,53 @@ function buildFadingHandTube(points, nowT, baseColor, radius = 0.0068, maxAlpha 
   return geo;
 }
 
-/* ---------- Main Site Hero Initializer ---------- */
-function initPickScene() {
-  const stageCard = document.getElementById('pickStageCard');
-  const viewport = document.getElementById('pickViewport');
-  const canvas = document.getElementById('pickCanvas');
-  const poster = document.getElementById('pickPoster');
-  const queueLayer = document.getElementById('queueLayer');
-  const statusDot = document.getElementById('statusDot');
-  const statusLabel = document.getElementById('statusLabel');
-  const stageHint = document.getElementById('stageHint');
-  const cursorReason = document.getElementById('cursorReason');
-  const railCounts = document.getElementById('railCounts');
-  const btnReset = document.getElementById('btnReset');
-  const btnDropRandom = document.getElementById('btnDropRandom');
-
-  const pacFills = {
-    p: document.getElementById('pacFillP'),
-    a: document.getElementById('pacFillA'),
-    c: document.getElementById('pacFillC'),
-  };
-  const pacLbls = {
-    p: document.getElementById('pacLblP'),
-    a: document.getElementById('pacLblA'),
-    c: document.getElementById('pacLblC'),
-  };
-
-  if (!stageCard || !viewport || !canvas) return;
-
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const qp = new URLSearchParams(window.location.search);
-  const disableAttract = qp.get('attract') === '0';
-
-  function activateStaticFallback() {
-    stageCard.classList.add('is-static-fallback');
-    if (poster) poster.classList.remove('hidden');
-    canvas.classList.remove('ready');
-  }
-
-  if (motion.matches && disableAttract && qp.get('force3d') !== '1') {
-    activateStaticFallback();
-    return;
-  }
-
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  } catch {
-    activateStaticFallback();
-    return;
-  }
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+// Copy each finished frame immediately. A paused card keeps its own pixels,
+// with no full-page canvas, extra GL contexts or alpha over the HTML controls.
+function sharedRenderer() {
+  const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-
-  const scene = new THREE.Scene();
-
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.39;
+  const room = new RoomEnvironment();
+  const environment = pmrem.fromScene(room,.04).texture;
+  room.dispose();
+  pmrem.dispose();
+  const buffer = renderer.domElement;
+  function draw(scene,camera,ctx) {
+    const {width,height} = ctx.canvas;
+    // A tablet can show the wide third card below two narrower ones.
+    // Grow once, then change only the viewport between unequal cards.
+    if (buffer.width < width || buffer.height < height) {
+      renderer.setSize(Math.max(buffer.width,width),Math.max(buffer.height,height),false);
+    }
+    renderer.setViewport(0,0,width,height);
+    renderer.render(scene,camera);
+    ctx.drawImage(buffer,0,buffer.height-height,width,height,0,0,width,height);
+  }
+  return { environment, draw };
+}
 
+function initCard(stageCard, renderer) {
+  const mode = stageCard.dataset.game;
+  const pick = mode === 'pick';
+  const viewport = stageCard.querySelector('.game-viewport');
+  const canvas = viewport.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const poster = viewport.querySelector('.pick-poster');
+  const queueLayer = viewport.querySelector('.queue-layer');
+  const statusDot = viewport.querySelector('.pick-status-dot');
+  const status = viewport.querySelector('.game-status');
+  const statusLabel = status.querySelector('span');
+  const stageHint = viewport.querySelector('.game-cue');
+  const cursorReason = viewport.querySelector('.cursor-reason');
+  const railCounts = stageCard.querySelector('.game-metric');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const disableAttract = new URLSearchParams(location.search).get('attract') === '0';
+  const scene = new THREE.Scene();
+  scene.environment = renderer.environment;
+  scene.environmentIntensity = .39;
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 40);
 
   // Window dimensions in metres, including the shadow cast by the transom.
@@ -529,7 +483,7 @@ function initPickScene() {
   const keyLight = new THREE.DirectionalLight(cssVar('--scene-light-key'), 1.58);
   keyLight.position.set(-daylight.dx, 1, -daylight.dz).multiplyScalar(3.5);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.mapSize.set(1024, 1024);
   keyLight.shadow.camera.near = 1.0;
   keyLight.shadow.camera.far = 16;
   keyLight.shadow.camera.left = -3.8;
@@ -590,7 +544,7 @@ function initPickScene() {
   hoverGhostGroup.visible = false;
   overlays.add(hoverGhostGroup);
   const ghostMeshes = {};
-  for (const kind of OBJECT_KINDS) {
+  if (pick) for (const kind of OBJECT_KINDS) {
     const g = createObjectMesh(kind, materials, shadowTex, true);
     g.group.visible = false;
     hoverGhostGroup.add(g.group);
@@ -648,9 +602,14 @@ function initPickScene() {
   targetRing.position.y = 0.005;
   targetRing.visible = false;
   overlays.add(targetRing);
+  const successRing = new THREE.Mesh(new THREE.RingGeometry(.13,.146,48),
+    new THREE.MeshBasicMaterial({color:cssVar('--controlling'),transparent:true,depthWrite:false}));
+  successRing.visible = false;
+  overlays.add(successRing);
+  let successT = -Infinity, successPoint = null, lastPhase = null;
 
   // Age-fading traces
-  const baseTraceColor = new THREE.Color(cssVar('--controlling'));
+  const baseTraceColor = new THREE.Color(cssVar('--trace-base') || cssVar('--controlling'));
   const baseTraceMat = new THREE.MeshBasicMaterial({
     vertexColors: true, transparent: true, side: THREE.DoubleSide, depthWrite: false,
   });
@@ -658,7 +617,7 @@ function initPickScene() {
   baseTraceMesh.position.y = 0.007;
   overlays.add(baseTraceMesh);
 
-  const handTraceColor = new THREE.Color(cssVar('--accent'));
+  const handTraceColor = new THREE.Color(cssVar('--trace-hand') || cssVar('--accent'));
   const handTraceMat = new THREE.MeshBasicMaterial({
     vertexColors: true, transparent: true, depthWrite: false,
   });
@@ -686,7 +645,7 @@ function initPickScene() {
     rp.age = 0;
   }
 
-  const co = createCoordinator({ seed: 42 });
+  const co = pick ? createCoordinator({seed:42}) : null;
 
   const ui = {
     nextKindIdx: 0,
@@ -714,7 +673,7 @@ function initPickScene() {
 
   let lastTs = performance.now();
   let rafId = null;
-  let hasRevealed = false;
+  let frames = 0, dirty = true;
   let lastState = null;
 
   /* ---------- Floor-vs-Architecture Raycasting (Walls & Furniture Block Clicks) ---------- */
@@ -752,14 +711,14 @@ function initPickScene() {
   function clearHoverVisuals() {
     ui.hover.active = false;
     ui.hover.result = null;
-    if (co.lookAt) co.lookAt(null);
-    viewport.classList.remove('floor-valid');
+    co?.lookAt(null);
+    viewport.classList.remove('floor-valid','floor-blocked');
     validRing.visible = false;
     hoverGhostGroup.visible = false;
     hoverStance.group.visible = false;
     hoverPathLine.visible = false;
     invalidRingGroup.visible = false;
-    cursorReason.classList.remove('visible');
+    cursorReason?.classList.remove('visible');
   }
 
   function positionCursorReason(clientX, clientY, text) {
@@ -787,12 +746,13 @@ function initPickScene() {
     ui.hover.clientX = clientX;
     ui.hover.clientY = clientY;
     ui.hover.result = res;
+    viewport.classList.toggle('floor-blocked',!res.ok);
 
     if (res.ok) {
       if (co.lookAt) co.lookAt({ x: worldX, y: 0.06, z: worldZ });
       viewport.classList.add('floor-valid');
       invalidRingGroup.visible = false;
-      cursorReason.classList.remove('visible');
+      cursorReason?.classList.remove('visible');
 
       validRing.position.set(worldX, 0.005, worldZ);
       validRing.visible = true;
@@ -834,20 +794,14 @@ function initPickScene() {
   }
 
   function triggerDropAt(worldX, worldZ, isUser = true, clientX = null, clientY = null) {
-    if (isUser) hint?.dismiss();
     const kind = currentNextKind();
     const res = co.drop({ x: worldX, z: worldZ, kind });
     if (res.ok) {
       ui.nextKindIdx = (ui.nextKindIdx + 1) % OBJECT_KINDS.length;
-      if (isUser && !ui.hasUserInteracted) {
-        ui.hasUserInteracted = true;
-        if (stageHint) stageHint.classList.add('hidden');
+      if (isUser) {
+        spawnInkRipple(worldX, worldZ);
+        render();
       }
-      if (motion.matches) {
-        settlePick();
-        return true;
-      }
-      if (isUser) spawnInkRipple(worldX, worldZ);
       if (ui.hover.active) {
         applyHoverAt(ui.hover.worldX, ui.hover.worldZ, ui.hover.clientX, ui.hover.clientY);
       }
@@ -861,43 +815,45 @@ function initPickScene() {
     return false;
   }
 
-  const hint = disableAttract ? null : addHeroHint({
-    card: stageCard, viewport, capacity: KIN.tray.length, camera, preview: co.preview,
-    drop: (x, z) => triggerDropAt(x, z, false), motion,
+  const hint = pick ? addHeroHint({viewport,capacity:KIN.tray.length,camera,preview:co.preview}) : null;
+  const games = pick ? null : addGame({
+    card:stageCard,viewport,scene,studio,css:cssVar,camera,render,takeOver,
   });
-
   let downInfo = null;
 
-  viewport.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch' || motion.matches || e.target.closest('button')) return;
-    const hit = raycastFloorStrict(e.clientX, e.clientY);
-    if (!hit) {
-      clearHoverVisuals();
-      return;
-    }
-    applyHoverAt(hit.x, hit.z, e.clientX, e.clientY);
-  });
+  if (pick) {
+    viewport.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      dirty = true;
+      const hit = raycastFloorStrict(e.clientX, e.clientY);
+      if (!hit) {
+        clearHoverVisuals();
+        return;
+      }
+      applyHoverAt(hit.x, hit.z, e.clientX, e.clientY);
+    });
 
-  viewport.addEventListener('pointerleave', () => clearHoverVisuals());
+    viewport.addEventListener('pointerleave', () => { clearHoverVisuals(); dirty = true; });
 
-  viewport.addEventListener('pointerdown', e => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    if (e.target.closest('button')) return;
-    downInfo = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
-  });
+    viewport.addEventListener('pointerdown', e => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (!e.isPrimary) return;
+      downInfo = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
+    });
 
-  viewport.addEventListener('pointerup', e => {
-    if (!downInfo || e.pointerId !== downInfo.id) return;
-    const isTap = Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y) <= 8 && (performance.now() - downInfo.t) <= 300;
-    downInfo = null;
-    if (!isTap) return;
+    viewport.addEventListener('pointerup', e => {
+      if (!downInfo || e.pointerId !== downInfo.id) return;
+      const isTap = Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y) <= 8 && (performance.now() - downInfo.t) <= 300;
+      downInfo = null;
+      if (!isTap) return;
 
-    const hit = raycastFloorStrict(e.clientX, e.clientY);
-    if (!hit) return;
-    triggerDropAt(hit.x, hit.z, true, e.clientX, e.clientY);
-  });
+      const hit = raycastFloorStrict(e.clientX, e.clientY);
+      if (!hit) return;
+      triggerDropAt(hit.x, hit.z, true, e.clientX, e.clientY);
+    });
 
-  viewport.addEventListener('pointercancel', () => { downInfo = null; });
+    viewport.addEventListener('pointercancel', () => { downInfo = null; });
+  }
 
   const RANDOM_SPOTS = [
     [0.55, 0.45], [0.95, 0.78], [-0.15, -0.52], [1.38, 0.42],
@@ -916,21 +872,117 @@ function initPickScene() {
     return false;
   }
 
-  if (btnDropRandom) btnDropRandom.addEventListener('click', () => dropAtRandomValidSpot(true));
-  if (btnReset) {
-    btnReset.addEventListener('click', () => {
-      co.reset();
-      clearHoverVisuals();
-      hint?.reset();
-      if (motion.matches) settlePick();
+  let demoTime = -({pick:.5,fridge:1.8,wipe:3.2})[mode];
+  let demonstrating = false;
+  let rest = 0;
+
+  function reset() {
+    downInfo = null;
+    co?.reset();
+    games?.reset();
+    clearHoverVisuals();
+    ui.planTargetId = null;
+    ui.nextKindIdx = 0;
+    ui.flashInvalidUntil = 0;
+    for (const rp of ripples) { rp.age = 99; rp.line.visible = false; }
+    successT = -Infinity;
+    lastPhase = null;
+    camRig.action = camRig.speed = 0;
+    dirty = true;
+  }
+
+  function takeOver() {
+    if (ui.hasUserInteracted) return;
+    ui.hasUserInteracted = true;
+    // Keep the door exactly under the pointer. Clear demo jobs on the other
+    // cards so a first click always starts the visitor's own pick or wipe.
+    if (demonstrating && mode !== 'fridge') reset();
+    demonstrating = false;
+    status.setAttribute('aria-live','polite');
+    render();
+  }
+  stageCard.addEventListener('pointerdown', takeOver, {capture:true});
+  stageCard.addEventListener('keydown', takeOver, {capture:true});
+  stageCard.addEventListener('focusin',takeOver);
+  stageCard.querySelector('.game-reset-btn').addEventListener('click',() => {
+    takeOver();
+    reset();
+    render();
+  });
+  if (pick) stageCard.querySelector('.game-cta-btn').addEventListener('click',() => {
+    takeOver();
+    dropAtRandomValidSpot(true);
+  });
+
+  function runDemo(dt) {
+    if (ui.hasUserInteracted || disableAttract || motion.matches || !ui.inFocus) return dt;
+    demoTime += dt;
+    if (demoTime < 0) return dt;
+    if (!demonstrating) {
+      demonstrating = true;
+      status.setAttribute('aria-live','off');
+      if (pick) triggerDropAt(1.08,-.32,false);
+      else if (mode === 'wipe') games.sweep();
+    } else {
+      if (mode === 'fridge') {
+        const u = clamp(Math.min(demoTime/3,(6.5-demoTime)/2.5),0,1);
+        games.setAngle(FRIDGE.max * u*u*(3-2*u));
+      }
+      const ended = pick ? lastState?.phase === 'idle' :
+        mode === 'fridge' ? demoTime >= 6.5 : lastState?.phase === 'complete';
+      if (ended) rest += dt;
+      if (rest >= (mode === 'fridge' ? .01 : 1.2)) {
+        reset();
+        demonstrating = false;
+        demoTime = -3.5;
+        rest = 0;
+      }
+    }
+    return mode === 'fridge' ? dt : dt*1.8;
+  }
+
+  function render() {
+    dirty = true;
+    if (motion.matches && ui.inView && !document.hidden) settle();
+  }
+
+  function refreshTheme() {
+    hemi.color.set(cssVar('--scene-light-sky'));
+    hemi.groundColor.set(cssVar('--scene-light-ground'));
+    keyLight.color.set(cssVar('--scene-light-key'));
+    fillLight.color.set(cssVar('--scene-light-fill'));
+    rimLight.color.set(cssVar('--scene-light-rim'));
+    studio.recolor();
+    games?.recolor();
+    morphi.recolor();
+
+    traceAngle = null;
+    baseTraceColor.set(cssVar('--trace-base') || cssVar('--controlling'));
+    handTraceColor.set(cssVar('--trace-hand') || cssVar('--accent'));
+    targetRingMat.color.set(cssVar('--accent'));
+    successRing.material.color.copy(baseTraceColor);
+    hoverPlanLineMat.color.set(cssVar('--planning'));
+    activePlanMat.color.copy(hoverPlanLineMat.color);
+    validRingMat.color.set(cssVar('--ink'));
+    render();
+  }
+  let themeFrame = 0;
+  function scheduleTheme() {
+    if (themeFrame) return;
+    themeFrame = requestAnimationFrame(() => {
+      themeFrame = 0;
+      refreshTheme();
     });
   }
+  window.addEventListener('mm:themechange',scheduleTheme);
+  new MutationObserver(scheduleTheme).observe(document.documentElement,{attributeFilter:['data-theme']});
 
   // Listen to live language changes dispatched by app.js
   window.addEventListener('mm:langchange', () => {
     if (lastState) {
-      syncHudAndPac(lastState);
-      syncObjectsAndQueue(lastState);
+      syncHud(lastState);
+      if (!lastState.mode) syncObjectsAndQueue(lastState);
+      else games.positionTarget(lastState,demonstrating);
     }
     if (ui.hover.active && ui.hover.result && !ui.hover.result.ok) {
       positionCursorReason(ui.hover.clientX, ui.hover.clientY, localizeReason(ui.hover.result.reason));
@@ -941,7 +993,7 @@ function initPickScene() {
   // size of the robot and keeps the entire floor open for taps, even on a
   // narrow screen. During a pick, ease up to see over the wrist and tray.
   function updateCameraFollow(state, dt, snap = false) {
-    const goal = state.target ? 1 : 0;
+    const goal = state.target && (!state.mode || state.phase !== 'plan') ? 1 : 0;
     const rig = camRig;
     if (snap) {
       rig.action = goal;
@@ -952,8 +1004,10 @@ function initPickScene() {
       rig.action = goal + (error + d * dt) * decay;
       rig.speed = (rig.speed - w * d * dt) * decay;
     }
-    const azimuth = THREE.MathUtils.degToRad(lerp(12, 23, rig.action));
-    const elevation = THREE.MathUtils.degToRad(lerp(rig.narrow ? 15 : 16.2, 24, rig.action));
+    const door = state.mode === 'fridge', wipe = state.mode === 'wipe';
+    const azimuth = THREE.MathUtils.degToRad(door ? 72 : wipe ? -52 : lerp(12,23,rig.action));
+    const elevation = THREE.MathUtils.degToRad(door ? 18 : wipe ? lerp(23,27,rig.action) :
+      lerp(rig.narrow ? 15 : 16.2,24,rig.action));
     const ca = Math.cos(azimuth), sa = Math.sin(azimuth);
     const ce = Math.cos(elevation), se = Math.sin(elevation);
     const fl = WORLD.floor;
@@ -965,15 +1019,18 @@ function initPickScene() {
     const headTop = 1.36 * ce - depth * se;
     const headSpace = rig.narrow ? 0.34 : 0.39;
     const footSpace = rig.narrow ? 0.38 : 0.41;
-    const height = Math.max(width / rig.aspect, (nearEdge + headTop) / (headSpace + footSpace));
+    const height = door ? Math.max(2.86,3.75/rig.aspect) : wipe ? Math.max(2.85,4.43/rig.aspect) :
+      Math.max(width / rig.aspect, (nearEdge + headTop) / (headSpace + footSpace));
     const shift = clamp(lerp(0.50, 0.34, rig.action) * ce, headTop - headSpace * height, footSpace * height - nearEdge);
-    const y = shift / ce;
+    const y = door ? .85 : wipe ? .54 : shift / ce;
+    const x = door ? .02 : wipe ? -.30 : fl.cx;
+    const z = door ? -.36 : fl.cz;
     camera.left = -height * rig.aspect / 2;
     camera.right = -camera.left;
     camera.top = height / 2;
     camera.bottom = -camera.top;
-    camera.position.set(fl.cx + 10 * ca * ce, y + 10 * se, fl.cz + 10 * sa * ce);
-    camera.lookAt(fl.cx, y, fl.cz);
+    camera.position.set(x + 10 * ca * ce, y + 10 * se, z + 10 * sa * ce);
+    camera.lookAt(x, y, z);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
   }
@@ -982,16 +1039,14 @@ function initPickScene() {
     const r = viewport.getBoundingClientRect();
     const w = Math.max(1, Math.round(r.width));
     const h = Math.max(1, Math.round(r.height));
-    renderer.setSize(w, h, false);
+    const scale = Math.min(devicePixelRatio || 1,1.75);
+    canvas.width = Math.round(w*scale);
+    canvas.height = Math.round(h*scale);
+    ctx.globalCompositeOperation = 'copy';
+    dirty = true;
     camRig.aspect = w / h;
     camRig.narrow = w < 460;
-    if (lastState) {
-      updateCameraFollow(lastState, 0);
-      hint?.markMoved();
-      hint?.frame(0, lastState, false);
-      // Resizing clears the WebGL drawing buffer, including a paused frame.
-      if (ui.inView && !document.hidden) renderer.render(scene, camera);
-    }
+    if (lastState && ui.inView && !document.hidden) renderOneFrame(0,performance.now());
   }
   new ResizeObserver(resize).observe(viewport);
   resize();
@@ -1034,6 +1089,8 @@ function initPickScene() {
     for (const [id, rec] of objectPool.entries()) {
       if (!activeIds.has(id)) {
         objectsGroup.remove(rec.entry.group);
+        rec.entry.group.traverse(node => node.geometry?.dispose());
+        rec.entry.shadow?.material.dispose();
         objectPool.delete(id);
       }
     }
@@ -1086,11 +1143,21 @@ function initPickScene() {
 
     hint?.count(stowedCount);
     if (railCounts) {
-      railCounts.textContent = formatCounts(queuedCount, WORLD.maxQueue, stowedCount);
+      const text = gameCopy().queue + ' ' + queuedCount + '/' + WORLD.maxQueue;
+      if (railCounts.textContent !== text) railCounts.textContent = text;
     }
   }
 
+  let traceAngle;
   function syncPlanAndTraces(state) {
+    if (mode === 'fridge') {
+      // Keep the diagnostic paths visible even when the arm passes in
+      // front of its own trail, and only rebuild them while the door moves.
+      if (traceAngle === state.angle) return;
+      traceAngle = state.angle;
+      baseTraceMat.depthTest = handTraceMat.depthTest = false;
+      baseTraceMesh.renderOrder = handTraceMesh.renderOrder = 8;
+    }
     const showPlan = Boolean(state.target && (state.phase === 'plan' || state.phase === 'approach' || state.phase === 'reach'));
 
     const tid = state.target ? state.target.id : null;
@@ -1136,33 +1203,42 @@ function initPickScene() {
 
     const nowT = state.t ?? 0;
     baseTraceMesh.geometry.dispose();
-    baseTraceMesh.geometry = buildFadingFloorRibbon(state.trace?.base, nowT, baseTraceColor, 0.026, 0.91);
+    baseTraceMesh.geometry = buildFadingFloorRibbon(state.trace?.base, nowT, baseTraceColor, mode === 'fridge' ? .044 : state.mode ? .038 : .026, .91);
 
     // Do not leave a bright detached arc after the hand moves to the tray.
     const tail = state.trace?.hand?.at(-1);
     const stowAge = state.phase === 'stow' && tail ? nowT - tail.t : 0;
     handTraceMat.opacity = 1 - THREE.MathUtils.smoothstep(stowAge, 0, 1.25);
     handTraceMesh.geometry.dispose();
-    handTraceMesh.geometry = buildFadingHandTube(state.trace?.hand, nowT, handTraceColor, 0.0066, 0.90);
+    handTraceMesh.geometry = buildFadingHandTube(state.trace?.hand, nowT, handTraceColor, mode === 'fridge' ? .014 : state.mode ? .0095 : .0066, .90);
   }
 
-  function syncHudAndPac(state) {
+  function syncHud(state) {
     const p = clamp(state.pac?.planning ?? 0, 0, 1);
     const a = clamp(state.pac?.acting ?? 0, 0, 1);
     const c = clamp(state.pac?.controlling ?? 0, 0, 1);
 
-    const applySeg = (fillEl, lblEl, val, litClass) => {
-      if (!fillEl) return;
-      fillEl.style.transform = `scaleX(${(0.06 + 0.94 * val).toFixed(3)})`;
-      fillEl.style.opacity = (0.28 + 0.72 * val).toFixed(3);
-      if (lblEl) lblEl.classList.toggle(litClass, val >= 0.28);
-    };
-
-    applySeg(pacFills.p, pacLbls.p, p, 'lit-p');
-    applySeg(pacFills.a, pacLbls.a, a, 'lit-a');
-    applySeg(pacFills.c, pacLbls.c, c, 'lit-c');
-
-    const phaseLabel = localizePhaseLabel(state.label);
+    const idle = state.phase === 'idle';
+    if (pick) stageHint.classList.toggle('hidden', !idle && !demonstrating);
+    if (stageCard.dataset.gamePhase !== state.phase) stageCard.dataset.gamePhase = state.phase;
+    const age = state.t - successT;
+    const success = age >= 0 && age < 2.2 && (state.phase === 'complete' || (pick && state.phase === 'idle'));
+    status.classList.toggle('is-idle',idle && !success);
+    status.classList.toggle('is-success',success);
+    const t = gameCopy();
+    let phaseLabel = state.mode ? gamePhase(state) : idle ? t.tryIt : localizePhaseLabel(state.label);
+    if (demonstrating && !success) phaseLabel = t.demo;
+    else if (success) {
+      const value = state.mode === 'fridge' ? Math.round(state.angle*180/Math.PI) : state.length?.toFixed(1);
+      phaseLabel = t[(state.mode || 'pick')+'Success'].replace('{n}',value);
+    }
+    successRing.visible = success && age < .6 && !motion.matches;
+    if (successRing.visible) {
+      successRing.position.copy(successPoint);
+      successRing.quaternion.copy(camera.quaternion);
+      successRing.scale.setScalar(.5 + 1.4*easeOutCubic(age/.6));
+      successRing.material.opacity = .9*(1-age/.6);
+    }
     if (statusLabel && statusLabel.textContent !== phaseLabel) statusLabel.textContent = phaseLabel;
     if (statusDot) {
       let layer = '';
@@ -1179,7 +1255,15 @@ function initPickScene() {
 
   /* ---------- Main Animation Loop (Paused Off-Screen & Hidden) ---------- */
   function renderOneFrame(dt, nowMs, snapCam = false) {
-    const state = co.update(dt);
+    dirty = false;
+    const elapsed = runDemo(dt);
+    const state = pick ? co.update(elapsed) : games.update(elapsed);
+    if (mode === 'fridge' && state.phase !== 'complete') successT = -Infinity;
+    if ((state.phase === 'complete' && lastPhase !== 'complete') || (state.phase === 'idle' && lastPhase === 'stow')) {
+      successT = state.t;
+      successPoint = state.mode ? state.tool : state.objects.filter(o => o.stowed).at(-1)?.pos || state.tool;
+    }
+    lastPhase = state.phase;
     lastState = state;
 
     for (const rp of ripples) {
@@ -1195,37 +1279,54 @@ function initPickScene() {
     if (ui.flashInvalidUntil > 0 && nowMs > ui.flashInvalidUntil && !ui.hover.active) {
       ui.flashInvalidUntil = 0;
       invalidRingGroup.visible = false;
-      cursorReason.classList.remove('visible');
+      cursorReason?.classList.remove('visible');
     }
 
     // Freeze the facial clock in reduced motion, including the first blink.
     morphi.applyState(motion.matches ? { ...state, t: 1 } : state, camera.position);
     updateCameraFollow(state, dt, snapCam);
-    syncObjectsAndQueue(state);
+    if (pick) syncObjectsAndQueue(state);
     syncPlanAndTraces(state);
-    syncHudAndPac(state);
-    if (camRig.action > .00001) hint?.markMoved();
-    hint?.frame(dt, state, ui.inFocus);
-
-    renderer.render(scene, camera);
-
-    if (!hasRevealed) {
-      hasRevealed = true;
-      canvas.classList.add('ready');
-      if (poster) poster.classList.add('hidden');
-    }
+    syncHud(state);
+    if (pick) hint.frame(state);
+    else games.positionTarget(state,demonstrating);
+    renderer.draw(scene,camera,ctx);
+    if (!frames && poster) poster.classList.add('hidden');
+    frames++;
   }
 
-  // Reduced motion still uses the real controller, presenting only its settled pose.
-  function settlePick() {
-    clearHoverVisuals();
-    for (const rp of ripples) { rp.age = 99; rp.line.visible = false; }
-    for (let i = 0; i < 2400; i++) {
-      if (co.update(.05).phase === 'idle') break;
+  // Pause the unvisited demo on one representative pose. The first real
+  // interaction takes over exactly as in a moving demo.
+  function previewStill() {
+    if (!demonstrating) {
+      demonstrating = true;
+      status.setAttribute('aria-live','off');
+      if (mode === 'fridge') games.setAngle(FRIDGE.max*.8);
+      else if (pick) {
+        triggerDropAt(1.08,-.32,false);
+        for (let i=0;i<340;i++) if (co.update(.04).phase === 'grasp') break;
+      } else {
+        games.sweep();
+        for (let i=0;i<340;i++) if (games.update(.04).progress >= .5) break;
+      }
     }
-    // Let any residual traces and PAC bars expire in simulation time.
-    for (let i = 0; i < 120; i++) co.update(.05);
-    if (ui.inView && !document.hidden) renderOneFrame(0, performance.now(), true);
+    renderOneFrame(0,performance.now(),true);
+  }
+
+  // Under reduced motion, only paint settled poses. Direct manipulation
+  // still follows the pointer and arrow keys one input event at a time.
+  function settle() {
+    if (!ui.hasUserInteracted && !disableAttract) return previewStill();
+    const before = co?.state;
+    if (games?.active()) {
+      for (let i=0;i<600 && games.active();i++) games.update(.04);
+      for (let i=0;i<16;i++) games.update(.04);
+    } else if (pick && (before.phase !== 'idle' || before.objects.some(o => !o.stowed))) {
+      for (let i=0;i<2400;i++) if (co.update(.05).phase === 'idle') break;
+      for (let i=0;i<120;i++) co.update(.05);
+      lastPhase = 'stow';
+    }
+    renderOneFrame(0,performance.now(),true);
   }
 
   function frameLoop(now) {
@@ -1236,24 +1337,28 @@ function initPickScene() {
     // A preference change and a previously scheduled frame can land together.
     if (motion.matches) {
       rafId = null;
-      return settlePick();
+      return settle();
     }
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
-    lastTs = now;
-    renderOneFrame(dt, now, false);
+    const elapsed = now-lastTs;
+    const resting = lastState && (lastState.phase === 'idle' || lastState.phase === 'complete') &&
+      lastState.t-successT > 2.3 && !demonstrating && !ui.hover.active && (!pick || camRig.action < .001);
+    if (dirty || !resting || elapsed >= 48) {
+      lastTs = now;
+      renderOneFrame(clamp(elapsed/1000,0,.08),now);
+    }
     rafId = requestAnimationFrame(frameLoop);
   }
 
   function ensureRunning() {
     if (rafId === null && ui.inView && !document.hidden) {
-      if (motion.matches) return settlePick();
+      if (motion.matches) return settle();
       lastTs = performance.now();
       rafId = requestAnimationFrame(frameLoop);
     }
   }
 
   const io = new IntersectionObserver(([entry]) => {
-    ui.inView = entry.intersectionRatio >= .05;
+    ui.inView = entry.isIntersecting && entry.intersectionRatio > 0;
     ui.inFocus = entry.intersectionRatio >= .28;
     if (ui.inView) {
       ensureRunning();
@@ -1263,9 +1368,15 @@ function initPickScene() {
         rafId = null;
       }
     }
-  }, { threshold: [.05, .28] });
+  }, { threshold: [0, .01, .28] });
   io.observe(viewport);
   motion.addEventListener('change', () => {
+    if (demonstrating) {
+      demonstrating = false;
+      demoTime = -1;
+      rest = 0;
+      reset();
+    }
     if (rafId !== null) cancelAnimationFrame(rafId);
     rafId = null;
     ensureRunning();
@@ -1282,91 +1393,39 @@ function initPickScene() {
     }
   });
 
-  // Inspection hook for automated testing & verification screenshots
-  window.__pickScene = {
-    WORLD,
-    KIN,
-    pause() {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    },
-    drop(wx, wz, kind) {
-      if (kind && OBJECT_KINDS.includes(kind)) ui.nextKindIdx = OBJECT_KINDS.indexOf(kind);
-      const ok = triggerDropAt(wx, wz, true);
-      if (ok && stageHint) {
-        stageHint.style.transition = 'none';
-        stageHint.classList.add('hidden');
-      }
-      renderOneFrame(0.016, performance.now(), false);
-      return ok;
-    },
-    stepUntil(predicateFnStr, maxSteps = 600, dt = 1 / 30) {
-      this.pause();
-      const pred = new Function('s', `return (${predicateFnStr});`);
-      let s = lastState;
-      let now = performance.now();
-      for (let i = 0; i < maxSteps; i++) {
-        now += dt * 1000;
-        renderOneFrame(dt, now, false);
-        s = lastState;
-        if (pred(s)) break;
-      }
-      return { phase: s?.phase, label: statusLabel?.textContent, pac: s?.pac };
-    },
-    stepBy(seconds, dt = 1 / 30) {
-      this.pause();
-      const steps = Math.max(1, Math.round(seconds / dt));
-      let now = performance.now();
-      for (let i = 0; i < steps; i++) {
-        now += dt * 1000;
-        renderOneFrame(dt, now, false);
-      }
-      return { phase: lastState?.phase, label: statusLabel?.textContent, pac: lastState?.pac };
-    },
-    reset() {
-      this.pause();
-      co.reset();
-      clearHoverVisuals();
-      ui.planTargetId = null;
-      if (stageHint) {
-        stageHint.style.transition = 'none';
-        stageHint.classList.remove('hidden');
-      }
-      ui.hasUserInteracted = false;
-      hint?.reset();
-      for (const rp of ripples) { rp.age = 99; rp.line.visible = false; }
-      renderOneFrame(0.016, performance.now(), true);
-    },
+  window['__'+mode+'Scene'] = {
     getMetrics() {
       return {
-        ready: hasRevealed,
-        phase: lastState?.phase,
-        label: statusLabel?.textContent,
-        pac: lastState?.pac,
-        inView: ui.inView,
-        running: rafId !== null,
+        ready: frames > 0, frames, game:mode, demo:demonstrating,
+        reachDeficit:lastState?.reachDeficit, angle:lastState?.angle,
+        progress:lastState?.progress, phase:lastState?.phase, label:statusLabel.textContent,
+        base:lastState?.base, tool:lastState?.tool, pac:lastState?.pac,
+        inView:ui.inView, running:rafId !== null,
       };
     },
   };
-
   ensureRunning();
 }
 
-/* ---------- Defer Scene Init Until After First Paint (Brief Requirement #2) ---------- */
-function scheduleHeroInit() {
-  const start = () => {
-    requestAnimationFrame(() => {
-      if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(() => initPickScene(), { timeout: 600 });
-      } else {
-        setTimeout(() => initPickScene(), 40);
-      }
-    });
-  };
-  if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start, { once: true });
+// Localize the title immediately. Initialize the scenes after first paint.
+localizeGames();
+window.addEventListener('mm:langchange',localizeGames);
+function mountGallery() {
+  const cards = document.querySelectorAll('.game-card');
+  if (!cards.length) return;
+  let renderer;
+  try {
+    renderer = sharedRenderer();
+  } catch (error) {
+    console.warn(error);
+    for (const card of cards) {
+      card.classList.add('is-static-fallback');
+      card.querySelector('.game-status span').dataset.gameText = 'fallback';
+    }
+    localizeGames();
+    return;
+  }
+  for (const card of cards) initCard(card,renderer);
 }
-
-scheduleHeroInit();
+if (window.requestIdleCallback) requestIdleCallback(mountGallery,{timeout:600});
+else requestAnimationFrame(mountGallery);

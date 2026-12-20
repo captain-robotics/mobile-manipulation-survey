@@ -14,7 +14,11 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/mona-sans-latin-standard-normal.woff2" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/geist-mono-latin-wght-normal.woff2" />
 
-  <link rel="stylesheet" href="styles.css?v=20261220-r5h" />
+  <meta name="theme-color" content="#ffffff" />
+  <script src="assets/js/theme.js?v=20261221-r6"></script>
+  <link rel="stylesheet" href="styles.css?v=20261221-r6" />
+  <link rel="stylesheet" href="assets/css/r6-chrome.css?v=20261221-r6" />
+  <link rel="stylesheet" href="assets/css/theme-dark.css?v=20261221-r6" />
   <script type="importmap">
   {
     "imports": {
@@ -41,6 +45,28 @@
         <a href="#top" data-i18n="brandTitle">Mobile Manipulation Survey</a>
       </div>
 
+      <div class="masthead-center" id="mastheadCenter">
+        <nav class="masthead-acts" id="mastheadActs" aria-label="Survey acts">
+          <a class="act-nav-pill" href="#perspective" data-act="1"><span class="an-num">01</span><span class="an-lbl" data-i18n="actShort1"></span></a>
+          <a class="act-nav-pill" href="#framework" data-act="2"><span class="an-num">02</span><span class="an-lbl" data-i18n="actShort2"></span></a>
+          <a class="act-nav-pill" href="#data" data-act="3"><span class="an-num">03</span><span class="an-lbl" data-i18n="actShort3"></span></a>
+          <a class="act-nav-pill" href="#representations" data-act="4"><span class="an-num">04</span><span class="an-lbl" data-i18n="actShort4"></span></a>
+          <a class="act-nav-pill" href="#evaluation" data-act="5"><span class="an-num">05</span><span class="an-lbl" data-i18n="actShort5"></span></a>
+          <a class="act-nav-pill" href="#industry" data-act="6"><span class="an-num">06</span><span class="an-lbl" data-i18n="actShort6"></span></a>
+        </nav>
+        <div class="masthead-act-drop">
+          <button type="button" class="masthead-act-btn" id="mastheadActBtn" aria-expanded="false" aria-controls="mastheadActMenu"><span class="mab-num">01–06</span><span class="mab-lbl"></span><span class="mab-caret" aria-hidden="true">▾</span></button>
+          <ol class="masthead-act-menu" id="mastheadActMenu" hidden>
+            <li><a class="act-menu-item" href="#perspective" data-act="1"><span class="am-num">01</span><span class="am-txt"><span class="am-act" data-i18n="act1"></span><span class="am-theme" data-i18n="actTheme1"></span></span></a></li>
+            <li><a class="act-menu-item" href="#framework" data-act="2"><span class="am-num">02</span><span class="am-txt"><span class="am-act" data-i18n="act2"></span><span class="am-theme" data-i18n="actTheme2"></span></span></a></li>
+            <li><a class="act-menu-item" href="#data" data-act="3"><span class="am-num">03</span><span class="am-txt"><span class="am-act" data-i18n="act3"></span><span class="am-theme" data-i18n="actTheme3"></span></span></a></li>
+            <li><a class="act-menu-item" href="#representations" data-act="4"><span class="am-num">04</span><span class="am-txt"><span class="am-act" data-i18n="act4"></span><span class="am-theme" data-i18n="actTheme4"></span></span></a></li>
+            <li><a class="act-menu-item" href="#evaluation" data-act="5"><span class="am-num">05</span><span class="am-txt"><span class="am-act" data-i18n="act5"></span><span class="am-theme" data-i18n="actTheme5"></span></span></a></li>
+            <li><a class="act-menu-item" href="#industry" data-act="6"><span class="am-num">06</span><span class="am-txt"><span class="am-act" data-i18n="act6"></span><span class="am-theme" data-i18n="actTheme6"></span></span></a></li>
+          </ol>
+        </div>
+      </div>
+
       <div class="masthead-right">
         <button type="button" class="nav-saved-btn" id="btnNavDrawer" aria-controls="readingDrawer" title="Reading List">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -53,32 +79,31 @@
           <button type="button" class="active" data-lang="en">EN</button>
           <button type="button" data-lang="zh">中文</button>
         </div>
+
+        <button type="button" class="nav-theme-btn" id="btnThemeToggle" aria-pressed="false" aria-label="Switch to dark theme" title="Dark mode">
+          <svg class="theme-ico theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.5A8.5 8.5 0 0 1 9.5 3.6a8.5 8.5 0 1 0 10.9 10.9z"/><path class="theme-ico-spark" d="M17.5 4.2 Q18 6.5 20.3 7 Q18 7.5 17.5 9.8 Q17 7.5 14.7 7 Q17 6.5 17.5 4.2Z" fill="currentColor" stroke="none"/></svg>
+          <svg class="theme-ico theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- ===================== RESEARCH COVER (SPLIT HERO · LAYOUT B) ===================== -->
+  <!-- ===================== RESEARCH COVER & GAMES ===================== -->
   <section class="monograph-cover" id="top">
-    <div class="cover-hero" id="coverHero">
-      <header class="cover-header">
+    <link rel="stylesheet" href="assets/js/hero/games.css?v=20261221-r6" />
+    <link rel="stylesheet" href="assets/js/hero/hero-hint.css?v=20261221-r6" />
+    <div class="cover-inner" id="coverHero">
+      <header class="cover-core">
         <p class="cover-meta" id="coverMeta" data-i18n="coverIndex">Survey · 19 Dec 2026</p>
         <h1 class="cover-display">
           <span class="cover-display-main" data-i18n="coverTitleMain">Whole-Body Coordination in Mobile Manipulation</span>
           <span class="cover-display-sub" data-i18n="coverTitleSub">When, How, and to What End?</span>
         </h1>
 
-        <!-- Live 3-Segment Continuous P/A/C Bar -->
-        <div class="pac-bar-wrap" id="heroPacBar" aria-label="Planning, Acting, and Controlling coordination layers">
-          <div class="pac-bar">
-            <div class="pac-track"><span class="pac-fill pac-fill-p" id="pacFillP"></span></div>
-            <div class="pac-track"><span class="pac-fill pac-fill-a" id="pacFillA"></span></div>
-            <div class="pac-track"><span class="pac-fill pac-fill-c" id="pacFillC"></span></div>
-          </div>
-          <div class="pac-labels">
-            <span class="pac-label-cell" id="pacLblP" data-i18n="heroPacP">Planning</span>
-            <span class="pac-label-cell" id="pacLblA" data-i18n="heroPacA">Acting</span>
-            <span class="pac-label-cell" id="pacLblC" data-i18n="heroPacC">Controlling</span>
-          </div>
+        <div class="cover-pac-triad">
+          <div class="cp-item cp-p"><i></i><span data-i18n="heroPacP">Planning</span></div>
+          <div class="cp-item cp-a"><i></i><span data-i18n="heroPacA">Acting</span></div>
+          <div class="cp-item cp-c"><i></i><span data-i18n="heroPacC">Controlling</span></div>
         </div>
 
         <div class="cover-actions">
@@ -86,6 +111,7 @@
             <span class="btn-dot" aria-hidden="true"></span>
             <span data-i18n="btnExplore">Read survey</span>
           </a>
+          <a href="#playground" class="action-btn accent-soft" data-game-text="tryGames"></a>
           <a href="https://github.com/captain-robotics/captain-robotics.github.io/tree/main/mobile-manipulation-survey" class="action-btn" target="_blank" rel="noopener noreferrer">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
             <span data-i18n="btnCode">GitHub</span>
@@ -113,51 +139,103 @@
         </svg>
       </header>
 
-      <!-- Interactive 3D Floor Pick-Up Stage -->
-      <div class="cover-stage-wrap">
-        <div class="pick-stage-card" id="pickStageCard">
-          <div class="pick-viewport" id="pickViewport">
-            <img
-              id="pickPoster"
-              class="pick-poster"
-              src="assets/figs/hero-poster.webp"
-              alt="Mobile manipulator coordinating base, waist, and arm to pick up objects from the floor"
-              data-alt="heroPosterAlt"
-              width="1344"
-              height="950"
-              loading="eager"
-              decoding="async"
-            />
-            <canvas id="pickCanvas" class="pick-canvas" role="img" aria-label="Interactive 3D mobile manipulator floor pick-up demonstration. Use the Drop object button to trigger a pick via keyboard."></canvas>
+      <a href="#playground" class="cover-scroll-cue">
+        <span class="csc-label" data-game-text="scroll"></span>
+        <span class="csc-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
 
-            <div class="queue-layer" id="queueLayer" aria-hidden="true"></div>
-
-            <div class="pick-hud-top">
-              <div class="pick-status" id="stageStatus" aria-live="polite">
-                <span class="pick-status-dot" id="statusDot" aria-hidden="true"></span>
-                <span id="statusLabel" data-i18n="heroIdle">Waiting for a drop</span>
-              </div>
-              <button type="button" class="pick-reset-btn" id="btnReset" data-i18n="heroReset">Reset</button>
-            </div>
-
-            <div class="pick-hint" id="stageHint" data-i18n="heroHint">Click on the floor to drop an object</div>
-            <div class="cursor-reason" id="cursorReason" role="status" aria-live="off"></div>
-          </div>
-
-          <p class="pick-fallback-caption" id="heroPosterCaption" data-i18n="heroPosterCaption">Whole-body coordination: base, waist, and arm act together to pick objects from the floor.</p>
-
-          <div class="pick-rail">
-            <div class="pick-legend" aria-hidden="true">
-              <span class="pick-swatch"><span class="pick-swatch-line pick-swatch-base"></span><span data-i18n="heroLegendBase">Base</span></span>
-              <span class="pick-swatch"><span class="pick-swatch-line pick-swatch-hand"></span><span data-i18n="heroLegendHand">Hand</span></span>
-            </div>
-
-            <div class="pick-rail-right">
-              <span class="pick-rail-counts" id="railCounts">Queue 0/3</span>
-              <button type="button" class="pick-rail-btn" id="btnDropRandom" data-i18n="heroDropObj">Drop object</button>
-            </div>
-          </div>
+  <section class="games-gallery playground-section" id="playground" aria-labelledby="gamesHeading">
+    <div class="playground-inner">
+      <header class="playground-head">
+        <div>
+          <span class="playground-kicker" data-game-text="kicker"></span>
+          <h2 id="gamesHeading" data-game-text="heading"></h2>
         </div>
+        <div class="playground-legend">
+          <span class="pick-swatch"><i class="pick-swatch-line pick-swatch-base"></i><span data-i18n="heroLegendBase">Base</span></span>
+          <span class="pick-swatch"><i class="pick-swatch-line pick-swatch-hand"></i><span data-i18n="heroLegendHand">Hand</span></span>
+        </div>
+      </header>
+      <div class="playground-grid">
+        <article class="game-card" id="pickStageCard" data-game="pick" aria-labelledby="pickTitle">
+          <header class="game-card-head">
+            <div>
+              <div class="game-card-title-row">
+                <span class="game-card-idx" aria-hidden="true">01</span>
+                <h3 class="game-card-title" id="pickTitle" data-game-text="pick"></h3>
+              </div>
+              <p class="game-card-desc" id="pickDesc" data-game-text="pickDesc"></p>
+            </div>
+            <button type="button" class="game-reset-btn" data-game-text="reset"></button>
+          </header>
+          <div class="game-viewport" id="pickViewport" data-mode="pick">
+            <img class="pick-poster" id="pickPoster" src="assets/figs/hero-poster.webp" data-alt="heroPosterAlt" alt="" width="1344" height="950" loading="lazy" decoding="async" />
+            <canvas class="game-canvas" id="pickCanvas" role="img" aria-describedby="pickDesc"></canvas>
+            <div class="queue-layer" aria-hidden="true"></div>
+            <div class="cursor-reason" role="status" aria-live="off"></div>
+            <div class="game-status is-idle" role="status" aria-atomic="true">
+              <i class="pick-status-dot" aria-hidden="true"></i>
+              <span data-game-text="tryIt"></span>
+            </div>
+            <div class="game-cue" data-game-text="pickHint"></div>
+          </div>
+          <footer class="game-card-foot">
+            <span class="game-metric"></span>
+            <button type="button" class="game-cta-btn" data-game-text="drop"></button>
+          </footer>
+        </article>
+        <article class="game-card" id="fridgeStageCard" data-game="fridge" aria-labelledby="fridgeTitle">
+          <header class="game-card-head">
+            <div>
+              <div class="game-card-title-row">
+                <span class="game-card-idx" aria-hidden="true">02</span>
+                <h3 class="game-card-title" id="fridgeTitle" data-game-text="fridge"></h3>
+              </div>
+              <p class="game-card-desc" id="fridgeDesc" data-game-text="fridgeDesc"></p>
+            </div>
+            <button type="button" class="game-reset-btn" data-game-text="reset"></button>
+          </header>
+          <div class="game-viewport" id="fridgeViewport" data-mode="fridge">
+            <canvas class="game-canvas" id="fridgeCanvas" role="img" aria-describedby="fridgeDesc"></canvas>
+            <div class="game-target" aria-hidden="true" hidden></div>
+            <div class="game-status is-idle" role="status" aria-atomic="true">
+              <i class="pick-status-dot" aria-hidden="true"></i>
+              <span data-game-text="tryIt"></span>
+            </div>
+            <div class="game-cue" data-game-text="fridgeHint"></div>
+          </div>
+          <footer class="game-card-foot">
+            <span class="game-metric"></span>
+            <input class="game-angle" type="range" min="0" step="1" value="0" aria-describedby="fridgeDesc" />
+          </footer>
+        </article>
+        <article class="game-card" id="wipeStageCard" data-game="wipe" aria-labelledby="wipeTitle">
+          <header class="game-card-head">
+            <div>
+              <div class="game-card-title-row">
+                <span class="game-card-idx" aria-hidden="true">03</span>
+                <h3 class="game-card-title" id="wipeTitle" data-game-text="wipe"></h3>
+              </div>
+              <p class="game-card-desc" id="wipeDesc" data-game-text="wipeDesc"></p>
+            </div>
+            <button type="button" class="game-reset-btn" data-game-text="reset"></button>
+          </header>
+          <div class="game-viewport" id="wipeViewport" data-mode="wipe">
+            <canvas class="game-canvas" id="wipeCanvas" role="img" aria-describedby="wipeDesc"></canvas>
+            <div class="game-target" aria-hidden="true" hidden></div>
+            <div class="game-status is-idle" role="status" aria-atomic="true">
+              <i class="pick-status-dot" aria-hidden="true"></i>
+              <span data-game-text="tryIt"></span>
+            </div>
+            <div class="game-cue" data-game-text="wipeHint"></div>
+          </div>
+          <footer class="game-card-foot">
+            <span class="game-metric"></span>
+            <button type="button" class="game-cta-btn" data-game-text="wipeAll"></button>
+          </footer>
+        </article>
       </div>
     </div>
   </section>
@@ -166,26 +244,46 @@
   <div class="reading-shell">
     <div class="reading-layout">
 
-      <!-- Sticky Left Table of Contents (Desktop ≥1200px) -->
+      <!-- Always-visible left TOC (≥ 960 px), grouped under the six acts; a drawer below 960 px -->
       <aside class="toc-aside" id="tocAside" aria-label="Table of contents">
-        <div class="toc-rail">
-          <div class="toc-progress-track" aria-hidden="true"><div class="toc-progress-bar" id="tocProgressBar"></div></div>
+        <nav class="toc-rail">
           <ul class="toc-list" id="tocList">
             <li><a href="#abstract" class="active" aria-current="location" data-i18n="btnAbstract">Abstract</a></li>
-            <li><a href="#perspective" data-section="1" data-i18n="s1Title">Introduction</a></li>
-            <li><a href="#background" data-section="2" data-i18n="backgroundTitle">Background</a></li>
-            <li><a href="#framework" data-section="3" data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</a></li>
-            <li><a href="#data" data-section="4" data-i18n="dataTitle">Data Acquisition and Processing</a></li>
-            <li><a href="#representations" data-section="5" data-i18n="s3Title">Observation and Action Representations</a></li>
-            <li><a href="#evaluation" data-section="6" data-i18n="s4Title">Benchmarks and Evaluation</a></li>
-            <li><a href="#industry" data-section="7" data-i18n="applicationsSectionTitle">Application Progress and Emerging Requirements</a></li>
-            <li><a href="#frontiers" data-section="8" data-i18n="s5Title">Open Challenges and the Road Ahead</a></li>
-            <li><a href="#conclusion" data-section="9" data-i18n="conclusionTitle">Conclusion</a></li>
+            <li class="toc-group-label" data-act="1" data-i18n="act1">Act I · When</li>
+            <li><a href="#perspective" data-section="1" data-act="1" data-i18n="s1Title">Introduction</a></li>
+            <li><a href="#background" data-section="2" data-act="1" data-i18n="backgroundTitle">Background</a></li>
+            <li class="toc-group-label" data-act="2" data-i18n="act2">Act II · How</li>
+            <li><a href="#framework" data-section="3" data-act="2" data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</a></li>
+            <li class="toc-group-label" data-act="3" data-i18n="act3">Act III · Data</li>
+            <li class="has-sub"><a href="#data" data-section="4" data-act="3" data-i18n="dataTitle">Data Acquisition and Processing</a>
+              <ul class="toc-sublist">
+                <li><a href="#tab-sources" data-sub="4.1" data-i18n="tabSources">Data Sources</a></li>
+                <li><a href="#tab-pipeline" data-sub="4.2" data-i18n="tabPipeline">Data Processing</a></li>
+              </ul>
+            </li>
+            <li class="toc-group-label" data-act="4" data-i18n="act4">Act IV · Representations</li>
+            <li class="has-sub"><a href="#representations" data-section="5" data-act="4" data-i18n="s3Title">Observation and Action Representations</a>
+              <ul class="toc-sublist">
+                <li><a href="#tab-repr" data-sub="5.1" data-i18n="tabRepr">Action Parameterization</a></li>
+                <li><a href="#tab-frames" data-sub="5.2" data-i18n="tabFrames">Reference Frames</a></li>
+                <li><a href="#tab-encoding" data-sub="5.3" data-i18n="tabEncoding">Action Encoding</a></li>
+              </ul>
+            </li>
+            <li class="toc-group-label" data-act="5" data-i18n="act5">Act V · Evaluation</li>
+            <li><a href="#evaluation" data-section="6" data-act="5" data-i18n="s4Title">Benchmarks and Evaluation</a></li>
+            <li class="toc-group-label" data-act="6" data-i18n="act6">Act VI · To What End</li>
+            <li><a href="#industry" data-section="7" data-act="6" data-i18n="applicationsSectionTitle">Application Progress and Emerging Requirements</a></li>
+            <li><a href="#frontiers" data-section="8" data-act="6" data-i18n="s5Title">Open Challenges and the Road Ahead</a></li>
+            <li><a href="#conclusion" data-section="9" data-act="6" data-i18n="conclusionTitle">Conclusion</a></li>
             <li class="toc-divider"><a href="#cite" data-i18n="citeTitle">Citation</a></li>
             <li><a href="#datasets" data-i18n="datasetsTitle">Appendix A · Supplementary Dataset Catalog</a></li>
             <li><a href="#applications" data-i18n="applicationsTitle">Appendix B · Supplementary Application Catalog</a></li>
           </ul>
-        </div>
+          <div class="toc-progress" aria-hidden="true">
+            <span class="toc-progress-track"><span class="toc-progress-bar" id="tocProgressBar"></span></span>
+            <span class="toc-progress-pct" id="tocProgressPct">0%</span>
+          </div>
+        </nav>
       </aside>
 
       <!-- Main Editorial Narrative Column -->
@@ -209,7 +307,7 @@
 
         <!-- ===== §1 INTRODUCTION ===== -->
         <section class="article-section" id="perspective">
-          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act1">Act I · When</span><span class="act-marker-count">01 / 06</span></div>
+          <div class="act-marker" data-act="1"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">01</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ1"></span><span class="act-marker-name" data-i18n="act1"></span></span><span class="act-marker-theme" data-i18n="actTheme1"></span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">01 / 06</span><span class="act-marker-pips"><i class="is-current"></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
           <h2 data-i18n="s1Title">Introduction</h2>
           <p class="prose" data-i18n="s1P1">As illustrated in Fig. 1 (left), in door opening, (1) a poor stance leaves the handle out of reach partway through the pull; (2) a well-chosen stance permits a limited opening from a fixed base; and (3) repositioning the body during the pull enables a wider opening. Coordination thus takes different forms, from manipulation-aware positioning to continuous physical interaction.</p>
 
@@ -369,9 +467,14 @@
             </div>
           </div>
 
-          <p class="prose" style="margin-top:28px;" data-i18n="s1P2">Recent advances loosen the one-to-one mapping from planning, action generation, and real-time control to planner, policy, and controller, so the same coordination requirement can be met by different allocations of responsibility. We organize the survey around three complementary questions:</p>
+          <p class="prose" style="margin-top:28px;" data-i18n-html="s1P2"></p>
+          <p class="prose" data-i18n="s1P3"></p>
 
           <!-- The survey's three guiding questions (design: Neon, "Monograph Triptych") -->
+          <div class="questions-lead-head">
+            <span class="ql-kicker" data-i18n="qBlockKicker">The survey’s arc · three questions</span>
+            <p class="ql-lead" data-i18n-html="introBridge"></p>
+          </div>
           <nav class="q-triptych stage-wide" aria-label="Three guiding questions of the survey">
             <div class="q-triptych-eyebrow">
               <span data-i18n="qKicker">Three guiding questions</span>
@@ -421,6 +524,10 @@
         <!-- ===== §2 BACKGROUND ===== -->
         <section class="article-section" id="background">
           <h2 data-i18n="backgroundTitle">Background</h2>
+          <p class="prose" data-i18n="bgLead"></p>
+          <h3 id="background-foundations" data-i18n="bgFoundTitle">What Counts as Coordination</h3>
+          <p class="prose" data-i18n="bgFoundP1"></p>
+          <p class="prose" data-i18n="bgFoundP2"></p>
           <h3 id="framework-timeline" data-i18n="s2TimelineTitle">Advancements in Mobile Manipulation</h3>
           <p class="prose" data-i18n="s2TimelineLead">From 1994 to 2026, mobile manipulation has advanced from model-based motion coordination toward learned behaviors, foundation-model-enhanced task reasoning, and robot-use agents that act through software interfaces; these approaches coexist and address the dependencies between mobility and manipulation through different mechanisms. From a coordination perspective, they span three complementary functions: Planning determines task sequences and spatial goals, Acting generates coordinated mobility and manipulation actions, and Controlling regulates their execution through real-time feedback. Together, PAC offers a common basis for comparing how systems organize coordination.</p>
 
@@ -444,13 +551,31 @@
               <button type="button" class="fig-inspect-btn timeline-zoom-btn" id="btnTimelineZoom" data-lightbox="assets/figs/timeline.webp?v=20261219" data-alt-text="Temporal evolution of coordination in mobile manipulation. The three main trunks represent the three core functions of mobile manipulation: Planning (P), Acting (A), and Controlling (C). Planning determines what to do and where to act through task decomposition, skill selection, and base placement. Acting translates task objectives into motion targets, trajectories, or action sequences. Controlling realizes these motion targets through feedback control, whole-body coordination, balance regulation, and contact management. Methods are classified according to the functions they explicitly address, based on their methodological contributions and demonstrated capabilities. General-purpose whole-body controllers are also included for their relevance to mobile manipulation. Time progresses from left to right, with individual branches grouping methods by year or month interval. Within each branch, methods are arranged chronologically from the trunk toward the tips. Node background colors indicate functional coverage. Light blue, light cyan, and light green denote methods addressing P, A, and C individually, respectively. Light purple and light orange denote methods spanning P+A and A+C, respectively, with branches connecting them to both corresponding trunks. For white-background nodes, blue and green dots indicate P+C, while three colored dots indicate P+A+C. These nodes are attached to the trunk corresponding to their primary contribution." title="Inspect full resolution" aria-label="Inspect full resolution" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
+
+          <h3 id="background-why" data-i18n="bgWhyTitle">Why Another Survey?</h3>
+          <p class="prose" data-i18n="bgWhyP1"></p>
+          <div class="survey-compare" role="region" aria-labelledby="scTitle">
+            <div class="sc-head"><span class="sc-title" id="scTitle" data-i18n="scTitle"></span><span class="sc-tag" data-i18n="scTag"></span></div>
+            <div class="sc-row sc-cols" aria-hidden="true"><span data-i18n="scColLens"></span><span data-i18n="scColFocus"></span><span data-i18n="scColGap"></span></div>
+            <div class="sc-row"><span data-i18n="sc1Lens"></span><span data-i18n="sc1Focus"></span><span data-i18n="sc1Gap"></span></div>
+            <div class="sc-row"><span data-i18n="sc2Lens"></span><span data-i18n="sc2Focus"></span><span data-i18n="sc2Gap"></span></div>
+            <div class="sc-row"><span data-i18n="sc3Lens"></span><span data-i18n="sc3Focus"></span><span data-i18n="sc3Gap"></span></div>
+            <div class="sc-row"><span data-i18n="sc4Lens"></span><span data-i18n="sc4Focus"></span><span data-i18n="sc4Gap"></span></div>
+            <div class="sc-row is-ours"><span data-i18n="sc5Lens"></span><span data-i18n="sc5Focus"></span><span data-i18n="sc5Gap"></span></div>
+          </div>
+          <aside class="editorial-insight" data-tone="accent">
+            <span class="editorial-insight-kicker" data-i18n="bgWhyKicker">Why now</span>
+            <p data-i18n="bgWhyP2"></p>
+          </aside>
         </section>
 
         <!-- ===== §3 COORDINATION MECHANISMS ===== -->
         <section class="article-section" id="framework">
-          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act2">Act II · How</span><span class="act-marker-count">02 / 06</span></div>
+          <div class="act-marker" data-act="2"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">02</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ2"></span><span class="act-marker-name" data-i18n="act2"></span></span><span class="act-marker-theme" data-i18n="actTheme2"></span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">02 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-current"></i><i></i><i></i><i></i><i></i></span></div></div>
           <h2 data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</h2>
+          <p class="prose" data-i18n-html="s2Lead"></p>
           <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms at Each Functional Layer</h3>
+          <p class="prose" data-i18n="s2MechLead"></p>
 
           <figure class="clean-figure exhibit-stage stage-wide" id="coordination-mechanisms" data-ifig="fig3">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" aria-labelledby="coordination-mechanisms-caption">
@@ -464,6 +589,10 @@
 
           <h3 id="framework-stacks" data-i18n="s2StacksTitle">One Module Can Span Multiple Functional Layers</h3>
           <p class="prose" data-i18n="s2StacksLead">Mobile manipulation requires Planning, Acting, and Controlling, yet these functions need not map one-to-one onto separate modules. Which module coordinates the base and arm depends on what each upstream interface specifies and leaves open: a planning agent can command motions directly, a learned policy can revise subtasks, and a whole-body controller can allocate arm and base motion from hand targets alone.</p>
+          <aside class="editorial-insight" data-tone="planning">
+            <span class="editorial-insight-kicker" data-i18n="stacksWhyKicker">Why the boundaries are moving now</span>
+            <p data-i18n-html="stacksWhyBody"></p>
+          </aside>
 
           <figure class="clean-figure exhibit-stage stage-wide boundary-stage" id="boundary-squeeze" data-ifig="fig4expand">
             <div class="boundary-panel">
@@ -636,9 +765,18 @@
               <button type="button" class="fig-inspect-btn" id="btnBoundaryZoom" data-lightbox="assets/figs/functional-expansion.webp?v=20261220n" data-alt-text="Functional expansion across layers in mobile manipulation. Dashed lines mark conventional layer boundaries. Each solid arrow marks a cross-layer role and its enabling mechanisms. A planning agent (↓) can predict motion via tools or code. A learned policy (↑) can reason, plan, and revise via chain-of-thought (CoT), memory, or search. A whole-body controller (↑) can predict motion via optimization, reinforcement learning (RL) policies, or motion priors." title="Inspect static figure" aria-label="Inspect static figure" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
+          <div class="hairline-3col stacks-takeaways">
+            <div class="h-col"><h4 data-i18n="stacksIns1H"></h4><p data-i18n="stacksIns1B"></p></div>
+            <div class="h-col"><h4 data-i18n="stacksIns2H"></h4><p data-i18n="stacksIns2B"></p></div>
+            <div class="h-col"><h4 data-i18n="stacksIns3H"></h4><p data-i18n="stacksIns3B"></p></div>
+          </div>
 
           <h3 id="framework-generalists" data-i18n="generalTitle">Generalist Agents or Robotics Specialists?</h3>
           <p class="prose" data-i18n="generalLead">A policy that specifies only a hand trajectory leaves base timing to a controller. When an upstream model must choose both motions, how does it acquire that expertise: can a generalist rely on tools and code, or must a foundation model learn robot actions as a native modality? The debate centers on the foundation model itself: robot training and native action output are distinct—a robot-trained model can emit structured text commands, and a generalist can invoke a learned policy as a tool.</p>
+          <aside class="editorial-insight" data-tone="acting">
+            <span class="editorial-insight-kicker" data-i18n="generalInsightKicker">What is really at stake</span>
+            <p data-i18n-html="generalInsight"></p>
+          </aside>
           <figure class="clean-figure exhibit-stage stage-wide" id="generalist-specialist" data-ifig="fig5debate">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/generalist-specialist.webp?v=20261220n" aria-labelledby="generalist-specialist-caption">
               <img src="assets/figs/generalist-specialist.webp?v=20261220n" width="1344" height="756" loading="lazy" decoding="async" alt="Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can predict motion directly." data-alt="fig5Cap" />
@@ -667,16 +805,16 @@
         </section>
 
         <section class="article-section" id="data">
-          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act3">Act III · Data</span><span class="act-marker-count">03 / 06</span></div>
+          <div class="act-marker" data-act="3"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">03</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ2"></span><span class="act-marker-name" data-i18n="act3"></span></span><span class="act-marker-theme" data-i18n="actTheme3"></span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">03 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i><i></i><i></i><i></i></span></div></div>
           <h2 data-i18n="dataTitle">Data Acquisition and Processing</h2>
           <p class="prose" data-i18n="dataLead">A mobile manipulator can reach the same object by moving its base, extending its arm, or both, and when it carries a tray around a corner, different base–arm combinations can trace nearly identical tray paths. Interpreting a trajectory requires knowing who generated the motion and which signals were measured rather than inferred.</p>
           <div class="act-partbar stage-wide" id="dataTabs" data-folio="data">
             <div class="pill-selector folio-fallback" role="group">
-              <button type="button" class="sel-btn active" data-tab="tab-sources" aria-controls="tab-sources" aria-pressed="true" data-i18n="tabSources">Data Sources</button>
-              <button type="button" class="sel-btn" data-tab="tab-pipeline" aria-controls="tab-pipeline" aria-pressed="false" data-i18n="tabPipeline">Data Processing</button>
+              <a class="sel-btn" href="#tab-sources" data-i18n="tabSources">Data Sources</a>
+              <a class="sel-btn" href="#tab-pipeline" data-i18n="tabPipeline">Data Processing</a>
             </div>
           </div>
-          <div class="tab-panel active" id="tab-sources">
+          <div class="tab-panel act-part active" id="tab-sources" data-part="1">
             <p class="prose" data-i18n="sourcesBody">Four sources supply supervision. Robot teleoperation ties the target robot’s motion to its physical consequences but costs operator time and hardware; sensorized human demonstrations record body or tool motion, and sometimes contact, without a robot on site; human videos cover diverse tasks at low cost but not forces; and simulation allows controlled comparisons of different actions.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="data-sources" data-ifig="fig6live">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-sources.webp?v=20261220n" aria-labelledby="data-sources-caption">
@@ -714,7 +852,8 @@
             </figcaption>
           </figure>
           </div>
-          <div class="tab-panel" id="tab-pipeline">
+          <div class="tab-panel act-part active" id="tab-pipeline" data-part="2">
+            <div class="part-opener"><div class="part-opener-meta"><span class="part-opener-num">02 / 02</span><span class="part-opener-fig" data-part-fig="tab-pipeline"></span></div><h3 class="part-opener-title" data-i18n="tabPipeline"></h3></div>
             <p class="prose" data-i18n="processBody">Processing turns raw recordings into supervision that preserves the spatial and temporal relationships between body and hand motion and links coordinated actions to task outcomes. Action vectors can mix commands and measurements, and an apparent lag can combine clock offset with real actuator delay; screening, alignment, reconstruction, adaptation, filtering, annotation, and curation address these in turn.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="data-processing" data-ifig="fig9flow">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-processing.webp?v=20261220n" aria-labelledby="data-processing-caption">
@@ -729,17 +868,17 @@
         </section>
 
         <section class="article-section" id="representations">
-          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act4">Act IV · Representations</span><span class="act-marker-count">04 / 06</span></div>
+          <div class="act-marker" data-act="4"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">04</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ2"></span><span class="act-marker-name" data-i18n="act4"></span></span><span class="act-marker-theme" data-i18n="actTheme4"></span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">04 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i><i></i><i></i></span></div></div>
           <h2 data-i18n="s3Title">Observation and Action Representations</h2>
           <p class="prose" data-i18n="s3Lead">As a mobile manipulator approaches a workbench, a hole may come within reach just as the gripper obscures it. A head camera covers the approach, a wrist camera and force sensing resolve contact, reachability masks signal when to reposition, and memory recalls what the robot saw and what it already tried.</p>
           <div class="act-partbar stage-wide" id="reprTabs" data-folio="repr">
             <div class="pill-selector folio-fallback" role="group">
-              <button type="button" class="sel-btn active" data-tab="tab-repr" aria-controls="tab-repr" aria-pressed="true" data-i18n="tabRepr">Action Parameterization</button>
-              <button type="button" class="sel-btn" data-tab="tab-frames" aria-controls="tab-frames" aria-pressed="false" data-i18n="tabFrames">Reference Frames</button>
-              <button type="button" class="sel-btn" data-tab="tab-encoding" aria-controls="tab-encoding" aria-pressed="false" data-i18n="tabEncoding">Action Encoding</button>
+              <a class="sel-btn" href="#tab-repr" data-i18n="tabRepr">Action Parameterization</a>
+              <a class="sel-btn" href="#tab-frames" data-i18n="tabFrames">Reference Frames</a>
+              <a class="sel-btn" href="#tab-encoding" data-i18n="tabEncoding">Action Encoding</a>
             </div>
           </div>
-          <div class="tab-panel active" id="tab-repr">
+          <div class="tab-panel act-part active" id="tab-repr" data-part="1">
             <p class="prose" data-i18n="actionBody">Action parameterization involves two choices. For each body part, a policy specifies joint motion or a task-space target: to raise a peg to a hole, it can set lift height and arm joint angles or give only a gripper pose. For the whole robot, it commands body parts directly or supplies motion targets that a whole-body controller coordinates.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="action-spaces" data-ifig="fig10live">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-spaces.webp?v=20261220n" aria-labelledby="action-spaces-caption">
@@ -750,8 +889,17 @@
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/action-spaces.webp?v=20261220n" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
+          <figure class="clean-figure exhibit-stage stage-wide" id="same-pose" data-ifig="samepose">
+            <div class="clean-figure-frame" style="cursor: default">
+              <img src="assets/ifig/samepose/poster.webp" alt="One gripper pose, four whole-body postures" data-alt="samePoseTitle" width="2012" height="1480" loading="lazy" decoding="async" />
+            </div>
+            <figcaption id="same-pose-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="samePoseKicker">Interactive · same gripper pose, different bodies</strong> <span data-i18n="samePoseCap">Same gripper pose, different whole-body postures (illustrative simulation). Four inverse-kinematics solutions of the page’s mobile manipulator reach an identical gripper pose on the same object; readouts are computed from each solution. A task-space target leaves this redundancy to the whole-body controller, whereas joint-space actions specify one configuration directly (Sec. 5.2).</span></span>
+            </figcaption>
+          </figure>
           </div>
-          <div class="tab-panel" id="tab-frames">
+          <div class="tab-panel act-part active" id="tab-frames" data-part="2">
+            <div class="part-opener"><div class="part-opener-meta"><span class="part-opener-num">02 / 03</span><span class="part-opener-fig" data-part-fig="tab-frames"></span></div><h3 class="part-opener-title" data-i18n="tabFrames"></h3></div>
             <p class="prose" data-i18n="frameBody">A reference frame determines which motion a trajectory describes and can remove motion incidental to the task: a world frame relates different starts to a shared goal, a base frame exposes arm compensation for uphill pitch, a TCP frame cancels motion shared by both hands during pouring, a hinge frame aligns handle paths across cabinet positions, and a camera frame gives human and robot reaches a common visual reference.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="reference-frames" data-ifig="fig10">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/reference-frames-latest.webp?v=20261220n" aria-labelledby="reference-frames-caption">
@@ -763,7 +911,8 @@
             </figcaption>
           </figure>
           </div>
-          <div class="tab-panel" id="tab-encoding">
+          <div class="tab-panel act-part active" id="tab-encoding" data-part="3">
+            <div class="part-opener"><div class="part-opener-meta"><span class="part-opener-num">03 / 03</span><span class="part-opener-fig" data-part-fig="tab-encoding"></span></div><h3 class="part-opener-title" data-i18n="tabEncoding"></h3></div>
             <p class="prose" data-i18n="encodingBody">Action encoding determines how a policy represents the motion it predicts. Targets in a chunk may be absolute, relative to the measured starting state, or stepwise increments; the choice shapes how errors propagate, and both UMI and Feng et al. found an advantage for a common starting state. Actions may be continuous values, discrete tokens, or latent actions learned from video or motion data.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="action-encoding" data-ifig="fig11">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-encoding-latest.webp?v=20261220n" aria-labelledby="action-encoding-caption">
@@ -778,9 +927,11 @@
         </section>
 
         <section class="article-section" id="evaluation">
-          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act5">Act V · Evaluation</span><span class="act-marker-count">05 / 06</span></div>
+          <div class="act-marker" data-act="5"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">05</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ3"></span><span class="act-marker-name" data-i18n="act5"></span></span><span class="act-marker-theme" data-i18n="actTheme5"></span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">05 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i><i></i></span></div></div>
           <h2 data-i18n="s4Title">Benchmarks and Evaluation</h2>
           <p class="prose" data-i18n="s4Lead">Two robots can both open a door and pass through it: one pushes the door from a stationary stance and then walks through, while the other keeps a hand on the door as it steps forward. Success is compatible with either strategy, so we examine where mobile manipulators are tested, how they are scored, and what evidence links coordination to better performance.</p>
+          <p class="prose eval-arc" data-i18n="evalArc"></p>
+          <div class="eval-overview stage-wide" id="evalOverview" aria-label="Evaluation overview"></div>
 
           <div id="panel-bench">
             <h3 data-i18n="coverageTitle">Evaluation Metrics</h3>
@@ -829,7 +980,7 @@
         </section>
 
         <section class="article-section" id="industry">
-          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act6">Act VI · To What End</span><span class="act-marker-count">06 / 06</span></div>
+          <div class="act-marker" data-act="6"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">06</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ3"></span><span class="act-marker-name" data-i18n="act6"></span></span><span class="act-marker-theme" data-i18n="actTheme6"></span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">06 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i></span></div></div>
           <h2 data-i18n="applicationsSectionTitle">Application Progress and Emerging Requirements</h2>
           <div id="panel-industry">
             <h3 data-i18n="industryTitle">Representative Applications and Demonstrations</h3>
@@ -954,7 +1105,7 @@
     </div>
   </footer>
 
-  <!-- ===================== MOBILE BOTTOM CHAPTER PILL & SHEET (<1200px) ===================== -->
+  <!-- ===================== MOBILE BOTTOM CHAPTER PILL & SHEET (<960px) ===================== -->
   <div class="mobile-toc-bar" id="mobileTocBar">
     <button type="button" class="mobile-toc-trigger" id="btnMobileToc" aria-expanded="false" aria-controls="mobileTocSheet">
       <span class="mobile-toc-progress" id="mobileTocProgress" aria-hidden="true"></span>
@@ -1046,7 +1197,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261220-r5h"></script>
-  <script type="module" src="assets/js/hero/scene.js?v=20261220-r3"></script>
+  <script src="app.js?v=20261221-r6"></script>
+  <script type="module" src="assets/js/hero/scene.js?v=20261221-r6"></script>
 </body>
 </html>

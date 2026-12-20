@@ -119,6 +119,14 @@ export function mount(container, opts = {}) {
     if (e.target.closest('.mode-pill, #btnDoorCycle')) setPaused(motion.matches);
   });
   listen(window,'mm:langchange',e => setLang(e.detail.lang));
+  // Studio walls, lights and materials are read from tokens at build time;
+  // rebuild the scene when the site theme flips.
+  listen(window,'mm:themechange',() => {
+    view?.destroy();
+    view = null;
+    last = undefined;
+    render(true);
+  });
   listen(motion,'change',() => { if (motion.matches) pause(); });
   listen(document,'visibilitychange',() => render(true));
 

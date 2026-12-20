@@ -107,7 +107,7 @@ export function buildRoom(world, css, roundedBlock, shadowTex, light) {
   const plaster = finish(mix('--scene-wall', '--scene-wall-cap', 0.46)
     .multiply(new THREE.Color(1.08, 1.05, 1.02)), 0.90);
   const reveal = finish(color('--box').multiplyScalar(1.70), 0.83);
-  const rearPaint = canvasTexture(768, 720, (c, w, h) => {
+  const rearPaint = () => canvasTexture(768, 720, (c, w, h) => {
     // Diffuse bounce near the glazing and occlusion under projecting trim.
     c.fillStyle = css('--scene-wall');
     c.fillRect(0, 0, w, h);
@@ -183,7 +183,7 @@ export function buildRoom(world, css, roundedBlock, shadowTex, light) {
   // Plaster, recessed toe strip, and a two-part painted baseboard.
   const shell = new THREE.Group();
   root.add(shell);
-  const back = finish(new THREE.Color().multiplyScalar(1.36), 0.9, { map: rearPaint });
+  const back = finish(new THREE.Color().multiplyScalar(1.36), 0.9, { map: rearPaint() });
   box(shell, back, rear - 0.054, height/2, fl.cz + 0.10, 0.108, height, fl.depth + 0.20, false);
   box(shell, trim, rear - 0.054, -0.03, fl.maxZ + 0.10, 0.108, 0.06, 0.20, false);
   const rightWall = box(shell, plaster, fl.cx - 0.054, height / 2, side - 0.08, fl.width + 0.108, height, 0.16, false);
@@ -385,5 +385,22 @@ export function buildRoom(world, css, roundedBlock, shadowTex, light) {
   mesh(plant, new THREE.CylinderGeometry(pl.r+0.02, pl.r+0.02, pl.h+0.02, 20),
     invisible, 0, pl.h/2, 0, false);
   plant.traverse(o => { if (o.isMesh && !o.userData.ignoreRaycast) blocking.push(o); });
-  return { root, floorHit, blocking };
+  // Refresh the shared studio finishes in place. A theme change must not
+  // discard the pick queue, hinge position or the partly cleaned surface.
+  function recolor() {
+    plaster.color.copy(mix('--scene-wall','--scene-wall-cap',.46)).multiply(new THREE.Color(1.08,1.05,1.02));
+    trim.color.copy(color('--scene-wall-cap'));
+    shade.color.copy(color('--scene-baseboard'));
+    paper.color.copy(color('--box'));
+    bone.color.copy(color('--scene-shell'));
+    clay.color.copy(mix('--scene-pot','--scene-oak-light',.21));
+    timber.color.copy(mix('--scene-oak','--scene-oak-dark',.32));
+    edge.color.copy(mix('--scene-oak','--scene-oak-light',.36));
+    for (const [material,map] of [[back,rearPaint()],[floorHit.material,wood(css,fl,light)],[woodTop,wood(css)]]) {
+      material.map.dispose();
+      material.map = map;
+    }
+  }
+  return { root, floorHit, blocking, table, plant, recolor,
+    parts: { mesh, box, block, taper, contact, finish, color, mix, bone, paper, timber, edge, trim, shade, woodTop } };
 }

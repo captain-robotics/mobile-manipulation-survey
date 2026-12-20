@@ -252,11 +252,11 @@ function renderPhoto(src,key,overlay='',base) {
   if (key==='missing') {
     width=384;
     content += frame(1973,y,57,h,327) +
-      '<rect x="76" y="3" width="232" height="206" rx="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="11 9" stroke-width="4"/>' +
-      '<path d="M172 86l40 40m0-40l-40 40" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>';
+      '<rect x="76" y="3" width="232" height="206" rx="16" fill="var(--f9-alert-soft)" stroke="var(--f9-alert)" stroke-dasharray="11 9" stroke-width="4"/>' +
+      '<path d="M172 86l40 40m0-40l-40 40" stroke="var(--f9-alert)" stroke-width="6" stroke-linecap="round"/>';
   }
   if (key==='frozen') {
-    content += '<circle cx="43" cy="44" r="37" fill="var(--box)"/><path d="M34 30v28m18-28v28" stroke="var(--accent)" stroke-width="8"/>';
+    content += '<circle cx="43" cy="44" r="37" fill="var(--box)"/><path d="M34 30v28m18-28v28" stroke="var(--f9-alert)" stroke-width="8"/>';
   }
   // Re-ink the paper's in-frame directional arrows.
   const arrows = {t1:[[178,277,115]],t3:[[42,277,115]]};
@@ -350,7 +350,7 @@ export function mount(container, opts={}) {
             '<rect x="-10" y="-7" width="20" height="14" rx="3" fill="var(--box)" stroke="var(--muted)" stroke-width="1.6"/>',
             dot(0,0,4.5,'planning','stroke="var(--box)" stroke-width="1.2"'),
             dot(0,0,4,'box','stroke="var(--ink)" stroke-width="1.8"'),
-            '<path d="M0 -6L6 0 0 6 -6 0Z" fill="var(--accent)"/>'
+            '<path d="M0 -6L6 0 0 6 -6 0Z" fill="var(--f9-alert)"/>'
           ][i];
           return `<g transform="translate(${x} ${dy})" ${after && i<3?`data-align="${coords[j]},${x},${dy}"`:''}>${shape}</g>`;
         }).join('');
@@ -371,14 +371,14 @@ export function mount(container, opts={}) {
           ${path('M26 173H70V37H465','ink',2.4,trace(0,350))}
           ${path(curve+'H465','planning',2.5,'class="f9-state"')}
           <g class="f9-shift">
-            ${path('M-62 173H160C204 173 209 76 283 76H377','accent',2.3,'stroke-dasharray="5 4" class="f9-raw"')}
+            ${path('M-62 173H160C204 173 209 76 283 76H377','f9-alert',2.3,'stroke-dasharray="5 4" class="f9-raw"')}
           </g>
           <!-- The bracket measures State → Raw state at the curves' half height
                (x = 210.4 on State); its right end and label ride on Raw state. -->
-          <g class="f9-offset">${path('M210.4 124.5h88m-88 -6v12m88 -12v12','accent',2,'class="f9-bracket"')}
-            <g class="f9-offset-label">${label(0,0,l('offset'),'accent-text','start','dy=".35em"')}</g>
+          <g class="f9-offset">${path('M210.4 124.5h88m-88 -6v12m88 -12v12','f9-alert',2,'class="f9-bracket"')}
+            <g class="f9-offset-label">${label(0,0,l('offset'),'f9-alert-text','start','dy=".35em"')}</g>
           </g>
-          <g class="f9-corrected">${label(300,124.5,l('corrected'),'accent-text','start','dy=".35em"')}</g>
+          <g class="f9-corrected">${label(300,124.5,l('corrected'),'f9-alert-text','start','dy=".35em"')}</g>
           <g class="f9-delay">
             ${path('M70 151H160M70 144V158M160 144V158M78 146L70 151L78 156M152 146L160 151L152 156','planning',1.7)}
             ${label(70,208,l('delay')+`<tspan class="f9-preserved" fill-opacity="0"> · ${l('preserved')}</tspan>`,'planning','start')}
@@ -437,7 +437,7 @@ export function mount(container, opts={}) {
     const axes = [
       ['M45 178V126m-4 6 4-6 4 6M240 97V43m-4 6 4-6 4 6','planning'],
       ['M45 178L83 156m-7 0h7l-3 7M240 97L197 80m4 6-4-6 7-1','controlling'],
-      ['M45 178L95 192m-5-6 5 6-7 2M240 97L293 112m-5-6 5 6-7 2','accent']
+      ['M45 178L95 192m-5-6 5 6-7 2M240 97L293 112m-5-6 5 6-7 2','f9-alert']
     ];
     const link=(d,color)=>{
       const stroke='pathLength="1" stroke-dasharray="1" vector-effect="non-scaling-stroke"';
@@ -475,7 +475,7 @@ export function mount(container, opts={}) {
       return `<g class="${cls}">
         ${path('M0 0V-30m-4 5l4 -5 4 5','planning',2.5)}
         ${path('M0 0L-24 16m1 -6l-1 6h6','acting',2.5)}
-        ${path('M0 0L29 9m-5 -5l5 5 -7 2','accent',2.5)}
+        ${path('M0 0L29 9m-5 -5l5 5 -7 2','f9-alert',2.5)}
         ${dot(0,0,3,'ink')}</g>`;
     }
     const axes = svg(148,66,`<g transform="translate(37 39)">${triad('f9-spin')}</g>
@@ -518,7 +518,7 @@ export function mount(container, opts={}) {
         <div class="f9-pairs">
           ${pair('human','robot','acting','retarget',1200)}
           <span>${l('andOr')}</span>
-          ${pair('humanView','robotView','accent','adaptObs',2850)}
+          ${pair('humanView','robotView','f9-alert','adaptObs',2850)}
         </div>
       </div>
     </div>`;
@@ -552,15 +552,15 @@ export function mount(container, opts={}) {
         ${path('M17 108H306','faint',1.4,'stroke-dasharray="5 5"')}
         ${path('M26 163L45 174 65 155 88 169 109 150 134 50 158 173 179 155 201 171','ink',2.2,trace(0,750))}
         <g ${fade(670,220)}>
-          ${dot(134,50,12,'accent','opacity=".15"')}${dot(134,50,6,'box','stroke="var(--accent)" stroke-width="2"')}
-          ${label(134,26,l('jump'),'accent-text')}
+          ${dot(134,50,12,'f9-alert','opacity=".15"')}${dot(134,50,6,'box','stroke="var(--f9-alert)" stroke-width="2"')}
+          ${label(134,26,l('jump'),'f9-alert-text')}
         </g><g ${fade(870,340)}>
-          <rect x="201" y="40" width="58" height="139" fill="var(--accent-soft)"/>
-          ${label(230,64,l('gap'),'accent-text')}
-          ${[201,259].map((x,i)=>dot(x,i?159:171,5,'box','stroke="var(--accent)" stroke-width="1.8"')).join('')}
+          <rect x="201" y="40" width="58" height="139" fill="var(--f9-alert-soft)"/>
+          ${label(230,64,l('gap'),'f9-alert-text')}
+          ${[201,259].map((x,i)=>dot(x,i?159:171,5,'box','stroke="var(--f9-alert)" stroke-width="1.8"')).join('')}
         </g>${path('M264 161L280 174 304 161','ink',2.2,trace(1100,330))}`)}
       ${card('consistency',`${grid}
-        <g ${fade(2350,440)}><path d="${encoders}L273 116Q137 111 26 158Z" fill="var(--accent-soft)"/></g>
+        <g ${fade(2350,440)}><path d="${encoders}L273 116Q137 111 26 158Z" fill="var(--f9-alert-soft)"/></g>
         <g class="f9-modes">
           ${path(command,'ink',2,'stroke-dasharray="7 5"')}
           ${path(encoders,'planning',2.2)}${path(vision,'acting',2)}
@@ -570,7 +570,7 @@ export function mount(container, opts={}) {
         ${[['commanded','ink'],['encoders','planning'],['vision','acting']].map(([key,color],i)=>
           path(`M35 ${27+i*24}h24`,color,2,i===0?'stroke-dasharray="5 4"':'')+label(67,32+i*24,l(key),color,'start')).join('')}
         <g ${fade(2450,350)}>${label(163,206,l('fault'),'muted')}
-          ${path('M51 213H275','accent',1.3,trace(2560,440))}
+          ${path('M51 213H275','f9-alert',1.3,trace(2560,440))}
         </g>`)}
       ${card('idle',`${grid}
         ${label(17,20,l('speed'),'muted','start')}
@@ -585,9 +585,9 @@ export function mount(container, opts={}) {
         ${path('M17 176H80C88 176 88 117 100 115C144 104 162 131 190 117S210 144 231 176','planning',2.1,trace(3100,900))}
         <g ${fade(4240,460)}>
           <rect x="231" y="38" width="76" height="141" fill="var(--signal-warn-bg)"/>
-          ${path('M231 38V180','accent',1.5,'stroke-dasharray="5 4"')}
-          ${path('M231 180V196H252','accent',1.2)}
-          ${label(300,214,l('progress'),'accent-text','end')}
+          ${path('M231 38V180','f9-alert',1.5,'stroke-dasharray="5 4"')}
+          ${path('M231 180V196H252','f9-alert',1.2)}
+          ${label(300,214,l('progress'),'f9-alert-text','end')}
         </g>`)}
     </div>`;
   }
@@ -655,7 +655,7 @@ export function mount(container, opts={}) {
   // Stage 7. Separate the incoming record from its use after validation.
   function curation() {
     return `<div class="f9-grid f9-routes">${['valid','obs','bad'].map((id,i)=>{
-      const color=['controlling','planning','accent'][i];
+      const color=['controlling','planning','f9-alert'][i];
       const track='M 80 4 V 58';
       return `<div class="f9-route" style="--tone:var(--${color})">
         <div class="f9-intake"><span>${t(...records[i])}</span></div>

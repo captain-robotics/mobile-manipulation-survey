@@ -27,6 +27,15 @@
 .ifig-fig14grow .ig-rail { opacity: .75; }
 .ifig-fig14grow .ig-tip circle { stroke: var(--accent); stroke-width: 2; fill: var(--fig-mat); fill-opacity: .65; stroke-opacity: .52; }
 .ifig-fig14grow .ig-tip circle + circle { fill: var(--accent); fill-opacity: 1; stroke: var(--fig-mat); stroke-opacity: 1; }
+.ifig-fig14grow .ig-tip { display: none; }
+/* Always-present arrowhead at the growing tip (fig.js aims it along the tangent). */
+.ifig-fig14grow .ig-head {
+  fill: var(--ig-arrow);
+  stroke: var(--fig-mat, #FFFFFF);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
 .ifig-fig14grow .ig-bead { fill: var(--accent); stroke: var(--fig-mat); stroke-width: 1.6; }
 .ifig-fig14grow .timeline-filter-meta {
   position: absolute;
@@ -95,6 +104,12 @@
   background: var(--accent);
 }
 .ifig-fig14grow :is(.sel-btn, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* R6b §D.3: keep the EN toolbar on one row inside the 1004 px figure (1440 px page). */
+.ifig-fig14grow .timeline-toolbar { gap: 6px 8px; }
+.ifig-fig14grow .timeline-pac-pills .sel-btn { padding: 0 7px; gap: 4px; font-size: 12px; }
+.ifig-fig14grow .ig-hud { padding: 4px 8px; gap: 7px; font-size: 11.5px; }
+.ifig-fig14grow .ig-bar { gap: 5px; }
+.ifig-fig14grow .ig-bar button { padding-inline: 9px; }
 @media (max-width: 760px) {
   .ifig-fig14grow .ig-bar { width: 100%; justify-content: flex-end; }
   .ifig-fig14grow .timeline-pac-pills .sel-btn { font-size: 11.5px; gap: 4px; min-height: 34px; padding-inline: 7px; }
@@ -118,10 +133,98 @@
 /* Latest-month releases twinkle after the growth (same grammar as Fig. 2's December works). */
 .ifig-fig14grow .ig-dec { display: none; pointer-events: none; }
 .ifig-fig14grow .ig-settled .ig-dec { display: inline; }
-.ifig-fig14grow .ig-dec-star {
-  fill: var(--highlight); stroke: var(--page); stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke;
+/* Lit stars on the newest works (R6 spec §B). Colours come from the --star-* tokens in
+   styles.css (light + dark); the §B.3 rest/peak envelope is module-local. fig.js sets
+   --lit per star (0 rest → 1 peak); every layer animates transform/opacity only. */
+.ifig-fig14grow {
+  --star-rays-rest: .72;
+  --star-halo-rest: .34;
+  --star-halo-peak: .92;
+  --star-rays-from: .62;
+  --star-rays-gain: .56;
+  --star-halo-from: .72;
+  --star-halo-gain: .7;
+  --star-core-gain: .43;
+  --star-turn: 14deg;
+  --star-glint: var(--star-core);
+  --star-glint-peak: .68;
 }
-.ifig-fig14grow .ig-dec-outline { fill: var(--highlight); fill-opacity: .18; stroke: var(--highlight); stroke-width: 2; }
+/* Dark theme: these stars are the figure's night sky (PI: "漫天繁星"), so they must be
+   clearly brighter than in light mode while still sitting on the white plate below.
+   A white-on-white glow vanishes, so the plate-scoped override saturates the corona
+   (opaque warm-gold centre), widens it, doubles the amber bloom, and turns the diagonal
+   glint gold so it shows on the plate. Deliberate local override of the styles.css
+   dark --star-* values; the toolbar key star outside the plate keeps the shared ones. */
+html[data-theme="dark"] .ifig-fig14grow {
+  --star-rays-rest: .9;
+  --star-halo-rest: .62;
+  --star-halo-peak: 1;
+  --star-rays-from: .74;
+  --star-rays-gain: .58;
+  --star-halo-from: .88;
+  --star-halo-gain: .58;
+  --star-core-gain: .62;
+  --star-turn: 22deg;
+  --star-glint-peak: 1;
+}
+html[data-theme="dark"] .ifig-fig14grow .timeline-scroll {
+  --star-fill: #FFD23F;
+  --star-stroke: #7A4E00;
+  --star-core: #FFFFFF;
+  --star-glint: #FFB81F;
+  --star-halo-0: #FFE37A;
+  --star-halo-0-op: .92;
+  --star-halo-1: #F7B21E;
+  --star-halo-1-op: .5;
+  --star-glow-shadow: drop-shadow(0 0 2px rgba(255, 196, 40, 1)) drop-shadow(0 0 7px rgba(247, 168, 20, .85));
+}
+/* The curve sits on the white figure mat in both themes, so the head stays navy. */
+.ifig-fig14grow { --ig-arrow: #17233C; }
+/* Dark theme (R6 §A.4): the timeline stays on the white --fig-mat plate, framed by
+   --fig-mat-border, so the paper's black logos and printed era labels keep their
+   contrast. Marks drawn on the plate therefore use the light-theme values (styles.css
+   :root) of the few tokens they read; the toolbar and tooltip around it stay dark. */
+html[data-theme="dark"] .ifig-fig14grow .timeline-frame { border-color: var(--fig-mat-border); }
+html[data-theme="dark"] .ifig-fig14grow .timeline-scroll {
+  background: var(--fig-mat);
+  --page: var(--fig-mat);
+  --box: var(--fig-mat);
+  --accent: #4263EB;
+  --highlight: #C18024;
+  --grid: #D7DFEB;
+  --muted: #59677B;
+  --pac-p: #2563C9;
+  --pac-a: #0E8FA6;
+  --pac-c: #1D8A67;
+  --pac-pa: color-mix(in srgb, #2563C9 50%, #0E8FA6);
+  --pac-ac: color-mix(in srgb, #0E8FA6 50%, #1D8A67);
+  --pac-pc: color-mix(in srgb, #2563C9 50%, #1D8A67);
+}
+.ifig-fig14grow .ig-art stop.star-halo-c0 { stop-color: var(--star-halo-0); stop-opacity: var(--star-halo-0-op); }
+.ifig-fig14grow .ig-art stop.star-halo-c1 { stop-color: var(--star-halo-1); stop-opacity: var(--star-halo-1-op); }
+.ifig-fig14grow .ig-art stop.star-halo-c2 { stop-color: var(--star-halo-1); stop-opacity: 0; }
+.ifig-fig14grow .lit-star { --lit: 0; pointer-events: none; }
+.ifig-fig14grow .lit-star .star-halo {
+  transform: scale(calc(var(--star-halo-from) + var(--star-halo-gain) * var(--lit)));
+  opacity: calc(var(--star-halo-rest) + (var(--star-halo-peak) - var(--star-halo-rest)) * var(--lit));
+}
+.ifig-fig14grow .lit-star .star-rays {
+  fill: var(--star-fill);
+  stroke: var(--star-stroke);
+  stroke-width: .85;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: var(--star-glow-shadow);
+  transform: rotate(calc(var(--star-turn) * var(--lit))) scale(calc(var(--star-rays-from) + var(--star-rays-gain) * var(--lit)));
+  opacity: calc(var(--star-rays-rest) + (1 - var(--star-rays-rest)) * var(--lit));
+}
+.ifig-fig14grow .lit-star .star-rays-sub {
+  fill: var(--star-glint);
+  transform: rotate(45deg) scale(calc(var(--star-rays-from) + var(--star-rays-gain) * var(--lit)));
+  opacity: calc(var(--star-glint-peak) * var(--lit));
+}
+.ifig-fig14grow .lit-star .star-core { fill: var(--star-core); transform: scale(calc(.85 + var(--star-core-gain) * var(--lit))); }
+.ifig-fig14grow .ig-dec-outline { fill: var(--star-outline-fill); fill-opacity: .18; stroke: var(--star-outline-fill); stroke-width: 2; }
 .ifig-fig14grow .ig-dec-key {
   display: inline-flex; align-items: center; gap: 5px;
   border-left: 1px solid var(--stroke); padding-left: 10px;
@@ -129,5 +232,7 @@
   opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility .22s ease;
 }
 .ifig-fig14grow .ig-dec-key.is-visible { opacity: 1; visibility: visible; }
-.ifig-fig14grow .ig-dec-key svg { fill: var(--highlight); }
+.ifig-fig14grow .ig-dec-key svg { overflow: visible; filter: var(--star-glow-shadow); }
+.ifig-fig14grow .ig-dec-key .star-rays { fill: var(--star-fill); stroke: var(--star-stroke); stroke-width: .85; paint-order: stroke; }
+.ifig-fig14grow .ig-dec-key .star-core { fill: var(--star-core); }
 @media (max-width: 760px) { .ifig-fig14grow .ig-dec-key { display: none; } }

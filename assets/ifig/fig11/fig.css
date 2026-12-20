@@ -1,0 +1,1159 @@
+/* ==========================================================================
+   Fig. 11 — Action Encoding (Interactive Exhibit)
+   Scoped strictly under .ifig-fig11 · Ora Light / Night-Lab Palette Tokens
+   ========================================================================== */
+
+.ifig-fig11 {
+  --f11-cont: var(--planning);
+  --f11-cont-soft: color-mix(in srgb, var(--pastel-planning) 22%, var(--box));
+  --f11-cont-border: color-mix(in srgb, var(--planning) 32%, var(--stroke));
+
+  --f11-disc: var(--accent-text);
+  --f11-disc-line: var(--accent);
+  --f11-disc-soft: color-mix(in srgb, var(--accent) 9%, var(--box));
+  --f11-disc-border: color-mix(in srgb, var(--accent) 32%, var(--stroke));
+
+  --f11-lat: var(--acting);
+  --f11-lat-soft: color-mix(in srgb, var(--pastel-acting) 24%, var(--box));
+  --f11-lat-border: color-mix(in srgb, var(--acting) 34%, var(--stroke));
+
+  --f11-cmd: var(--highlight);
+  --f11-cmd-fill: color-mix(in srgb, var(--highlight) 13%, transparent);
+  --f11-resp: var(--planning);
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.ifig-fig11 *,
+.ifig-fig11 *::before,
+.ifig-fig11 *::after {
+  box-sizing: border-box;
+}
+
+.ifig-fig11 button:focus-visible,
+.ifig-fig11 input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Panels & Headers ---------- */
+.ifig-fig11 .f11-panel {
+  background: var(--box);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-md);
+  padding: 15px 17px 16px;
+  min-width: 0;
+}
+
+.ifig-fig11 .f11-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rail);
+}
+
+.ifig-fig11 .f11-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.ifig-fig11 .f11-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.ifig-fig11 .f11-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Panel (a): Temporal Reference + Command Timing ---------- */
+.ifig-fig11 .f11-a-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.ifig-fig11 .f11-a-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Trajectory scrubber bar */
+.ifig-fig11 .f11-scrub-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 11px;
+  background: var(--panel);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-sm);
+}
+
+.ifig-fig11 .f11-scrub-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ifig-fig11 .f11-play-btn {
+  appearance: none;
+  border: 1px solid var(--stroke);
+  background: var(--box);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ifig-fig11 .f11-play-btn.is-playing {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.ifig-fig11 .f11-step-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ifig-fig11 .f11-step-pill {
+  appearance: none;
+  border: 1px solid var(--stroke);
+  background: var(--box);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 560;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease, color var(--dur-micro) ease;
+}
+
+.ifig-fig11 .f11-step-pill.is-active {
+  background: color-mix(in srgb, var(--accent) 12%, var(--box));
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+.ifig-fig11 .f11-scrub-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 130px;
+  max-width: 210px;
+}
+
+.ifig-fig11 .f11-range {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 4px;
+}
+
+/* Shared 1D trajectory rail showing O -> p0..p3 */
+.ifig-fig11 .f11-rail-svg {
+  width: 100%;
+  height: 52px;
+  display: block;
+  background: var(--page);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-sm);
+}
+
+.ifig-fig11 .f11-rail-axis {
+  stroke: var(--stroke);
+  stroke-width: 1.5;
+}
+
+.ifig-fig11 .f11-rail-span {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: all var(--dur-ui) ease;
+}
+
+.ifig-fig11 .f11-rail-pt {
+  fill: var(--box);
+  stroke: var(--planning);
+  stroke-width: 1.6;
+  cursor: pointer;
+  transition: fill var(--dur-micro) ease, stroke var(--dur-micro) ease;
+}
+
+.ifig-fig11 .f11-rail-pt.is-anchor {
+  fill: var(--planning);
+}
+
+.ifig-fig11 .f11-rail-pt.is-active {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.ifig-fig11 .f11-rail-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  fill: var(--muted);
+}
+
+.ifig-fig11 .f11-rail-lbl.is-active {
+  fill: var(--accent-text);
+  font-weight: 650;
+}
+
+/* Three anchoring cards */
+.ifig-fig11 .f11-anchor-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ifig-fig11 .f11-anchor-card {
+  background: var(--page);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease;
+}
+
+.ifig-fig11 .f11-anchor-card.is-selected {
+  border-color: var(--planning);
+  background: var(--f11-cont-soft);
+}
+
+.ifig-fig11 .f11-anchor-name {
+  font-size: 12.5px;
+  font-weight: 620;
+  color: var(--planning);
+}
+
+.ifig-fig11 .f11-anchor-svg {
+  width: 100%;
+  height: 62px;
+  display: block;
+}
+
+.ifig-fig11 .f11-slot-box {
+  fill: var(--box);
+  stroke: var(--planning);
+  stroke-width: 1.1;
+  rx: 3;
+}
+
+.ifig-fig11 .f11-slot-box.is-anchor {
+  fill: var(--planning);
+}
+
+.ifig-fig11 .f11-slot-box.is-active {
+  fill: color-mix(in srgb, var(--accent) 16%, var(--box));
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.ifig-fig11 .f11-slot-text {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.ifig-fig11 .f11-slot-text.is-active {
+  fill: var(--accent-text);
+  font-weight: 650;
+}
+
+.ifig-fig11 .f11-arc-base {
+  fill: none;
+  stroke: color-mix(in srgb, var(--planning) 42%, var(--faint));
+  stroke-width: 1.25;
+}
+
+.ifig-fig11 .f11-arc-active {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.ifig-fig11 .f11-anchor-eq {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink);
+  padding-top: 3px;
+  border-top: 1px solid var(--rail);
+}
+
+.ifig-fig11 .f11-anchor-live {
+  font-size: 10.5px;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* Panel (a) right: Command Timing */
+.ifig-fig11 .f11-a-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  padding-left: 14px;
+  border-left: 1px solid var(--rail);
+  min-width: 0;
+}
+
+.ifig-fig11 .f11-timing-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+.ifig-fig11 .f11-timing-title {
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--ink);
+}
+
+.ifig-fig11 .f11-timing-formula {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--f11-cmd);
+  font-weight: 600;
+}
+
+.ifig-fig11 .f11-timing-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ifig-fig11 .f11-t-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.ifig-fig11 .f11-t-mono {
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  fill: var(--muted);
+}
+
+.ifig-fig11 .f11-t-cmd-area {
+  fill: var(--f11-cmd-fill);
+}
+
+.ifig-fig11 .f11-t-cmd-line {
+  fill: none;
+  stroke: var(--f11-cmd);
+  stroke-width: 1.8;
+}
+
+.ifig-fig11 .f11-t-resp-line {
+  fill: none;
+  stroke: var(--f11-resp);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+
+.ifig-fig11 .f11-t-resp-line.is-late {
+  stroke: var(--accent);
+}
+
+.ifig-fig11 .f11-t-dash {
+  stroke: var(--planning);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.ifig-fig11 .f11-t-lead-dash {
+  stroke: var(--f11-cmd);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+
+.ifig-fig11 .f11-t-dot {
+  fill: var(--box);
+  stroke: var(--planning);
+  stroke-width: 1.8;
+}
+
+.ifig-fig11 .f11-t-dot.is-late {
+  stroke: var(--accent);
+}
+
+.ifig-fig11 .f11-tau-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 7px 10px;
+  background: var(--panel);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-sm);
+}
+
+.ifig-fig11 .f11-tau-lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.ifig-fig11 .f11-tau-slider {
+  flex: 1 1 110px;
+  min-width: 90px;
+  accent-color: var(--highlight);
+  cursor: pointer;
+}
+
+.ifig-fig11 .f11-tau-status {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.ifig-fig11 .f11-tau-status.is-sync {
+  background: color-mix(in srgb, var(--controlling) 13%, var(--box));
+  color: var(--controlling-text);
+  border: 1px solid color-mix(in srgb, var(--controlling) 35%, var(--stroke));
+}
+
+.ifig-fig11 .f11-tau-status.is-lag {
+  background: color-mix(in srgb, var(--accent) 12%, var(--box));
+  color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--stroke));
+}
+
+.ifig-fig11 .f11-tau-status.is-early {
+  background: color-mix(in srgb, var(--highlight) 12%, var(--box));
+  color: var(--highlight);
+  border: 1px solid color-mix(in srgb, var(--highlight) 35%, var(--stroke));
+}
+
+.ifig-fig11 .f11-timing-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.ifig-fig11 .f11-leg-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ifig-fig11 .f11-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ifig-fig11 .f11-snap-btn {
+  appearance: none;
+  border: 1px solid var(--stroke);
+  background: var(--box);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ---------- Bottom Grid: (b) + (c) ---------- */
+.ifig-fig11 .f11-bc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* ---------- Panel (b): Continuous & Discrete Encoding ---------- */
+.ifig-fig11 .f11-chunk-stage {
+  background: var(--panel);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ifig-fig11 .f11-chunk-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.ifig-fig11 .f11-chunk-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--ink);
+}
+
+.ifig-fig11 .f11-chunk-math {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.ifig-fig11 .f11-chunk-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ifig-fig11 .f11-mode-pill {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--box);
+  border: 1px solid var(--stroke);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ifig-fig11 .f11-mode-pill.is-cont {
+  border-color: var(--f11-cont-border);
+  color: var(--f11-cont);
+}
+
+.ifig-fig11 .f11-mode-pill.is-disc {
+  border-color: var(--f11-disc-border);
+  color: var(--f11-disc);
+}
+
+.ifig-fig11 .f11-replay-btn {
+  appearance: none;
+  border: 1px solid var(--stroke);
+  background: var(--box);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ifig-fig11 .f11-replay-btn.is-hidden {
+  display: none;
+}
+
+.ifig-fig11 .f11-chunk-svg {
+  width: 100%;
+  height: 82px;
+  display: block;
+  background: var(--box);
+  border: 1px solid var(--rail);
+  border-radius: 5px;
+}
+
+.ifig-fig11 .f11-curve-arm-ref {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 20%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.ifig-fig11 .f11-curve-base-ref {
+  fill: none;
+  stroke: color-mix(in srgb, var(--acting) 26%, transparent);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+}
+
+.ifig-fig11 .f11-curve-arm {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ifig-fig11 .f11-curve-base {
+  fill: none;
+  stroke: var(--acting);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ifig-fig11 .f11-curve-quant {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ifig-fig11 .f11-bin-grid {
+  stroke: var(--rail);
+  stroke-width: 0.8;
+}
+
+.ifig-fig11 .f11-dct-bar {
+  fill: color-mix(in srgb, var(--accent) 68%, var(--box));
+}
+
+.ifig-fig11 .f11-b-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.32fr);
+  gap: 11px;
+  align-items: stretch;
+}
+
+.ifig-fig11 .f11-branch {
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ifig-fig11 .f11-branch--cont {
+  background: var(--f11-cont-soft);
+  border: 1px solid var(--f11-cont-border);
+}
+
+.ifig-fig11 .f11-branch--disc {
+  background: var(--f11-disc-soft);
+  border: 1px solid var(--f11-disc-border);
+}
+
+.ifig-fig11 .f11-branch-head {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 620;
+  text-align: center;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--rail);
+}
+
+.ifig-fig11 .f11-branch--cont .f11-branch-head { color: var(--f11-cont); }
+.ifig-fig11 .f11-branch--disc .f11-branch-head { color: var(--f11-disc); }
+
+/* Continuous method cards */
+.ifig-fig11 .f11-method-card {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: var(--box);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease;
+}
+
+.ifig-fig11 .f11-method-card.is-active {
+  border-color: var(--planning);
+  box-shadow: inset 2.5px 0 0 var(--planning);
+}
+
+.ifig-fig11 .f11-method-name {
+  font-size: 12.5px;
+  font-weight: 620;
+  color: var(--planning);
+}
+
+.ifig-fig11 .f11-method-svg {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.ifig-fig11 .f11-method-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Discrete tokens sub-sections */
+.ifig-fig11 .f11-sec-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--f11-disc);
+}
+
+.ifig-fig11 .f11-quant-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ifig-fig11 .f11-quant-col {
+  background: var(--box);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-sm);
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.ifig-fig11 .f11-quant-h {
+  font-size: 11.5px;
+  font-weight: 620;
+  color: var(--f11-disc);
+  line-height: 1.2;
+}
+
+.ifig-fig11 .f11-quant-sub {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.ifig-fig11 .f11-q-btn {
+  appearance: none;
+  border: 1px solid var(--rail);
+  background: var(--page);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 5px 4px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 560;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease;
+}
+
+.ifig-fig11 .f11-q-btn.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--box));
+  color: var(--accent-text);
+  font-weight: 640;
+}
+
+.ifig-fig11 .f11-q-glyph {
+  width: 58px;
+  height: 22px;
+  display: block;
+}
+
+/* Token strip c_{1:M} */
+.ifig-fig11 .f11-token-bar {
+  background: var(--box);
+  border: 1px solid var(--f11-disc-border);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ifig-fig11 .f11-token-lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 620;
+  color: var(--f11-disc);
+  white-space: nowrap;
+}
+
+.ifig-fig11 .f11-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.ifig-fig11 .f11-tok {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--f11-disc-border);
+  background: var(--page);
+  color: var(--f11-disc);
+  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease, border-color var(--dur-micro) ease;
+}
+
+.ifig-fig11 .f11-tok.is-hi {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--box);
+}
+
+.ifig-fig11 .f11-tok.is-mid {
+  background: color-mix(in srgb, var(--accent) 22%, var(--box));
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.ifig-fig11 .f11-tok.is-arm {
+  background: color-mix(in srgb, var(--planning) 16%, var(--box));
+  border-color: var(--planning);
+  color: var(--planning);
+}
+
+.ifig-fig11 .f11-tok.is-torso {
+  background: color-mix(in srgb, var(--highlight) 18%, var(--box));
+  border-color: var(--highlight);
+  color: var(--highlight);
+}
+
+.ifig-fig11 .f11-tok.is-base {
+  background: color-mix(in srgb, var(--controlling) 16%, var(--box));
+  border-color: var(--controlling);
+  color: var(--controlling-text);
+}
+
+/* How tokens are grouped */
+.ifig-fig11 .f11-group-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ifig-fig11 .f11-group-btn {
+  appearance: none;
+  background: var(--box);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-sm);
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease;
+}
+
+.ifig-fig11 .f11-group-btn.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--box));
+}
+
+.ifig-fig11 .f11-group-title {
+  font-size: 11.5px;
+  font-weight: 620;
+  color: var(--f11-disc);
+}
+
+.ifig-fig11 .f11-group-svg {
+  width: 100%;
+  max-width: 96px;
+  height: 36px;
+  display: block;
+}
+
+.ifig-fig11 .f11-group-cap {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Panel (c): Latent Actions ---------- */
+.ifig-fig11 .f11-panel-c {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ifig-fig11 .f11-lat-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--f11-lat);
+  margin-bottom: 5px;
+}
+
+.ifig-fig11 .f11-lat-box {
+  background: var(--f11-lat-soft);
+  border: 1px solid var(--f11-lat-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ifig-fig11 .f11-lat-src-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px 42px;
+  gap: 2px;
+  align-items: center;
+}
+
+.ifig-fig11 .f11-lat-conn {
+  width: 22px;
+  height: 76px;
+  display: block;
+}
+
+.ifig-fig11 .f11-explain-grid {
+  display: grid;
+  grid-template-columns: 42px 22px minmax(0, 1fr);
+  gap: 2px;
+  align-items: center;
+}
+
+.ifig-fig11 .f11-lat-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ifig-fig11 .f11-lat-item {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: var(--box);
+  border: 1px solid var(--rail);
+  border-radius: 5px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease;
+}
+
+.ifig-fig11 .f11-lat-item.is-active {
+  border-color: var(--acting);
+  background: color-mix(in srgb, var(--pastel-acting) 32%, var(--box));
+}
+
+.ifig-fig11 .f11-lat-name {
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.ifig-fig11 .f11-lat-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.ifig-fig11 .f11-lat-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 620;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--f11-lat-border);
+  background: var(--f11-lat-soft);
+  color: var(--f11-lat);
+  white-space: nowrap;
+}
+
+.ifig-fig11 .f11-zt-hub {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--acting);
+  color: var(--box);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border: 2px solid var(--box);
+  box-shadow: 0 0 0 1.5px var(--acting);
+  transition: transform var(--dur-ui) ease, background-color var(--dur-ui) ease, border-style var(--dur-ui) ease;
+}
+
+.ifig-fig11 .f11-zt-hub.is-pretrain {
+  background: var(--box);
+  color: var(--acting);
+  border: 2px dashed var(--acting);
+  box-shadow: none;
+}
+
+.ifig-fig11 .f11-use-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ifig-fig11 .f11-use-card {
+  appearance: none;
+  text-align: left;
+  background: var(--f11-lat-soft);
+  border: 1px solid var(--f11-lat-border);
+  border-radius: 5px;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease;
+}
+
+.ifig-fig11 .f11-use-card.is-active {
+  background: var(--box);
+  border-color: var(--accent);
+  box-shadow: inset 2.5px 0 0 var(--accent);
+}
+
+.ifig-fig11 .f11-use-title {
+  font-size: 11.5px;
+  font-weight: 620;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.ifig-fig11 .f11-use-eq {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--f11-lat);
+  font-weight: 600;
+}
+
+.ifig-fig11 .f11-use-note {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+/* ---------- Fine-Pointer Hover ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .ifig-fig11 .f11-step-pill:hover:not(.is-active),
+  .ifig-fig11 .f11-play-btn:hover,
+  .ifig-fig11 .f11-snap-btn:hover,
+  .ifig-fig11 .f11-replay-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .ifig-fig11 .f11-anchor-card:hover {
+    border-color: var(--planning);
+  }
+  .ifig-fig11 .f11-method-card:hover {
+    border-color: var(--planning);
+  }
+  .ifig-fig11 .f11-q-btn:hover:not(.is-active),
+  .ifig-fig11 .f11-group-btn:hover:not(.is-active) {
+    border-color: var(--accent);
+  }
+  .ifig-fig11 .f11-lat-item:hover,
+  .ifig-fig11 .f11-use-card:hover {
+    border-color: var(--acting);
+  }
+}
+
+/* ---------- Responsive: Tablet & Phone (390px) ---------- */
+@media (max-width: 980px) {
+  .ifig-fig11 .f11-a-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ifig-fig11 .f11-a-right {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: none;
+    border-top: 1px solid var(--rail);
+  }
+  .ifig-fig11 .f11-bc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .ifig-fig11 .f11-panel {
+    padding: 12px 11px 13px;
+  }
+  .ifig-fig11 .f11-anchor-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ifig-fig11 .f11-b-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ifig-fig11 .f11-quant-cols,
+  .ifig-fig11 .f11-group-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ifig-fig11 .f11-use-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ifig-fig11 * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

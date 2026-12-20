@@ -189,7 +189,7 @@
           <p class="prose" data-i18n="abstractP2">Motivated by this question, we revisit mobile manipulation from a coordination perspective across wheeled, legged, and hybrid robots. We introduce a functional taxonomy spanning task planning, action generation, and feedback control, and examine competing perspectives on how these functions are distributed and integrated across emerging architectures. We further investigate how data acquisition and processing, together with observation and action representations, capture the spatial and temporal dependencies between mobility and manipulation. By examining existing benchmarks alongside real-world applications, we identify gaps between demonstrated capabilities and the demands of sustained physical interaction. Open challenges include long-horizon autonomy, dynamic whole-body coordination, safe interaction under uncertainty, cross-embodiment transfer, data scaling and continual learning, and coordination-aware evaluation. Ultimately, this survey aims to advance our understanding of when whole-body coordination is essential, how it should be achieved, and what benefits it brings to real-world robotic systems.</p>
 
           <!-- Full-width Roadmap Exhibit (Fig. 1) right after Abstract -->
-          <figure class="clean-figure exhibit-stage stage-wide" id="fig-overview">
+          <figure class="clean-figure exhibit-stage stage-wide" id="fig-overview" data-ifig="fig1">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/Intro.webp?v=20261219" aria-labelledby="fig-overview-caption">
               <img src="assets/figs/Intro.webp?v=20261219" alt="Mobile manipulation from a coordination perspective: door opening illustrates when whole-body coordination is essential (left); the PAC taxonomy, shifting module boundaries, data, and representations explain how it is achieved (center); benchmarks, real-world applications, and open challenges examine what benefits it brings (right)." data-alt="fig1Cap" width="3600" height="2025" loading="lazy" decoding="async" />
             </button>
@@ -224,9 +224,9 @@
                   <g clip-path="url(#doorPlotClip)">
                     <!-- Inactive Stance Envelopes (1 px faint solid outlines, no fill) -->
                     <g id="simRefEnvelopes">
-                      <circle id="simEnvPoor" cx="498" cy="84" r="105" fill="none" stroke="var(--stroke)" stroke-width="1" opacity="0.72"/>
-                      <circle id="simEnvPlanned" cx="467" cy="120" r="105" fill="none" stroke="var(--stroke)" stroke-width="1" opacity="0.72"/>
-                      <circle id="simEnvWider" cx="340" cy="232" r="105" fill="none" stroke="var(--stroke)" stroke-width="1" opacity="0.72"/>
+                      <circle id="simEnvPoor" cx="479" cy="134" r="131" fill="none" stroke="var(--stroke)" stroke-width="1" opacity="0.72"/>
+                      <circle id="simEnvPlanned" cx="400" cy="182" r="131" fill="none" stroke="var(--stroke)" stroke-width="1" opacity="0.72"/>
+                      <circle id="simEnvWider" cx="160" cy="160" r="131" fill="none" stroke="var(--stroke)" stroke-width="1" opacity="0.72"/>
                     </g>
 
                     <!-- Architectural Walls & Doorway -->
@@ -236,7 +236,7 @@
                     <text x="492" y="28" fill="var(--muted)" font-family="var(--font-mono)" font-size="10" data-i18n="simDoorway">Doorway</text>
 
                     <!-- Active Stage Envelope (filled region + solid outline) -->
-                    <circle id="simWorkspace" cx="498" cy="84" r="105" fill="var(--sim-ws-fail)" stroke="var(--accent)" stroke-width="1.5"/>
+                    <circle id="simWorkspace" cx="479" cy="134" r="131" fill="var(--sim-ws-fail)" stroke="var(--accent)" stroke-width="1.5"/>
 
                     <!-- Swept Sector, Door Arc & 20° / 42° / 84° Arc Labels Only -->
                     <path id="simSweepSector" d="" fill="var(--sim-sector-good)" stroke="none"/>
@@ -248,11 +248,11 @@
                       </g>
                       <g id="simMark42" class="sim-landmark">
                         <line x1="381.5" y1="144.4" x2="387.4" y2="149.7" stroke="var(--planning)" stroke-width="1.4"/>
-                        <text x="392" y="157" fill="var(--planning)">42°</text>
+                        <text x="399" y="164" fill="var(--planning)">42°</text>
                       </g>
                       <g id="simMark84" class="sim-landmark">
                         <line x1="285.7" y1="193.2" x2="286.5" y2="201.0" stroke="var(--controlling)" stroke-width="1.4"/>
-                        <text x="287" y="214" text-anchor="middle" fill="var(--controlling-text)">84°</text>
+                        <text x="288" y="225" text-anchor="middle" fill="var(--controlling-text)">84°</text>
                       </g>
                     </g>
                     <path id="simHandleArc" d="" fill="none" stroke="var(--acting)" stroke-width="2.2" stroke-linecap="round"/>
@@ -268,6 +268,12 @@
 
                     <!-- Base Retreat Path Trail (Stage 3) -->
                     <path id="simBaseTrail" d="" fill="none" stroke="var(--controlling)" stroke-width="2" stroke-dasharray="4 4" opacity="0.85"/>
+
+                    <!-- Where the door was asked to go once the hand has lost the handle -->
+                    <g id="simDoorGhost" opacity="0">
+                      <rect x="270" y="39" width="150" height="10" rx="2.5" fill="none" stroke="var(--sim-door-stroke)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                      <circle cx="406" cy="53" r="4.6" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="2 2"/>
+                    </g>
 
                     <!-- Door Panel & Handle -->
                     <g id="simDoorGroup">
@@ -356,20 +362,51 @@
 
           <p class="prose" style="margin-top:28px;" data-i18n="s1P2">Across wheeled manipulators, quadrupeds, bipedal humanoids, and wheel-legged hybrids, deciding how coordination responsibilities should be distributed across a robotic system unfolds into three questions:</p>
 
-          <div class="hairline-3col">
-            <div class="h-col">
-              <h4 data-i18n="q1Head">Q1 · When is coordination essential?</h4>
-              <p data-i18n="q1Body">When does choosing a single stance before contact suffice, and when must the body and hand adjust together throughout interaction?</p>
+          <!-- The survey's three guiding questions (design: Neon, "Monograph Triptych") -->
+          <nav class="q-triptych stage-wide" aria-label="Three guiding questions of the survey">
+            <div class="q-triptych-eyebrow">
+              <span data-i18n="qKicker">Three guiding questions</span>
+              <span class="q-triptych-hint" data-i18n="qHint">Jump to section</span>
             </div>
-            <div class="h-col">
-              <h4 data-i18n="q2Head">Q2 · How should coordination be achieved?</h4>
-              <p data-i18n="q2Body">How are decisions shared across planning, acting, and controlling, and how do data and representations capture their coupling?</p>
-            </div>
-            <div class="h-col">
-              <h4 data-i18n="q3Head">Q3 · What benefits does coordination bring?</h4>
-              <p data-i18n="q3Body">Beyond task success, how does coordination improve execution efficiency, contact safety, disturbance recovery, and sustained operation?</p>
-            </div>
-          </div>
+            <ol class="q-triptych-grid">
+          <li class="q-triptych-item">
+            <a class="q-triptych-col" href="#door-demo" data-dir="up" data-q="1">
+              <div class="q-triptych-top">
+                <span class="q-triptych-id" data-i18n="qTag1" aria-hidden="true">Q1</span>
+                <span class="q-triptych-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+              </div>
+              <h4 class="q-triptych-head q-head" data-i18n="q1Head">Q1 · When is coordination essential?</h4>
+              <div class="q-triptych-rule" aria-hidden="true"></div>
+              <p class="q-triptych-body" data-i18n="q1Body">When does choosing a single stance before contact suffice, and when must the body and hand adjust together throughout interaction?</p>
+              <span class="q-triptych-go"><span data-i18n="qGo1">Door demo · Fig. 1 left</span><span class="q-triptych-arrow" aria-hidden="true">↑</span></span>
+            </a>
+          </li>
+          <li class="q-triptych-item">
+            <a class="q-triptych-col" href="#framework" data-dir="down" data-q="2">
+              <div class="q-triptych-top">
+                <span class="q-triptych-id" data-i18n="qTag2" aria-hidden="true">Q2</span>
+                <span class="q-triptych-bars" aria-hidden="true"><i></i><i class="on"></i><i></i></span>
+              </div>
+              <h4 class="q-triptych-head q-head" data-i18n="q2Head">Q2 · How should coordination be achieved?</h4>
+              <div class="q-triptych-rule" aria-hidden="true"></div>
+              <p class="q-triptych-body" data-i18n="q2Body">How are decisions shared across planning, acting, and controlling, and how do data and representations capture their coupling?</p>
+              <span class="q-triptych-go"><span data-i18n="qGo2">Sections 3–5</span><span class="q-triptych-arrow" aria-hidden="true">↓</span></span>
+            </a>
+          </li>
+          <li class="q-triptych-item">
+            <a class="q-triptych-col" href="#evaluation" data-dir="down" data-q="3">
+              <div class="q-triptych-top">
+                <span class="q-triptych-id" data-i18n="qTag3" aria-hidden="true">Q3</span>
+                <span class="q-triptych-bars" aria-hidden="true"><i></i><i></i><i class="on"></i></span>
+              </div>
+              <h4 class="q-triptych-head q-head" data-i18n="q3Head">Q3 · What benefits does coordination bring?</h4>
+              <div class="q-triptych-rule" aria-hidden="true"></div>
+              <p class="q-triptych-body" data-i18n="q3Body">Beyond task success, how does coordination improve execution efficiency, contact safety, disturbance recovery, and sustained operation?</p>
+              <span class="q-triptych-go"><span data-i18n="qGo3">Sections 6–8</span><span class="q-triptych-arrow" aria-hidden="true">↓</span></span>
+            </a>
+          </li>
+            </ol>
+          </nav>
         </section>
 
         <!-- ===== §2 BACKGROUND ===== -->
@@ -405,7 +442,7 @@
           <h2 data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</h2>
           <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms at Each Functional Layer</h3>
 
-          <figure class="clean-figure exhibit-stage stage-wide" id="coordination-mechanisms">
+          <figure class="clean-figure exhibit-stage stage-wide" id="coordination-mechanisms" data-ifig="fig3">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" aria-labelledby="coordination-mechanisms-caption">
               <img src="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" alt="Coordination mechanisms across functional layers: in Planning, explicit planners and LLM agents select subtasks or generate programs; in Acting, visuomotor policies, VLAs, WAMs, and LLMs generate coordinated motion targets; in Controlling, model-based, learned, and hybrid whole-body controllers realize targets under real-time feedback." data-alt="fig3Cap" width="2600" height="1529" loading="lazy" decoding="async" />
             </button>
@@ -592,7 +629,7 @@
 
           <h3 id="framework-generalists" data-i18n="generalTitle">Generalist Agents or Robotics Specialists?</h3>
           <p class="prose" data-i18n="generalLead">When an upstream model must coordinate both body and limb motions, how does it acquire that expertise: can a generalist foundation model rely on tools, commands, and code, or must a model learn robot actions as a native modality alongside language? Robot training and native action output remain distinct—a robot-trained model can emit structured text commands, and a generalist can invoke a learned policy as a tool.</p>
-          <figure class="clean-figure exhibit-stage stage-wide" id="generalist-specialist">
+          <figure class="clean-figure exhibit-stage stage-wide" id="generalist-specialist" data-ifig="fig5">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/generalist-specialist.webp?v=20261219" aria-labelledby="generalist-specialist-caption">
               <img src="assets/figs/generalist-specialist.webp?v=20261219" width="1263" height="738" loading="lazy" decoding="async" alt="Tool-using generalists vs. action-native robotics specialists. A generalist coordinates motion through tools, commands, or programs (left), whereas a specialist learns to predict actions natively alongside language (right). Both support cross-layer capabilities: a specialist can reason across tasks, and a generalist can invoke a learned policy as a tool." data-alt="fig5Cap" />
             </button>
@@ -625,7 +662,7 @@
           </div>
           <div class="tab-panel active" id="tab-sources">
             <p class="prose" data-i18n="sourcesBody">Training data come from four complementary sources: human videos offer broad scene and task scale; sensorized demonstrations add tracked hand, body, or contact measurements; robot teleoperation records embodiment-matched states and commands; and simulation provides controllable scene state and repeatable rare events.</p>
-          <figure class="clean-figure exhibit-stage stage-wide" id="data-sources">
+          <figure class="clean-figure exhibit-stage stage-wide" id="data-sources" data-ifig="fig6">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-sources.webp?v=20261219" aria-labelledby="data-sources-caption">
               <img src="assets/figs/data-sources.webp?v=20261219" alt="Data sources and their trade-offs in mobile manipulation: collection-scale pyramid (left), representative acquisition setups linked to Appendix Tables A.1–A.4 (middle), and qualitative comparison across five coordination-relevant dimensions (right)." data-alt="fig6Cap" width="3200" height="1269" loading="lazy" decoding="async" />
             </button>
@@ -634,7 +671,7 @@
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/data-sources.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
-          <figure class="clean-figure exhibit-stage stage-wide" id="sensorized-demonstrations">
+          <figure class="clean-figure exhibit-stage stage-wide" id="sensorized-demonstrations" data-ifig="fig7">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/sensorized-demonstrations.webp?v=20261219" aria-labelledby="sensorized-demonstrations-caption">
               <img src="assets/figs/sensorized-demonstrations.webp?v=20261219" alt="Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion." data-alt="fig7Cap" width="2600" height="1362" loading="lazy" decoding="async" />
             </button>
@@ -646,7 +683,7 @@
           </div>
           <div class="tab-panel" id="tab-pipeline">
             <p class="prose" data-i18n="processBody">Heterogeneous streams often run on separate clocks and moving body frames—and when wheels or feet slip, realized motion diverges from commanded actions. Screening, temporal alignment, 3D reconstruction, kinematic adaptation, and multi-track validation turn raw logs into supervision that preserves body–hand coordination.</p>
-          <figure class="clean-figure exhibit-stage stage-wide" id="data-processing">
+          <figure class="clean-figure exhibit-stage stage-wide" id="data-processing" data-ifig="fig8">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-processing.webp?v=pac-14-v1" aria-labelledby="data-processing-caption">
               <img src="assets/figs/data-processing.webp?v=pac-14-v1" alt="End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation." data-alt="fig8Cap" width="3601" height="4079" loading="lazy" decoding="async" />
             </button>
@@ -668,7 +705,7 @@
           </div>
           <div class="tab-panel active" id="tab-repr">
             <p class="prose" data-i18n="actionBody">An action parameterization defines what the policy commands and what the controller must infer. When turning with a tray, a policy can command base velocities and arm joints directly, or specify task-space gripper targets and delegate whole-body allocation to a controller.</p>
-          <figure class="clean-figure exhibit-stage stage-wide" id="action-spaces">
+          <figure class="clean-figure exhibit-stage stage-wide" id="action-spaces" data-ifig="fig9">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-spaces.webp?v=20261219" aria-labelledby="action-spaces-caption">
               <img src="assets/figs/action-spaces.webp?v=20261219" alt="Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller." data-alt="fig9Cap" width="2600" height="1582" loading="lazy" decoding="async" />
             </button>
@@ -680,7 +717,7 @@
           </div>
           <div class="tab-panel" id="tab-frames">
             <p class="prose" data-i18n="frameBody">A reference frame determines which relative motions a policy must represent: a world frame preserves shared scene goals from different starts, a base frame highlights arm compensation on slopes, a gripper frame isolates bimanual relative motion during pouring, an object frame aligns articulated paths, and a camera frame couples reach direction to visual observations.</p>
-          <figure class="clean-figure exhibit-stage stage-wide" id="reference-frames">
+          <figure class="clean-figure exhibit-stage stage-wide" id="reference-frames" data-ifig="fig10">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/reference-frames.webp?v=20261219" aria-labelledby="reference-frames-caption">
               <img src="assets/figs/reference-frames.webp?v=20261219" alt="Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy." data-alt="fig10Cap" width="2600" height="2339" loading="lazy" decoding="async" />
             </button>
@@ -692,7 +729,7 @@
           </div>
           <div class="tab-panel" id="tab-encoding">
             <p class="prose" data-i18n="encodingBody">Action encoding specifies how targets are anchored over time and represented for learning. Within an action chunk, targets may be absolute poses, offsets from the chunk start, or stepwise increments—and advancing base commands by a lead time Δτ can offset slower base response so base and hand arrive together.</p>
-          <figure class="clean-figure exhibit-stage stage-wide" id="action-encoding">
+          <figure class="clean-figure exhibit-stage stage-wide" id="action-encoding" data-ifig="fig11">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-encoding.webp?v=20261219" aria-labelledby="action-encoding-caption">
               <img src="assets/figs/action-encoding.webp?v=20261219" alt="Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes." data-alt="fig11Cap" width="2600" height="1771" loading="lazy" decoding="async" />
             </button>
@@ -742,7 +779,7 @@
 
             <h3 data-i18n="performanceTitle">Performance on Mobile Manipulation Benchmarks</h3>
             <p class="prose" data-i18n="performanceBody">The survey compares reported task success across seven simulated capability dimensions: long-horizon planning, active perception, memory, whole-body coordination, fine manipulation, instruction generalization, and human–robot interaction. Only three settings report both agent-based and non-agent-based entries: in the 2026 BEHAVIOR-1K Challenge (long-horizon planning), top entries reached 48.2% and 41.2% full-task success, whereas on EBench Instruction the order reversed at 44.6% and 60.0%.</p>
-            <figure class="clean-figure exhibit-stage stage-wide" id="benchmark-results">
+            <figure class="clean-figure exhibit-stage stage-wide" id="benchmark-results" data-ifig="fig12">
               <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/benchmark-results.webp?v=20261219" aria-labelledby="benchmark-results-caption">
                 <img src="assets/figs/benchmark-results.webp?v=20261219" alt="Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting." data-alt="fig12Cap" width="3600" height="2724" loading="lazy" decoding="async" />
               </button>
@@ -782,7 +819,7 @@
                 <button type="button" class="fig-inspect-btn timeline-zoom-btn" data-lightbox="assets/figs/industry-timeline.webp?v=20261219" title="Inspect full resolution" aria-label="Inspect full resolution" data-i18n="btnInspect">Inspect</button>
               </figcaption>
             </figure>
-            <figure class="clean-figure exhibit-stage stage-wide" id="application-domains">
+            <figure class="clean-figure exhibit-stage stage-wide" id="application-domains" data-ifig="fig14">
               <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/application.webp?v=20261219" aria-labelledby="application-domains-caption">
                 <img src="assets/figs/application.webp?v=20261219" alt="Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1." data-alt="fig14Cap" width="3601" height="2635" loading="lazy" decoding="async" />
               </button>

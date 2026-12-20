@@ -1,0 +1,525 @@
+/* Interactive Fig. 14 — Representative Real-World Applications
+ * Scoped under .ifig-fig14; uses Ora light tokens from styles.css. */
+
+.ifig-fig14 {
+  --f14-everyday: var(--planning, #37649E);
+  --f14-everyday-ink: var(--planning, #37649E);
+  --f14-prof: var(--acting, #2C7C83);
+  --f14-prof-ink: var(--controlling-text, #2C6E4F);
+  --f14-dynamic: #6A5CA3;
+  --f14-dynamic-ink: #4F4282;
+
+  --f14-demo: var(--planning, #37649E);
+  --f14-trial: var(--highlight, #B07C06);
+  --f14-deployed: var(--controlling, #3D936A);
+  --f14-deployed-ink: var(--controlling-text, #2C6E4F);
+
+  position: relative;
+  width: 100%;
+  background: var(--box, #FBFAF6);
+  border: 1px solid var(--stroke, #DDD7CA);
+  border-radius: var(--radius-md, 8px);
+  color: var(--ink, #1D1B18);
+  font-family: var(--font-sans, 'Mona Sans', system-ui, sans-serif);
+  overflow: hidden;
+}
+
+.ifig-fig14 *,
+.ifig-fig14 *::before,
+.ifig-fig14 *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Top editorial filter bar ---------- */
+.ifig-fig14 .f14-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rail, #E7E3D9);
+  background: color-mix(in srgb, var(--panel, #F4F2EC) 58%, var(--box, #FBFAF6));
+}
+
+.ifig-fig14 .f14-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.ifig-fig14 .f14-pill {
+  --tone: var(--ink, #1D1B18);
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 29px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--rail, #E7E3D9);
+  background: var(--box, #FBFAF6);
+  color: var(--muted, #615C55);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.ifig-fig14 .f14-pill[data-sector="Everyday Services"]       { --tone: var(--f14-everyday); }
+.ifig-fig14 .f14-pill[data-sector="Professional Operations"] { --tone: var(--f14-prof); }
+.ifig-fig14 .f14-pill[data-sector="Dynamic Interaction"]     { --tone: var(--f14-dynamic); }
+.ifig-fig14 .f14-pill[data-status="Demo"]                    { --tone: var(--f14-demo); }
+.ifig-fig14 .f14-pill[data-status="Field trial"]             { --tone: var(--f14-trial); }
+.ifig-fig14 .f14-pill[data-status="Deployed"]                { --tone: var(--f14-deployed); }
+
+.ifig-fig14 .f14-pill.is-active {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 11%, var(--box, #FBFAF6));
+  color: var(--ink, #1D1B18);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ifig-fig14 .f14-pill:hover {
+    border-color: var(--tone);
+    color: var(--ink, #1D1B18);
+  }
+}
+
+.ifig-fig14 .f14-pill-count {
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 10px;
+  color: var(--muted, #615C55);
+  font-variant-numeric: tabular-nums;
+}
+
+.ifig-fig14 .f14-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone);
+  flex: none;
+}
+
+.ifig-fig14 .f14-status-svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  display: block;
+}
+
+.ifig-fig14 .f14-pill:focus-visible,
+.ifig-fig14 .f14-tile:focus-visible,
+.ifig-fig14 .f14-arc-btn:focus-visible,
+.ifig-fig14 .f14-wheel-status-btn:focus-visible,
+.ifig-fig14 .f14-app-link:focus-visible {
+  outline: 2px solid var(--accent, #CF5F33);
+  outline-offset: 2px;
+}
+
+/* ---------- Radial 3x4 Editorial Grid (mirrors application.webp) ---------- */
+.ifig-fig14 .f14-grid {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto auto auto;
+  gap: 10px 12px;
+  align-items: stretch;
+  background: color-mix(in srgb, var(--panel, #F4F2EC) 30%, var(--box, #FBFAF6));
+}
+
+/* Explicit placement matching application.webp */
+.ifig-fig14 .f14-tile[data-id="retail"]       { grid-column: 1; grid-row: 1; }
+.ifig-fig14 .f14-tile[data-id="food"]         { grid-column: 2; grid-row: 1; }
+.ifig-fig14 .f14-tile[data-id="sports"]       { grid-column: 3; grid-row: 1; }
+.ifig-fig14 .f14-tile[data-id="household"]    { grid-column: 1; grid-row: 2; }
+.ifig-fig14 .f14-wheel-cell                   { grid-column: 2; grid-row: 2 / span 2; }
+.ifig-fig14 .f14-tile[data-id="public"]       { grid-column: 3; grid-row: 2; }
+.ifig-fig14 .f14-tile[data-id="logistics"]    { grid-column: 1; grid-row: 3; }
+.ifig-fig14 .f14-tile[data-id="construction"] { grid-column: 3; grid-row: 3; }
+.ifig-fig14 .f14-tile[data-id="manufacturing"]{ grid-column: 1; grid-row: 4; }
+.ifig-fig14 .f14-tile[data-id="maintenance"]  { grid-column: 2; grid-row: 4; }
+.ifig-fig14 .f14-tile[data-id="healthcare"]   { grid-column: 3; grid-row: 4; }
+
+/* ---------- Central SVG Wheel ---------- */
+.ifig-fig14 .f14-wheel-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  min-width: 0;
+}
+
+.ifig-fig14 .f14-wheel-svg {
+  width: 100%;
+  max-width: 316px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.ifig-fig14 .f14-arc-btn {
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+
+.ifig-fig14 .f14-arc-path {
+  transition: fill-opacity 180ms ease, stroke-width 180ms ease, transform 180ms ease;
+  transform-origin: 170px 170px;
+}
+
+.ifig-fig14 .f14-arc-btn.is-dim {
+  opacity: 0.3;
+}
+
+.ifig-fig14 .f14-arc-btn.is-active .f14-arc-path {
+  transform: scale(1.028);
+}
+
+.ifig-fig14 .f14-arc-text {
+  font-family: var(--font-sans, 'Mona Sans', system-ui, sans-serif);
+  font-size: 12.2px;
+  font-weight: 600;
+  fill: var(--box, #FBFAF6);
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.ifig-fig14 .f14-wheel-title {
+  font-family: var(--font-display, 'Mona Sans', system-ui, sans-serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  fill: var(--ink, #1D1B18);
+  pointer-events: none;
+}
+
+.ifig-fig14 .f14-wheel-sub {
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 9.8px;
+  font-weight: 600;
+  fill: var(--muted, #615C55);
+  pointer-events: none;
+}
+
+.ifig-fig14 .f14-wheel-status-btn {
+  cursor: pointer;
+  transition: opacity 140ms ease;
+}
+
+.ifig-fig14 .f14-wheel-status-btn.is-dim {
+  opacity: 0.38;
+}
+
+.ifig-fig14 .f14-wheel-status-label {
+  font-family: var(--font-sans, 'Mona Sans', system-ui, sans-serif);
+  font-size: 10.8px;
+  font-weight: 500;
+  fill: var(--ink, #1D1B18);
+}
+
+/* ---------- Photo Application Tiles ---------- */
+.ifig-fig14 .f14-tile {
+  --sec-color: var(--f14-everyday);
+  --sec-ink: var(--f14-everyday-ink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 7px;
+  border: 1px solid var(--stroke, #DDD7CA);
+  border-top: 3px solid var(--sec-color);
+  background: var(--box, #FBFAF6);
+  overflow: hidden;
+  cursor: pointer;
+  transition: opacity 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.ifig-fig14 .f14-tile[data-sector="Everyday Services"]       { --sec-color: var(--f14-everyday); --sec-ink: var(--f14-everyday-ink); }
+.ifig-fig14 .f14-tile[data-sector="Professional Operations"] { --sec-color: var(--f14-prof); --sec-ink: var(--f14-prof-ink); }
+.ifig-fig14 .f14-tile[data-sector="Dynamic Interaction"]     { --sec-color: var(--f14-dynamic); --sec-ink: var(--f14-dynamic-ink); }
+
+.ifig-fig14 .f14-tile.is-dim {
+  opacity: 0.28;
+}
+
+.ifig-fig14 .f14-tile.is-selected {
+  border-color: var(--sec-color);
+  box-shadow: 0 0 0 1.5px var(--sec-color);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ifig-fig14 .f14-tile:hover {
+    border-color: var(--sec-color);
+    transform: translateY(-1px);
+  }
+}
+
+.ifig-fig14 .f14-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1062 / 384;
+  background: var(--panel, #F4F2EC);
+  overflow: hidden;
+}
+
+.ifig-fig14 .f14-photo-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ifig-fig14 .f14-match-tag {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--box, #FBFAF6) 92%, transparent);
+  border: 1px solid var(--stroke, #DDD7CA);
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--ink, #1D1B18);
+  pointer-events: none;
+}
+
+.ifig-fig14 .f14-tile-body {
+  padding: 7px 9px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ifig-fig14 .f14-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ifig-fig14 .f14-tile-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink, #1D1B18);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ifig-fig14 .f14-tile-sys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted, #615C55);
+  flex-shrink: 0;
+}
+
+.ifig-fig14 .f14-tile-task {
+  font-size: 11px;
+  line-height: 1.32;
+  color: var(--muted, #615C55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Bottom Appendix Table B.1 Inspector ---------- */
+.ifig-fig14 .f14-inspector {
+  border-top: 1px solid var(--rail, #E7E3D9);
+  padding: 12px 16px 14px;
+  background: var(--box, #FBFAF6);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ifig-fig14 .f14-insp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.ifig-fig14 .f14-insp-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ifig-fig14 .f14-insp-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #1D1B18);
+}
+
+.ifig-fig14 .f14-insp-meta {
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 11px;
+  color: var(--muted, #615C55);
+}
+
+.ifig-fig14 .f14-app-link {
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent-text, #A8461F);
+  text-decoration: none;
+  padding: 3px 6px;
+  border-radius: 4px;
+  transition: background-color 140ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ifig-fig14 .f14-app-link:hover {
+    background: color-mix(in srgb, var(--accent, #CF5F33) 10%, transparent);
+    text-decoration: none;
+  }
+}
+
+.ifig-fig14 .f14-insp-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted, #615C55);
+}
+
+.ifig-fig14 .f14-b1-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 6px 10px;
+}
+
+.ifig-fig14 .f14-b1-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--rail, #E7E3D9);
+  background: color-mix(in srgb, var(--panel, #F4F2EC) 40%, var(--box, #FBFAF6));
+  transition: opacity 150ms ease, border-color 150ms ease;
+}
+
+.ifig-fig14 .f14-b1-row.is-featured {
+  border-color: var(--stroke, #DDD7CA);
+  background: var(--box, #FBFAF6);
+}
+
+.ifig-fig14 .f14-b1-row.is-status-dim {
+  opacity: 0.42;
+}
+
+.ifig-fig14 .f14-b1-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ifig-fig14 .f14-b1-sys {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink, #1D1B18);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ifig-fig14 .f14-b1-feat-dot {
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 9.5px;
+  font-weight: 500;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--panel, #F4F2EC);
+  color: var(--muted, #615C55);
+}
+
+.ifig-fig14 .f14-b1-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 10px;
+  color: var(--muted, #615C55);
+  flex-shrink: 0;
+}
+
+.ifig-fig14 .f14-b1-emb {
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 10px;
+  color: var(--muted, #615C55);
+}
+
+.ifig-fig14 .f14-b1-task {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink-body, #3A3631);
+}
+
+/* ---------- Responsive: Tablet & Phone ---------- */
+@media (max-width: 900px) {
+  .ifig-fig14 .f14-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .ifig-fig14 .f14-wheel-cell {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 4px 0 8px;
+  }
+
+  .ifig-fig14 .f14-wheel-svg {
+    max-width: 268px;
+  }
+
+  .ifig-fig14 .f14-tile[data-id] {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .ifig-fig14 .f14-bar {
+    padding: 9px 10px;
+  }
+
+  .ifig-fig14 .f14-pill {
+    font-size: 11px;
+    padding: 3px 7px;
+    min-height: 27px;
+  }
+
+  .ifig-fig14 .f14-grid {
+    padding: 10px;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .ifig-fig14 .f14-wheel-svg {
+    max-width: 248px;
+  }
+
+  .ifig-fig14 .f14-inspector {
+    padding: 10px 12px 12px;
+  }
+
+  .ifig-fig14 .f14-b1-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ifig-fig14 .f14-tile,
+  .ifig-fig14 .f14-arc-btn,
+  .ifig-fig14 .f14-arc-path {
+    transition: none;
+  }
+}

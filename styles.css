@@ -174,6 +174,17 @@
   --scene-visor: #121519;
   --scene-eye: #DCF7FF;
   --scene-eye-glow: #7CE0FA;
+  /* Hero robot "Bento": soft ivory shells over visible mechanisms. */
+  --robot-shell: #F7F5EF;
+  --robot-alloy: #C9C4BA;
+  --robot-joint: #5B554E;
+  --robot-rubber: #393632;
+  --robot-eye: #2A2622;
+  --robot-liner: #B5CEC0;
+  --robot-rim: #DDD7CA;
+  --robot-bolt: #756E66;
+  --robot-sage-soft: #78AF92;
+  --robot-blush: #E29274;
   --scene-oak: #C79560;
   --scene-oak-dark: #8E5F32;
   --scene-oak-light: #DFBA8C;
@@ -1313,6 +1324,250 @@ html[lang="zh-CN"] .prose {
 
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
+
+/* ---------- Interactive figures ---------- */
+.ifig-host { width: 100%; min-width: 0; }
+figure.ifig-ready > .clean-figure-frame { display: none; }
+
+/* ---------- The Three Guiding Questions (Neon: Monograph Triptych) ---------- */
+.q-triptych {
+  max-width: var(--stage-w, 1160px);
+  margin: 34px auto 0;
+}
+
+.q-triptych-eyebrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+html[lang="zh-CN"] .q-triptych-eyebrow {
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.q-triptych-hint {
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.q-triptych-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--stroke);
+}
+
+.q-triptych-item {
+  display: flex;
+  border-right: 1px solid var(--stroke);
+}
+.q-triptych-item:last-child {
+  border-right: none;
+}
+
+.q-triptych-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 28px 32px 24px;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  transition: background-color 180ms ease;
+}
+.q-triptych-item:first-child .q-triptych-col { padding-left: 0; padding-right: 34px; }
+.q-triptych-item:last-child .q-triptych-col { padding-left: 34px; padding-right: 0; }
+
+/* Crisp 2.5px terracotta top bar over the ink rule on hover/focus */
+.q-triptych-col::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1.5px;
+  height: 2.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.q-triptych-col:hover::before,
+.q-triptych-col:focus-visible::before {
+  transform: scaleX(1);
+}
+.q-triptych-col:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.q-triptych-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.q-triptych-id {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  transition: color 160ms ease;
+}
+.q-triptych-col:hover .q-triptych-id,
+.q-triptych-col:focus-visible .q-triptych-id {
+  color: var(--accent-text);
+}
+
+/* Tiny 3-part schematic locator tying Q1/Q2/Q3 to the 3 survey arcs / Fig. 1 L/C/R */
+.q-triptych-bars {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.q-triptych-bars i {
+  display: block;
+  width: 12px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--stroke);
+  transition: background-color 160ms ease, width 180ms ease;
+}
+.q-triptych-bars i.on {
+  background: var(--accent);
+  width: 16px;
+}
+
+.q-triptych-head {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  font-stretch: 102%;
+  letter-spacing: -0.022em;
+  line-height: 1.24;
+  color: var(--ink);
+  text-wrap: balance;
+  min-height: 2.48em;
+}
+html[lang="zh-CN"] .q-triptych-head {
+  min-height: 0;
+}
+
+.q-triptych-rule {
+  width: 24px;
+  height: 1px;
+  background: var(--stroke);
+  margin: 18px 0 16px;
+  transition: width 200ms ease, background-color 180ms ease;
+}
+.q-triptych-col:hover .q-triptych-rule,
+.q-triptych-col:focus-visible .q-triptych-rule {
+  width: 44px;
+  background: var(--accent);
+}
+
+.q-triptych-body {
+  margin: 0 0 24px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.64;
+  color: var(--ink-body);
+  flex: 1;
+  transition: color 160ms ease;
+}
+.q-triptych-col:hover .q-triptych-body,
+.q-triptych-col:focus-visible .q-triptych-body {
+  color: var(--ink);
+}
+
+.q-triptych-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rail);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.q-triptych-arrow {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+.q-triptych-col:hover .q-triptych-go,
+.q-triptych-col:focus-visible .q-triptych-go {
+  color: var(--accent-text);
+  border-top-color: var(--stroke);
+}
+.q-triptych-col[data-dir="up"]:hover .q-triptych-arrow,
+.q-triptych-col[data-dir="up"]:focus-visible .q-triptych-arrow {
+  transform: translateY(-2.5px);
+}
+.q-triptych-col[data-dir="down"]:hover .q-triptych-arrow,
+.q-triptych-col[data-dir="down"]:focus-visible .q-triptych-arrow {
+  transform: translateY(2.5px);
+}
+
+@media (max-width: 860px) {
+  .q-triptych-grid {
+    grid-template-columns: 1fr;
+  }
+  .q-triptych-item {
+    border-right: none;
+    border-bottom: 1px solid var(--stroke);
+  }
+  .q-triptych-item:last-child { border-bottom: none; }
+  .q-triptych-col,
+  .q-triptych-item:first-child .q-triptych-col,
+  .q-triptych-item:last-child .q-triptych-col {
+    padding: 22px 0 20px;
+  }
+  .q-triptych-top { margin-bottom: 10px; }
+  .q-triptych-head { font-size: 20px; min-height: 0; }
+  .q-triptych-rule { margin: 14px 0 12px; }
+  .q-triptych-body { margin-bottom: 16px; font-size: 14.5px; }
+  .q-triptych-hint { display: none; }
+}
+
+/* The "Q1 · " prefix stays in the heading text for readers and search, but the
+   visible tag sits in the top row. */
+.q-triptych-head .q-tag,
+.q-triptych-head .q-sep {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .q-triptych-col,
+  .q-triptych-col::before,
+  .q-triptych-id,
+  .q-triptych-bars i,
+  .q-triptych-rule,
+  .q-triptych-body,
+  .q-triptych-go,
+  .q-triptych-arrow { transition: none !important; }
+  .q-triptych-col:hover .q-triptych-arrow { transform: none !important; }
+}
 
 /* ---------- Editorial 3-Column & 2-Column Ledgers (Replaces blue-tick card trios) ---------- */
 .hairline-3col {

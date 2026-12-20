@@ -951,7 +951,7 @@ function initPickScene() {
     const depth = (state.base.x - fl.cx) * ca + (state.base.z - fl.cz) * sa;
     // Reserve headroom near the far wall without sending the near corners
     // below the frame. Estimate against a standing robot to avoid zoom bob.
-    const headTop = 1.53 * ce - depth * se;
+    const headTop = 1.36 * ce - depth * se;
     const headSpace = rig.narrow ? 0.34 : 0.39;
     const footSpace = rig.narrow ? 0.38 : 0.41;
     const height = Math.max(width / rig.aspect, (nearEdge + headTop) / (headSpace + footSpace));
@@ -1197,7 +1197,7 @@ function initPickScene() {
       cursorReason.classList.remove('visible');
     }
 
-    morphi.applyState(state);
+    morphi.applyState(state, camera.position);
     updateCameraFollow(state, dt, snapCam);
     syncObjectsAndQueue(state);
     syncPlanAndTraces(state);

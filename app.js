@@ -49,6 +49,84 @@ const boundaryAnim = {
 
 const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Question cards: style the "Q1 · " tag apart from the question itself.
+// The text content stays exactly as written in the paper.
+/* ---------- Interactive figures (assets/ifig/<name>/fig.js) ----------
+   Each module mounts next to the original image, which stays in the page as
+   the fallback and in the lightbox (caption "Inspect" button). */
+const IFIG_INSTANCES = [];
+function ifigGo(href, event) {
+  const target = href && href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
+  if (!target) return;
+  if (event && typeof event.preventDefault === 'function') event.preventDefault();
+  // Open the tab that holds the target, if any, before scrolling to it.
+  const panel = target.closest('.tab-panel');
+  if (panel && !panel.classList.contains('active')) {
+    const tab = document.querySelector(`[aria-controls="${panel.id}"]`);
+    if (tab) tab.click();
+  }
+  target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  if (history.replaceState) history.replaceState(null, '', href);
+}
+function mountInteractiveFigure(fig) {
+  const name = fig.dataset.ifig;
+  const base = `assets/ifig/${name}/`;
+  const ver = 'v=20261220-ifig';
+  const frame = fig.querySelector('.clean-figure-frame');
+  const img = frame ? frame.querySelector('img') : null;
+  const cssReady = new Promise(resolve => {
+    if (document.querySelector(`link[data-ifig-css="${name}"]`)) return resolve();
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `${base}fig.css?${ver}` });
+    link.dataset.ifigCss = name;
+    link.onload = link.onerror = () => resolve();
+    document.head.appendChild(link);
+  });
+  Promise.all([cssReady, import(`./${base}fig.js?${ver}`)]).then(([, mod]) => {
+    const host = document.createElement('div');
+    host.className = 'ifig-host';
+    fig.insertBefore(host, frame || fig.firstChild);
+    const imageSrc = img ? img.getAttribute('src') : undefined;
+    const instance = mod.mount(host, {
+      lang: CURRENT_LANG,
+      imageSrc,
+      src: imageSrc,
+      tablesUrl: 'data/tables.json',
+      onTableLink: () => ifigGo('#datasets'),
+      onApplicationsLink: detail => ifigGo('#applications', detail && detail.event),
+      onNavigate: detail => ifigGo(detail && detail.href, detail && detail.event),
+    });
+    IFIG_INSTANCES.push(instance);
+    fig.classList.add('ifig-ready');
+  }).catch(err => console.warn('[ifig] could not load', name, err));
+}
+function initInteractiveFigures() {
+  const figs = document.querySelectorAll('figure[data-ifig]');
+  if (!figs.length) return;
+  if (!('IntersectionObserver' in window)) { figs.forEach(mountInteractiveFigure); return; }
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      mountInteractiveFigure(e.target);
+    }
+  }, { rootMargin: '900px 0px' });
+  figs.forEach(f => io.observe(f));
+}
+
+function formatQuestionHeads() {
+  document.querySelectorAll('.q-head').forEach(el => {
+    const text = el.textContent, cut = text.indexOf(' · ');
+    if (cut < 0) return;
+    el.replaceChildren(
+      Object.assign(document.createElement('span'), { className: 'q-tag', textContent: text.slice(0, cut) }),
+      Object.assign(document.createElement('span'), { className: 'q-sep', textContent: ' · ' }),
+      Object.assign(document.createElement('span'), { className: 'q-text', textContent: text.slice(cut + 3) }),
+    );
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { formatQuestionHeads(); initInteractiveFigures(); });
+else { formatQuestionHeads(); initInteractiveFigures(); }
+
 /* ---------- Bilingual Copy ---------- */
 const I18N = {
   en: {
@@ -158,6 +236,14 @@ const I18N = {
     q2Head: 'Q2 · How should coordination be achieved?',
     q2Body: 'How are decisions shared across planning, acting, and controlling, and how do data and representations capture their coupling?',
     q3Head: 'Q3 · What benefits does coordination bring?',
+    qGo1: 'Door demo · Fig. 1 left',
+    qKicker: 'Three guiding questions',
+    qHint: 'Jump to section',
+    qTag1: 'Q1',
+    qTag2: 'Q2',
+    qTag3: 'Q3',
+    qGo2: 'Sections 3–5',
+    qGo3: 'Sections 6–8',
     q3Body: 'Beyond task success, how does coordination improve execution efficiency, contact safety, disturbance recovery, and sustained operation?',
     s2Title: "Mechanisms of Coordination between Mobility and Manipulation",
     s2TimelineTitle: "Advancements in Mobile Manipulation",
@@ -430,6 +516,14 @@ const I18N = {
     q2Head: '问题二 · 如何实现全身协调？',
     q2Body: '规划、动作生成与实时控制如何分担协调决策？数据与表示又如何刻画二者的时空耦合？',
     q3Head: '问题三 · 全身协调带来哪些收益？',
+    qGo1: '开门演示 · 图 1 左',
+    qKicker: '核心三问 · 综述脉络',
+    qHint: '点击跳转至对应章节',
+    qTag1: '问题一',
+    qTag2: '问题二',
+    qTag3: '问题三',
+    qGo2: '第 3–5 节',
+    qGo3: '第 6–8 节',
     q3Body: '除任务成功率外，全身协调如何提升执行效率、接触安全性、抗扰恢复与长期连续作业能力？',
     s2Title: "移动与操作之间的协调机制",
     s2TimelineTitle: "移动操作研究进展",
@@ -769,28 +863,11 @@ function updateCoverMeta() {
 }
 
 /* ---------- §1 Interactive Door-Opening Coordination Demo ---------- */
-function solve2LinkIK(bx, by, tx, ty, l1, l2) {
-  let dx = tx - bx, dy = ty - by;
-  const rawDist = Math.hypot(dx, dy);
-  let dist = rawDist;
-  const maxR = l1 + l2 - 1;
-  if (dist > maxR) {
-    dx = (dx / dist) * maxR;
-    dy = (dy / dist) * maxR;
-    dist = maxR;
-  }
-  dist = Math.max(dist, Math.abs(l1 - l2) + 2);
-  const baseA = Math.atan2(dy, dx);
-  const cosA = Math.max(-1, Math.min(1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)));
-  const aA = Math.acos(cosA);
-  return {
-    ex: bx + l1 * Math.cos(baseA + aA * 0.85),
-    ey: by + l1 * Math.sin(baseA + aA * 0.85),
-    gx: bx + dx,
-    gy: by + dy,
-    clamped: rawDist > maxR + 0.5,
-  };
-}
+// Top-down door geometry (SVG px). The hinge is at (270, 44); the 150 px door
+// swings toward the room, its handle 136 px out on the room-side face.
+const DOOR_HINGE = { x: 270, y: 44 };
+// Arm reach (68 + 63 px) is about 0.87 door widths, as on real mobile manipulators.
+const DOOR_LEN = 150, DOOR_HALF_T = 5, DOOR_L1 = 68, DOOR_L2 = 63, DOOR_BASE_R = 28;
 
 function doorHandleCoords(doorAngle) {
   const rad = (doorAngle * Math.PI) / 180;
@@ -802,17 +879,72 @@ function doorHandleCoords(doorAngle) {
   };
 }
 
-const DOOR_MODES = ['poor', 'planned', 'wider'];
-const DOOR_POOR_STANCE = { x: 498, y: 84, angle: -150, limit: 20.4 };
-const DOOR_PLANNED_STANCE = { x: 467, y: 120, angle: -124, limit: 42.3 };
-const DOOR_STEPBACK_END = { x: 340, y: 232 };
+function doorPointSegDist(p, a, b) {
+  const vx = b.x - a.x, vy = b.y - a.y;
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.y - a.y) * vy) / (vx * vx + vy * vy)));
+  return Math.hypot(p.x - a.x - t * vx, p.y - a.y - t * vy);
+}
 
+// Closest distance between segments pq and ab (none of the links may cut the door).
+function doorSegDist(p, q, a, b) {
+  const cross = (o, s, t) => (s.x - o.x) * (t.y - o.y) - (s.y - o.y) * (t.x - o.x);
+  const d1 = cross(a, b, p), d2 = cross(a, b, q), d3 = cross(p, q, a), d4 = cross(p, q, b);
+  if (((d1 > 0) !== (d2 > 0)) && ((d3 > 0) !== (d4 > 0))) return 0;
+  return Math.min(doorPointSegDist(p, a, b), doorPointSegDist(q, a, b), doorPointSegDist(a, p, q), doorPointSegDist(b, p, q));
+}
+
+// Two-link reach that respects the door: exact link lengths, the body clear of
+// the swing and in front of the door (the side the handle faces), no link
+// through the panel, and the hand arriving from the handle's side. Returns
+// null when the handle cannot be held from this base pose.
+function doorReach(bx, by, doorAngle) {
+  const rad = (doorAngle * Math.PI) / 180;
+  const n = { x: -Math.sin(rad), y: Math.cos(rad) };
+  const { hx, hy, tipX, tipY } = doorHandleCoords(doorAngle);
+  const B = { x: bx, y: by }, tip = { x: tipX, y: tipY }, G = { x: hx, y: hy };
+  if (doorPointSegDist(B, DOOR_HINGE, tip) < DOOR_BASE_R + DOOR_HALF_T) return null;
+  if ((bx - DOOR_HINGE.x) * n.x + (by - DOOR_HINGE.y) * n.y < DOOR_BASE_R * 0.5) return null;
+  const dx = hx - bx, dy = hy - by, dist = Math.hypot(dx, dy);
+  if (dist > DOOR_L1 + DOOR_L2 - 0.5 || dist < Math.abs(DOOR_L1 - DOOR_L2) + 1) return null;
+  const heading = Math.atan2(dy, dx);
+  const bend = Math.acos(Math.max(-1, Math.min(1, (DOOR_L1 ** 2 + dist ** 2 - DOOR_L2 ** 2) / (2 * DOOR_L1 * dist))));
+  // Prefer the outboard elbow; it never flips along the three demonstrated motions.
+  for (const side of [-1, 1]) {
+    const E = { x: bx + DOOR_L1 * Math.cos(heading + side * bend), y: by + DOOR_L1 * Math.sin(heading + side * bend) };
+    const frontSide = (E.x - hx) * n.x + (E.y - hy) * n.y > 2;
+    if (frontSide && doorSegDist(B, E, DOOR_HINGE, tip) >= DOOR_HALF_T + 3
+      && doorSegDist(E, G, DOOR_HINGE, tip) >= DOOR_HALF_T + 1.4) {
+      return { ex: E.x, ey: E.y, gx: hx, gy: hy, clamped: false };
+    }
+  }
+  return null;
+}
+
+const DOOR_MODES = ['poor', 'planned', 'wider'];
+// Stances found by searching the reach model above. Standing close on the
+// latch side, the door swings into the body at about 20 deg; standing back,
+// a fixed base holds the handle to 42 deg; no fixed base gets past ~49 deg.
+const DOOR_POOR_STANCE = { x: 479, y: 134, limit: 19.75 };
+const DOOR_PLANNED_STANCE = { x: 400, y: 182, limit: 42.25 };
+// Stage 3 steps back and swings round to the hinge side, ending behind the
+// door and holding it open. Every degree of this path was checked for reach.
+const DOOR_STEP_C1 = { x: 300, y: 200 };
+const DOOR_STEP_C2 = { x: 260, y: 220 };
+const DOOR_STEPBACK_END = { x: 160, y: 160 };
+
+function doorHeadingTo(bx, by, doorAngle) {
+  const { hx, hy } = doorHandleCoords(doorAngle);
+  return (Math.atan2(hy - by, hx - bx) * 180) / Math.PI;
+}
+
+// Stage 3: step back along a smooth curve while turning toward the handle.
 function doorStepBackPose(u) {
-  return {
-    bx: DOOR_PLANNED_STANCE.x - (DOOR_PLANNED_STANCE.x - DOOR_STEPBACK_END.x) * u,
-    by: DOOR_PLANNED_STANCE.y + (DOOR_STEPBACK_END.y - DOOR_PLANNED_STANCE.y) * Math.sin(u * Math.PI * 0.56),
-    bAngle: DOOR_PLANNED_STANCE.angle - 26 * u,
-  };
+  const k = Math.max(0, Math.min(1, u));
+  const t = k * k * (3 - 2 * k), w = 1 - t;
+  const a = DOOR_PLANNED_STANCE, c1 = DOOR_STEP_C1, c2 = DOOR_STEP_C2, b = DOOR_STEPBACK_END;
+  const bx = w * w * w * a.x + 3 * w * w * t * c1.x + 3 * w * t * t * c2.x + t * t * t * b.x;
+  const by = w * w * w * a.y + 3 * w * w * t * c1.y + 3 * w * t * t * c2.y + t * t * t * b.y;
+  return { bx, by, bAngle: doorHeadingTo(bx, by, 84 * u) };
 }
 
 function syncDoorPills() {
@@ -832,111 +964,86 @@ function renderDoorSim(t) {
 }
 
 function renderDoorAtAngle(rawAngle) {
-  const doorAngle = Math.max(0, Math.min(84, Number(rawAngle) || 0));
-  state.simAngle = doorAngle;
+  const requested = Math.max(0, Math.min(84, Number(rawAngle) || 0));
+  state.simAngle = requested;
   const mode = state.simMode;
   const dict = I18N[CURRENT_LANG];
-  const isZh = CURRENT_LANG === 'zh';
-  const L1 = 55, L2 = 51; // maxR = 105, matching #simWorkspace r="105"
 
-  let bx = DOOR_PLANNED_STANCE.x, by = DOOR_PLANNED_STANCE.y, bAngle = DOOR_PLANNED_STANCE.angle;
-  let pulledArcAngle = doorAngle;
   let trail = '';
   let prevGhost = null;
   let alertCfg = null;
   let statusText = dict.doorStatusReachOk;
   let statusState = mode === 'wider' ? 'good' : (mode === 'planned' ? 'planned' : 'ok');
 
-  if (mode === 'poor') {
-    bx = DOOR_POOR_STANCE.x;
-    by = DOOR_POOR_STANCE.y;
-    bAngle = DOOR_POOR_STANCE.angle;
-    pulledArcAngle = Math.min(doorAngle, DOOR_POOR_STANCE.limit);
-    const { hx, hy } = doorHandleCoords(doorAngle);
-    const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
-    if (ik.clamped) {
-      const mx = (ik.gx + hx) * 0.5;
-      const my = (ik.gy + hy) * 0.5;
-      statusText = dict.doorStatusReachLost(20);
+  if (mode === 'poor' || mode === 'planned') {
+    // A fixed base: once the handle leaves the reachable set the robot can no
+    // longer pull, so the door stops there and a ghost shows the asked angle.
+    const stance = mode === 'poor' ? DOOR_POOR_STANCE : DOOR_PLANNED_STANCE;
+    const bx = stance.x, by = stance.y, bAngle = doorHeadingTo(bx, by, 0);
+    const doorAngle = Math.min(requested, stance.limit);
+    const ik = doorReach(bx, by, doorAngle) || doorReach(bx, by, stance.limit);
+    let ghostAngle = null;
+    if (requested > stance.limit + 0.25) {
+      ghostAngle = requested;
+      ik.clamped = true;
+      const deg = mode === 'poor' ? 20 : 42;
+      const { hx, hy } = doorHandleCoords(requested);
+      statusText = dict.doorStatusReachLost(deg);
       statusState = 'fail';
       alertCfg = {
         tone: 'fail',
-        text: dict.doorStatusReachLost(20),
-        gap: { x1: ik.gx, y1: ik.gy, x2: hx, y2: hy, mx, my },
+        text: dict.doorStatusReachLost(deg),
+        gap: { x1: ik.gx, y1: ik.gy, x2: hx, y2: hy, mx: (ik.gx + hx) / 2, my: (ik.gy + hy) / 2 },
       };
     }
-    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, prevGhost, alertCfg, statusText, statusState });
+    if (mode === 'planned') {
+      prevGhost = {
+        bx: DOOR_POOR_STANCE.x,
+        by: DOOR_POOR_STANCE.y,
+        bAngle: doorHeadingTo(DOOR_POOR_STANCE.x, DOOR_POOR_STANCE.y, 0),
+        arrowD: 'M 466 144 Q 440 164 414 176',
+      };
+    }
+    paintSim({ bx, by, bAngle, doorAngle, requested, ghostAngle, pulledArcAngle: doorAngle, ik, trail, prevGhost, alertCfg, statusText, statusState });
     return;
   }
 
-  if (mode === 'planned') {
-    bx = DOOR_PLANNED_STANCE.x;
-    by = DOOR_PLANNED_STANCE.y;
-    bAngle = DOOR_PLANNED_STANCE.angle;
-    pulledArcAngle = Math.min(doorAngle, DOOR_PLANNED_STANCE.limit);
-    prevGhost = {
-      bx: DOOR_POOR_STANCE.x,
-      by: DOOR_POOR_STANCE.y,
-      bAngle: DOOR_POOR_STANCE.angle,
-      arrowD: 'M 490 95 Q 481 108 474 113',
-    };
-    const { hx, hy } = doorHandleCoords(doorAngle);
-    const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
-    if (ik.clamped) {
-      const mx = (ik.gx + hx) * 0.5;
-      const my = (ik.gy + hy) * 0.5;
-      statusText = dict.doorStatusReachLost(42);
-      statusState = 'fail';
-      alertCfg = {
-        tone: 'fail',
-        text: dict.doorStatusReachLost(42),
-        gap: { x1: ik.gx, y1: ik.gy, x2: hx, y2: hy, mx, my },
-      };
-    }
-    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, prevGhost, alertCfg, statusText, statusState });
-    return;
-  }
-
-  // Stage 3: Coordinated Step-Back — starts at planned stance and retreats to 84°
-  const u = doorAngle / 84;
+  // Stage 3: coordinated step-back, starting from the planned stance.
+  const u = requested / 84;
   const pose = doorStepBackPose(u);
-  bx = pose.bx;
-  by = pose.by;
-  bAngle = pose.bAngle;
   if (u > 0.06) {
     prevGhost = {
       bx: DOOR_PLANNED_STANCE.x,
       by: DOOR_PLANNED_STANCE.y,
-      bAngle: DOOR_PLANNED_STANCE.angle,
+      bAngle: doorHeadingTo(DOOR_PLANNED_STANCE.x, DOOR_PLANNED_STANCE.y, 0),
       arrowD: '',
     };
   }
-
   if (u > 0.02) {
-    const steps = Math.max(2, Math.round(u * 20));
+    const steps = Math.max(2, Math.round(u * 24));
     const pts = [];
     for (let i = 0; i <= steps; i++) {
-      const s = (i / steps) * u;
-      const p = doorStepBackPose(s);
+      const p = doorStepBackPose((i / steps) * u);
       pts.push(`${i === 0 ? 'M' : 'L'} ${p.bx.toFixed(1)} ${p.by.toFixed(1)}`);
     }
     trail = pts.join(' ');
   }
-
-  const { hx, hy } = doorHandleCoords(doorAngle);
-  const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
-  if (doorAngle >= 78) {
-    statusText = dict.doorStatusCleared;
-  } else if (u > 0.12) {
-    statusText = dict.doorStatusStepBack;
-  }
-  paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, prevGhost, alertCfg, statusText, statusState });
+  const ik = doorReach(pose.bx, pose.by, requested)
+    || { ...doorHandleCoords(requested), ex: pose.bx, ey: pose.by, gx: doorHandleCoords(requested).hx, gy: doorHandleCoords(requested).hy, clamped: true };
+  if (requested >= 78) statusText = dict.doorStatusCleared;
+  else if (u > 0.12) statusText = dict.doorStatusStepBack;
+  paintSim({ bx: pose.bx, by: pose.by, bAngle: pose.bAngle, doorAngle: requested, requested, ghostAngle: null, pulledArcAngle: requested, ik, trail, prevGhost, alertCfg, statusText, statusState });
 }
 
-function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, prevGhost, alertCfg, statusText, statusState }) {
+function paintSim({ bx, by, bAngle, doorAngle, requested = doorAngle, ghostAngle = null, pulledArcAngle, ik, trail, prevGhost, alertCfg, statusText, statusState }) {
   const doorEl = document.getElementById('simDoorGroup');
   if (!doorEl) return;
   doorEl.setAttribute('transform', `rotate(${doorAngle.toFixed(2)} 270 44)`);
+  const ghostEl = document.getElementById('simDoorGhost');
+  if (ghostEl) {
+    ghostEl.setAttribute('opacity', ghostAngle === null ? '0' : '0.9');
+    if (ghostAngle !== null) ghostEl.setAttribute('transform', `rotate(${ghostAngle.toFixed(2)} 270 44)`);
+  }
   document.getElementById('simRobotBase').setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) rotate(${bAngle.toFixed(1)})`);
 
   const clampedFail = Boolean(ik.clamped);
@@ -1061,7 +1168,7 @@ function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, prevGh
   // Sync scrub slider, live angle readout & landmark tick highlights
   const slider = document.getElementById('doorAngleSlider');
   if (slider && document.activeElement !== slider) {
-    slider.value = doorAngle.toFixed(1);
+    slider.value = requested.toFixed(1);
   }
   const readout = document.getElementById('doorAngleReadout');
   if (readout) readout.textContent = `${Math.round(doorAngle)}°`;
@@ -1072,7 +1179,7 @@ function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, prevGh
   }
   document.querySelectorAll('.door-tick').forEach(btn => {
     const a = Number(btn.dataset.angle);
-    btn.classList.toggle('is-active', Math.abs(doorAngle - a) <= 2.5);
+    btn.classList.toggle('is-active', Math.abs(requested - a) <= 2.5);
   });
 }
 
@@ -2446,6 +2553,8 @@ function applyLanguage(lang) {
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml];
   });
+  formatQuestionHeads();
+  IFIG_INSTANCES.forEach(inst => { try { inst.setLang(lang); } catch (e) { /* keep going */ } });
 
   document.querySelectorAll('[data-alt]').forEach(img => { img.alt = dict[img.dataset.alt]; });
   updateCoverMeta();
@@ -3069,7 +3178,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const tocLinks = Array.from(document.querySelectorAll('#tocList a'));
   const tocIds = tocLinks.map(link => link.hash.slice(1));
   const tocEls = tocIds.map(id => document.getElementById(id)).filter(Boolean);
-  const wideStages = Array.from(document.querySelectorAll('.article-main .stage-wide'));
+  // Anything that breaks out of the 680 px column can collide with the TOC.
+  const wideStages = Array.from(document.querySelectorAll('.article-main .stage-wide, .article-main .hairline-3col'));
 
   const progBar = document.getElementById('tocProgressBar');
   const mobileTocBar = document.getElementById('mobileTocBar');
@@ -3192,7 +3302,7 @@ document.addEventListener('DOMContentLoaded', () => {
       for (const stage of wideStages) {
         if (stage.offsetParent === null) continue;
         const r = stage.getBoundingClientRect();
-        if (r.bottom > tocRect.top + 8 && r.top < tocRect.bottom - 8) {
+        if (r.left < tocRect.right + 8 && r.bottom > tocRect.top + 8 && r.top < tocRect.bottom - 8) {
           overlaps = true;
           break;
         }

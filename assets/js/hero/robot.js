@@ -1,5 +1,7 @@
-// Morphi. STATE uses metres, the mechanical drawings below use millimetres.
-// The only moving nodes are the rigid frames driven by applyState.
+// Bento. STATE uses metres; the drawings below use millimetres.
+// Soft ivory shells over mechanisms that stay visible: the prismatic lift, the
+// waist-pitch drum in its yoke, shoulder/elbow/wrist hubs, the neck pan/tilt,
+// the linear-slide gripper and the drive wheels. Only rigid frames move.
 import * as THREE from 'three';
 
 const sides = [-1, 1];
@@ -7,16 +9,16 @@ const mm = 1000;
 const clamp = THREE.MathUtils.clamp;
 
 function finishes(css) {
-  const tint = (token, mix, t) => new THREE.Color(css(token)).lerp(new THREE.Color(css(mix)), t);
-  const material = (color, roughness, metalness, coat = 0, extra = {}) => new THREE.MeshPhysicalMaterial({
-    color, roughness, metalness, clearcoat: coat, clearcoatRoughness: roughness * 0.8, ...extra,
+  const color = (token) => new THREE.Color(css(token));
+  const material = (token, roughness, metalness = 0, extra = {}) => new THREE.MeshPhysicalMaterial({
+    color: color(token), roughness, metalness, ...extra,
   });
 
-  // Fine horizontal tool marks on the extrusions. One repeating strip, local to the metal.
+  // Fine vertical brushing on the alloy. One repeating strip.
   const grain = new Uint8Array(256 * 4);
   for (let i = 0; i < 256; i++) {
     const cut = Math.sin(41.83 * i) * Math.cos(27.2 * i);
-    grain.set([255, 222 + cut * 32, 255, 255], i * 4);
+    grain.set([255, 226 + cut * 28, 255, 255], i * 4);
   }
   const brush = new THREE.DataTexture(grain, 1, 256);
   brush.wrapT = THREE.RepeatWrapping;
@@ -26,25 +28,30 @@ function finishes(css) {
   brush.needsUpdate = true;
 
   return {
-    shell: material(tint('--scene-shell', '--scene-trim', 0.035), 0.39, 0, 0.12),
-    alloy: material(tint('--scene-trim', '--muted', 0.52), 0.42, 0.41),
-    inset: material(tint('--scene-trim', '--scene-skirt', 0.15), 0.42, 0.22),
-    satin: material(tint('--scene-trim', '--scene-shell', 0.28), 0.40, 0.55),
-    rail: material(tint('--scene-trim', '--scene-shell', 0.46), 0.52, 0.46, 0, { roughnessMap: brush }),
-    motor: material(tint('--scene-joint', '--muted', 0.22), 0.45, 0.38),
-    pad: material(tint('--scene-skirt', '--scene-trim', 0.22), 0.86, 0.055),
-    rubber: material(tint('--scene-rubber', '--muted', 0.16), 0.86, 0.015),
-    seal: material(tint('--scene-rubber', '--muted', 0.14), 0.61, 0.13),
-    glass: material(tint('--scene-visor', '--scene-joint', 0.28), 0.32, 0.15, 0.28),
-    lens: material(tint('--scene-visor', '--planning', 0.23), 0.11, 0.44, 0.55),
-    optic: material(tint('--scene-eye', '--scene-shell', 0.42), 0.35, 0.02, 0.14),
-    blue: material(css('--planning'), 0.32, 0.24, 0.18),
+    // Velvety matte silicone: low clearcoat, a little white sheen on the rims.
+    shell: material('--robot-shell', 0.64, 0, {
+      clearcoat: 0.05, clearcoatRoughness: 0.6, sheen: 0.18, sheenRoughness: 0.85, sheenColor: new THREE.Color(1, 0.976, 0.933),
+    }),
+    alloy: material('--robot-alloy', 0.4, 0.5, { roughnessMap: brush }),
+    joint: material('--robot-joint', 0.58, 0.14),
+    bolt: material('--robot-bolt', 0.5, 0.2),
+    rim: material('--robot-rim', 0.7),
+    temple: material('--robot-sage-soft', 0.62),
+    rubber: material('--robot-rubber', 0.86, 0.02),
+    glass: material('--robot-eye', 0.22, 0.1, { clearcoat: 0.5, clearcoatRoughness: 0.2 }),
+    eye: material('--robot-eye', 0.3, 0, { clearcoat: 0.6, clearcoatRoughness: 0.15 }),
+    sage: material('--controlling', 0.6, 0, { clearcoat: 0.03 }),
+    liner: material('--robot-liner', 0.82),
+    pad: material('--accent', 0.7),
+    blush: material('--robot-blush', 0.85, 0, { transparent: true, opacity: 0, depthWrite: false }),
+    blushMax: 0.92,
   };
 }
 
 // Loft a housing along a principal axis. Each station gives the axial position,
 // width, depth, corner radius and optional lateral offset. A single size means
-// a circular station. Keep tangent normals on the fillets even for long flats.
+// a circular station. Stations may turn back on themselves (a rim) and the
+// normals follow the profile.
 class Body extends THREE.Group {
   constructor(parent, name, x = 0, y = 0, z = 0) {
     super();
@@ -54,7 +61,7 @@ class Body extends THREE.Group {
     parent.add(this);
   }
 
-  loft(finish, axis, center, stations, steps = 6) {
+  loft(finish, axis, center, stations, steps = 6, caps = true) {
     if (!this.parts.has(finish)) this.parts.set(finish, { p: [], n: [], idx: [] });
     const { p, n, idx } = this.parts.get(finish);
     const [cx, cy, cz] = center;
@@ -99,7 +106,7 @@ class Body extends THREE.Group {
       }
     }
     // Duplicate the perimeter only for the two flat end faces.
-    for (const i of [0, last]) {
+    for (const i of caps ? [0, last] : []) {
       const first = p.length / 3;
       const normal = orient(0, i ? 1 : -1, 0);
       for (let j = 0; j < stride; j++) {
@@ -151,226 +158,173 @@ class Body extends THREE.Group {
   }
 }
 
-function sideAxis(sign) {
-  return sign > 0 ? 'z' : '-z';
+const sideAxis = (sign) => sign > 0 ? 'z' : '-z';
+
+// Stations for a soft pillow: a superellipse in elevation, a rounded rectangle
+// in plan. p sets how square the profile is (2 = ellipse). The caps stay small.
+function pillow(y0, y1, width, depth, radius, p = 3, count = 18, cap = 0.34) {
+  const yc = (y0 + y1) / 2, hh = (y1 - y0) / 2, out = [];
+  const s0 = Math.asin(Math.pow(1 - Math.pow(cap, p), 1 / p) ** (p / 2));
+  for (let i = 0; i <= count; i++) {
+    const phi = -s0 + 2 * s0 * i / count;
+    const sn = Math.sin(phi), cs = Math.cos(phi);
+    const y = yc + hh * Math.sign(sn) * Math.pow(Math.abs(sn), 2 / p);
+    const k = Math.pow(cs, 2 / p);
+    const w = width * k, d = depth * k;
+    out.push([y, d, w, Math.min(radius * Math.sqrt(k), d / 2, w / 2)]);
+  }
+  return out;
 }
 
-// A continuous dark window turns the corner of the sensor pod. The nested
-// lens barrels have a 107 mm baseline. All highlights come from the studio.
+// Three bolt heads on a rotating cap, so a turning joint reads as turning.
+function bolts(body, finish, axis, center, radius, size, count = 3, phase = 0) {
+  const [x, y, z] = center;
+  for (let k = 0; k < count; k++) {
+    const t = phase + k * 2 * Math.PI / count;
+    const a = radius * Math.cos(t), b = radius * Math.sin(t);
+    const c = axis === 'x' || axis === '-x' ? [x, y + a, z + b] : axis === 'y' ? [x + a, y, z + b] : [x + a, y + b, z];
+    body.disc(finish, axis, c, size, 1.6, 0.5, 3);
+  }
+}
+
+// ---------- head: a soft pillow with a bare face ----------
+// Head frame: x forward, y up, z right, origin at the controller's head centre.
+// A compact, round head: 252 wide, 214 deep, 222 tall, with generous plan
+// corners so the face curves away from the eyes. It sits 10 mm low on the
+// controller's head centre so the neck reveal stays short.
+const HEAD = { w: 252, d: 214, h: 222, r: 100, p: 2.5, dy: -10 };
+const EYE = { y: -6, z: 42 };
+// Point on the face at the equator for a lateral offset z, and its yaw.
+function facePoint(z) {
+  const flat = HEAD.w / 2 - HEAD.r, over = Math.max(0, Math.abs(z) - flat);
+  const a = Math.asin(Math.min(1, over / HEAD.r));
+  return { x: HEAD.d / 2 - HEAD.r + HEAD.r * Math.cos(a), a };
+}
 function buildHead(root, m) {
-  const head = new Body(root, 'Sensor pod');
-  head.scale.setScalar(0.86); // 284 mm including the side caps, inside the 290 mm chest
-  const c = [0, 0, 0];
-  head.loft(m.shell, 'x', c, [
-    [-128, 47, 130, 23], [-125, 84, 182, 41], [-115, 118, 227, 58],
-    [-99, 148, 265, 72], [-78, 168, 289, 80], [-49, 179, 303, 85],
-    [-17, 182, 308, 86], [14, 181, 308, 82], [23, 179, 307, 80],
-    [27, 177, 305, 79], [29, 172, 300, 76],
-  ], 11);
-  head.block(m.motor, 'x', [29, 0, 0], 172, 5, 299, 76, 1, 10);
-  head.loft(m.shell, 'x', c, [
-    [30.5, 171, 299, 76], [32, 177, 305, 79], [37, 178, 306, 79],
-    [54, 175, 302, 77], [66, 168, 297, 74], [72, 160, 290, 70], [74, 151, 284, 66],
-  ], 10);
-  head.block(m.seal, 'x', [73, 0, 0], 153, 6, 286, 67, 2, 10);
-  head.loft(m.glass, 'x', c, [
-    [75, 148, 283, 66], [78, 149, 284, 66], [86, 148, 282, 66],
-    [96, 144, 277, 64], [107, 136, 268, 61], [116, 124, 255, 57],
-    [122, 107, 237, 51], [126, 84, 213, 41], [128, 57, 185, 28],
-    [129.2, 31, 150, 15], [129.6, 12, 112, 5],
-  ], 12);
+  const head = new Body(root, 'Head');
+  const { w, d, h, r, p, dy } = HEAD;
+  head.loft(m.shell, 'y', [0, dy, 0], pillow(-h / 2, h / 2, w, d, r, p, 24, 0.3), 14);
+  // Slim sage temple rings.
   for (const s of sides) {
-    const z = s * 62;
-    head.disc(m.seal, 'x', [127, 0, z], 65, 7, 2.5, 12);
-    head.disc(m.motor, 'x', [130, 0, z], 60, 2.6, 1.2, 12);
-    head.disc(m.optic, 'x', [131, 0, z], 55, 3, 1.4, 12);
-    head.disc(m.motor, 'x', [132.5, 0, z], 32, 2.2, 1, 10);
-    head.disc(m.seal, 'x', [133.4, 0, z], 28, 1.5, 0.7, 10);
-    head.loft(m.lens, 'x', [134, 0, z], [[0, 24], [1.8, 22], [3.4, 16], [4.2, 10]], 10);
-    head.disc(m.glass, 'x', [138.2, 0, z], 11, 1, 0.4);
-    head.disc(m.motor, 'x', [130, 0, s * 12], 6, 2, 0.4, 4);
+    const axis = sideAxis(s);
+    head.disc(m.temple, axis, [-4, dy, s * (w / 2 - 2.5)], 60, 4, 1.2, 12);
+    head.disc(m.shell, axis, [-4, dy, s * (w / 2 - 1)], 53, 4, 1.4, 12);
+  }
 
-    // Flush service cap with a short rear microphone array.
-    const side = sideAxis(s);
-    head.disc(m.inset, side, [-29, -6, s * 148], 99, 15, 6, 11);
-    head.disc(m.motor, side, [-29, -6, s * 155], 88, 4, 1.5, 11);
-    head.disc(m.shell, side, [-29, -6, s * 158], 83, 8, 3, 11);
-    head.disc(m.satin, side, [-29, -6, s * 162], 60, 3, 1, 10);
-    head.disc(m.inset, side, [-29, -6, s * 163.5], 54, 1.5, 0.6, 10);
-    for (let i = -2; i <= 2; i++) {
-      head.disc(m.motor, side, [-29 + 7*i, -6, s * 164.4], 3, 1, 0, 3);
-    }
+  // Face parts stay separate meshes so the expressions can animate. Each one
+  // sits on the curved face and turns with its normal.
+  const eyeGeo = new THREE.SphereGeometry(1, 28, 18);
+  const arcGeo = new THREE.TorusGeometry(16, 4.6, 10, 28, Math.PI);
+  const face = { eyes: [], arcs: [], blush: [], eyeY: EYE.y + dy };
+  for (const s of sides) {
+    const e = facePoint(EYE.z);
+    const eye = new THREE.Mesh(eyeGeo, m.eye);
+    eye.position.set(e.x - 0.9, EYE.y + dy, s * EYE.z);
+    eye.rotation.y = -s * e.a;
+    eye.scale.set(2.8, 23, 17);
+    head.add(eye);
+    face.eyes.push(eye);
+    const arc = new THREE.Mesh(arcGeo, m.eye);
+    arc.rotation.y = Math.PI / 2 - s * e.a;
+    arc.position.set(e.x - 0.9, EYE.y + dy - 6, s * EYE.z);
+    arc.scale.set(1, 1, 0.55);
+    arc.visible = false;
+    head.add(arc);
+    face.arcs.push(arc);
+    const c = facePoint(64);
+    const blush = new THREE.Mesh(eyeGeo, m.blush);
+    blush.position.set(c.x - 0.6, EYE.y + dy - 22, s * 64);
+    blush.rotation.y = -s * c.a;
+    blush.scale.set(1.2, 6, 10);
+    blush.visible = false;
+    head.add(blush);
+    face.blush.push(blush);
   }
-  head.disc(m.satin, 'x', [130, 0, 0], 11, 1.5, 0.5);
-  head.disc(m.lens, 'x', [131, 0, 0], 9, 1.5, 0.5);
-  for (let i = -2; i <= 2; i++) {
-    head.block(m.motor, 'x', [-128, 8*i, 0], 3.5, 2, 78, 1.7);
-  }
-  return head;
+  return { head, face };
 }
 
+// ---------- torso: waist drum, pillow chest, shoulder hubs ----------
+// Torso frame: x forward, y along the torso, z right, origin at the waist pivot.
 function buildTorso(root, m, kin) {
-  const torso = new Body(root, 'Waist and chest');
-  const waist = [0, 0, 0];
-  torso.disc(m.motor, 'z', waist, 117, 157, 6, 10);
-  torso.disc(m.alloy, 'z', waist, 121, 135, 7, 10);
+  const torso = new Body(root, 'Torso');
+  // Waist-pitch actuator, coaxial with the pivot. Its caps ride outside the yoke.
+  torso.disc(m.joint, 'z', [0, 0, 0], 112, 132, 6, 10);
   for (const s of sides) {
-    torso.disc(m.seal, 'z', [0, 0, s * 78], 104, 6, 1, 9);
-    torso.disc(m.satin, 'z', [0, 0, s * 82], 94, 5, 2, 9);
-    torso.disc(m.motor, 'z', [0, 0, s * 85], 66, 4, 1);
-    torso.disc(m.inset, 'z', [0, 0, s * 87], 49, 3, 1);
+    const axis = sideAxis(s);
+    torso.disc(m.joint, axis, [0, 0, s * 87], 96, 6, 1.5, 10);
+    torso.disc(m.alloy, axis, [0, 0, s * 91], 76, 6, 2, 10);
+    torso.disc(m.joint, axis, [0, 0, s * 94.5], 26, 2, 0.6, 8);
+    bolts(torso, m.bolt, axis, [0, 0, s * 94.5], 26, 4.5, 3, Math.PI / 2);
   }
-  torso.loft(m.shell, 'y', waist, [
-    [34, 105, 117, 32], [52, 132, 149, 47], [61, 143, 162, 51], [66, 143, 164, 52],
-  ]);
-  torso.block(m.motor, 'y', [0, 73, 0], 135, 18, 153, 53, 3);
-  torso.block(m.satin, 'y', [0, 76, 0], 138, 4, 155, 53, 1);
-  // One continuous taper, from the waist up to the shoulder bearings.
-  torso.loft(m.shell, 'y', waist, [
-    [83, 134, 158, 55], [85, 151, 174, 62], [92, 169, 192, 68, 2],
-    [107, 184, 222, 75, 4], [145, 203, 250, 84, 7], [194, 221, 274, 91, 7],
-    [232, 229, 286, 95, 5], [265, 231, 290, 94, 2], [287, 228, 288, 90],
-    [290, 225, 285, 89],
-  ], 10);
-  torso.block(m.alloy, 'y', [0, 290, 0], 224, 7, 284, 88, 1, 10);
-  torso.loft(m.shell, 'y', waist, [
-    [291.5, 225, 285, 89], [294, 227, 287, 89], [314, 219, 283, 85, -2],
-    [331, 202, 272, 83, -4], [347, 176, 249, 79, -5],
-    [357, 144, 217, 65, -5], [361, 118, 181, 54, -5],
-  ], 10);
-  torso.block(m.inset, 'x', [118, 235, 0], 38, 9, 129, 19, 3, 6);
-  torso.block(m.glass, 'x', [122, 235, 0], 30, 6, 120, 15, 2, 6);
+  // Pillow chest, 295 wide, 228 deep, sitting just clear of the drum.
+  torso.loft(m.shell, 'y', [0, 0, 0], pillow(54, 358, 295, 228, 96, 3.6, 22, 0.42), 12);
+  const h = kin.torsoLen * mm, joint = kin.shoulderHalfWidth * mm;
   for (const s of sides) {
-    torso.disc(m.alloy, 'x', [125, 235, s * 39], 17, 1.4, 0.6);
-    torso.disc(m.lens, 'x', [126, 235, s * 39], 12, 2, 0.9);
+    const axis = sideAxis(s);
+    // Exposed shoulder drive at the chest corner, alloy face outboard.
+    torso.disc(m.joint, axis, [0, h, s * (joint - 2)], 98, 56, 7, 12);
+    torso.disc(m.alloy, axis, [0, h, s * (joint + 28)], 84, 6, 2, 12);
+    torso.disc(m.joint, axis, [0, h, s * (joint + 31.5)], 24, 2, 0.6, 8);
+    bolts(torso, m.bolt, axis, [0, h, s * (joint + 31.5)], 26, 4.5, 3, Math.PI / 6);
   }
-  torso.block(m.optic, 'x', [125, 235, 0], 3, 1, 21, 1.5);
-  for (let i = 0; i < 6; i++) {
-    torso.block(m.motor, 'x', [-100 - i*2.3, 180 + i*12, 0], 5, 6, 88, 2.5, 1);
-  }
+  // Neck pan ring on the chest, tilt clevis under the head.
   const neck = new Body(root, 'Neck');
-  neck.disc(m.inset, 'y', [0, 39, 0], 130, 9, 3);
-  neck.disc(m.seal, 'y', [0, 51, 0], 112, 16, 3);
-  neck.disc(m.satin, 'y', [0, 58, 0], 114, 5, 2);
-  neck.loft(m.motor, 'y', waist, [[59, 109], [69, 109], [80, 99], [100, 95], [124, 102]], 9);
-  for (const s of sides) {
-    const joint = kin.shoulderHalfWidth * mm;
-    const h = kin.torsoLen * mm;
-    // Bearing, shoulder drive and rotating end plate, coaxial with the shoulder line.
-    torso.loft(m.shell, sideAxis(s), [0, h, 0], [
-      [joint-112, 83], [joint-80, 106], [joint-57, 128],
-      [joint-47, 135], [joint-39, 136], [joint-35, 130],
-    ], 10);
-    torso.disc(m.inset, 'z', [0, h, s * (joint - 36)], 132, 9, 3, 10);
-    torso.disc(m.seal, 'z', [0, h, s * (joint - 30)], 128, 16, 4, 10);
-    torso.disc(m.satin, 'z', [0, h, s * (joint - 25)], 129, 5, 1.4, 10);
-  }
+  neck.disc(m.joint, 'y', [0, 38, 0], 112, 16, 3, 10);
+  neck.disc(m.alloy, 'y', [0, 47.5, 0], 100, 3, 1, 10);
+  neck.disc(m.joint, 'z', [0, 66, 0], 64, 70, 5, 10);
   return { torso, neck };
 }
 
+// ---------- gripper: two soft fingers on an exposed slide ----------
+// Palm frame: x along the closing axis, z along the tool, origin at the wrist.
 function buildGripper(root, m, maxGap) {
-  const palm = new Body(root, 'Parallel gripper');
-  palm.disc(m.motor, 'z', [0, 0, 13], 49, 24, 4);
-  palm.disc(m.satin, 'z', [0, 0, 23], 52, 5, 1.5);
-  palm.block(m.shell, 'z', [0, 0, 32], 120, 16, 53, 14, 5);
-  palm.block(m.seal, 'z', [0, 0, 40], 131, 5, 47, 9, 1.5);
-  palm.block(m.satin, 'z', [0, 0, 43], 157, 5, 36, 6, 1);
-  palm.block(m.motor, 'z', [0, 0, 46], 158, 4, 25, 3, 1);
+  const palm = new Body(root, 'Gripper');
+  palm.disc(m.joint, 'z', [0, 0, 10], 54, 20, 3);
+  palm.block(m.alloy, 'z', [0, 0, 33], 150, 26, 42, 13, 5);
+  palm.block(m.joint, 'z', [0, 0, 46.5], 160, 3, 12, 3, 1);
   const jaws = sides.map(s => {
-    // The slider stays engaged in the guide at both ends of its travel.
-    const jaw = new Body(palm, 'Jaw');
-    jaw.block(m.alloy, 'z', [s * 12, 0, 50], 24, 8, 29, 4, 2);
-    jaw.block(m.satin, 'z', [s * 12, 0, 54], 23, 4, 26, 4, 1);
-    jaw.loft(m.alloy, 'z', [0, 0, 0], [
-      [55, 20, 27, 4, s * 14], [57, 22, 27, 4, s * 14], [67, 22, 27, 4, s * 14],
-      [79, 15, 23, 3, s * 11], [112, 14, 23, 3, s * 10], [121, 10, 19, 2, s * 8],
-    ], 3);
-    // Soft inside faces straddle the existing tool point, 100 mm from the wrist.
-    jaw.block(m.rubber, 'x', [s * 2.5, 0, 102], 22, 4, 39, 3, 1);
-    for (let i = -3; i <= 3; i++) {
-      jaw.block(m.seal, 'x', [s * 0.5, 0, 102 + 5*i], 20, 1, 2.8, 1, 0.4, 2);
-    }
-    for (const side of sides) {
-      jaw.disc(m.seal, 'y', [s * 14, side * 13.5, 63], 10, 1.2, 0.5, 4);
-      jaw.disc(m.satin, 'y', [s * 14, side * 14, 63], 6, 1.4, 0.5, 4);
-      palm.disc(m.motor, 'y', [s * 38, side * 26.5, 32], 5, 1, 0, 3);
-    }
+    // Each finger rides its own carriage. The pad face is the jaw origin.
+    const jaw = new Body(palm, 'Finger');
+    jaw.block(m.alloy, 'z', [s * 16, 0, 54], 32, 9, 34, 6, 2);
+    jaw.block(m.shell, 'z', [s * 17, 0, 79], 24, 62, 32, 10, 7, 5);
+    jaw.block(m.pad, 'z', [s * 2.6, 0, 88], 5.2, 40, 26, 2.4, 1);
     return jaw;
   });
-
   function setOpen(amount) {
     const halfGap = maxGap * mm / 2 * clamp(amount, 0, 1);
-    // Split the travel between opposed rack carriages. The pads always stay parallel.
     for (let i = 0; i < jaws.length; i++) jaws[i].position.x = sides[i] * halfGap;
   }
   return { palm, setOpen };
 }
 
-function buildArm(root, m, kin, side) {
-  const shoulder = new Body(root, 'Shoulder');
-  const axle = sideAxis(side);
-  shoulder.loft(m.shell, axle, [0, 0, 0], [
-    [-22, 120], [-20, 130], [-13, 135], [13, 137], [30, 132],
-    [46, 118], [58, 98], [64, 76], [65, 68],
-  ], 10);
-  shoulder.disc(m.inset, axle, [0, 0, side * 65], 73, 4, 1.4, 9);
-  shoulder.disc(m.motor, axle, [0, 0, side * 67], 63, 3, 1, 9);
-  shoulder.disc(m.satin, axle, [0, 0, side * 69], 56, 4, 1.5, 9);
-  shoulder.disc(m.shell, axle, [0, 0, side * 71], 45, 3, 1.3);
-  shoulder.block(m.blue, 'z', [0, 0, side * 72.5], 19, 1.2, 4, 2);
-
+// ---------- arm: chunky sleeves that stop short of every hub ----------
+function buildArm(root, m, kin) {
   const upper = new Body(root, 'Upper arm');
-  upper.disc(m.seal, 'z', [0, 0, 54], 95, 38, 5);
-  upper.disc(m.satin, 'z', [0, 0, 71], 99, 7, 1.5);
+  upper.disc(m.joint, 'z', [0, 0, 36], 80, 28, 5);
   upper.loft(m.shell, 'z', [0, 0, 0], [
-    [74, 96], [77, 105], [85, 111], [104, 114], [130, 114], [133, 110],
-  ], 8);
-  upper.disc(m.motor, 'z', [0, 0, 133], 108, 6, 1);
-  upper.loft(m.shell, 'z', [0, 0, 0], [
-    [135, 110], [138, 114], [171, 113], [224, 106], [260, 99], [272, 94], [276, 86],
-  ], 8);
-  upper.disc(m.satin, 'z', [0, 0, 277], 86, 7, 1.5);
-  upper.disc(m.motor, 'z', [0, 0, 302], 80, 48, 5);
+    [44, 80], [47, 94], [54, 102], [70, 106], [240, 102], [266, 97], [280, 88], [286, 76],
+  ], 10);
+  upper.disc(m.joint, 'z', [0, 0, 296], 70, 20, 4);
 
   // The hinge axis is normal to the plane through shoulder, elbow and wrist.
   const elbow = new Body(root, 'Elbow');
-  elbow.disc(m.motor, 'z', [0, 0, 0], 99, 85, 7, 9);
+  elbow.disc(m.joint, 'z', [0, 0, 0], 78, 72, 7, 10);
   for (const s of sides) {
-    elbow.disc(m.seal, 'z', [0, 0, s * 41], 93, 8, 2, 9);
-    elbow.disc(m.shell, 'z', [0, 0, s * 48], 96, 15, 6, 9);
-    elbow.disc(m.inset, 'z', [0, 0, s * 55], 67, 4, 1.2, 8);
-    elbow.disc(m.satin, 'z', [0, 0, s * 57], 55, 4, 1.5);
-    for (let k = 0; k < 3; k++) {
-      const t = k * 2 * Math.PI / 3;
-      elbow.disc(m.motor, 'z', [20 * Math.sin(t), 20 * Math.cos(t), s * 59], 4.8, 1, 0, 3);
-    }
+    elbow.disc(m.alloy, 'z', [0, 0, s * 37.5], 62, 4, 1.5, 10);
+    elbow.disc(m.joint, 'z', [0, 0, s * 40], 18, 2, 0.6, 6);
   }
+
   const fore = new Body(root, 'Forearm');
-  fore.disc(m.motor, 'z', [0, 0, 54], 74, 45, 4);
-  fore.disc(m.satin, 'z', [0, 0, 75], 79, 6, 1.8);
+  fore.disc(m.joint, 'z', [0, 0, 40], 70, 20, 4);
   fore.loft(m.shell, 'z', [0, 0, 0], [
-    [78, 82], [81, 91], [89, 99], [110, 104], [135, 104],
-    [182, 98], [218, 90], [222, 85],
-  ], 8);
-  fore.disc(m.motor, 'z', [0, 0, 222], 83, 7, 1);
-  fore.loft(m.shell, 'z', [0, 0, 0], [
-    [224, 85], [227, 89], [253, 82], [264, 77], [269, 68],
-  ], 8);
-  fore.disc(m.satin, 'z', [0, 0, 270], 69, 6, 1.5);
-  fore.disc(m.seal, 'z', [0, 0, 278], 64, 13, 2);
-  fore.disc(m.blue, 'z', [0, 0, 278], 65, 4, 0.9);
-  fore.disc(m.satin, 'z', [0, 0, 284], 63, 4, 1);
-  fore.loft(m.motor, 'z', [0, 0, 0], [
-    [286, 60], [291, 59], [300, 48], [311, 44],
-  ]);
+    [48, 72], [51, 86], [58, 93], [72, 96], [226, 91], [254, 85], [268, 76], [274, 64],
+  ], 10);
+  fore.disc(m.alloy, 'z', [0, 0, 282], 64, 6, 1.8);
+  fore.disc(m.joint, 'z', [0, 0, 299], 56, 28, 3);
+
   const wrist = new Body(root, 'Wrist');
-  wrist.disc(m.motor, 'z', [0, 0, 0], 54, 52, 6);
-  for (const s of sides) {
-    wrist.disc(m.seal, 'z', [0, 0, s * 26], 45, 4, 1.5);
-    wrist.disc(m.satin, 'z', [0, 0, s * 29], 41, 5, 2);
-    wrist.disc(m.motor, 'z', [0, 0, s * 31], 25, 3, 1);
-    wrist.disc(m.alloy, 'z', [0, 0, s * 33], 18, 2, 0.8);
-  }
+  wrist.disc(m.joint, 'z', [0, 0, 0], 54, 48, 5);
+  for (const s of sides) wrist.disc(m.alloy, 'z', [0, 0, s * 25], 38, 4, 1.4);
 
   const { palm, setOpen } = buildGripper(root, m, kin.maxGap);
   const a = new THREE.Vector3(), b = new THREE.Vector3();
@@ -386,8 +340,6 @@ function buildArm(root, m, kin, side) {
     body.quaternion.setFromUnitVectors(z.set(0, 0, 1), vector.normalize());
   }
   function update(arm, forearm, hand, torso, jawAxis, open) {
-    shoulder.position.copy(arm.a).multiplyScalar(mm);
-    shoulder.quaternion.copy(torso.quaternion);
     link(upper, arm, 340, u);
     link(fore, forearm, 320, v);
     normal.crossVectors(u, v);
@@ -420,102 +372,77 @@ function buildArm(root, m, kin, side) {
   return update;
 }
 
-function buildWheel(base, m, x, z, r) {
-  const wheel = new Body(base, 'Drive wheel', x, r, z);
+// ---------- base: pebble hull, sage bumper, wheels in dark arches ----------
+const HULL = { length: 550, width: 450, radius: 95 };
+// Shallow front basket. The rim stays below the fingertips at every tray slot,
+// so the open jaws clear it when they release.
+const BASKET = { f: 199, depth: 174, width: 400, rim: 40, floor: 3 };
+
+function buildWheel(gear, m, x, z, r) {
+  const wheel = new Body(gear, 'Drive wheel', x, r, z);
   const d = r * 2;
   const side = Math.sign(z), axis = sideAxis(side);
-  const center = [0, 0, 0];
-  wheel.disc(m.motor, axis, [0, 0, -side * 28], d * 0.64, 48, 5);
-  // Two circumferential grooves and a radiused shoulder on the tyre.
-  wheel.loft(m.rubber, axis, center, [
-    [-30, d-22], [-28, d-10], [-24, d-3], [-18, d],
-    [-10, d], [-9, d-4], [-7, d-4], [-6, d], [6, d], [7, d-4], [9, d-4], [10, d],
-    [18, d], [24, d-3], [28, d-10], [30, d-22], [30.5, d-34],
+  wheel.loft(m.rubber, axis, [0, 0, 0], [
+    [-19, d - 26], [-18, d - 12], [-15, d - 3], [-10, d], [10, d], [15, d - 3], [18, d - 12], [19, d - 26],
   ], 12);
-  wheel.disc(m.seal, axis, [0, 0, side * 30], 99, 4, 1.5, 10);
-  wheel.disc(m.satin, axis, [0, 0, side * 32], 90, 5, 2, 10);
-  wheel.disc(m.motor, axis, [0, 0, side * 34], 78, 4, 1.6, 10);
-  wheel.disc(m.satin, axis, [0, 0, side * 36], 47, 6, 2);
-  wheel.disc(m.inset, axis, [0, 0, side * 39], 32, 3, 1);
-  wheel.block(m.blue, 'z', [0, 0, side * 40.5], 14, 1.3, 3.8, 1.8);
-  for (let i = 0; i < 5; i++) {
-    const t = i * Math.PI * 2 / 5;
-    const x = 31 * Math.sin(t), y = 31 * Math.cos(t);
-    wheel.disc(m.seal, axis, [x, y, side * 36], 10, 2, 0.5, 3);
-    wheel.disc(m.satin, axis, [x, y, side * 37], 6, 2, 0.4, 3);
-  }
+  wheel.disc(m.alloy, axis, [0, 0, side * 19.5], 102, 5, 2, 12);
+  wheel.disc(m.joint, axis, [0, 0, side * 22], 34, 3, 1, 8);
+  bolts(wheel, m.bolt, axis, [0, 0, side * 22.5], 33, 4.5, 5);
   return wheel;
 }
 
 function buildBase(root, m, kin, shadowTex) {
   const gear = new Body(root, 'Running gear');
   const base = new Body(gear, 'Suspended deck');
-  const length = kin.baseLength * mm, width = kin.baseWidth * mm;
+  const { length: L, width: W, radius: R } = HULL;
   const deck = kin.deckY * mm, r = kin.wheelRadius * mm;
-  const wheels = [];
-  // Inboard chassis and exposed wheel wells. The bumper clears the tread.
-  base.block(m.motor, 'y', [0, 101, 0], length - 52, 102, width - 145, 79, 16, 7);
-  base.block(m.alloy, 'y', [0, 117, 0], length - 31, 56, width - 152, 72, 14, 7);
-  base.block(m.seal, 'x', [265, 117, 0], 34, 6, 121, 15, 3);
-  for (const s of sides) {
-    base.block(m.satin, 'x', [268, 117, 36*s], 13, 3, 28, 5, 1.4);
-  }
-  base.block(m.rubber, 'y', [0, 105, 0], 168, 82, width - 30, 28, 12);
-  for (const s of sides) {
-    for (const t of sides) {
-      wheels.push(buildWheel(gear, m, s * length * 0.295, t * kin.track * mm / 2, r));
-    }
-    base.block(m.seal, 'z', [0, 99, s * (width / 2 - 15)], 127, 5, 43, 18, 2);
-    for (let k = -3; k <= 3; k++) {
-      base.block(m.motor, 'z', [k * 14, 99, s * (width / 2 - 12)], 6, 3, 26, 3, 1);
-    }
-  }
   const c = [0, 0, 0];
-  base.block(m.rubber, 'y', [0, 156, 0], length, 24, width, 99, 7, 9);
-  base.block(m.satin, 'y', [0, 169, 0], length - 10, 5, width - 10, 94, 1.5, 9);
+  // Underbody and two low casters, mostly in shadow.
+  base.block(m.joint, 'y', [0, 34, 0], L - 190, 36, 280, 60, 10, 6);
+  for (const s of sides) {
+    base.block(m.joint, 'y', [s * 205, 34, 0], 44, 20, 34, 10, 3);
+    base.disc(m.rubber, 'z', [s * 205, 20, 0], 40, 22, 4, 8);
+  }
+  // Sage bumper band, then the ivory hull rounding over onto the deck.
+  base.loft(m.sage, 'y', c, [
+    [28, L - 16, W - 16, R - 8], [32, L - 4, W - 4, R - 2], [36, L, W, R], [72, L, W, R], [78, L - 4, W - 4, R - 2],
+  ], 12);
   base.loft(m.shell, 'y', c, [
-    [171, 546, 446, 93], [175, 555, 454, 98], [182, 556, 455, 99],
-    [201, 548, 447, 95], [216, 534, 433, 88], [225, 515, 414, 79],
-    [230, 491, 390, 67], [231, 473, 372, 59],
+    [76, L - 2, W - 2, R - 1], [80, L, W, R], [190, L, W, R], [208, L - 5, W - 5, R - 2.5],
+    [222, L - 18, W - 18, R - 9], [232, L - 40, W - 40, R - 20], [238, L - 68, W - 68, R - 30], [240, L - 100, W - 100, R - 40],
+  ], 12);
+  // Dark wheel arches; each tyre sits proud of the hull side.
+  const wheels = [];
+  for (const s of sides) {
+    base.disc(m.joint, sideAxis(s), [0, r, s * (W / 2 - 1)], 2 * r + 34, 6, 2, 14);
+    wheels.push(buildWheel(gear, m, 0, s * (W / 2 - 11), r));
+  }
+  // Basket on the front deck: rim up, over and down to a cushioned floor.
+  const { f, depth: D, width: Wb, rim, floor } = BASKET;
+  base.loft(m.shell, 'y', [f, 0, 0], [
+    [deck - 6, D - 10, Wb - 10, 36], [deck, D, Wb, 42], [deck + rim - 6, D, Wb, 42],
+    [deck + rim - 1.5, D - 2.5, Wb - 2.5, 41], [deck + rim, D - 8, Wb - 8, 38], [deck + rim - 1.5, D - 13.5, Wb - 13.5, 35.5],
+    [deck + rim - 6, D - 16, Wb - 16, 34], [deck + floor + 4, D - 17, Wb - 17, 33.5], [deck + floor, D - 22, Wb - 22, 31],
   ], 10);
-  base.block(m.inset, 'y', [0, 231, 0], 464, 4, 362, 56, 1.4, 9);
-  base.block(m.shell, 'y', [0, 234, 0], 456, 8, 354, 52, 3, 9);
-  // Front ranging window, with two small adjacent proximity sensors.
-  base.block(m.seal, 'x', [273, 184, 0], 27, 13, 156, 13, 4, 6);
-  base.block(m.glass, 'x', [279, 184, 0], 21, 5, 146, 10, 2, 6);
+  base.block(m.liner, 'y', [f, deck + floor + 1, 0], D - 24, 2.4, Wb - 24, 30, 1, 8);
+  // Warm stone lip over the rim so the basket separates from the deck.
+  base.loft(m.rim, 'y', [f, 0, 0], [
+    [deck + rim - 4, D + 0.6, Wb + 0.6, 42.3], [deck + rim - 1.2, D - 2, Wb - 2, 41.2],
+    [deck + rim + 0.4, D - 8, Wb - 8, 38], [deck + rim - 1.2, D - 14, Wb - 14, 35],
+    [deck + rim - 4, D - 16.6, Wb - 16.6, 33.7],
+  ], 10, false);
+  // Sage brows arch over each wheel well.
+  const brow = new THREE.TorusGeometry(r + 13, 5, 8, 32, Math.PI);
   for (const s of sides) {
-    base.disc(m.satin, 'x', [281, 184, s * 51], 12, 2, 0.6, 5);
-    base.disc(m.lens, 'x', [282, 184, s * 51], 9, 2, 0.8, 5);
-    base.disc(m.inset, 'x', [277, 184, s * 106], 21, 4, 1.6);
-    base.disc(m.motor, 'x', [279, 184, s * 106], 15, 2, 0.8);
+    const arch = new THREE.Mesh(brow, m.sage);
+    arch.position.set(0, r, s * (W / 2 + 1.5));
+    arch.scale.z = 0.5;
+    arch.castShadow = arch.receiveShadow = true;
+    base.add(arch);
   }
-  // Low rear lidar and twin recessed blue switches.
-  const lidar = [-148, deck, 0];
-  base.loft(m.inset, 'y', lidar, [[-3, 138], [1, 138], [6, 128], [7, 113]], 10);
-  base.loft(m.motor, 'y', lidar, [[6, 112], [10, 116], [16, 116], [18, 110]], 10);
-  base.disc(m.glass, 'y', [-148, deck + 26, 0], 105, 21, 2, 12);
-  base.disc(m.shell, 'y', [-148, deck + 41, 0], 116, 13, 5, 12);
-  base.disc(m.inset, 'y', [-148, deck + 47, 0], 86, 2, 0.7, 10);
-  for (const s of sides) {
-    const z = s * 118;
-    base.disc(m.inset, 'y', [-160, deck - 1, z], 47, 6, 2);
-    base.disc(m.seal, 'y', [-160, deck + 2, z], 38, 4, 1);
-    base.disc(m.blue, 'y', [-160, deck + 6, z], 31, 8, 3);
-  }
-  // Keep the support surface at the controller's deck height. The rim wraps
-  // the three front slots, with clearance for the largest object.
-  const tray = [kin.tray[0].f * mm, deck, 0];
-  base.loft(m.shell, 'y', tray, [
-    [-21, 138, 352, 49], [-16, 151, 371, 52], [-8, 159, 381, 54],
-    [11, 159, 381, 54], [15, 156, 378, 52], [16, 152, 374, 50],
-    [15, 148, 370, 48], [11, 145, 367, 47], [0, 143, 365, 46], [-5, 135, 357, 43],
-  ], 8);
-  base.block(m.pad, 'y', [tray[0], deck - 2, 0], 144, 4, 366, 46, 1, 8);
-  for (let i = -3; i <= 3; i++) {
-    base.block(m.pad, 'y', [tray[0] + 16*i, deck, 0], 6, 1.6, 319, 3, 0.7, 2);
-  }
+
   const shadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(length + 380, width + 340),
+    new THREE.PlaneGeometry(L + 380, W + 340),
     new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.52, depthWrite: false })
   );
   shadow.rotation.x = -Math.PI / 2;
@@ -533,56 +460,103 @@ function buildBase(root, m, kin, shadowTex) {
   return { gear, base, wheels };
 }
 
+// ---------- lift: deck collar, two slotted alloy stages, yoke ----------
+const YOKE_DROP = 76; // pivot to the underside of the yoke plate
 function buildLift(root, m) {
   const column = new Body(root, 'Lift');
-  // The wider housing grows rearward to keep the front tray clear.
-  column.block(m.inset, 'y', [-18, 2, 0], 196, 14, 246, 47, 5);
-  column.block(m.alloy, 'y', [-18, 11, 0], 186, 9, 230, 42, 3);
-  column.loft(m.shell, 'y', [-18, 0, 0], [
-    [15, 183, 228, 39], [19, 190, 234, 42], [34, 190, 234, 42],
-    [99, 185, 229, 40], [110, 180, 225, 38], [114, 177, 220, 36],
-  ]);
-  // A nested white cuff also clears the waist at the 420 mm hard stop.
-  const cuff = new Body(column, 'Pedestal cuff', -18);
-  cuff.block(m.shell, 'y', [0, -21, 0], 176, 44, 218, 35, 4);
-  cuff.block(m.alloy, 'y', [0, 1, 0], 170, 5, 210, 32, 1.5);
-  // Sections have fixed lengths. Surplus travel retracts inside the lower
-  // section and into a well under the deck instead of stretching the metal.
-  const stages = [[160, 198], [134, 168], [106, 140]].map(([w, d], index) => {
-    const stage = new Body(column, 'Lift stage ' + (index + 1), -18);
-    stage.block(m.rail, 'y', [0, -106, 0], w, 212, d, 24, 2);
-    stage.block(m.alloy, 'x', [w/2, -107, 0], 197, 1.5, 25, 4);
-    stage.block(m.satin, 'x', [w/2 + 1, -107, 0], 193, 1.3, 17, 3);
-    for (const s of sides) {
-      stage.block(m.motor, 'z', [-w * 0.17, -107, s * d / 2], 9, 1.4, 201, 4);
-      stage.block(m.satin, 'z', [-w * 0.17, -107, s * (d / 2 + 0.7)], 4, 1.2, 198, 2);
+  column.block(m.joint, 'y', [0, 13, 0], 122, 26, 174, 24, 4);
+  column.block(m.alloy, 'y', [0, 27, 0], 110, 3, 162, 20, 1);
+  // Stages have fixed lengths; surplus travel retracts into a well under the deck.
+  const stages = [[104, 156], [88, 130]].map(([d, w], index) => {
+    const stage = new Body(column, 'Lift stage ' + (index + 1));
+    stage.block(m.alloy, 'y', [0, -170, 0], d, 340, w, 14, 3);
+    // Recessed guide slots on the front and both sides.
+    stage.block(m.joint, 'x', [d / 2, -176, 0], 320, 2.4, 18, 3);
+    for (const s of sides) stage.block(m.joint, 'z', [-6, -176, s * w / 2], 16, 2.4, 320, 3);
+    if (index === 0) {
+      // A bold carriage collar marks where the upper stage slides out.
+      stage.block(m.joint, 'y', [0, -13, 0], d + 16, 26, w + 16, 22, 4);
+      stage.block(m.alloy, 'y', [0, 0.5, 0], d + 4, 3, w + 4, 16, 1);
+    } else {
+      stage.block(m.alloy, 'y', [0, -4, 0], d + 6, 8, w + 6, 16, 2);
+      stage.block(m.joint, 'y', [0, -10, 0], d + 2, 4, w + 2, 15, 1);
     }
-    stage.block(m.satin, 'y', [0, -6, 0], w + 4, 5, d + 4, 24, 1.5);
-    stage.block(m.alloy, 'y', [0, -2, 0], w + 4, 4, d + 4, 24, 1.4);
     return stage;
   });
-  stages[2].block(m.motor, 'y', [9, 15, 0], 102, 34, 130, 21, 5);
-  return { column, stages, cuff };
+  // The yoke rides the top stage and cradles the waist drum.
+  const yoke = new Body(column, 'Waist yoke');
+  yoke.block(m.alloy, 'y', [0, -YOKE_DROP + 8, 0], 114, 16, 172, 20, 4);
+  for (const s of sides) {
+    yoke.block(m.alloy, 'z', [0, -38, s * 76], 100, 16, 76, 20, 3);
+    yoke.disc(m.alloy, sideAxis(s), [0, 0, s * 76], 104, 16, 3, 12);
+  }
+  return { column, stages, yoke };
+}
+
+// ---------- expressions ----------
+// Neutral between tasks, focused while it works, happy for a moment after it
+// finishes a stow. Blinks are deterministic in controller time.
+const FOCUS = new Set(['plan', 'approach', 'reach', 'grasp', 'lift']);
+function createFace(face) {
+  const now = { open: 1, squint: 0, happy: 0, look: 0 };
+  let lastT = null, lastPhase = 'idle', happyUntil = -1;
+  const approach = (cur, goal, rate, dt) => cur + (goal - cur) * (1 - Math.exp(-rate * dt));
+  return function update(state) {
+    const t = state.t ?? 0;
+    const dt = lastT === null ? 1 : clamp(t - lastT, 0, 0.1);
+    if (lastT !== null && t < lastT) happyUntil = -1;
+    lastT = t;
+    // Smile once the stow move has finished and the arm is back.
+    if (lastPhase === 'stow' && state.phase !== 'stow') happyUntil = t + 2.2;
+    lastPhase = state.phase;
+    const happy = t < happyUntil ? 1 : 0;
+    const squint = !happy && FOCUS.has(state.phase) ? 1 : 0;
+    // A blink every 3.1 to 5.4 s, 0.15 s long.
+    const period = 3.1 + 2.3 * (0.5 + 0.5 * Math.sin(Math.floor(t / 4.2) * 12.9898));
+    const blink = (t % period) < 0.15 ? Math.sin((t % period) / 0.15 * Math.PI) : 0;
+    now.happy = approach(now.happy, happy, 14, dt);
+    // Only look up at the viewer when nothing else is queued.
+    now.look = approach(now.look, happy && state.phase === 'idle' ? 1 : 0, 4.5, dt);
+    now.squint = approach(now.squint, squint, 10, dt);
+    const open = (1 - 0.34 * now.squint) * (1 - 0.92 * blink) * (1 - now.happy);
+    for (let i = 0; i < 2; i++) {
+      const eye = face.eyes[i];
+      eye.visible = open > 0.03;
+      eye.scale.y = 23 * Math.max(open, 0.03);
+      eye.position.y = face.eyeY - 4 * now.squint;
+      const arc = face.arcs[i];
+      arc.visible = now.happy > 0.03;
+      arc.scale.set(now.happy, now.happy, 0.55);
+      face.blush[i].visible = now.happy > 0.03;
+    }
+    face.blush[0].material.opacity = 0.92 * now.happy;
+    return now.look;
+  };
 }
 
 export function buildMorphi(kin, css, shadowTex) {
   const root = new THREE.Group();
-  root.name = 'Morphi';
+  root.name = 'Bento';
   root.scale.setScalar(1 / mm);
   const m = finishes(css);
   const { gear, base, wheels } = buildBase(root, m, kin, shadowTex);
-  const { column, stages, cuff } = buildLift(root, m);
+  const { column, stages, yoke } = buildLift(root, m);
   const { torso, neck } = buildTorso(root, m, kin);
-  const head = buildHead(root, m);
-  const rightArm = buildArm(root, m, kin, 1);
-  const leftArm = buildArm(root, m, kin, -1);
+  const { head, face } = buildHead(root, m);
+  const rightArm = buildArm(root, m, kin);
+  const leftArm = buildArm(root, m, kin);
+  const expressions = createFace(face);
   root.traverse(node => { if (node instanceof Body) node.bake(); });
+  for (const mesh of [...face.eyes, ...face.arcs, ...face.blush]) mesh.castShadow = false;
 
   const fwd = new THREE.Vector3(), up = new THREE.Vector3(), right = new THREE.Vector3();
   const headFwd = new THREE.Vector3(), headUp = new THREE.Vector3(), headRight = new THREE.Vector3();
   const basis = new THREE.Matrix4();
 
-  function applyState(state) {
+  const toViewer = new THREE.Vector3(), flat = new THREE.Vector3(), level = new THREE.Vector3();
+  // viewer: optional world position of the camera. While Bento smiles after a
+  // stow it lifts its head toward the viewer, within a comfortable neck range.
+  function applyState(state, viewer) {
     const { seg, torsoBasis } = state;
     gear.position.set(state.base.x * mm, 0, state.base.z * mm);
     gear.rotation.y = -state.base.yaw;
@@ -595,14 +569,15 @@ export function buildMorphi(kin, css, shadowTex) {
     const pitch = state.base.suspension || 0;
     base.rotation.z = pitch;
     base.position.set(145 * Math.sin(pitch), 145 * (1 - Math.cos(pitch)), 0);
+
     column.position.copy(seg.column.a).multiplyScalar(mm);
     column.rotation.y = -state.base.yaw;
     const height = (seg.column.b.y - seg.column.a.y) * mm;
-    const top = height - 54;
-    cuff.position.y = Math.min(149, top - 10);
-    for (let i = 0; i < stages.length; i++) {
-      stages[i].position.y = THREE.MathUtils.lerp(cuff.position.y, top, (i + 1) / stages.length);
-    }
+    yoke.position.y = height;
+    const top = height - YOKE_DROP;
+    const span = Math.max(0, top - 27);
+    stages[0].position.y = 27 + Math.max(28, span * 0.48);
+    stages[1].position.y = Math.max(stages[0].position.y, top);
 
     fwd.copy(torsoBasis.fwd).normalize();
     up.copy(torsoBasis.up).normalize();
@@ -616,6 +591,26 @@ export function buildMorphi(kin, css, shadowTex) {
     headFwd.subVectors(state.head.look, state.head.pos);
     if (headFwd.lengthSq() < 1e-6) headFwd.copy(fwd);
     else headFwd.normalize();
+    const glance = expressions(state);
+    if (glance > 1e-3) {
+      level.set(fwd.x, 0, fwd.z).normalize();
+      if (viewer) {
+        toViewer.subVectors(viewer, state.head.pos).normalize();
+        flat.set(toViewer.x, 0, toViewer.z).normalize();
+        // Keep the pan within about 70 degrees of the body's heading.
+        const cos = clamp(flat.dot(level), -1, 1), limit = Math.cos(1.22);
+        if (cos < limit) {
+          const side = Math.sign(level.x * flat.z - level.z * flat.x) || 1;
+          flat.copy(level).applyAxisAngle(up.set(0, 1, 0), -side * 1.22);
+        }
+        level.copy(flat);
+      }
+      // Look out level, a touch upward, then blend in smoothly.
+      level.multiplyScalar(Math.cos(0.12)).y = Math.sin(0.12);
+      const w = glance * glance * (3 - 2 * glance);
+      headFwd.lerp(level.normalize(), w).normalize();
+      up.copy(torsoBasis.up).normalize();
+    }
     headRight.crossVectors(headFwd, up);
     if (headRight.lengthSq() < 0.008) headRight.copy(right);
     else headRight.normalize();
@@ -626,7 +621,7 @@ export function buildMorphi(kin, css, shadowTex) {
     leftArm(seg.upperL, seg.foreL, seg.handL, torso, null, state.gripper?.leftOpen ?? 0.40);
   }
 
-  // The tray is rigidly mounted to the sprung deck. Reuse its local transform
+  // The basket is rigidly mounted to the sprung deck. Reuse its local transform
   // for loads on the tray, keeping STATE in the nominal base frame.
   function seatOnTray(group) {
     gear.worldToLocal(group.position);

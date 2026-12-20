@@ -1,0 +1,541 @@
+/* ==========================================================================
+   Fig. 5 — Tool-Using Generalists vs. Action-Native Specialists
+   Scoped strictly under .ifig-fig5 · Ora Light Palette Tokens Only
+   ========================================================================== */
+
+.ifig-fig5 {
+  --f5-gen: var(--planning, #37649E);
+  --f5-gen-soft: color-mix(in srgb, var(--pastel-planning, #B3CBE2) 34%, var(--box, #FBFAF6));
+  --f5-spec: var(--acting, #2C7C83);
+  --f5-spec-soft: color-mix(in srgb, var(--pastel-acting, #B5D9D6) 36%, var(--box, #FBFAF6));
+  --f5-ctrl: var(--controlling, #3D936A);
+  --f5-ctrl-ink: var(--controlling-text, #2C6E4F);
+  --f5-veil: var(--fig-mat, #FFFFFF);
+
+  font-family: var(--font-sans, 'Mona Sans', system-ui, sans-serif);
+  color: var(--ink, #1D1B18);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ifig-fig5 *,
+.ifig-fig5 *::before,
+.ifig-fig5 *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Top Editorial Toolbar ---------- */
+.ifig-fig5 .f5-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.ifig-fig5 .f5-tabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ifig-fig5 .f5-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--stroke, #DDD7CA);
+  background: var(--box, #FBFAF6);
+  color: var(--muted, #615C55);
+  font-family: var(--font-sans, 'Mona Sans', system-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.ifig-fig5 .f5-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.ifig-fig5 .f5-tab-dot.is-gen { background: var(--f5-gen); }
+.ifig-fig5 .f5-tab-dot.is-spec { background: var(--f5-spec); }
+
+.ifig-fig5 .f5-tab[aria-pressed="true"] {
+  color: var(--ink, #1D1B18);
+  border-color: var(--ink, #1D1B18);
+  font-weight: 600;
+}
+
+.ifig-fig5 .f5-tab[data-side="generalist"][aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--f5-gen) 62%, var(--stroke, #DDD7CA));
+  background: var(--f5-gen-soft);
+  color: var(--f5-gen);
+}
+
+.ifig-fig5 .f5-tab[data-side="specialist"][aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--f5-spec) 62%, var(--stroke, #DDD7CA));
+  background: var(--f5-spec-soft);
+  color: var(--f5-spec);
+}
+
+.ifig-fig5 .f5-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.ifig-fig5 .f5-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 11.5px;
+  color: var(--muted, #615C55);
+  white-space: nowrap;
+}
+
+.ifig-fig5 .f5-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--faint, #958F85);
+  transition: background-color 180ms ease;
+}
+
+.ifig-fig5[data-active="generalist"] .f5-status-dot { background: var(--f5-gen); }
+.ifig-fig5[data-active="specialist"] .f5-status-dot { background: var(--f5-spec); }
+
+.ifig-fig5 .f5-ctrl-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--stroke, #DDD7CA);
+  background: var(--box, #FBFAF6);
+  color: var(--ink, #1D1B18);
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.ifig-fig5 .f5-ctrl-btn[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent, #CF5F33) 62%, var(--stroke, #DDD7CA));
+  color: var(--accent-text, #A8461F);
+  background: color-mix(in srgb, var(--accent, #CF5F33) 7%, var(--box, #FBFAF6));
+}
+
+.ifig-fig5 .f5-tab:focus-visible,
+.ifig-fig5 .f5-ctrl-btn:focus-visible,
+.ifig-fig5 .f5-card:focus-visible {
+  outline: 2px solid var(--accent, #CF5F33);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ifig-fig5 .f5-tab:hover,
+  .ifig-fig5 .f5-ctrl-btn:hover {
+    border-color: var(--ink, #1D1B18);
+    color: var(--ink, #1D1B18);
+  }
+}
+
+/* ---------- Illustration + Pixel-Space SVG Overlay Stage ---------- */
+.ifig-fig5 .f5-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1263 / 738;
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--stroke, #DDD7CA);
+  background: var(--f5-veil);
+  overflow: hidden;
+  user-select: none;
+}
+
+.ifig-fig5 .f5-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.ifig-fig5 .f5-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Soft editorial spotlight veils */
+.ifig-fig5 .f5-veil-left,
+.ifig-fig5 .f5-veil-right {
+  fill: var(--f5-veil);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.ifig-fig5[data-active="specialist"] .f5-veil-left {
+  opacity: 0.64;
+}
+
+.ifig-fig5[data-active="generalist"] .f5-veil-right {
+  opacity: 0.64;
+}
+
+/* Subtle active side hairline highlights */
+.ifig-fig5 .f5-hi {
+  fill: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.ifig-fig5 .f5-hi-gen { stroke: var(--f5-gen); stroke-width: 3; }
+.ifig-fig5 .f5-hi-spec { stroke: var(--f5-spec); stroke-width: 3; }
+.ifig-fig5 .f5-hi-motion { stroke: var(--f5-ctrl); stroke-width: 3; }
+
+.ifig-fig5[data-active="generalist"] .f5-side-gen .f5-hi,
+.ifig-fig5[data-active="specialist"] .f5-side-spec .f5-hi {
+  opacity: 0.92;
+}
+
+/* Animated Flow Dashes along the exact arrows */
+.ifig-fig5 .f5-flow-line {
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+/* Generalist: discrete stepped tool/code packets */
+.ifig-fig5 .f5-flow-gen {
+  stroke: var(--f5-gen);
+  stroke-width: 4.5;
+  stroke-dasharray: 4 7;
+}
+
+/* Specialist: smooth high-cadence native action stream */
+.ifig-fig5 .f5-flow-spec {
+  stroke: var(--f5-spec);
+  stroke-width: 4.5;
+  stroke-dasharray: 9 4;
+}
+
+.ifig-fig5 .f5-flow-bead {
+  opacity: 0;
+  pointer-events: none;
+  stroke: var(--box, #FBFAF6);
+  stroke-width: 1.8;
+  transition: opacity 220ms ease;
+}
+
+.ifig-fig5 .f5-bead-gen { fill: var(--accent, #CF5F33); }
+.ifig-fig5 .f5-bead-spec { fill: var(--accent, #CF5F33); }
+
+/* Flow active on chosen side (or gently on both when in overview) */
+.ifig-fig5[data-active="generalist"] .f5-flow-gen,
+.ifig-fig5[data-active="both"] .f5-flow-gen {
+  opacity: 0.95;
+  animation: f5DashGen 1150ms steps(6, end) infinite;
+}
+
+.ifig-fig5[data-active="generalist"] .f5-bead-gen {
+  opacity: 1;
+  animation: f5BeadDrop 1150ms steps(6, end) infinite;
+}
+
+.ifig-fig5[data-active="specialist"] .f5-flow-spec,
+.ifig-fig5[data-active="both"] .f5-flow-spec {
+  opacity: 0.95;
+  animation: f5DashSpec 720ms linear infinite;
+}
+
+.ifig-fig5[data-active="specialist"] .f5-bead-spec {
+  opacity: 1;
+  animation: f5BeadDrop 720ms linear infinite;
+}
+
+.ifig-fig5[data-active="both"] .f5-flow-gen,
+.ifig-fig5[data-active="both"] .f5-flow-spec {
+  opacity: 0.58;
+}
+
+/* Motion box gentle arrival pulse */
+.ifig-fig5 .f5-motion-pulse {
+  fill: none;
+  stroke: var(--f5-ctrl);
+  stroke-width: 2.5;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ifig-fig5[data-active="generalist"] .f5-side-gen .f5-motion-pulse {
+  animation: f5ArrivePulse 1150ms ease-out infinite;
+}
+
+.ifig-fig5[data-active="specialist"] .f5-side-spec .f5-motion-pulse {
+  animation: f5ArrivePulse 720ms ease-out infinite;
+}
+
+/* Pause animations cleanly when off-screen */
+.ifig-fig5.is-paused-offscreen .f5-flow-line,
+.ifig-fig5.is-paused-offscreen .f5-flow-bead,
+.ifig-fig5.is-paused-offscreen .f5-motion-pulse {
+  animation-play-state: paused !important;
+}
+
+/* Interactive SVG Hit Zones */
+.ifig-fig5 .f5-hit {
+  cursor: pointer;
+  outline: none;
+}
+
+.ifig-fig5 .f5-hit-rect {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3;
+  transition: stroke 150ms ease;
+}
+
+.ifig-fig5 .f5-hit:focus-visible .f5-hit-rect {
+  stroke: var(--accent, #CF5F33);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ifig-fig5 .f5-hit[data-side="generalist"]:hover .f5-hit-rect {
+    stroke: color-mix(in srgb, var(--f5-gen) 32%, transparent);
+  }
+  .ifig-fig5 .f5-hit[data-side="specialist"]:hover .f5-hit-rect {
+    stroke: color-mix(in srgb, var(--f5-spec) 32%, transparent);
+  }
+}
+
+/* Progress hairline under illustration during autoplay */
+.ifig-fig5 .f5-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: color-mix(in srgb, var(--stroke, #DDD7CA) 55%, transparent);
+  pointer-events: none;
+}
+
+.ifig-fig5 .f5-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--f5-gen);
+  transition: background-color 220ms ease;
+}
+
+.ifig-fig5[data-active="specialist"] .f5-progress-fill {
+  background: var(--f5-spec);
+}
+
+/* ---------- Bilingual Grounded Debate Companion Strip ---------- */
+.ifig-fig5 .f5-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ifig-fig5 .f5-card {
+  appearance: none;
+  font: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--stroke, #DDD7CA);
+  background: var(--box, #FBFAF6);
+  color: var(--ink, #1D1B18);
+  cursor: pointer;
+  min-width: 0;
+  transition: opacity 220ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.ifig-fig5[data-active="specialist"] .f5-card[data-side="generalist"],
+.ifig-fig5[data-active="generalist"] .f5-card[data-side="specialist"] {
+  opacity: 0.56;
+}
+
+.ifig-fig5[data-active="generalist"] .f5-card[data-side="generalist"] {
+  border-color: var(--f5-gen);
+  background: var(--f5-gen-soft);
+}
+
+.ifig-fig5[data-active="specialist"] .f5-card[data-side="specialist"] {
+  border-color: var(--f5-spec);
+  background: var(--f5-spec-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ifig-fig5 .f5-card:hover {
+    opacity: 1;
+    border-color: var(--ink, #1D1B18);
+  }
+}
+
+.ifig-fig5 .f5-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ifig-fig5 .f5-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.ifig-fig5 .f5-card[data-side="generalist"] .f5-card-title { color: var(--f5-gen); }
+.ifig-fig5 .f5-card[data-side="specialist"] .f5-card-title { color: var(--f5-spec); }
+
+.ifig-fig5 .f5-card-quote {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--muted, #615C55);
+}
+
+.ifig-fig5 .f5-card-quote strong {
+  color: var(--ink, #1D1B18);
+  font-weight: 600;
+}
+
+.ifig-fig5 .f5-chain {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 11px;
+  color: var(--muted, #615C55);
+}
+
+.ifig-fig5 .f5-chip {
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--stroke, #DDD7CA);
+  background: var(--box, #FBFAF6);
+  color: var(--ink, #1D1B18);
+}
+
+.ifig-fig5 .f5-chip.is-via {
+  border-style: dashed;
+  font-style: italic;
+}
+
+.ifig-fig5 .f5-card[data-side="generalist"] .f5-chip.is-via {
+  color: var(--f5-gen);
+  border-color: color-mix(in srgb, var(--f5-gen) 48%, var(--stroke, #DDD7CA));
+}
+
+.ifig-fig5 .f5-card[data-side="specialist"] .f5-chip.is-via {
+  color: var(--f5-spec);
+  border-color: color-mix(in srgb, var(--f5-spec) 48%, var(--stroke, #DDD7CA));
+}
+
+.ifig-fig5 .f5-chip.is-motion {
+  color: var(--f5-ctrl-ink);
+  border-color: color-mix(in srgb, var(--f5-ctrl) 45%, var(--stroke, #DDD7CA));
+}
+
+@keyframes f5DashGen {
+  from { stroke-dashoffset: 22; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes f5DashSpec {
+  from { stroke-dashoffset: 26; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes f5BeadDrop {
+  0% { transform: translateY(0); opacity: 0.2; }
+  18% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(38px); opacity: 0.15; }
+}
+
+@keyframes f5ArrivePulse {
+  0%, 72% { opacity: 0; }
+  86% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Mobile Layout (<= 720px, tested at 390px) ---------- */
+@media (max-width: 720px) {
+  .ifig-fig5 .f5-toolbar {
+    gap: 8px;
+  }
+
+  .ifig-fig5 .f5-tabs {
+    width: 100%;
+  }
+
+  .ifig-fig5 .f5-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .ifig-fig5 .f5-controls {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+
+  .ifig-fig5 .f5-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .ifig-fig5 .f5-card {
+    padding: 10px 11px;
+  }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ifig-fig5 .f5-flow-line,
+  .ifig-fig5 .f5-flow-bead,
+  .ifig-fig5 .f5-motion-pulse {
+    animation: none !important;
+  }
+
+  .ifig-fig5 .f5-flow-bead,
+  .ifig-fig5 .f5-motion-pulse {
+    opacity: 0 !important;
+  }
+}

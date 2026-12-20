@@ -1,0 +1,1140 @@
+/* ==========================================================================
+   Fig. 9 — Action Parameterization (Interactive Exhibit)
+   Scoped strictly under .ifig-fig9 · Ora Light / Night-Lab Palette Tokens
+   ========================================================================== */
+
+.ifig-fig9 {
+  --f9-joint: var(--planning);
+  --f9-joint-soft: color-mix(in srgb, var(--pastel-planning) 24%, var(--box));
+  --f9-joint-border: color-mix(in srgb, var(--planning) 30%, var(--stroke));
+  --f9-task: var(--controlling-text);
+  --f9-task-line: var(--controlling);
+  --f9-task-soft: color-mix(in srgb, var(--pastel-controlling) 22%, var(--box));
+  --f9-task-border: color-mix(in srgb, var(--controlling) 32%, var(--stroke));
+  --f9-direct: var(--acting);
+  --f9-direct-soft: color-mix(in srgb, var(--pastel-acting) 22%, var(--box));
+  --f9-wbc: var(--planning);
+  --f9-wbc-soft: color-mix(in srgb, var(--pastel-planning) 22%, var(--box));
+  --f9-scalar: var(--accent-text);
+  --f9-scalar-bg: color-mix(in srgb, var(--accent) 9%, var(--box));
+  --f9-dof-bg: color-mix(in srgb, var(--ink) 5%, var(--box));
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.ifig-fig9 *,
+.ifig-fig9 *::before,
+.ifig-fig9 *::after {
+  box-sizing: border-box;
+}
+
+.ifig-fig9 button:focus-visible,
+.ifig-fig9 [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Panel Shell ---------- */
+.ifig-fig9 .f9-panel {
+  background: var(--box);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-md);
+  padding: 16px 18px 18px;
+  min-width: 0;
+}
+
+.ifig-fig9 .f9-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--rail);
+}
+
+.ifig-fig9 .f9-panel-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.ifig-fig9 .f9-panel-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.ifig-fig9 .f9-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ifig-fig9 .f9-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ifig-fig9 .f9-legend-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--stroke);
+}
+
+.ifig-fig9 .f9-key-dof {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--f9-dof-bg);
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.ifig-fig9 .f9-key-dim {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--f9-scalar);
+  background: var(--f9-scalar-bg);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--stroke));
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+/* ---------- Panel (a): Robot + Primitives Matrix ---------- */
+.ifig-fig9 .f9-a-layout {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.ifig-fig9 .f9-robot-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--panel);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-md);
+  padding: 10px 10px 12px;
+  position: relative;
+  min-width: 0;
+}
+
+.ifig-fig9 .f9-robot-svg-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ifig-fig9 .f9-robot-svg {
+  width: 100%;
+  height: auto;
+  max-height: 410px;
+  display: block;
+  overflow: visible;
+}
+
+.ifig-fig9 .f9-robot-img {
+  mix-blend-mode: multiply;
+  opacity: 0.96;
+}
+
+[data-theme="dark"] .ifig-fig9 .f9-robot-img {
+  mix-blend-mode: normal;
+  filter: brightness(0.92);
+}
+
+/* Robot interactive hotspots */
+.ifig-fig9 .f9-hotspot {
+  cursor: pointer;
+  outline: none;
+}
+
+.ifig-fig9 .f9-hs-hit {
+  fill: transparent;
+}
+
+.ifig-fig9 .f9-hs-glow {
+  fill: color-mix(in srgb, var(--accent) 18%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-ui) ease;
+}
+
+.ifig-fig9 .f9-hs-ring {
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+  opacity: 0.45;
+  transition: stroke var(--dur-ui) ease, stroke-width var(--dur-ui) ease, opacity var(--dur-ui) ease;
+}
+
+.ifig-fig9 .f9-hs-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ifig-fig9 .f9-hs-leader {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity var(--dur-ui) ease;
+}
+
+.ifig-fig9 .f9-hs-dot {
+  fill: var(--accent);
+  opacity: 0;
+  transition: opacity var(--dur-ui) ease;
+}
+
+.ifig-fig9 .f9-hotspot.is-active .f9-hs-glow {
+  opacity: 1;
+}
+
+.ifig-fig9 .f9-hotspot.is-active .f9-hs-ring {
+  stroke: var(--accent);
+  stroke-width: 5.5;
+  stroke-dasharray: none;
+  opacity: 1;
+}
+
+.ifig-fig9 .f9-hotspot.is-active .f9-hs-leader,
+.ifig-fig9 .f9-hotspot.is-active .f9-hs-dot {
+  opacity: 1;
+}
+
+.ifig-fig9:not(.is-reduced) .f9-hotspot.is-active .f9-hs-pulse {
+  animation: f9PulseRing 2.1s ease-out infinite;
+}
+
+@keyframes f9PulseRing {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.24);
+  }
+}
+
+.ifig-fig9 .f9-robot-readout {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: var(--box);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ifig-fig9 .f9-readout-part {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--ink);
+}
+
+.ifig-fig9 .f9-readout-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.ifig-fig9 .f9-readout-meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- Primitives Matrix ---------- */
+.ifig-fig9 .f9-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ifig-fig9 .f9-matrix-head {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.ifig-fig9 .f9-head-spacer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.ifig-fig9 .f9-space-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) ease, border-color var(--dur-micro) ease, opacity var(--dur-micro) ease;
+}
+
+.ifig-fig9 .f9-space-btn--joint {
+  background: var(--f9-joint-soft);
+  border-color: var(--f9-joint-border);
+  color: var(--f9-joint);
+}
+
+.ifig-fig9 .f9-space-btn--task {
+  background: var(--f9-task-soft);
+  border-color: var(--f9-task-border);
+  color: var(--f9-task);
+}
+
+.ifig-fig9 .f9-space-btn.is-dim {
+  opacity: 0.45;
+}
+
+.ifig-fig9 .f9-space-btn.is-focused {
+  border-width: 1.5px;
+}
+
+.ifig-fig9 .f9-space-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Body-part row */
+.ifig-fig9 .f9-row {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+  border-radius: var(--radius-sm);
+  transition: opacity var(--dur-micro) ease;
+}
+
+.ifig-fig9 .f9-row.is-muted {
+  opacity: 0.86;
+}
+
+.ifig-fig9 .f9-part-btn {
+  appearance: none;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  padding: 8px 8px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 620;
+  line-height: 1.25;
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease, color var(--dur-micro) ease;
+}
+
+.ifig-fig9 .f9-row.is-active .f9-part-btn {
+  background: color-mix(in srgb, var(--accent) 10%, var(--box));
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.ifig-fig9 .f9-cell {
+  background: var(--page);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease, opacity var(--dur-micro) ease;
+}
+
+.ifig-fig9 .f9-cell.is-space-dim {
+  opacity: 0.34;
+}
+
+.ifig-fig9 .f9-row.is-active .f9-cell--joint:not(.is-space-dim) {
+  border-color: var(--f9-joint-border);
+  background: color-mix(in srgb, var(--pastel-planning) 11%, var(--box));
+}
+
+.ifig-fig9 .f9-row.is-active .f9-cell--task:not(.is-space-dim) {
+  border-color: var(--f9-task-border);
+  background: color-mix(in srgb, var(--pastel-controlling) 11%, var(--box));
+}
+
+.ifig-fig9 .f9-item {
+  flex: 1 1 110px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--box) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rail) 75%, transparent);
+}
+
+.ifig-fig9 .f9-item--single {
+  flex: 1 1 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border-color: transparent;
+  padding: 2px 2px;
+}
+
+.ifig-fig9 .f9-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ifig-fig9 .f9-item-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ifig-fig9 .f9-cell--joint .f9-item-name {
+  color: var(--f9-joint);
+}
+
+.ifig-fig9 .f9-cell--task .f9-item-name {
+  color: var(--f9-task);
+}
+
+.ifig-fig9 .f9-item-sub {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.ifig-fig9 .f9-item-sub code,
+.ifig-fig9 .f9-math {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-body);
+}
+
+.ifig-fig9 .f9-val-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 1px;
+}
+
+.ifig-fig9 .f9-val-dof {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.ifig-fig9 .f9-val-dim {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 620;
+  color: var(--f9-scalar);
+  white-space: nowrap;
+}
+
+.ifig-fig9 .f9-eef-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 2px;
+}
+
+.ifig-fig9 .f9-eef-metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ---------- Panel (b): Whole-Body Control Interfaces ---------- */
+.ifig-fig9 .f9-seg-ctrl {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  gap: 2px;
+  max-width: 100%;
+}
+
+.ifig-fig9 .f9-seg-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 540;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease, border-color var(--dur-micro) ease;
+}
+
+.ifig-fig9 .f9-seg-btn.is-active {
+  background: var(--box);
+  color: var(--ink);
+  border-color: var(--stroke);
+  font-weight: 600;
+}
+
+/* Policy Output Pipeline Contrast Strip */
+.ifig-fig9 .f9-flow-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ifig-fig9 .f9-flow-strip[data-mode="direct"] .f9-flow-card--wbc,
+.ifig-fig9 .f9-flow-strip[data-mode="wbc"] .f9-flow-card--direct {
+  opacity: 0.42;
+}
+
+.ifig-fig9 .f9-flow-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  transition: opacity var(--dur-ui) ease, border-color var(--dur-ui) ease;
+}
+
+.ifig-fig9 .f9-flow-card--direct.is-focused {
+  border-color: color-mix(in srgb, var(--f9-direct) 45%, var(--stroke));
+  background: var(--f9-direct-soft);
+}
+
+.ifig-fig9 .f9-flow-card--wbc.is-focused {
+  border-color: color-mix(in srgb, var(--f9-wbc) 45%, var(--stroke));
+  background: var(--f9-wbc-soft);
+}
+
+.ifig-fig9 .f9-flow-pill {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--box);
+  border: 1px solid var(--stroke);
+  color: var(--ink);
+  font-weight: 560;
+}
+
+.ifig-fig9 .f9-flow-pill--accent {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--stroke));
+  color: var(--accent-text);
+}
+
+.ifig-fig9 .f9-flow-arrow {
+  color: var(--faint);
+}
+
+/* Two-column / single-column Panel (b) body */
+.ifig-fig9 .f9-b-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.ifig-fig9 .f9-b-grid[data-mode="direct"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ifig-fig9 .f9-b-grid[data-mode="direct"] .f9-b-col--wbc {
+  display: none;
+}
+
+.ifig-fig9 .f9-b-grid[data-mode="wbc"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ifig-fig9 .f9-b-grid[data-mode="wbc"] .f9-b-col--direct {
+  display: none;
+}
+
+.ifig-fig9 .f9-b-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ifig-fig9 .f9-col-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.ifig-fig9 .f9-col-banner--direct {
+  background: var(--f9-direct-soft);
+  border: 1px solid color-mix(in srgb, var(--f9-direct) 28%, var(--stroke));
+  color: var(--f9-direct);
+}
+
+.ifig-fig9 .f9-col-banner--wbc {
+  background: var(--f9-wbc-soft);
+  border: 1px solid color-mix(in srgb, var(--f9-wbc) 28%, var(--stroke));
+  color: var(--f9-wbc);
+}
+
+.ifig-fig9 .f9-scale-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--box);
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.ifig-fig9 .f9-scale-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.ifig-fig9 .f9-scale-btn.is-active {
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Direct Control Groups & Stacked Bars */
+.ifig-fig9 .f9-direct-group {
+  background: var(--page);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ifig-fig9 .f9-group-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.ifig-fig9 .f9-model-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ifig-fig9 .f9-model-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ifig-fig9 .f9-model-name {
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--ink);
+}
+
+.ifig-fig9 .f9-model-total {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--f9-direct);
+}
+
+.ifig-fig9 .f9-bar-track {
+  width: 100%;
+  height: 28px;
+  background: var(--panel);
+  border: 1px solid var(--rail);
+  border-radius: 5px;
+  padding: 2px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.ifig-fig9 .f9-bar-inner {
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  width: var(--bar-width, 100%);
+  transition: width var(--dur-stage) cubic-bezier(0.22, 1, 0.36, 1);
+  min-width: 0;
+}
+
+.ifig-fig9 .f9-bar-seg {
+  appearance: none;
+  border: none;
+  padding: 0 5px;
+  height: 100%;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-grow: var(--seg-grow, 0);
+  flex-shrink: 1;
+  flex-basis: 0%;
+  min-width: 4px;
+  transition: flex-grow 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity var(--dur-micro) ease, filter var(--dur-micro) ease;
+}
+
+.ifig-fig9 .f9-bar-seg.is-zero {
+  flex-grow: 0.0001;
+}
+
+.ifig-fig9 .f9-bar-seg[data-kind="arms"] {
+  background: color-mix(in srgb, var(--pastel-planning) 78%, var(--box));
+  border: 1px solid color-mix(in srgb, var(--planning) 35%, transparent);
+  color: color-mix(in srgb, var(--planning) 88%, var(--ink));
+}
+
+.ifig-fig9 .f9-bar-seg[data-kind="hands"] {
+  background: color-mix(in srgb, var(--pastel-acting) 80%, var(--box));
+  border: 1px solid color-mix(in srgb, var(--acting) 35%, transparent);
+  color: color-mix(in srgb, var(--acting) 88%, var(--ink));
+}
+
+.ifig-fig9 .f9-bar-seg[data-kind="eef"] {
+  background: color-mix(in srgb, var(--planning) 22%, var(--box));
+  border: 1px solid color-mix(in srgb, var(--planning) 42%, transparent);
+  color: var(--planning);
+}
+
+.ifig-fig9 .f9-bar-seg[data-kind="torso"] {
+  background: color-mix(in srgb, var(--highlight) 24%, var(--box));
+  border: 1px solid color-mix(in srgb, var(--highlight) 42%, transparent);
+  color: color-mix(in srgb, var(--highlight) 85%, var(--ink));
+}
+
+.ifig-fig9 .f9-bar-seg[data-kind="base"] {
+  background: color-mix(in srgb, var(--pastel-controlling) 82%, var(--box));
+  border: 1px solid color-mix(in srgb, var(--controlling) 38%, transparent);
+  color: var(--controlling-text);
+}
+
+.ifig-fig9 .f9-bar-seg[data-kind="meta"] {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--rail),
+    var(--rail) 4px,
+    var(--panel) 4px,
+    var(--panel) 8px
+  );
+  border: 1px solid var(--stroke);
+  color: var(--muted);
+}
+
+.ifig-fig9 .f9-bar-seg.is-dim {
+  opacity: 0.42;
+}
+
+.ifig-fig9 .f9-bar-seg.is-selected {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.ifig-fig9 .f9-seg-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ifig-fig9 .f9-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ifig-fig9 .f9-dim-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--rail);
+  background: var(--box);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color var(--dur-micro) ease, color var(--dur-micro) ease, background-color var(--dur-micro) ease;
+}
+
+.ifig-fig9 .f9-dim-chip strong {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ifig-fig9 .f9-dim-chip .f9-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ifig-fig9 .f9-swatch[data-kind="arms"] { background: var(--planning); }
+.ifig-fig9 .f9-swatch[data-kind="hands"] { background: var(--acting); }
+.ifig-fig9 .f9-swatch[data-kind="eef"] { background: color-mix(in srgb, var(--planning) 65%, var(--accent)); }
+.ifig-fig9 .f9-swatch[data-kind="torso"] { background: var(--highlight); }
+.ifig-fig9 .f9-swatch[data-kind="base"] { background: var(--controlling); }
+.ifig-fig9 .f9-swatch[data-kind="meta"] { background: var(--faint); }
+
+.ifig-fig9 .f9-dim-chip.is-selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--box));
+  color: var(--ink);
+}
+
+/* ---------- Motion Targets -> WBC Cards ---------- */
+.ifig-fig9 .f9-wbc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ifig-fig9 .f9-wbc-card {
+  background: var(--page);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease;
+}
+
+.ifig-fig9 .f9-wbc-card.is-selected {
+  border-color: var(--f9-wbc);
+  background: color-mix(in srgb, var(--pastel-planning) 10%, var(--box));
+}
+
+.ifig-fig9 .f9-wbc-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ifig-fig9 .f9-wbc-svg {
+  width: 66px;
+  height: 74px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.ifig-fig9 .f9-skel-body {
+  fill: color-mix(in srgb, var(--ink) 7%, var(--box));
+  stroke: var(--muted);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ifig-fig9 .f9-skel-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ifig-fig9 .f9-target-node {
+  fill: var(--rail);
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  transition: fill var(--dur-micro) ease, stroke var(--dur-micro) ease, r var(--dur-micro) ease;
+}
+
+.ifig-fig9 .f9-target-node.is-on {
+  fill: var(--accent);
+  stroke: var(--box);
+  stroke-width: 1.4;
+}
+
+.ifig-fig9 .f9-target-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  opacity: 0;
+}
+
+.ifig-fig9:not(.is-reduced) .f9-target-ring.is-on {
+  opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: f9NodePing 2.2s ease-out infinite;
+}
+
+@keyframes f9NodePing {
+  0% { opacity: 0.65; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+
+.ifig-fig9 .f9-wbc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ifig-fig9 .f9-wbc-title {
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--f9-wbc);
+  line-height: 1.25;
+}
+
+.ifig-fig9 .f9-wbc-summary {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.ifig-fig9 .f9-count-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.ifig-fig9 .f9-count-pill {
+  appearance: none;
+  border: 1px solid var(--stroke);
+  background: var(--box);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 550;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) ease, border-color var(--dur-micro) ease, color var(--dur-micro) ease;
+}
+
+.ifig-fig9 .f9-count-pill.is-active {
+  background: color-mix(in srgb, var(--accent) 12%, var(--box));
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+.ifig-fig9 .f9-count-unit {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+/* ---------- Hover Effects Only on Fine Pointer ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .ifig-fig9 .f9-part-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .ifig-fig9 .f9-space-btn:hover {
+    filter: brightness(0.97);
+  }
+  .ifig-fig9 .f9-seg-btn:hover:not(.is-active) {
+    color: var(--ink);
+  }
+  .ifig-fig9 .f9-dim-chip:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .ifig-fig9 .f9-count-pill:hover:not(.is-active) {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .ifig-fig9 .f9-wbc-card:hover {
+    border-color: var(--f9-wbc);
+  }
+}
+
+/* ---------- Responsive: Tablet & Phone (390px) ---------- */
+@media (max-width: 960px) {
+  .ifig-fig9 .f9-a-layout {
+    grid-template-columns: 185px minmax(0, 1fr);
+  }
+  .ifig-fig9 .f9-b-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ifig-fig9 .f9-flow-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .ifig-fig9 .f9-panel {
+    padding: 12px 12px 14px;
+  }
+  .ifig-fig9 .f9-a-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ifig-fig9 .f9-robot-stage {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+  }
+  .ifig-fig9 .f9-robot-svg-wrap {
+    flex: 0 0 112px;
+  }
+  .ifig-fig9 .f9-robot-svg {
+    max-height: 162px;
+  }
+  .ifig-fig9 .f9-robot-readout {
+    margin-top: 0;
+    flex: 1;
+  }
+  .ifig-fig9 .f9-matrix-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ifig-fig9 .f9-head-spacer {
+    display: none;
+  }
+  .ifig-fig9 .f9-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    padding: 7px;
+    background: var(--panel);
+    border: 1px solid var(--rail);
+  }
+  .ifig-fig9 .f9-row.is-active {
+    border-color: var(--accent);
+  }
+  .ifig-fig9 .f9-part-btn {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 6px 9px;
+    text-align: left;
+  }
+  .ifig-fig9 .f9-wbc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ifig-fig9 .f9-seg-ctrl {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .ifig-fig9 .f9-seg-btn {
+    flex: 1 1 auto;
+    font-size: 11px;
+    padding: 5px 7px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ifig-fig9 .f9-hs-pulse,
+  .ifig-fig9 .f9-target-ring {
+    animation: none !important;
+  }
+  .ifig-fig9 .f9-bar-seg,
+  .ifig-fig9 .f9-bar-inner {
+    transition: none !important;
+  }
+}

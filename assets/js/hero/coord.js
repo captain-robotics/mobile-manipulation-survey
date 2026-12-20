@@ -34,7 +34,7 @@ export const KIN = {
 // ---------- tunables ----------
 const P = {
   pickY: 0.46, pickPitch: 0.95, pickExt: 0.82, // floor-pick posture: waist height, bend, arm extension ratio
-  carryY: 0.88, stowY: 0.60, stowPitch: 0.13,
+  carryY: 0.72, stowY: 0.60, stowPitch: 0.13, // idle/carry waist kept low: a shorter, rounder stance
   creep: 0.06, vmax: 0.75, amax: 0.90, jmax: 6.0,
   yawRate: 2.4, yawAccel: 5.5, yawJerk: 40,
   headRate: 2.15, headAccel: 9.5, dropHeight: 0.22,
@@ -94,8 +94,9 @@ export function forwardKinematics(q) {
   // Progress from a tucked elbow to a lateral bend, then rotate the
   // elbow forward to clear the column when placing into a far tray slot.
   const swivel = q.swivel ?? clamp(q.pitch / P.pickPitch, 0, 1);
+  // At rest the elbow hangs close to the flank; it swings outward as the arm works.
   const hintR = add(add(mul(UP, -0.55 * (1 - swivel) * (1 - swivel/2)),
-    mul(f, (0.35 + 0.185 * swivel) * (swivel - 1))), mul(r, 0.55));
+    mul(f, (0.35 + 0.185 * swivel) * (swivel - 1))), mul(r, 0.55 - 0.33 * ((1 - swivel) * (1 - swivel/2)) ** 2));
   const armR = solveArm(SR, WR, L1, L2, hintR);
   const toolR = add(armR.W, mul(hdR, L3));
   // The relaxed wrist clears the chassis as the waist lowers. Keep the tool
@@ -337,9 +338,11 @@ function trackHead(head, fk, target, dt) {
 // Angle is the downward inclination of the tool. Roll is the closing axis
 // about that tool, continuous even when the tool points straight down.
 const down = Math.PI / 2;
+// Idle/carry: the working arm hangs relaxed beside the body, hand just above
+// the basket edge, elbow softly bent.
 const carry = {
-  y: P.carryY, pitch: 0, f: KIN.waist.fwd + 0.30, h: P.carryY + KIN.torso - 0.30,
-  r: 0.10, angle: Math.atan2(0.8, 0.6), roll: -down, swivel: 0,
+  y: P.carryY, pitch: 0, f: KIN.waist.fwd + 0.06, h: P.carryY - 0.35,
+  r: 0.21, angle: 1.45, roll: -down, swivel: 0,
 };
 function posture(B, p) {
   const f = fwdOf(B.yaw), r = rightOf(B.yaw);

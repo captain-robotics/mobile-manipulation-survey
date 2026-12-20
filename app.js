@@ -4,7 +4,12 @@
 
 const PAPERS_BY_ID = {};
 let TABLES = { datasets: [], benchmarks: [], industry: [] };
+let SURVEY_COUNTS = { papers: 0, benchmarks: 0, datasets: 0 };
 let CURRENT_LANG = 'en';
+
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
 
 const state = {
   savedIds: new Set(JSON.parse(localStorage.getItem('mm_survey_saved') || '[]')),
@@ -12,15 +17,20 @@ const state = {
   openChallenge: 'c1',
   simMode: 'poor',
   simAutoCycle: true,
+  simManual: false,
   simT: 1.0,
+  simAngle: 0,
   simAnimId: null,
   lbScale: 1,
   openDatasetSource: null,
   benchEmbFilter: 'ALL',
   metricGroup: 'metricOverview',
+  benchMetricFocus: null,
   indSectorFilter: 'ALL',
   indEvFilter: 'ALL',
   openPaperId: null,
+  timelinePacFilter: 'all',
+  industryPacFilter: 'all',
 };
 
 const boundaryAnim = {
@@ -48,19 +58,54 @@ const I18N = {
     greetMorphi: 'Click to change Morphi’s expression.',
     morphiExpressions: ['Smiling', 'Winking', 'Starry-eyed', 'Surprised', 'Shy', 'Curious', 'Grumpy', 'Teary', 'Sleepy'],
     langSwitchAria: 'Language switch',
-    themeToggleTitle: 'Toggle light / dark theme',
-    themeToggleAria: 'Toggle theme',
     tocAria: 'Table of contents',
     closeAria: 'Close',
     zoomInTitle: 'Zoom in',
     zoomOutTitle: 'Zoom out',
     removeTitle: 'Remove',
-    bibHeading: 'BIBTEX',
-    coverIndex: 'RESEARCH SURVEY · 19 DEC 2026',
-    coverFieldHint: 'INTERACTIVE FIELD · MOVE CURSOR',
+    bibHeading: 'BibTeX',
+    coverIndex: 'Survey · 19 Dec 2026',
+    coverMetaCounts: (papers, benchmarks, datasets) =>
+      `Survey · 19 Dec 2026 · ${papers} papers · ${benchmarks} benchmarks · ${datasets} datasets`,
     coverTitleMain: 'Mobile Manipulation',
     coverTitleSub: 'A Survey from a Coordination Perspective',
     coverEmblems: 'University emblems',
+    btnExplore: 'Read survey',
+    btnInspect: 'Inspect',
+    heroPacP: 'Planning',
+    heroPacA: 'Acting',
+    heroPacC: 'Controlling',
+    heroIdle: 'Waiting for a drop',
+    heroReset: 'Reset',
+    heroHint: 'Click on the floor to drop an object',
+    heroLegendBase: 'Base',
+    heroLegendHand: 'Hand',
+    heroDropObj: 'Drop object',
+    heroCounts: (q, maxQ, stowed) => `Queue ${q}/${maxQ} · Stowed ${stowed}`,
+    heroPosterAlt: 'Mobile manipulator coordinating base, waist, and arm to pick up objects from the floor',
+    heroCanvasAria: 'Interactive 3D mobile manipulator floor pick-up demonstration. Use the Drop object button to trigger a pick via keyboard.',
+    heroPosterCaption: 'Whole-body coordination: base, waist, and arm act together to pick objects from the floor.',
+    heroReasonDefault: 'Cannot drop here',
+    heroPhaseLabels: {
+      'Choosing where to stand': 'Choosing where to stand',
+      'Driving over': 'Driving over',
+      'Bending while driving': 'Bending while driving',
+      'Reaching down': 'Reaching down',
+      'Grasping': 'Grasping',
+      'Lifting': 'Lifting',
+      'Stowing': 'Stowing',
+      'Waiting for a drop': 'Waiting for a drop',
+    },
+    heroReasons: {
+      outside: 'Outside floor area',
+      furniture: 'Blocked by furniture',
+      robot: 'Too close to the robot',
+      crowded: 'Too close to another object',
+      'no-stance': 'No room to stand',
+      unreachable: 'Cannot reach that spot',
+      'queue-full': 'Queue full (max 3)',
+    },
+    backToTop: 'Back to top',
     btnAbstract: 'Abstract',
     abstractP1: 'In mobile manipulation, the body’s position and motion shape what the hand can do, while the task of the hand, in turn, shapes where and how the body moves. To open a door, a robot may select a stance that keeps the handle within reach throughout the swing or reposition its body as it pulls, adapting its motion to changing contact forces. Prior surveys have examined mobile manipulation through the lenses of robotic embodiments, planning formulations, and knowledge representations, while broader surveys of robotic manipulation have emphasized learning paradigms and model architectures. Comparatively little attention has been devoted to how different systems address the same coordination requirements and how their architectural choices shape the learning and execution of coordinated behaviors. Meanwhile, robot-use agents increasingly generate actions directly, learned policies acquire reasoning capabilities, and whole-body controllers assume greater responsibility for motion generation. As the boundaries between reasoning, action generation, and control become increasingly blurred, a fundamental question arises: how should coordination responsibilities be distributed across a robotic system?',
     abstractP2: 'Motivated by this question, we revisit mobile manipulation from a coordination perspective across wheeled, legged, and hybrid robots. We introduce a functional taxonomy spanning task planning, action generation, and feedback control, and examine competing perspectives on how these functions are distributed and integrated across emerging architectures. We further investigate how data acquisition and processing, together with observation and action representations, capture the spatial and temporal dependencies between mobility and manipulation. By examining existing benchmarks alongside real-world applications, we identify gaps between demonstrated capabilities and the demands of sustained physical interaction. Open challenges include long-horizon autonomy, dynamic whole-body coordination, safe interaction under uncertainty, cross-embodiment transfer, data scaling and continual learning, and coordination-aware evaluation. Ultimately, this survey aims to advance our understanding of when whole-body coordination is essential, how it should be achieved, and what benefits it brings to real-world robotic systems.',
@@ -71,13 +116,39 @@ const I18N = {
     modePlanned: '2 · Planned Stance',
     modeWider: '3 · Coordinated Step-Back',
     doorAutoCycle: '↻ Auto 1→2→3',
+    doorPanelTitle: 'Stance envelopes',
+    doorScrubLabel: 'Door angle',
+    doorScrubAria: 'Door opening angle',
+    doorTicksAria: 'Envelope angle landmarks',
     doorModesAria: 'Coordination modes',
     doorSvgAria: 'Interactive door-opening coordination demonstration',
-    simWall: 'WALL',
-    simDoorway: 'DOORWAY',
+    simWall: 'Wall',
+    simDoorway: 'Doorway',
     simHandle: 'Handle',
     simReach: 'Reach',
     simDoorArc: 'Door arc',
+    simLegendEnv1: '20° poor',
+    simLegendEnv2: '42° planned',
+    simLegendEnv3: '84° step-back',
+    doorStatusReachOk: 'In reach',
+    doorStatusReachLost: deg => `Reach lost at ${deg}°`,
+    doorStatusStepBack: 'Stepping back',
+    doorStatusCleared: 'Cleared',
+    doorCanvasCleared: 'Full opening · 84°',
+    tlFilterAria: 'Spotlight by PAC layer',
+    tlFilterAll: 'All',
+    tlFilterPlanning: 'Planning',
+    tlFilterActing: 'Acting',
+    tlFilterControlling: 'Controlling',
+    tlFilterMulti: 'Multi-layer',
+    tlFilterOther: 'System / other',
+    tlMetaAll: (n, isInd) => (isInd ? `${n} releases` : `${n} papers`),
+    tlMetaFiltered: (m, total, lbl, isInd) => (isInd ? `${m} of ${total} releases · ${lbl}` : `${m} of ${total} papers · ${lbl}`),
+    covStripOverview: n => `Coverage across ${n} benchmarks · select a category to inspect`,
+    covStripCategory: (cat, n) => `${cat} metrics across ${n} benchmarks · click a bar to highlight`,
+    covStripFocus: (metricLbl, m, n) => `${m} of ${n} benchmarks report ${metricLbl}`,
+    covStripShowAll: 'Show all',
+    covStripBackOverview: '← All categories',
     s1Title: 'Introduction',
     backgroundTitle: 'Background',
     s1P1: 'As shown in Fig. 1 (left), door opening illustrates a progression from uncoordinated positioning to continuous whole-body coordination: (1) a poor stance loses reach partway through the pull; (2) a manipulation-aware planned stance enables a short opening from a fixed base; and (3) repositioning and rotating the body during the pull enables a wide opening.',
@@ -193,6 +264,7 @@ const I18N = {
     conclusionTitle: 'Conclusion',
     conclusionBody: 'Effective mobile manipulation depends not only on modeling mobility and manipulation jointly, but on how their spatial, temporal, and physical interdependencies are distributed across Planning, Acting, and Controlling. Those architectural choices—shaped by task constraints, robotic embodiments, and inter-module interfaces—directly govern what representations must express and what data must supply. Advancing from isolated demonstrations to reliable, generalizable, and sustained real-world operation calls for tighter cross-layer coordination, morphology-aware transfer across data sources and embodiments, consistent spatiotemporal state across extended interactions, and diagnostic evaluation that attributes coordination gains beyond aggregate task success.',
     citationDraftNote: 'Draft citation. The author list and publication identifier are pending.',
+    fig1Lbl: 'Fig. 1.',
     fig1Cap: 'Mobile manipulation from a coordination perspective: door opening illustrates when whole-body coordination is essential (left); the PAC taxonomy, shifting module boundaries, data, and representations explain how it is achieved (center); benchmarks, real-world applications, and open challenges examine what benefits it brings (right).',
     fig2Cap: 'Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations.',
     fig2Lbl: 'Fig. 2.',
@@ -258,19 +330,54 @@ const I18N = {
     greetMorphi: '点击切换墨奇的表情。',
     morphiExpressions: ['笑眯眯', '眨眼', '星星眼', '惊讶', '害羞', '好奇', '气鼓鼓', '泪汪汪', '打哈欠'],
     langSwitchAria: '语言切换',
-    themeToggleTitle: '切换浅色 / 深色主题',
-    themeToggleAria: '切换主题',
     tocAria: '文章目录',
     closeAria: '关闭',
     zoomInTitle: '放大',
     zoomOutTitle: '缩小',
     removeTitle: '移除',
-    bibHeading: 'BIBTEX 引用',
+    bibHeading: 'BibTeX 引用',
     coverIndex: '研究综述 · 2026 年 12 月 19 日',
-    coverFieldHint: '交互粒子场 · 移动鼠标体验',
+    coverMetaCounts: (papers, benchmarks, datasets) =>
+      `研究综述 · 2026 年 12 月 19 日 · ${papers} 篇文献 · ${benchmarks} 个基准 · ${datasets} 个数据集`,
     coverTitleMain: '移动操作',
     coverTitleSub: '基于协调视角的综述',
     coverEmblems: '高校校徽',
+    btnExplore: '开始阅读',
+    btnInspect: '放大查看',
+    heroPacP: '规划',
+    heroPacA: '动作生成',
+    heroPacC: '实时控制',
+    heroIdle: '等待放置',
+    heroReset: '重置',
+    heroHint: '点击地面放置物体',
+    heroLegendBase: '底盘',
+    heroLegendHand: '末端',
+    heroDropObj: '放置物体',
+    heroCounts: (q, maxQ, stowed) => `排队 ${q}/${maxQ} · 已收纳 ${stowed}`,
+    heroPosterAlt: '移动操作机器人协同底盘、腰部与机械臂从地面拾取物体',
+    heroCanvasAria: '交互式三维移动操作机器人地面拾取演示。可使用“放置物体”按钮通过键盘触发拾取。',
+    heroPosterCaption: '全身协调：底盘、腰部与机械臂协同动作，从地面拾取物体。',
+    heroReasonDefault: '此处无法放置',
+    heroPhaseLabels: {
+      'Choosing where to stand': '选择站位',
+      'Driving over': '开过去',
+      'Bending while driving': '边开边弯腰',
+      'Reaching down': '向下够',
+      'Grasping': '抓取',
+      'Lifting': '抬起',
+      'Stowing': '放入托盘',
+      'Waiting for a drop': '等待放置',
+    },
+    heroReasons: {
+      outside: '不在地面上',
+      furniture: '这是家具',
+      robot: '离机器人太近',
+      crowded: '和其他物体挤在一起',
+      'no-stance': '没地方站',
+      unreachable: '过不去',
+      'queue-full': '最多排 3 个',
+    },
+    backToTop: '返回顶部',
     btnAbstract: '摘要',
     abstractP1: '在移动操作中，身体的位置与运动决定了手能完成什么动作；反过来，手部任务也决定了身体应当移动到何处、如何移动。以开门为例，机器人既可以选择在门板摆动全程都使把手处于臂展之内的起始站位，也可以在拉门的同时调整机身位置，以顺应不断变化的接触力。既有移动操作综述主要从机器人本体构型、运动规划形式或知识表示切入，更广泛的机器人操作综述则侧重学习范式与模型架构；相比之下，不同系统如何满足同一协调需求、架构选择又如何影响协调行为的学习与执行，仍缺乏系统梳理。与此同时，机器人使用智能体（RUA）日益直接生成动作，学习策略逐步融合任务推理能力，全身控制器也承担起更多运动生成职责。随着推理、动作生成与控制之间的边界日益模糊，一个核心问题随之浮现：协调职责应当如何在机器人系统中分配？',
     abstractP2: '围绕这一问题，本文从协调视角重新审视轮式、足式与混合构型机器人的移动操作研究。我们提出涵盖任务规划（Planning）、动作生成（Acting）与反馈控制（Controlling）的功能分类框架，剖析新兴架构中功能职责分配与整合的不同路线；进一步考察数据采集与处理、观测与动作表示如何刻画移动与操作之间的时空依赖关系；结合现有评测基准与实际应用，揭示既有演示能力与长期持续物理交互需求之间的差距，并归纳长程自主、动态全身协调、不确定性下的安全交互、跨本体迁移、数据扩展与持续学习以及协调感知评测等六大开放挑战。本文旨在厘清何时需要全身协调、如何实现全身协调，以及它能为真实机器人系统带来哪些实质收益。',
@@ -281,6 +388,10 @@ const I18N = {
     modePlanned: '2 · 接触前规划站位',
     modeWider: '3 · 拉门中协同后撤',
     doorAutoCycle: '↻ 依次演示 1→2→3',
+    doorPanelTitle: '站位可达包络',
+    doorScrubLabel: '门板开角',
+    doorScrubAria: '门板开启角度',
+    doorTicksAria: '包络角度刻度',
     doorModesAria: '协调模式切换',
     doorSvgAria: '开门任务全身协调交互演示',
     simWall: '墙体',
@@ -288,6 +399,28 @@ const I18N = {
     simHandle: '门把手',
     simReach: '可达范围',
     simDoorArc: '门板轨迹',
+    simLegendEnv1: '20° 站位不当',
+    simLegendEnv2: '42° 规划站位',
+    simLegendEnv3: '84° 协同后撤',
+    doorStatusReachOk: '臂展内',
+    doorStatusReachLost: deg => `${deg}° 超出臂展`,
+    doorStatusStepBack: '底盘协同后撤',
+    doorStatusCleared: '大幅拉开',
+    doorCanvasCleared: '大幅拉开 · 84°',
+    tlFilterAria: '按 PAC 功能层聚焦',
+    tlFilterAll: '全部',
+    tlFilterPlanning: '规划',
+    tlFilterActing: '动作生成',
+    tlFilterControlling: '实时控制',
+    tlFilterMulti: '跨多层',
+    tlFilterOther: '系统 / 其他',
+    tlMetaAll: (n, isInd) => (isInd ? `共 ${n} 项发布` : `共 ${n} 篇文献`),
+    tlMetaFiltered: (m, total, lbl, isInd) => (isInd ? `${m} / ${total} 项发布 · ${lbl}` : `${m} / ${total} 篇文献 · ${lbl}`),
+    covStripOverview: n => `共 ${n} 个评测基准的指标覆盖 · 点击类别展开细项`,
+    covStripCategory: (cat, n) => `共 ${n} 个基准中的${cat}细项 · 点击柱条高亮已覆盖行`,
+    covStripFocus: (metricLbl, m, n) => `${m} / ${n} 个基准报告「${metricLbl}」`,
+    covStripShowAll: '显示全部',
+    covStripBackOverview: '← 返回总览',
     s1Title: '引言',
     backgroundTitle: '研究背景',
     s1P1: '如图 1（左）所示，开门任务清晰呈现了全身协调的三级递进：（1）站位不当时，拉门中途把手便会摆出固定臂展；（2）接触前规划合理站位，可在基座不动的情况下将门小幅拉开；（3）在拉门过程中持续协同后撤并转动机身，才能避开门板扫掠并将门大幅拉开。',
@@ -403,6 +536,7 @@ const I18N = {
     conclusionTitle: '结论',
     conclusionBody: '高效的移动操作不仅取决于是否对移动与操作进行联合建模，更取决于如何在规划、动作生成与实时控制三层之间分配并消解二者的空间、时间与物理耦合。这些受任务约束、机器人本体与模块接口共同塑造的架构选择，直接决定了表示需要刻画哪些依赖关系、数据又需要提供何种监督。要推动移动操作从孤立技能与受控演示走向可靠、可泛化、可持续的真实环境运行，未来仍需深化跨层协调、实现跨数据源与跨本体的形态感知迁移、在长程交互中维持一致的时空状态，并建立能在总体成功率之外归因协调收益的诊断式评测体系。',
     citationDraftNote: '以下为草稿引用，作者名单与正式发表标识待补。',
+    fig1Lbl: '图 1',
     fig1Cap: '协调视角下的移动操作：以开门说明何时需要全身协调（左）；围绕 PAC 功能分类、跨层边界演化以及数据与表示阐述如何实现协调（中）；结合评测基准、实际应用与开放问题考察协调带来的收益（右）。',
     fig2Cap: '移动操作协调方法的时间演进（1994—2026）。时间从左向右推进，同一分支内由主干向末端按时间排列；节点底色与圆点标示该方法覆盖规划（P）、动作生成（A）、实时控制（C）或它们的多层组合。',
     fig2Lbl: '图 2',
@@ -618,296 +752,20 @@ function downloadFile(filename, content) {
   URL.revokeObjectURL(a.href);
 }
 
-/* ---------- Cover Hero: Interactive 3D Digital-Matter Particle Field ---------- */
-function initCoverMatter() {
-  const hero = document.getElementById('coverHero');
-  const canvas = document.getElementById('coverMatterCanvas');
-  if (!hero || !canvas) return;
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
-
-  function makeGlowSprite(coreColor, midColor, outerColor) {
-    const size = 36;
-    const off = document.createElement('canvas');
-    off.width = size;
-    off.height = size;
-    const octx = off.getContext('2d');
-    const half = size / 2;
-    const g = octx.createRadialGradient(half, half, 0, half, half, half);
-    g.addColorStop(0, '#ffffff');
-    g.addColorStop(0.18, coreColor);
-    g.addColorStop(0.46, midColor);
-    g.addColorStop(1, outerColor);
-    octx.fillStyle = g;
-    octx.fillRect(0, 0, size, size);
-    return off;
-  }
-
-  const sprites = [
-    makeGlowSprite('#7ef0ff', 'rgba(56, 214, 255, 0.48)', 'rgba(24, 140, 255, 0)'),
-    makeGlowSprite('#82adff', 'rgba(76, 130, 255, 0.46)', 'rgba(42, 88, 238, 0)'),
-    makeGlowSprite('#a896ff', 'rgba(136, 112, 255, 0.45)', 'rgba(94, 68, 232, 0)'),
-    makeGlowSprite('#d292ff', 'rgba(182, 104, 255, 0.42)', 'rgba(136, 62, 218, 0)'),
-  ];
-
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let particles = [];
-  let rafId = null;
-  let inView = true;
-
-  const pointer = {
-    x: -9999,
-    y: -9999,
-    vx: 0,
-    vy: 0,
-    nx: 0,
-    ny: 0,
-    tiltX: 0,
-    tiltY: 0,
-    active: false,
-  };
-
-  function fractHash(n) {
-    const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
-    return s - Math.floor(s);
-  }
-
-  function buildParticles() {
-    const isMobile = width < 720;
-    const total = isMobile ? 860 : 1840;
-    const mainCount = Math.floor(total * 0.84);
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    particles = new Array(total);
-
-    for (let i = 0; i < total; i++) {
-      const h1 = fractHash(i + 1.17);
-      const h2 = fractHash(i * 1.73 + 5.31);
-      const h3 = fractHash(i * 2.41 + 9.83);
-      let x0, y0, z0, baseSize, alphaBase;
-
-      if (i < mainCount) {
-        const s = (i + 0.5) / mainCount;
-        const phi = Math.acos(1 - 2 * s);
-        const theta = i * golden;
-        const fold = 0.72 + 0.25 * Math.sin(3 * theta + 2.1 * phi) + 0.17 * Math.cos(2 * theta - 3.1 * phi);
-        const shell = 0.78 + 0.36 * h1;
-        const r = fold * shell;
-        x0 = r * Math.sin(phi) * Math.cos(theta) * 1.26;
-        y0 = r * Math.cos(phi) * 0.96 + 0.16 * Math.sin(2.1 * x0 + theta * 0.25);
-        z0 = r * Math.sin(phi) * Math.sin(theta) * 1.08;
-        baseSize = 2.6 + (h2 ** 1.7) * 5.6;
-        alphaBase = 0.34 + h3 * 0.58;
-      } else {
-        x0 = (h1 * 3.2) - 1.85;
-        y0 = (h2 * 2.4) - 1.2;
-        z0 = (h3 * 2.3) - 1.15;
-        baseSize = 2.0 + h2 * 3.6;
-        alphaBase = 0.15 + h3 * 0.34;
-      }
-
-      const gradT = Math.max(0, Math.min(0.999, (x0 * 0.34 - y0 * 0.24 + 0.52) * 0.74 + (h2 - 0.5) * 0.28));
-      const spriteIdx = Math.min(3, Math.floor(gradT * 4));
-
-      particles[i] = {
-        x0,
-        y0,
-        z0,
-        phase: h1 * Math.PI * 2,
-        size: baseSize,
-        alpha: alphaBase,
-        sprite: sprites[spriteIdx],
-        ox: 0,
-        oy: 0,
-        vx: 0,
-        vy: 0,
-      };
-    }
-  }
-
-  function resize() {
-    const rect = hero.getBoundingClientRect();
-    const nextW = Math.max(1, Math.round(rect.width));
-    const nextH = Math.max(1, Math.round(rect.height));
-    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
-    const wasMobile = width > 0 && width < 720;
-    const nowMobile = nextW < 720;
-    const needRebuild = !particles.length || wasMobile !== nowMobile;
-
-    width = nextW;
-    height = nextH;
-    dpr = nextDpr;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    if (needRebuild) buildParticles();
-    if (prefersReducedMotion()) drawFrame(1600, false);
-  }
-
-  function drawFrame(now, interactive = true) {
-    ctx.clearRect(0, 0, width, height);
-
-    const isMobile = width < 720;
-    const cx = isMobile ? width * 0.52 : width * 0.635;
-    const cy = isMobile ? height * 0.52 : height * 0.50;
-    const cloudScale = isMobile
-      ? Math.min(width * 0.54, height * 0.58)
-      : Math.min(width * 0.41, height * 0.78);
-    const fov = 620;
-
-    pointer.tiltX += (pointer.ny * 0.14 - pointer.tiltX) * 0.05;
-    pointer.tiltY += (pointer.nx * 0.18 - pointer.tiltY) * 0.05;
-    pointer.vx *= 0.88;
-    pointer.vy *= 0.88;
-
-    const t = now * 0.00028;
-    const ay = t * 0.88 + pointer.tiltY;
-    const ax = -0.24 + Math.sin(t * 0.72) * 0.07 + pointer.tiltX;
-    const cosY = Math.cos(ay), sinY = Math.sin(ay);
-    const cosX = Math.cos(ax), sinX = Math.sin(ax);
-
-    const repelR = isMobile ? 108 : 152;
-    const repelR2 = repelR * repelR;
-
-    ctx.globalCompositeOperation = 'lighter';
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      const wx = interactive ? Math.sin(t * 2.4 + p.phase) * 0.036 : 0;
-      const wy = interactive ? Math.cos(t * 2.1 + p.phase * 1.27) * 0.036 : 0;
-      const wz = interactive ? Math.sin(t * 1.85 + p.x0 * 2.1) * 0.042 : 0;
-
-      const px0 = p.x0 + wx;
-      const py0 = p.y0 + wy;
-      const pz0 = p.z0 + wz;
-
-      const rx = px0 * cosY + pz0 * sinY;
-      const rz1 = -px0 * sinY + pz0 * cosY;
-      const ry = py0 * cosX - rz1 * sinX;
-      const rz = py0 * sinX + rz1 * cosX;
-
-      const zWorld = rz * cloudScale;
-      const scale = fov / Math.max(140, fov + zWorld);
-      const baseX = cx + rx * cloudScale * scale;
-      const baseY = cy + ry * cloudScale * scale;
-
-      let rimBoost = 0;
-      if (interactive) {
-        if (pointer.active) {
-          const dx = (baseX + p.ox) - pointer.x;
-          const dy = (baseY + p.oy) - pointer.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < repelR2 && d2 > 0.04) {
-            const d = Math.sqrt(d2);
-            const falloff = 1 - d / repelR;
-            const force = falloff * falloff;
-            const nx = dx / d;
-            const ny = dy / d;
-            p.vx += nx * force * 3.5 + (pointer.vx * 0.15 - ny * force * 0.65) * falloff;
-            p.vy += ny * force * 3.5 + (pointer.vy * 0.15 + nx * force * 0.65) * falloff;
-            rimBoost = falloff * 0.24;
-          }
-        }
-        p.vx = (p.vx - p.ox * 0.052) * 0.87;
-        p.vy = (p.vy - p.oy * 0.052) * 0.87;
-        p.ox += p.vx;
-        p.oy += p.vy;
-      }
-
-      const sx = baseX + p.ox;
-      const sy = baseY + p.oy;
-      if (sx < -24 || sx > width + 24 || sy < -24 || sy > height + 24) continue;
-
-      const depthFactor = Math.max(0.22, Math.min(1.35, (scale - 0.62) * 1.38));
-      const drawSize = p.size * scale * 1.25;
-      const alpha = Math.min(0.98, p.alpha * depthFactor + rimBoost);
-
-      ctx.globalAlpha = alpha;
-      ctx.drawImage(p.sprite, sx - drawSize * 0.5, sy - drawSize * 0.5, drawSize, drawSize);
-    }
-
-    ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = 'source-over';
-  }
-
-  function loop(now) {
-    if (!inView || document.hidden || prefersReducedMotion()) {
-      rafId = null;
-      return;
-    }
-    drawFrame(now, true);
-    rafId = requestAnimationFrame(loop);
-  }
-
-  function ensureRunning() {
-    if (prefersReducedMotion()) {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      drawFrame(1600, false);
-      return;
-    }
-    if (rafId === null && inView && !document.hidden) {
-      rafId = requestAnimationFrame(loop);
-    }
-  }
-
-  function updatePointer(e) {
-    const rect = hero.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    if (pointer.active) {
-      pointer.vx = Math.max(-42, Math.min(42, x - pointer.x));
-      pointer.vy = Math.max(-42, Math.min(42, y - pointer.y));
-    }
-    pointer.x = x;
-    pointer.y = y;
-    pointer.nx = (x / Math.max(1, width)) * 2 - 1;
-    pointer.ny = (y / Math.max(1, height)) * 2 - 1;
-    pointer.active = true;
-  }
-
-  hero.addEventListener('pointermove', updatePointer, { passive: true });
-  hero.addEventListener('pointerdown', updatePointer, { passive: true });
-  hero.addEventListener('pointerleave', () => {
-    pointer.active = false;
-    pointer.nx = 0;
-    pointer.ny = 0;
-  }, { passive: true });
-  hero.addEventListener('pointerup', e => {
-    if (e.pointerType === 'touch') pointer.active = false;
-  }, { passive: true });
-
-  resize();
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(resize).observe(hero);
+/* ---------- Runtime Hero Metadata Counts ---------- */
+function updateCoverMeta() {
+  const el = document.getElementById('coverMeta');
+  if (!el) return;
+  const dict = I18N[CURRENT_LANG];
+  if (SURVEY_COUNTS.papers > 0 && typeof dict.coverMetaCounts === 'function') {
+    el.textContent = dict.coverMetaCounts(
+      SURVEY_COUNTS.papers,
+      SURVEY_COUNTS.benchmarks,
+      SURVEY_COUNTS.datasets
+    );
   } else {
-    window.addEventListener('resize', resize, { passive: true });
+    el.textContent = dict.coverIndex;
   }
-
-  const io = new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    if (inView) ensureRunning();
-    else if (rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-  }, { threshold: 0.05 });
-  io.observe(hero);
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    } else {
-      ensureRunning();
-    }
-  });
-
-  ensureRunning();
 }
 
 /* ---------- §1 Interactive Door-Opening Coordination Demo ---------- */
@@ -938,13 +796,24 @@ function doorHandleCoords(doorAngle) {
   const rad = (doorAngle * Math.PI) / 180;
   return {
     hx: 270 + 136 * Math.cos(rad) - 9 * Math.sin(rad),
-    hy: 40 + 136 * Math.sin(rad) + 9 * Math.cos(rad),
+    hy: 44 + 136 * Math.sin(rad) + 9 * Math.cos(rad),
     tipX: 270 + 150 * Math.cos(rad),
-    tipY: 40 + 150 * Math.sin(rad),
+    tipY: 44 + 150 * Math.sin(rad),
   };
 }
 
 const DOOR_MODES = ['poor', 'planned', 'wider'];
+const DOOR_POOR_STANCE = { x: 498, y: 84, angle: -150, limit: 20.4 };
+const DOOR_PLANNED_STANCE = { x: 467, y: 120, angle: -124, limit: 42.3 };
+const DOOR_STEPBACK_END = { x: 340, y: 232 };
+
+function doorStepBackPose(u) {
+  return {
+    bx: DOOR_PLANNED_STANCE.x - (DOOR_PLANNED_STANCE.x - DOOR_STEPBACK_END.x) * u,
+    by: DOOR_PLANNED_STANCE.y + (DOOR_STEPBACK_END.y - DOOR_PLANNED_STANCE.y) * Math.sin(u * Math.PI * 0.56),
+    bAngle: DOOR_PLANNED_STANCE.angle - 26 * u,
+  };
+}
 
 function syncDoorPills() {
   document.querySelectorAll('.mode-pill').forEach(b => {
@@ -958,121 +827,130 @@ function syncDoorPills() {
 
 function renderDoorSim(t) {
   state.simT = t;
+  const maxAngle = state.simMode === 'poor' ? 34 : (state.simMode === 'planned' ? 42 : 84);
+  renderDoorAtAngle(maxAngle * t);
+}
+
+function renderDoorAtAngle(rawAngle) {
+  const doorAngle = Math.max(0, Math.min(84, Number(rawAngle) || 0));
+  state.simAngle = doorAngle;
   const mode = state.simMode;
+  const dict = I18N[CURRENT_LANG];
   const isZh = CURRENT_LANG === 'zh';
   const L1 = 55, L2 = 51; // maxR = 105, matching #simWorkspace r="105"
 
-  let bx = 462, by = 122, bAngle = -124, doorAngle = 0, pulledArcAngle = 0;
-  let trail = '', showStartGhost = false;
+  let bx = DOOR_PLANNED_STANCE.x, by = DOOR_PLANNED_STANCE.y, bAngle = DOOR_PLANNED_STANCE.angle;
+  let pulledArcAngle = doorAngle;
+  let trail = '';
   let prevGhost = null;
   let alertCfg = null;
+  let statusText = dict.doorStatusReachOk;
+  let statusState = mode === 'wider' ? 'good' : (mode === 'planned' ? 'planned' : 'ok');
 
   if (mode === 'poor') {
-    // Stage 1: Poor fixed stance — grasps closed handle initially (0°), loses reach at ~20°
-    bx = 498; by = 80; bAngle = -150;
-    const split = 0.50;
-    if (t <= split) {
-      doorAngle = (t / split) * 20.4;
-    } else {
-      doorAngle = 20.4 + ((t - split) / (1 - split)) * 13.6; // swings to 34° beyond reach boundary
-    }
-    pulledArcAngle = Math.min(doorAngle, 20.4);
+    bx = DOOR_POOR_STANCE.x;
+    by = DOOR_POOR_STANCE.y;
+    bAngle = DOOR_POOR_STANCE.angle;
+    pulledArcAngle = Math.min(doorAngle, DOOR_POOR_STANCE.limit);
     const { hx, hy } = doorHandleCoords(doorAngle);
     const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
-    if (t > split + 0.04 && ik.clamped) {
+    if (ik.clamped) {
       const mx = (ik.gx + hx) * 0.5;
       const my = (ik.gy + hy) * 0.5;
+      statusText = dict.doorStatusReachLost(20);
+      statusState = 'fail';
       alertCfg = {
         tone: 'fail',
-        text: isZh ? '✕ 20° 中途超出臂展' : '✕ REACH LOST · 20°',
-        targetX: mx - 8,
-        targetY: my + 2,
+        text: dict.doorStatusReachLost(20),
         gap: { x1: ik.gx, y1: ik.gy, x2: hx, y2: hy, mx, my },
       };
     }
-    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, prevGhost, alertCfg });
+    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, prevGhost, alertCfg, statusText, statusState });
     return;
   }
 
   if (mode === 'planned') {
-    // Stage 2: Pre-contact planned stance — shifts from Stage 1 pose to (462, 122), pulls cleanly to 42° fixed-reach limit
-    bx = 462; by = 122; bAngle = -124;
-    doorAngle = 42 * t;
-    pulledArcAngle = doorAngle;
+    bx = DOOR_PLANNED_STANCE.x;
+    by = DOOR_PLANNED_STANCE.y;
+    bAngle = DOOR_PLANNED_STANCE.angle;
+    pulledArcAngle = Math.min(doorAngle, DOOR_PLANNED_STANCE.limit);
     prevGhost = {
-      bx: 498,
-      by: 80,
-      bAngle: -150,
-      showReach: false,
-      arrowD: 'M 490 92 Q 480 107 471 114',
+      bx: DOOR_POOR_STANCE.x,
+      by: DOOR_POOR_STANCE.y,
+      bAngle: DOOR_POOR_STANCE.angle,
+      arrowD: 'M 490 95 Q 481 108 474 113',
     };
     const { hx, hy } = doorHandleCoords(doorAngle);
     const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
-    if (t > 0.60) {
+    if (ik.clamped) {
+      const mx = (ik.gx + hx) * 0.5;
+      const my = (ik.gy + hy) * 0.5;
+      statusText = dict.doorStatusReachLost(42);
+      statusState = 'fail';
       alertCfg = {
-        tone: 'info',
-        text: isZh ? '✓ 42° 原地小幅拉开' : '✓ SHORT PULL · 42°',
-        targetX: hx - 8,
-        targetY: hy + 2,
+        tone: 'fail',
+        text: dict.doorStatusReachLost(42),
+        gap: { x1: ik.gx, y1: ik.gy, x2: hx, y2: hy, mx, my },
       };
     }
-    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, prevGhost, alertCfg });
+    paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, prevGhost, alertCfg, statusText, statusState });
     return;
   }
 
-  // Stage 3: Coordinated Step-Back — starts from Stage 2 stance (462, 122) and retreats/rotates during pull to 84°
-  doorAngle = 84 * t;
-  pulledArcAngle = doorAngle;
-  bx = 462 - 126 * t;
-  by = 122 + 108 * Math.sin(t * Math.PI * 0.56);
-  bAngle = -124 - 26 * t;
-  showStartGhost = t > 0.06;
-  if (t > 0.08) {
+  // Stage 3: Coordinated Step-Back — starts at planned stance and retreats to 84°
+  const u = doorAngle / 84;
+  const pose = doorStepBackPose(u);
+  bx = pose.bx;
+  by = pose.by;
+  bAngle = pose.bAngle;
+  if (u > 0.06) {
     prevGhost = {
-      bx: 462,
-      by: 122,
-      bAngle: -124,
-      showReach: true,
+      bx: DOOR_PLANNED_STANCE.x,
+      by: DOOR_PLANNED_STANCE.y,
+      bAngle: DOOR_PLANNED_STANCE.angle,
       arrowD: '',
     };
   }
 
-  if (t > 0.02) {
-    const steps = Math.max(2, Math.round(t * 18));
+  if (u > 0.02) {
+    const steps = Math.max(2, Math.round(u * 20));
     const pts = [];
     for (let i = 0; i <= steps; i++) {
-      const u = (i / steps) * t;
-      const px = 462 - 126 * u;
-      const py = 122 + 108 * Math.sin(u * Math.PI * 0.56);
-      pts.push(`${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`);
+      const s = (i / steps) * u;
+      const p = doorStepBackPose(s);
+      pts.push(`${i === 0 ? 'M' : 'L'} ${p.bx.toFixed(1)} ${p.by.toFixed(1)}`);
     }
     trail = pts.join(' ');
   }
 
   const { hx, hy } = doorHandleCoords(doorAngle);
   const ik = solve2LinkIK(bx, by, hx, hy, L1, L2);
-  if (t > 0.60) {
-    alertCfg = {
-      tone: 'good',
-      text: isZh ? '✓ 84° 协同大幅拉开' : '✓ WIDE PULL · 84°',
-      targetX: hx - 7,
-      targetY: hy - 1,
-    };
+  if (doorAngle >= 78) {
+    statusText = dict.doorStatusCleared;
+  } else if (u > 0.12) {
+    statusText = dict.doorStatusStepBack;
   }
-  paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, prevGhost, alertCfg });
+  paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, prevGhost, alertCfg, statusText, statusState });
 }
 
-function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showStartGhost, prevGhost, alertCfg }) {
+function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, prevGhost, alertCfg, statusText, statusState }) {
   const doorEl = document.getElementById('simDoorGroup');
   if (!doorEl) return;
-  doorEl.setAttribute('transform', `rotate(${doorAngle.toFixed(2)} 270 40)`);
+  doorEl.setAttribute('transform', `rotate(${doorAngle.toFixed(2)} 270 44)`);
   document.getElementById('simRobotBase').setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) rotate(${bAngle.toFixed(1)})`);
 
+  const clampedFail = Boolean(ik.clamped);
   const palette = state.simMode === 'wider'
-    ? { stroke: '#23765b', wsFill: 'rgba(35,118,91,0.055)', sectorFill: 'rgba(35,118,91,0.09)', pillFill: '#eef7f3', pillInk: '#23765b' }
+    ? { stroke: cssVar('--controlling'), wsFill: cssVar('--sim-ws-good'), sectorFill: cssVar('--sim-sector-good'), dot: cssVar('--controlling'), ink: cssVar('--controlling-text') }
     : (state.simMode === 'poor'
-      ? { stroke: '#b83232', wsFill: 'rgba(184,50,50,0.045)', sectorFill: 'rgba(184,50,50,0.075)', pillFill: '#fdf0f0', pillInk: '#b83232' }
-      : { stroke: '#3b5bdb', wsFill: 'rgba(59,91,219,0.05)', sectorFill: 'rgba(59,91,219,0.085)', pillFill: '#edf2ff', pillInk: '#294cc8' });
+      ? { stroke: cssVar('--accent'), wsFill: cssVar('--sim-ws-fail'), sectorFill: cssVar('--sim-sector-fail'), dot: cssVar('--accent'), ink: cssVar('--accent-text') }
+      : {
+          stroke: cssVar(clampedFail ? '--accent' : '--planning'),
+          wsFill: cssVar(clampedFail ? '--sim-ws-fail' : '--sim-ws-info'),
+          sectorFill: cssVar(clampedFail ? '--sim-sector-fail' : '--sim-sector-info'),
+          dot: cssVar(clampedFail ? '--accent' : '--planning'),
+          ink: cssVar(clampedFail ? '--accent-text' : '--planning'),
+        });
 
   const ws = document.getElementById('simWorkspace');
   ws.setAttribute('cx', bx.toFixed(1));
@@ -1080,22 +958,33 @@ function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showSt
   ws.setAttribute('stroke', palette.stroke);
   ws.setAttribute('fill', palette.wsFill);
 
+  // Active envelope is drawn by #simWorkspace; the other two remain 1 px faint solid outlines
+  const envMap = [
+    ['simEnvPoor', 'simMark20', 'poor', 20],
+    ['simEnvPlanned', 'simMark42', 'planned', 42],
+    ['simEnvWider', 'simMark84', 'wider', 84],
+  ];
+  envMap.forEach(([envId, markId, mKey, deg]) => {
+    const isMode = state.simMode === mKey;
+    const envEl = document.getElementById(envId);
+    if (envEl) envEl.setAttribute('opacity', isMode ? '0' : '0.72');
+    const markEl = document.getElementById(markId);
+    if (markEl) {
+      const reached = doorAngle >= deg - 1;
+      markEl.setAttribute('opacity', isMode || reached ? '1' : '0.45');
+    }
+  });
+
   const prevGroup = document.getElementById('simPrevGhostGroup');
   if (prevGroup) {
     if (prevGhost) {
-      prevGroup.setAttribute('opacity', '0.42');
+      prevGroup.setAttribute('opacity', '0.45');
       const prevBase = document.getElementById('simPrevBaseGhost');
       if (prevBase) prevBase.setAttribute('transform', `translate(${prevGhost.bx}, ${prevGhost.by}) rotate(${prevGhost.bAngle})`);
-      const prevReach = document.getElementById('simPrevReachGhost');
-      if (prevReach) {
-        prevReach.setAttribute('cx', String(prevGhost.bx));
-        prevReach.setAttribute('cy', String(prevGhost.by));
-        prevReach.setAttribute('opacity', prevGhost.showReach ? '0.68' : '0');
-      }
       const prevArrow = document.getElementById('simPrevShiftArrow');
       if (prevArrow) {
         prevArrow.setAttribute('d', prevGhost.arrowD || '');
-        prevArrow.setAttribute('opacity', prevGhost.arrowD ? '0.9' : '0');
+        prevArrow.setAttribute('opacity', prevGhost.arrowD ? '0.85' : '0');
       }
     } else {
       prevGroup.setAttribute('opacity', '0');
@@ -1106,7 +995,7 @@ function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showSt
   if (sectorEl) {
     if (doorAngle > 0.5) {
       const { tipX, tipY } = doorHandleCoords(doorAngle);
-      sectorEl.setAttribute('d', `M 270 40 L 420 40 A 150 150 0 0 1 ${tipX.toFixed(1)} ${tipY.toFixed(1)} Z`);
+      sectorEl.setAttribute('d', `M 270 44 L 420 44 A 150 150 0 0 1 ${tipX.toFixed(1)} ${tipY.toFixed(1)} Z`);
       sectorEl.setAttribute('fill', palette.sectorFill);
     } else {
       sectorEl.setAttribute('d', '');
@@ -1117,7 +1006,7 @@ function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showSt
   if (arcEl) {
     if (pulledArcAngle > 0.5) {
       const { hx, hy } = doorHandleCoords(pulledArcAngle);
-      arcEl.setAttribute('d', `M 406 49 A 136.3 136.3 0 0 1 ${hx.toFixed(1)} ${hy.toFixed(1)}`);
+      arcEl.setAttribute('d', `M 406 53 A 136.3 136.3 0 0 1 ${hx.toFixed(1)} ${hy.toFixed(1)}`);
       arcEl.setAttribute('stroke', palette.stroke);
     } else {
       arcEl.setAttribute('d', '');
@@ -1127,9 +1016,6 @@ function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showSt
   const tr = document.getElementById('simBaseTrail');
   tr.setAttribute('d', trail);
   tr.setAttribute('stroke', palette.stroke);
-
-  const ghost = document.getElementById('simStartGhost');
-  if (ghost) ghost.setAttribute('opacity', showStartGhost ? '0.75' : '0');
 
   const a1 = document.getElementById('simArm1');
   a1.setAttribute('x1', bx.toFixed(1)); a1.setAttribute('y1', by.toFixed(1));
@@ -1142,7 +1028,7 @@ function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showSt
   const grip = document.getElementById('simGripper');
   grip.setAttribute('cx', ik.gx.toFixed(1));
   grip.setAttribute('cy', ik.gy.toFixed(1));
-  grip.setAttribute('fill', ik.clamped ? '#b83232' : '#3b5bdb');
+  grip.setAttribute('fill', cssVar(ik.clamped ? '--accent' : '--acting'));
 
   const gapGroup = document.getElementById('simReachGapGroup');
   if (gapGroup) {
@@ -1159,27 +1045,35 @@ function paintSim({ bx, by, bAngle, doorAngle, pulledArcAngle, ik, trail, showSt
   }
 
   const ag = document.getElementById('simAlert');
-  ag.setAttribute('opacity', alertCfg ? '1' : '0');
-  if (alertCfg) {
-    const pill = document.getElementById('simAlertPill');
-    const txt = document.getElementById('simAlertText');
-    const ln = document.getElementById('simAlertLine');
-    if (pill) {
-      pill.setAttribute('fill', palette.pillFill);
-      pill.setAttribute('stroke', palette.stroke);
-    }
-    if (txt) {
-      txt.setAttribute('fill', palette.pillInk);
-      txt.textContent = alertCfg.text;
-    }
-    if (ln) {
-      ln.setAttribute('stroke', palette.stroke);
-      ln.setAttribute('x1', alertCfg.targetX.toFixed(1));
-      ln.setAttribute('y1', alertCfg.targetY.toFixed(1));
-      ln.setAttribute('x2', '226');
-      ln.setAttribute('y2', '168');
+  if (ag) {
+    ag.setAttribute('opacity', alertCfg ? '1' : '0');
+    if (alertCfg) {
+      const dot = document.getElementById('simAlertDot');
+      const txt = document.getElementById('simAlertText');
+      if (dot) dot.setAttribute('fill', palette.dot);
+      if (txt) {
+        txt.setAttribute('fill', palette.ink);
+        txt.textContent = alertCfg.text;
+      }
     }
   }
+
+  // Sync scrub slider, live angle readout & landmark tick highlights
+  const slider = document.getElementById('doorAngleSlider');
+  if (slider && document.activeElement !== slider) {
+    slider.value = doorAngle.toFixed(1);
+  }
+  const readout = document.getElementById('doorAngleReadout');
+  if (readout) readout.textContent = `${Math.round(doorAngle)}°`;
+  const stEl = document.getElementById('doorReachStatus');
+  if (stEl) {
+    stEl.textContent = statusText || '';
+    stEl.dataset.state = statusState || 'ok';
+  }
+  document.querySelectorAll('.door-tick').forEach(btn => {
+    const a = Number(btn.dataset.angle);
+    btn.classList.toggle('is-active', Math.abs(doorAngle - a) <= 2.5);
+  });
 }
 
 function updateSimCopy() {
@@ -1187,30 +1081,17 @@ function updateSimCopy() {
   if (!el) return;
   const isZh = CURRENT_LANG === 'zh';
   const map = {
-    poor: {
-      cls: 'st-fail',
-      tag: isZh ? '✕ 20° 中途脱手' : '✕ Reach Lost (20°)',
-      txt: isZh
-        ? '第一级（无站位协调）：基座停在未规划的固定位姿，虽能握住闭合把手，但门板刚拉到约 20° 把手便摆出固定臂展。'
-        : 'Stage 1 (unplanned fixed base): The arm grasps the closed handle initially, but the swinging arc carries the handle outside the fixed workspace at ~20°.'
-    },
-    planned: {
-      cls: 'st-info',
-      tag: isZh ? '✓ 42° 小幅拉开' : '✓ Short Pull (42°)',
-      txt: isZh
-        ? '第二级（接触前站位协调）：拉门前先移至规划站位（见灰虚线原位姿），基座不动即可无碰撞拉开至 42° 臂展边界，但 84° 仍超出固定可达范围。'
-        : 'Stage 2 (pre-contact stance planning): Repositioning to a planned stance beforehand permits a collision-free 42° pull from a fixed base, while 84° remains beyond fixed reach.'
-    },
-    wider: {
-      cls: 'st-good',
-      tag: isZh ? '✓ 84° 大幅拉开' : '✓ Wide Pull (84°)',
-      txt: isZh
-        ? '第三级（交互中全身协调）：从同一规划站位出发，拉门同时连续后撤并转向，使可达空间突破固定上限（灰虚线圆）并避开门板扫掠，完成 84° 大幅开启。'
-        : 'Stage 3 (continuous whole-body coordination): Starting from the planned stance, stepping back and rotating during the pull carries reach past the 42° fixed boundary to a full 84° opening.'
-    }
+    poor: isZh
+      ? '固定于未规划站位时，把手在约 20° 处摆出臂展。'
+      : 'An unplanned fixed stance loses the handle around 20°.',
+    planned: isZh
+      ? '接触前调整站位可在基座不动下安全拉开至 42°。'
+      : 'A planned pre-contact stance reaches 42° from a fixed base.',
+    wider: isZh
+      ? '拉门中持续后撤并转向，将可达包络延展至 84°。'
+      : 'Stepping back and rotating during the pull carries reach to 84°.',
   };
-  const info = map[state.simMode] || map.poor;
-  el.innerHTML = `<span class="bubble-status ${info.cls}">${esc(info.tag)}</span>${esc(info.txt)}`;
+  el.textContent = map[state.simMode] || map.poor;
 }
 
 function startDoorLoop() {
@@ -1218,12 +1099,18 @@ function startDoorLoop() {
   if (prefersReducedMotion()) {
     state.simAutoCycle = false;
     syncDoorPills();
-    renderDoorSim(1);
+    const staticAngle = state.simMode === 'poor' ? 30 : (state.simMode === 'planned' ? 42 : 84);
+    renderDoorAtAngle(staticAngle);
+    return;
+  }
+  if (state.simManual && !state.simAutoCycle) {
+    syncDoorPills();
+    renderDoorAtAngle(state.simAngle);
     return;
   }
   const start = performance.now();
   const motionMs = 2200;
-  const holdMs = 1050;
+  const holdMs = 1150;
   const cycleMs = motionMs + holdMs;
   const baseIdx = Math.max(0, DOOR_MODES.indexOf(state.simMode));
   let lastStageIdx = 0;
@@ -1292,37 +1179,41 @@ function paintBoundaryExp(p, q, r, focus = 'all') {
   const yP = yPNum.toFixed(2);
   const yC = yCNum.toFixed(2);
 
-  const dTop = `M5 ${yTop}H304 C345 ${yTop} 324 ${yA} 374 ${yA} H675 C727 ${yA} 703 ${yTop} 745 ${yTop} C785 ${yTop} 761 ${yP} 813 ${yP} H1078 C1133 ${yP} 1104 ${yTop} 1155 ${yTop}`;
-  const dBot = `M5 ${yBot}H304 C345 ${yBot} 324 ${yC} 374 ${yC} H726 C778 ${yC} 754 ${yBot} 796 ${yBot} H1155`;
+  const dTop = `M4 ${yTop}H304 C345 ${yTop} 324 ${yA} 374 ${yA} H675 C727 ${yA} 703 ${yTop} 745 ${yTop} C785 ${yTop} 761 ${yP} 813 ${yP} H1078 C1133 ${yP} 1104 ${yTop} 1156 ${yTop}`;
+  const dBot = `M4 ${yBot}H304 C345 ${yBot} 324 ${yC} 374 ${yC} H726 C778 ${yC} 754 ${yBot} 796 ${yBot} H1156`;
 
-  document.getElementById('bexpFillTop').setAttribute('d', `${dTop}V0H5Z`);
+  document.getElementById('bexpFillTop').setAttribute('d', `${dTop}V4H4Z`);
   document.getElementById('bexpSeamTop').setAttribute('d', dTop);
-  document.getElementById('bexpFillBot').setAttribute('d', `${dBot}V414H5Z`);
+  document.getElementById('bexpFillBot').setAttribute('d', `${dBot}V410H4Z`);
   document.getElementById('bexpSeamBot').setAttribute('d', dBot);
 
   const dashTop = document.getElementById('bexpDashTop');
   const dashBot = document.getElementById('bexpDashBot');
-  if (dashTop) dashTop.setAttribute('d', `M8 ${yTop}H1152`);
-  if (dashBot) dashBot.setAttribute('d', `M8 ${yBot}H1152`);
+  if (dashTop) dashTop.setAttribute('d', `M266 ${yTop}H1152`);
+  if (dashBot) dashBot.setAttribute('d', `M266 ${yBot}H1152`);
+
+  const railTop = document.getElementById('bexpRailDivTop');
+  const railBot = document.getElementById('bexpRailDivBot');
+  if (railTop) { railTop.setAttribute('y1', yTop); railTop.setAttribute('y2', yTop); }
+  if (railBot) { railBot.setAttribute('y1', yBot); railBot.setAttribute('y2', yBot); }
 
   const hitA = document.getElementById('bexpHitAgent');
   const hitP = document.getElementById('bexpHitPolicy');
   const hitC = document.getElementById('bexpHitCtrl');
-  if (hitA) hitA.setAttribute('d', `${dTop} V5 H5 Z`);
-  if (hitP) hitP.setAttribute('d', `${dTop} V${yBot} H796 C754 ${yBot} 778 ${yC} 726 ${yC} H374 C324 ${yC} 345 ${yBot} 304 ${yBot} H5 Z`);
-  if (hitC) hitC.setAttribute('d', `${dBot} V409 H5 Z`);
+  if (hitA) hitA.setAttribute('d', `${dTop} V4 H4 Z`);
+  if (hitP) hitP.setAttribute('d', `${dTop} V${yBot} H796 C754 ${yBot} 778 ${yC} 726 ${yC} H374 C324 ${yC} 345 ${yBot} 304 ${yBot} H4 Z`);
+  if (hitC) hitC.setAttribute('d', `${dBot} V410 H4 Z`);
 
-  // Elastic reflow of core headers & conventional task blocks (zero awkward whitespace in baseline or focus!)
-  const topDy = (5 + yTopNum) / 2 - 56.5;
+  // Elastic reflow of left identity rail & conventional task blocks
+  const topDy = (4 + yTopNum) / 2 - 56;
   const midDy = (yTopNum + yBotNum) / 2 - 207;
-  const botDy = (yBotNum + 409) / 2 - 357.5;
+  const botDy = (yBotNum + 410) / 2 - 358;
 
   const headA = document.getElementById('bexpHeadAgent');
   const taskA = document.getElementById('bexpTaskAgent');
   if (headA) headA.setAttribute('transform', `translate(0 ${topDy.toFixed(2)})`);
   if (taskA) {
-    // Centered around x=702 when q=0; smoothly yields left to x=567 ahead of Policy's upward bulge
-    const taskADx = 135 * (1 - easeOutCubic(q));
+    const taskADx = 164 * (1 - easeOutCubic(q));
     taskA.setAttribute('transform', `translate(${taskADx.toFixed(2)} ${topDy.toFixed(2)})`);
   }
 
@@ -1330,11 +1221,10 @@ function paintBoundaryExp(p, q, r, focus = 'all') {
   const taskP = document.getElementById('bexpTaskPolicy');
   if (headP) headP.setAttribute('transform', `translate(0 ${midDy.toFixed(2)})`);
   if (taskP) {
-    // Centered at x=700 when uninvaded; glides right ahead of Planning/Controller bulges to x=935 (exact Fig. 4)
     const invadeEase = easeOutCubic(midInvade);
     const qEase = easeOutCubic(q);
-    const taskPDx = -235 * (1 - invadeEase) + 90 * qEase * (1 - invadeEase);
-    const taskPDy = midDy - 10 * (1 - Math.max(invadeEase, qEase));
+    const taskPDx = -256 * (1 - invadeEase) + 86 * qEase * (1 - invadeEase);
+    const taskPDy = midDy - 4 * (1 - Math.max(invadeEase, qEase));
     taskP.setAttribute('transform', `translate(${taskPDx.toFixed(2)} ${taskPDy.toFixed(2)})`);
   }
 
@@ -1344,8 +1234,15 @@ function paintBoundaryExp(p, q, r, focus = 'all') {
   if (taskC) taskC.setAttribute('transform', `translate(0 ${botDy.toFixed(2)})`);
 
   const dA = `M304 ${yTop}C345 ${yTop} 324 ${yA} 374 ${yA}H675 C727 ${yA} 703 ${yTop} 745 ${yTop}`;
-  const dP = `M745 ${yTop}C785 ${yTop} 761 ${yP} 813 ${yP}H1078 C1133 ${yP} 1104 ${yTop} 1155 ${yTop}`;
+  const dP = `M745 ${yTop}C785 ${yTop} 761 ${yP} 813 ${yP}H1078 C1133 ${yP} 1104 ${yTop} 1156 ${yTop}`;
   const dC = `M304 ${yBot}C345 ${yBot} 324 ${yC} 374 ${yC}H726 C778 ${yC} 754 ${yBot} 796 ${yBot}`;
+
+  const lA = document.getElementById('bexpLobeAgent');
+  const lP = document.getElementById('bexpLobePolicy');
+  const lC = document.getElementById('bexpLobeCtrl');
+  if (lA) { lA.setAttribute('d', `${dA}Z`); lA.setAttribute('opacity', smoothstep(0.04, 0.3, p).toFixed(3)); }
+  if (lP) { lP.setAttribute('d', `${dP}Z`); lP.setAttribute('opacity', smoothstep(0.04, 0.3, q).toFixed(3)); }
+  if (lC) { lC.setAttribute('d', `${dC}Z`); lC.setAttribute('opacity', smoothstep(0.04, 0.3, r).toFixed(3)); }
 
   const sA = document.getElementById('bexpStrokeAgent');
   const sP = document.getElementById('bexpStrokePolicy');
@@ -1361,23 +1258,23 @@ function paintBoundaryExp(p, q, r, focus = 'all') {
   const gP = document.getElementById('bexpGlowPolicy');
   const gC = document.getElementById('bexpGlowCtrl');
   gA.setAttribute('d', dA);
-  gA.setAttribute('opacity', (0.24 * Math.sin(Math.PI * p) + (focus === 'agent' ? 0.14 * p : 0)).toFixed(3));
+  gA.setAttribute('opacity', (0.18 * Math.sin(Math.PI * p) + (focus === 'agent' ? 0.12 * p : 0)).toFixed(3));
   gP.setAttribute('d', dP);
-  gP.setAttribute('opacity', (0.24 * Math.sin(Math.PI * q) + (focus === 'policy' ? 0.14 * q : 0)).toFixed(3));
+  gP.setAttribute('opacity', (0.18 * Math.sin(Math.PI * q) + (focus === 'policy' ? 0.12 * q : 0)).toFixed(3));
   gC.setAttribute('d', dC);
-  gC.setAttribute('opacity', (0.24 * Math.sin(Math.PI * r) + (focus === 'controller' ? 0.14 * r : 0)).toFixed(3));
+  gC.setAttribute('opacity', (0.18 * Math.sin(Math.PI * r) + (focus === 'controller' ? 0.12 * r : 0)).toFixed(3));
 
   const arrA = document.getElementById('bexpArrowAgent');
-  arrA.setAttribute('transform', `translate(378 ${(yTopNum - 24 * (1 - p)).toFixed(2)}) scale(1 ${(0.35 + 0.65 * p).toFixed(3)})`);
-  arrA.setAttribute('opacity', smoothstep(0.04, 0.34, p).toFixed(3));
+  arrA.setAttribute('transform', `translate(362 ${yTop}) scale(1 ${(0.25 + 0.75 * p).toFixed(3)})`);
+  arrA.setAttribute('opacity', smoothstep(0.06, 0.34, p).toFixed(3));
 
   const arrP = document.getElementById('bexpArrowPolicy');
-  arrP.setAttribute('transform', `translate(812 ${(yTopNum + 24 * (1 - q)).toFixed(2)}) scale(1 ${(-(0.35 + 0.65 * q)).toFixed(3)})`);
-  arrP.setAttribute('opacity', smoothstep(0.04, 0.34, q).toFixed(3));
+  arrP.setAttribute('transform', `translate(804 ${yTop}) scale(1 ${(-(0.25 + 0.75 * q)).toFixed(3)})`);
+  arrP.setAttribute('opacity', smoothstep(0.06, 0.34, q).toFixed(3));
 
   const arrC = document.getElementById('bexpArrowCtrl');
-  arrC.setAttribute('transform', `translate(378 ${(yBotNum + 24 * (1 - r)).toFixed(2)}) scale(1 ${(-(0.35 + 0.65 * r)).toFixed(3)})`);
-  arrC.setAttribute('opacity', smoothstep(0.04, 0.34, r).toFixed(3));
+  arrC.setAttribute('transform', `translate(362 ${yBot}) scale(1 ${(-(0.25 + 0.75 * r)).toFixed(3)})`);
+  arrC.setAttribute('opacity', smoothstep(0.06, 0.34, r).toFixed(3));
 
   const txtA = document.getElementById('bexpExpTextAgent');
   const txtADy = (yTopNum + yANum) / 2 - 151 - 10 * (1 - p);
@@ -1431,12 +1328,15 @@ function sampleOverviewCycle(elapsedMs) {
 function updateBoundaryChrome(phase, tone, progress) {
   const dict = I18N[CURRENT_LANG];
   const badge = document.getElementById('boundaryPhaseBadge');
+  const dot = document.getElementById('boundaryPhaseDot');
+  let resolvedTone = tone || 'neutral';
   if (badge) {
     const isFocus = state.activeStack !== 'all';
     if (isFocus) {
       const tr = BOUNDARY_TRENDS.find(t => t.id === state.activeStack);
       badge.textContent = tr ? (CURRENT_LANG === 'zh' ? tr.dirZh : tr.dirEn) : '';
-      badge.dataset.tone = state.activeStack;
+      resolvedTone = state.activeStack;
+      badge.dataset.tone = resolvedTone;
     } else {
       const phaseMap = {
         base: dict.bexpPhaseBase,
@@ -1446,9 +1346,10 @@ function updateBoundaryChrome(phase, tone, progress) {
         full: dict.bexpPhaseFull,
       };
       badge.textContent = phaseMap[phase] || dict.bexpPhaseFull;
-      badge.dataset.tone = tone || 'neutral';
+      badge.dataset.tone = resolvedTone;
     }
   }
+  if (dot) dot.dataset.tone = resolvedTone;
 
   const fill = document.getElementById('boundaryProgressFill');
   if (fill && typeof progress === 'number') {
@@ -1712,7 +1613,7 @@ function renderStacks() {
           const live = boundaryAnim.livePhase === tr.id || boundaryAnim.livePhase === 'full';
           return `
             <button type="button" class="boundary-mini-card" data-st="${tr.id}" data-live="${live}">
-              <span class="boundary-mini-kicker">${esc(isZh ? tr.tabZh : tr.tabEn)} ${tr.arrow}</span>
+              <span class="boundary-mini-kicker"><span class="boundary-tab-dot dot-${tr.id}" aria-hidden="true"></span>${esc(isZh ? tr.tabZh : tr.tabEn)} ${tr.arrow}</span>
               <span class="boundary-mini-title">${esc(isZh ? tr.titleZh : tr.titleEn)}</span>
               <span class="boundary-mini-hint">${esc(isZh ? tr.dirZh : tr.dirEn)} · ${esc(dict.bexpClickHint)}</span>
             </button>
@@ -1978,7 +1879,6 @@ function renderDatasetGroups() {
         </span>
         <span class="dataset-group-count">${datasets.length}</span>
         <span class="dataset-card-chevron" aria-hidden="true"></span>
-        <span class="dataset-card-ripple" aria-hidden="true"></span>
       </button>`;
   }).join('');
   const panels = entries.map(([, datasets], index) => `
@@ -2002,37 +1902,12 @@ function updateDatasetSelection(container) {
 
 function initDatasetCards() {
   const container = document.getElementById('datasetGroups');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
-  container.addEventListener('pointermove', event => {
-    const card = event.target.closest('.dataset-card');
-    if (!card || event.pointerType === 'touch' || reduceMotion.matches) return;
-    const { left, top } = card.getBoundingClientRect();
-    card.style.setProperty('--spot-x', `${event.clientX - left}px`);
-    card.style.setProperty('--spot-y', `${event.clientY - top}px`);
-  });
-
   container.addEventListener('click', event => {
     const card = event.target.closest('.dataset-card');
     if (!card) return;
     const { source } = card.dataset;
     state.openDatasetSource = state.openDatasetSource === source ? null : source;
     updateDatasetSelection(container);
-
-    if (reduceMotion.matches) return;
-    const ripple = card.querySelector('.dataset-card-ripple');
-    const { left, top, width, height } = card.getBoundingClientRect();
-    const x = event.detail ? event.clientX - left : width / 2;
-    const y = event.detail ? event.clientY - top : height / 2;
-    const diameter = 2 * Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
-    ripple.style.setProperty('--ripple-x', `${x}px`);
-    ripple.style.setProperty('--ripple-y', `${y}px`);
-    ripple.style.setProperty('--ripple-size', `${diameter}px`);
-    for (const animation of ripple.getAnimations()) animation.cancel();
-    ripple.animate([
-      { opacity: .5, scale: .05 },
-      { opacity: 0, scale: 1 },
-    ], { duration: 480, easing: 'cubic-bezier(.18,.72,.25,1)' });
   });
 }
 
@@ -2051,6 +1926,14 @@ const METRIC_GROUPS = {
   thAdapt: { generalization: ['Generalization', '泛化'], robustness: ['Robustness', '鲁棒性'] }
 };
 
+const METRIC_GROUP_TONES = {
+  thComp: 'comp',
+  thEff: 'eff',
+  thSafe: 'safe',
+  thAcc: 'acc',
+  thAdapt: 'adapt',
+};
+
 function renderMetricColumns(rows) {
   const labels = I18N[CURRENT_LANG];
   const lang = CURRENT_LANG === 'zh' ? 1 : 0;
@@ -2063,28 +1946,117 @@ function renderMetricColumns(rows) {
   ).join('');
   controls.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
     state.metricGroup = button.dataset.group;
+    state.benchMetricFocus = null;
     renderBenchmarksTable();
     controls.querySelector(`[data-group="${state.metricGroup}"]`).focus({ preventScroll: true });
   }));
 
   const selected = METRIC_GROUPS[state.metricGroup];
+  const isOverview = !selected;
   const columns = selected
-    ? Object.entries(selected).map(([key, label]) => ({ label: label[lang], keys: [key] }))
-    : Object.entries(METRIC_GROUPS).map(([key, group]) => ({ label: labels[key], keys: Object.keys(group) }));
+    ? Object.entries(selected).map(([key, label]) => ({
+        id: key,
+        tone: METRIC_GROUP_TONES[state.metricGroup] || 'acc',
+        label: label[lang],
+        keys: [key],
+      }))
+    : Object.entries(METRIC_GROUPS).map(([grpKey, group]) => ({
+        id: grpKey,
+        tone: METRIC_GROUP_TONES[grpKey] || 'acc',
+        label: labels[grpKey],
+        keys: Object.keys(group),
+        subItems: Object.entries(group).map(([subKey, subLabel]) => ({
+          key: subKey,
+          label: subLabel[lang],
+          count: rows.filter(row => row.metrics[subKey] === 'full').length,
+        })),
+      }));
+
   const covered = (row, column) => column.keys.some(key => row.metrics[key] === 'full');
   const header = document.querySelector('#panel-bench thead tr');
   header.querySelectorAll('[data-metric]').forEach(cell => cell.remove());
-  const counts = columns.map(column => {
-    const total = rows.filter(row => covered(row, column)).length;
+
+  const totalRows = rows.length;
+  const stripEl = document.getElementById('metricCounts');
+  const barCards = columns.map(column => {
+    const count = rows.filter(row => covered(row, column)).length;
+    const pct = totalRows ? Math.round((count / totalRows) * 100) : 0;
     const th = document.createElement('th');
     th.className = 'td-c';
     th.scope = 'col';
     th.dataset.metric = '';
     th.textContent = column.label;
     header.append(th);
-    return `<span>${esc(column.label)} <b>${total}/${rows.length}</b></span>`;
+
+    const isFocused = !isOverview && state.benchMetricFocus === column.id;
+    const subLine = isOverview && column.subItems
+      ? `<span class="cov-sub-line">${column.subItems.map(s => `<span class="cov-sub-item">${esc(s.label)} ${s.count}</span>`).join('')}</span>`
+      : '';
+
+    return `
+      <button type="button" class="cov-bar-btn${isFocused ? ' active' : ''}" data-tone="${column.tone}" data-cov-id="${esc(column.id)}" aria-pressed="${isFocused}">
+        <span class="cov-bar-top">
+          <span class="cov-bar-name">${esc(column.label)}</span>
+          <span class="cov-bar-stat">${count}/${totalRows}<span class="cov-bar-pct"> ${pct}%</span></span>
+        </span>
+        <span class="cov-bar-track" aria-hidden="true">
+          <span class="cov-bar-fill" style="width:${pct}%"></span>
+        </span>
+        ${subLine}
+      </button>`;
+  }).join('');
+
+  let headText = labels.covStripOverview(totalRows);
+  let headAction = '';
+  if (!isOverview) {
+    if (state.benchMetricFocus && selected[state.benchMetricFocus]) {
+      const mLbl = selected[state.benchMetricFocus][lang];
+      const mCount = rows.filter(r => r.metrics[state.benchMetricFocus] === 'full').length;
+      headText = labels.covStripFocus(mLbl, mCount, totalRows);
+      headAction = `<button type="button" class="cov-strip-clear" id="btnCovClearFocus">${esc(labels.covStripShowAll)}</button>`;
+    } else {
+      headText = labels.covStripCategory(labels[state.metricGroup], totalRows);
+      headAction = `<button type="button" class="cov-strip-clear" id="btnCovBackOverview">${esc(labels.covStripBackOverview)}</button>`;
+    }
+  }
+
+  stripEl.innerHTML = `
+    <div class="cov-strip-head">
+      <span>${esc(headText)}</span>
+      ${headAction}
+    </div>
+    <div class="cov-bars${isOverview ? '' : ' cov-bars-sub'}">${barCards}</div>
+  `;
+
+  stripEl.querySelectorAll('.cov-bar-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cid = btn.dataset.covId;
+      if (isOverview) {
+        state.metricGroup = cid;
+        state.benchMetricFocus = null;
+      } else {
+        state.benchMetricFocus = state.benchMetricFocus === cid ? null : cid;
+      }
+      renderBenchmarksTable();
+    });
   });
-  document.getElementById('metricCounts').innerHTML = counts.join('');
+
+  const clearBtn = document.getElementById('btnCovClearFocus');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      state.benchMetricFocus = null;
+      renderBenchmarksTable();
+    });
+  }
+  const backBtn = document.getElementById('btnCovBackOverview');
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      state.metricGroup = 'metricOverview';
+      state.benchMetricFocus = null;
+      renderBenchmarksTable();
+    });
+  }
+
   document.getElementById('benchmarksTbody').dataset.columns = columns.length;
   return row => columns.map(column =>
     `<td class="td-c" data-label="${esc(column.label)}">${covDot(covered(row, column) ? 'full' : 'none')}</td>`
@@ -2105,11 +2077,20 @@ function renderBenchmarksTable() {
   }));
 
   const labels = I18N[CURRENT_LANG];
-  const rows = state.benchEmbFilter === 'ALL' ? TABLES.benchmarks : TABLES.benchmarks.filter(b => b.embodiment === state.benchEmbFilter);
-  const metricCells = renderMetricColumns(rows);
+  const baseRows = state.benchEmbFilter === 'ALL' ? TABLES.benchmarks : TABLES.benchmarks.filter(b => b.embodiment === state.benchEmbFilter);
+  const metricCells = renderMetricColumns(baseRows);
+
+  // When a specific sub-metric bar is focused, float covered rows to the top and softly dim uncovered rows
+  const focusKey = state.metricGroup !== 'metricOverview' ? state.benchMetricFocus : null;
+  const rows = focusKey
+    ? [...baseRows].sort((a, b) => Number(b.metrics[focusKey] === 'full') - Number(a.metrics[focusKey] === 'full'))
+    : baseRows;
+
   document.querySelector('#panel-bench .table-wrap').scrollTop = 0;
-  document.getElementById('benchmarksTbody').innerHTML = rows.map(b => `
-    <tr>
+  document.getElementById('benchmarksTbody').innerHTML = rows.map(b => {
+    const dimCls = focusKey && b.metrics[focusKey] !== 'full' ? ' class="bench-row-dim"' : '';
+    return `
+    <tr${dimCls}>
       <td style="color:var(--muted);font-size:12.5px;white-space:nowrap;">${esc(localLabel(b.embodiment))}</td>
       <td style="white-space:nowrap;">${b.citeId && PAPERS_BY_ID[b.citeId]
         ? `<button type="button" class="ref-link" onclick="openPaperModal('${b.citeId}')">${esc(b.name)}</button>`
@@ -2120,7 +2101,8 @@ function renderBenchmarksTable() {
       <td class="td-c table-number" data-label="${labels.thBenchScenes}">${esc(b.scenes)}</td>
       ${metricCells(b)}
     </tr>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function readinessCls(ev) {
@@ -2286,7 +2268,13 @@ function updateSavedUI() {
   const n = [...state.savedIds].filter(id => PAPERS_BY_ID[id]).length;
   const isZh = CURRENT_LANG === 'zh';
   const dict = I18N[CURRENT_LANG];
-  document.getElementById('savedCountLabel').textContent = n;
+  const savedCountEl = document.getElementById('savedCountLabel');
+  if (savedCountEl) savedCountEl.textContent = n;
+  const navSavedCount = document.getElementById('navSavedCount');
+  if (navSavedCount) {
+    navSavedCount.textContent = n;
+    navSavedCount.hidden = n === 0;
+  }
   document.getElementById('drawerSubtitle').textContent = isZh ? `已收藏 ${n} 篇文献` : `${n} saved paper${n === 1 ? '' : 's'}`;
 
   const body = document.getElementById('drawerBody');
@@ -2339,8 +2327,8 @@ function renderPaperDetails(p) {
     : (isZh ? '见原论文' : 'See paper');
 
   document.getElementById('modalMetaGrid').innerHTML = `
-    <div><span style="font-family:var(--mono);font-size:11px;color:var(--faint);">${isZh ? '本体类型' : 'EMBODIMENTS'}</span><br/>${esc(embodiments)}</div>
-    <div><span style="font-family:var(--mono);font-size:11px;color:var(--faint);">${isZh ? '引用章节' : 'SURVEY CROSS-REF'}</span><br/>${esc(sections)}</div>
+    <div><span style="font-family:var(--mono);font-size:11px;color:var(--muted);">${isZh ? '本体类型' : 'Embodiments'}</span><br/>${esc(embodiments)}</div>
+    <div><span style="font-family:var(--mono);font-size:11px;color:var(--muted);">${isZh ? '引用章节' : 'Survey cross-ref'}</span><br/>${esc(sections)}</div>
   `;
 
   document.getElementById('modalBibtex').textContent = p.bibtex;
@@ -2389,8 +2377,12 @@ function updateLightboxCaption() {
   if (!el) return;
   const image = document.getElementById('lightboxImg');
   image.alt = el.querySelector('img')?.alt || el.dataset.altText || '';
-  document.getElementById('lightboxCap').textContent =
-    el.dataset.caption || el.closest('figure')?.querySelector('figcaption')?.innerText || image.alt;
+  const fig = el.closest('figure');
+  const capText = el.dataset.caption
+    || fig?.querySelector('figcaption .fig-cap-body')?.innerText
+    || fig?.querySelector('figcaption')?.innerText
+    || image.alt;
+  document.getElementById('lightboxCap').textContent = capText;
 }
 
 function applyLanguage(lang) {
@@ -2406,11 +2398,6 @@ function applyLanguage(lang) {
   if (metaDesc) metaDesc.setAttribute('content', dict.metaDesc);
 
   langPill.setAttribute('aria-label', dict.langSwitchAria);
-  const btnTheme = document.getElementById('btnTheme');
-  if (btnTheme) {
-    btnTheme.title = dict.themeToggleTitle;
-    btnTheme.setAttribute('aria-label', dict.themeToggleAria);
-  }
   const tocAside = document.querySelector('.toc-aside');
   if (tocAside) tocAside.setAttribute('aria-label', dict.tocAria);
 
@@ -2418,6 +2405,10 @@ function applyLanguage(lang) {
   if (doorGroup) doorGroup.setAttribute('aria-label', dict.doorModesAria);
   const doorSvg = document.getElementById('doorSimSvg');
   if (doorSvg) doorSvg.setAttribute('aria-label', dict.doorSvgAria);
+  const doorSlider = document.getElementById('doorAngleSlider');
+  if (doorSlider) doorSlider.setAttribute('aria-label', dict.doorScrubAria);
+  const doorTicks = document.querySelector('#door-demo .door-ticks');
+  if (doorTicks) doorTicks.setAttribute('aria-label', dict.doorTicksAria);
 
   const stackTabs = document.getElementById('stackTabs');
   if (stackTabs) stackTabs.setAttribute('aria-label', dict.bexpTabsAria);
@@ -2430,6 +2421,8 @@ function applyLanguage(lang) {
 
   const tlOverlay = document.getElementById('timelineOverlay');
   if (tlOverlay) tlOverlay.setAttribute('aria-label', dict.timelineOverlayAria);
+  const pickCanvas = document.getElementById('pickCanvas');
+  if (pickCanvas && dict.heroCanvasAria) pickCanvas.setAttribute('aria-label', dict.heroCanvasAria);
 
   ['btnClosePaperModal', 'btnCloseDrawer', 'btnCloseLightbox'].forEach(id => {
     const el = document.getElementById(id);
@@ -2455,8 +2448,9 @@ function applyLanguage(lang) {
   });
 
   document.querySelectorAll('[data-alt]').forEach(img => { img.alt = dict[img.dataset.alt]; });
+  updateCoverMeta();
   updateSimCopy();
-  renderDoorSim(state.simT);
+  renderDoorAtAngle(state.simAngle);
   renderStacks();
   renderFrontiers();
   renderDatasetGroups();
@@ -2465,29 +2459,61 @@ function applyLanguage(lang) {
   updateSavedUI();
   updateTimelineChrome();
   updateLightboxCaption();
+  if (typeof syncMobileTocList === 'function') syncMobileTocList();
   const lastPaper = PAPERS_BY_ID[state.openPaperId || document.getElementById('btnModalToggleSave').dataset.pid];
   if (lastPaper) renderPaperDetails(lastPaper);
+  window.dispatchEvent(new CustomEvent('mm:langchange', { detail: { lang, dict } }));
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('mm_survey_theme', theme);
-  document.getElementById('iconMoon').style.display = theme === 'dark' ? 'none' : 'block';
-  document.getElementById('iconSun').style.display = theme === 'dark' ? 'block' : 'none';
-}
+window.MM_I18N_GET = () => ({ lang: CURRENT_LANG, dict: I18N[CURRENT_LANG] });
 
-/* ---------- Interactive timelines (Figs. 2 and 13) ---------- */
-const TIMELINE_BRANCH_ACCENT = {
-  planning: '#2f5ce0',
-  'planning-acting': '#2a6db8',
-  acting: '#0c8ea6',
-  'acting-controlling': '#0c8982',
-  controlling: '#148b5b',
-  'planning-controlling': '#1d7a84',
-  'all-three': '#2667a8',
+/* ---------- Interactive timelines (Figs. 2 and 13) + PAC Spotlight ---------- */
+const TIMELINE_BRANCH_TOKEN = {
+  planning: '--pac-p',
+  'planning-acting': '--pac-pa',
+  acting: '--pac-a',
+  'acting-controlling': '--pac-ac',
+  controlling: '--pac-c',
+  'planning-controlling': '--pac-pc',
+  'all-three': '--pac-p',
+  other: '--muted',
 };
 
+const TIMELINE_REGISTRIES = [];
 let activeTimeline = null;
+
+function resolveNodeLayers(node) {
+  const p = PAPERS_BY_ID[node.paperId];
+  return (node.layers && node.layers.length) ? node.layers : (p?.layers || []);
+}
+
+function resolveNodePacLayers(node) {
+  return resolveNodeLayers(node).filter(l => l === 'Planning' || l === 'Acting' || l === 'Controlling');
+}
+
+function resolveNodeBranch(node) {
+  if (node.branch) return node.branch;
+  const pac = resolveNodePacLayers(node);
+  if (pac.length === 3) return 'all-three';
+  if (pac.includes('Planning') && pac.includes('Acting')) return 'planning-acting';
+  if (pac.includes('Acting') && pac.includes('Controlling')) return 'acting-controlling';
+  if (pac.includes('Planning') && pac.includes('Controlling')) return 'planning-controlling';
+  if (pac.includes('Planning')) return 'planning';
+  if (pac.includes('Acting')) return 'acting';
+  if (pac.includes('Controlling')) return 'controlling';
+  return 'other';
+}
+
+function nodeMatchesPacFilter(node, filter) {
+  if (filter === 'all') return true;
+  const pac = resolveNodePacLayers(node);
+  if (filter === 'planning') return pac.includes('Planning');
+  if (filter === 'acting') return pac.includes('Acting');
+  if (filter === 'controlling') return pac.includes('Controlling');
+  if (filter === 'multi') return pac.length >= 2;
+  if (filter === 'other') return pac.length === 0;
+  return true;
+}
 
 function formatTimelineLayerLabel(layers) {
   const isZh = CURRENT_LANG === 'zh';
@@ -2500,6 +2526,7 @@ function formatTimelineLayerLabel(layers) {
         Representation: '表示',
         Benchmark: '评测基准',
         Application: '实际应用',
+        Industry: '产业发布',
       }
     : {
         Planning: 'Planning',
@@ -2509,8 +2536,114 @@ function formatTimelineLayerLabel(layers) {
         Representation: 'Representation',
         Benchmark: 'Benchmark',
         Application: 'Application',
+        Industry: 'Industry',
       };
   return (layers || []).map(l => map[l] || l).join(' · ');
+}
+
+function renderTimelineSpotlightToolbar(reg) {
+  const pillsEl = document.getElementById(reg.pillsId);
+  const metaEl = document.getElementById(reg.metaId);
+  if (!pillsEl) return;
+  const dict = I18N[CURRENT_LANG];
+  const curFilter = state[reg.stateKey] || 'all';
+  const validNodes = reg.nodes.filter(n => Boolean(PAPERS_BY_ID[n.paperId]));
+  const total = validNodes.length;
+
+  const opts = [
+    { key: 'all', label: dict.tlFilterAll, dot: '' },
+    { key: 'planning', label: dict.tlFilterPlanning, dot: 'planning' },
+    { key: 'acting', label: dict.tlFilterActing, dot: 'acting' },
+    { key: 'controlling', label: dict.tlFilterControlling, dot: 'controlling' },
+    { key: 'multi', label: dict.tlFilterMulti, dot: 'multi' },
+  ];
+  const otherCount = validNodes.filter(n => nodeMatchesPacFilter(n, 'other')).length;
+  if (otherCount > 0) {
+    opts.push({ key: 'other', label: dict.tlFilterOther, dot: 'other' });
+  }
+
+  pillsEl.setAttribute('aria-label', dict.tlFilterAria);
+  pillsEl.innerHTML = opts.map(opt => {
+    const cnt = validNodes.filter(n => nodeMatchesPacFilter(n, opt.key)).length;
+    const dotHtml = opt.dot === 'multi'
+      ? '<span class="tl-pill-triad" aria-hidden="true"><i></i><i></i><i></i></span>'
+      : (opt.dot ? `<span class="tl-pill-dot dot-${opt.dot}" aria-hidden="true"></span>` : '');
+    const active = curFilter === opt.key;
+    return `<button type="button" class="sel-btn${active ? ' active' : ''}" data-pac="${opt.key}" aria-pressed="${active}">${dotHtml}${esc(opt.label)}<span class="cnt">${cnt}</span></button>`;
+  }).join('');
+
+  pillsEl.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.pac;
+      state[reg.stateKey] = (state[reg.stateKey] === next && next !== 'all') ? 'all' : next;
+      hideTimelineTooltip();
+      renderTimelineSpotlightToolbar(reg);
+      applyTimelineSpotlight(reg);
+    });
+  });
+
+  if (metaEl) {
+    if (curFilter === 'all') {
+      metaEl.textContent = dict.tlMetaAll(total, reg.isIndustry);
+    } else {
+      const optObj = opts.find(o => o.key === curFilter);
+      const matched = validNodes.filter(n => nodeMatchesPacFilter(n, curFilter)).length;
+      metaEl.textContent = dict.tlMetaFiltered(matched, total, optObj ? optObj.label : curFilter, reg.isIndustry);
+    }
+  }
+}
+
+function applyTimelineSpotlight(reg) {
+  const svg = document.getElementById(reg.svgId);
+  if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const curFilter = state[reg.stateKey] || 'all';
+  const scrim = svg.querySelector('.tl-scrim');
+  const mask = svg.querySelector('mask');
+  const vb = (svg.getAttribute('viewBox') || '0 0 1440 838.8').split(/\s+/).map(Number);
+  const vbW = vb[2] || 1440;
+  const vbH = vb[3] || 838.8;
+
+  if (curFilter === 'all') {
+    if (scrim) scrim.setAttribute('opacity', '0');
+    svg.querySelectorAll('.tl-node').forEach(a => {
+      a.classList.remove('is-spotlight', 'is-dimmed');
+    });
+    return;
+  }
+
+  if (mask) {
+    mask.replaceChildren();
+    const bg = document.createElementNS(NS, 'rect');
+    bg.setAttribute('x', '0');
+    bg.setAttribute('y', '0');
+    bg.setAttribute('width', String(vbW));
+    bg.setAttribute('height', String(vbH));
+    bg.setAttribute('fill', 'white');
+    mask.appendChild(bg);
+  }
+
+  const nodeMap = new Map(reg.nodes.map((n, i) => [String(i), n]));
+  svg.querySelectorAll('.tl-node').forEach(a => {
+    const node = nodeMap.get(a.dataset.nodeIdx);
+    if (!node) return;
+    const matches = nodeMatchesPacFilter(node, curFilter);
+    a.classList.toggle('is-spotlight', matches);
+    a.classList.toggle('is-dimmed', !matches);
+    if (matches && mask) {
+      const hole = document.createElementNS(NS, 'rect');
+      const pad = reg.isIndustry ? 4 : 2.5;
+      hole.setAttribute('x', (node.x - pad).toFixed(1));
+      hole.setAttribute('y', (node.y - pad).toFixed(1));
+      hole.setAttribute('width', (node.w + pad * 2).toFixed(1));
+      hole.setAttribute('height', (node.h + pad * 2).toFixed(1));
+      hole.setAttribute('rx', reg.isIndustry ? '10' : '8.5');
+      hole.setAttribute('fill', 'black');
+      mask.appendChild(hole);
+    }
+  });
+
+  if (scrim) scrim.setAttribute('opacity', '1');
 }
 
 function updateTimelineChrome() {
@@ -2520,6 +2653,7 @@ function updateTimelineChrome() {
     zoomBtn.setAttribute('aria-label', lbl);
     zoomBtn.dataset.altText = zoomBtn.closest('figure').querySelector('img').alt;
   });
+  TIMELINE_REGISTRIES.forEach(reg => renderTimelineSpotlightToolbar(reg));
   if (activeTimeline) showTimelineTooltip(activeTimeline.anchor, activeTimeline.node);
 }
 
@@ -2543,8 +2677,11 @@ function showTimelineTooltip(anchorEl, node) {
   activeTimeline = { anchor: anchorEl, node, tip };
   anchorEl.classList.add('is-active');
 
-  const accent = TIMELINE_BRANCH_ACCENT[node.branch] || '#0c8ea6';
-  const dotsHtml = (node.layers || []).map(l =>
+  const nodeLayers = resolveNodeLayers(node);
+  const pacLayers = resolveNodePacLayers(node);
+  const branch = resolveNodeBranch(node);
+  const accent = cssVar(TIMELINE_BRANCH_TOKEN[branch] || '--pac-a');
+  const dotsHtml = pacLayers.map(l =>
     `<span class="tl-tip-dot d-${l.toLowerCase()}" aria-hidden="true"></span>`
   ).join('');
   const venueParts = [node.released || p.year, localVenue(p.venue)].filter(Boolean).join(' · ');
@@ -2556,7 +2693,7 @@ function showTimelineTooltip(anchorEl, node) {
   tip.style.setProperty('--tl-tip-accent', accent);
   tip.innerHTML = `
     <div class="tl-tip-meta">
-      <span class="tl-tip-layers"><span class="tl-tip-dots">${dotsHtml}</span>${esc(formatTimelineLayerLabel(node.layers) || node.label)}</span>
+      <span class="tl-tip-layers"><span class="tl-tip-dots">${dotsHtml}</span>${esc(formatTimelineLayerLabel(nodeLayers) || node.label)}</span>
       <span class="tl-tip-venue">${esc(venueParts)}</span>
     </div>
     <div class="tl-tip-title">${esc(p.title)}</div>
@@ -2585,7 +2722,7 @@ function showTimelineTooltip(anchorEl, node) {
   tip.style.setProperty('--tl-arrow-x', `${arrowX.toFixed(1)}px`);
 }
 
-function renderTimelineOverlay(svgId, nodes) {
+function renderTimelineOverlay(svgId, nodes, opts = {}) {
   const svg = document.getElementById(svgId);
   if (!svg || !nodes?.length) return;
 
@@ -2593,16 +2730,39 @@ function renderTimelineOverlay(svgId, nodes) {
   svg.replaceChildren();
   const frag = document.createDocumentFragment();
 
-  nodes.forEach(node => {
+  const vb = (svg.getAttribute('viewBox') || '0 0 1440 838.8').split(/\s+/).map(Number);
+  const vbW = vb[2] || 1440;
+  const vbH = vb[3] || 838.8;
+  const maskId = `${svgId}SpotlightMask`;
+
+  const defs = document.createElementNS(NS, 'defs');
+  const mask = document.createElementNS(NS, 'mask');
+  mask.setAttribute('id', maskId);
+  defs.appendChild(mask);
+  frag.appendChild(defs);
+
+  const scrim = document.createElementNS(NS, 'rect');
+  scrim.setAttribute('class', 'tl-scrim');
+  scrim.setAttribute('x', '0');
+  scrim.setAttribute('y', '0');
+  scrim.setAttribute('width', String(vbW));
+  scrim.setAttribute('height', String(vbH));
+  scrim.setAttribute('mask', `url(#${maskId})`);
+  scrim.setAttribute('opacity', '0');
+  frag.appendChild(scrim);
+
+  nodes.forEach((node, idx) => {
     const p = PAPERS_BY_ID[node.paperId];
     if (!p) return;
 
+    const branch = resolveNodeBranch(node);
     const a = document.createElementNS(NS, 'a');
-    a.setAttribute('class', node.branch ? `tl-node tl-branch-${node.branch}` : 'tl-node');
+    a.setAttribute('class', `tl-node tl-branch-${branch}`);
     a.setAttribute('href', p.projectUrl || p.url || '#' + svg.closest('figure').id);
     a.setAttribute('target', '_blank');
     a.setAttribute('rel', 'noopener noreferrer');
     a.dataset.paperId = node.paperId;
+    a.dataset.nodeIdx = String(idx);
     a.setAttribute('aria-label', `${node.label}: ${p.title}`);
 
     const halo = document.createElementNS(NS, 'rect');
@@ -2650,6 +2810,23 @@ function renderTimelineOverlay(svgId, nodes) {
 
   svg.appendChild(frag);
   svg.addEventListener('pointerleave', hideTimelineTooltip);
+
+  if (opts.pillsId) {
+    const reg = {
+      svgId,
+      pillsId: opts.pillsId,
+      metaId: opts.metaId,
+      stateKey: opts.stateKey,
+      isIndustry: Boolean(opts.isIndustry),
+      nodes,
+    };
+    const existingIdx = TIMELINE_REGISTRIES.findIndex(r => r.svgId === svgId);
+    if (existingIdx >= 0) TIMELINE_REGISTRIES[existingIdx] = reg;
+    else TIMELINE_REGISTRIES.push(reg);
+    renderTimelineSpotlightToolbar(reg);
+    applyTimelineSpotlight(reg);
+  }
+
   updateTimelineChrome();
 }
 
@@ -2663,6 +2840,12 @@ async function init() {
     ]);
     const pData = await pRes.json();
     TABLES = await tRes.json();
+    SURVEY_COUNTS = {
+      papers: Array.isArray(pData.papers) ? pData.papers.length : 0,
+      benchmarks: Array.isArray(TABLES.benchmarks) ? TABLES.benchmarks.length : 0,
+      datasets: Array.isArray(TABLES.datasets) ? TABLES.datasets.length : 0,
+    };
+    updateCoverMeta();
     const tlData = tlRes.ok ? await tlRes.json() : null;
     for (const paper of pData.papers) PAPERS_BY_ID[paper.id] = paper;
 
@@ -2684,8 +2867,18 @@ async function init() {
         const { citationUrl = paper.url } = node;
         paper.citationUrl = citationUrl !== paper.projectUrl ? citationUrl : null;
       }
-      renderTimelineOverlay('timelineOverlay', tlData.nodes);
-      renderTimelineOverlay('industryTimelineOverlay', tlData.industryNodes);
+      renderTimelineOverlay('timelineOverlay', tlData.nodes, {
+        pillsId: 'timelinePacPills',
+        metaId: 'timelineFilterMeta',
+        stateKey: 'timelinePacFilter',
+        isIndustry: false,
+      });
+      renderTimelineOverlay('industryTimelineOverlay', tlData.industryNodes, {
+        pillsId: 'industryTimelinePacPills',
+        metaId: 'industryTimelineFilterMeta',
+        stateKey: 'industryPacFilter',
+        isIndustry: true,
+      });
     }
 
     renderStacks();
@@ -2700,8 +2893,9 @@ async function init() {
   }
 }
 
+let syncMobileTocList = () => {};
+
 document.addEventListener('DOMContentLoaded', () => {
-  initCoverMatter();
   initDatasetCards();
   const greetButton = document.getElementById('greetMorphi');
   let faceIndex = 0;
@@ -2717,20 +2911,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Restore saved theme
-  const savedTheme = localStorage.getItem('mm_survey_theme') || 'light';
-  applyTheme(savedTheme);
-  document.getElementById('btnTheme').addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-  });
+  // Ensure light-only palette even if an older visit stored "dark"
+  document.documentElement.removeAttribute('data-theme');
+  try { localStorage.removeItem('mm_survey_theme'); } catch {}
 
   // Language switcher (also respects ?lang=zh URL param!)
   document.querySelectorAll('#langPill button').forEach(btn => {
     btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
   });
 
-  // §1 Interactive Door Demo controls
+  // §1 Interactive Door Stance-Envelope Diagram + Scrub Slider
   const demo = document.getElementById('door-demo');
   renderDoorSim(0);
   updateSimCopy();
@@ -2743,6 +2933,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.mode-pill').forEach(btn => {
     btn.addEventListener('click', () => {
       state.simAutoCycle = false;
+      state.simManual = false;
       state.simMode = btn.dataset.mode;
       syncDoorPills();
       updateSimCopy();
@@ -2753,12 +2944,35 @@ document.addEventListener('DOMContentLoaded', () => {
   if (doorCycleBtn) {
     doorCycleBtn.addEventListener('click', () => {
       state.simAutoCycle = !state.simAutoCycle;
-      if (state.simAutoCycle) state.simMode = 'poor';
+      if (state.simAutoCycle) {
+        state.simManual = false;
+        state.simMode = 'poor';
+      }
       syncDoorPills();
       updateSimCopy();
       startDoorLoop();
     });
   }
+  const doorSlider = document.getElementById('doorAngleSlider');
+  if (doorSlider) {
+    doorSlider.addEventListener('input', () => {
+      state.simAutoCycle = false;
+      state.simManual = true;
+      cancelAnimationFrame(state.simAnimId);
+      syncDoorPills();
+      renderDoorAtAngle(Number(doorSlider.value));
+    });
+  }
+  document.querySelectorAll('#door-demo .door-tick').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetDeg = Number(btn.dataset.angle);
+      state.simAutoCycle = false;
+      state.simManual = true;
+      cancelAnimationFrame(state.simAnimId);
+      syncDoorPills();
+      renderDoorAtAngle(targetDeg);
+    });
+  });
   // Only data and representations use tab panels.
   ['dataTabs', 'reprTabs'].forEach(id => {
     const wrap = document.getElementById(id);
@@ -2781,6 +2995,7 @@ document.addEventListener('DOMContentLoaded', () => {
       state.openPaperId = null;
       document.getElementById('lightboxModal').classList.remove('open');
       document.getElementById('readingDrawer').classList.remove('open');
+      closeMobileToc();
     }
   });
 
@@ -2824,6 +3039,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const drawer = document.getElementById('readingDrawer');
   document.getElementById('btnOpenDrawer').addEventListener('click', () => drawer.classList.add('open'));
+  const navDrawerBtn = document.getElementById('btnNavDrawer');
+  if (navDrawerBtn) navDrawerBtn.addEventListener('click', () => drawer.classList.add('open'));
   document.getElementById('btnCloseDrawer').addEventListener('click', () => drawer.classList.remove('open'));
   drawer.addEventListener('click', e => { if (e.target.id === 'readingDrawer') drawer.classList.remove('open'); });
 
@@ -2846,23 +3063,89 @@ document.addEventListener('DOMContentLoaded', () => {
     updateSavedUI();
   });
 
-  // Deterministic Sticky TOC Scrollspy + Reading Progress + Back-to-top
+  // Deterministic Sticky TOC Scrollspy + Auto-Yield + Mobile Bottom Sheet
+  const masthead = document.getElementById('masthead');
+  const tocAside = document.getElementById('tocAside');
   const tocLinks = Array.from(document.querySelectorAll('#tocList a'));
   const tocIds = tocLinks.map(link => link.hash.slice(1));
   const tocEls = tocIds.map(id => document.getElementById(id)).filter(Boolean);
+  const wideStages = Array.from(document.querySelectorAll('.article-main .stage-wide'));
 
-  const backTop = document.getElementById('btnBackTop');
   const progBar = document.getElementById('tocProgressBar');
+  const mobileTocBar = document.getElementById('mobileTocBar');
+  const mobileTocBtn = document.getElementById('btnMobileToc');
+  const mobileTocBackdrop = document.getElementById('mobileTocBackdrop');
+  const mobileTocList = document.getElementById('mobileTocList');
+  const mobileTocCurrent = document.getElementById('mobileTocCurrent');
+  const mobileTocPct = document.getElementById('mobileTocPct');
+  const mobileTocProgress = document.getElementById('mobileTocProgress');
+  const btnCloseMobileToc = document.getElementById('btnCloseMobileToc');
+  const btnMobileBackTop = document.getElementById('btnMobileBackTop');
+
+  function openMobileToc() {
+    if (!mobileTocBackdrop) return;
+    mobileTocBackdrop.hidden = false;
+    if (mobileTocBtn) mobileTocBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeMobileToc() {
+    if (!mobileTocBackdrop) return;
+    mobileTocBackdrop.hidden = true;
+    if (mobileTocBtn) mobileTocBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  syncMobileTocList = function() {
+    if (!mobileTocList) return;
+    mobileTocList.replaceChildren();
+    tocLinks.forEach(src => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = src.getAttribute('href');
+      if (src.dataset.section) a.dataset.section = src.dataset.section;
+      a.textContent = src.textContent;
+      if (src.classList.contains('active')) a.classList.add('active');
+      a.addEventListener('click', () => closeMobileToc());
+      li.appendChild(a);
+      mobileTocList.appendChild(li);
+    });
+    const activeLink = tocLinks.find(a => a.classList.contains('active')) || tocLinks[0];
+    if (activeLink && mobileTocCurrent) {
+      mobileTocCurrent.textContent = activeLink.dataset.section
+        ? `${activeLink.dataset.section} · ${activeLink.textContent}`
+        : activeLink.textContent;
+    }
+  };
+
+  if (mobileTocBtn) mobileTocBtn.addEventListener('click', openMobileToc);
+  if (btnCloseMobileToc) btnCloseMobileToc.addEventListener('click', closeMobileToc);
+  if (mobileTocBackdrop) {
+    mobileTocBackdrop.addEventListener('click', e => {
+      if (e.target === mobileTocBackdrop) closeMobileToc();
+    });
+  }
+  if (btnMobileBackTop) {
+    btnMobileBackTop.addEventListener('click', () => {
+      closeMobileToc();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    });
+  }
+
+  syncMobileTocList();
 
   function updateScrollUI() {
     const y = window.scrollY;
+    if (masthead) masthead.classList.toggle('scrolled', y > 16);
+    if (mobileTocBar) mobileTocBar.classList.toggle('visible', y > 80);
+
     const h = document.documentElement.scrollHeight - window.innerHeight;
-    if (progBar && h > 0) progBar.style.width = `${Math.min(100, Math.round((y / h) * 100))}%`;
-    backTop.classList.toggle('visible', y > 480);
+    const ratio = h > 0 ? Math.max(0, Math.min(1, y / h)) : 0;
+    if (progBar) progBar.style.transform = `scaleY(${ratio.toFixed(4)})`;
+    if (mobileTocProgress) mobileTocProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    if (mobileTocPct) mobileTocPct.textContent = `${Math.round(ratio * 100)}%`;
 
     // Pick the deepest heading that has crossed the top reading offset
     let activeId = tocIds[0];
-    const threshold = y + 140;
+    const threshold = y + 220;
     for (const el of tocEls) {
       const top = el.getBoundingClientRect().top + y;
       if (top <= threshold) activeId = el.id;
@@ -2870,8 +3153,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (y + window.innerHeight >= document.documentElement.scrollHeight - 24) {
       activeId = tocIds[tocIds.length - 1];
     }
+
+    let activeLink = null;
     tocLinks.forEach(a => {
       const active = a.hash === '#' + activeId;
+      if (active) activeLink = a;
       if (active === a.classList.contains('active')) return;
       a.classList.toggle('active', active);
       if (!active) {
@@ -2880,16 +3166,46 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       a.setAttribute('aria-current', 'location');
       const sidebar = a.closest('.toc-aside');
-      const bounds = sidebar.getBoundingClientRect();
-      const link = a.getBoundingClientRect();
-      if (link.bottom > bounds.bottom) sidebar.scrollTop += link.bottom - bounds.bottom + 12;
-      if (link.top < bounds.top) sidebar.scrollTop -= bounds.top - link.top + 12;
+      if (sidebar) {
+        const bounds = sidebar.getBoundingClientRect();
+        const link = a.getBoundingClientRect();
+        if (link.bottom > bounds.bottom) sidebar.scrollTop += link.bottom - bounds.bottom + 12;
+        if (link.top < bounds.top) sidebar.scrollTop -= bounds.top - link.top + 12;
+      }
     });
+
+    if (activeLink && mobileTocCurrent) {
+      mobileTocCurrent.textContent = activeLink.dataset.section
+        ? `${activeLink.dataset.section} · ${activeLink.textContent}`
+        : activeLink.textContent;
+    }
+    if (mobileTocList) {
+      mobileTocList.querySelectorAll('a').forEach(a => {
+        a.classList.toggle('active', a.hash === '#' + activeId);
+      });
+    }
+
+    // Desktop TOC auto-yield when a wide 1160px stage intersects its vertical band
+    if (tocAside && window.innerWidth >= 1200) {
+      const tocRect = tocAside.getBoundingClientRect();
+      let overlaps = false;
+      for (const stage of wideStages) {
+        if (stage.offsetParent === null) continue;
+        const r = stage.getBoundingClientRect();
+        if (r.bottom > tocRect.top + 8 && r.top < tocRect.bottom - 8) {
+          overlaps = true;
+          break;
+        }
+      }
+      tocAside.classList.toggle('toc-yielded', overlaps);
+    } else if (tocAside) {
+      tocAside.classList.remove('toc-yielded');
+    }
   }
 
   window.addEventListener('scroll', updateScrollUI, { passive: true });
+  window.addEventListener('resize', updateScrollUI, { passive: true });
   updateScrollUI();
-  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   init().then(() => {
     const qp = new URLSearchParams(window.location.search);

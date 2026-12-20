@@ -8,16 +8,23 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/morphi-favicon.png" />
   <meta name="description" content="Explore whole-body coordination in mobile manipulation through planning, acting and controlling (PAC), training data, benchmarks and real-world applications." />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/mona-sans-latin-standard-normal.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/geist-mono-latin-wght-normal.woff2" />
 
-  <link rel="stylesheet" href="styles.css?v=20261219-12" />
+  <link rel="stylesheet" href="styles.css?v=20261220-m4" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/vendor/three/three.module.min.js",
+      "three/addons/": "./assets/vendor/three/addons/"
+    }
+  }
+  </script>
 </head>
 <body>
 
   <!-- ===================== MINIMAL MASTHEAD ===================== -->
-  <header class="masthead">
+  <header class="masthead" id="masthead">
     <div class="wrap masthead-inner">
       <div class="brand">
         <button type="button" id="greetMorphi" data-expression="0" aria-label="Smiling · Click to change Morphi’s expression." title="Click to change Morphi’s expression.">
@@ -27,48 +34,63 @@
       </div>
 
       <div class="masthead-right">
+        <button type="button" class="nav-saved-btn" id="btnNavDrawer" aria-controls="readingDrawer" title="Reading List">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="nav-saved-label" data-i18n="drawerTitle">Reading List</span>
+          <span class="nav-saved-count" id="navSavedCount" hidden>0</span>
+        </button>
+
         <div class="lang-pill" id="langPill" data-active="en" role="group" aria-label="Language switch">
           <span class="lang-thumb" aria-hidden="true"></span>
           <button type="button" class="active" data-lang="en">EN</button>
           <button type="button" data-lang="zh">中文</button>
         </div>
-
-        <button type="button" class="icon-circle-btn" id="btnTheme" title="Toggle light / dark theme" aria-label="Toggle theme">
-          <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg id="iconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
       </div>
     </div>
   </header>
 
-  <!-- ===================== RESEARCH COVER ===================== -->
+  <!-- ===================== RESEARCH COVER (SPLIT HERO · LAYOUT B) ===================== -->
   <section class="monograph-cover" id="top">
     <div class="cover-hero" id="coverHero">
-      <canvas class="cover-matter-canvas" id="coverMatterCanvas" aria-hidden="true"></canvas>
-      <header class="wrap cover-header">
-        <p class="cover-index" data-i18n="coverIndex">RESEARCH SURVEY · 19 DEC 2026</p>
+      <header class="cover-header">
+        <p class="cover-meta" id="coverMeta" data-i18n="coverIndex">Survey · 19 Dec 2026</p>
         <h1 class="cover-display">
           <span class="cover-display-main" data-i18n="coverTitleMain">Mobile Manipulation</span>
           <span class="cover-display-sub" data-i18n="coverTitleSub">A Survey from a Coordination Perspective</span>
         </h1>
+
+        <!-- Live 3-Segment Continuous P/A/C Bar -->
+        <div class="pac-bar-wrap" id="heroPacBar" aria-label="Planning, Acting, and Controlling coordination layers">
+          <div class="pac-bar">
+            <div class="pac-track"><span class="pac-fill pac-fill-p" id="pacFillP"></span></div>
+            <div class="pac-track"><span class="pac-fill pac-fill-a" id="pacFillA"></span></div>
+            <div class="pac-track"><span class="pac-fill pac-fill-c" id="pacFillC"></span></div>
+          </div>
+          <div class="pac-labels">
+            <span class="pac-label-cell" id="pacLblP" data-i18n="heroPacP">Planning</span>
+            <span class="pac-label-cell" id="pacLblA" data-i18n="heroPacA">Acting</span>
+            <span class="pac-label-cell" id="pacLblC" data-i18n="heroPacC">Controlling</span>
+          </div>
+        </div>
+
         <div class="cover-actions">
           <a href="#abstract" class="action-btn solid">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            <span data-i18n="btnAbstract">Abstract</span>
+            <span class="btn-dot" aria-hidden="true"></span>
+            <span data-i18n="btnExplore">Read survey</span>
           </a>
-          <a href="https://github.com/captain-robotics/captain-robotics.github.io/tree/main/mobile-manipulation-survey" class="action-btn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <a href="https://github.com/captain-robotics/captain-robotics.github.io/tree/main/mobile-manipulation-survey" class="action-btn" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
             <span data-i18n="btnCode">GitHub</span>
           </a>
           <a href="#cite" class="action-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3H7a2 2 0 0 0-2 2v4q0 3-3 3 3 0 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4q0 3 3 3-3 0-3 3v4a2 2 0 0 1-2 2h-2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M9 3H7a2 2 0 0 0-2 2v4q0 3-3 3 3 0 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4q0 3 3 3-3 0-3 3v4a2 2 0 0 1-2 2h-2"/></svg>
             <span>BibTeX</span>
           </a>
         </div>
+
         <svg class="cover-emblems" viewBox="0 0 1481 163" role="img" aria-labelledby="emblemTitle">
           <title id="emblemTitle" data-i18n="coverEmblems">University emblems</title>
           <defs>
-            <!-- Keep the white interiors of the seven seals on the dark cover. -->
             <clipPath id="emblemOutlines">
               <circle cx="78" cy="82" r="75"/>
               <circle cx="313.5" cy="82" r="75"/>
@@ -82,45 +104,80 @@
           <image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emblemOutlines)"/>
         </svg>
       </header>
-      <span class="cover-field-hint" aria-hidden="true" data-i18n="coverFieldHint">INTERACTIVE FIELD · MOVE CURSOR</span>
-    </div>
 
-    <div class="wrap cover-inner">
-      <!-- Gallery-Style Exhibition Plate for High-Res Overview Figure -->
-      <figure class="gallery-plate">
-        <div class="plate-chrome">
-          <span class="plate-tag" data-i18n="plateTitle">FIG. 1 — OVERVIEW</span>
-          <span class="plate-hint" data-i18n="plateHint">Click figure to inspect full resolution</span>
+      <!-- Interactive 3D Floor Pick-Up Stage -->
+      <div class="cover-stage-wrap">
+        <div class="pick-stage-card" id="pickStageCard">
+          <div class="pick-viewport" id="pickViewport">
+            <img
+              id="pickPoster"
+              class="pick-poster"
+              src="assets/figs/hero-poster.webp"
+              alt="Mobile manipulator coordinating base, waist, and arm to pick up objects from the floor"
+              data-alt="heroPosterAlt"
+              width="1344"
+              height="950"
+              loading="eager"
+              decoding="async"
+            />
+            <canvas id="pickCanvas" class="pick-canvas" role="img" aria-label="Interactive 3D mobile manipulator floor pick-up demonstration. Use the Drop object button to trigger a pick via keyboard."></canvas>
+
+            <div class="queue-layer" id="queueLayer" aria-hidden="true"></div>
+
+            <div class="pick-hud-top">
+              <div class="pick-status" id="stageStatus" aria-live="polite">
+                <span class="pick-status-dot" id="statusDot" aria-hidden="true"></span>
+                <span id="statusLabel" data-i18n="heroIdle">Waiting for a drop</span>
+              </div>
+              <button type="button" class="pick-reset-btn" id="btnReset" data-i18n="heroReset">Reset</button>
+            </div>
+
+            <div class="pick-hint" id="stageHint" data-i18n="heroHint">Click on the floor to drop an object</div>
+            <div class="cursor-reason" id="cursorReason" role="status" aria-live="off"></div>
+          </div>
+
+          <p class="pick-fallback-caption" id="heroPosterCaption" data-i18n="heroPosterCaption">Whole-body coordination: base, waist, and arm act together to pick objects from the floor.</p>
+
+          <div class="pick-rail">
+            <div class="pick-legend" aria-hidden="true">
+              <span class="pick-swatch"><span class="pick-swatch-line pick-swatch-base"></span><span data-i18n="heroLegendBase">Base</span></span>
+              <span class="pick-swatch"><span class="pick-swatch-line pick-swatch-hand"></span><span data-i18n="heroLegendHand">Hand</span></span>
+            </div>
+
+            <div class="pick-rail-right">
+              <span class="pick-rail-counts" id="railCounts">Queue 0/3 · Stowed 0</span>
+              <button type="button" class="pick-rail-btn" id="btnDropRandom" data-i18n="heroDropObj">Drop object</button>
+            </div>
+          </div>
         </div>
-        <button type="button" class="plate-stage" data-lightbox="assets/figs/Intro.webp?v=20261219">
-          <img src="assets/figs/Intro.webp?v=20261219" alt="Mobile manipulation from a coordination perspective: door opening illustrates when whole-body coordination is essential (left); the PAC taxonomy, shifting module boundaries, data, and representations explain how it is achieved (center); benchmarks, real-world applications, and open challenges examine what benefits it brings (right)." data-alt="fig1Cap" width="3600" height="2025" loading="eager" />
-        </button>
-      </figure>
+      </div>
     </div>
   </section>
 
-  <!-- ===================== 2-COLUMN EDITORIAL READING SHELL ===================== -->
+  <!-- ===================== EDITORIAL READING SHELL ===================== -->
   <div class="reading-shell">
-    <div class="wrap reading-layout">
+    <div class="reading-layout">
 
-      <!-- Sticky Left Table of Contents -->
-      <aside class="toc-aside" aria-label="Table of contents">
-        <ul class="toc-list" id="tocList">
-          <li><a href="#abstract" class="active" aria-current="location" data-i18n="btnAbstract">Abstract</a></li>
-          <li><a href="#perspective" data-section="1" data-i18n="s1Title">Introduction</a></li>
-          <li><a href="#background" data-section="2" data-i18n="backgroundTitle">Background</a></li>
-          <li><a href="#framework" data-section="3" data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</a></li>
-          <li><a href="#data" data-section="4" data-i18n="dataTitle">Data Acquisition and Processing</a></li>
-          <li><a href="#representations" data-section="5" data-i18n="s3Title">Observation and Action Representations</a></li>
-          <li><a href="#evaluation" data-section="6" data-i18n="s4Title">Benchmarks and Evaluation</a></li>
-          <li><a href="#industry" data-section="7" data-i18n="applicationsSectionTitle">Application Progress and Emerging Requirements</a></li>
-          <li><a href="#frontiers" data-section="8" data-i18n="s5Title">Open Challenges and Future Directions</a></li>
-          <li><a href="#conclusion" data-section="9" data-i18n="conclusionTitle">Conclusion</a></li>
-          <li><a href="#cite" data-i18n="citeTitle">Citation</a></li>
-          <li><a href="#datasets" data-i18n="datasetsTitle">Appendix A · Supplementary Dataset Catalog</a></li>
-          <li><a href="#applications" data-i18n="applicationsTitle">Appendix B · Supplementary Application Catalog</a></li>
-        </ul>
-        <div class="toc-progress-track"><div class="toc-progress-bar" id="tocProgressBar"></div></div>
+      <!-- Sticky Left Table of Contents (Desktop ≥1200px) -->
+      <aside class="toc-aside" id="tocAside" aria-label="Table of contents">
+        <div class="toc-rail">
+          <div class="toc-progress-track" aria-hidden="true"><div class="toc-progress-bar" id="tocProgressBar"></div></div>
+          <ul class="toc-list" id="tocList">
+            <li><a href="#abstract" class="active" aria-current="location" data-i18n="btnAbstract">Abstract</a></li>
+            <li><a href="#perspective" data-section="1" data-i18n="s1Title">Introduction</a></li>
+            <li><a href="#background" data-section="2" data-i18n="backgroundTitle">Background</a></li>
+            <li><a href="#framework" data-section="3" data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</a></li>
+            <li><a href="#data" data-section="4" data-i18n="dataTitle">Data Acquisition and Processing</a></li>
+            <li><a href="#representations" data-section="5" data-i18n="s3Title">Observation and Action Representations</a></li>
+            <li><a href="#evaluation" data-section="6" data-i18n="s4Title">Benchmarks and Evaluation</a></li>
+            <li><a href="#industry" data-section="7" data-i18n="applicationsSectionTitle">Application Progress and Emerging Requirements</a></li>
+            <li><a href="#frontiers" data-section="8" data-i18n="s5Title">Open Challenges and Future Directions</a></li>
+            <li><a href="#conclusion" data-section="9" data-i18n="conclusionTitle">Conclusion</a></li>
+            <li class="toc-divider"><a href="#cite" data-i18n="citeTitle">Citation</a></li>
+            <li><a href="#datasets" data-i18n="datasetsTitle">Appendix A · Supplementary Dataset Catalog</a></li>
+            <li><a href="#applications" data-i18n="applicationsTitle">Appendix B · Supplementary Application Catalog</a></li>
+          </ul>
+        </div>
       </aside>
 
       <!-- Main Editorial Narrative Column -->
@@ -130,6 +187,17 @@
           <h2 data-i18n="btnAbstract">Abstract</h2>
           <p class="prose" data-i18n="abstractP1">In mobile manipulation, the body’s position and motion shape what the hand can do, while the task of the hand, in turn, shapes where and how the body moves. To open a door, a robot may select a stance that keeps the handle within reach throughout the swing or reposition its body as it pulls, adapting its motion to changing contact forces. Prior surveys have examined mobile manipulation through the lenses of robotic embodiments, planning formulations, and knowledge representations, while broader surveys of robotic manipulation have emphasized learning paradigms and model architectures. Comparatively little attention has been devoted to how different systems address the same coordination requirements and how their architectural choices shape the learning and execution of coordinated behaviors. Meanwhile, robot-use agents increasingly generate actions directly, learned policies acquire reasoning capabilities, and whole-body controllers assume greater responsibility for motion generation. As the boundaries between reasoning, action generation, and control become increasingly blurred, a fundamental question arises: how should coordination responsibilities be distributed across a robotic system?</p>
           <p class="prose" data-i18n="abstractP2">Motivated by this question, we revisit mobile manipulation from a coordination perspective across wheeled, legged, and hybrid robots. We introduce a functional taxonomy spanning task planning, action generation, and feedback control, and examine competing perspectives on how these functions are distributed and integrated across emerging architectures. We further investigate how data acquisition and processing, together with observation and action representations, capture the spatial and temporal dependencies between mobility and manipulation. By examining existing benchmarks alongside real-world applications, we identify gaps between demonstrated capabilities and the demands of sustained physical interaction. Open challenges include long-horizon autonomy, dynamic whole-body coordination, safe interaction under uncertainty, cross-embodiment transfer, data scaling and continual learning, and coordination-aware evaluation. Ultimately, this survey aims to advance our understanding of when whole-body coordination is essential, how it should be achieved, and what benefits it brings to real-world robotic systems.</p>
+
+          <!-- Full-width Roadmap Exhibit (Fig. 1) right after Abstract -->
+          <figure class="clean-figure exhibit-stage stage-wide" id="fig-overview">
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/Intro.webp?v=20261219" aria-labelledby="fig-overview-caption">
+              <img src="assets/figs/Intro.webp?v=20261219" alt="Mobile manipulation from a coordination perspective: door opening illustrates when whole-body coordination is essential (left); the PAC taxonomy, shifting module boundaries, data, and representations explain how it is achieved (center); benchmarks, real-world applications, and open challenges examine what benefits it brings (right)." data-alt="fig1Cap" width="3600" height="2025" loading="lazy" decoding="async" />
+            </button>
+            <figcaption id="fig-overview-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig1Lbl">Fig. 1.</strong> <span data-i18n="fig1Cap">Mobile manipulation from a coordination perspective: door opening illustrates when whole-body coordination is essential (left); the PAC taxonomy, shifting module boundaries, data, and representations explain how it is achieved (center); benchmarks, real-world applications, and open challenges examine what benefits it brings (right).</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/Intro.webp?v=20261219" data-caption-id="fig-overview-caption" data-i18n="btnInspect">Inspect</button>
+            </figcaption>
+          </figure>
         </section>
 
         <!-- ===== §1 INTRODUCTION ===== -->
@@ -137,116 +205,153 @@
           <h2 data-i18n="s1Title">Introduction</h2>
           <p class="prose" data-i18n="s1P1">As shown in Fig. 1 (left), door opening illustrates a progression from uncoordinated positioning to continuous whole-body coordination: (1) a poor stance loses reach partway through the pull; (2) a manipulation-aware planned stance enables a short opening from a fixed base; and (3) repositioning and rotating the body during the pull enables a wide opening.</p>
 
-          <!-- Interactive Door-Opening Kinematic Demo -->
-          <div class="wash-panel demo-stage-panel" id="door-demo">
-            <div class="door-toolbar">
-              <div class="pill-selector left door-steps" style="margin:0;" role="group" aria-label="Coordination modes">
-                <button type="button" class="sel-btn mode-pill active" data-mode="poor" data-i18n="modePoor">1 · Poor Stance</button>
-                <span class="door-step-arrow" aria-hidden="true">→</span>
-                <button type="button" class="sel-btn mode-pill" data-mode="planned" data-i18n="modePlanned">2 · Planned Stance</button>
-                <span class="door-step-arrow" aria-hidden="true">→</span>
-                <button type="button" class="sel-btn mode-pill" data-mode="wider" data-i18n="modeWider">3 · Coordinated Step-Back</button>
+          <!-- Interactive Door-Opening Stance-Envelope Diagram (20° / 42° / 84°) -->
+          <div class="exhibit-stage stage-wide demo-stage-panel" id="door-demo">
+            <div class="door-workbench">
+              <div class="exhibit-canvas door-canvas">
+                <svg id="doorSimSvg" viewBox="0 0 640 324" role="img" aria-label="Interactive door-opening coordination demonstration">
+                  <defs>
+                    <pattern id="simGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <circle cx="12" cy="12" r="0.85" fill="var(--grid)" opacity="0.55"/>
+                    </pattern>
+                    <clipPath id="doorPlotClip">
+                      <rect x="6" y="6" width="628" height="312" rx="6"/>
+                    </clipPath>
+                  </defs>
+                  <rect x="0" y="0" width="640" height="324" fill="var(--surface)" rx="8"/>
+                  <rect x="0" y="0" width="640" height="324" fill="url(#simGrid)" rx="8"/>
+
+                  <g clip-path="url(#doorPlotClip)">
+                    <!-- Inactive Stance Envelopes (1 px faint solid outlines, no fill) -->
+                    <g id="simRefEnvelopes">
+                      <circle id="simEnvPoor" cx="498" cy="84" r="105" fill="none" stroke="var(--stroke)" stroke-width="1" opacity="0.72"/>
+                      <circle id="simEnvPlanned" cx="467" cy="120" r="105" fill="none" stroke="var(--stroke)" stroke-width="1" opacity="0.72"/>
+                      <circle id="simEnvWider" cx="340" cy="232" r="105" fill="none" stroke="var(--stroke)" stroke-width="1" opacity="0.72"/>
+                    </g>
+
+                    <!-- Architectural Walls & Doorway -->
+                    <rect x="34" y="38" width="236" height="12" rx="2.5" fill="var(--sim-wall)"/>
+                    <rect x="420" y="38" width="186" height="12" rx="2.5" fill="var(--sim-wall)"/>
+                    <text x="42" y="28" fill="var(--muted)" font-family="var(--font-mono)" font-size="10" data-i18n="simWall">Wall</text>
+                    <text x="492" y="28" fill="var(--muted)" font-family="var(--font-mono)" font-size="10" data-i18n="simDoorway">Doorway</text>
+
+                    <!-- Active Stage Envelope (filled region + solid outline) -->
+                    <circle id="simWorkspace" cx="498" cy="84" r="105" fill="var(--sim-ws-fail)" stroke="var(--accent)" stroke-width="1.5"/>
+
+                    <!-- Swept Sector, Door Arc & 20° / 42° / 84° Arc Labels Only -->
+                    <path id="simSweepSector" d="" fill="var(--sim-sector-good)" stroke="none"/>
+                    <path d="M 420 44 A 150 150 0 0 1 285.7 193.2" fill="none" stroke="var(--sim-arc)" stroke-width="1.3" stroke-dasharray="4 4"/>
+                    <g id="simAngleMarks" font-family="var(--font-mono)" font-size="10">
+                      <g id="simMark20" class="sim-landmark">
+                        <line x1="411.0" y1="95.3" x2="418.2" y2="97.9" stroke="var(--accent)" stroke-width="1.4"/>
+                        <text x="422" y="101.5" fill="var(--accent-text)">20°</text>
+                      </g>
+                      <g id="simMark42" class="sim-landmark">
+                        <line x1="381.5" y1="144.4" x2="387.4" y2="149.7" stroke="var(--planning)" stroke-width="1.4"/>
+                        <text x="392" y="157" fill="var(--planning)">42°</text>
+                      </g>
+                      <g id="simMark84" class="sim-landmark">
+                        <line x1="285.7" y1="193.2" x2="286.5" y2="201.0" stroke="var(--controlling)" stroke-width="1.4"/>
+                        <text x="287" y="214" text-anchor="middle" fill="var(--controlling-text)">84°</text>
+                      </g>
+                    </g>
+                    <path id="simHandleArc" d="" fill="none" stroke="var(--acting)" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="270" cy="44" r="4.8" fill="var(--muted)"/>
+
+                    <!-- Active Stage Start-Pose Ghost Only -->
+                    <g id="simPrevGhostGroup" opacity="0">
+                      <path id="simPrevShiftArrow" d="" fill="none" stroke="var(--planning)" stroke-width="1.4" stroke-dasharray="3 3" opacity="0"/>
+                      <g id="simPrevBaseGhost" transform="translate(498, 84) rotate(-150)">
+                        <rect x="-24" y="-18" width="48" height="36" rx="8" fill="none" stroke="var(--faint)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                      </g>
+                    </g>
+
+                    <!-- Base Retreat Path Trail (Stage 3) -->
+                    <path id="simBaseTrail" d="" fill="none" stroke="var(--controlling)" stroke-width="2" stroke-dasharray="4 4" opacity="0.85"/>
+
+                    <!-- Door Panel & Handle -->
+                    <g id="simDoorGroup">
+                      <rect x="270" y="39" width="150" height="10" rx="2.5" fill="var(--sim-door-fill)" stroke="var(--sim-door-stroke)" stroke-width="1.3"/>
+                      <circle cx="406" cy="53" r="4.6" fill="var(--acting)" stroke="var(--surface)" stroke-width="1.5"/>
+                    </g>
+
+                    <!-- Reach-Lost Gap Vector & Marker -->
+                    <g id="simReachGapGroup" opacity="0">
+                      <line id="simReachGapLine" x1="0" y1="0" x2="0" y2="0" stroke="var(--accent)" stroke-width="1.9" stroke-dasharray="3 3"/>
+                      <g id="simReachCross">
+                        <circle cx="0" cy="0" r="7" fill="var(--sim-pill-fail)" stroke="var(--accent)" stroke-width="1.4"/>
+                        <path d="M -2.8 -2.8 L 2.8 2.8 M 2.8 -2.8 L -2.8 2.8" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/>
+                      </g>
+                    </g>
+
+                    <!-- Robot Base -->
+                    <g id="simRobotBase">
+                      <rect x="-24" y="-18" width="48" height="36" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+                      <rect x="-18" y="-22" width="12" height="4" rx="1.8" fill="var(--sim-wheel)"/>
+                      <rect x="6" y="-22" width="12" height="4" rx="1.8" fill="var(--sim-wheel)"/>
+                      <rect x="-18" y="18" width="12" height="4" rx="1.8" fill="var(--sim-wheel)"/>
+                      <rect x="6" y="18" width="12" height="4" rx="1.8" fill="var(--sim-wheel)"/>
+                      <polygon points="16,0 7.5,-5 7.5,5" fill="var(--acting)"/>
+                      <circle cx="0" cy="0" r="4.2" fill="var(--ink)"/>
+                    </g>
+
+                    <!-- 2-Link Robotic Arm -->
+                    <line id="simArm1" x1="498" y1="84" x2="460" y2="70" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+                    <line id="simArm2" x1="460" y1="70" x2="406" y2="53" stroke="var(--acting)" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle id="simElbow" cx="460" cy="70" r="3.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+                    <circle id="simGripper" cx="406" cy="53" r="4.6" fill="var(--acting)" stroke="var(--surface)" stroke-width="1.4"/>
+
+                    <!-- Quiet Reach-Lost Direct Callout (shown only when reach detaches) -->
+                    <g id="simAlert" opacity="0">
+                      <circle id="simAlertDot" cx="38" cy="294" r="3.2" fill="var(--accent)"/>
+                      <text id="simAlertText" x="48" y="298" fill="var(--accent-text)" font-family="var(--font-mono)" font-size="10.8" font-weight="500">Reach lost at 20°</text>
+                    </g>
+                  </g>
+                </svg>
               </div>
-              <button type="button" class="boundary-ctrl-btn door-cycle-btn" id="btnDoorCycle" aria-pressed="true" data-i18n="doorAutoCycle">↻ Auto 1→2→3</button>
+
+              <div class="door-side-panel">
+                <div class="door-steps" role="group" aria-label="Coordination modes">
+                  <button type="button" class="mode-pill active" data-mode="poor" aria-pressed="true">
+                    <span class="door-mode-dot dot-poor" aria-hidden="true"></span>
+                    <span class="door-mode-label" data-i18n="modePoor">1 · Poor Stance</span>
+                    <span class="door-mode-deg">20°</span>
+                  </button>
+                  <button type="button" class="mode-pill" data-mode="planned" aria-pressed="false">
+                    <span class="door-mode-dot dot-planned" aria-hidden="true"></span>
+                    <span class="door-mode-label" data-i18n="modePlanned">2 · Planned Stance</span>
+                    <span class="door-mode-deg">42°</span>
+                  </button>
+                  <button type="button" class="mode-pill" data-mode="wider" aria-pressed="false">
+                    <span class="door-mode-dot dot-wider" aria-hidden="true"></span>
+                    <span class="door-mode-label" data-i18n="modeWider">3 · Coordinated Step-Back</span>
+                    <span class="door-mode-deg">84°</span>
+                  </button>
+                </div>
+
+                <div class="door-scrub">
+                  <div class="door-scrub-head">
+                    <label for="doorAngleSlider" class="door-scrub-label" data-i18n="doorScrubLabel">Door angle</label>
+                    <span class="door-scrub-meta">
+                      <span class="door-angle-readout" id="doorAngleReadout">0°</span>
+                      <span class="door-reach-status" id="doorReachStatus"></span>
+                    </span>
+                  </div>
+                  <input type="range" id="doorAngleSlider" class="door-slider" min="0" max="84" step="0.5" value="0" aria-label="Door opening angle" />
+                  <div class="door-ticks" aria-label="Envelope angle landmarks">
+                    <button type="button" class="door-tick" data-angle="0" style="left:0%">0°</button>
+                    <button type="button" class="door-tick" data-angle="20" style="left:23.8%">20°</button>
+                    <button type="button" class="door-tick" data-angle="42" style="left:50%">42°</button>
+                    <button type="button" class="door-tick" data-angle="84" style="left:100%">84°</button>
+                  </div>
+                </div>
+
+                <div class="door-side-foot">
+                  <p class="exhibit-bubble door-takeaway" id="simTakeaway"></p>
+                  <button type="button" class="boundary-ctrl-btn door-cycle-btn" id="btnDoorCycle" aria-pressed="true" data-i18n="doorAutoCycle">↻ Auto 1→2→3</button>
+                </div>
+              </div>
             </div>
-
-            <div class="exhibit-canvas">
-              <svg id="doorSimSvg" viewBox="0 0 640 346" role="img" aria-label="Interactive door-opening coordination demonstration">
-                <defs>
-                  <pattern id="simGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(23,35,60,0.045)" stroke-width="1"/>
-                  </pattern>
-                </defs>
-                <rect x="0" y="0" width="640" height="346" fill="var(--surface)" rx="8"/>
-                <rect x="0" y="0" width="640" height="346" fill="url(#simGrid)" rx="8"/>
-
-                <!-- Walls & Doorway -->
-                <rect x="44" y="34" width="226" height="12" rx="3" fill="#d4dce8"/>
-                <rect x="420" y="34" width="176" height="12" rx="3" fill="#d4dce8"/>
-                <text x="52" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5" data-i18n="simWall">WALL</text>
-                <text x="488" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5" data-i18n="simDoorway">DOORWAY</text>
-
-                <!-- Door Hinge, Full Reference Sweep Arc, Angle Landmarks & Active Swept Sector -->
-                <path id="simSweepSector" d="" fill="rgba(35,118,91,0.09)" stroke="none"/>
-                <path d="M 420 40 A 150 150 0 0 1 285.7 189.2" fill="none" stroke="#c3cddc" stroke-width="1.5" stroke-dasharray="5 5"/>
-                <g id="simAngleMarks" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#94a3b8">
-                  <line x1="381.5" y1="140.4" x2="387.4" y2="145.7" stroke="#b6c3d6" stroke-width="1.3"/>
-                  <text x="392" y="153">42°</text>
-                  <line x1="285.7" y1="189.2" x2="286.5" y2="196.8" stroke="#b6c3d6" stroke-width="1.3"/>
-                  <text x="287" y="208" text-anchor="middle">84°</text>
-                </g>
-                <path id="simHandleArc" d="" fill="none" stroke="#3b5bdb" stroke-width="2.4" stroke-linecap="round"/>
-                <circle cx="270" cy="40" r="5.5" fill="#59677b"/>
-
-                <!-- Previous-Stage Reference Ghost (visualizes 1→2 pre-contact stance shift & 2→3 fixed-reach limit) -->
-                <g id="simPrevGhostGroup" opacity="0">
-                  <circle id="simPrevReachGhost" cx="462" cy="122" r="105" fill="none" stroke="#94a3b8" stroke-width="1.15" stroke-dasharray="3 4" opacity="0"/>
-                  <path id="simPrevShiftArrow" d="" fill="none" stroke="#3b5bdb" stroke-width="1.6" stroke-dasharray="3 3" opacity="0"/>
-                  <g id="simPrevBaseGhost" transform="translate(498, 80) rotate(-150)">
-                    <rect x="-25" y="-19" width="50" height="38" rx="9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
-                    <circle cx="0" cy="0" r="3.5" fill="#94a3b8"/>
-                  </g>
-                </g>
-
-                <!-- Base Path Trail -->
-                <path id="simBaseTrail" d="" fill="none" stroke="#23765b" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.82"/>
-                <circle id="simStartGhost" cx="462" cy="122" r="5" fill="none" stroke="#23765b" stroke-width="1.4" stroke-dasharray="2 2" opacity="0"/>
-
-                <!-- Door Panel & Handle -->
-                <g id="simDoorGroup">
-                  <rect x="270" y="35" width="150" height="10" rx="3" fill="#c79f78" stroke="#8a623c" stroke-width="1.4"/>
-                  <circle cx="406" cy="49" r="5" fill="#3b5bdb" stroke="#ffffff" stroke-width="1.6"/>
-                </g>
-
-                <!-- Workspace Reach Circle -->
-                <circle id="simWorkspace" cx="380" cy="224" r="105" fill="rgba(59,91,219,0.05)" stroke="#3b5bdb" stroke-width="1.3" stroke-dasharray="4 4"/>
-
-                <!-- Reach-Lost Gap Line & Cross (Poor Stance) -->
-                <g id="simReachGapGroup" opacity="0">
-                  <line id="simReachGapLine" x1="0" y1="0" x2="0" y2="0" stroke="#b83232" stroke-width="2" stroke-dasharray="3 3"/>
-                  <g id="simReachCross">
-                    <circle cx="0" cy="0" r="8" fill="#fdf0f0" stroke="#b83232" stroke-width="1.4"/>
-                    <path d="M -3.4 -3.4 L 3.4 3.4 M 3.4 -3.4 L -3.4 3.4" stroke="#b83232" stroke-width="2" stroke-linecap="round"/>
-                  </g>
-                </g>
-
-                <!-- Robot Base -->
-                <g id="simRobotBase">
-                  <rect x="-25" y="-19" width="50" height="38" rx="9" fill="#ffffff" stroke="#17233c" stroke-width="2"/>
-                  <rect x="-19" y="-23" width="13" height="4.5" rx="2" fill="#46556c"/>
-                  <rect x="6" y="-23" width="13" height="4.5" rx="2" fill="#46556c"/>
-                  <rect x="-19" y="18.5" width="13" height="4.5" rx="2" fill="#46556c"/>
-                  <rect x="6" y="18.5" width="13" height="4.5" rx="2" fill="#46556c"/>
-                  <polygon points="17,0 8,-5.5 8,5.5" fill="#3b5bdb"/>
-                  <circle cx="0" cy="0" r="5" fill="#17233c"/>
-                </g>
-
-                <!-- 2-Link Robotic Arm -->
-                <line id="simArm1" x1="380" y1="224" x2="395" y2="180" stroke="#17233c" stroke-width="4.5" stroke-linecap="round"/>
-                <line id="simArm2" x1="395" y1="180" x2="405" y2="145" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/>
-                <circle id="simElbow" cx="395" cy="180" r="4" fill="#ffffff" stroke="#17233c" stroke-width="1.8"/>
-                <circle id="simGripper" cx="405" cy="145" r="5" fill="#3b5bdb" stroke="#ffffff" stroke-width="1.5"/>
-
-                <!-- Clean Outcome Badge Callout (mirrors Fig. 1 Left progression) -->
-                <g id="simAlert" opacity="0">
-                  <line id="simAlertLine" x1="358" y1="120" x2="226" y2="168" stroke="#b83232" stroke-width="1.3" stroke-dasharray="3 3"/>
-                  <rect id="simAlertPill" x="38" y="154" width="188" height="28" rx="14" fill="#fdf0f0" stroke="#b83232" stroke-width="1.3"/>
-                  <text id="simAlertText" x="132" y="172" text-anchor="middle" fill="#b83232" font-family="IBM Plex Mono, monospace" font-size="10.6" font-weight="700">✕ REACH LOST · 20°</text>
-                </g>
-
-                <!-- Minimal Legend -->
-                <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#59677b">
-                  <circle cx="50" cy="324" r="4" fill="#3b5bdb"/>
-                  <text x="60" y="327.5" data-i18n="simHandle">Handle</text>
-                  <circle cx="118" cy="324" r="4.5" fill="none" stroke="#3b5bdb" stroke-width="1.2" stroke-dasharray="2 2"/>
-                  <text x="128" y="327.5" data-i18n="simReach">Reach</text>
-                  <line x1="184" y1="324" x2="202" y2="324" stroke="#c3cddc" stroke-width="1.5" stroke-dasharray="4 3"/>
-                  <text x="208" y="327.5" data-i18n="simDoorArc">Door arc</text>
-                </g>
-              </svg>
-            </div>
-
-            <div class="exhibit-bubble" id="simTakeaway"></div>
           </div>
 
           <p class="prose" style="margin-top:28px;" data-i18n="s1P2">Across wheeled manipulators, quadrupeds, bipedal humanoids, and wheel-legged hybrids, deciding how coordination responsibilities should be distributed across a robotic system unfolds into three questions:</p>
@@ -273,20 +378,24 @@
           <h3 id="framework-timeline" data-i18n="s2TimelineTitle">Advancements in Mobile Manipulation</h3>
           <p class="prose" data-i18n="s2TimelineLead">From 1994 to 2026, mobile manipulation has evolved across model-based control, robot learning, foundation models, and robot-use agents. From a coordination perspective, these methods span three logical functions: Planning determines task sequences and spatial goals, Acting generates coordinated body and hand motion targets, and Controlling regulates execution under real-time state and contact feedback. Because PAC describes functional roles rather than fixed modules, a single method can span multiple layers.</p>
 
-          <figure class="clean-figure timeline-figure" id="timeline">
+          <figure class="clean-figure exhibit-stage stage-wide timeline-figure" id="timeline">
+            <div class="timeline-toolbar" id="timelineToolbar">
+              <div class="pill-selector left timeline-pac-pills" id="timelinePacPills" role="group" aria-label="Spotlight papers by PAC layer"></div>
+              <span class="timeline-filter-meta" id="timelineFilterMeta" aria-live="polite"></span>
+            </div>
             <div class="clean-figure-frame timeline-frame">
               <div class="timeline-stage" id="timelineStage">
-                <img src="assets/figs/timeline.webp?v=20261219" alt="Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations." data-alt="fig2Cap" width="3600" height="2097" loading="lazy" />
+                <img src="assets/figs/timeline.webp?v=20261219" alt="Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations." data-alt="fig2Cap" width="3600" height="2097" loading="lazy" decoding="async" />
                 <svg class="timeline-overlay" id="timelineOverlay" viewBox="0 0 1440 838.8" preserveAspectRatio="none" aria-label="Interactive paper nodes on the PAC evolution timeline"></svg>
               </div>
               <div class="timeline-tooltip" id="timelineTooltip" role="tooltip" hidden></div>
             </div>
             <figcaption id="timeline-caption">
-              <button type="button" class="boundary-ctrl-btn icon-only timeline-zoom-btn" id="btnTimelineZoom" data-lightbox="assets/figs/timeline.webp?v=20261219" data-alt-text="Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations." title="Inspect full resolution" aria-label="Inspect full resolution">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-              </button>
-              <strong data-i18n="fig2Lbl">Fig. 2.</strong> <span data-i18n="fig2Cap">Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations.</span>
-              <span class="timeline-cap-hint" data-i18n="timelineHint">Hover any paper to preview · click for details &amp; BibTeX, or ⌘/Ctrl-click to open directly.</span>
+              <span class="fig-cap-body">
+                <strong class="fig-lbl" data-i18n="fig2Lbl">Fig. 2.</strong> <span data-i18n="fig2Cap">Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations.</span>
+                <span class="timeline-cap-hint" data-i18n="timelineHint">Hover any paper to preview · click for details &amp; BibTeX, or ⌘/Ctrl-click to open directly.</span>
+              </span>
+              <button type="button" class="fig-inspect-btn timeline-zoom-btn" id="btnTimelineZoom" data-lightbox="assets/figs/timeline.webp?v=20261219" data-alt-text="Temporal evolution of coordination in mobile manipulation (1994–2026). Time progresses from left to right and chronologically from each trunk toward its branch tips. Node colors and dots indicate whether a method addresses Planning (P), Acting (A), Controlling (C), or their combinations." title="Inspect full resolution" aria-label="Inspect full resolution" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
         </section>
@@ -296,186 +405,177 @@
           <h2 data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</h2>
           <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms at Each Functional Layer</h3>
 
-          <figure class="clean-figure" id="coordination-mechanisms">
+          <figure class="clean-figure exhibit-stage stage-wide" id="coordination-mechanisms">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" aria-labelledby="coordination-mechanisms-caption">
-              <img src="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" alt="Coordination mechanisms across functional layers: in Planning, explicit planners and LLM agents select subtasks or generate programs; in Acting, visuomotor policies, VLAs, WAMs, and LLMs generate coordinated motion targets; in Controlling, model-based, learned, and hybrid whole-body controllers realize targets under real-time feedback." data-alt="fig3Cap" width="2600" height="1529" loading="lazy" />
+              <img src="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" alt="Coordination mechanisms across functional layers: in Planning, explicit planners and LLM agents select subtasks or generate programs; in Acting, visuomotor policies, VLAs, WAMs, and LLMs generate coordinated motion targets; in Controlling, model-based, learned, and hybrid whole-body controllers realize targets under real-time feedback." data-alt="fig3Cap" width="2600" height="1529" loading="lazy" decoding="async" />
             </button>
-            <figcaption id="coordination-mechanisms-caption"><strong data-i18n="fig3Lbl">Fig. 3.</strong> <span data-i18n="fig3Cap">Coordination mechanisms across functional layers: in Planning, explicit planners and LLM agents select subtasks or generate programs; in Acting, visuomotor policies, VLAs, WAMs, and LLMs generate coordinated motion targets; in Controlling, model-based, learned, and hybrid whole-body controllers realize targets under real-time feedback.</span></figcaption>
+            <figcaption id="coordination-mechanisms-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig3Lbl">Fig. 3.</strong> <span data-i18n="fig3Cap">Coordination mechanisms across functional layers: in Planning, explicit planners and LLM agents select subtasks or generate programs; in Acting, visuomotor policies, VLAs, WAMs, and LLMs generate coordinated motion targets; in Controlling, model-based, learned, and hybrid whole-body controllers realize targets under real-time feedback.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/coordination-mechanisms.webp?v=pac-14-v1" data-i18n="btnInspect">Inspect</button>
+            </figcaption>
           </figure>
 
           <h3 id="framework-stacks" data-i18n="s2StacksTitle">One Module Can Span Multiple Functional Layers</h3>
           <p class="prose" data-i18n="s2StacksLead">Planning, Acting, and Controlling need not map one-to-one onto separate modules. Which module coordinates the body and limbs depends on what each upstream interface specifies and leaves open: the less an upstream interface prescribes about body motion, the more coordination decisions shift downstream.</p>
 
-          <figure class="clean-figure boundary-stage" id="boundary-squeeze">
-            <div class="wash-panel demo-stage-panel boundary-panel">
+          <figure class="clean-figure exhibit-stage stage-wide boundary-stage" id="boundary-squeeze">
+            <div class="boundary-panel">
               <div class="boundary-toolbar">
                 <div class="pill-selector left boundary-tabs" id="stackTabs" role="group" aria-label="Module boundary expansion"></div>
                 <div class="boundary-controls">
-                  <span class="boundary-phase-badge" id="boundaryPhaseBadge" aria-live="polite"></span>
+                  <span class="boundary-phase-status">
+                    <span class="boundary-phase-dot" id="boundaryPhaseDot" aria-hidden="true"></span>
+                    <span class="boundary-phase-badge" id="boundaryPhaseBadge" aria-live="polite"></span>
+                  </span>
                   <button type="button" class="boundary-ctrl-btn" id="btnBoundaryToggle" aria-pressed="true">
-                    <svg class="bctrl-icon bctrl-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-                    <svg class="bctrl-icon bctrl-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+                    <svg class="bctrl-icon bctrl-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <svg class="bctrl-icon bctrl-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
                     <span id="btnBoundaryToggleLabel" data-i18n="bexpPause">Pause</span>
                   </button>
                   <button type="button" class="boundary-ctrl-btn icon-only" id="btnBoundaryReplay" title="Replay expansion animation" aria-label="Replay expansion animation">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-                  </button>
-                  <button type="button" class="boundary-ctrl-btn icon-only" id="btnBoundaryZoom" data-lightbox="assets/figs/functional-expansion.webp?v=pac-14-v1" data-alt-text="Functional expansion across layers in mobile manipulation. Dashed lines mark conventional boundaries: a planning agent (↓) can generate motion targets directly or through code, a learned policy (↑) can assess task progress and revise its plan, and a whole-body controller (↑) can determine coordinated arm and base motion from an end-effector target alone." title="Inspect static figure" aria-label="Inspect static figure">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
                   </button>
                 </div>
               </div>
 
-              <div class="exhibit-canvas boundary-canvas">
+              <div class="boundary-canvas">
                 <svg id="boundaryExpSvg" class="bexp-svg" viewBox="0 0 1160 414" role="img" aria-labelledby="bexpSvgTitle bexpSvgDesc">
                   <title id="bexpSvgTitle" data-i18n="bexpSvgTitle">Functional expansion across layers in mobile manipulation</title>
                   <desc id="bexpSvgDesc" data-i18n="bexpSvgDesc">Dashed lines separate the conventional layers. Animated curves and arrows show how responsibilities expand across layers: the planning agent sets pose or velocity targets, the learned policy reasons about progress and revises the plan, and the whole-body controller generates arm and base motion given only a hand target.</desc>
                   <defs>
-                    <clipPath id="bexpField"><rect x="5" y="5" width="1150" height="404" rx="17"/></clipPath>
+                    <clipPath id="bexpField"><rect x="4" y="4" width="1152" height="406" rx="10"/></clipPath>
+                    <pattern id="bexpDots" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <circle cx="10" cy="10" r="0.85" fill="var(--grid)" opacity="0.55"/>
+                    </pattern>
                   </defs>
 
                   <g clip-path="url(#bexpField)">
-                    <rect class="bexp-fill-policy" x="0" y="0" width="1160" height="414"/>
-                    <path id="bexpFillTop" class="bexp-fill-agent" d="M5 108H304 C345 108 324 194 374 194 H675 C727 194 703 108 745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1155 108V0H5Z"/>
-                    <path id="bexpFillBot" class="bexp-fill-ctrl" d="M5 306H304 C345 306 324 220 374 220 H726 C778 220 754 306 796 306 H1155V414H5Z"/>
+                    <!-- Architectural Ground & Subtle Strata Washes -->
+                    <rect x="4" y="4" width="1152" height="406" fill="var(--box)"/>
+                    <rect class="bexp-fill-policy" x="4" y="4" width="1152" height="406"/>
+                    <path id="bexpFillTop" class="bexp-fill-agent" d="M4 108H304 C345 108 324 194 374 194 H675 C727 194 703 108 745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1156 108V4H4Z"/>
+                    <path id="bexpFillBot" class="bexp-fill-ctrl" d="M4 306H304 C345 306 324 220 374 220 H726 C778 220 754 306 796 306 H1156V410H4Z"/>
 
-                    <path id="bexpSeamTop" class="bexp-seam" d="M5 108H304 C345 108 324 194 374 194 H675 C727 194 703 108 745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1155 108"/>
-                    <path id="bexpSeamBot" class="bexp-seam" d="M5 306H304 C345 306 324 220 374 220 H726 C778 220 754 306 796 306 H1155"/>
+                    <!-- Subtle Dot-Grid Texture Across the Field -->
+                    <rect x="266" y="4" width="890" height="406" fill="url(#bexpDots)"/>
 
-                    <path id="bexpDashTop" class="bexp-dashed" d="M8 108H1152"/>
-                    <path id="bexpDashBot" class="bexp-dashed" d="M8 306H1152"/>
+                    <!-- Distinct Tinted Invasion Lobes (visually separating expanded territory from home stratum) -->
+                    <path id="bexpLobeAgent" class="bexp-lobe-agent" d="" opacity="0"/>
+                    <path id="bexpLobePolicy" class="bexp-lobe-policy" d="" opacity="0"/>
+                    <path id="bexpLobeCtrl" class="bexp-lobe-ctrl" d="" opacity="0"/>
 
+                    <!-- Clean Left Identity Rail Backing & Hairline Architectural Rule -->
+                    <rect x="4" y="4" width="262" height="406" fill="var(--box)" opacity="0.72"/>
+                    <line x1="266" y1="4" x2="266" y2="410" stroke="var(--stroke)" stroke-width="1.2"/>
+
+                    <!-- Crisp Layer Seam Under-Strokes -->
+                    <path id="bexpSeamTop" class="bexp-seam" d="M4 108H304 C345 108 324 194 374 194 H675 C727 194 703 108 745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1156 108"/>
+                    <path id="bexpSeamBot" class="bexp-seam" d="M4 306H304 C345 306 324 220 374 220 H726 C778 220 754 306 796 306 H1156"/>
+
+                    <!-- Conventional Horizontal Layer Boundaries (Dashed Hairlines) -->
+                    <path id="bexpDashTop" class="bexp-dashed" d="M266 108H1152"/>
+                    <path id="bexpDashBot" class="bexp-dashed" d="M266 306H1152"/>
+                    <line id="bexpRailDivTop" x1="4" y1="108" x2="266" y2="108" stroke="var(--stroke)" stroke-width="1"/>
+                    <line id="bexpRailDivBot" x1="4" y1="306" x2="266" y2="306" stroke="var(--stroke)" stroke-width="1"/>
+
+                    <!-- Soft Breathing Accent Halo & Razor-Sharp Active Expansion Contours -->
                     <path id="bexpGlowAgent" class="bexp-glow bexp-accent-agent" d="M304 108C345 108 324 194 374 194H675 C727 194 703 108 745 108" opacity="0"/>
-                    <path id="bexpGlowPolicy" class="bexp-glow bexp-accent-policy" d="M745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1155 108" opacity="0"/>
+                    <path id="bexpGlowPolicy" class="bexp-glow bexp-accent-policy" d="M745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1156 108" opacity="0"/>
                     <path id="bexpGlowCtrl" class="bexp-glow bexp-accent-ctrl" d="M304 306C345 306 324 220 374 220H726 C778 220 754 306 796 306" opacity="0"/>
 
                     <path id="bexpStrokeAgent" class="bexp-stroke bexp-accent-agent" d="M304 108C345 108 324 194 374 194H675 C727 194 703 108 745 108"/>
-                    <path id="bexpStrokePolicy" class="bexp-stroke bexp-accent-policy" d="M745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1155 108"/>
+                    <path id="bexpStrokePolicy" class="bexp-stroke bexp-accent-policy" d="M745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1156 108"/>
                     <path id="bexpStrokeCtrl" class="bexp-stroke bexp-accent-ctrl" d="M304 306C345 306 324 220 374 220H726 C778 220 754 306 796 306"/>
 
-                    <g id="bexpArrowAgent" class="bexp-arrow" transform="translate(378 108) scale(1,1)">
-                      <path class="bexp-arrow-shape bexp-arrow-agent" d="M-10 -39H10V6H25L0 37 -25 6H-10Z"/>
+                    <!-- Precision Architectural Flow Arrows (anchored on conventional dashed boundary) -->
+                    <g id="bexpArrowAgent" class="bexp-arrow" transform="translate(362 108) scale(1,1)">
+                      <circle cx="0" cy="0" r="3.4" class="bexp-arrow-dot-agent"/>
+                      <line x1="0" y1="3.4" x2="0" y2="48" class="bexp-arrow-stem bexp-accent-agent"/>
+                      <path d="M-6.5 41.5 L0 48.5 L6.5 41.5" fill="none" class="bexp-arrow-stem bexp-accent-agent"/>
                     </g>
-                    <g id="bexpArrowPolicy" class="bexp-arrow" transform="translate(812 108) scale(1,-1)">
-                      <path class="bexp-arrow-shape bexp-arrow-policy" d="M-10 -39H10V6H25L0 37 -25 6H-10Z"/>
+                    <g id="bexpArrowPolicy" class="bexp-arrow" transform="translate(804 108) scale(1,-1)">
+                      <circle cx="0" cy="0" r="3.4" class="bexp-arrow-dot-policy"/>
+                      <line x1="0" y1="3.4" x2="0" y2="48" class="bexp-arrow-stem bexp-accent-policy"/>
+                      <path d="M-6.5 41.5 L0 48.5 L6.5 41.5" fill="none" class="bexp-arrow-stem bexp-accent-policy"/>
                     </g>
-                    <g id="bexpArrowCtrl" class="bexp-arrow" transform="translate(378 306) scale(1,-1)">
-                      <path class="bexp-arrow-shape bexp-arrow-ctrl" d="M-10 -39H10V6H25L0 37 -25 6H-10Z"/>
+                    <g id="bexpArrowCtrl" class="bexp-arrow" transform="translate(362 306) scale(1,-1)">
+                      <circle cx="0" cy="0" r="3.4" class="bexp-arrow-dot-ctrl"/>
+                      <line x1="0" y1="3.4" x2="0" y2="48" class="bexp-arrow-stem bexp-accent-ctrl"/>
+                      <path d="M-6.5 41.5 L0 48.5 L6.5 41.5" fill="none" class="bexp-arrow-stem bexp-accent-ctrl"/>
                     </g>
 
                     <!-- Core Planning Layer -->
                     <g id="bexpCoreAgent" class="bexp-core-group">
                       <g id="bexpHeadAgent">
-                        <g transform="translate(41,54) scale(1.13)" fill="none" class="bexp-icon-agent" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
-                          <rect x="-6" y="-16" width="12" height="9" rx="2.5"/>
-                          <path d="M0 -7V1 M-12 7V1H12V7"/>
-                          <rect x="-17" y="7" width="10" height="9" rx="2"/>
-                          <rect x="7" y="7" width="10" height="9" rx="2"/>
-                        </g>
-                        <text x="75" y="52" text-anchor="start" font-size="24" font-weight="700" class="bexp-ink-agent" data-i18n="bexpAgentHead">Planning agent</text>
-                        <text x="75" y="80" text-anchor="start" font-size="22.2" font-weight="400" font-style="italic" class="bexp-ink-agent" data-i18n="bexpAgentRole">Planning</text>
+                        <circle cx="34" cy="43" r="3.8" fill="var(--planning)"/>
+                        <text x="46" y="47" text-anchor="start" font-family="var(--font-mono)" font-size="12" font-weight="500" class="bexp-role-agent" data-i18n="bexpAgentRole">Planning</text>
+                        <text x="30" y="74" text-anchor="start" font-size="19.5" font-weight="600" class="bexp-head-ink" data-i18n="bexpAgentHead">Planning agent</text>
                       </g>
                       <g id="bexpTaskAgent">
-                        <g transform="translate(420 55) scale(0.89)" class="bexp-icon-agent bexp-icon-fill" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round">
-                          <path d="M-18 0H16"/>
-                          <rect x="-22" y="-6" width="11" height="12" rx="2.5"/>
-                          <rect x="-5" y="-6" width="11" height="12" rx="2.5"/>
-                          <rect x="12" y="-6" width="11" height="12" rx="2.5"/>
-                        </g>
-                        <text x="567" y="49" text-anchor="middle" font-size="22.5" font-weight="400" class="bexp-ink-agent" data-i18n="bexpAgentTask1">Reason about the task</text>
-                        <text x="567" y="77" text-anchor="middle" font-size="22.5" font-weight="400" class="bexp-ink-agent" data-i18n="bexpAgentTask2">and plan subtasks</text>
+                        <text x="536" y="51" text-anchor="middle" font-size="16" font-weight="500" class="bexp-task-ink" data-i18n="bexpAgentTask1">Reason about the task</text>
+                        <text x="536" y="73" text-anchor="middle" font-size="15.5" font-weight="400" class="bexp-task-muted" data-i18n="bexpAgentTask2">and plan subtasks</text>
                       </g>
                     </g>
 
                     <!-- Core Acting Layer -->
                     <g id="bexpCorePolicy" class="bexp-core-group">
                       <g id="bexpHeadPolicy">
-                        <g transform="translate(41,207) scale(1.13)" fill="none" class="bexp-icon-policy" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
-                          <path d="M-12 -10L0 0 -12 10 M-12 -10L1 -14 13 -6 0 0 13 7 1 14 -12 10M1 -14V14"/>
-                          <circle cx="-12" cy="-10" r="2.6" class="bexp-dot-policy"/>
-                          <circle cx="-12" cy="10" r="2.6" class="bexp-dot-policy"/>
-                          <circle cx="1" cy="-14" r="2.6" class="bexp-dot-policy"/>
-                          <circle cx="1" cy="14" r="2.6" class="bexp-dot-policy"/>
-                          <circle cx="0" cy="0" r="2.6" class="bexp-dot-policy"/>
-                          <circle cx="13" cy="-6" r="2.6" class="bexp-dot-policy"/>
-                          <circle cx="13" cy="7" r="2.6" class="bexp-dot-policy"/>
-                        </g>
-                        <text x="75" y="205" text-anchor="start" font-size="24" font-weight="700" class="bexp-ink-policy" data-i18n="bexpPolicyHead">Learned policy</text>
-                        <text x="75" y="233" text-anchor="start" font-size="22.2" font-weight="400" font-style="italic" class="bexp-ink-policy" data-i18n="bexpPolicyRole">Acting</text>
+                        <circle cx="34" cy="195" r="3.8" fill="var(--acting)"/>
+                        <text x="46" y="199" text-anchor="start" font-family="var(--font-mono)" font-size="12" font-weight="500" class="bexp-role-policy" data-i18n="bexpPolicyRole">Acting</text>
+                        <text x="30" y="226" text-anchor="start" font-size="19.5" font-weight="600" class="bexp-head-ink" data-i18n="bexpPolicyHead">Learned policy</text>
                       </g>
                       <g id="bexpTaskPolicy">
-                        <g transform="translate(935 193) scale(1.03)" class="bexp-icon-fill" stroke-linecap="round" stroke-linejoin="round">
-                          <g class="bexp-icon-policy" stroke-width="2.7">
-                            <rect x="-69" y="12" width="60" height="13" rx="5" class="bexp-robot-body"/>
-                            <circle cx="-58" cy="25" r="5.5"/>
-                            <circle cx="-20" cy="25" r="5.5"/>
-                            <path d="M-52 12L-48 -13H-36L-33 12Z" class="bexp-robot-body"/>
-                            <path d="M-42 -12L-16 1 10 -18" stroke-width="9" fill="none"/>
-                            <path d="M-42 -12L-16 1 10 -18" stroke-width="4" fill="none" class="bexp-robot-inner"/>
-                            <circle cx="-42" cy="-12" r="6"/>
-                            <circle cx="-16" cy="1" r="5.1"/>
-                            <circle cx="10" cy="-18" r="4"/>
-                            <path d="M14 -18H20L25 -23H30M20 -18L25 -13H30" fill="none"/>
-                          </g>
-                          <path d="M-3 22H55M38 -17 Q66 -16 70 12" fill="none" class="bexp-accent-policy" stroke-width="2.5" stroke-dasharray="5 6"/>
-                          <circle cx="70" cy="22" r="7" class="bexp-accent-policy" stroke-width="2.4"/>
-                          <circle cx="70" cy="22" r="2.2" class="bexp-target-dot"/>
+                        <g transform="translate(966 196)" fill="none" stroke-linecap="round">
+                          <path d="M-46 0 C-18 -14 18 -14 46 0" class="bexp-accent-policy" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.8"/>
+                          <circle cx="-46" cy="0" r="3.2" fill="var(--box)" class="bexp-accent-policy" stroke-width="1.6"/>
+                          <circle cx="46" cy="0" r="3.2" fill="var(--acting)"/>
                         </g>
-                        <text x="939" y="260" text-anchor="middle" font-size="22.5" font-weight="400" class="bexp-ink-policy" data-i18n="bexpPolicyTask">Predict arm and base motion</text>
+                        <text x="966" y="224" text-anchor="middle" font-size="16" font-weight="500" class="bexp-task-ink" data-i18n="bexpPolicyTask">Predict arm and base motion</text>
                       </g>
                     </g>
 
                     <!-- Core Controlling Layer -->
                     <g id="bexpCoreCtrl" class="bexp-core-group">
                       <g id="bexpHeadCtrl">
-                        <g transform="translate(41,357) scale(1.13)" fill="none" class="bexp-icon-ctrl" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
-                          <path d="M-14 -2A14 14 0 0 1 10 -10L14 -6M14 -14V-6H6 M14 2A14 14 0 0 1 -10 10L-14 6 M-14 14V6H-6"/>
-                          <circle cx="0" cy="0" r="4.5"/>
-                        </g>
-                        <text x="75" y="355" text-anchor="start" font-size="24" font-weight="700" class="bexp-ink-ctrl" data-i18n="bexpCtrlHead">Whole-body controller</text>
-                        <text x="75" y="383" text-anchor="start" font-size="22.2" font-weight="400" font-style="italic" class="bexp-ink-ctrl" data-i18n="bexpCtrlRole">Controlling</text>
+                        <circle cx="34" cy="345" r="3.8" fill="var(--controlling)"/>
+                        <text x="46" y="349" text-anchor="start" font-family="var(--font-mono)" font-size="12" font-weight="500" class="bexp-role-ctrl" data-i18n="bexpCtrlRole">Controlling</text>
+                        <text x="30" y="376" text-anchor="start" font-size="19.5" font-weight="600" class="bexp-head-ink" data-i18n="bexpCtrlHead">Whole-body controller</text>
                       </g>
                       <g id="bexpTaskCtrl">
-                        <g transform="translate(420 360) scale(0.91)" class="bexp-icon-ctrl bexp-icon-fill" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round">
-                          <circle cx="0" cy="0" r="11.7"/>
-                          <path d="M0 -17V-8M-17 0H-8M8 0H17M0 8V17"/>
-                          <circle cx="0" cy="0" r="2.5" class="bexp-dot-ctrl"/>
-                        </g>
-                        <text x="552" y="367" text-anchor="middle" font-size="22.5" font-weight="400" class="bexp-ink-ctrl" data-i18n="bexpCtrlTask1">Track motion targets</text>
-                        <g transform="translate(829 360) scale(0.91)" class="bexp-icon-ctrl bexp-icon-fill" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round">
-                          <path d="M-12 15H12M0 -16V14M-15 -9H15M-13 -9L-18 2H-8ZM13 -9L8 2H18Z"/>
-                        </g>
-                        <text x="952" y="367" text-anchor="middle" font-size="22.5" font-weight="400" class="bexp-ink-ctrl" data-i18n="bexpCtrlTask2">Maintain balance</text>
+                        <circle cx="426" cy="360" r="3.2" fill="none" stroke="var(--controlling)" stroke-width="1.5"/>
+                        <text x="438" y="365" text-anchor="start" font-size="16" font-weight="500" class="bexp-task-ink" data-i18n="bexpCtrlTask1">Track motion targets</text>
+                        <circle cx="776" cy="360" r="3.2" fill="none" stroke="var(--controlling)" stroke-width="1.5"/>
+                        <text x="788" y="365" text-anchor="start" font-size="16" font-weight="500" class="bexp-task-ink" data-i18n="bexpCtrlTask2">Maintain balance</text>
                       </g>
                     </g>
 
-                    <!-- Expanding Territory Labels -->
+                    <!-- Expanding Territory Annotations -->
                     <g id="bexpExpTextAgent" class="bexp-exp-text">
-                      <text x="549" y="144" text-anchor="middle" font-size="23.1" font-weight="700" class="bexp-ink-agent" data-i18n="bexpExpAgent1">Set pose or velocity targets</text>
-                      <text x="549" y="172" text-anchor="middle" font-size="21.5" font-weight="400" class="bexp-ink-agent" data-i18n="bexpExpAgent2">via an LLM or its code</text>
+                      <text x="546" y="146" text-anchor="middle" font-size="17.5" font-weight="600" class="bexp-ink-agent" data-i18n="bexpExpAgent1">Set pose or velocity targets</text>
+                      <text x="546" y="169" text-anchor="middle" font-size="14.5" font-weight="400" class="bexp-task-muted" data-i18n="bexpExpAgent2">via an LLM or its code</text>
                     </g>
                     <g id="bexpExpTextPolicy" class="bexp-exp-text">
-                      <text x="970" y="58" text-anchor="middle" font-size="23.1" font-weight="700" class="bexp-ink-policy" data-i18n="bexpExpPolicy1">Reason about progress</text>
-                      <text x="970" y="86" text-anchor="middle" font-size="21.5" font-weight="400" class="bexp-ink-policy" data-i18n="bexpExpPolicy2">and revise the plan</text>
+                      <text x="968" y="60" text-anchor="middle" font-size="17.5" font-weight="600" class="bexp-ink-policy" data-i18n="bexpExpPolicy1">Reason about progress</text>
+                      <text x="968" y="83" text-anchor="middle" font-size="14.5" font-weight="400" class="bexp-task-muted" data-i18n="bexpExpPolicy2">and revise the plan</text>
                     </g>
                     <g id="bexpExpTextCtrl" class="bexp-exp-text">
-                      <text x="568" y="254" text-anchor="middle" font-size="23.1" font-weight="700" class="bexp-ink-ctrl" data-i18n="bexpExpCtrl1">Generate arm and base motion</text>
-                      <text x="568" y="283" text-anchor="middle" font-size="21.5" font-weight="400" class="bexp-ink-ctrl" data-i18n="bexpExpCtrl2">given only a hand target</text>
+                      <text x="568" y="257" text-anchor="middle" font-size="17.5" font-weight="600" class="bexp-ink-ctrl" data-i18n="bexpExpCtrl1">Generate arm and base motion</text>
+                      <text x="568" y="280" text-anchor="middle" font-size="14.5" font-weight="400" class="bexp-task-muted" data-i18n="bexpExpCtrl2">given only a hand target</text>
                     </g>
 
                     <!-- Interactive Territory Hit Targets -->
                     <g class="bexp-hit" data-module="agent" role="button" tabindex="0" aria-label="Focus Planning agent boundary expansion">
-                      <path id="bexpHitAgent" class="bexp-hit-shape" d="M5 5 H745 V108 C703 108 727 194 675 194 H374 C324 194 345 108 304 108 H5 Z"/>
+                      <path id="bexpHitAgent" class="bexp-hit-shape" d="M4 4 H745 V108 C703 108 727 194 675 194 H374 C324 194 345 108 304 108 H4 Z"/>
                     </g>
                     <g class="bexp-hit" data-module="policy" role="button" tabindex="0" aria-label="Focus Learned policy boundary expansion">
-                      <path id="bexpHitPolicy" class="bexp-hit-shape" d="M5 108 H304 C345 108 324 194 374 194 H675 C727 194 703 108 745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1155 108 V306 H796 C754 306 778 220 726 220 H374 C324 220 345 306 304 306 H5 Z"/>
+                      <path id="bexpHitPolicy" class="bexp-hit-shape" d="M4 108 H304 C345 108 324 194 374 194 H675 C727 194 703 108 745 108 C785 108 761 22 813 22 H1078 C1133 22 1104 108 1156 108 V306 H796 C754 306 778 220 726 220 H374 C324 220 345 306 304 306 H4 Z"/>
                     </g>
                     <g class="bexp-hit" data-module="controller" role="button" tabindex="0" aria-label="Focus Whole-body controller boundary expansion">
-                      <path id="bexpHitCtrl" class="bexp-hit-shape" d="M5 306 H304 C345 306 324 220 374 220 H726 C778 220 754 306 796 306 H1155 V409 H5 Z"/>
+                      <path id="bexpHitCtrl" class="bexp-hit-shape" d="M4 306 H304 C345 306 324 220 374 220 H726 C778 220 754 306 796 306 H1156 V410 H4 Z"/>
                     </g>
                   </g>
 
-                  <rect class="bexp-frame" x="5" y="5" width="1150" height="404" rx="17"/>
+                  <rect class="bexp-frame" x="4" y="4" width="1152" height="406" rx="10"/>
                 </svg>
                 <div class="boundary-progress-track" aria-hidden="true">
                   <div class="boundary-progress-fill" id="boundaryProgressFill"></div>
@@ -484,16 +584,22 @@
 
               <div class="boundary-detail" id="stackDetailPanel"></div>
             </div>
-            <figcaption id="boundary-squeeze-caption"><strong data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">Functional expansion across layers in mobile manipulation. Dashed lines mark conventional boundaries: a planning agent (↓) can generate motion targets directly or through code, a learned policy (↑) can assess task progress and revise its plan, and a whole-body controller (↑) can determine coordinated arm and base motion from an end-effector target alone.</span></figcaption>
+            <figcaption id="boundary-squeeze-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">Functional expansion across layers in mobile manipulation. Dashed lines mark conventional boundaries: a planning agent (↓) can generate motion targets directly or through code, a learned policy (↑) can assess task progress and revise its plan, and a whole-body controller (↑) can determine coordinated arm and base motion from an end-effector target alone.</span></span>
+              <button type="button" class="fig-inspect-btn" id="btnBoundaryZoom" data-lightbox="assets/figs/functional-expansion.webp?v=pac-14-v1" data-alt-text="Functional expansion across layers in mobile manipulation. Dashed lines mark conventional boundaries: a planning agent (↓) can generate motion targets directly or through code, a learned policy (↑) can assess task progress and revise its plan, and a whole-body controller (↑) can determine coordinated arm and base motion from an end-effector target alone." title="Inspect static figure" aria-label="Inspect static figure" data-i18n="btnInspect">Inspect</button>
+            </figcaption>
           </figure>
 
           <h3 id="framework-generalists" data-i18n="generalTitle">Generalist Agents or Robotics Specialists?</h3>
           <p class="prose" data-i18n="generalLead">When an upstream model must coordinate both body and limb motions, how does it acquire that expertise: can a generalist foundation model rely on tools, commands, and code, or must a model learn robot actions as a native modality alongside language? Robot training and native action output remain distinct—a robot-trained model can emit structured text commands, and a generalist can invoke a learned policy as a tool.</p>
-          <figure class="clean-figure" id="generalist-specialist">
+          <figure class="clean-figure exhibit-stage stage-wide" id="generalist-specialist">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/generalist-specialist.webp?v=20261219" aria-labelledby="generalist-specialist-caption">
-              <img src="assets/figs/generalist-specialist.webp?v=20261219" width="1263" height="738" loading="lazy" alt="Tool-using generalists vs. action-native robotics specialists. A generalist coordinates motion through tools, commands, or programs (left), whereas a specialist learns to predict actions natively alongside language (right). Both support cross-layer capabilities: a specialist can reason across tasks, and a generalist can invoke a learned policy as a tool." data-alt="fig5Cap" />
+              <img src="assets/figs/generalist-specialist.webp?v=20261219" width="1263" height="738" loading="lazy" decoding="async" alt="Tool-using generalists vs. action-native robotics specialists. A generalist coordinates motion through tools, commands, or programs (left), whereas a specialist learns to predict actions natively alongside language (right). Both support cross-layer capabilities: a specialist can reason across tasks, and a generalist can invoke a learned policy as a tool." data-alt="fig5Cap" />
             </button>
-            <figcaption id="generalist-specialist-caption"><strong data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Tool-using generalists vs. action-native robotics specialists. A generalist coordinates motion through tools, commands, or programs (left), whereas a specialist learns to predict actions natively alongside language (right). Both support cross-layer capabilities: a specialist can reason across tasks, and a generalist can invoke a learned policy as a tool.</span></figcaption>
+            <figcaption id="generalist-specialist-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Tool-using generalists vs. action-native robotics specialists. A generalist coordinates motion through tools, commands, or programs (left), whereas a specialist learns to predict actions natively alongside language (right). Both support cross-layer capabilities: a specialist can reason across tasks, and a generalist can invoke a learned policy as a tool.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/generalist-specialist.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+            </figcaption>
           </figure>
           <div class="hairline-3col general-comparison">
             <div class="h-col">
@@ -519,26 +625,35 @@
           </div>
           <div class="tab-panel active" id="tab-sources">
             <p class="prose" data-i18n="sourcesBody">Training data come from four complementary sources: human videos offer broad scene and task scale; sensorized demonstrations add tracked hand, body, or contact measurements; robot teleoperation records embodiment-matched states and commands; and simulation provides controllable scene state and repeatable rare events.</p>
-          <figure class="clean-figure" id="data-sources">
+          <figure class="clean-figure exhibit-stage stage-wide" id="data-sources">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-sources.webp?v=20261219" aria-labelledby="data-sources-caption">
-              <img src="assets/figs/data-sources.webp?v=20261219" alt="Data sources and their trade-offs in mobile manipulation: collection-scale pyramid (left), representative acquisition setups linked to Appendix Tables A.1–A.4 (middle), and qualitative comparison across five coordination-relevant dimensions (right)." data-alt="fig6Cap" width="3200" height="1269" loading="lazy" />
+              <img src="assets/figs/data-sources.webp?v=20261219" alt="Data sources and their trade-offs in mobile manipulation: collection-scale pyramid (left), representative acquisition setups linked to Appendix Tables A.1–A.4 (middle), and qualitative comparison across five coordination-relevant dimensions (right)." data-alt="fig6Cap" width="3200" height="1269" loading="lazy" decoding="async" />
             </button>
-            <figcaption id="data-sources-caption"><strong data-i18n="fig6Lbl">Fig. 6.</strong> <span data-i18n="fig6Cap">Data sources and their trade-offs in mobile manipulation: collection-scale pyramid (left), representative acquisition setups linked to Appendix Tables A.1–A.4 (middle), and qualitative comparison across five coordination-relevant dimensions (right).</span></figcaption>
+            <figcaption id="data-sources-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig6Lbl">Fig. 6.</strong> <span data-i18n="fig6Cap">Data sources and their trade-offs in mobile manipulation: collection-scale pyramid (left), representative acquisition setups linked to Appendix Tables A.1–A.4 (middle), and qualitative comparison across five coordination-relevant dimensions (right).</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/data-sources.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+            </figcaption>
           </figure>
-          <figure class="clean-figure" id="sensorized-demonstrations">
+          <figure class="clean-figure exhibit-stage stage-wide" id="sensorized-demonstrations">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/sensorized-demonstrations.webp?v=20261219" aria-labelledby="sensorized-demonstrations-caption">
-              <img src="assets/figs/sensorized-demonstrations.webp?v=20261219" alt="Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion." data-alt="fig7Cap" width="2600" height="1362" loading="lazy" />
+              <img src="assets/figs/sensorized-demonstrations.webp?v=20261219" alt="Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion." data-alt="fig7Cap" width="2600" height="1362" loading="lazy" decoding="async" />
             </button>
-            <figcaption id="sensorized-demonstrations-caption"><strong data-i18n="fig7Lbl">Fig. 7.</strong> <span data-i18n="fig7Cap">Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion.</span></figcaption>
+            <figcaption id="sensorized-demonstrations-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig7Lbl">Fig. 7.</strong> <span data-i18n="fig7Cap">Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/sensorized-demonstrations.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+            </figcaption>
           </figure>
           </div>
           <div class="tab-panel" id="tab-pipeline">
             <p class="prose" data-i18n="processBody">Heterogeneous streams often run on separate clocks and moving body frames—and when wheels or feet slip, realized motion diverges from commanded actions. Screening, temporal alignment, 3D reconstruction, kinematic adaptation, and multi-track validation turn raw logs into supervision that preserves body–hand coordination.</p>
-          <figure class="clean-figure" id="data-processing">
+          <figure class="clean-figure exhibit-stage stage-wide" id="data-processing">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-processing.webp?v=pac-14-v1" aria-labelledby="data-processing-caption">
-              <img src="assets/figs/data-processing.webp?v=pac-14-v1" alt="End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation." data-alt="fig8Cap" width="3601" height="4079" loading="lazy" />
+              <img src="assets/figs/data-processing.webp?v=pac-14-v1" alt="End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation." data-alt="fig8Cap" width="3601" height="4079" loading="lazy" decoding="async" />
             </button>
-            <figcaption id="data-processing-caption"><strong data-i18n="fig8Lbl">Fig. 8.</strong> <span data-i18n="fig8Cap">End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation.</span></figcaption>
+            <figcaption id="data-processing-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig8Lbl">Fig. 8.</strong> <span data-i18n="fig8Cap">End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/data-processing.webp?v=pac-14-v1" data-i18n="btnInspect">Inspect</button>
+            </figcaption>
           </figure>
           </div>
         </section>
@@ -553,29 +668,38 @@
           </div>
           <div class="tab-panel active" id="tab-repr">
             <p class="prose" data-i18n="actionBody">An action parameterization defines what the policy commands and what the controller must infer. When turning with a tray, a policy can command base velocities and arm joints directly, or specify task-space gripper targets and delegate whole-body allocation to a controller.</p>
-          <figure class="clean-figure" id="action-spaces">
+          <figure class="clean-figure exhibit-stage stage-wide" id="action-spaces">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-spaces.webp?v=20261219" aria-labelledby="action-spaces-caption">
-              <img src="assets/figs/action-spaces.webp?v=20261219" alt="Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller." data-alt="fig9Cap" width="2600" height="1582" loading="lazy" />
+              <img src="assets/figs/action-spaces.webp?v=20261219" alt="Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller." data-alt="fig9Cap" width="2600" height="1582" loading="lazy" decoding="async" />
             </button>
-            <figcaption id="action-spaces-caption"><strong data-i18n="fig9Lbl">Fig. 9.</strong> <span data-i18n="fig9Cap">Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller.</span></figcaption>
+            <figcaption id="action-spaces-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig9Lbl">Fig. 9.</strong> <span data-i18n="fig9Cap">Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/action-spaces.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+            </figcaption>
           </figure>
           </div>
           <div class="tab-panel" id="tab-frames">
             <p class="prose" data-i18n="frameBody">A reference frame determines which relative motions a policy must represent: a world frame preserves shared scene goals from different starts, a base frame highlights arm compensation on slopes, a gripper frame isolates bimanual relative motion during pouring, an object frame aligns articulated paths, and a camera frame couples reach direction to visual observations.</p>
-          <figure class="clean-figure" id="reference-frames">
+          <figure class="clean-figure exhibit-stage stage-wide" id="reference-frames">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/reference-frames.webp?v=20261219" aria-labelledby="reference-frames-caption">
-              <img src="assets/figs/reference-frames.webp?v=20261219" alt="Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy." data-alt="fig10Cap" width="2600" height="2339" loading="lazy" />
+              <img src="assets/figs/reference-frames.webp?v=20261219" alt="Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy." data-alt="fig10Cap" width="2600" height="2339" loading="lazy" decoding="async" />
             </button>
-            <figcaption id="reference-frames-caption"><strong data-i18n="fig10Lbl">Fig. 10.</strong> <span data-i18n="fig10Cap">Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy.</span></figcaption>
+            <figcaption id="reference-frames-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig10Lbl">Fig. 10.</strong> <span data-i18n="fig10Cap">Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/reference-frames.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+            </figcaption>
           </figure>
           </div>
           <div class="tab-panel" id="tab-encoding">
             <p class="prose" data-i18n="encodingBody">Action encoding specifies how targets are anchored over time and represented for learning. Within an action chunk, targets may be absolute poses, offsets from the chunk start, or stepwise increments—and advancing base commands by a lead time Δτ can offset slower base response so base and hand arrive together.</p>
-          <figure class="clean-figure" id="action-encoding">
+          <figure class="clean-figure exhibit-stage stage-wide" id="action-encoding">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-encoding.webp?v=20261219" aria-labelledby="action-encoding-caption">
-              <img src="assets/figs/action-encoding.webp?v=20261219" alt="Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes." data-alt="fig11Cap" width="2600" height="1771" loading="lazy" />
+              <img src="assets/figs/action-encoding.webp?v=20261219" alt="Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes." data-alt="fig11Cap" width="2600" height="1771" loading="lazy" decoding="async" />
             </button>
-            <figcaption id="action-encoding-caption"><strong data-i18n="fig11Lbl">Fig. 11.</strong> <span data-i18n="fig11Cap">Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes.</span></figcaption>
+            <figcaption id="action-encoding-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig11Lbl">Fig. 11.</strong> <span data-i18n="fig11Cap">Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/action-encoding.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+            </figcaption>
           </figure>
           </div>
         </section>
@@ -587,40 +711,45 @@
           <div id="panel-bench">
             <h3 data-i18n="coverageTitle">Evaluation Metrics</h3>
             <p class="prose" data-i18n="coverageBody">Across all 39 benchmarks, every suite reports task success and 21 track partial progress, whereas only 6 assess collisions and 4 assess stability. Select a metric category to inspect individual metrics, and filter by embodiment to compare coverage.</p>
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-              <div class="pill-selector left" id="benchEmbPills" style="margin:6px 0;"></div>
-              <div style="font-size:12px;color:var(--muted);display:flex;gap:12px;align-items:center;">
-                <span><span class="cov-dot cov-full"></span> <span data-i18n="legExplicit">Covered</span></span>
-                <span><span class="cov-dot cov-none"></span> <span data-i18n="legNone">No report</span></span>
+            <div class="stage-wide table-stage">
+              <div class="table-controls-row">
+                <div class="pill-selector left" id="benchEmbPills"></div>
+                <div class="cov-legend">
+                  <span><span class="cov-dot cov-full"></span> <span data-i18n="legExplicit">Covered</span></span>
+                  <span><span class="cov-dot cov-none"></span> <span data-i18n="legNone">No report</span></span>
+                </div>
               </div>
-            </div>
 
-            <div id="benchMetricPills" class="pill-selector left" role="group" aria-label="Metric category"></div>
-            <div id="metricCounts" class="metric-counts" aria-live="polite"></div>
-            <div class="table-wrap" tabindex="0">
-              <table class="clean-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="thEmb">Embodiment</th>
-                    <th data-i18n="thBench">Benchmark</th>
-                    <th class="td-c" data-i18n="thYear">Year</th>
-                    <th class="td-c" data-i18n="thSetting">Setting</th>
-                    <th class="td-c" data-i18n="thBenchTasks">Tasks</th>
-                    <th class="td-c" data-i18n="thBenchScenes">Scenes</th>
-                  </tr>
-                </thead>
-                <tbody id="benchmarksTbody"></tbody>
-              </table>
+              <div id="benchMetricPills" class="pill-selector left" role="group" aria-label="Metric category"></div>
+              <div id="metricCounts" class="metric-coverage-strip" aria-live="polite"></div>
+              <div class="table-wrap" tabindex="0">
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="thEmb">Embodiment</th>
+                      <th data-i18n="thBench">Benchmark</th>
+                      <th class="td-c" data-i18n="thYear">Year</th>
+                      <th class="td-c" data-i18n="thSetting">Setting</th>
+                      <th class="td-c" data-i18n="thBenchTasks">Tasks</th>
+                      <th class="td-c" data-i18n="thBenchScenes">Scenes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="benchmarksTbody"></tbody>
+                </table>
+              </div>
+              <p class="table-note" data-i18n-html="benchNote">Table 1 covers 11 metrics in five categories. A category is covered when at least one of its metrics is defined or reported, even for a subset of tasks. S = simulation · R = real robot · S+R = both · ᶠ = families · — = unreported.</p>
             </div>
-            <p class="table-note" data-i18n-html="benchNote">Table 1 covers 11 metrics in five categories. A category is covered when at least one of its metrics is defined or reported, even for a subset of tasks. S = simulation · R = real robot · S+R = both · ᶠ = families · — = unreported.</p>
 
             <h3 data-i18n="performanceTitle">Performance on Mobile Manipulation Benchmarks</h3>
             <p class="prose" data-i18n="performanceBody">The survey compares reported task success across seven simulated capability dimensions: long-horizon planning, active perception, memory, whole-body coordination, fine manipulation, instruction generalization, and human–robot interaction. Only three settings report both agent-based and non-agent-based entries: in the 2026 BEHAVIOR-1K Challenge (long-horizon planning), top entries reached 48.2% and 41.2% full-task success, whereas on EBench Instruction the order reversed at 44.6% and 60.0%.</p>
-            <figure class="clean-figure" id="benchmark-results">
+            <figure class="clean-figure exhibit-stage stage-wide" id="benchmark-results">
               <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/benchmark-results.webp?v=20261219" aria-labelledby="benchmark-results-caption">
-                <img src="assets/figs/benchmark-results.webp?v=20261219" alt="Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting." data-alt="fig12Cap" width="3600" height="2724" loading="lazy" />
+                <img src="assets/figs/benchmark-results.webp?v=20261219" alt="Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting." data-alt="fig12Cap" width="3600" height="2724" loading="lazy" decoding="async" />
               </button>
-              <figcaption id="benchmark-results-caption"><strong data-i18n="fig12Lbl">Fig. 12.</strong> <span data-i18n="fig12Cap">Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting.</span></figcaption>
+              <figcaption id="benchmark-results-caption">
+                <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig12Lbl">Fig. 12.</strong> <span data-i18n="fig12Cap">Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting.</span></span>
+                <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/benchmark-results.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+              </figcaption>
             </figure>
           </div>
         </section>
@@ -630,36 +759,43 @@
           <div id="panel-industry">
             <h3 data-i18n="industryTitle">Representative Applications and Demonstrations</h3>
             <p class="prose" data-i18n-html="industryBody">Enterprise releases have progressed from early exploration (2022–2024) and expansion (2025) to rapid acceleration (2026). <a href="#applications">Appendix B</a> catalogs 40 representative systems across everyday services, professional operations, and dynamic interaction—comprising 23 controlled demonstrations, 10 field trials, and 7 operational deployments.</p>
-            <figure class="clean-figure timeline-figure" id="industry-timeline">
+            <figure class="clean-figure exhibit-stage stage-wide timeline-figure" id="industry-timeline">
+              <div class="timeline-toolbar" id="industryTimelineToolbar">
+                <div class="pill-selector left timeline-pac-pills" id="industryTimelinePacPills" role="group" aria-label="Spotlight releases by PAC layer"></div>
+                <span class="timeline-filter-meta" id="industryTimelineFilterMeta" aria-live="polite"></span>
+              </div>
               <div class="clean-figure-frame timeline-frame">
                 <div class="timeline-scroll">
                   <div class="timeline-stage">
-                    <img src="assets/figs/industry-timeline.webp?v=20261219" alt="Chronological timeline of enterprise technical releases in mobile manipulation (2022–2026), tracing publicly documented systems across early exploration (2022–2024), expansion (2025), and surge (2026). Release dates reflect public disclosure rather than deployment scale." data-alt="fig13Cap" width="3600" height="1830" loading="lazy" />
+                    <img src="assets/figs/industry-timeline.webp?v=20261219" alt="Chronological timeline of enterprise technical releases in mobile manipulation (2022–2026), tracing publicly documented systems across early exploration (2022–2024), expansion (2025), and surge (2026). Release dates reflect public disclosure rather than deployment scale." data-alt="fig13Cap" width="3600" height="1830" loading="lazy" decoding="async" />
                     <svg class="timeline-overlay" id="industryTimelineOverlay" viewBox="0 0 1680 854" preserveAspectRatio="none" aria-labelledby="industry-timeline-caption"></svg>
                   </div>
                 </div>
                 <div class="timeline-tooltip" role="tooltip" hidden></div>
               </div>
               <figcaption id="industry-timeline-caption">
-                <button type="button" class="boundary-ctrl-btn icon-only timeline-zoom-btn" data-lightbox="assets/figs/industry-timeline.webp?v=20261219" title="Inspect full resolution" aria-label="Inspect full resolution">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-                </button>
-                <strong data-i18n="fig13Lbl">Fig. 13.</strong> <span data-i18n="fig13Cap">Chronological timeline of enterprise technical releases in mobile manipulation (2022–2026), tracing publicly documented systems across early exploration (2022–2024), expansion (2025), and surge (2026). Release dates reflect public disclosure rather than deployment scale.</span>
-                <span class="timeline-cap-hint" data-i18n="industryTimelineHint">Hover a release to preview · click for details, or ⌘/Ctrl-click to open the source.</span>
-                <span class="timeline-cap-hint timeline-swipe-hint" data-i18n="industrySwipeHint">Swipe horizontally to explore · tap a release for details.</span>
+                <span class="fig-cap-body">
+                  <strong class="fig-lbl" data-i18n="fig13Lbl">Fig. 13.</strong> <span data-i18n="fig13Cap">Chronological timeline of enterprise technical releases in mobile manipulation (2022–2026), tracing publicly documented systems across early exploration (2022–2024), expansion (2025), and surge (2026). Release dates reflect public disclosure rather than deployment scale.</span>
+                  <span class="timeline-cap-hint" data-i18n="industryTimelineHint">Hover a release to preview · click for details, or ⌘/Ctrl-click to open the source.</span>
+                  <span class="timeline-cap-hint timeline-swipe-hint" data-i18n="industrySwipeHint">Swipe horizontally to explore · tap a release for details.</span>
+                </span>
+                <button type="button" class="fig-inspect-btn timeline-zoom-btn" data-lightbox="assets/figs/industry-timeline.webp?v=20261219" title="Inspect full resolution" aria-label="Inspect full resolution" data-i18n="btnInspect">Inspect</button>
               </figcaption>
             </figure>
-            <figure class="clean-figure" id="application-domains">
+            <figure class="clean-figure exhibit-stage stage-wide" id="application-domains">
               <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/application.webp?v=20261219" aria-labelledby="application-domains-caption">
-                <img src="assets/figs/application.webp?v=20261219" alt="Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1." data-alt="fig14Cap" width="3601" height="2635" loading="lazy" />
+                <img src="assets/figs/application.webp?v=20261219" alt="Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1." data-alt="fig14Cap" width="3601" height="2635" loading="lazy" decoding="async" />
               </button>
-              <figcaption id="application-domains-caption"><strong data-i18n="fig14Lbl">Fig. 14.</strong> <span data-i18n="fig14Cap">Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1.</span></figcaption>
+              <figcaption id="application-domains-caption">
+                <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig14Lbl">Fig. 14.</strong> <span data-i18n="fig14Cap">Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1.</span></span>
+                <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/application.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+              </figcaption>
             </figure>
             <h3 data-i18n="applicationRequirementsTitle">Emerging Application Requirements</h3>
             <div class="hairline-3col">
-              <div><h4 data-i18n="requirementWorkflowTitle">From bounded tasks to integrated workflows</h4><p data-i18n="requirementWorkflowBody">Reorganize movement and manipulation around an overarching work objective as objects, appliances, orders, and workspaces change—such as end-to-end laundry management or multi-stage warehouse fulfillment.</p></div>
-              <div><h4 data-i18n="requirementContactTitle">From localized manipulation to context-dependent interaction</h4><p data-i18n="requirementContactBody">Adapt stance, body posture, and tool contact continuously to people, equipment geometry, and extended work surfaces—from bedside assistance and rack maintenance to wall and ceiling finishing.</p></div>
-              <div><h4 data-i18n="requirementOperationTitle">From task completion to sustained operation</h4><p data-i18n="requirementOperationBody">Evaluate work throughput, operational continuity, safety boundaries, recovery from interruptions, and the frequency of human handoffs across ongoing workflows.</p></div>
+              <div class="h-col"><h4 data-i18n="requirementWorkflowTitle">From bounded tasks to integrated workflows</h4><p data-i18n="requirementWorkflowBody">Reorganize movement and manipulation around an overarching work objective as objects, appliances, orders, and workspaces change—such as end-to-end laundry management or multi-stage warehouse fulfillment.</p></div>
+              <div class="h-col"><h4 data-i18n="requirementContactTitle">From localized manipulation to context-dependent interaction</h4><p data-i18n="requirementContactBody">Adapt stance, body posture, and tool contact continuously to people, equipment geometry, and extended work surfaces—from bedside assistance and rack maintenance to wall and ceiling finishing.</p></div>
+              <div class="h-col"><h4 data-i18n="requirementOperationTitle">From task completion to sustained operation</h4><p data-i18n="requirementOperationBody">Evaluate work throughput, operational continuity, safety boundaries, recovery from interruptions, and the frequency of human handoffs across ongoing workflows.</p></div>
             </div>
           </div>
         </section>
@@ -694,8 +830,10 @@
             <span data-i18n="datasetsTitle">Appendix A · Supplementary Dataset Catalog</span>
             <span id="datasetCount" class="dataset-count"></span>
           </h2>
-          <div id="datasetGroups" class="dataset-groups"></div>
-          <p class="table-note dataset-note" data-i18n-html="datasetsNote">Select a source to view its records and open a dataset name for the citation. Counts cover the versions reported by the authors and may include stationary segments. ✓ available · ✗ absent · ? unverified · — unspecified or unverified · † sum of distinct parts · ≈ approximate.</p>
+          <div class="stage-wide table-stage">
+            <div id="datasetGroups" class="dataset-groups"></div>
+            <p class="table-note dataset-note" data-i18n-html="datasetsNote">Select a source to view its records and open a dataset name for the citation. Counts cover the versions reported by the authors and may include stationary segments. ✓ available · ✗ absent · ? unverified · — unspecified or unverified · † sum of distinct parts · ≈ approximate.</p>
+          </div>
         </section>
 
         <section class="article-section" id="applications">
@@ -704,25 +842,27 @@
             <span id="applicationCount" class="dataset-count" aria-live="polite"></span>
           </h2>
           <p class="prose" id="applicationsCaption"><strong data-i18n="tableB1">Table B.1</strong> <span data-i18n="applicationsCaption">Representative mobile manipulation demonstrations across application domains.</span></p>
-          <div class="application-filters">
-            <div class="pill-selector left" id="indSectorPills"></div>
-            <div class="pill-selector left" id="indEvidencePills"></div>
+          <div class="stage-wide table-stage">
+            <div class="application-filters">
+              <div class="pill-selector left" id="indSectorPills"></div>
+              <div class="pill-selector left" id="indEvidencePills"></div>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="applicationsCaption">
+              <table class="clean-table" aria-labelledby="applicationsCaption" aria-describedby="industryEvidenceNote">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="thDomain">Application</th>
+                    <th scope="col" data-i18n="thSystem">Robot / System</th>
+                    <th scope="col" data-i18n="thEmb">Embodiment</th>
+                    <th scope="col" data-i18n="thDemoTask">Demonstrated Task</th>
+                    <th scope="col" data-i18n="thReadiness">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="industryTbody"></tbody>
+              </table>
+            </div>
+            <p class="table-note" id="industryEvidenceNote" data-i18n="industryEvidenceNote">A demo takes place in a controlled setting, a field trial tests the system on site, and deployment denotes routine operational use. Reported status describes operating setting rather than autonomy level or coordination skill.</p>
           </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="applicationsCaption">
-            <table class="clean-table" aria-labelledby="applicationsCaption" aria-describedby="industryEvidenceNote">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="thDomain">Application</th>
-                  <th scope="col" data-i18n="thSystem">Robot / System</th>
-                  <th scope="col" data-i18n="thEmb">Embodiment</th>
-                  <th scope="col" data-i18n="thDemoTask">Demonstrated Task</th>
-                  <th scope="col" data-i18n="thReadiness">Status</th>
-                </tr>
-              </thead>
-              <tbody id="industryTbody"></tbody>
-            </table>
-          </div>
-          <p class="table-note" id="industryEvidenceNote" data-i18n="industryEvidenceNote">A demo takes place in a controlled setting, a field trial tests the system on site, and deployment denotes routine operational use. Reported status describes operating setting rather than autonomy level or coordination skill.</p>
         </section>
 
       </main>
@@ -731,13 +871,36 @@
 
   <!-- ===================== MINIMAL FOOTER ===================== -->
   <footer class="site-footer">
-    <div class="wrap footer-row">
+    <div class="footer-row">
       <span data-i18n="footerTitle">Mobile Manipulation: A Survey from a Coordination Perspective</span>
       <span data-i18n="footerNote">Synced from Overleaf LaTeX &amp; BibTeX source</span>
     </div>
   </footer>
 
-  <button type="button" class="back-top" id="btnBackTop" data-i18n="backTop">↑ Top</button>
+  <!-- ===================== MOBILE BOTTOM CHAPTER PILL & SHEET (<1200px) ===================== -->
+  <div class="mobile-toc-bar" id="mobileTocBar">
+    <button type="button" class="mobile-toc-trigger" id="btnMobileToc" aria-expanded="false" aria-controls="mobileTocSheet">
+      <span class="mobile-toc-progress" id="mobileTocProgress" aria-hidden="true"></span>
+      <span class="mobile-toc-current" id="mobileTocCurrent" data-i18n="btnAbstract">Abstract</span>
+      <span class="mobile-toc-meta">
+        <span class="mobile-toc-pct" id="mobileTocPct">0%</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <div class="mobile-toc-backdrop" id="mobileTocBackdrop" hidden>
+    <div class="mobile-toc-sheet" id="mobileTocSheet" role="dialog" aria-modal="true" aria-labelledby="mobileTocHeading">
+      <div class="mobile-toc-head">
+        <span id="mobileTocHeading" class="mobile-toc-heading" data-i18n="tocAria">Table of contents</span>
+        <div class="mobile-toc-head-actions">
+          <button type="button" class="quiet-btn" id="btnMobileBackTop" data-i18n="backToTop">Back to top</button>
+          <button type="button" class="modal-x" style="position:static;" id="btnCloseMobileToc" aria-label="Close">×</button>
+        </div>
+      </div>
+      <ul class="mobile-toc-list" id="mobileTocList"></ul>
+    </div>
+  </div>
 
   <!-- ===================== PAPER DETAIL MODAL ===================== -->
   <div class="modal-backdrop" id="paperModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -747,11 +910,11 @@
       <h3 id="modalTitle" style="font-size:21px;font-weight:600;line-height:1.35;color:var(--ink);margin:0 0 6px;"></h3>
       <p id="modalAuthors" style="font-size:13.5px;color:var(--muted);margin:0 0 18px;"></p>
 
-      <div id="modalTakeawayBox" style="background:var(--wash);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:14px;line-height:1.68;"></div>
+      <div id="modalTakeawayBox" style="background:var(--stage);border-radius:8px;padding:14px 16px;margin-bottom:16px;font-size:14.5px;line-height:1.68;"></div>
       <div id="modalMetaGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;font-size:13px;color:var(--ink-body);"></div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-family:var(--mono);font-size:11.5px;color:var(--faint);" data-i18n="bibHeading">BIBTEX</span>
+        <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);" data-i18n="bibHeading">BibTeX</span>
         <button type="button" class="quiet-btn" id="btnModalCopyBib" data-i18n="copyBib">Copy BibTeX</button>
       </div>
       <pre class="cite-pre" id="modalBibtex" style="font-size:12px;padding:14px;white-space:pre-wrap;word-break:break-word;max-height:190px;overflow-y:auto;"></pre>
@@ -806,6 +969,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261219-12"></script>
+  <script src="app.js?v=20261220-m4"></script>
+  <script type="module" src="assets/js/hero/scene.js?v=20261220-m4"></script>
 </body>
 </html>

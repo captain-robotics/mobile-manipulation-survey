@@ -1,10 +1,10 @@
 // Interactive Fig. 8 — End-to-end data processing and curation pipeline
-// Pure ES module, zero dependencies. Spotlight stepper over data-processing.webp (3601x4079).
+// Pure ES module, zero dependencies. Opens un-dimmed on All stages (no autoplay);
+// single left rail (All + ← / → .ifig-btn + clickable stages 1-7) over data-processing.webp (3601x4079).
 
 const IMG_W = 3601;
 const IMG_H = 4079;
 
-// Exact stage bounding boxes measured from ProjectPage-site/mobile-manipulation-survey/assets/figs/data-processing.webp
 const HEADER_BOX = { x: 134, y: 26, w: 3412, h: 170 };
 
 const STAGES = [
@@ -87,39 +87,32 @@ const STAGES = [
   },
 ];
 
-// Left dashed bypass path in data-processing.webp: semantic-only human videos bypass Stages 2–5
 const BYPASS_PATH = 'M 140 286 L 68 286 L 68 2796 L 136 2796';
 
 const STRINGS = {
   en: {
     ariaRoot: 'Interactive seven-stage data processing and curation pipeline for heterogeneous mobile manipulation datasets.',
-    railTitle: 'Pipeline stages',
     all: 'All',
     allTitle: 'Full pipeline (Stages 1–7)',
     allScope: 'Robot & Human data',
-    allDetail: 'Select any numbered stage—or scrub through 1–7—to spotlight each operation on the pipeline.',
-    play: 'Autoplay',
-    pause: 'Pause',
+    allDetail: 'Select any numbered stage—or step through 1–7—to spotlight each operation on the pipeline.',
     prev: 'Previous stage',
     next: 'Next stage',
-    bypassLabel: 'Semantic-only human videos: Stage 1 → 6',
-    bypassTitle: 'Bypass path · Stages 2–5 skipped',
-    bypassDetail: 'Semantic-only human videos pass Stage 1 screening and route directly along the left dashed bypass to Stage 6 (Hierarchical & Multi-Track Annotation), then to Visual / Semantic Supervision.',
+    bypassLabel: 'Semantic-only videos: 1 → 6',
+    bypassTitle: 'Semantic-only bypass · Stages 2–5 skipped',
+    bypassDetail: 'Semantic-only human videos pass Stage 1 screening and route along the left dashed bypass straight to Stage 6 (Hierarchical & Multi-Track Annotation).',
   },
   zh: {
     ariaRoot: '异构移动操作数据集的七阶段端到端处理与治理管线交互图。',
-    railTitle: '处理管线阶段',
     all: '全景',
     allTitle: '完整处理管线（阶段 1–7）',
     allScope: '机器人与人类数据',
-    allDetail: '点选任意编号阶段或拖动进度条，在管线图中聚焦查看对应处理操作。',
-    play: '自动播放',
-    pause: '暂停',
+    allDetail: '点选任意编号阶段或使用步进按钮，在管线图中聚焦查看对应处理操作。',
     prev: '上一阶段',
     next: '下一阶段',
-    bypassLabel: '纯语义人类视频直通路径：阶段 1 → 6',
+    bypassLabel: '纯语义视频直通：1 → 6',
     bypassTitle: '直通路径 · 跳过阶段 2–5',
-    bypassDetail: '仅用于语义理解的人类视频在通过阶段 1 筛选后，沿左侧橙色虚线直接进入阶段 6（分层多轨标注），最终归入视觉/语义监督。',
+    bypassDetail: '仅用于语义理解的人类视频通过阶段 1 筛选后，沿左侧橙色虚线直达阶段 6（分层多轨标注）。',
   },
 };
 
@@ -137,19 +130,11 @@ export function mount(container, options = {}) {
   const {
     lang: initLang = 'en',
     imageSrc = new URL('../../../../ProjectPage-site/mobile-manipulation-survey/assets/figs/data-processing.webp', import.meta.url).href,
-    autoplay = true,
   } = options;
 
   let currentLang = initLang === 'zh' ? 'zh' : 'en';
-  // mode: 0 = full overview, 1..7 = stage 1..7, 'bypass' = semantic-only bypass (1 -> 6)
-  let activeStep = 1;
-  let playing = false;
-  let playTimer = null;
-  let isVisible = false;
-  let userInteracted = false;
-
-  const prefersReduced = () =>
-    Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Opens un-dimmed on All stages (0 = All, 1..7 = stage, 'bypass' = Stage 1 -> 6)
+  let activeStep = 0;
 
   const uid = `f8-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -160,66 +145,44 @@ export function mount(container, options = {}) {
   container.innerHTML = '';
   container.appendChild(root);
 
-  // --- Mobile bar ---
+  // --- Mobile shared toolbar (.ifig-bar) ---
   const mobileBar = document.createElement('div');
-  mobileBar.className = 'f8-mobile-bar';
-  const mobileTop = document.createElement('div');
-  mobileTop.className = 'f8-mobile-top';
-  const mobileCounter = document.createElement('span');
-  mobileCounter.className = 'f8-step-counter';
-  const mobilePlayBtn = document.createElement('button');
-  mobilePlayBtn.type = 'button';
-  mobilePlayBtn.className = 'f8-btn';
-  mobileTop.append(mobileCounter, mobilePlayBtn);
-
+  mobileBar.className = 'ifig-bar f8-mobile-bar';
   const mobileChips = document.createElement('div');
   mobileChips.className = 'f8-mobile-chips';
-  mobileBar.append(mobileTop, mobileChips);
+  mobileBar.appendChild(mobileChips);
 
-  // --- Desktop layout ---
+  // --- Desktop 2-column layout ---
   const layout = document.createElement('div');
   layout.className = 'f8-layout';
 
-  // Left sticky rail
+  // Left sticky rail: All (.ifig-chip) + ← / → (.ifig-btn) + stages 1–7 + bypass
   const rail = document.createElement('div');
   rail.className = 'f8-rail';
 
-  const railHead = document.createElement('div');
-  railHead.className = 'f8-rail-head';
-  const railTitle = document.createElement('span');
-  railTitle.className = 'f8-rail-title';
-  const railCounter = document.createElement('span');
-  railCounter.className = 'f8-step-counter';
-  railHead.append(railTitle, railCounter);
+  const railBar = document.createElement('div');
+  railBar.className = 'ifig-bar f8-rail-bar';
 
-  const transport = document.createElement('div');
-  transport.className = 'f8-transport';
-  const prevBtn = document.createElement('button');
-  prevBtn.type = 'button';
-  prevBtn.className = 'f8-btn f8-btn--icon';
-  prevBtn.textContent = '‹';
-  const playBtn = document.createElement('button');
-  playBtn.type = 'button';
-  playBtn.className = 'f8-btn';
-  const nextBtn = document.createElement('button');
-  nextBtn.type = 'button';
-  nextBtn.className = 'f8-btn f8-btn--icon';
-  nextBtn.textContent = '›';
   const allBtn = document.createElement('button');
   allBtn.type = 'button';
-  allBtn.className = 'f8-btn';
-  allBtn.style.marginLeft = 'auto';
-  transport.append(prevBtn, playBtn, nextBtn, allBtn);
+  allBtn.className = 'ifig-chip';
 
-  const scrubWrap = document.createElement('div');
-  scrubWrap.className = 'f8-scrubber-wrap';
-  const scrubber = document.createElement('input');
-  scrubber.type = 'range';
-  scrubber.min = '0';
-  scrubber.max = '7';
-  scrubber.step = '1';
-  scrubber.className = 'f8-scrubber';
-  scrubWrap.appendChild(scrubber);
+  const stepBtns = document.createElement('div');
+  stepBtns.className = 'ifig-group';
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'ifig-btn icon-only';
+  prevBtn.textContent = '←';
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'ifig-btn icon-only';
+  nextBtn.textContent = '→';
+  stepBtns.append(prevBtn, nextBtn);
+
+  const railCounter = document.createElement('span');
+  railCounter.className = 'f8-step-counter';
+
+  railBar.append(allBtn, stepBtns, railCounter);
 
   const stepList = document.createElement('ol');
   stepList.className = 'f8-steps';
@@ -228,19 +191,11 @@ export function mount(container, options = {}) {
   bypassBtn.type = 'button';
   bypassBtn.className = 'f8-bypass-btn';
 
-  rail.append(railHead, transport, scrubWrap, stepList, bypassBtn);
+  rail.append(railBar, stepList, bypassBtn);
 
-  // Right stage column
+  // Right stage column (no duplicate title banner!)
   const stageCol = document.createElement('div');
   stageCol.className = 'f8-stage-col';
-
-  const banner = document.createElement('div');
-  banner.className = 'f8-stage-banner';
-  const bannerStage = document.createElement('span');
-  bannerStage.className = 'f8-banner-stage';
-  const bannerScope = document.createElement('span');
-  bannerScope.className = 'f8-banner-scope';
-  banner.append(bannerStage, bannerScope);
 
   const canvas = document.createElement('div');
   canvas.className = 'f8-canvas';
@@ -259,21 +214,25 @@ export function mount(container, options = {}) {
   });
 
   canvas.append(img, overlay);
-  stageCol.append(banner, canvas);
+  stageCol.appendChild(canvas);
 
-  // Mobile detail card
-  const mobileDetail = document.createElement('div');
-  mobileDetail.className = 'f8-mobile-detail';
-  const mobileDetailHead = document.createElement('div');
-  mobileDetailHead.className = 'f8-mobile-detail-head';
-  const mobileDetailBody = document.createElement('p');
-  mobileDetailBody.className = 'f8-mobile-detail-body';
-  mobileDetail.append(mobileDetailHead, mobileDetailBody);
+  // Mobile single-strip readout (.ifig-readout)
+  const mobileReadout = document.createElement('div');
+  mobileReadout.className = 'ifig-readout f8-mobile-readout';
+  mobileReadout.setAttribute('aria-live', 'polite');
+  const mobileHead = document.createElement('div');
+  mobileHead.className = 'f8-mobile-readout-head';
+  const mobileTitle = document.createElement('strong');
+  const mobileScope = document.createElement('span');
+  mobileScope.className = 'f8-mobile-readout-scope';
+  mobileHead.append(mobileTitle, mobileScope);
+  const mobileBody = document.createElement('p');
+  mobileBody.className = 'f8-mobile-readout-body';
+  mobileReadout.append(mobileHead, mobileBody);
 
   layout.append(rail, stageCol);
-  root.append(mobileBar, layout, mobileDetail);
+  root.append(mobileBar, layout, mobileReadout);
 
-  // Dynamic maps
   const stepBtnMap = new Map();
   const chipBtnMap = new Map();
   let maskMainRect = null;
@@ -290,12 +249,11 @@ export function mount(container, options = {}) {
     chipBtnMap.clear();
     const s = STRINGS[currentLang];
 
-    // Mobile "All" chip
     const allChip = document.createElement('button');
     allChip.type = 'button';
-    allChip.className = 'f8-chip-btn';
+    allChip.className = 'ifig-chip';
     allChip.textContent = s.all;
-    allChip.addEventListener('click', () => selectStep(0, true));
+    allChip.addEventListener('click', () => selectStep(0));
     mobileChips.appendChild(allChip);
     chipBtnMap.set(0, allChip);
 
@@ -304,7 +262,6 @@ export function mount(container, options = {}) {
       const scope = currentLang === 'zh' ? st.scopeZh : st.scopeEn;
       const detail = currentLang === 'zh' ? st.detailZh : st.detailEn;
 
-      // Desktop rail item
       const li = document.createElement('li');
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -330,18 +287,17 @@ export function mount(container, options = {}) {
       det.textContent = detail;
 
       btn.append(top, sc, det);
-      btn.addEventListener('click', () => selectStep(st.num, true));
+      btn.addEventListener('click', () => selectStep(activeStep === st.num ? 0 : st.num));
       li.appendChild(btn);
       stepList.appendChild(li);
       stepBtnMap.set(st.num, btn);
 
-      // Mobile chip
       const chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'f8-chip-btn';
+      chip.className = 'ifig-chip';
       chip.textContent = String(st.num);
       chip.setAttribute('aria-label', `${st.num}. ${title}`);
-      chip.addEventListener('click', () => selectStep(st.num, true));
+      chip.addEventListener('click', () => selectStep(activeStep === st.num ? 0 : st.num));
       mobileChips.appendChild(chip);
       chipBtnMap.set(st.num, chip);
     });
@@ -352,7 +308,6 @@ export function mount(container, options = {}) {
 
     const defs = svgEl('defs');
     const mask = svgEl('mask', { id: `${uid}-spot-mask` });
-    // White = dimmed veil, Black = clear spotlight
     mask.appendChild(svgEl('rect', { x: 0, y: 0, width: IMG_W, height: IMG_H, fill: '#ffffff' }));
     maskHeaderRect = svgEl('rect', {
       x: HEADER_BOX.x,
@@ -370,15 +325,16 @@ export function mount(container, options = {}) {
     defs.appendChild(mask);
     overlay.appendChild(defs);
 
-    const veil = svgEl('rect', {
-      class: 'f8-veil',
-      x: 0,
-      y: 0,
-      width: IMG_W,
-      height: IMG_H,
-      mask: `url(#${uid}-spot-mask)`,
-    });
-    overlay.appendChild(veil);
+    overlay.appendChild(
+      svgEl('rect', {
+        class: 'f8-veil',
+        x: 0,
+        y: 0,
+        width: IMG_W,
+        height: IMG_H,
+        mask: `url(#${uid}-spot-mask)`,
+      }),
+    );
 
     spotFrame = svgEl('rect', {
       class: 'f8-spot-frame',
@@ -396,7 +352,6 @@ export function mount(container, options = {}) {
     });
     overlay.appendChild(bypassPathEl);
 
-    // Clickable stage hit boxes on the image itself
     const hitLayer = svgEl('g');
     STAGES.forEach((st) => {
       const title = currentLang === 'zh' ? st.titleZh : st.titleEn;
@@ -412,11 +367,11 @@ export function mount(container, options = {}) {
         role: 'button',
         'aria-label': `${st.num}. ${title}`,
       });
-      r.addEventListener('click', () => selectStep(activeStep === st.num ? 0 : st.num, true));
+      r.addEventListener('click', () => selectStep(activeStep === st.num ? 0 : st.num));
       r.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          selectStep(activeStep === st.num ? 0 : st.num, true);
+          selectStep(activeStep === st.num ? 0 : st.num);
         }
       });
       hitLayer.appendChild(r);
@@ -424,13 +379,21 @@ export function mount(container, options = {}) {
     overlay.appendChild(hitLayer);
   }
 
-  function selectStep(step, fromUser = false) {
-    if (fromUser) {
-      userInteracted = true;
-      stopPlay();
-    }
+  function selectStep(step) {
     activeStep = step;
     syncState();
+  }
+
+  function stepDelta(delta) {
+    if (activeStep === 0) {
+      selectStep(delta > 0 ? 1 : 7);
+      return;
+    }
+    const cur = typeof activeStep === 'number' ? activeStep : 6;
+    let next = cur + delta;
+    if (next < 1) next = 7;
+    if (next > 7) next = 1;
+    selectStep(next);
   }
 
   function syncState() {
@@ -441,52 +404,36 @@ export function mount(container, options = {}) {
 
     root.classList.toggle('has-focus', !isOverview);
 
-    // Counters & banner
-    const countText = isOverview ? s.all : isBypass ? '1 → 6' : `${activeStep} / 7`;
-    railCounter.textContent = countText;
-    mobileCounter.textContent = countText;
-    scrubber.value = String(stage ? stage.num : isBypass ? 6 : 0);
+    railCounter.textContent = isOverview ? '1–7' : isBypass ? '1 → 6' : `${activeStep} / 7`;
+    allBtn.setAttribute('aria-pressed', String(isOverview));
+    bypassBtn.classList.toggle('is-active', isBypass);
+    bypassBtn.setAttribute('aria-pressed', String(isBypass));
 
     if (stage) {
-      const title = currentLang === 'zh' ? stage.titleZh : stage.titleEn;
-      const scope = currentLang === 'zh' ? stage.scopeZh : stage.scopeEn;
-      const detail = currentLang === 'zh' ? stage.detailZh : stage.detailEn;
-      bannerStage.textContent = `${stage.num}. ${title}`;
-      bannerScope.textContent = scope;
-      mobileDetailHead.innerHTML = `<span>${stage.num}. ${title}</span><span class="f8-banner-scope">${scope}</span>`;
-      mobileDetailBody.textContent = detail;
+      mobileTitle.textContent = `${stage.num}. ${currentLang === 'zh' ? stage.titleZh : stage.titleEn}`;
+      mobileScope.textContent = currentLang === 'zh' ? stage.scopeZh : stage.scopeEn;
+      mobileBody.textContent = currentLang === 'zh' ? stage.detailZh : stage.detailEn;
     } else if (isBypass) {
-      bannerStage.textContent = s.bypassTitle;
-      bannerScope.textContent = currentLang === 'zh' ? '人类视频' : 'Human videos';
-      mobileDetailHead.textContent = s.bypassTitle;
-      mobileDetailBody.textContent = s.bypassDetail;
+      mobileTitle.textContent = s.bypassTitle;
+      mobileScope.textContent = currentLang === 'zh' ? '人类视频' : 'Human videos';
+      mobileBody.textContent = s.bypassDetail;
     } else {
-      bannerStage.textContent = s.allTitle;
-      bannerScope.textContent = s.allScope;
-      mobileDetailHead.textContent = s.allTitle;
-      mobileDetailBody.textContent = s.allDetail;
+      mobileTitle.textContent = s.allTitle;
+      mobileScope.textContent = s.allScope;
+      mobileBody.textContent = s.allDetail;
     }
 
-    // Buttons & active classes
-    allBtn.classList.toggle('is-active', isOverview);
-    bypassBtn.classList.toggle('is-active', isBypass);
-    playBtn.setAttribute('aria-pressed', String(playing));
-    playBtn.textContent = playing ? s.pause : s.play;
-    mobilePlayBtn.setAttribute('aria-pressed', String(playing));
-    mobilePlayBtn.textContent = playing ? s.pause : s.play;
-
     stepBtnMap.forEach((btn, num) => {
-      const act = stage && stage.num === num;
-      btn.classList.toggle('is-active', Boolean(act));
+      const act = Boolean(stage && stage.num === num);
+      btn.classList.toggle('is-active', act);
       btn.setAttribute('aria-current', act ? 'step' : 'false');
     });
 
     chipBtnMap.forEach((chip, num) => {
-      const act = (isOverview && num === 0) || (stage && stage.num === num);
-      chip.classList.toggle('is-active', Boolean(act));
+      const act = Boolean((isOverview && num === 0) || (stage && stage.num === num));
+      chip.setAttribute('aria-pressed', String(act));
     });
 
-    // Spotlight mask & frame
     if (stage && maskMainRect && spotFrame) {
       const b = stage.box;
       maskMainRect.setAttribute('x', String(b.x));
@@ -526,98 +473,21 @@ export function mount(container, options = {}) {
     }
   }
 
-  // --- Transport & Autoplay ---
-  function stepDelta(delta) {
-    const cur = typeof activeStep === 'number' ? activeStep : 6;
-    let next = cur + delta;
-    if (next < 1) next = 7;
-    if (next > 7) next = 1;
-    selectStep(next, true);
-  }
-
-  function startPlay() {
-    if (prefersReduced()) return;
-    stopPlay();
-    playing = true;
-    if (typeof activeStep !== 'number' || activeStep < 1) activeStep = 1;
-    syncState();
-    playTimer = window.setInterval(() => {
-      if (!isVisible) return;
-      activeStep = typeof activeStep === 'number' && activeStep >= 1 ? (activeStep % 7) + 1 : 1;
-      syncState();
-    }, 3200);
-  }
-
-  function stopPlay() {
-    playing = false;
-    if (playTimer !== null) {
-      window.clearInterval(playTimer);
-      playTimer = null;
-    }
-    syncState();
-  }
-
   prevBtn.addEventListener('click', () => stepDelta(-1));
   nextBtn.addEventListener('click', () => stepDelta(1));
-  allBtn.addEventListener('click', () => selectStep(0, true));
-  bypassBtn.addEventListener('click', () => selectStep(activeStep === 'bypass' ? 0 : 'bypass', true));
-
-  const togglePlay = () => {
-    userInteracted = true;
-    if (playing) stopPlay();
-    else startPlay();
-  };
-  playBtn.addEventListener('click', togglePlay);
-  mobilePlayBtn.addEventListener('click', togglePlay);
-
-  scrubber.addEventListener('input', () => {
-    selectStep(Number(scrubber.value), true);
-  });
-
-  // Visibility-aware autoplay
-  let io = null;
-  if ('IntersectionObserver' in window) {
-    io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          isVisible = entry.isIntersecting;
-          if (isVisible && autoplay && !userInteracted && !prefersReduced() && !playing) {
-            startPlay();
-          } else if (!isVisible && playing && playTimer !== null) {
-            window.clearInterval(playTimer);
-            playTimer = null;
-          } else if (isVisible && playing && playTimer === null && !prefersReduced()) {
-            playTimer = window.setInterval(() => {
-              if (!isVisible) return;
-              activeStep = typeof activeStep === 'number' && activeStep >= 1 ? (activeStep % 7) + 1 : 1;
-              syncState();
-            }, 3200);
-          }
-        }
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(root);
-  } else {
-    isVisible = true;
-  }
+  allBtn.addEventListener('click', () => selectStep(0));
+  bypassBtn.addEventListener('click', () => selectStep(activeStep === 'bypass' ? 0 : 'bypass'));
 
   function applyLang() {
     const s = STRINGS[currentLang];
     root.setAttribute('aria-label', s.ariaRoot);
-    railTitle.textContent = s.railTitle;
     allBtn.textContent = s.all;
     prevBtn.setAttribute('aria-label', s.prev);
     nextBtn.setAttribute('aria-label', s.next);
     bypassBtn.textContent = s.bypassLabel;
-    scrubber.setAttribute('aria-label', s.railTitle);
     buildStepControls();
     buildOverlay();
     syncState();
-  }
-
-  if (prefersReduced()) {
-    activeStep = 0; // clean full static overview under reduced motion
   }
 
   applyLang();
@@ -628,11 +498,9 @@ export function mount(container, options = {}) {
       applyLang();
     },
     setStage(step) {
-      selectStep(step, true);
+      selectStep(step);
     },
     destroy() {
-      stopPlay();
-      if (io) io.disconnect();
       container.innerHTML = '';
     },
   };

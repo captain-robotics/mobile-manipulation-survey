@@ -236,16 +236,16 @@ export function mount(container, options = {}) {
 
   let tokens = readTokens();
 
-  // --- Build DOM structure ---
+  // --- Shared toolbar (.ifig-bar) ---
   const bar = document.createElement('div');
-  bar.className = 'f6-bar';
+  bar.className = 'ifig-bar';
   const hintEl = document.createElement('p');
   hintEl.className = 'f6-bar-hint';
   const barActions = document.createElement('div');
-  barActions.className = 'f6-bar-actions';
+  barActions.className = 'ifig-group';
   const resetBtn = document.createElement('button');
   resetBtn.type = 'button';
-  resetBtn.className = 'f6-reset-btn';
+  resetBtn.className = 'ifig-btn';
   resetBtn.hidden = true;
   barActions.appendChild(resetBtn);
   bar.append(hintEl, barActions);
@@ -267,11 +267,6 @@ export function mount(container, options = {}) {
   headSurvey.className = 'f6-col-head f6-col-head--right';
   colHeads.append(headSources, headExamples, headSurvey);
 
-  // Mobile tier pills (visible <= 640px)
-  const mobileTiers = document.createElement('div');
-  mobileTiers.className = 'f6-mobile-tiers';
-  const mobilePillMap = new Map();
-
   const matrix = document.createElement('div');
   matrix.className = 'f6-matrix';
 
@@ -288,7 +283,7 @@ export function mount(container, options = {}) {
   rowsWrap.className = 'f6-rows';
 
   matrix.append(pyrWrap, rowsWrap);
-  left.append(colHeads, mobileTiers, matrix);
+  left.append(colHeads, matrix);
 
   // Right column (Radar)
   const right = document.createElement('div');
@@ -425,13 +420,11 @@ export function mount(container, options = {}) {
     });
   }
 
-  // --- Build Acquisition Rows + Mobile Pills + Legend ---
+  // --- Build Acquisition Rows + Shared Legend Chips ---
   function buildRowsAndControls() {
     rowsWrap.innerHTML = '';
-    mobileTiers.innerHTML = '';
     legendEl.innerHTML = '';
     rowMap.clear();
-    mobilePillMap.clear();
     legendBtnMap.clear();
 
     TIERS.forEach((tier) => {
@@ -439,30 +432,10 @@ export function mount(container, options = {}) {
       const tierLabel = currentLang === 'zh' ? tier.labelZh : tier.labelEn;
       const tblLabel = currentLang === 'zh' ? tier.tableZh : tier.tableEn;
 
-      // Mobile tier switcher pill
-      const mPill = document.createElement('button');
-      mPill.type = 'button';
-      mPill.className = 'f6-mobile-pill';
-      mPill.dataset.tier = tier.id;
-      const mHead = document.createElement('span');
-      mHead.style.display = 'inline-flex';
-      mHead.style.alignItems = 'center';
-      mHead.style.gap = '6px';
-      mHead.append(legendGlyphSvg(tier.marker, tc), document.createTextNode(tierLabel));
-      const mScale = document.createElement('span');
-      mScale.className = 'f6-mobile-scale';
-      const mFill = document.createElement('span');
-      mFill.style.width = `${tier.scalePct}%`;
-      mScale.appendChild(mFill);
-      mPill.append(mHead, mScale);
-      bindTierEvents(mPill, tier.id);
-      mobileTiers.appendChild(mPill);
-      mobilePillMap.set(tier.id, mPill);
-
-      // Legend button
+      // Legend chip using shared .ifig-chip
       const lBtn = document.createElement('button');
       lBtn.type = 'button';
-      lBtn.className = 'f6-legend-btn';
+      lBtn.className = 'ifig-chip';
       lBtn.dataset.tier = tier.id;
       const lSpan = document.createElement('span');
       lSpan.className = 'f6-legend-label';
@@ -846,7 +819,7 @@ export function mount(container, options = {}) {
       grid.className = 'f6-readout-grid';
       TIERS.forEach((tier) => {
         const chip = document.createElement('span');
-        chip.className = 'f6-chip';
+        chip.className = 'f6-stat';
         const dot = legendGlyphSvg(tier.marker, tokens.tiers[tier.id].color);
         dot.style.width = '11px';
         dot.style.height = '11px';
@@ -854,7 +827,7 @@ export function mount(container, options = {}) {
         name.textContent = currentLang === 'zh' ? tier.labelZh : tier.labelEn;
         const val = document.createElement('span');
         const lvl = tier.ratings[activeAxisId];
-        val.className = 'f6-chip-val';
+        val.className = 'f6-stat-val';
         val.dataset.level = lvl;
         val.textContent = lvl;
         chip.append(dot, name, val);
@@ -884,12 +857,12 @@ export function mount(container, options = {}) {
       grid.className = 'f6-readout-grid';
       AXES.forEach((ax) => {
         const chip = document.createElement('span');
-        chip.className = 'f6-chip';
+        chip.className = 'f6-stat';
         const name = document.createElement('span');
         name.textContent = (currentLang === 'zh' ? ax.zh : ax.en).join(currentLang === 'zh' ? '' : ' ');
         const val = document.createElement('span');
         const lvl = tier.ratings[ax.id];
-        val.className = 'f6-chip-val';
+        val.className = 'f6-stat-val';
         val.dataset.level = lvl;
         val.textContent = lvl;
         chip.append(name, val);
@@ -899,12 +872,14 @@ export function mount(container, options = {}) {
       return;
     }
 
-    // Default overview: L / M / H legend
+    // Default overview: non-interactive shared .ifig-legend
     const leg = document.createElement('div');
-    leg.className = 'f6-levels-legend';
+    leg.className = 'ifig-legend';
+    leg.style.justifyContent = 'space-between';
+    leg.style.width = '100%';
     s.levels.forEach(([code, desc]) => {
       const item = document.createElement('span');
-      item.className = 'f6-level-item';
+      item.className = 'ifig-legend-item';
       const b = document.createElement('span');
       b.className = 'f6-level-badge';
       b.textContent = code;
@@ -943,15 +918,8 @@ export function mount(container, options = {}) {
 
       const lBtn = legendBtnMap.get(tier.id);
       if (lBtn) {
-        lBtn.classList.toggle('is-active', isAct);
         lBtn.classList.toggle('is-dim', isDim);
-        lBtn.setAttribute('aria-pressed', String(selectedTier === tier.id));
-      }
-
-      const mPill = mobilePillMap.get(tier.id);
-      if (mPill) {
-        mPill.classList.toggle('is-active', isAct);
-        mPill.setAttribute('aria-pressed', String(selectedTier === tier.id));
+        lBtn.setAttribute('aria-pressed', String(isAct));
       }
 
       // Radar polygon & markers

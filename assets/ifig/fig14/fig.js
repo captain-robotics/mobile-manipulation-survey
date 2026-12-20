@@ -11,7 +11,7 @@ const SECTORS = [
     labelEn: 'Everyday Services',
     labelZh: '日常服务',
     cssVar: '--f14-everyday',
-    // Degrees clockwise from 3 o'clock (0 deg = right, 90 = bottom, 180 = left, 270 = top)
+    dotClass: 'f14-dot-everyday',
     startDeg: 183,
     endDeg: 282,
     reverseText: false,
@@ -21,6 +21,7 @@ const SECTORS = [
     labelEn: 'Dynamic Interaction',
     labelZh: '动态交互',
     cssVar: '--f14-dynamic',
+    dotClass: 'f14-dot-dynamic',
     startDeg: 288,
     endDeg: 357,
     reverseText: false,
@@ -30,6 +31,7 @@ const SECTORS = [
     labelEn: 'Professional Operations',
     labelZh: '专业作业',
     cssVar: '--f14-prof',
+    dotClass: 'f14-dot-prof',
     startDeg: 4,
     endDeg: 176,
     reverseText: true,
@@ -189,8 +191,8 @@ const STRINGS = {
     wheelLine2: 'Manipulation',
     deployLegend: 'Deployment status',
     inspDefaultTitle: 'Appendix Table B.1 · 40 cataloged systems',
-    inspDefaultHint: 'Hover or tap any application tile to inspect its matching Table B.1 systems, or filter by sector and deployment status.',
-    inspLink: 'Open Appendix B (#applications) →',
+    inspDefaultHint: 'Hover or tap any application tile to inspect its matching Table B.1 systems.',
+    inspLink: 'Open Appendix B →',
     featuredTag: 'In figure',
     inB1: (n) => `${n} in B.1`,
     matchedB1: (m, total) => `${m}/${total} in B.1`,
@@ -205,8 +207,8 @@ const STRINGS = {
     wheelLine2: '代表性应用',
     deployLegend: '部署状态',
     inspDefaultTitle: '附录表 B.1 · 共收录 40 项系统',
-    inspDefaultHint: '悬停或点击任意应用卡片查看附录表 B.1 对应系统，或按领域与部署状态筛选。',
-    inspLink: '查看附录 B 完整目录 →',
+    inspDefaultHint: '悬停或点击任意应用卡片查看附录表 B.1 对应系统。',
+    inspLink: '打开附录 B →',
     featuredTag: '图示案例',
     inB1: (n) => `表 B.1 · ${n}项`,
     matchedB1: (m, total) => `匹配 ${m}/${total}`,
@@ -317,13 +319,13 @@ export function mount(container, options = {}) {
 
   let tokens = readTokens();
 
-  // --- Structure ---
+  // --- Structure using shared .ifig-bar, .ifig-group, .ifig-readout ---
   const bar = document.createElement('div');
-  bar.className = 'f14-bar';
+  bar.className = 'ifig-bar';
   const sectorBar = document.createElement('div');
-  sectorBar.className = 'f14-filter-group';
+  sectorBar.className = 'ifig-group';
   const statusBar = document.createElement('div');
-  statusBar.className = 'f14-filter-group';
+  statusBar.className = 'ifig-group';
   bar.append(sectorBar, statusBar);
 
   const grid = document.createElement('div');
@@ -335,7 +337,7 @@ export function mount(container, options = {}) {
   wheelCell.appendChild(wheelSvg);
 
   const inspector = document.createElement('div');
-  inspector.className = 'f14-inspector';
+  inspector.className = 'ifig-readout f14-inspector';
   inspector.setAttribute('aria-live', 'polite');
 
   root.append(bar, grid, inspector);
@@ -379,7 +381,7 @@ export function mount(container, options = {}) {
     // All sectors
     const allSec = document.createElement('button');
     allSec.type = 'button';
-    allSec.className = 'f14-pill';
+    allSec.className = 'ifig-chip';
     allSec.innerHTML = `<span>${s.allSectors}</span><span class="f14-pill-count">${rows.length || 40}</span>`;
     allSec.addEventListener('click', () => {
       activeSector = null;
@@ -391,10 +393,9 @@ export function mount(container, options = {}) {
     SECTORS.forEach((sec) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'f14-pill';
-      btn.dataset.sector = sec.id;
+      btn.className = 'ifig-chip';
       const sw = document.createElement('span');
-      sw.className = 'f14-swatch';
+      sw.className = `ifig-dot ${sec.dotClass}`;
       const lbl = document.createElement('span');
       lbl.textContent = currentLang === 'zh' ? sec.labelZh : sec.labelEn;
       const cnt = document.createElement('span');
@@ -422,7 +423,7 @@ export function mount(container, options = {}) {
     // All statuses
     const allSt = document.createElement('button');
     allSt.type = 'button';
-    allSt.className = 'f14-pill';
+    allSt.className = 'ifig-chip';
     allSt.textContent = s.allStatuses;
     allSt.addEventListener('click', () => {
       activeStatus = null;
@@ -434,8 +435,7 @@ export function mount(container, options = {}) {
     STATUSES.forEach((st) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'f14-pill';
-      btn.dataset.status = st.id;
+      btn.className = 'ifig-chip';
       const lbl = document.createElement('span');
       lbl.textContent = currentLang === 'zh' ? st.labelZh : st.labelEn;
       const cnt = document.createElement('span');
@@ -720,7 +720,7 @@ export function mount(container, options = {}) {
     titleWrap.className = 'f14-insp-title-wrap';
 
     const link = document.createElement('a');
-    link.className = 'f14-app-link';
+    link.className = 'ifig-readout-link';
     link.href = '#applications';
     link.textContent = s.inspLink;
     link.addEventListener('click', (event) => {
@@ -738,22 +738,18 @@ export function mount(container, options = {}) {
     });
 
     if (!focusTile) {
-      const title = document.createElement('span');
-      title.className = 'f14-insp-title';
+      const title = document.createElement('strong');
       title.textContent = s.inspDefaultTitle;
-      titleWrap.appendChild(title);
-      head.append(titleWrap, link);
-
-      const hint = document.createElement('p');
-      hint.className = 'f14-insp-hint';
+      const hint = document.createElement('span');
       hint.textContent = loaded ? s.inspDefaultHint : s.loading;
-      inspector.append(head, hint);
+      titleWrap.append(title, hint);
+      head.append(titleWrap, link);
+      inspector.appendChild(head);
       return;
     }
 
     const tileRows = rowsForTile(focusTile);
-    const title = document.createElement('span');
-    title.className = 'f14-insp-title';
+    const title = document.createElement('strong');
     title.textContent = currentLang === 'zh' ? focusTile.titleZh : focusTile.titleEn;
 
     const meta = document.createElement('span');
@@ -829,15 +825,13 @@ export function mount(container, options = {}) {
     const focusTileId = hoveredTileId || selectedTileId;
     const focusTile = TILES.find((t) => t.id === focusTileId) || null;
 
-    // Pills
+    // Shared .ifig-chip pressed states
     sectorPillMap.forEach((btn, key) => {
       const act = key === 'ALL' ? !activeSector : activeSector === key;
-      btn.classList.toggle('is-active', act);
       btn.setAttribute('aria-pressed', String(act));
     });
     statusPillMap.forEach((btn, key) => {
       const act = key === 'ALL' ? !activeStatus : activeStatus === key;
-      btn.classList.toggle('is-active', act);
       btn.setAttribute('aria-pressed', String(act));
     });
 

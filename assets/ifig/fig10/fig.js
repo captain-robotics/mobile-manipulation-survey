@@ -6,7 +6,7 @@ import { KIN, WORLD, createCoordinator, forwardKinematics } from '../../js/hero/
 const copy = {
   en: {
     group: 'Reference Frames', task: 'Task characteristics', advantage: 'Frame advantages',
-    play: 'Play', pause: 'Pause', replay: 'Replay', goal: 'Goal', hinge: 'Hinge',
+    play: 'Play', pause: 'Pause', goal: 'Goal', hinge: 'Hinge',
     rows: [
       ['World', 'Global motion', 'Global spatial consistency'],
       ['Base', 'Base–arm coupling', 'Base–arm decoupling'],
@@ -17,7 +17,7 @@ const copy = {
   },
   zh: {
     group: '参考系', task: '任务特征', advantage: '参考系优势',
-    play: '播放', pause: '暂停', replay: '重播', goal: '目标', hinge: '铰链',
+    play: '播放', pause: '暂停', goal: '目标', hinge: '铰链',
     rows: [
       ['世界系', '全局运动', '全局空间一致性'],
       ['底盘系', '底盘与机械臂耦合', '底盘与机械臂解耦'],
@@ -460,7 +460,8 @@ function annotations(layer,drive) {
     ring.style.opacity = 1 - .5*smooth((progress-.78)/.16);
     path(ring,selected===0 ? line(Array.from({length:33},(_,i)=>
       target.clone().add(around(vec(.098,0,0),i*Math.PI/16)))) : '');
-    goalLabel.textContent = selected===0 && progress<(mobile ? .4 : .61) ? labels.goal : '';
+    const goalText = selected===0 && progress<(mobile ? .4 : .61) ? labels.goal : '';
+    if (goalLabel.textContent!==goalText) goalLabel.textContent = goalText;
     pos(goalLabel,gx+20*factor,gy-29*factor);
 
     for (let i=0; i<gizmos.length; i++) {
@@ -512,7 +513,8 @@ function annotations(layer,drive) {
       const ly = clamp(y+dy*factor,14,h-16)-y;
       const tip = lx - (mobile?14:18)*Math.sign(lx);
       label.setAttribute('text-anchor','middle');
-      label.textContent = i===3 ? labels.hinge : labels.rows[i][0];
+      const name = i===3 ? labels.hinge : labels.rows[i][0];
+      if (label.textContent!==name) label.textContent = name;
       pos(label,lx,ly);
       path(leader,'M0 0L'+tip*.69+' '+ly+'H'+tip);
     }
@@ -521,12 +523,16 @@ function annotations(layer,drive) {
 }
 
 const icons = {
-  replay:'M4 11a8 8 0 1 1 2 6 M4 5v6h6',
   pause:'M9 5v14M15 5v14',
   play:'M7 5l12 7-12 7z',
 };
 const reducedPoses = [.54,.74,.46,.95,.47];
-const duration = [3.45,3.25,2.35,2.8,2.7];
+// Each eased motion reverses at rest. The chosen frame stays selected.
+const halfCycle = 4;
+function loopPhase(seconds) {
+  const leg = Math.max(0,seconds) / halfCycle;
+  return 1 - Math.abs(leg % 2 - 1);
+}
 const tween = .81;
 
 export function mount(container, {lang = 'en'} = {}) {
@@ -534,25 +540,28 @@ export function mount(container, {lang = 'en'} = {}) {
   root.className = 'ifig-fig10';
   root.setAttribute('role','group');
   root.innerHTML = `
-    <div class="frames-nav" role="group"></div>
+    <div class="ifig-bar">
+      <div class="ifig-seg" role="group"></div>
+      <button type="button" class="ifig-btn icon-only" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>
+      </button>
+    </div>
     <div class="frames-view">
       <canvas aria-hidden="true"></canvas>
       <svg class="frames-annotations" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"></svg>
-      <button type="button" class="frames-player" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
-      </button>
     </div>
-    <div class="frames-key" aria-atomic="true" aria-live="polite">
+    <div class="ifig-readout" aria-atomic="true" aria-live="polite">
       <div><span></span><strong></strong></div>
       <svg viewBox="0 0 28 24" aria-hidden="true"><path d="m5 4 8 8-8 8"/><path d="m15 4 8 8-8 8"/></svg>
       <div><span></span><strong></strong></div>
     </div>`;
   container.append(root);
-  const nav = root.querySelector('.frames-nav');
+  const nav = root.querySelector('.ifig-seg');
   const view = root.querySelector('.frames-view');
   const canvas = view.querySelector('canvas');
-  const play = view.querySelector('button');
-  const headings = root.querySelectorAll('.frames-key span');
+  const play = root.querySelector('.ifig-btn');
+  const headings = root.querySelectorAll('.ifig-readout span');
   const text = root.querySelectorAll('strong');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const drive = approach();
@@ -564,14 +573,13 @@ export function mount(container, {lang = 'en'} = {}) {
   const buttons = views.map((_,i) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.innerHTML = '<small>('+ 'abcde'[i] +')</small><span></span>';
+    btn.className = 'ifig-seg-btn';
     nav.append(btn);
     btn.onclick = () => select(i);
     return btn;
   });
-  function ended() { return elapsed>=duration[selected]+transition; }
   function playback() {
-    const action = ended() ? 'replay' : paused ? 'play' : 'pause';
+    const action = paused ? 'play' : 'pause';
     const label = copy[langKey][action];
     play.hidden = reduced.matches || !!fallback;
     play.title = label;
@@ -583,7 +591,7 @@ export function mount(container, {lang = 'en'} = {}) {
     headings[0].textContent = strings.task;
     headings[1].textContent = strings.advantage;
     buttons.forEach((b,i)=>{
-      b.querySelector('span').textContent = strings.rows[i][0];
+      b.textContent = '('+'abcde'[i]+') '+strings.rows[i][0];
       b.setAttribute('aria-pressed',selected===i);
     });
     const row = strings.rows[selected];
@@ -595,10 +603,9 @@ export function mount(container, {lang = 'en'} = {}) {
   function select(i) {
     start = q;
     initialView = position;
-    transition = reduced.matches ? 0 : tween;
+    transition = reduced.matches || paused ? 0 : tween;
     selected = i;
-    elapsed = 0;
-    paused = false;
+    elapsed = paused ? reducedPoses[i]*halfCycle : 0;
     last = null;
     update();
     queue();
@@ -637,20 +644,18 @@ export function mount(container, {lang = 'en'} = {}) {
         return;
       }
     }
-    if (!reduced.matches && !paused && !ended() && last!==null) elapsed += Math.min(.066,(now-last)/1000);
+    if (!reduced.matches && !paused && last!==null) elapsed += Math.min(.066,(now-last)/1000);
     last = now;
-    const phase = reduced.matches ? reducedPoses[selected] : clamp((elapsed-transition)/duration[selected],0,1);
+    const phase = reduced.matches ? reducedPoses[selected] : loopPhase(elapsed-transition);
     const t = !transition || reduced.matches ? 1 : smooth(elapsed/transition);
     q = blend(start,motion(drive,selected,phase),t);
     const targetView = viewpoint(selected,q);
     position = t===1 ? targetView : targetView.map((v,i)=>lerp(initialView[i],v,t));
     const frame = scene.render(q,reduced.matches ? .25 : elapsed+.3,position,width,height);
     draw(frame,selected,langKey,width,height,phase,t);
-    if (!paused && !reduced.matches && !ended()) queue();
-    else playback();
+    if (!paused && !reduced.matches) queue();
   }
   play.onclick = () => {
-    if (ended()) return select(selected);
     paused = !paused;
     playback();
     resume();
@@ -661,9 +666,9 @@ export function mount(container, {lang = 'en'} = {}) {
     queue();
   });
   const observer = new IntersectionObserver(([entry])=>{
-    visible = entry.isIntersecting;
+    visible = entry.isIntersecting && entry.intersectionRatio >= .1;
     resume();
-  });
+  }, { threshold: 0.1 });
   function preference() { select(selected); }
   resizer.observe(view);
   observer.observe(view);

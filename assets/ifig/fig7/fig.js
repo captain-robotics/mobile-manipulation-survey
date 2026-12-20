@@ -1,5 +1,6 @@
 // Interactive Fig. 7 — Hardware and measurements for sensorized demonstrations
-// Pure ES module, zero dependencies. Pixel-aligned overlay on sensorized-demonstrations.webp (2600x1362).
+// Pure ES module, zero dependencies. Opens un-dimmed on All streams (no autoplay);
+// pixel-aligned SVG overlay on sensorized-demonstrations.webp (2600x1362) with shared .ifig-* controls.
 
 const IMG_W = 2600;
 const IMG_H = 1362;
@@ -9,16 +10,13 @@ const STREAMS = [
   {
     id: 'cam',
     cssVar: '--f7-cam',
+    dotClass: 'f7-dot-cam',
     labelEn: 'Wearable Cameras',
     labelZh: '可穿戴相机',
     signalsEn: 'RGB / RGB-D video',
     signalsZh: 'RGB / RGB-D 视频',
     outputEn: 'Visual observations',
     outputZh: '视觉观测',
-    devicesEn: ['Camera Glasses', 'Camera Headband', 'Chest Cameras', 'Wrist Cameras'],
-    devicesZh: ['相机眼镜', '相机头带', '胸前相机', '腕部相机'],
-    bodyEn: 'Head / gaze viewpoint',
-    bodyZh: '头部 / 视线视角',
     rowBox: { x: 656, y: 31, w: 1928, h: 308, rx: 14 },
     outBox: { x: 2092, y: 114, w: 468, h: 212, rx: 10 },
     connector: 'M 324 222 L 611 222 L 611 68 L 656 68',
@@ -29,16 +27,13 @@ const STREAMS = [
   {
     id: 'grip',
     cssVar: '--f7-grip',
+    dotClass: 'f7-dot-grip',
     labelEn: 'Grippers',
     labelZh: '手持夹爪',
     signalsEn: 'Tool pose · Gripper state',
     signalsZh: '工具位姿 · 夹爪状态',
     outputEn: 'Gripper trajectories',
     outputZh: '夹爪轨迹',
-    devicesEn: ['Parallel-jaw', 'Finger-aligned', 'Multi-finger', 'Four-bar'],
-    devicesZh: ['平行双指', '手指对齐', '多指夹爪', '四连杆'],
-    bodyEn: 'Right wrist & tray edge',
-    bodyZh: '右手腕与托盘边缘',
     rowBox: { x: 656, y: 362, w: 1928, h: 308, rx: 14 },
     outBox: { x: 2092, y: 448, w: 468, h: 208, rx: 10 },
     connector: 'M 486 544 L 611 544 L 611 398 L 656 398',
@@ -49,16 +44,13 @@ const STREAMS = [
   {
     id: 'hand',
     cssVar: '--f7-hand',
+    dotClass: 'f7-dot-hand',
     labelEn: 'Hand Interfaces',
     labelZh: '手部接口',
     signalsEn: 'Hand kinematics · Touch · sEMG',
     signalsZh: '手部运动学 · 触觉 · 表面肌电 (sEMG)',
     outputEn: 'Hand pose',
     outputZh: '手部位姿',
-    devicesEn: ['Gloves', 'Hand Exoskeleton', 'Fingertip Trackers', 'Wristbands'],
-    devicesZh: ['数据手套', '手部外骨骼', '指尖追踪器', '腕带'],
-    bodyEn: 'Left gloved hand & wrist',
-    bodyZh: '左手手套与腕部',
     rowBox: { x: 656, y: 692, w: 1928, h: 308, rx: 14 },
     outBox: { x: 2092, y: 778, w: 468, h: 208, rx: 10 },
     connector: 'M 239 600 L 239 660 L 611 660 L 611 729 L 656 729',
@@ -69,16 +61,13 @@ const STREAMS = [
   {
     id: 'body',
     cssVar: '--f7-body',
+    dotClass: 'f7-dot-body',
     labelEn: 'Whole-body Sensing',
     labelZh: '全身感知',
     signalsEn: 'Body kinematics · Contact',
     signalsZh: '全身运动学 · 接触信号',
     outputEn: 'Body motion',
     outputZh: '全身运动',
-    devicesEn: ['Sparse Trackers', 'IMU Suit', 'Optical MoCap', 'Contact Sensing'],
-    devicesZh: ['稀疏追踪器', '惯性动捕服', '光学动捕', '接触感知'],
-    bodyEn: 'Ankle tracker & turning stance',
-    bodyZh: '踝部追踪与转身步态',
     rowBox: { x: 656, y: 1022, w: 1928, h: 308, rx: 14 },
     outBox: { x: 2092, y: 1108, w: 468, h: 208, rx: 10 },
     connector: 'M 125 1009 L 611 1009 L 611 1059 L 656 1059',
@@ -92,17 +81,13 @@ const STRINGS = {
   en: {
     ariaRoot: 'Interactive hardware and measurement overlay for sensorized demonstrations: Turning with a tray across Wearable Cameras, Grippers, Hand Interfaces, and Whole-body Sensing.',
     all: 'All streams',
-    play: 'Cycle turn',
-    pause: 'Pause cycle',
-    overviewBadge: 'Turning with a tray',
+    overviewLead: 'Turning with a tray',
     overviewText: 'Hover or tap any hardware row or body sensor to trace its measurement stream.',
   },
   zh: {
     ariaRoot: '传感器示范硬件与测量信号交互图：围绕“端托盘转身”任务展示可穿戴相机、手持夹爪、手部接口与全身感知四条信号流。',
     all: '全部通道',
-    play: '循环演示',
-    pause: '暂停循环',
-    overviewBadge: '端托盘转身',
+    overviewLead: '端托盘转身',
     overviewText: '悬停或点击任意硬件行或身体传感器位点，查看对应的测量信号流。',
   },
 };
@@ -121,20 +106,12 @@ export function mount(container, options = {}) {
   const {
     lang: initLang = 'en',
     imageSrc = new URL('../../../../ProjectPage-site/mobile-manipulation-survey/assets/figs/sensorized-demonstrations.webp', import.meta.url).href,
-    autoplay = true,
   } = options;
 
   let currentLang = initLang === 'zh' ? 'zh' : 'en';
-  let selectedId = null; // user-locked stream or cycle stream
+  let selectedId = null; // opens un-dimmed on All streams
   let hoveredId = null;
-  let cycleActive = false;
-  let cycleIndex = 0;
-  let cycleTimer = null;
-  let isVisible = false;
-  let userInteracted = false;
 
-  const prefersReduced = () =>
-    Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const supportsHover = () =>
     Boolean(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
 
@@ -160,23 +137,12 @@ export function mount(container, options = {}) {
 
   let tokens = readTokens();
 
-  // --- Controls ---
-  const controls = document.createElement('div');
-  controls.className = 'f7-controls';
-
-  const pillsWrap = document.createElement('div');
-  pillsWrap.className = 'f7-pills';
-  pillsWrap.setAttribute('role', 'tablist');
-
-  const playBtn = document.createElement('button');
-  playBtn.type = 'button';
-  playBtn.className = 'f7-play-btn';
-  const playDot = document.createElement('span');
-  playDot.className = 'f7-play-dot';
-  const playText = document.createElement('span');
-  playBtn.append(playDot, playText);
-
-  controls.append(pillsWrap, playBtn);
+  // --- Shared toolbar (.ifig-bar) ---
+  const bar = document.createElement('div');
+  bar.className = 'ifig-bar';
+  const chipGroup = document.createElement('div');
+  chipGroup.className = 'ifig-group';
+  bar.appendChild(chipGroup);
 
   // --- Stage ---
   const canvas = document.createElement('div');
@@ -197,16 +163,15 @@ export function mount(container, options = {}) {
 
   canvas.append(img, overlay);
 
-  // --- Footer readout ---
-  const footer = document.createElement('div');
-  footer.className = 'f7-footer';
-  footer.setAttribute('aria-live', 'polite');
+  // --- Single-strip shared readout (.ifig-readout) ---
+  const readout = document.createElement('div');
+  readout.className = 'ifig-readout';
+  readout.setAttribute('aria-live', 'polite');
 
-  root.append(controls, canvas, footer);
+  root.append(bar, canvas, readout);
 
-  // Overlay element maps
-  const pillMap = new Map();
-  let allPill = null;
+  const chipMap = new Map();
+  let allChip = null;
   let maskCutoutRow = null;
   let maskCutoutBody = null;
   let maskCutoutConn = null;
@@ -218,31 +183,27 @@ export function mount(container, options = {}) {
   let turnArc = null;
 
   function buildControls() {
-    pillsWrap.innerHTML = '';
-    pillMap.clear();
+    chipGroup.innerHTML = '';
+    chipMap.clear();
     const s = STRINGS[currentLang];
 
-    allPill = document.createElement('button');
-    allPill.type = 'button';
-    allPill.className = 'f7-pill';
-    allPill.dataset.stream = 'all';
-    allPill.textContent = s.all;
-    allPill.addEventListener('click', () => {
-      stopCycle();
-      userInteracted = true;
+    allChip = document.createElement('button');
+    allChip.type = 'button';
+    allChip.className = 'ifig-chip';
+    allChip.textContent = s.all;
+    allChip.addEventListener('click', () => {
       selectedId = null;
       hoveredId = null;
       syncState();
     });
-    pillsWrap.appendChild(allPill);
+    chipGroup.appendChild(allChip);
 
     STREAMS.forEach((st) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'f7-pill';
-      btn.dataset.stream = st.id;
+      btn.className = 'ifig-chip';
       const dot = document.createElement('span');
-      dot.className = 'f7-pill-dot';
+      dot.className = `ifig-dot ${st.dotClass}`;
       btn.append(dot, document.createTextNode(currentLang === 'zh' ? st.labelZh : st.labelEn));
 
       btn.addEventListener('pointerenter', () => {
@@ -256,14 +217,12 @@ export function mount(container, options = {}) {
         syncState();
       });
       btn.addEventListener('click', () => {
-        stopCycle();
-        userInteracted = true;
         selectedId = selectedId === st.id ? null : st.id;
         syncState();
       });
 
-      pillsWrap.appendChild(btn);
-      pillMap.set(st.id, btn);
+      chipGroup.appendChild(btn);
+      chipMap.set(st.id, btn);
     });
   }
 
@@ -277,7 +236,6 @@ export function mount(container, options = {}) {
 
     const defs = svgEl('defs');
     const mask = svgEl('mask', { id: `${uid}-veil-mask` });
-    // White = veiled (dimmed), Black = revealed (clear spotlight)
     mask.appendChild(svgEl('rect', { x: 0, y: 0, width: IMG_W, height: IMG_H, fill: '#ffffff' }));
     maskCutoutRow = svgEl('rect', { x: 0, y: 0, width: 0, height: 0, rx: 14, fill: '#000000' });
     maskCutoutBody = svgEl('rect', { x: 0, y: 0, width: 0, height: 0, rx: 90, fill: '#000000' });
@@ -293,18 +251,17 @@ export function mount(container, options = {}) {
     defs.appendChild(mask);
     overlay.appendChild(defs);
 
-    // Warm-paper dimming veil
-    const veil = svgEl('rect', {
-      class: 'f7-veil',
-      x: 0,
-      y: 0,
-      width: IMG_W,
-      height: IMG_H,
-      mask: `url(#${uid}-veil-mask)`,
-    });
-    overlay.appendChild(veil);
+    overlay.appendChild(
+      svgEl('rect', {
+        class: 'f7-veil',
+        x: 0,
+        y: 0,
+        width: IMG_W,
+        height: IMG_H,
+        mask: `url(#${uid}-veil-mask)`,
+      }),
+    );
 
-    // Turning with a tray floor arc (lit when Whole-body Sensing is active)
     turnArc = svgEl('path', {
       class: 'f7-turn-arc',
       d: 'M 70 1052 Q 290 1280 564 1134',
@@ -318,7 +275,6 @@ export function mount(container, options = {}) {
     STREAMS.forEach((st) => {
       const color = tokens.streams[st.id];
 
-      // Row crisp frame
       const ro = svgEl('rect', {
         class: 'f7-row-outline',
         x: st.rowBox.x,
@@ -331,7 +287,6 @@ export function mount(container, options = {}) {
       visualLayer.appendChild(ro);
       rowOutlineMap.set(st.id, ro);
 
-      // Output measurement preview callout box
       const oo = svgEl('rect', {
         class: 'f7-out-outline',
         x: st.outBox.x,
@@ -344,7 +299,6 @@ export function mount(container, options = {}) {
       visualLayer.appendChild(oo);
       outOutlineMap.set(st.id, oo);
 
-      // Connector solid animated trace + flowing dash overlay
       const cl = svgEl('path', {
         class: 'f7-conn-line',
         d: st.connector,
@@ -359,7 +313,6 @@ export function mount(container, options = {}) {
       connLineMap.set(st.id, cl);
       connFlowMap.set(st.id, cf);
 
-      // Measure path length for smooth draw-in
       requestAnimationFrame(() => {
         try {
           const len = Math.ceil(cl.getTotalLength());
@@ -370,7 +323,6 @@ export function mount(container, options = {}) {
         }
       });
 
-      // Body region halo + pulse reticle
       const hg = svgEl('g', { class: 'f7-halo' });
       const softArea = svgEl('ellipse', {
         cx: st.bodyRegion.cx,
@@ -404,15 +356,15 @@ export function mount(container, options = {}) {
       visualLayer.appendChild(hg);
       haloMap.set(st.id, hg);
 
-      // Interactive hit targets: full row + body sensor region
       const hitG = svgEl('g', {
         class: 'f7-hit',
         'data-stream': st.id,
         tabindex: '0',
         role: 'button',
-        'aria-label': currentLang === 'zh'
-          ? `${st.labelZh}：${st.signalsZh} → ${st.outputZh}`
-          : `${st.labelEn}: ${st.signalsEn} → ${st.outputEn}`,
+        'aria-label':
+          currentLang === 'zh'
+            ? `${st.labelZh}：${st.signalsZh} → ${st.outputZh}`
+            : `${st.labelEn}: ${st.signalsEn} → ${st.outputEn}`,
       });
       const rowHit = svgEl('rect', {
         x: st.rowBox.x,
@@ -442,16 +394,12 @@ export function mount(container, options = {}) {
         syncState();
       });
       hitG.addEventListener('click', () => {
-        stopCycle();
-        userInteracted = true;
         selectedId = selectedId === st.id ? null : st.id;
         syncState();
       });
       hitG.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          stopCycle();
-          userInteracted = true;
           selectedId = selectedId === st.id ? null : st.id;
           syncState();
         }
@@ -463,59 +411,44 @@ export function mount(container, options = {}) {
     overlay.append(visualLayer, hitLayer);
   }
 
-  function renderFooter(activeStream) {
+  function renderReadout(activeStream) {
     const s = STRINGS[currentLang];
-    footer.innerHTML = '';
+    readout.innerHTML = '';
 
-    const main = document.createElement('div');
-    main.className = 'f7-readout-main';
+    const flow = document.createElement('div');
+    flow.className = 'f7-flow';
 
     if (!activeStream) {
-      const badge = document.createElement('span');
-      badge.className = 'f7-badge';
-      badge.textContent = s.overviewBadge;
+      const lead = document.createElement('strong');
+      lead.textContent = s.overviewLead;
+      const sep = document.createElement('span');
+      sep.className = 'f7-flow-arrow f7-flow-dot';
+      sep.textContent = '·';
       const txt = document.createElement('span');
-      txt.className = 'f7-flow-text';
       txt.textContent = s.overviewText;
-      main.append(badge, txt);
-      footer.appendChild(main);
+      flow.append(lead, sep, txt);
+      readout.appendChild(flow);
       return;
     }
 
-    const color = tokens.streams[activeStream.id];
-    const badge = document.createElement('span');
-    badge.className = 'f7-badge';
-    badge.style.borderColor = color;
     const dot = document.createElement('span');
-    dot.className = 'f7-pill-dot';
-    dot.style.background = color;
-    badge.append(dot, document.createTextNode(currentLang === 'zh' ? activeStream.labelZh : activeStream.labelEn));
-
-    const flow = document.createElement('span');
-    flow.className = 'f7-flow-text';
+    dot.className = `ifig-dot ${activeStream.dotClass}`;
+    const name = document.createElement('strong');
+    name.textContent = currentLang === 'zh' ? activeStream.labelZh : activeStream.labelEn;
+    const arr1 = document.createElement('span');
+    arr1.className = 'f7-flow-arrow';
+    arr1.textContent = '→';
     const sig = document.createElement('span');
+    sig.className = 'f7-flow-sig';
     sig.textContent = currentLang === 'zh' ? activeStream.signalsZh : activeStream.signalsEn;
-    const arr = document.createElement('span');
-    arr.className = 'f7-flow-arrow';
-    arr.textContent = '→';
-    const out = document.createElement('span');
-    out.className = 'f7-flow-out';
+    const arr2 = document.createElement('span');
+    arr2.className = 'f7-flow-arrow';
+    arr2.textContent = '→';
+    const out = document.createElement('strong');
     out.textContent = currentLang === 'zh' ? activeStream.outputZh : activeStream.outputEn;
-    flow.append(sig, arr, out);
 
-    main.append(badge, flow);
-
-    const devs = document.createElement('div');
-    devs.className = 'f7-devices';
-    const devList = currentLang === 'zh' ? activeStream.devicesZh : activeStream.devicesEn;
-    devList.forEach((d) => {
-      const c = document.createElement('span');
-      c.className = 'f7-dev-chip';
-      c.textContent = d;
-      devs.appendChild(c);
-    });
-
-    footer.append(main, devs);
+    flow.append(dot, name, arr1, sig, arr2, out);
+    readout.appendChild(flow);
   }
 
   function syncState() {
@@ -524,17 +457,14 @@ export function mount(container, options = {}) {
 
     root.classList.toggle('has-focus', Boolean(activeStream));
 
-    if (allPill) {
-      allPill.classList.toggle('is-active', !activeStream);
-      allPill.setAttribute('aria-selected', String(!activeStream));
+    if (allChip) {
+      allChip.setAttribute('aria-pressed', String(!activeStream));
     }
     STREAMS.forEach((st) => {
       const isAct = activeId === st.id;
-      const pill = pillMap.get(st.id);
-      if (pill) {
-        pill.classList.toggle('is-active', isAct);
-        pill.setAttribute('aria-selected', String(isAct));
-      }
+      const chip = chipMap.get(st.id);
+      if (chip) chip.setAttribute('aria-pressed', String(isAct));
+
       rowOutlineMap.get(st.id)?.classList.toggle('is-active', isAct);
       outOutlineMap.get(st.id)?.classList.toggle('is-active', isAct);
 
@@ -542,7 +472,6 @@ export function mount(container, options = {}) {
       const cf = connFlowMap.get(st.id);
       if (cl && cf) {
         if (isAct && !cl.classList.contains('is-active')) {
-          // restart draw animation cleanly
           cl.classList.remove('is-active');
           void cl.getBoundingClientRect();
         }
@@ -572,78 +501,7 @@ export function mount(container, options = {}) {
       maskCutoutConn.setAttribute('d', activeStream.connector);
     }
 
-    const s = STRINGS[currentLang];
-    playBtn.setAttribute('aria-pressed', String(cycleActive));
-    playText.textContent = cycleActive ? s.pause : s.play;
-
-    renderFooter(activeStream);
-  }
-
-  // --- Visibility-aware "Turning with a tray" cycle ---
-  function tickCycle() {
-    if (!cycleActive) return;
-    selectedId = STREAMS[cycleIndex].id;
-    cycleIndex = (cycleIndex + 1) % STREAMS.length;
-    syncState();
-  }
-
-  function startCycle() {
-    if (prefersReduced()) return;
-    stopCycle();
-    cycleActive = true;
-    tickCycle();
-    cycleTimer = window.setInterval(() => {
-      if (!isVisible || hoveredId) return;
-      tickCycle();
-    }, 2800);
-    syncState();
-  }
-
-  function stopCycle() {
-    cycleActive = false;
-    if (cycleTimer !== null) {
-      window.clearInterval(cycleTimer);
-      cycleTimer = null;
-    }
-    syncState();
-  }
-
-  playBtn.addEventListener('click', () => {
-    userInteracted = true;
-    if (cycleActive) {
-      stopCycle();
-    } else {
-      startCycle();
-    }
-  });
-
-  // Pause cycle while offscreen; start gently once visible if user hasn't interacted
-  let io = null;
-  if ('IntersectionObserver' in window) {
-    io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          isVisible = entry.isIntersecting;
-          if (isVisible && autoplay && !userInteracted && !prefersReduced() && !cycleActive) {
-            startCycle();
-          } else if (!isVisible && cycleActive) {
-            if (cycleTimer !== null) {
-              window.clearInterval(cycleTimer);
-              cycleTimer = null;
-            }
-          } else if (isVisible && cycleActive && cycleTimer === null && !prefersReduced()) {
-            cycleTimer = window.setInterval(() => {
-              if (!isVisible || hoveredId) return;
-              tickCycle();
-            }, 2800);
-          }
-        }
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(root);
-  } else {
-    isVisible = true;
+    renderReadout(activeStream);
   }
 
   function applyLang() {
@@ -662,14 +520,10 @@ export function mount(container, options = {}) {
       applyLang();
     },
     selectStream(id) {
-      stopCycle();
-      userInteracted = true;
       selectedId = STREAMS.some((s) => s.id === id) ? id : null;
       syncState();
     },
     destroy() {
-      stopCycle();
-      if (io) io.disconnect();
       container.innerHTML = '';
     },
   };

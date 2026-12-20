@@ -1,21 +1,15 @@
 /* Interactive Fig. 8 — End-to-End Data Processing & Curation Pipeline
- * Scoped under .ifig-fig8; uses Ora light tokens from styles.css. */
+ * Scoped under .ifig-fig8; uses shared .ifig-* controls from styles.css. */
 
 .ifig-fig8 {
-  --f8-teal: var(--acting, #2C7C83);
   --f8-blue: var(--planning, #37649E);
   --f8-accent: var(--accent, #CF5F33);
   --f8-accent-ink: var(--accent-text, #A8461F);
-  --f8-green: var(--controlling, #3D936A);
 
   position: relative;
   width: 100%;
-  background: var(--box, #FBFAF6);
-  border: 1px solid var(--stroke, #DDD7CA);
-  border-radius: var(--radius-md, 8px);
   color: var(--ink, #1D1B18);
   font-family: var(--font-sans, 'Mona Sans', system-ui, sans-serif);
-  overflow: clip;
 }
 
 .ifig-fig8 *,
@@ -29,139 +23,43 @@
   display: none;
 }
 
-/* ---------- Desktop 2-column layout: sticky step rail + tall pipeline stage ---------- */
+/* ---------- Desktop 2-column layout: 256px sticky left rail + tall pipeline ---------- */
 .ifig-fig8 .f8-layout {
   display: grid;
-  grid-template-columns: 344px minmax(0, 1fr);
+  grid-template-columns: 256px minmax(0, 1fr);
   align-items: start;
+  background: var(--box, #FBFAF6);
+  border: 1px solid var(--stroke, #DDD7CA);
+  border-radius: 6px;
+  overflow: clip;
 }
 
-/* ---------- Left: Sticky step list & transport ---------- */
+/* ---------- Left: Sticky stage list & shared All + ← / → controls ---------- */
 .ifig-fig8 .f8-rail {
   position: sticky;
   top: 16px;
-  padding: 14px 16px 16px;
+  padding: 14px;
   border-right: 1px solid var(--rail, #E7E3D9);
-  background: color-mix(in srgb, var(--panel, #F4F2EC) 38%, var(--box, #FBFAF6));
+  background: color-mix(in srgb, var(--panel, #F4F2EC) 42%, var(--box, #FBFAF6));
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   align-self: stretch;
 }
 
-.ifig-fig8 .f8-rail-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.ifig-fig8 .f8-rail-title {
-  font-family: var(--font-mono, 'Geist Mono', monospace);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--muted, #615C55);
+.ifig-fig8 .f8-rail-bar {
+  margin-bottom: 2px;
 }
 
 .ifig-fig8 .f8-step-counter {
   font-family: var(--font-mono, 'Geist Mono', monospace);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-  color: var(--ink, #1D1B18);
-  font-weight: 600;
+  color: var(--muted, #615C55);
+  margin-left: auto;
 }
 
-/* Transport & Scrubber */
-.ifig-fig8 .f8-transport {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.ifig-fig8 .f8-btn {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 30px;
-  padding: 4px 10px;
-  border-radius: 5px;
-  border: 1px solid var(--stroke, #DDD7CA);
-  background: var(--box, #FBFAF6);
-  color: var(--ink, #1D1B18);
-  font-family: var(--font-mono, 'Geist Mono', monospace);
-  font-size: 11px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
-}
-
-.ifig-fig8 .f8-btn--icon {
-  min-width: 30px;
-  padding: 4px 8px;
-}
-
-.ifig-fig8 .f8-btn[aria-pressed="true"] {
-  border-color: var(--f8-accent);
-  background: color-mix(in srgb, var(--f8-accent) 10%, var(--box, #FBFAF6));
-  color: var(--f8-accent-ink);
-}
-
-.ifig-fig8 .f8-btn.is-active {
-  border-color: var(--ink, #1D1B18);
-  background: var(--ink, #1D1B18);
-  color: var(--box, #FBFAF6);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .ifig-fig8 .f8-btn:hover {
-    border-color: var(--ink, #1D1B18);
-  }
-}
-
-.ifig-fig8 .f8-scrubber-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.ifig-fig8 .f8-scrubber {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--rail, #E7E3D9);
-  cursor: pointer;
-}
-
-.ifig-fig8 .f8-scrubber::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--f8-accent);
-  border: 2px solid var(--box, #FBFAF6);
-  box-shadow: 0 0 0 1px var(--f8-accent);
-  cursor: pointer;
-}
-
-.ifig-fig8 .f8-scrubber::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--f8-accent);
-  border: 2px solid var(--box, #FBFAF6);
-  box-shadow: 0 0 0 1px var(--f8-accent);
-  cursor: pointer;
-}
-
-.ifig-fig8 .f8-btn:focus-visible,
 .ifig-fig8 .f8-step-item:focus-visible,
-.ifig-fig8 .f8-scrubber:focus-visible,
-.ifig-fig8 .f8-chip-btn:focus-visible,
 .ifig-fig8 .f8-hit:focus-visible,
 .ifig-fig8 .f8-bypass-btn:focus-visible {
   outline: 2px solid var(--accent, #CF5F33);
@@ -175,7 +73,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .ifig-fig8 .f8-step-item {
@@ -183,19 +81,19 @@
   appearance: none;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 8px 10px;
+  gap: 3px;
+  padding: 7px 9px;
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   text-align: left;
   cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ifig-fig8 .f8-step-item:hover {
-    background: color-mix(in srgb, var(--box, #FBFAF6) 80%, var(--panel, #F4F2EC));
+    background: color-mix(in srgb, var(--box, #FBFAF6) 85%, var(--panel, #F4F2EC));
     border-color: var(--rail, #E7E3D9);
   }
 }
@@ -213,20 +111,20 @@
 }
 
 .ifig-fig8 .f8-step-num {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
   font-family: var(--font-mono, 'Geist Mono', monospace);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   color: var(--muted, #615C55);
   background: var(--panel, #F4F2EC);
   border: 1px solid var(--stroke, #DDD7CA);
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .ifig-fig8 .f8-step-item.is-active .f8-step-num {
@@ -236,7 +134,7 @@
 }
 
 .ifig-fig8 .f8-step-name {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink, #1D1B18);
@@ -248,14 +146,14 @@
   font-family: var(--font-mono, 'Geist Mono', monospace);
   font-size: 10px;
   color: var(--muted, #615C55);
-  padding-left: 28px;
+  padding-left: 27px;
 }
 
 .ifig-fig8 .f8-step-detail {
-  font-size: 12px;
-  line-height: 1.48;
+  font-size: 11.5px;
+  line-height: 1.45;
   color: var(--muted, #615C55);
-  padding-left: 28px;
+  padding-left: 27px;
   margin: 2px 0 0;
   display: none;
 }
@@ -268,17 +166,15 @@
 .ifig-fig8 .f8-bypass-btn {
   appearance: none;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 7px 10px;
+  margin-top: 2px;
+  padding: 7px 9px;
   border-radius: 6px;
   border: 1px dashed color-mix(in srgb, var(--f8-accent) 55%, var(--stroke, #DDD7CA));
   background: color-mix(in srgb, var(--f8-accent) 5%, var(--box, #FBFAF6));
   color: var(--f8-accent-ink);
   font-family: var(--font-mono, 'Geist Mono', monospace);
   font-size: 10.5px;
+  line-height: 1.35;
   text-align: left;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease;
@@ -293,50 +189,20 @@
 
 /* ---------- Right: Pipeline figure canvas + spotlight overlay ---------- */
 .ifig-fig8 .f8-stage-col {
-  padding: 14px 16px 16px;
+  padding: 12px 14px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
   background: var(--fig-mat, #FFFFFF);
   min-width: 0;
-}
-
-.ifig-fig8 .f8-stage-banner {
-  width: 100%;
-  max-width: 672px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: var(--panel, #F4F2EC);
-  border: 1px solid var(--rail, #E7E3D9);
-}
-
-.ifig-fig8 .f8-banner-stage {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink, #1D1B18);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ifig-fig8 .f8-banner-scope {
-  font-family: var(--font-mono, 'Geist Mono', monospace);
-  font-size: 10.5px;
-  color: var(--muted, #615C55);
-  flex-shrink: 0;
 }
 
 .ifig-fig8 .f8-canvas {
   position: relative;
   width: 100%;
-  max-width: 672px;
+  max-width: 728px;
   aspect-ratio: 3601 / 4079;
-  border-radius: 6px;
+  border-radius: 4px;
   overflow: hidden;
   background: var(--fig-mat, #FFFFFF);
   user-select: none;
@@ -411,8 +277,8 @@
   cursor: pointer;
 }
 
-/* Mobile detail card below figure (hidden on desktop) */
-.ifig-fig8 .f8-mobile-detail {
+/* Mobile readout below figure (hidden on desktop where rail shows detail) */
+.ifig-fig8 .f8-mobile-readout {
   display: none;
 }
 
@@ -428,76 +294,50 @@
 
   .ifig-fig8 .f8-mobile-bar {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--rail, #E7E3D9);
-    background: color-mix(in srgb, var(--panel, #F4F2EC) 58%, var(--box, #FBFAF6));
-  }
-
-  .ifig-fig8 .f8-mobile-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
   }
 
   .ifig-fig8 .f8-mobile-chips {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 4px;
+    width: 100%;
   }
 
-  .ifig-fig8 .f8-chip-btn {
-    appearance: none;
-    height: 30px;
-    padding: 0 4px;
-    border-radius: 5px;
-    border: 1px solid var(--rail, #E7E3D9);
-    background: var(--box, #FBFAF6);
-    color: var(--muted, #615C55);
-    font-family: var(--font-mono, 'Geist Mono', monospace);
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .ifig-fig8 .f8-chip-btn.is-active {
-    background: var(--f8-blue);
-    border-color: var(--f8-blue);
-    color: var(--box, #FBFAF6);
+  .ifig-fig8 .f8-mobile-chips .ifig-chip {
+    justify-content: center;
+    padding: 0 2px;
+    min-width: 0;
   }
 
   .ifig-fig8 .f8-stage-col {
-    padding: 10px 10px 12px;
+    padding: 8px;
   }
 
-  .ifig-fig8 .f8-stage-banner {
-    display: none;
-  }
-
-  .ifig-fig8 .f8-mobile-detail {
+  .ifig-fig8 .f8-mobile-readout {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 4px;
-    padding: 10px 12px 12px;
-    border-top: 1px solid var(--rail, #E7E3D9);
-    background: var(--box, #FBFAF6);
   }
 
-  .ifig-fig8 .f8-mobile-detail-head {
+  .ifig-fig8 .f8-mobile-readout-head {
+    width: 100%;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink, #1D1B18);
   }
 
-  .ifig-fig8 .f8-mobile-detail-body {
-    font-size: 12px;
-    line-height: 1.5;
+  .ifig-fig8 .f8-mobile-readout-scope {
+    font-family: var(--font-mono, 'Geist Mono', monospace);
+    font-size: 10.5px;
+    color: var(--muted, #615C55);
+    flex-shrink: 0;
+  }
+
+  .ifig-fig8 .f8-mobile-readout-body {
+    font-size: 12.5px;
+    line-height: 1.48;
     color: var(--muted, #615C55);
     margin: 0;
   }

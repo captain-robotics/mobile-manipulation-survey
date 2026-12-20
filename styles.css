@@ -1326,7 +1326,172 @@ html[lang="zh-CN"] .prose {
 .tab-panel.active { display: block; }
 
 /* ---------- Interactive figures ---------- */
+/* Shared control vocabulary for every interactive figure (Neon review R1). */
+/* Shared Interactive Figure Chrome (.ifig-*) — Ora Light Tokens Only */
+
+/* 1. Top toolbar: borderless flex strip inside .exhibit-stage */
+.ifig-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  min-height: 36px;
+  margin-bottom: 12px;
+}
+.ifig-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* 2. Segmented switcher (mutually exclusive modes/views: Fig. 5, 9b, 10, 11 mobile tabs, 12 lines) */
+.ifig-seg {
+  max-width: 100%;
+  flex-wrap: wrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 7px;
+}
+.ifig-seg-btn {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  font: 450 12px/1 var(--font-mono);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.ifig-seg-btn:hover { color: var(--ink); }
+.ifig-seg-btn[aria-pressed="true"],
+.ifig-seg-btn[aria-selected="true"] {
+  background: var(--box);
+  border-color: var(--stroke);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+/* 3. Filter / topic chips (multi-option filters & spotlight selectors: Fig. 1, 3, 6, 7, 8, 14) */
+.ifig-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  background: var(--box);
+  font: 450 12px/1 var(--font-mono);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.ifig-chip:hover { color: var(--ink); border-color: var(--muted); }
+.ifig-chip[aria-pressed="true"] {
+  background: var(--panel);
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 500;
+}
+/* Terracotta accent active state ONLY for single-focus interaction (not P/A/C layer chips) */
+.ifig-chip.is-accent[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.ifig-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+
+/* 4. Transport buttons (Play/Pause, Replay, Prev/Next — always top-right in .ifig-bar) */
+.ifig-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  background: var(--box);
+  font: 500 12px/1 var(--font-mono);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.ifig-btn.icon-only { width: 32px; padding: 0; }
+.ifig-btn:hover { color: var(--ink); border-color: var(--muted); }
+.ifig-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* 5. Non-interactive inline legend (visually distinct from clickable chips) */
+.ifig-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font: 400 11.5px/1.2 var(--font-mono);
+  color: var(--muted);
+}
+.ifig-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+
+/* 6. Single-strip footer readout (replaces multi-row chrome below figures) */
+.ifig-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--box);
+  border: 1px solid var(--rail);
+  border-radius: 6px;
+  font: 400 13.5px/1.48 var(--font-sans);
+  color: var(--ink-body);
+}
+.ifig-readout strong { color: var(--ink); font-weight: 550; }
+.ifig-readout-link {
+  font: 500 12px/1 var(--font-mono);
+  color: var(--accent-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ifig-readout-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Focus & mobile touch comfort */
+.ifig-seg-btn:focus-visible,
+.ifig-chip:focus-visible,
+.ifig-btn:focus-visible,
+.ifig-readout-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .ifig-seg-btn { height: 34px; padding: 0 10px; font-size: 11.5px; }
+  .ifig-chip, .ifig-btn { height: 36px; padding: 0 10px; font-size: 11.5px; }
+  .ifig-btn.icon-only { width: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ifig-seg-btn, .ifig-chip, .ifig-btn { transition: none !important; }
+}
+
 .ifig-host { width: 100%; min-width: 0; }
+figure.exhibit-stage[data-ifig] { padding: 16px; }
+@media (max-width: 640px) { figure.exhibit-stage[data-ifig] { padding: 12px; } }
 figure.ifig-ready > .clean-figure-frame { display: none; }
 
 /* ---------- The Three Guiding Questions (Neon: Monograph Triptych) ---------- */

@@ -1,6 +1,8 @@
 /**
- * Fig. 3 — Coordination Mechanisms Across Functional Layers
+ * Fig. 3 — Coordination Mechanisms Across Functional Layers (R1)
  * Pure ES module, zero dependencies, Ora palette via CSS variables only.
+ * No autoplay: opens in full un-dimmed state; clicking any family or Replay
+ * triggers one ~1800 ms signal pulse down the composed route.
  *
  * API:
  *   export function mount(container, { lang = 'en', imageSrc } = {})
@@ -27,32 +29,34 @@ function defaultImageSrc() {
 const COPY = {
   en: {
     ariaRoot: 'Interactive diagram of coordination mechanisms across Planning, Acting, and Controlling layers',
-    play: 'Play cascade',
-    pause: 'Pause',
-    replay: 'Replay path',
-    hint: 'Click any family to compose a path and trace its signal flow',
+    replay: 'Replay pulse',
+    hint: 'Click any family to compose a path and trace its signal pulse',
     goalAndScene: 'Goal and scene',
     subtask: 'Subtask',
     action: 'Action',
     wholeBodyCmds: 'Whole-body commands',
     possibleFlow: 'Possible information flow',
     agentGroup: 'Agent-based methods',
+    layerTabsAria: 'Select functional layer',
     layers: {
       planning: {
         name: 'Planning',
         sub: 'Task reasoning & planning',
+        flowNote: 'Goal and scene → Planning → Subtask',
         vignetteNote: 'Select next subtask: approach handle',
         vignetteAlt: 'Robot planning checklist: move to cabinet, locate top drawer, approach handle'
       },
       acting: {
         name: 'Acting',
         sub: 'Action generation',
+        flowNote: 'Subtask → Acting → Action',
         vignetteNote: 'Generate coordinated trajectory (t … t + n)',
         vignetteAlt: 'Policy generating coordinated base and hand trajectory from t to t+n toward cabinet handle'
       },
       controlling: {
         name: 'Controlling',
         sub: 'Real-time control',
+        flowNote: 'Action → Controlling → Whole-body commands',
         vignetteNote: 'Track hand & base targets under feedback',
         vignetteAlt: 'Controller turning target motion and robot state into whole-body hand and base commands'
       }
@@ -60,12 +64,12 @@ const COPY = {
     families: {
       explicit: {
         title: 'Explicit planning',
-        short: 'Explicit planning',
+        short: 'Explicit',
         desc: 'Searches or optimizes over skill sequences and spatial parameters using task goal and state to pick the next subtask.'
       },
       llm_planner: {
         title: 'LLM as Planner',
-        short: 'LLM as Planner',
+        short: 'LLM Planner',
         desc: 'Uses an LLM to interpret the task goal and scene observation, deciding which navigation or manipulation subtask runs next.'
       },
       code_policy: {
@@ -95,7 +99,7 @@ const COPY = {
       },
       mb_wbc: {
         title: 'Model-based WBC',
-        short: 'Model-based WBC',
+        short: 'Model WBC',
         desc: 'Solves whole-body commands from robot state and target motion using an explicit robot model, joint limits, and task priorities.'
       },
       learned_wbc: {
@@ -146,32 +150,34 @@ const COPY = {
   },
   zh: {
     ariaRoot: '移动操作各功能层协调机制交互图：规划、动作生成与实时控制',
-    play: '播放级联',
-    pause: '暂停',
-    replay: '重播路径',
-    hint: '点击任意方法族以组合跨层路径并追踪信号流',
+    replay: '重播脉冲',
+    hint: '点击任意方法族以组合跨层路径并触发单次信号脉冲',
     goalAndScene: '目标与场景',
     subtask: '子任务',
     action: '动作',
     wholeBodyCmds: '全身控制指令',
     possibleFlow: '可能的信息流',
     agentGroup: '基于智能体的方法',
+    layerTabsAria: '选择功能层',
     layers: {
       planning: {
         name: '规划',
         sub: '任务推理与规划',
+        flowNote: '目标与场景 → 规划 → 子任务',
         vignetteNote: '子任务规划：接近抽屉把手',
         vignetteAlt: '机器人规划任务清单：移动到柜子、定位顶层抽屉、接近把手'
       },
       acting: {
         name: '动作生成',
         sub: '动作生成',
+        flowNote: '子任务 → 动作生成 → 动作',
         vignetteNote: '生成协调运动轨迹 (t … t + n)',
         vignetteAlt: '策略从 t 到 t+n 生成协调的底盘与手部运动轨迹'
       },
       controlling: {
         name: '实时控制',
         sub: '实时控制',
+        flowNote: '动作 → 实时控制 → 全身控制指令',
         vignetteNote: '在实时反馈下跟踪手部与底盘目标',
         vignetteAlt: '控制器根据目标运动和机器人状态输出全身指令'
       }
@@ -194,7 +200,7 @@ const COPY = {
       },
       visuomotor: {
         title: '视觉运动策略',
-        short: '视觉运动策略',
+        short: '视觉运动',
         desc: '将视觉观测（及可选语言指令）直接映射为协调的底盘与机械臂动作块。'
       },
       vla: {
@@ -214,17 +220,17 @@ const COPY = {
       },
       mb_wbc: {
         title: '基于模型的 WBC',
-        short: '基于模型 WBC',
+        short: '模型 WBC',
         desc: '结合机器人模型、关节限位与任务优先级，在全身求解器中计算全身控制指令。'
       },
       learned_wbc: {
         title: '学习式 WBC',
-        short: '学习式 WBC',
+        short: '学习 WBC',
         desc: '通过统一全身策略或协同策略，将机器人状态与目标运动映射为全身控制指令。'
       },
       hybrid_wbc: {
         title: '基于模型的分配 + 学习式移动',
-        short: '混合式 WBC',
+        short: '混合 WBC',
         desc: '在 MPC 中嵌入拟合的移动响应模型并与学习式移动策略配合，输出协调全身指令。'
       }
     },
@@ -279,13 +285,6 @@ const VIGNETTE_CROPS = {
   controlling: { x: 15, y: 1070 }
 };
 
-const CASCADE_PRESETS = [
-  { planning: 'explicit', acting: 'visuomotor', controlling: 'mb_wbc' },
-  { planning: 'llm_planner', acting: 'vla', controlling: 'learned_wbc' },
-  { planning: 'code_policy', acting: 'wam', controlling: 'hybrid_wbc' },
-  { planning: 'llm_planner', acting: 'llm_act', controlling: 'mb_wbc' }
-];
-
 function svgEl(tag, attrs = {}, text) {
   const el = document.createElementNS(SVG_NS, tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -297,51 +296,40 @@ function svgEl(tag, attrs = {}, text) {
 
 function buildMarkerDefs(uid) {
   const defs = svgEl('defs');
-  const mk = (id, cls) => {
-    const m = svgEl('marker', {
-      id: `${uid}-${id}`,
-      viewBox: '0 0 8 8',
-      refX: '6.5',
-      refY: '4',
-      markerWidth: '5.5',
-      markerHeight: '5.5',
-      orient: 'auto-start-reverse'
-    });
-    m.appendChild(svgEl('path', { d: 'M1 1.5 L6.5 4 L1 6.5 Z', class: cls }));
-    return m;
-  };
-  const mWire = mk('arr', '');
-  mWire.firstChild.setAttribute('fill', 'currentColor');
-  defs.appendChild(mWire);
+  const m = svgEl('marker', {
+    id: `${uid}-arr`,
+    viewBox: '0 0 8 8',
+    refX: '6.5',
+    refY: '4',
+    markerWidth: '5.5',
+    markerHeight: '5.5',
+    orient: 'auto-start-reverse'
+  });
+  const p = svgEl('path', { d: 'M1 1.5 L6.5 4 L1 6.5 Z' });
+  p.setAttribute('fill', 'currentColor');
+  m.appendChild(p);
+  defs.appendChild(m);
   return defs;
 }
 
 function addArrowPath(svg, d, { dashed = false, markerId, flow = true } = {}) {
   const wire = svgEl('path', {
     d,
-    class: dashed ? 'f3-wire f3-wire-dash' : 'f3-wire',
-    'marker-end': markerId ? `url(#${markerId})` : ''
+    class: dashed ? 'f3-wire f3-wire-dash' : 'f3-wire'
   });
-  if (!markerId) wire.removeAttribute('marker-end');
+  if (markerId) wire.setAttribute('marker-end', `url(#${markerId})`);
   svg.appendChild(wire);
-  if (flow) {
-    svg.appendChild(svgEl('path', { d, class: 'f3-flow' }));
-  }
+  if (flow) svg.appendChild(svgEl('path', { d, class: 'f3-flow' }));
 }
 
 function addBox(svg, { x, y, w, h, rx = 5, cls, labelKey, txtCls = 'f3-svg-txt', staticText }) {
   svg.appendChild(svgEl('rect', { x, y, width: w, height: h, rx, class: cls }));
-  const t = svgEl('text', {
-    x: x + w / 2,
-    y: y + h / 2,
-    class: txtCls
-  });
+  const t = svgEl('text', { x: x + w / 2, y: y + h / 2, class: txtCls });
   if (labelKey) t.dataset.nodeKey = labelKey;
   if (staticText !== undefined) t.textContent = staticText;
   svg.appendChild(t);
 }
 
-/** Build the faithful internal SVG block diagram for each of the 10 method families */
 function buildFamilyDiagramSvg(familyId, uid) {
   const mid = `${uid}-arr`;
 
@@ -357,7 +345,6 @@ function buildFamilyDiagramSvg(familyId, uid) {
     addBox(svg, { x: 8, y: 8, w: 94, h: 26, cls: 'f3-svg-pill f3-node-in', labelKey: 'taskGoal' });
     addBox(svg, { x: 114, y: 8, w: 94, h: 26, cls: 'f3-svg-pill f3-node-in', labelKey: in2Key });
 
-    // Converging input wires -> model
     addArrowPath(svg, 'M 55 34 L 55 46 L 108 46 L 108 58', { markerId: mid });
     addArrowPath(svg, 'M 161 34 L 161 46 L 108 46 L 108 58', { markerId: mid });
 
@@ -368,7 +355,6 @@ function buildFamilyDiagramSvg(familyId, uid) {
       txtCls: 'f3-svg-txt f3-svg-txt-model'
     });
 
-    // Model -> Output
     addArrowPath(svg, 'M 108 90 L 108 107', { markerId: mid });
     addBox(svg, { x: 46, y: 109, w: 124, h: 26, cls: 'f3-svg-pill f3-node-out', labelKey: outKey });
     return svg;
@@ -382,14 +368,10 @@ function buildFamilyDiagramSvg(familyId, uid) {
     addBox(svg, { x: 4, y: 6, w: 85, h: 24, cls: 'f3-svg-pill f3-node-in', labelKey: 'obs', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
     addBox(svg, { x: 95, y: 6, w: 85, h: 24, cls: 'f3-svg-pill f3-node-in', labelKey: 'instr', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
 
-    // Solid observation + dashed (visuomotor) or solid (llm_act) instruction into inner frame
     addArrowPath(svg, 'M 46 30 L 46 40 L 92 40 L 92 49', { markerId: mid });
-    addArrowPath(svg, 'M 138 30 L 138 40 L 92 40 L 92 49', {
-      dashed: familyId === 'visuomotor',
-      markerId: mid
-    });
+    addArrowPath(svg, 'M 138 30 L 138 40 L 92 40 L 92 49', { dashed: familyId === 'visuomotor', markerId: mid });
 
-    svg.appendChild(svgEl('rect', { x: 6, y: 51, width: 172, height: 68, rx: 7, class: 'f3-svg-frame' }));
+    svg.appendChild(svgEl('rect', { x: 6, y: 51, width: 172, height: 68, rx: 6, class: 'f3-svg-frame' }));
     addBox(svg, {
       x: 20, y: 71, w: 144, h: 28, rx: 5,
       cls: 'f3-svg-model f3-node-model',
@@ -413,7 +395,7 @@ function buildFamilyDiagramSvg(familyId, uid) {
     addArrowPath(svg, 'M 46 30 L 46 40 L 92 40 L 92 49', { markerId: mid });
     addArrowPath(svg, 'M 138 30 L 138 40 L 92 40 L 92 49', { markerId: mid });
 
-    svg.appendChild(svgEl('rect', { x: 6, y: 51, width: 172, height: 68, rx: 7, class: 'f3-svg-frame' }));
+    svg.appendChild(svgEl('rect', { x: 6, y: 51, width: 172, height: 68, rx: 6, class: 'f3-svg-frame' }));
     addBox(svg, {
       x: 24, y: 56, w: 136, h: 22, rx: 5,
       cls: 'f3-svg-model f3-node-model',
@@ -444,9 +426,7 @@ function buildFamilyDiagramSvg(familyId, uid) {
     addArrowPath(svg, 'M 46 30 L 46 40 L 92 40 L 92 49', { markerId: mid });
     addArrowPath(svg, 'M 138 30 L 138 40 L 92 40 L 92 49', { markerId: mid });
 
-    svg.appendChild(svgEl('rect', { x: 6, y: 51, width: 172, height: 68, rx: 7, class: 'f3-svg-frame' }));
-
-    // Dashed conditioning link: World model -> up -> over -> down -> Action expert (exact paper figure arrow)
+    svg.appendChild(svgEl('rect', { x: 6, y: 51, width: 172, height: 68, rx: 6, class: 'f3-svg-frame' }));
     addArrowPath(svg, 'M 49 74 L 49 62 L 135 62 L 135 72', { dashed: true, markerId: mid });
 
     addBox(svg, {
@@ -481,8 +461,7 @@ function buildFamilyDiagramSvg(familyId, uid) {
     addArrowPath(svg, 'M 46 30 L 46 39 L 70 39 L 70 46', { markerId: mid });
     addArrowPath(svg, 'M 140 30 L 140 39 L 70 39 L 70 46', { markerId: mid });
 
-    // Whole-body solver frame
-    svg.appendChild(svgEl('rect', { x: 6, y: 48, width: 126, height: 114, rx: 7, class: 'f3-svg-frame f3-node-model' }));
+    svg.appendChild(svgEl('rect', { x: 6, y: 48, width: 126, height: 114, rx: 6, class: 'f3-svg-frame f3-node-model' }));
     const head = svgEl('text', { x: 69, y: 61, class: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
     head.dataset.nodeKey = 'wbSolver';
     svg.appendChild(head);
@@ -492,7 +471,6 @@ function buildFamilyDiagramSvg(familyId, uid) {
     addBox(svg, { x: 14, y: 122, w: 110, h: 21, rx: 4, cls: 'f3-svg-model', labelKey: 'taskPriorities', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
     svg.appendChild(svgEl('text', { x: 69, y: 152, class: 'f3-svg-txt f3-svg-txt-sm' }, '…'));
 
-    // Output arrow & pill
     addArrowPath(svg, 'M 132 105 L 145 105', { markerId: mid });
     addBox(svg, { x: 147, y: 92, w: 95, h: 26, cls: 'f3-svg-pill f3-node-out', labelKey: 'wbCmd', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
     return svg;
@@ -509,8 +487,7 @@ function buildFamilyDiagramSvg(familyId, uid) {
     addArrowPath(svg, 'M 46 30 L 46 39 L 70 39 L 70 46', { markerId: mid });
     addArrowPath(svg, 'M 140 30 L 140 39 L 70 39 L 70 46', { markerId: mid });
 
-    // Whole-body policy frame
-    svg.appendChild(svgEl('rect', { x: 6, y: 48, width: 126, height: 114, rx: 7, class: 'f3-svg-frame f3-node-model' }));
+    svg.appendChild(svgEl('rect', { x: 6, y: 48, width: 126, height: 114, rx: 6, class: 'f3-svg-frame f3-node-model' }));
     const head = svgEl('text', { x: 69, y: 61, class: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
     head.dataset.nodeKey = 'wbPolicy';
     svg.appendChild(head);
@@ -526,7 +503,7 @@ function buildFamilyDiagramSvg(familyId, uid) {
     return svg;
   }
 
-  // hybrid_wbc: Model-based alloc. + learned loco.
+  // hybrid_wbc
   const svg = svgEl('svg', { viewBox: '0 0 264 168', class: 'f3-card-svg', 'aria-hidden': 'true' });
   svg.style.color = 'var(--f3-wire)';
   svg.appendChild(buildMarkerDefs(uid));
@@ -537,14 +514,12 @@ function buildFamilyDiagramSvg(familyId, uid) {
   addArrowPath(svg, 'M 47 30 L 47 39 L 76 39 L 76 46', { markerId: mid });
   addArrowPath(svg, 'M 143 30 L 143 39 L 76 39 L 76 46', { markerId: mid });
 
-  // MPC outer container
-  svg.appendChild(svgEl('rect', { x: 6, y: 48, width: 138, height: 114, rx: 7, class: 'f3-svg-frame f3-node-model' }));
+  svg.appendChild(svgEl('rect', { x: 6, y: 48, width: 138, height: 114, rx: 6, class: 'f3-svg-frame f3-node-model' }));
   const mpcHead = svgEl('text', { x: 75, y: 60, class: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
   mpcHead.dataset.nodeKey = 'mpc';
   svg.appendChild(mpcHead);
-  svg.appendChild(svgEl('line', { x1: 6, y1: 69, x2: 144, y2: 69, class: 'f3-wire', opacity: '0.45' }));
+  svg.appendChild(svgEl('line', { x1: 6, y1: 69, x2: 144, y2: 69, class: 'f3-wire', opacity: '0.4' }));
 
-  // Inner fitted locomotion response chart box
   svg.appendChild(svgEl('rect', { x: 12, y: 73, width: 126, height: 84, rx: 5, class: 'f3-svg-model' }));
   const resp1 = svgEl('text', { x: 75, y: 82, class: 'f3-svg-txt f3-svg-txt-model', 'font-size': '8.8' });
   resp1.dataset.nodeKey = 'fittedResp1';
@@ -553,26 +528,23 @@ function buildFamilyDiagramSvg(familyId, uid) {
   resp2.dataset.nodeKey = 'fittedResp2';
   svg.appendChild(resp2);
 
-  // Step response plot
   svg.appendChild(svgEl('path', { d: 'M 20 102 L 20 126 L 130 126', class: 'f3-mpc-axis' }));
   svg.appendChild(svgEl('path', { d: 'M 22 123 L 44 123 L 44 106 L 124 106', class: 'f3-mpc-cmd' }));
   svg.appendChild(svgEl('path', { d: 'M 22 123 L 48 123 C 62 123 66 107 92 106 L 124 106', class: 'f3-mpc-loco' }));
   svg.appendChild(svgEl('text', { x: 126, y: 121, class: 'f3-svg-txt f3-svg-txt-muted', 'font-size': '8.5' }, 't'));
 
-  // Plot legend
   svg.appendChild(svgEl('line', { x1: 22, y1: 137, x2: 42, y2: 137, class: 'f3-mpc-cmd' }));
-  const legCmd = svgEl('text', { x: 47, y: 137, class: 'f3-svg-txt', 'text-anchor': 'start', 'font-size': '8.5' });
+  const legCmd = svgEl('text', { x: 47, y: 137, class: 'f3-svg-txt', 'font-size': '8.5' });
   legCmd.style.textAnchor = 'start';
   legCmd.dataset.nodeKey = 'cmdSpeed';
   svg.appendChild(legCmd);
 
   svg.appendChild(svgEl('line', { x1: 22, y1: 149, x2: 42, y2: 149, class: 'f3-mpc-loco' }));
-  const legLoco = svgEl('text', { x: 47, y: 149, class: 'f3-svg-txt', 'text-anchor': 'start', 'font-size': '8.5' });
+  const legLoco = svgEl('text', { x: 47, y: 149, class: 'f3-svg-txt', 'font-size': '8.5' });
   legLoco.style.textAnchor = 'start';
   legLoco.dataset.nodeKey = 'locoSpeed';
   svg.appendChild(legLoco);
 
-  // MPC -> Loco policy -> Whole-body cmd + MPC -> Whole-body cmd
   addArrowPath(svg, 'M 144 65 L 166 65', { markerId: mid });
   addBox(svg, {
     x: 168, y: 52, w: 90, h: 26, rx: 5,
@@ -587,38 +559,33 @@ function buildFamilyDiagramSvg(familyId, uid) {
   return svg;
 }
 
-function buildSpineArrowSvg(uid, { dashed = false } = {}) {
-  const svg = svgEl('svg', { viewBox: '0 0 24 22', width: '24', height: '22', 'aria-hidden': 'true' });
+function buildSpineArrowSvg(uid) {
+  const svg = svgEl('svg', { viewBox: '0 0 24 20', width: '24', height: '20', 'aria-hidden': 'true' });
   svg.style.color = 'var(--f3-wire)';
   svg.appendChild(buildMarkerDefs(uid));
-  addArrowPath(svg, 'M 12 1 L 12 19', { dashed, markerId: `${uid}-arr` });
+  addArrowPath(svg, 'M 12 1 L 12 17', { markerId: `${uid}-arr` });
   return svg;
 }
 
 function buildBridgeSvg(uid) {
-  const svg = svgEl('svg', { viewBox: '0 0 146 36', class: 'f3-bridge-svg', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  const svg = svgEl('svg', { viewBox: '0 0 146 32', class: 'f3-bridge-svg', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
   svg.style.color = 'var(--f3-wire)';
   svg.appendChild(buildMarkerDefs(uid));
-  addArrowPath(svg, 'M 73 0 L 73 34', { dashed: true, markerId: `${uid}-arr` });
+  addArrowPath(svg, 'M 73 0 L 73 30', { dashed: true, markerId: `${uid}-arr` });
   return svg;
 }
 
 function buildVignetteSvg(layerId, imageSrc) {
   const crop = VIGNETTE_CROPS[layerId];
-  const svg = svgEl('svg', {
-    viewBox: '0 0 500 410',
-    class: 'f3-vignette-svg',
-    role: 'img'
-  });
-  const img = svgEl('image', {
+  const svg = svgEl('svg', { viewBox: '0 0 500 410', class: 'f3-vignette-svg', role: 'img' });
+  svg.appendChild(svgEl('image', {
     href: imageSrc,
     x: -crop.x,
     y: -crop.y,
     width: 2600,
     height: 1529,
     preserveAspectRatio: 'none'
-  });
-  svg.appendChild(img);
+  }));
   return svg;
 }
 
@@ -631,13 +598,10 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
   const state = {
     lang: lang === 'zh' ? 'zh' : 'en',
     selected: { planning: 'llm_planner', acting: 'vla', controlling: 'mb_wbc' },
+    mobLayer: 'planning',
     focusedLayer: 'planning',
     focusedFamily: 'llm_planner',
-    playing: !reducedMotionMq.matches,
-    visible: true,
-    presetIdx: 1,
     activeStage: null,
-    activeBridge: null,
     hoverFamily: null
   };
 
@@ -655,74 +619,89 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
     timers.clear();
   }
 
-  // Root container
   container.innerHTML = '';
   const root = document.createElement('div');
   root.className = 'ifig-fig3';
   root.setAttribute('role', 'group');
 
-  // Toolbar
-  const toolbar = document.createElement('div');
-  toolbar.className = 'f3-toolbar';
+  // ---------- Top Shared .ifig-bar: Composed Path + One-Shot Replay .ifig-btn ----------
+  const bar = document.createElement('div');
+  bar.className = 'ifig-bar';
 
-  const routeBar = document.createElement('div');
-  routeBar.className = 'f3-route';
-  routeBar.setAttribute('aria-live', 'polite');
+  const pathWrap = document.createElement('div');
+  pathWrap.className = 'f3-path';
+  pathWrap.setAttribute('aria-live', 'polite');
 
-  const routeChips = {};
+  const pathNodes = {};
   LAYER_ORDER.forEach((layerId, i) => {
-    const chip = document.createElement('span');
-    chip.className = 'f3-route-chip';
-    chip.dataset.layer = layerId;
+    const node = document.createElement('span');
+    node.className = 'f3-path-node';
+    node.dataset.layer = layerId;
     const dot = document.createElement('span');
-    dot.className = `f3-dot is-${layerId[0]}`;
+    dot.className = `ifig-dot is-${layerId[0]}`;
     dot.setAttribute('aria-hidden', 'true');
     const txt = document.createElement('span');
-    chip.append(dot, txt);
-    routeChips[layerId] = { chip, txt };
-    routeBar.appendChild(chip);
+    node.append(dot, txt);
+    pathNodes[layerId] = { node, txt };
+    pathWrap.appendChild(node);
     if (i < LAYER_ORDER.length - 1) {
       const sep = document.createElement('span');
-      sep.className = 'f3-route-sep';
+      sep.className = 'f3-path-sep';
       sep.setAttribute('aria-hidden', 'true');
       sep.textContent = '→';
-      routeBar.appendChild(sep);
+      pathWrap.appendChild(sep);
     }
   });
 
-  const controls = document.createElement('div');
-  controls.className = 'f3-controls';
-
-  const btnPlay = document.createElement('button');
-  btnPlay.type = 'button';
-  btnPlay.className = 'f3-ctrl-btn is-primary';
-  btnPlay.innerHTML = `
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <polygon points="6,4 20,12 6,20"/>
-    </svg>
-    <span></span>
-  `;
-
   const btnReplay = document.createElement('button');
   btnReplay.type = 'button';
-  btnReplay.className = 'f3-ctrl-btn icon-only';
+  btnReplay.className = 'ifig-btn f3-replay-btn';
   btnReplay.innerHTML = `
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
     </svg>
+    <span class="f3-replay-lbl"></span>
   `;
 
-  controls.append(btnPlay, btnReplay);
-  toolbar.append(routeBar, controls);
-  root.appendChild(toolbar);
+  bar.append(pathWrap, btnReplay);
+  root.appendChild(bar);
 
-  // Main Diagram
+  // ---------- Phone-only 3-tab .ifig-seg (Planning | Acting | Controlling) ----------
+  const mobLayerSeg = document.createElement('div');
+  mobLayerSeg.className = 'ifig-seg f3-mob-layer-seg';
+  mobLayerSeg.setAttribute('role', 'tablist');
+  const mobLayerBtns = {};
+  LAYER_ORDER.forEach((layerId) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ifig-seg-btn';
+    btn.setAttribute('role', 'tab');
+    btn.dataset.layer = layerId;
+    const dot = document.createElement('span');
+    dot.className = `ifig-dot is-${layerId[0]}`;
+    dot.setAttribute('aria-hidden', 'true');
+    const lbl = document.createElement('span');
+    btn.append(dot, lbl);
+    btn.addEventListener('click', () => {
+      state.mobLayer = layerId;
+      state.focusedLayer = layerId;
+      state.focusedFamily = state.selected[layerId];
+      updateUi();
+      triggerPulse(layerId);
+    });
+    mobLayerBtns[layerId] = { btn, lbl };
+    mobLayerSeg.appendChild(btn);
+  });
+  root.appendChild(mobLayerSeg);
+
+  // ---------- Diagram ----------
   const diagram = document.createElement('div');
   diagram.className = 'f3-diagram';
 
   const bandEls = {};
   const familyEls = {};
-  const mobTabEls = {};
+  const mobChipEls = {};
+  const mobSignalNoteEls = {};
   const vignetteSvgs = {};
   const vignetteNotes = {};
   const layerHeadEls = {};
@@ -734,6 +713,16 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
   let cmdIoEl;
   let legendTextEl;
   let agentGroupHeadEl;
+
+  function selectFamily(layerId, familyId) {
+    state.hoverFamily = null;
+    state.selected[layerId] = familyId;
+    state.mobLayer = layerId;
+    state.focusedLayer = layerId;
+    state.focusedFamily = familyId;
+    updateUi();
+    triggerPulse(layerId);
+  }
 
   function createFamilyCard(layerId, familyId, { isSub = false } = {}) {
     const btn = document.createElement('button');
@@ -757,15 +746,7 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
 
     btn.append(head, body);
 
-    btn.addEventListener('click', () => {
-      state.playing = false;
-      state.hoverFamily = null;
-      state.selected[layerId] = familyId;
-      state.focusedLayer = layerId;
-      state.focusedFamily = familyId;
-      updateUi();
-      triggerCascadeFrom(layerId);
-    });
+    btn.addEventListener('click', () => selectFamily(layerId, familyId));
 
     btn.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse' || !finePointerMq.matches) return;
@@ -797,7 +778,7 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
     band.dataset.layer = layerId;
     bandEls[layerId] = band;
 
-    // 1. Left vignette
+    // 1. Vignette
     const vig = document.createElement('div');
     vig.className = 'f3-vignette';
     const vigFrame = document.createElement('div');
@@ -810,7 +791,7 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
     vignetteNotes[layerId] = vigNote;
     vig.append(vigFrame, vigNote);
 
-    // 2. Center spine
+    // 2. Center Spine
     const spine = document.createElement('div');
     spine.className = 'f3-spine';
 
@@ -853,7 +834,7 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
       spine.appendChild(legend);
     }
 
-    // 3. Right methods column
+    // 3. Methods column
     const methodsWrap = document.createElement('div');
     methodsWrap.className = 'f3-methods-wrap';
 
@@ -862,29 +843,25 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
     rail.setAttribute('aria-hidden', 'true');
     methodsWrap.appendChild(rail);
 
-    // Mobile family selector tabs
-    const mobTabs = document.createElement('div');
-    mobTabs.className = 'f3-mob-tabs';
-    mobTabs.setAttribute('role', 'tablist');
+    const mobSignalNote = document.createElement('div');
+    mobSignalNote.className = 'f3-mob-signal-note';
+    mobSignalNoteEls[layerId] = mobSignalNote;
+    methodsWrap.appendChild(mobSignalNote);
+
+    const mobChips = document.createElement('div');
+    mobChips.className = 'f3-mob-chips';
+    mobChips.setAttribute('role', 'group');
     LAYER_FAMILIES[layerId].forEach((fid) => {
-      const tab = document.createElement('button');
-      tab.type = 'button';
-      tab.className = 'f3-mob-tab';
-      tab.setAttribute('role', 'tab');
-      tab.dataset.layer = layerId;
-      tab.dataset.family = fid;
-      tab.addEventListener('click', () => {
-        state.playing = false;
-        state.selected[layerId] = fid;
-        state.focusedLayer = layerId;
-        state.focusedFamily = fid;
-        updateUi();
-        triggerCascadeFrom(layerId);
-      });
-      mobTabEls[fid] = tab;
-      mobTabs.appendChild(tab);
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'ifig-chip';
+      chip.dataset.layer = layerId;
+      chip.dataset.family = fid;
+      chip.addEventListener('click', () => selectFamily(layerId, fid));
+      mobChipEls[fid] = chip;
+      mobChips.appendChild(chip);
     });
-    methodsWrap.appendChild(mobTabs);
+    methodsWrap.appendChild(mobChips);
 
     if (layerId === 'planning') {
       const grid = document.createElement('div');
@@ -919,7 +896,6 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
     band.append(vig, spine, methodsWrap);
     diagram.appendChild(band);
 
-    // Inter-layer bridge (Subtask / Action)
     if (layerId === 'planning' || layerId === 'acting') {
       const bridgeKey = layerId === 'planning' ? 'subtask' : 'action';
       const bridge = document.createElement('div');
@@ -939,18 +915,16 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
 
   root.appendChild(diagram);
 
-  // Editorial Readout Bar
+  // ---------- Shared .ifig-readout Footer ----------
   const readout = document.createElement('div');
-  readout.className = 'f3-readout';
+  readout.className = 'ifig-readout';
   readout.setAttribute('aria-live', 'polite');
   const readoutMain = document.createElement('div');
-  readoutMain.className = 'f3-readout-main';
   const readoutKicker = document.createElement('span');
   readoutKicker.className = 'f3-readout-kicker';
-  const readoutTitle = document.createElement('span');
-  readoutTitle.className = 'f3-readout-title';
+  const readoutTitle = document.createElement('strong');
   const readoutDesc = document.createElement('span');
-  readoutMain.append(readoutKicker, readoutTitle, readoutDesc);
+  readoutMain.append(readoutKicker, readoutTitle, ' ', readoutDesc);
   const readoutHint = document.createElement('span');
   readoutHint.className = 'f3-readout-hint';
   readout.append(readoutMain, readoutHint);
@@ -960,29 +934,21 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
 
   function renderReadout(layerId, familyId) {
     const t = COPY[state.lang];
-    const fam = t.families[familyId];
-    const lay = t.layers[layerId];
     readoutKicker.dataset.layer = layerId;
-    readoutKicker.textContent = lay.name;
-    readoutTitle.textContent = fam.title;
-    readoutDesc.textContent = fam.desc;
+    readoutKicker.textContent = t.layers[layerId].name;
+    readoutTitle.textContent = t.families[familyId].title;
+    readoutDesc.textContent = t.families[familyId].desc;
     readoutHint.textContent = t.hint;
   }
 
   function applyTexts() {
     const t = COPY[state.lang];
     root.setAttribute('aria-label', t.ariaRoot);
+    mobLayerSeg.setAttribute('aria-label', t.layerTabsAria);
 
-    btnPlay.setAttribute('aria-pressed', String(state.playing));
-    btnPlay.querySelector('span').textContent = state.playing ? t.pause : t.play;
-    const playPoly = btnPlay.querySelector('svg');
-    if (state.playing) {
-      playPoly.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
-    } else {
-      playPoly.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
-    }
     btnReplay.title = t.replay;
     btnReplay.setAttribute('aria-label', t.replay);
+    btnReplay.querySelector('.f3-replay-lbl').textContent = t.replay;
 
     goalSignalEl.textContent = t.goalAndScene;
     cmdSignalEl.textContent = t.wholeBodyCmds;
@@ -998,27 +964,29 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
       layerSubEls[layerId].textContent = l.sub;
       vignetteNotes[layerId].textContent = l.vignetteNote;
       vignetteSvgs[layerId].setAttribute('aria-label', l.vignetteAlt);
-      routeChips[layerId].txt.textContent = t.families[state.selected[layerId]].short;
+      mobLayerBtns[layerId].lbl.textContent = l.name;
+      mobSignalNoteEls[layerId].textContent = l.flowNote;
+      pathNodes[layerId].txt.textContent = t.families[state.selected[layerId]].short;
     });
 
     for (const [fid, entry] of Object.entries(familyEls)) {
       const f = t.families[fid];
       entry.titleSpan.textContent = f.title;
-      mobTabEls[fid].textContent = f.short;
+      mobChipEls[fid].textContent = f.short;
       entry.svg.querySelectorAll('[data-node-key]').forEach((node) => {
         const key = node.dataset.nodeKey;
         if (t.nodes[key]) node.textContent = t.nodes[key];
       });
     }
 
-    const activeReadoutLayer = state.hoverFamily ? state.hoverFamily.layerId : state.focusedLayer;
-    const activeReadoutFam = state.hoverFamily ? state.hoverFamily.familyId : state.focusedFamily;
-    renderReadout(activeReadoutLayer, activeReadoutFam);
+    const rLayer = state.hoverFamily ? state.hoverFamily.layerId : state.focusedLayer;
+    const rFam = state.hoverFamily ? state.hoverFamily.familyId : state.focusedFamily;
+    renderReadout(rLayer, rFam);
   }
 
   function clearFlowClasses() {
     Object.values(bandEls).forEach((b) => b.classList.remove('is-stage-active'));
-    Object.values(routeChips).forEach(({ chip }) => chip.classList.remove('is-pulsing'));
+    Object.values(pathNodes).forEach(({ node }) => node.classList.remove('is-pulsing'));
     Object.values(bridgeEls).forEach(({ bridge }) => bridge.classList.remove('is-active', 'is-flowing'));
     goalIoEl.classList.remove('is-flowing');
     goalSignalEl.classList.remove('is-lit');
@@ -1033,42 +1001,41 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
   function updateUi() {
     LAYER_ORDER.forEach((layerId) => {
       const selId = state.selected[layerId];
+      const isMobActive = state.mobLayer === layerId;
+      bandEls[layerId].classList.toggle('is-mob-layer-active', isMobActive);
+      mobLayerBtns[layerId].btn.setAttribute('aria-selected', String(isMobActive));
+
       LAYER_FAMILIES[layerId].forEach((fid) => {
         const isSel = fid === selId;
         const { btn } = familyEls[fid];
         btn.classList.toggle('is-selected', isSel);
-        btn.classList.toggle('is-dim', !isSel);
         btn.classList.toggle('is-mob-hidden', !isSel);
         btn.setAttribute('aria-pressed', String(isSel));
-        mobTabEls[fid].setAttribute('aria-selected', String(isSel));
+        mobChipEls[fid].setAttribute('aria-pressed', String(isSel));
       });
     });
     applyTexts();
   }
 
-  /** Run a smooth downward signal cascade starting at startLayer */
-  function triggerCascadeFrom(startLayer, { onComplete } = {}) {
+  /** One-shot ~1800 ms signal pulse down the composed route (only on user action) */
+  function triggerPulse(startLayer) {
     clearTimers();
     clearFlowClasses();
 
     if (reducedMotionMq.matches) {
-      const fid = state.selected[startLayer];
-      bandEls[startLayer].classList.add('is-stage-active');
-      familyEls[fid].btn.classList.add('is-phase-in', 'is-phase-model', 'is-phase-out');
       return;
     }
 
     const startIdx = LAYER_ORDER.indexOf(startLayer);
     const stages = LAYER_ORDER.slice(startIdx);
-    const stageDur = 1450;
-    const bridgeDur = 420;
+    const stageDur = Math.round(1620 / Math.max(1, stages.length));
+    const bridgeDur = 120;
 
     let offset = 0;
-
     if (startLayer === 'planning') {
       goalIoEl.classList.add('is-flowing');
       goalSignalEl.classList.add('is-lit');
-      offset = 240;
+      offset = 90;
     }
 
     stages.forEach((layerId, i) => {
@@ -1078,119 +1045,49 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
       schedule(() => {
         clearFlowClasses();
         state.activeStage = layerId;
-        state.focusedLayer = layerId;
-        state.focusedFamily = fid;
         if (layerId === 'planning') {
           goalIoEl.classList.add('is-flowing');
           goalSignalEl.classList.add('is-lit');
         }
         bandEls[layerId].classList.add('is-stage-active');
-        routeChips[layerId].chip.classList.add('is-pulsing');
-        const btn = familyEls[fid].btn;
-        btn.classList.add('is-flowing', 'is-phase-in');
-        if (!state.hoverFamily) renderReadout(layerId, fid);
+        pathNodes[layerId].node.classList.add('is-pulsing');
+        familyEls[fid].btn.classList.add('is-flowing', 'is-phase-in');
       }, t0);
 
       schedule(() => {
-        const btn = familyEls[fid].btn;
-        btn.classList.add('is-phase-model');
-      }, t0 + 440);
+        familyEls[fid].btn.classList.add('is-phase-model');
+      }, t0 + Math.round(stageDur * 0.32));
 
       schedule(() => {
-        const btn = familyEls[fid].btn;
-        btn.classList.add('is-phase-out');
-      }, t0 + 960);
+        familyEls[fid].btn.classList.add('is-phase-out');
+      }, t0 + Math.round(stageDur * 0.66));
 
       if (layerId === 'planning' || layerId === 'acting') {
         const bridgeKey = layerId === 'planning' ? 'subtask' : 'action';
         schedule(() => {
           bridgeEls[bridgeKey].bridge.classList.add('is-active', 'is-flowing');
-        }, t0 + stageDur - 120);
+        }, t0 + stageDur - 60);
       } else {
         schedule(() => {
           cmdIoEl.classList.add('is-flowing');
           cmdSignalEl.classList.add('is-lit');
-        }, t0 + stageDur - 120);
+        }, t0 + stageDur - 60);
       }
     });
 
-    const totalMs = offset + stages.length * (stageDur + bridgeDur) + 460;
+    const totalMs = offset + stages.length * (stageDur + bridgeDur) + 120;
     schedule(() => {
       state.activeStage = null;
-      if (onComplete) onComplete();
+      clearFlowClasses();
     }, totalMs);
   }
 
-  function runAutoplayCycle() {
-    if (!state.playing || !state.visible || reducedMotionMq.matches) return;
-    const preset = CASCADE_PRESETS[state.presetIdx % CASCADE_PRESETS.length];
-    state.selected = { ...preset };
-    state.focusedLayer = 'planning';
-    state.focusedFamily = preset.planning;
-    updateUi();
-    triggerCascadeFrom('planning', {
-      onComplete: () => {
-        if (!state.playing || !state.visible || reducedMotionMq.matches) return;
-        state.presetIdx = (state.presetIdx + 1) % CASCADE_PRESETS.length;
-        schedule(runAutoplayCycle, 550);
-      }
-    });
-  }
-
-  btnPlay.addEventListener('click', () => {
-    if (reducedMotionMq.matches) return;
-    state.playing = !state.playing;
-    applyTexts();
-    if (state.playing) {
-      runAutoplayCycle();
-    } else {
-      clearTimers();
-      clearFlowClasses();
-      state.activeStage = null;
-    }
-  });
-
   btnReplay.addEventListener('click', () => {
-    state.playing = false;
-    applyTexts();
-    triggerCascadeFrom('planning');
+    triggerPulse('planning');
   });
 
-  // Pause autoplay when scrolled off screen
-  const io = new IntersectionObserver(
-    (entries) => {
-      const entry = entries[0];
-      if (!entry) return;
-      state.visible = entry.isIntersecting;
-      if (!state.visible) {
-        clearTimers();
-        clearFlowClasses();
-      } else if (state.playing && !reducedMotionMq.matches) {
-        runAutoplayCycle();
-      }
-    },
-    { threshold: 0.15 }
-  );
-  io.observe(root);
-
-  const onReducedMotionChange = (e) => {
-    if (e.matches) {
-      state.playing = false;
-      clearTimers();
-      clearFlowClasses();
-      updateUi();
-    }
-  };
-  reducedMotionMq.addEventListener('change', onReducedMotionChange);
-
-  // Initial render
+  // Initial render: full, calm, un-dimmed static overview (zero autoplay)
   updateUi();
-  if (state.playing) {
-    schedule(runAutoplayCycle, 350);
-  } else {
-    bandEls.planning.classList.add('is-stage-active');
-    familyEls[state.selected.planning].btn.classList.add('is-phase-in', 'is-phase-model', 'is-phase-out');
-  }
 
   return {
     setLang(nextLang) {
@@ -1199,8 +1096,6 @@ export function mount(container, { lang = 'en', imageSrc } = {}) {
     },
     destroy() {
       clearTimers();
-      io.disconnect();
-      reducedMotionMq.removeEventListener('change', onReducedMotionChange);
       container.innerHTML = '';
     }
   };

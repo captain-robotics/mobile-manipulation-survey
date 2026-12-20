@@ -1,6 +1,8 @@
 /**
- * Fig. 12 — Task Success Rates Across Seven Simulated Mobile Manipulation Capabilities
+ * Fig. 12 — Task Success Rates Across Seven Simulated Capabilities (R1)
  * Pure ES module, zero dependencies, Ora palette via CSS variables only.
+ * No autoplay: opens in full un-dimmed state with one merged .ifig-bar
+ * (line-mode .ifig-seg left + non-interactive .ifig-legend right).
  * Data verified verbatim against benchmark-results.webp and Table tab:benchmark-results.
  *
  * API:
@@ -9,19 +11,16 @@
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-
 const TYPE_ORDER = ['agent', 'vla', 'wam', 'policy', 'hybrid'];
 
 const COPY = {
   en: {
     ariaRoot: 'Interactive seven-axis radar chart of task success rates across simulated mobile manipulation capabilities',
+    lineAria: 'Leading line visibility',
     lineBoth: 'Both lines',
     lineAgent: 'Agent-based',
     lineNonagent: 'Non-agent-based',
-    playTour: 'Cycle axes',
-    pauseTour: 'Pause',
-    top5Kicker: 'Top 5 per setting',
-    notReportedZero: 'Not reported (shown at 0%)',
+    notReportedShort: 'Not reported (0%)',
     bestAgent: 'Best Agent',
     bestNonagent: 'Best Non-agent',
     notReported: 'Not reported',
@@ -29,11 +28,17 @@ const COPY = {
     groupAgent: 'Agent-based',
     groupNonagent: 'Non-agent-based',
     rankPrefix: '#',
-    inSetting: 'within',
     interfaceLbl: 'Interface',
     noReportedAgentTt: 'No agent-based result reported in this setting (plotted at 0%).',
     noReportedNonagentTt: 'No non-agent-based result reported in this setting (plotted at 0%).',
     types: {
+      agent: 'Agent',
+      vla: 'VLA',
+      wam: 'WAM',
+      policy: 'Other policy',
+      hybrid: 'Hybrid'
+    },
+    typesFull: {
       agent: 'Agent',
       vla: 'VLA',
       wam: 'WAM',
@@ -43,13 +48,11 @@ const COPY = {
   },
   zh: {
     ariaRoot: '七项移动操作仿真能力维度任务成功率交互雷达图',
+    lineAria: '选择领先线显示',
     lineBoth: '双线对比',
     lineAgent: '智能体领先线',
     lineNonagent: '非智能体领先线',
-    playTour: '轮播维度',
-    pauseTour: '暂停',
-    top5Kicker: '各设置前五',
-    notReportedZero: '未报告（示于 0%）',
+    notReportedShort: '未报告 (0%)',
     bestAgent: '最佳智能体',
     bestNonagent: '最佳非智能体',
     notReported: '未报告',
@@ -57,11 +60,17 @@ const COPY = {
     groupAgent: '智能体方法',
     groupNonagent: '非智能体方法',
     rankPrefix: '#',
-    inSetting: '设置内排名 ·',
     interfaceLbl: '控制接口',
     noReportedAgentTt: '该设置下未报告智能体方法结果（以 0% 空心圆标示）。',
     noReportedNonagentTt: '该设置下未报告非智能体方法结果（以 0% 空心圆标示）。',
     types: {
+      agent: '智能体',
+      vla: 'VLA',
+      wam: 'WAM',
+      policy: '其他策略',
+      hybrid: '混合系统'
+    },
+    typesFull: {
       agent: '智能体',
       vla: 'VLA',
       wam: 'WAM',
@@ -71,10 +80,6 @@ const COPY = {
   }
 };
 
-/**
- * Exact 7 axes (clockwise from 12 o'clock) and all 35 verified top-5 entries.
- * Source: benchmark-results.webp + Table tab:benchmark-results (_snapshots/ol-1220a/Sections/appendix.tex).
- */
 const AXES = [
   {
     id: 'active_perception',
@@ -228,9 +233,7 @@ const RINGS = [0, 20, 40, 60, 80];
 
 function svgEl(tag, attrs = {}, text) {
   const el = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    el.setAttribute(k, String(v));
-  }
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
   if (text !== undefined) el.textContent = text;
   return el;
 }
@@ -247,11 +250,9 @@ function polarPoint(idx, r, tangentShift = 0) {
   const a = axisAngle(idx);
   const cos = Math.cos(a);
   const sin = Math.sin(a);
-  const tx = -sin;
-  const ty = cos;
   return {
-    x: CX + cos * r + tx * tangentShift,
-    y: CY + sin * r + ty * tangentShift
+    x: CX + cos * r + -sin * tangentShift,
+    y: CY + sin * r + cos * tangentShift
   };
 }
 
@@ -273,35 +274,29 @@ function wedgePath(idx) {
 }
 
 export function mount(container, { lang = 'en' } = {}) {
-  const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointerMq = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   const state = {
     lang: lang === 'zh' ? 'zh' : 'en',
-    lineMode: 'both', // 'both' | 'agent' | 'nonagent'
-    activeTypes: new Set(TYPE_ORDER),
-    pinnedAxis: 'long_horizon',
+    lineMode: 'both',
+    pinnedAxis: null,       // null at rest => full un-dimmed overview of all 7 dimensions
     hoverAxis: null,
-    selectedDot: null, // { axisId, entryIdx } | { axisId, nrGroup }
-    playing: !reducedMotionMq.matches,
-    visible: true,
-    tourIdx: 6 // starts on Long-Horizon Planning
+    detailAxis: 'long_horizon',
+    selectedDot: null
   };
-
-  let tourTimer = null;
 
   container.innerHTML = '';
   const root = document.createElement('div');
   root.className = 'ifig-fig12';
   root.setAttribute('role', 'group');
 
-  // ---------- Top Toolbar ----------
-  const toolbar = document.createElement('div');
-  toolbar.className = 'f12-toolbar';
+  // ---------- Single Merged .ifig-bar: .ifig-seg (left) + .ifig-legend (right) ----------
+  const bar = document.createElement('div');
+  bar.className = 'ifig-bar';
 
-  const lineTabs = document.createElement('div');
-  lineTabs.className = 'f12-line-tabs';
-  lineTabs.setAttribute('role', 'group');
+  const lineSeg = document.createElement('div');
+  lineSeg.className = 'ifig-seg';
+  lineSeg.setAttribute('role', 'group');
 
   const lineBtns = {};
   [
@@ -311,7 +306,7 @@ export function mount(container, { lang = 'en' } = {}) {
   ].forEach(({ id, swatch }) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'f12-btn';
+    btn.className = 'ifig-seg-btn';
     btn.dataset.line = id;
     if (swatch) {
       const sw = document.createElement('span');
@@ -326,101 +321,50 @@ export function mount(container, { lang = 'en' } = {}) {
       updateUi();
     });
     lineBtns[id] = { btn, lbl };
-    lineTabs.appendChild(btn);
+    lineSeg.appendChild(btn);
   });
 
-  const controls = document.createElement('div');
-  controls.className = 'f12-controls';
-  const btnTour = document.createElement('button');
-  btnTour.type = 'button';
-  btnTour.className = 'f12-ctrl-btn';
-  btnTour.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"></svg><span></span>`;
-  btnTour.addEventListener('click', () => {
-    if (reducedMotionMq.matches) return;
-    state.playing = !state.playing;
-    if (state.playing) startTour();
-    else stopTour();
-    updateUi();
-  });
-  controls.appendChild(btnTour);
-
-  toolbar.append(lineTabs, controls);
-  root.appendChild(toolbar);
-
-  // ---------- Type Filter Legend Bar ----------
-  const legendBar = document.createElement('div');
-  legendBar.className = 'f12-legend-bar';
-
-  const typeFilters = document.createElement('div');
-  typeFilters.className = 'f12-type-filters';
-  const legendKicker = document.createElement('span');
-  legendKicker.className = 'f12-legend-kicker';
-  typeFilters.appendChild(legendKicker);
-
-  const typeBtns = {};
+  // Non-interactive inline legend with 7px dots
+  const legend = document.createElement('div');
+  legend.className = 'ifig-legend';
+  const legendItems = {};
   TYPE_ORDER.forEach((typeId) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'f12-type-pill';
-    btn.dataset.type = typeId;
-    const sw = document.createElement('span');
-    sw.className = 'f12-dot-swatch';
-    sw.dataset.type = typeId;
-    sw.setAttribute('aria-hidden', 'true');
-    const lbl = document.createElement('span');
-    btn.append(sw, lbl);
-    btn.addEventListener('click', () => {
-      stopTour();
-      state.playing = false;
-      if (state.activeTypes.size === TYPE_ORDER.length) {
-        // Clicking one pill isolates it immediately for fast exploration
-        state.activeTypes = new Set([typeId]);
-      } else if (state.activeTypes.has(typeId) && state.activeTypes.size === 1) {
-        // Clicking the only active pill restores all
-        state.activeTypes = new Set(TYPE_ORDER);
-      } else if (state.activeTypes.has(typeId)) {
-        state.activeTypes.delete(typeId);
-      } else {
-        state.activeTypes.add(typeId);
-      }
-      updateUi();
-    });
-    typeBtns[typeId] = { btn, lbl };
-    typeFilters.appendChild(btn);
+    const item = document.createElement('span');
+    item.className = 'ifig-legend-item';
+    const dot = document.createElement('span');
+    dot.className = 'f12-dot-swatch';
+    dot.dataset.type = typeId;
+    dot.setAttribute('aria-hidden', 'true');
+    const txt = document.createElement('span');
+    item.append(dot, txt);
+    legendItems[typeId] = txt;
+    legend.appendChild(item);
   });
-
-  const legendMeta = document.createElement('div');
-  legendMeta.className = 'f12-legend-meta';
-  const openCircles = document.createElement('span');
-  openCircles.className = 'f12-open-circles';
+  const nrLegendItem = document.createElement('span');
+  nrLegendItem.className = 'ifig-legend-item';
   const ringA = document.createElement('span');
   ringA.className = 'f12-open-ring';
   ringA.setAttribute('aria-hidden', 'true');
   const ringB = document.createElement('span');
   ringB.className = 'f12-open-ring is-nonagent';
   ringB.setAttribute('aria-hidden', 'true');
-  const openText = document.createElement('span');
-  openCircles.append(ringA, ringB, openText);
-  legendMeta.appendChild(openCircles);
+  const nrLegendTxt = document.createElement('span');
+  nrLegendItem.append(ringA, ringB, nrLegendTxt);
+  legend.appendChild(nrLegendItem);
 
-  legendBar.append(typeFilters, legendMeta);
-  root.appendChild(legendBar);
+  bar.append(lineSeg, legend);
+  root.appendChild(bar);
 
-  // ---------- Main Board: 7 Side Cards + Center Radar ----------
+  // ---------- Main Board: 7 Side Cards + Center Radar + Phone 2-Col Chip Grid ----------
   const board = document.createElement('div');
   board.className = 'f12-board';
 
-  // Center Radar Wrap
   const radarWrap = document.createElement('div');
   radarWrap.className = 'f12-radar-wrap';
 
-  const svg = svgEl('svg', {
-    viewBox: '0 0 570 506',
-    class: 'f12-radar-svg',
-    role: 'img'
-  });
+  const svg = svgEl('svg', { viewBox: '0 0 570 506', class: 'f12-radar-svg', role: 'img' });
 
-  // 1. Alternating heptagon rings (80 -> 0)
+  // Rings
   const ringsGroup = svgEl('g', { 'aria-hidden': 'true' });
   ringsGroup.appendChild(svgEl('polygon', { points: ringPolygonPoints(R_CAP), class: 'f12-ring-poly is-even' }));
   [80, 60, 40, 20, 0].forEach((val, idx) => {
@@ -429,7 +373,7 @@ export function mount(container, { lang = 'en' } = {}) {
   });
   svg.appendChild(ringsGroup);
 
-  // 2. Highlight wedges + Spokes + Axis captions + Hit wedges
+  // Wedges, spokes, axis labels
   const wedgesGroup = svgEl('g');
   const spokesGroup = svgEl('g');
   const wedgeEls = {};
@@ -437,6 +381,18 @@ export function mount(container, { lang = 'en' } = {}) {
   const vertexEls = {};
   const axisCapEls = {};
   const axisHitEls = {};
+
+  function toggleAxisFocus(axisId) {
+    state.selectedDot = null;
+    hideTooltip();
+    if (state.pinnedAxis === axisId) {
+      state.pinnedAxis = null;
+    } else {
+      state.pinnedAxis = axisId;
+      state.detailAxis = axisId;
+    }
+    updateUi();
+  }
 
   AXES.forEach((axis, i) => {
     const wedge = svgEl('path', { d: wedgePath(i), class: 'f12-wedge' });
@@ -446,21 +402,14 @@ export function mount(container, { lang = 'en' } = {}) {
     const p0 = polarPoint(i, R0);
     const pOut = polarPoint(i, R_CAP);
     const spoke = svgEl('line', {
-      x1: p0.x.toFixed(1),
-      y1: p0.y.toFixed(1),
-      x2: pOut.x.toFixed(1),
-      y2: pOut.y.toFixed(1),
+      x1: p0.x.toFixed(1), y1: p0.y.toFixed(1),
+      x2: pOut.x.toFixed(1), y2: pOut.y.toFixed(1),
       class: 'f12-spoke'
     });
     spokeEls[axis.id] = spoke;
     spokesGroup.appendChild(spoke);
 
-    const vDot = svgEl('circle', {
-      cx: pOut.x.toFixed(1),
-      cy: pOut.y.toFixed(1),
-      r: '3',
-      class: 'f12-vertex-dot'
-    });
+    const vDot = svgEl('circle', { cx: pOut.x.toFixed(1), cy: pOut.y.toFixed(1), r: '3', class: 'f12-vertex-dot' });
     vertexEls[axis.id] = vDot;
     spokesGroup.appendChild(vDot);
 
@@ -478,15 +427,11 @@ export function mount(container, { lang = 'en' } = {}) {
     axisCapEls[axis.id] = cap;
     spokesGroup.appendChild(cap);
 
-    const hit = svgEl('path', {
-      d: wedgePath(i),
-      class: 'f12-axis-hit',
-      role: 'button',
-      tabindex: '0'
-    });
+    const hit = svgEl('path', { d: wedgePath(i), class: 'f12-axis-hit', role: 'button', tabindex: '0' });
     hit.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse' || !finePointerMq.matches) return;
       state.hoverAxis = axis.id;
+      state.detailAxis = axis.id;
       updateUi();
     });
     hit.addEventListener('pointerleave', (e) => {
@@ -496,19 +441,11 @@ export function mount(container, { lang = 'en' } = {}) {
         updateUi();
       }
     });
-    const pickAxis = () => {
-      stopTour();
-      state.playing = false;
-      state.pinnedAxis = axis.id;
-      state.selectedDot = null;
-      hideTooltip();
-      updateUi();
-    };
-    hit.addEventListener('click', pickAxis);
+    hit.addEventListener('click', () => toggleAxisFocus(axis.id));
     hit.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        pickAxis();
+        toggleAxisFocus(axis.id);
       }
     });
     axisHitEls[axis.id] = hit;
@@ -517,7 +454,7 @@ export function mount(container, { lang = 'en' } = {}) {
 
   svg.append(wedgesGroup, spokesGroup);
 
-  // 3. Ring percentage labels along bottom midline (matching benchmark-results.webp)
+  // Ring percentage labels
   const ringLabelsGroup = svgEl('g', { 'aria-hidden': 'true' });
   RINGS.forEach((val) => {
     const r = valToRadius(val);
@@ -526,45 +463,34 @@ export function mount(container, { lang = 'en' } = {}) {
   });
   svg.appendChild(ringLabelsGroup);
 
-  // 4. Leading Agent-based (dashed) and Non-agent-based (solid) polygons
-  const agentPts = AXES.map((axis, i) => {
-    const r = valToRadius(axis.bestAgent ? axis.bestAgent.val : 0);
-    const p = polarPoint(i, r);
+  // Leading polygons
+  const agentPts = AXES.map((a, i) => {
+    const p = polarPoint(i, valToRadius(a.bestAgent ? a.bestAgent.val : 0));
+    return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+  }).join(' ');
+  const nonagentPts = AXES.map((a, i) => {
+    const p = polarPoint(i, valToRadius(a.bestNonagent ? a.bestNonagent.val : 0));
     return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
   }).join(' ');
 
-  const nonagentPts = AXES.map((axis, i) => {
-    const r = valToRadius(axis.bestNonagent ? axis.bestNonagent.val : 0);
-    const p = polarPoint(i, r);
-    return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
-  }).join(' ');
+  svg.append(
+    svgEl('polygon', { points: nonagentPts, class: 'f12-poly-nonagent' }),
+    svgEl('polygon', { points: agentPts, class: 'f12-poly-agent' })
+  );
 
-  const polyNonagent = svgEl('polygon', { points: nonagentPts, class: 'f12-poly-nonagent' });
-  const polyAgent = svgEl('polygon', { points: agentPts, class: 'f12-poly-agent' });
-  svg.append(polyNonagent, polyAgent);
-
-  // 5. Open circles at 0% for Not Reported categories
+  // Not-reported open circles at 0%
   const nrGroup = svgEl('g');
   AXES.forEach((axis, i) => {
     const p0 = polarPoint(i, R0);
-    if (!axis.bestAgent) {
+    const addNr = (group) => {
       const c = svgEl('circle', {
-        cx: p0.x.toFixed(1),
-        cy: p0.y.toFixed(1),
-        r: '5.5',
-        class: 'f12-nr-dot f12-nr-agent',
-        role: 'button',
-        tabindex: '0'
+        cx: p0.x.toFixed(1), cy: p0.y.toFixed(1), r: '5.5',
+        class: `f12-nr-dot f12-nr-${group}`,
+        role: 'button', tabindex: '0'
       });
-      const showNr = () => {
-        state.pinnedAxis = axis.id;
-        state.selectedDot = { axisId: axis.id, nrGroup: 'agent' };
-        updateUi();
-        showTooltipForNr(axis, 'agent', p0);
-      };
       c.addEventListener('pointerenter', (e) => {
         if (e.pointerType !== 'mouse' || !finePointerMq.matches) return;
-        showTooltipForNr(axis, 'agent', p0);
+        showTooltipForNr(axis, group, p0);
       });
       c.addEventListener('pointerleave', (e) => {
         if (e.pointerType !== 'mouse') return;
@@ -572,56 +498,26 @@ export function mount(container, { lang = 'en' } = {}) {
       });
       c.addEventListener('click', (e) => {
         e.stopPropagation();
-        stopTour();
-        state.playing = false;
-        showNr();
-      });
-      c.addEventListener('focus', () => showTooltipForNr(axis, 'agent', p0));
-      c.addEventListener('blur', () => { if (!state.selectedDot) hideTooltip(); });
-      nrGroup.appendChild(c);
-    }
-    if (!axis.bestNonagent) {
-      const c = svgEl('circle', {
-        cx: p0.x.toFixed(1),
-        cy: p0.y.toFixed(1),
-        r: '5.5',
-        class: 'f12-nr-dot f12-nr-nonagent',
-        role: 'button',
-        tabindex: '0'
-      });
-      const showNr = () => {
         state.pinnedAxis = axis.id;
-        state.selectedDot = { axisId: axis.id, nrGroup: 'nonagent' };
+        state.detailAxis = axis.id;
+        state.selectedDot = { axisId: axis.id, nrGroup: group };
         updateUi();
-        showTooltipForNr(axis, 'nonagent', p0);
-      };
-      c.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'mouse' || !finePointerMq.matches) return;
-        showTooltipForNr(axis, 'nonagent', p0);
+        showTooltipForNr(axis, group, p0);
       });
-      c.addEventListener('pointerleave', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        if (!state.selectedDot) hideTooltip();
-      });
-      c.addEventListener('click', (e) => {
-        e.stopPropagation();
-        stopTour();
-        state.playing = false;
-        showNr();
-      });
-      c.addEventListener('focus', () => showTooltipForNr(axis, 'nonagent', p0));
+      c.addEventListener('focus', () => showTooltipForNr(axis, group, p0));
       c.addEventListener('blur', () => { if (!state.selectedDot) hideTooltip(); });
       nrGroup.appendChild(c);
-    }
+    };
+    if (!axis.bestAgent) addNr('agent');
+    if (!axis.bestNonagent) addNr('nonagent');
   });
   svg.appendChild(nrGroup);
 
-  // 6. All 35 Top-5 Entry Dots
+  // All 35 top-5 entry dots
   const dotsGroup = svgEl('g');
   const dotEls = [];
 
   AXES.forEach((axis, axisIdx) => {
-    // Render non-leading dots first, leading dots on top
     const ordered = axis.entries.map((entry, entryIdx) => ({ entry, entryIdx }));
     ordered.sort((a, b) => b.entry.rank - a.entry.rank);
 
@@ -639,54 +535,34 @@ export function mount(container, { lang = 'en' } = {}) {
         tabindex: '0'
       });
 
-      // Larger invisible hit circle for easy touch/hover
       g.appendChild(svgEl('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: '12', fill: 'transparent' }));
-      g.appendChild(svgEl('circle', {
-        cx: p.x.toFixed(1),
-        cy: p.y.toFixed(1),
-        r: isLeadAgent || isLeadNonagent ? '9.5' : '8',
-        class: 'f12-dot-halo'
-      }));
-      g.appendChild(svgEl('circle', {
-        cx: p.x.toFixed(1),
-        cy: p.y.toFixed(1),
-        r: isLeadAgent || isLeadNonagent ? '6.2' : '5.2',
-        class: 'f12-dot-core'
-      }));
+      g.appendChild(svgEl('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: isLeadAgent || isLeadNonagent ? '9.5' : '8', class: 'f12-dot-halo' }));
+      g.appendChild(svgEl('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: isLeadAgent || isLeadNonagent ? '6.2' : '5.2', class: 'f12-dot-core' }));
 
       g.addEventListener('pointerenter', (e) => {
         if (e.pointerType !== 'mouse' || !finePointerMq.matches) return;
         state.hoverAxis = axis.id;
+        state.detailAxis = axis.id;
         updateUi();
         showTooltipForEntry(axis, entry, p);
       });
       g.addEventListener('pointerleave', (e) => {
         if (e.pointerType !== 'mouse') return;
         state.hoverAxis = null;
-        if (state.selectedDot) {
-          refreshSelectedTooltip();
-        } else {
-          hideTooltip();
-        }
+        if (state.selectedDot) refreshSelectedTooltip();
+        else hideTooltip();
         updateUi();
       });
       const selectDot = () => {
-        stopTour();
-        state.playing = false;
         state.pinnedAxis = axis.id;
+        state.detailAxis = axis.id;
         state.selectedDot = { axisId: axis.id, entryIdx };
         updateUi();
         showTooltipForEntry(axis, entry, p);
       };
-      g.addEventListener('click', (e) => {
-        e.stopPropagation();
-        selectDot();
-      });
+      g.addEventListener('click', (e) => { e.stopPropagation(); selectDot(); });
       g.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectDot();
-        }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectDot(); }
       });
       g.addEventListener('focus', () => showTooltipForEntry(axis, entry, p));
       g.addEventListener('blur', () => { if (!state.selectedDot) hideTooltip(); });
@@ -697,7 +573,6 @@ export function mount(container, { lang = 'en' } = {}) {
   });
   svg.appendChild(dotsGroup);
 
-  // Floating Tooltip
   const tooltip = document.createElement('div');
   tooltip.className = 'f12-tooltip';
   tooltip.setAttribute('role', 'status');
@@ -706,7 +581,7 @@ export function mount(container, { lang = 'en' } = {}) {
   radarWrap.append(svg, tooltip);
   board.appendChild(radarWrap);
 
-  // 7 Side Cards
+  // Desktop 7 Side Cards
   const cardEls = {};
   AXES.forEach((axis) => {
     const card = document.createElement('button');
@@ -748,7 +623,6 @@ export function mount(container, { lang = 'en' } = {}) {
         rk.className = 'f12-bar-rank';
         rk.textContent = `#${data.rank}`;
         fill.appendChild(rk);
-
         const val = document.createElement('span');
         val.className = `f12-bar-val is-${kind}`;
         val.textContent = data.display;
@@ -766,6 +640,7 @@ export function mount(container, { lang = 'en' } = {}) {
     card.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse' || !finePointerMq.matches) return;
       state.hoverAxis = axis.id;
+      state.detailAxis = axis.id;
       updateUi();
     });
     card.addEventListener('pointerleave', (e) => {
@@ -775,22 +650,45 @@ export function mount(container, { lang = 'en' } = {}) {
         updateUi();
       }
     });
-    card.addEventListener('click', () => {
-      stopTour();
-      state.playing = false;
-      state.pinnedAxis = axis.id;
-      state.selectedDot = null;
-      hideTooltip();
-      updateUi();
-    });
+    card.addEventListener('click', () => toggleAxisFocus(axis.id));
 
     cardEls[axis.id] = { card, title, bench, rowAgent, rowNonagent };
     board.appendChild(card);
   });
 
+  // Phone-only compact 2-column chip grid (~40px each)
+  const mobGrid = document.createElement('div');
+  mobGrid.className = 'f12-mob-grid';
+  mobGrid.setAttribute('role', 'group');
+  const mobChipEls = {};
+  AXES.forEach((axis) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'f12-mob-chip';
+    chip.dataset.axis = axis.id;
+    const name = document.createElement('span');
+    name.className = 'f12-mob-chip-name';
+    const vals = document.createElement('span');
+    vals.className = 'f12-mob-chip-vals';
+    const aVal = axis.bestAgent ? `<span class="is-agent">${axis.bestAgent.display}</span>` : `<span>—</span>`;
+    const nVal = axis.bestNonagent ? `<span class="is-nonagent">${axis.bestNonagent.display}</span>` : `<span>—</span>`;
+    vals.innerHTML = `${aVal}<span>/</span>${nVal}`;
+    chip.append(name, vals);
+    chip.addEventListener('click', () => {
+      state.pinnedAxis = axis.id;
+      state.detailAxis = axis.id;
+      state.selectedDot = null;
+      hideTooltip();
+      updateUi();
+    });
+    mobChipEls[axis.id] = { chip, name };
+    mobGrid.appendChild(chip);
+  });
+  board.appendChild(mobGrid);
+
   root.appendChild(board);
 
-  // ---------- Focused Dimension Top-5 Detail Breakdown ----------
+  // ---------- Focused Dimension Top-5 Detail Panel ----------
   const detail = document.createElement('div');
   detail.className = 'f12-detail';
   detail.setAttribute('aria-live', 'polite');
@@ -802,15 +700,21 @@ export function mount(container, { lang = 'en' } = {}) {
   detailTitle.className = 'f12-detail-title';
   const detailScope = document.createElement('span');
   detailScope.className = 'f12-detail-scope';
-  detailLeft.append(detailTitle, ' · ', detailScope);
+  const detailSep = document.createElement('span');
+  detailSep.className = 'f12-detail-sep';
+  detailSep.textContent = ' · ';
+  detailLeft.append(detailTitle, detailSep, detailScope);
   const detailNote = document.createElement('span');
   detailNote.className = 'f12-detail-note';
   detailHead.append(detailLeft, detailNote);
 
+  const mobLeaders = document.createElement('div');
+  mobLeaders.className = 'f12-mob-leaders';
+
   const top5Grid = document.createElement('div');
   top5Grid.className = 'f12-top5-grid';
 
-  detail.append(detailHead, top5Grid);
+  detail.append(detailHead, mobLeaders, top5Grid);
   root.appendChild(detail);
   container.appendChild(root);
 
@@ -834,7 +738,7 @@ export function mount(container, { lang = 'en' } = {}) {
       </div>
       <div class="f12-tt-meta">
         <span class="f12-dot-swatch" data-type="${entry.type}"></span>
-        <span>${t.types[entry.type]}</span>
+        <span>${t.typesFull[entry.type]}</span>
         <span>·</span>
         <span>${groupLbl}</span>
         <span>·</span>
@@ -870,8 +774,7 @@ export function mount(container, { lang = 'en' } = {}) {
     const axis = AXES.find((a) => a.id === state.selectedDot.axisId);
     if (!axis) return;
     if (state.selectedDot.nrGroup) {
-      const idx = AXES.indexOf(axis);
-      showTooltipForNr(axis, state.selectedDot.nrGroup, polarPoint(idx, R0));
+      showTooltipForNr(axis, state.selectedDot.nrGroup, polarPoint(AXES.indexOf(axis), R0));
       return;
     }
     const found = dotEls.find(
@@ -880,15 +783,18 @@ export function mount(container, { lang = 'en' } = {}) {
     if (found) showTooltipForEntry(found.axis, found.entry, found.point);
   }
 
-  function effectiveAxisId() {
-    return state.hoverAxis || state.pinnedAxis;
-  }
-
   function renderDetailPanel(axis) {
     const t = COPY[state.lang];
     detailTitle.textContent = state.lang === 'zh' ? axis.titleZh : axis.titleEn;
     detailScope.textContent = state.lang === 'zh' ? axis.scopeZh : axis.scopeEn;
     detailNote.textContent = t.rankComparableNote;
+
+    const aStr = axis.bestAgent ? `${axis.bestAgent.name} (#${axis.bestAgent.rank}, ${axis.bestAgent.display})` : t.notReported;
+    const nStr = axis.bestNonagent ? `${axis.bestNonagent.name} (#${axis.bestNonagent.rank}, ${axis.bestNonagent.display})` : t.notReported;
+    mobLeaders.innerHTML = `
+      <span><strong class="is-agent">${t.bestAgent}:</strong> ${aStr}</span>
+      <span><strong class="is-nonagent">${t.bestNonagent}:</strong> ${nStr}</span>
+    `;
 
     top5Grid.innerHTML = '';
     axis.entries.forEach((entry, idx) => {
@@ -898,9 +804,7 @@ export function mount(container, { lang = 'en' } = {}) {
       const isSelected = Boolean(
         state.selectedDot && state.selectedDot.axisId === axis.id && state.selectedDot.entryIdx === idx
       );
-      const isVisible = state.activeTypes.has(entry.type);
       btn.classList.toggle('is-selected', isSelected);
-      btn.classList.toggle('is-filtered-out', !isVisible);
 
       const groupLbl = entry.group === 'agent' ? t.groupAgent : t.groupNonagent;
       btn.innerHTML = `
@@ -909,28 +813,28 @@ export function mount(container, { lang = 'en' } = {}) {
           <span class="f12-row-sr">${entry.exact}</span>
         </div>
         <div class="f12-row-name">${entry.name}</div>
-        <div class="f12-row-meta">${t.types[entry.type]} · ${groupLbl}</div>
+        <div class="f12-row-meta">${t.typesFull[entry.type]} · ${groupLbl}</div>
       `;
 
       btn.addEventListener('click', () => {
-        stopTour();
-        state.playing = false;
         state.pinnedAxis = axis.id;
+        state.detailAxis = axis.id;
         state.selectedDot = { axisId: axis.id, entryIdx: idx };
         updateUi();
         refreshSelectedTooltip();
       });
-
       top5Grid.appendChild(btn);
     });
   }
 
   function updateUi() {
     const t = COPY[state.lang];
-    const activeAxisId = effectiveAxisId();
+    const focusAxis = state.hoverAxis || state.pinnedAxis; // null at rest => un-dimmed!
+    const shownDetailId = focusAxis || state.detailAxis;
 
     root.setAttribute('aria-label', t.ariaRoot);
     root.dataset.lineMode = state.lineMode;
+    lineSeg.setAttribute('aria-label', t.lineAria);
     svg.setAttribute('aria-label', t.ariaRoot);
 
     lineBtns.both.lbl.textContent = t.lineBoth;
@@ -940,36 +844,29 @@ export function mount(container, { lang = 'en' } = {}) {
       btn.setAttribute('aria-pressed', String(state.lineMode === id));
     }
 
-    btnTour.setAttribute('aria-pressed', String(state.playing));
-    btnTour.querySelector('span').textContent = state.playing ? t.pauseTour : t.playTour;
-    btnTour.querySelector('svg').innerHTML = state.playing
-      ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
-      : '<polygon points="6,4 20,12 6,20"/>';
-
-    legendKicker.textContent = t.top5Kicker;
-    openText.textContent = t.notReportedZero;
-
-    const soloActive = state.activeTypes.size === 1;
     TYPE_ORDER.forEach((typeId) => {
-      const { btn, lbl } = typeBtns[typeId];
-      const on = state.activeTypes.has(typeId);
-      lbl.textContent = t.types[typeId];
-      btn.setAttribute('aria-pressed', String(on));
-      btn.classList.toggle('is-solo', soloActive && on);
+      legendItems[typeId].textContent = t.types[typeId];
     });
+    nrLegendTxt.textContent = t.notReportedShort;
 
     AXES.forEach((axis) => {
-      const isAct = axis.id === activeAxisId;
+      const isAct = axis.id === focusAxis;
+      // At rest, mark the setting whose top-5 is listed below, without dimming the rest.
+      const isCur = !focusAxis && axis.id === shownDetailId;
+      const isDetail = axis.id === shownDetailId;
       wedgeEls[axis.id].classList.toggle('is-active', isAct);
       spokeEls[axis.id].classList.toggle('is-active', isAct);
+      spokeEls[axis.id].classList.toggle('is-current', isCur);
       vertexEls[axis.id].classList.toggle('is-active', isAct);
       axisCapEls[axis.id].classList.toggle('is-active', isAct);
+      axisCapEls[axis.id].classList.toggle('is-current', isCur);
       axisCapEls[axis.id].textContent = state.lang === 'zh' ? axis.shortZh : axis.shortEn;
       axisHitEls[axis.id].setAttribute('aria-label', state.lang === 'zh' ? axis.titleZh : axis.titleEn);
 
       const c = cardEls[axis.id];
       c.card.classList.toggle('is-active', isAct);
-      c.card.classList.toggle('is-dim', !isAct && Boolean(activeAxisId));
+      c.card.classList.toggle('is-current', isCur);
+      c.card.classList.toggle('is-dim', Boolean(focusAxis) && !isAct);
       c.card.setAttribute('aria-pressed', String(isAct));
       c.title.textContent = state.lang === 'zh' ? axis.titleZh : axis.titleEn;
       c.bench.textContent = state.lang === 'zh' ? axis.benchZh : axis.benchEn;
@@ -977,73 +874,30 @@ export function mount(container, { lang = 'en' } = {}) {
       c.rowNonagent.role.textContent = t.bestNonagent;
       if (c.rowAgent.isNr) c.rowAgent.entry.textContent = t.notReported;
       if (c.rowNonagent.isNr) c.rowNonagent.entry.textContent = t.notReported;
+
+      mobChipEls[axis.id].name.textContent = state.lang === 'zh' ? axis.titleZh : axis.shortEn;
+      mobChipEls[axis.id].chip.setAttribute('aria-pressed', String(isDetail));
     });
 
     dotEls.forEach(({ g, axis, entry, entryIdx }) => {
-      const typeOn = state.activeTypes.has(entry.type);
-      const axisMatch = axis.id === activeAxisId;
       const isSel = Boolean(
         state.selectedDot && state.selectedDot.axisId === axis.id && state.selectedDot.entryIdx === entryIdx
       );
-      g.classList.toggle('is-filtered-out', !typeOn);
-      g.classList.toggle('is-axis-dim', typeOn && !axisMatch);
+      g.classList.toggle('is-axis-dim', Boolean(focusAxis) && axis.id !== focusAxis);
       g.classList.toggle('is-selected', isSel);
       g.setAttribute(
         'aria-label',
-        `${entry.name}, #${entry.rank} in ${axis.titleEn}, ${t.types[entry.type]}, ${entry.exact}`
+        `${entry.name}, #${entry.rank} in ${axis.titleEn}, ${t.typesFull[entry.type]}, ${entry.exact}`
       );
     });
 
-    const activeAxisObj = AXES.find((a) => a.id === activeAxisId) || AXES[0];
-    renderDetailPanel(activeAxisObj);
+    const detailObj = AXES.find((a) => a.id === shownDetailId) || AXES[0];
+    renderDetailPanel(detailObj);
     if (state.selectedDot) refreshSelectedTooltip();
   }
 
-  function startTour() {
-    if (tourTimer !== null || !state.playing || !state.visible || reducedMotionMq.matches) return;
-    tourTimer = window.setInterval(() => {
-      if (state.hoverAxis || !state.visible) return;
-      state.tourIdx = (state.tourIdx + 1) % AXES.length;
-      state.pinnedAxis = AXES[state.tourIdx].id;
-      state.selectedDot = null;
-      hideTooltip();
-      updateUi();
-    }, 4200);
-  }
-
-  function stopTour() {
-    if (tourTimer !== null) {
-      window.clearInterval(tourTimer);
-      tourTimer = null;
-    }
-  }
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      const entry = entries[0];
-      if (!entry) return;
-      state.visible = entry.isIntersecting;
-      if (state.visible && state.playing && !reducedMotionMq.matches) {
-        startTour();
-      } else {
-        stopTour();
-      }
-    },
-    { threshold: 0.15 }
-  );
-  io.observe(root);
-
-  const onReducedMotionChange = (e) => {
-    if (e.matches) {
-      state.playing = false;
-      stopTour();
-      updateUi();
-    }
-  };
-  reducedMotionMq.addEventListener('change', onReducedMotionChange);
-
+  // Initial render: full, un-dimmed static state (zero autoplay)
   updateUi();
-  if (state.playing) startTour();
 
   return {
     setLang(nextLang) {
@@ -1051,9 +905,6 @@ export function mount(container, { lang = 'en' } = {}) {
       updateUi();
     },
     destroy() {
-      stopTour();
-      io.disconnect();
-      reducedMotionMq.removeEventListener('change', onReducedMotionChange);
       container.innerHTML = '';
     }
   };

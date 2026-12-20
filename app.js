@@ -71,7 +71,7 @@ function ifigGo(href, event) {
 function mountInteractiveFigure(fig) {
   const name = fig.dataset.ifig;
   const base = `assets/ifig/${name}/`;
-  const ver = 'v=20261220-ifig';
+  const ver = 'v=20261220-ifig3';
   const frame = fig.querySelector('.clean-figure-frame');
   const img = frame ? frame.querySelector('img') : null;
   const cssReady = new Promise(resolve => {

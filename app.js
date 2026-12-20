@@ -68,10 +68,11 @@ function ifigGo(href, event) {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
+const IFIG_VER = 'v=20261220-pi2';
 function mountInteractiveFigure(fig) {
   const name = fig.dataset.ifig;
   const base = `assets/ifig/${name}/`;
-  const ver = 'v=20261220-ifig3';
+  const ver = IFIG_VER;
   const frame = fig.querySelector('.clean-figure-frame');
   const img = frame ? frame.querySelector('img') : null;
   const cssReady = new Promise(resolve => {
@@ -94,10 +95,49 @@ function mountInteractiveFigure(fig) {
       onTableLink: () => ifigGo('#datasets'),
       onApplicationsLink: detail => ifigGo('#applications', detail && detail.event),
       onNavigate: detail => ifigGo(detail && detail.href, detail && detail.event),
+      siteRoot: new URL('./', document.baseURI).href,
+      autoplay: true,
     });
     IFIG_INSTANCES.push(instance);
     fig.classList.add('ifig-ready');
   }).catch(err => console.warn('[ifig] could not load', name, err));
+}
+function mountTimelineGrowth() {
+  const stage = document.getElementById('timelineStage');
+  if (!stage || stage.dataset.grow) return;
+  stage.dataset.grow = '1';
+  const ver = IFIG_VER;
+  const start = () => {
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `assets/ifig/fig2grow/fig.css?${ver}` });
+    document.head.appendChild(link);
+    import(`./assets/ifig/fig2grow/fig.js?${ver}`).then(mod => {
+      const inst = mod.mount(stage, {
+        lang: CURRENT_LANG,
+        siteRoot: new URL('./', document.baseURI).href,
+        toolbar: document.getElementById('timelineToolbar'),
+        autoplay: true,
+      });
+      IFIG_INSTANCES.push(inst);
+    }).catch(err => console.warn('[ifig] timeline growth unavailable', err));
+  };
+  if (!('IntersectionObserver' in window)) return start();
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(); }
+  }, { rootMargin: '900px 0px' });
+  io.observe(stage);
+}
+function initActs() {
+  const secs = document.querySelectorAll('.article-section > .act-marker');
+  if (!secs.length || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-acts');
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('act-in');
+      io.unobserve(e.target);
+    }
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+  secs.forEach(m => io.observe(m.parentElement));
 }
 function initInteractiveFigures() {
   const figs = document.querySelectorAll('figure[data-ifig]');
@@ -124,13 +164,14 @@ function formatQuestionHeads() {
     );
   });
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { formatQuestionHeads(); initInteractiveFigures(); });
-else { formatQuestionHeads(); initInteractiveFigures(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { formatQuestionHeads(); initActs(); initInteractiveFigures(); });
+else { formatQuestionHeads(); initActs(); initInteractiveFigures(); }
 
 /* ---------- Bilingual Copy ---------- */
 const I18N = {
   en: {
-    pageTitle: 'Mobile Manipulation: A Survey from a Coordination Perspective',
+    pageTitle: 'Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?',
+    act1: 'Act I · When', act2: 'Act II · How', act3: 'Act III · Data', act4: 'Act IV · Representations', act5: 'Act V · Evaluation', act6: 'Act VI · To What End',
     metaDesc: 'Explore whole-body coordination in mobile manipulation through Planning, Acting, and Controlling (PAC), training data, representations, benchmarks, real-world applications, and open challenges.',
     brandTitle: 'Mobile Manipulation Survey',
     greetMorphi: 'Click to change Morphi’s expression.',
@@ -145,8 +186,8 @@ const I18N = {
     coverIndex: 'Survey · 19 Dec 2026',
     coverMetaCounts: (papers, benchmarks, datasets) =>
       `Survey · 19 Dec 2026 · ${papers} papers · ${benchmarks} benchmarks · ${datasets} datasets`,
-    coverTitleMain: 'Mobile Manipulation',
-    coverTitleSub: 'A Survey from a Coordination Perspective',
+    coverTitleMain: 'Whole-Body Coordination in Mobile Manipulation',
+    coverTitleSub: 'When, How, and to What End?',
     coverEmblems: 'University emblems',
     btnExplore: 'Read survey',
     btnInspect: 'Inspect',
@@ -378,29 +419,34 @@ const I18N = {
     bexpPhaseController: '3/3 · Controller ↑',
     bexpPhaseFull: 'All boundaries expanded',
     bexpClickHint: 'Inspect example',
-    fig5Cap: 'Tool-using generalists vs. action-native robotics specialists. A generalist coordinates motion through tools, commands, or programs (left), whereas a specialist learns to predict actions natively alongside language (right). Both support cross-layer capabilities: a specialist can reason across tasks, and a generalist can invoke a learned policy as a tool.',
+    fig5Cap: 'Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools, commands, or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can call a learned policy as a tool.',
     fig5Lbl: 'Fig. 5.',
     fig6Cap: 'Data sources and their trade-offs in mobile manipulation: collection-scale pyramid (left), representative acquisition setups linked to Appendix Tables A.1–A.4 (middle), and qualitative comparison across five coordination-relevant dimensions (right).',
     fig6Lbl: 'Fig. 6.',
     fig7Cap: 'Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion.',
-    fig7Lbl: 'Fig. 7.',
+    simFilmLbl: 'Simulation film.',
+    simFilmCap: 'The 45 simulation datasets of Table A.4, one scene after another, shown with frames from each dataset’s official project page, paper, or video.',
+    figDurLbl: 'Fig. 7.',
+    figDurCap: 'Reported dataset durations. Each outer sector represents one of the 80 entries with a duration in Tables A.1–A.4. The darker fill extends radially in proportion to log<sub>10</sub>(1&#8202;+&#8202;<i>h</i>) for <i>h</i> hours. Durations may include concurrent views, augmented trajectories, or tasks involving only locomotion or manipulation. Hours therefore do not directly measure the number of whole-body demonstrations.',
+    figDurAlt: 'Reported dataset durations: a sunburst of the 80 entries with a reported duration in Tables A.1–A.4, grouped by data source and subgroup, with radial fill proportional to log10(1 + h).',
+    fig7Lbl: 'Fig. 8.',
     fig8Cap: 'End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation.',
-    fig8Lbl: 'Fig. 8.',
+    fig8Lbl: 'Fig. 9.',
     fig9Cap: 'Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller.',
-    fig9Lbl: 'Fig. 9.',
+    fig9Lbl: 'Fig. 10.',
     fig10Cap: 'Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy.',
-    fig10Lbl: 'Fig. 10.',
+    fig10Lbl: 'Fig. 11.',
     fig11Cap: 'Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes.',
-    fig11Lbl: 'Fig. 11.',
+    fig11Lbl: 'Fig. 12.',
     fig12Cap: 'Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting.',
-    fig12Lbl: 'Fig. 12.',
+    fig12Lbl: 'Fig. 13.',
     fig13Cap: 'Chronological timeline of enterprise technical releases in mobile manipulation (2022–2026), tracing publicly documented systems across early exploration (2022–2024), expansion (2025), and surge (2026). Release dates reflect public disclosure rather than deployment scale.',
-    fig13Lbl: 'Fig. 13.',
+    fig13Lbl: 'Fig. 14.',
     fig14Cap: 'Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1.',
-    fig14Lbl: 'Fig. 14.',
+    fig14Lbl: 'Fig. 15.',
     citeTitle: 'Citation',
     copyBib: 'Copy BibTeX',
-    footerTitle: 'Mobile Manipulation: A Survey from a Coordination Perspective',
+    footerTitle: 'Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?',
     footerNote: 'Synced from Overleaf LaTeX & BibTeX source',
     backTop: '↑ Top',
     lbFit: 'Fit',
@@ -410,7 +456,8 @@ const I18N = {
     clearSaved: 'Clear',
   },
   zh: {
-    pageTitle: '移动操作：基于协调视角的综述',
+    pageTitle: '移动操作中的全身协同：何时需要、如何实现、带来什么？',
+    act1: '第一幕 · 何时需要', act2: '第二幕 · 如何实现', act3: '第三幕 · 数据', act4: '第四幕 · 表示', act5: '第五幕 · 评测', act6: '第六幕 · 带来什么',
     metaDesc: '从规划、动作生成与实时控制（PAC）功能框架出发，系统梳理移动操作中的全身协调机制、数据与表示、评测基准、产业应用及开放问题。',
     brandTitle: '移动操作综述',
     greetMorphi: '点击切换墨奇的表情。',
@@ -425,8 +472,8 @@ const I18N = {
     coverIndex: '研究综述 · 2026 年 12 月 19 日',
     coverMetaCounts: (papers, benchmarks, datasets) =>
       `研究综述 · 2026 年 12 月 19 日 · ${papers} 篇文献 · ${benchmarks} 个基准 · ${datasets} 个数据集`,
-    coverTitleMain: '移动操作',
-    coverTitleSub: '基于协调视角的综述',
+    coverTitleMain: '移动操作中的全身协同',
+    coverTitleSub: '何时需要、如何实现、带来什么？',
     coverEmblems: '高校校徽',
     btnExplore: '开始阅读',
     btnInspect: '放大查看',
@@ -658,29 +705,34 @@ const I18N = {
     bexpPhaseController: '3/3 · 控制层上探 ↑',
     bexpPhaseFull: '三层边界全部展开',
     bexpClickHint: '查看案例',
-    fig5Cap: '工具调用型通用智能体与动作原生型机器人专用模型对比。通用智能体通过工具、指令或程序协调运动（左），专用模型则将动作预测作为原生模态与语言共同学习（右）。两者均支持跨层能力：专用模型可跨任务推理，通用智能体也可调用学习策略作为工具。',
+    fig5Cap: '使用工具的通才与动作原生的专才。通才通过工具、指令或程序来协调运动（左）；机器人专才则在语言之外学习原生地预测动作（右）。两种设计都允许跨层能力：专才可以跨任务推理，通才也可以把学习得到的策略当作工具调用。',
     fig5Lbl: '图 5',
     fig6Cap: '移动操作数据来源及其权衡：潜在采集规模金字塔（左）、对应论文附录表 A.1–A.4 的代表性采集设置（中），以及五个协调相关维度的定性对比雷达图（右）。',
     fig6Lbl: '图 6',
     fig7Cap: '传感器示范的硬件与测量信号。可穿戴相机提供视觉观测（仅含相机的记录归入人类视频），手持夹爪、手部接口与全身追踪设备则分别采集工具位姿、手部运动学、触觉或力信号以及全身运动。',
-    fig7Lbl: '图 7',
+    simFilmLbl: '仿真影像',
+    simFilmCap: '表 A.4 中的 45 个仿真数据集逐幕放映，画面取自各数据集官方项目页、论文或视频。',
+    figDurLbl: '图 7',
+    figDurCap: '报告的数据集时长。每个外圈扇区对应表 A.1–A.4 中报告了时长的 80 个条目之一。较深的填充沿径向延伸，长度与 log<sub>10</sub>(1&#8202;+&#8202;<i>h</i>) 成正比，<i>h</i> 为小时数。时长可能包含并发视角、增广轨迹，或仅涉及移动、仅涉及操作的任务，因此小时数并不能直接衡量全身示范的数量。',
+    figDurAlt: '报告的数据集时长：表 A.1–A.4 中 80 个报告了时长的条目组成的旭日图，按数据来源与子类分组，径向填充与 log10(1 + h) 成正比。',
+    fig7Lbl: '图 8',
     fig8Cap: '异构移动操作数据集的端到端处理与治理管线，涵盖按来源筛选、时序对齐、三维重建、运动学适配、信号过滤、分层多轨标注与最终验证。',
-    fig8Lbl: '图 8',
+    fig8Lbl: '图 9',
     fig9Cap: '移动操作的动作参数化：（a）头部、躯干、手臂、手部及底盘或下肢在关节空间与任务空间中的动作原语；（b）直接控制子系统与经由全身控制器实现任务空间运动目标的对比。',
-    fig9Lbl: '图 9',
+    fig9Lbl: '图 10',
     fig10Cap: '移动操作中的五种参考系——世界系、底盘系、夹爪系、物体或铰链系以及相机系——展示不同坐标系各自向策略突出的任务约束结构。',
-    fig10Lbl: '图 10',
+    fig10Lbl: '图 11',
     fig11Cap: '移动操作的动作编码：（a）目标时序锚定方式（绝对目标、起点偏移、单步增量）及底盘指令提前量 Δτ；（b）连续轨迹、离散词元与潜在动作编码。',
-    fig11Lbl: '图 11',
+    fig11Lbl: '图 12',
     fig12Cap: '七项移动操作仿真能力维度上的任务成功率。圆点表示各设置下排名前五的结果，虚线与实线分别追踪智能体与非智能体方法的领先表现；零点空心圆或空白柱表示该类别未报告结果，排名仅在同一设置内可比。',
-    fig12Lbl: '图 12',
+    fig12Lbl: '图 13',
     fig13Cap: '移动操作企业技术发布时间线（2022—2026），梳理附有公开技术文档的系统在早期探索（2022—2024）、扩展（2025）与爆发（2026）三阶段的演进。发布时间仅代表公开披露节点，并不衡量实际部署规模。',
-    fig13Lbl: '图 13',
+    fig13Lbl: '图 14',
     fig14Cap: '移动操作在日常服务（家庭、零售、餐饮）、专业作业（物流、制造、维护、医疗、建筑）与动态交互（运动、公共空间服务）中的代表性实际应用，对应论文附录表 B.1。',
-    fig14Lbl: '图 14',
+    fig14Lbl: '图 15',
     citeTitle: '引用',
     copyBib: '复制 BibTeX',
-    footerTitle: '移动操作：基于协调视角的综述',
+    footerTitle: '移动操作中的全身协同：何时需要、如何实现、带来什么？',
     footerNote: '同步自 Overleaf LaTeX 与 BibTeX 源码',
     backTop: '↑ 顶部',
     lbFit: '适应窗口',
@@ -1774,7 +1826,7 @@ const DATA_FIELDS = {
   gaze: ['Gaze', '视线'], annotation: ['Annotation', '标注'], hand: ['Hand', '手部'],
   videos: ['Videos', '视频'], clips: ['Clips', '片段'], hours: ['Hours', '小时'],
   hands: ['Hands', '手'], sensors: ['Sensors', '传感器'], body: ['Body', '身体'],
-  contact: ['Contact', '接触'], sequences: ['Trials / sequences', '试次或序列'],
+  contact: ['Contact', '接触'], sequences: ['Recordings', '记录'],
   arms: ['Arms', '机械臂'], motion: ['Motion', '运动记录'], episodes: ['Episodes', '回合'],
   tasks: ['Tasks', '任务'], observations: ['Observations', '观测'],
   generation: ['Action source', '动作来源'], labels: ['Labels', '标签'],
@@ -1783,16 +1835,16 @@ const DATA_FIELDS = {
 
 const DATA_NOTES = {
   'Human Videos': [
-    'A.1 · Ego / Exo = first-person / external view. Sem. and Geo. refer to semantic and geometric annotations. * covers some recordings only. Clip units follow the source.',
-    '表 A.1 · 相机代号：E 第一人称、X 外部、W 腕部、H 头部、S 场景、C 胸前、P 全景；* 表示仅部分记录提供，片段单位沿用原数据集报告口径。'
+    'A.3 · Ego / Exo = first-person / external view. Sem. and Geo. refer to semantic and geometric annotations. * covers some recordings only. Clip units follow the source.',
+    '表 A.3 · 相机代号：E 第一人称、X 外部、W 腕部、H 头部、S 场景、C 胸前、P 全景；* 表示仅部分记录提供，片段单位沿用原数据集报告口径。'
   ],
   'Sensorized Demonstrations': [
     'A.2 · S / B = single hand / both hands. Sensors exclude scene cameras and contact channels. Contact denotes recorded tactile, pressure or force signals.',
     '表 A.2 · 传感器栏不含场景相机与接触通道；接触栏列出实际记录的触觉、压力、力或六维力/力矩信号。'
   ],
   'Robot Teleoperation': [
-    'A.3 · S / B = single arm / both arms. EEF = end effector. Motion includes logged robot states or actions. For mixed collections (ᵐ), the fields describe the robot component.',
-    '表 A.3 · 相机代号：H 头部、W 腕部、E 第一人称、X 外部、F 前视、R 后视、S 场景；运动记录含状态或动作日志，混合采集（ᵐ）仅描述机器人部分。'
+    'A.1 · S / B = single arm / both arms. EEF = end effector. Motion includes logged robot states or actions. For mixed collections (ᵐ), the fields describe the robot component.',
+    '表 A.1 · 相机代号：H 头部、W 腕部、E 第一人称、X 外部、F 前视、R 后视、S 场景；运动记录含状态或动作日志，混合采集（ᵐ）仅描述机器人部分。'
   ],
   'Simulation Data': [
     'A.4 · ᶠ counts task families. PC = point cloud. RL = reinforcement learning. MPC = model predictive control.',
@@ -2350,7 +2402,7 @@ const SECTIONS_ZH = {
   'Appendix B · Applications': '附录 B · 应用目录',
   'Fig. 2 (PAC Timeline)': '图 2（PAC 时间线）',
   'Fig. 2': '图 2',
-  'Fig. 13': '图 13',
+  'Fig. 14': '图 14',
 };
 
 const VENUES_ZH = {
@@ -2968,7 +3020,7 @@ async function init() {
       for (const node of tlData.industryNodes || []) {
         const paper = PAPERS_BY_ID[node.paperId];
         if (!paper) continue;
-        paper.sections = [...(paper.sections || []), 'Fig. 13'];
+        paper.sections = [...(paper.sections || []), 'Fig. 14'];
         paper.projectUrl = node.projectUrl || paper.url;
         paper.projectLang = node.projectLang;
         paper.projectType = node.projectType;
@@ -2982,6 +3034,7 @@ async function init() {
         stateKey: 'timelinePacFilter',
         isIndustry: false,
       });
+      mountTimelineGrowth();
       renderTimelineOverlay('industryTimelineOverlay', tlData.industryNodes, {
         pillsId: 'industryTimelinePacPills',
         metaId: 'industryTimelineFilterMeta',

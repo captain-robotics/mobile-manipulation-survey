@@ -651,6 +651,8 @@ export function mount(container, {lang = 'en'} = {}) {
     q = blend(start,motion(drive,selected,phase),t);
     const targetView = viewpoint(selected,q);
     position = t===1 ? targetView : targetView.map((v,i)=>lerp(initialView[i],v,t));
+    // A hidden tab panel reports a 0×0 box; projecting into it yields NaN geometry.
+    if (width < 2 || height < 2) return;
     const frame = scene.render(q,reduced.matches ? .25 : elapsed+.3,position,width,height);
     draw(frame,selected,langKey,width,height,phase,t);
     if (!paused && !reduced.matches) queue();

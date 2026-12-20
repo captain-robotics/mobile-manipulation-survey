@@ -3828,3 +3828,40 @@ html[lang="zh-CN"] .h-col h4 {
   .nav-saved-btn { min-width: 40px; padding: 0 8px; min-height: 40px; }
   .lang-pill { width: 92px; height: 40px; }
 }
+
+/* ---------- Story acts (PI review round) ---------- */
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-morph: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-glint: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.act-marker {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  max-width: var(--prose-w); margin: 0 auto 14px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted);
+}
+.act-marker-count { color: var(--faint); font-variant-numeric: tabular-nums; }
+html[lang^="zh"] .act-marker { text-transform: none; letter-spacing: 0.04em; }
+.act-marker, .act-marker + h2 { transition: opacity 700ms var(--ease-editorial), transform 700ms var(--ease-editorial); }
+.js-acts .article-section:not(.act-in) > .act-marker,
+.js-acts .article-section:not(.act-in) > .act-marker + h2 { opacity: 0; transform: translateY(10px); }
+@media (prefers-reduced-motion: reduce) {
+  .js-acts .article-section:not(.act-in) > .act-marker,
+  .js-acts .article-section:not(.act-in) > .act-marker + h2 { opacity: 1; transform: none; }
+}
+
+/* ---------- Brand mark: PAC Prism (Neon, chosen by Louie 2026-12-20) ---------- */
+.brand a.brand-mark { display: grid; place-items: center; width: 36px; height: 40px; min-height: 0; line-height: 0; flex: none; overflow: visible; color: var(--ink); }
+.brand-mark svg { display: block; width: 34px; height: 34px; overflow: visible; }
+.brand-mark .mm-c, .brand-mark .mm-p { fill: var(--ink); }
+.brand-mark .mm-a { fill: var(--acting); }
+.brand-mark .mm-core { fill: var(--accent); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brand-mark .mm-blade, .brand-mark .mm-core { transition: transform 320ms var(--ease-editorial); }
+  .brand:hover .brand-mark .mm-p { transform: translate(-1.2px, -0.8px); }
+  .brand:hover .brand-mark .mm-a { transform: translate(1.2px, -0.8px); }
+  .brand:hover .brand-mark .mm-c { transform: translate(0, 1.3px); }
+  .brand:hover .brand-mark .mm-core { transform-box: view-box; transform-origin: 32px 35px; transform: scale(1.1); }
+}
+@media (max-width: 640px) { .brand a.brand-mark { width: 30px; } .brand-mark svg { width: 30px; height: 30px; } }

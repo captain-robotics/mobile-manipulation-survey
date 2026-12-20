@@ -1,0 +1,1601 @@
+{
+ "viewBox": [
+  1440,
+  838.8
+ ],
+ "stats": {
+  "tl-trunks": 3,
+  "tl-branches": 152,
+  "tl-guides": 13,
+  "tl-years": 74,
+  "tl-legend": 27,
+  "tl-trunk-labels": 3,
+  "tl-axis-labels": 4,
+  "tl-bg": 1,
+  "nodes": 138,
+  "nodeParts": 577,
+  "emptyNodes": []
+ },
+ "junctions": [
+  {
+   "x": 70.5,
+   "y": 373.5,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 249.5,
+   "y": 144.8,
+   "layer": "planning",
+   "n": 1
+  },
+  {
+   "x": 368.6,
+   "y": 595.5,
+   "layer": "controlling",
+   "n": 1
+  },
+  {
+   "x": 374.8,
+   "y": 150.4,
+   "layer": "planning",
+   "n": 1
+  },
+  {
+   "x": 380.7,
+   "y": 379.5,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 424.8,
+   "y": 148.4,
+   "layer": "planning",
+   "n": 1
+  },
+  {
+   "x": 431.2,
+   "y": 385.7,
+   "layer": "acting",
+   "n": 2
+  },
+  {
+   "x": 486.0,
+   "y": 608.3,
+   "layer": "controlling",
+   "n": 1
+  },
+  {
+   "x": 610.7,
+   "y": 380.2,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 640.3,
+   "y": 153.3,
+   "layer": "planning",
+   "n": 1
+  },
+  {
+   "x": 647.3,
+   "y": 395.5,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 701.7,
+   "y": 388.9,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 702.6,
+   "y": 154.8,
+   "layer": "planning",
+   "n": 1
+  },
+  {
+   "x": 710.8,
+   "y": 615.8,
+   "layer": "controlling",
+   "n": 1
+  },
+  {
+   "x": 763.4,
+   "y": 620.8,
+   "layer": "controlling",
+   "n": 2
+  },
+  {
+   "x": 824.3,
+   "y": 394.4,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 830.8,
+   "y": 614.3,
+   "layer": "controlling",
+   "n": 1
+  },
+  {
+   "x": 879.9,
+   "y": 147.8,
+   "layer": "planning",
+   "n": 1
+  },
+  {
+   "x": 882.1,
+   "y": 615.7,
+   "layer": "controlling",
+   "n": 2
+  },
+  {
+   "x": 895.2,
+   "y": 386.3,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 896.6,
+   "y": 137.5,
+   "layer": "planning",
+   "n": 1
+  },
+  {
+   "x": 945.6,
+   "y": 385.9,
+   "layer": "acting",
+   "n": 2
+  },
+  {
+   "x": 957.9,
+   "y": 384.4,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 995.9,
+   "y": 149.8,
+   "layer": "planning",
+   "n": 1
+  },
+  {
+   "x": 996.6,
+   "y": 388.9,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 1005.0,
+   "y": 612.8,
+   "layer": "controlling",
+   "n": 1
+  },
+  {
+   "x": 1007.8,
+   "y": 388.1,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 1010.0,
+   "y": 152.6,
+   "layer": "planning",
+   "n": 1
+  },
+  {
+   "x": 1061.6,
+   "y": 383.5,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 1063.4,
+   "y": 614.3,
+   "layer": "controlling",
+   "n": 1
+  },
+  {
+   "x": 1066.0,
+   "y": 387.5,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 1072.0,
+   "y": 610.5,
+   "layer": "controlling",
+   "n": 1
+  },
+  {
+   "x": 1150.6,
+   "y": 149.0,
+   "layer": "planning",
+   "n": 1
+  },
+  {
+   "x": 1164.1,
+   "y": 386.0,
+   "layer": "acting",
+   "n": 2
+  },
+  {
+   "x": 1231.8,
+   "y": 150.3,
+   "layer": "planning",
+   "n": 2
+  },
+  {
+   "x": 1278.0,
+   "y": 379.9,
+   "layer": "acting",
+   "n": 2
+  },
+  {
+   "x": 1290.0,
+   "y": 384.1,
+   "layer": "acting",
+   "n": 1
+  },
+  {
+   "x": 1315.0,
+   "y": 146.3,
+   "layer": "planning",
+   "n": 1
+  },
+  {
+   "x": 1318.5,
+   "y": 619.5,
+   "layer": "controlling",
+   "n": 1
+  }
+ ],
+ "nodes": [
+  {
+   "id": "owmmagent",
+   "label": "OWMM-Agent",
+   "x": 580.2,
+   "y": 4.1,
+   "w": 99.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "dyna2026dyna21",
+   "label": "Dyna-2.1",
+   "x": 912.7,
+   "y": 7.1,
+   "w": 100.6,
+   "h": 24.8,
+   "parts": 7
+  },
+  {
+   "id": "ch3ref08",
+   "label": "TAMPAgent",
+   "x": 1145.6,
+   "y": 11.6,
+   "w": 93.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "hiphysrsi2026",
+   "label": "HiPhys-RSI",
+   "x": 1258.1,
+   "y": 19.9,
+   "w": 93.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "stulp2012arplace",
+   "label": "ARPlace",
+   "x": 55.5,
+   "y": 59.6,
+   "w": 82.4,
+   "h": 24.8,
+   "parts": 2
+  },
+  {
+   "id": "ichter2023saycan",
+   "label": "SayCan",
+   "x": 265.2,
+   "y": 47.6,
+   "w": 68.2,
+   "h": 24.8,
+   "parts": 1
+  },
+  {
+   "id": "driess2023palme",
+   "label": "PaLM-E",
+   "x": 347.6,
+   "y": 67.1,
+   "w": 76.9,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "liu2024okrobot",
+   "label": "OK-Robot",
+   "x": 438.1,
+   "y": 78.4,
+   "w": 81.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "sec4liu2025dynamem",
+   "label": "DynaMem",
+   "x": 474.5,
+   "y": 32.6,
+   "w": 90.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "wang2025doorbot",
+   "label": "DoorBot",
+   "x": 585.9,
+   "y": 64.1,
+   "w": 70.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref06",
+   "label": "Mobi-π",
+   "x": 593.0,
+   "y": 34.1,
+   "w": 65.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "shi2026maestro",
+   "label": "MAESTRO",
+   "x": 668.2,
+   "y": 80.6,
+   "w": 86.4,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "cybowaiter2026",
+   "label": "Cybo-Waiter",
+   "x": 764.1,
+   "y": 87.4,
+   "w": 93.2,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref07",
+   "label": "3D Interaction Chains",
+   "x": 764.5,
+   "y": 42.4,
+   "w": 133.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref09",
+   "label": "MessyMem",
+   "x": 894.8,
+   "y": 85.9,
+   "w": 82.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref05",
+   "label": "KINO",
+   "x": 910.1,
+   "y": 42.4,
+   "w": 78.8,
+   "h": 24.8,
+   "parts": 7
+  },
+  {
+   "id": "ch3v2ref181",
+   "label": "Cracking Mobile Manip.",
+   "x": 986.2,
+   "y": 88.9,
+   "w": 145.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref166",
+   "label": "MobiAgent",
+   "x": 1008.4,
+   "y": 48.4,
+   "w": 87.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref186",
+   "label": "FEIJOA",
+   "x": 1132.9,
+   "y": 54.4,
+   "w": 75.6,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref183",
+   "label": "HITCH",
+   "x": 1247.6,
+   "y": 79.9,
+   "w": 81.8,
+   "h": 24.8,
+   "parts": 6
+  },
+  {
+   "id": "pieri2026plami",
+   "label": "PLAMI",
+   "x": 1358.5,
+   "y": 88.9,
+   "w": 71.6,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "kaelbling2013integrated",
+   "label": "Belief-Space TAMP",
+   "x": 62.2,
+   "y": 203.6,
+   "w": 120.2,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "garrett2020pddlstream",
+   "label": "PDDLStream",
+   "x": 197.0,
+   "y": 192.4,
+   "w": 90.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "sec4jauhri2024actpermoma",
+   "label": "ActPerMoMa",
+   "x": 385.1,
+   "y": 188.6,
+   "w": 115.4,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "pi2025pi05",
+   "label": "π₀.₅",
+   "x": 586.5,
+   "y": 190.1,
+   "w": 60.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "jiao2025smmp",
+   "label": "SMMP",
+   "x": 591.6,
+   "y": 226.1,
+   "w": 64.8,
+   "h": 24.8,
+   "parts": 5
+  },
+  {
+   "id": "tl_galaxea2025g0",
+   "label": "Galaxea G0",
+   "x": 666.4,
+   "y": 190.1,
+   "w": 86.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "wu2025moto",
+   "label": "MoTo",
+   "x": 683.0,
+   "y": 226.1,
+   "w": 57.4,
+   "h": 24.8,
+   "parts": 5
+  },
+  {
+   "id": "sec4huang2026mobileumi",
+   "label": "Mobile UMI",
+   "x": 766.1,
+   "y": 181.9,
+   "w": 87.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_yu2026doordiffusion",
+   "label": "Door Diffusion Policy",
+   "x": 807.3,
+   "y": 218.6,
+   "w": 131.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "deepmind2026geminirobotics2",
+   "label": "Gemini Robotics 2",
+   "x": 862.5,
+   "y": 184.9,
+   "w": 124.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_unitree2026unifolmwla",
+   "label": "UnifoLM-WLA-1.0",
+   "x": 997.1,
+   "y": 184.9,
+   "w": 122.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref180",
+   "label": "MoCaP",
+   "x": 1096.5,
+   "y": 214.9,
+   "w": 69.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "nav4manip",
+   "label": "Nav4Manip",
+   "x": 1158.2,
+   "y": 187.1,
+   "w": 77.6,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "jin2026cario",
+   "label": "CARIO",
+   "x": 1245.5,
+   "y": 218.6,
+   "w": 56.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_ace2026kairos32",
+   "label": "Kairos 3.2",
+   "x": 1311.7,
+   "y": 189.4,
+   "w": 100.6,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref02",
+   "label": "FFRob",
+   "x": 158.0,
+   "y": 232.1,
+   "w": 60.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "zhang2024gamma",
+   "label": "GAMMA",
+   "x": 366.2,
+   "y": 286.9,
+   "w": 80.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_zhang2024leggeddoor",
+   "label": "Legged Door Traversal",
+   "x": 429.0,
+   "y": 239.6,
+   "w": 137.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref17",
+   "label": "SPIN",
+   "x": 493.4,
+   "y": 269.6,
+   "w": 62.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "chen2025acdit",
+   "label": "AC-DiT",
+   "x": 597.6,
+   "y": 263.6,
+   "w": 70.9,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_bytedance2025gr3",
+   "label": "GR-3",
+   "x": 696.7,
+   "y": 264.4,
+   "w": 58.6,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ind_gr00tn17",
+   "label": "GR00T N1.7",
+   "x": 817.4,
+   "y": 256.9,
+   "w": 89.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "pi07_2026",
+   "label": "π₀.₇",
+   "x": 841.4,
+   "y": 291.4,
+   "w": 42.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "sec4wang2026mof",
+   "label": "Mixture of Frames",
+   "x": 920.0,
+   "y": 256.1,
+   "w": 110.7,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "sec4li2026omega0",
+   "label": "ω-0",
+   "x": 994.3,
+   "y": 288.4,
+   "w": 41.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "chen2026mopa",
+   "label": "MoPA",
+   "x": 1038.5,
+   "y": 253.9,
+   "w": 61.4,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "song2026mobilerua",
+   "label": "MobileRUA",
+   "x": 1223.6,
+   "y": 250.1,
+   "w": 80.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_nav2manip2026",
+   "label": "Nav2Manip",
+   "x": 1330.5,
+   "y": 247.9,
+   "w": 96.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "xia2021relmogen",
+   "label": "ReLMoGen",
+   "x": 200.0,
+   "y": 295.1,
+   "w": 95.2,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "fu2025mobilealoha",
+   "label": "Mobile ALOHA",
+   "x": 463.4,
+   "y": 298.1,
+   "w": 107.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "wu2025momanipvla",
+   "label": "MoManipVLA",
+   "x": 586.1,
+   "y": 301.9,
+   "w": 89.3,
+   "h": 24.8,
+   "parts": 5
+  },
+  {
+   "id": "ch3ref13",
+   "label": "WB-VIMA",
+   "x": 587.2,
+   "y": 331.1,
+   "w": 81.0,
+   "h": 24.8,
+   "parts": 5
+  },
+  {
+   "id": "tl_agibot2025go1",
+   "label": "GO-1",
+   "x": 700.9,
+   "y": 322.1,
+   "w": 54.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "sec4liu2026incom",
+   "label": "InCoM",
+   "x": 769.2,
+   "y": 328.1,
+   "w": 64.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "sec4zhu2026geohat",
+   "label": "GeoHAT",
+   "x": 871.8,
+   "y": 328.1,
+   "w": 72.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "chen2026abotm05",
+   "label": "ABot-M0.5",
+   "x": 905.9,
+   "y": 295.1,
+   "w": 85.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "fan2026mobilewam",
+   "label": "MobileWAM",
+   "x": 956.5,
+   "y": 328.1,
+   "w": 97.2,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref169",
+   "label": "WB-WAM",
+   "x": 1045.2,
+   "y": 295.9,
+   "w": 83.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref191",
+   "label": "UniWAM",
+   "x": 1189.9,
+   "y": 326.6,
+   "w": 78.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_amazon2026far1",
+   "label": "FAR-1",
+   "x": 1292.4,
+   "y": 315.6,
+   "w": 67.2,
+   "h": 25.2,
+   "parts": 4
+  },
+  {
+   "id": "pi2026pi1",
+   "label": "π₁",
+   "x": 1371.7,
+   "y": 307.9,
+   "w": 43.6,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_jeon2023quadrupedwbm",
+   "label": "Quadruped Whole-Body Manipulation",
+   "x": 342.4,
+   "y": 414.7,
+   "w": 134.3,
+   "h": 37.6,
+   "parts": 5
+  },
+  {
+   "id": "tl_galaxea2026g05",
+   "label": "Galaxea G0.5",
+   "x": 820.8,
+   "y": 410.6,
+   "w": 100.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref171",
+   "label": "GR00T 2 Turbo",
+   "x": 1158.0,
+   "y": 412.9,
+   "w": 104.6,
+   "h": 24.8,
+   "parts": 5
+  },
+  {
+   "id": "yang2024harmonicmm",
+   "label": "HarmonicMM",
+   "x": 369.9,
+   "y": 462.4,
+   "w": 104.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref15",
+   "label": "M²Diffuser",
+   "x": 494.8,
+   "y": 427.1,
+   "w": 78.4,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "pi2024pi0",
+   "label": "π₀",
+   "x": 503.5,
+   "y": 460.1,
+   "w": 58.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref18",
+   "label": "EMMA",
+   "x": 680.7,
+   "y": 427.1,
+   "w": 75.7,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "su2026dspv2",
+   "label": "DSPv2",
+   "x": 686.0,
+   "y": 461.6,
+   "w": 69.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_xsquare2026walloss05",
+   "label": "WALL-OSS-0.5",
+   "x": 786.4,
+   "y": 448.1,
+   "w": 104.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref21",
+   "label": "DreamTrajectory",
+   "x": 944.0,
+   "y": 425.6,
+   "w": 110.0,
+   "h": 24.8,
+   "parts": 5
+  },
+  {
+   "id": "sec4yang2026panovla",
+   "label": "PanoVLA",
+   "x": 964.2,
+   "y": 457.1,
+   "w": 80.4,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "new25walloss",
+   "label": "WALL-OSS-1.0",
+   "x": 1172.2,
+   "y": 485.6,
+   "w": 112.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_spirit2026v18",
+   "label": "Spirit v1.8",
+   "x": 1316.2,
+   "y": 427.1,
+   "w": 82.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_xsquare2026xrzerog1",
+   "label": "XRZero-G1",
+   "x": 1321.5,
+   "y": 468.4,
+   "w": 96.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_sleiman2021unified",
+   "label": "Unified Loco-MPC",
+   "x": 189.9,
+   "y": 525.4,
+   "w": 140.4,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_sleiman2023multicontact",
+   "label": "Multi-Contact Planning",
+   "x": 340.5,
+   "y": 542.6,
+   "w": 139.7,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref23",
+   "label": "TidyBot++",
+   "x": 495.1,
+   "y": 493.9,
+   "w": 79.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "jiang2026wholebodyvla",
+   "label": "WholeBodyVLA",
+   "x": 634.1,
+   "y": 508.9,
+   "w": 114.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "figure2026helix02",
+   "label": "Helix 02",
+   "x": 770.6,
+   "y": 512.6,
+   "w": 87.8,
+   "h": 24.8,
+   "parts": 7
+  },
+  {
+   "id": "sec4xiaomi2026robotics1",
+   "label": "Xiaomi-Robotics-1",
+   "x": 895.0,
+   "y": 487.9,
+   "w": 118.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "zhang2026sumo",
+   "label": "Sumo",
+   "x": 896.2,
+   "y": 519.4,
+   "w": 52.7,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "lightorigins2026lighto1",
+   "label": "Light-O1",
+   "x": 1079.6,
+   "y": 488.6,
+   "w": 77.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref04",
+   "label": "Pixel",
+   "x": 1261.5,
+   "y": 550.9,
+   "w": 76.5,
+   "h": 24.8,
+   "parts": 7
+  },
+  {
+   "id": "tl_horizon2026hwm0",
+   "label": "HWM-0",
+   "x": 1343.2,
+   "y": 510.4,
+   "w": 76.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_liu2024visualwbc",
+   "label": "Visual WBC",
+   "x": 483.6,
+   "y": 553.9,
+   "w": 88.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "sundaresan2026homer",
+   "label": "HoMeR",
+   "x": 582.7,
+   "y": 553.1,
+   "w": 67.6,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_astribot2025duocorewb",
+   "label": "DuoCore-WB",
+   "x": 661.5,
+   "y": 553.1,
+   "w": 93.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "cao2026hiwet",
+   "label": "HiWET",
+   "x": 768.0,
+   "y": 555.4,
+   "w": 60.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "xu2026hommi",
+   "label": "HoMMI",
+   "x": 836.2,
+   "y": 554.6,
+   "w": 75.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_fwbc2026vla",
+   "label": "FWBC-VLA",
+   "x": 959.6,
+   "y": 553.9,
+   "w": 96.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref178",
+   "label": "Workhorse",
+   "x": 1066.9,
+   "y": 553.9,
+   "w": 74.2,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref170",
+   "label": "SP-HLM",
+   "x": 1152.4,
+   "y": 553.9,
+   "w": 81.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "yamamoto1994coordinating",
+   "label": "Coord. Loco-Manip.",
+   "x": 5.8,
+   "y": 649.1,
+   "w": 132.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "dietrich2016justin",
+   "label": "Rollin’ Justin WBC",
+   "x": 179.3,
+   "y": 640.9,
+   "w": 128.9,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "bellicoso2019alma",
+   "label": "ALMA",
+   "x": 198.4,
+   "y": 670.1,
+   "w": 81.7,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "schwarke2023curiosity",
+   "label": "Curiosity-Driven RL",
+   "x": 339.7,
+   "y": 639.4,
+   "w": 121.6,
+   "h": 24.8,
+   "parts": 5
+  },
+  {
+   "id": "ch3ref31",
+   "label": "RoboDuet",
+   "x": 357.6,
+   "y": 679.9,
+   "w": 85.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ha2025umionlegs",
+   "label": "UMI on Legs",
+   "x": 470.9,
+   "y": 663.4,
+   "w": 93.2,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v15source1",
+   "label": "HOMIE",
+   "x": 582.0,
+   "y": 676.1,
+   "w": 72.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_he2025asap",
+   "label": "ASAP",
+   "x": 586.1,
+   "y": 644.6,
+   "w": 63.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_liao2025beyondmimic",
+   "label": "BeyondMimic",
+   "x": 668.6,
+   "y": 676.1,
+   "w": 87.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_zhu2025relic",
+   "label": "ReLIC",
+   "x": 676.1,
+   "y": 644.6,
+   "w": 66.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "cui2026pilot",
+   "label": "PILOT",
+   "x": 778.5,
+   "y": 649.1,
+   "w": 66.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_chen2026scenebot",
+   "label": "SceneBot",
+   "x": 893.6,
+   "y": 655.1,
+   "w": 86.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref201",
+   "label": "KPI",
+   "x": 1001.6,
+   "y": 649.9,
+   "w": 71.3,
+   "h": 24.8,
+   "parts": 7
+  },
+  {
+   "id": "ch3v2ref174",
+   "label": "SuperMimic",
+   "x": 1108.1,
+   "y": 649.9,
+   "w": 95.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "zhao2026ctrlf",
+   "label": "Ctrl-F",
+   "x": 1214.6,
+   "y": 658.9,
+   "w": 68.2,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_liu2026supervisualmimic",
+   "label": "Super Visual Mimic",
+   "x": 1296.7,
+   "y": 674.6,
+   "w": 138.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "seraji1998unified",
+   "label": "Seraji Unified Control",
+   "x": 3.9,
+   "y": 683.6,
+   "w": 145.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "khatib1999mobile",
+   "label": "Robotic Assistant",
+   "x": 35.2,
+   "y": 719.6,
+   "w": 114.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref29",
+   "label": "Articulated Interaction",
+   "x": 187.0,
+   "y": 710.6,
+   "w": 146.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ma2022combining",
+   "label": "RL + Model Control",
+   "x": 197.6,
+   "y": 740.6,
+   "w": 135.7,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_he2024omnih2o",
+   "label": "OmniH2O",
+   "x": 358.1,
+   "y": 719.6,
+   "w": 86.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_tessler2024maskedmimic",
+   "label": "MaskedMimic",
+   "x": 460.1,
+   "y": 704.6,
+   "w": 110.3,
+   "h": 24.8,
+   "parts": 5
+  },
+  {
+   "id": "zhang2025falcon",
+   "label": "FALCON",
+   "x": 580.6,
+   "y": 739.1,
+   "w": 76.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_allshire2025videomimic",
+   "label": "VideoMimic",
+   "x": 580.9,
+   "y": 707.6,
+   "w": 81.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref179",
+   "label": "ResMimic",
+   "x": 671.5,
+   "y": 707.6,
+   "w": 79.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_li2025bfmzero",
+   "label": "BFM-Zero",
+   "x": 671.6,
+   "y": 739.1,
+   "w": 81.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref200",
+   "label": "Humanoid-GPT",
+   "x": 763.5,
+   "y": 695.6,
+   "w": 112.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref184",
+   "label": "HANDOFF",
+   "x": 776.7,
+   "y": 735.4,
+   "w": 89.1,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_schuck2026smpc2rl",
+   "label": "SMPC2RL",
+   "x": 893.2,
+   "y": 700.9,
+   "w": 87.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v2ref199",
+   "label": "HULK",
+   "x": 1015.3,
+   "y": 741.4,
+   "w": 70.9,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3ref34",
+   "label": "ReCo",
+   "x": 1019.4,
+   "y": 697.1,
+   "w": 64.2,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_amazon2026flore",
+   "label": "FLoRe",
+   "x": 1110.0,
+   "y": 688.9,
+   "w": 73.6,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "archon2026anchor1",
+   "label": "Anchor 1",
+   "x": 1112.6,
+   "y": 727.9,
+   "w": 80.3,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_xhumanoid2026hiwbc",
+   "label": "Hi-WBC",
+   "x": 1206.7,
+   "y": 703.9,
+   "w": 76.6,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_bd2026atlas50hz",
+   "label": "Atlas 50 Hz WBC",
+   "x": 1313.2,
+   "y": 723.4,
+   "w": 118.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "brock2002elastic",
+   "label": "Elastic Strips",
+   "x": 59.3,
+   "y": 758.6,
+   "w": 101.9,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "fu2023deepwholebody",
+   "label": "Deep WBC",
+   "x": 241.3,
+   "y": 770.6,
+   "w": 90.5,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_fu2024humanplus",
+   "label": "HumanPlus",
+   "x": 355.9,
+   "y": 761.6,
+   "w": 92.2,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_he2024hover",
+   "label": "HOVER",
+   "x": 468.0,
+   "y": 757.9,
+   "w": 79.6,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "ch3v15source2",
+   "label": "SONIC",
+   "x": 679.1,
+   "y": 770.6,
+   "w": 66.8,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_gigaai2026gigabrainwbc",
+   "label": "GigaBrain-WBC-0.5",
+   "x": 843.0,
+   "y": 766.1,
+   "w": 142.6,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_lu2026nablamimic",
+   "label": "∇Mimic",
+   "x": 1118.6,
+   "y": 766.9,
+   "w": 75.8,
+   "h": 24.8,
+   "parts": 5
+  },
+  {
+   "id": "tl_horizon2026holomotion2",
+   "label": "HoloMotion-2",
+   "x": 1212.7,
+   "y": 756.4,
+   "w": 105.0,
+   "h": 24.8,
+   "parts": 4
+  },
+  {
+   "id": "tl_nvlabs_supersonic",
+   "label": "SuperSONIC",
+   "x": 1313.3,
+   "y": 581.7,
+   "w": 119.3,
+   "h": 24.8,
+   "parts": 7
+  }
+ ],
+ "guidesUnclassified": [
+  [
+   "path",
+   "#526f86",
+   [
+    16,
+    801,
+    1418,
+    802
+   ]
+  ],
+  [
+   "path",
+   "#526f86",
+   [
+    1416,
+    798,
+    1430,
+    806
+   ]
+  ],
+  [
+   "path",
+   "#ffffff",
+   [
+    170,
+    798,
+    178,
+    806
+   ]
+  ],
+  [
+   "path",
+   "#526f86",
+   [
+    170,
+    797,
+    178,
+    806
+   ]
+  ],
+  [
+   "path",
+   "#ffffff",
+   [
+    454,
+    798,
+    461,
+    806
+   ]
+  ],
+  [
+   "path",
+   "#526f86",
+   [
+    453,
+    797,
+    462,
+    806
+   ]
+  ],
+  [
+   "path",
+   "#ffffff",
+   [
+    665,
+    798,
+    672,
+    806
+   ]
+  ],
+  [
+   "path",
+   "#526f86",
+   [
+    664,
+    797,
+    673,
+    806
+   ]
+  ],
+  [
+   "path",
+   "#ffffff",
+   [
+    1092,
+    798,
+    1100,
+    806
+   ]
+  ],
+  [
+   "path",
+   "#526f86",
+   [
+    1091,
+    797,
+    1100,
+    806
+   ]
+  ]
+ ]
+}

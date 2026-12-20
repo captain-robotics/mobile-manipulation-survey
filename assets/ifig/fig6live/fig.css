@@ -1,0 +1,290 @@
+.ifig-fig6live {
+  --src-sensorized: #6B5EA6;
+  --paper-indigo: #514486;
+  --pyr: 188px;
+  --refs: 88px;
+  --duration: 180ms;
+  --motion: paused;
+  color: var(--ink);
+  font: 12px/1.35 var(--font-sans);
+  container-type: inline-size;
+}
+.ifig-fig6live.running { --motion: running; }
+.ifig-fig6live[aria-busy] { min-height: 500px; }
+.ifig-fig6live :is([data-tier="0"], [data-tint="0"]) { --hue: var(--controlling); --tone: var(--controlling-text); }
+.ifig-fig6live :is([data-tier="1"], [data-tint="1"]) { --hue: var(--src-sensorized); --tone: var(--paper-indigo); }
+.ifig-fig6live :is([data-tier="2"], [data-tint="2"]) { --hue: var(--accent); --tone: var(--accent-text); }
+.ifig-fig6live :is([data-tier="3"], [data-tint="3"]) { --hue: var(--planning); --tone: var(--planning); }
+.ifig-fig6live :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ifig-fig6live .transport { margin-left: auto; }
+.ifig-fig6live [data-play] { min-width: 83px; }
+.ifig-fig6live button:disabled { opacity: .58; cursor: default; }
+.ifig-fig6live .ifig-chip svg, .ifig-fig6live .scale svg { width: 14px; height: 14px; }
+.ifig-fig6live .ifig-chip.selected:not([data-tier="-1"]) {
+  border-color: var(--hue);
+  color: var(--tone);
+  background: color-mix(in srgb, var(--hue) 10%, var(--box));
+}
+.ifig-fig6live .mark { stroke: var(--hue); stroke-width: 2; fill: var(--box); stroke-linejoin: round; }
+.ifig-fig6live .comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1.64fr) minmax(355px, 1fr);
+  background: var(--box);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+}
+.ifig-fig6live .examples, .ifig-fig6live .chart { padding: 15px; min-width: 0; }
+.ifig-fig6live .heads {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 9px;
+  margin-bottom: 10px;
+  font: 500 11px/16px var(--font-mono);
+  color: var(--muted);
+  border-bottom: 1px solid var(--rail);
+}
+.ifig-fig6live .examples .heads {
+  display: grid;
+  grid-template-columns: var(--pyr) 1fr calc(var(--refs) + 6px);
+  text-align: center;
+}
+.ifig-fig6live .bands { display: grid; grid-auto-rows: 116px; }
+.ifig-fig6live .band {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--pyr) minmax(0, 1fr);
+  align-items: center;
+  transition: opacity var(--duration) ease;
+}
+.ifig-fig6live .band.dim { opacity: .56; }
+.ifig-fig6live :is(.photo, .pyr) { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
+.ifig-fig6live .pyr {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: right center;
+  transition: transform 320ms cubic-bezier(.22,1,.36,1);
+}
+.ifig-fig6live .selected .pyr { transform: translateX(5px) scale(1.035); }
+.ifig-fig6live .selected .pyr b { animation: fig6liveCount 260ms ease-out var(--motion); }
+@keyframes fig6liveCount {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+.ifig-fig6live .pyr > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ifig-fig6live .pyr :is(.face,.edge,.cap,.line) {
+  stroke: var(--hue);
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+  fill: var(--hue);
+  fill-opacity: .16;
+}
+.ifig-fig6live .pyr .edge { fill-opacity: .32; }
+.ifig-fig6live .pyr .cap { fill-opacity: .25; }
+.ifig-fig6live .pyr .line { stroke-width: 1.5; stroke-dasharray: 1; }
+.ifig-fig6live .selected .face { fill-opacity: .28; stroke-width: 1.8; }
+.ifig-fig6live .selected .pyr .edge { fill-opacity: .46; }
+.ifig-fig6live .pyr-text {
+  position: absolute;
+  left: 43.37%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  font: 600 12px/1.2 var(--font-sans);
+  white-space: nowrap;
+  text-align: center;
+}
+.ifig-fig6live .pyr-text b { display: block; margin-top: 2px; color: var(--tone); font: 550 14px/1.1 var(--font-mono); }
+.ifig-fig6live [data-tier="0"] .pyr-text { top: 81%; font-size: 10px; }
+.ifig-fig6live [data-tier="0"] .pyr-text b { font-size: 11px; }
+.ifig-fig6live .strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--refs);
+  align-items: center;
+  padding: 7px 0 7px 10px;
+  min-height: 96px;
+  background: color-mix(in srgb, var(--hue) 4%, var(--box));
+  border: 1px solid color-mix(in srgb, var(--hue) 32%, var(--rail));
+  border-left: 3px solid var(--hue);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ifig-fig6live .selected .strip {
+  background: color-mix(in srgb, var(--hue) 7%, var(--box));
+  border-color: var(--hue);
+  box-shadow: inset 0 0 0 .5px var(--hue);
+}
+.ifig-fig6live .pictures { display: grid; grid-template-columns: repeat(var(--cols), minmax(0,1fr)); gap: 7px; }
+.ifig-fig6live .photo { align-self: start; font-size: 11px; line-height: 1.18; text-align: center; }
+.ifig-fig6live .clip { display: block; overflow: hidden; border-radius: 4px; background: var(--panel); margin-bottom: 5px; }
+.ifig-fig6live .crop { display: block; width: 100%; height: auto; }
+.ifig-fig6live .selected .clip .crop { animation: fig6livePan 4.2s ease-in-out infinite var(--motion); }
+.ifig-fig6live .selected .photo:nth-child(2) .crop { animation-delay: -1.4s; }
+.ifig-fig6live .selected .photo:nth-child(3) .crop { animation-delay: -2.8s; }
+.ifig-fig6live .selected .photo:nth-child(4) .crop { animation-delay: -.7s; }
+@keyframes fig6livePan {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1) translate(-2.6%, -1.2%); }
+}
+/* One 900 ms highlight per example. Keep the fourth sensorized crop. */
+.ifig-fig6live .selected .clip {
+  outline: 1.5px solid transparent;
+  outline-offset: 1px;
+  animation: fig6liveTrio 2700ms ease-in-out var(--phase) infinite var(--motion);
+}
+.ifig-fig6live .selected[data-tier="1"] .clip {
+  animation-name: fig6liveQuartet;
+  animation-duration: 3600ms;
+}
+@keyframes fig6liveTrio {
+  0%, 33.333%, 100% { outline-color: transparent; transform: translateY(0); }
+  6%, 27% { outline-color: var(--hue); transform: translateY(-2px); }
+}
+@keyframes fig6liveQuartet {
+  0%, 25%, 100% { outline-color: transparent; transform: translateY(0); }
+  4.5%, 20.5% { outline-color: var(--hue); transform: translateY(-2px); }
+}
+.ifig-fig6live .refs { margin-left: 9px; border-left: 1px solid var(--stroke); text-align: center; }
+.ifig-fig6live .refs a { display: block; padding: 4px 1px; font: 500 11px/1.1 var(--font-mono); color: var(--muted); text-decoration: none; }
+.ifig-fig6live .refs [data-section] { font-size: 13px; color: var(--tone); font-weight: 600; }
+.ifig-fig6live .refs strong, .ifig-fig6live .mobile-scale { display: none; }
+.ifig-fig6live .travel {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  left: calc(100% - 4px);
+  top: calc(50% - 8px);
+  width: 42px;
+  height: 16px;
+  pointer-events: none;
+  --reach: 34px;
+}
+.ifig-fig6live .selected .travel { display: block; }
+.ifig-fig6live .travel path { stroke: var(--hue); fill: none; stroke-width: 1.5; }
+.ifig-fig6live .bead { display: none; fill: var(--hue); }
+.ifig-fig6live .selected .bead {
+  display: block;
+  animation: fig6liveFlow 1350ms cubic-bezier(.32,0,.2,1) infinite var(--motion);
+}
+.ifig-fig6live .selected .pyr .bead { animation-delay: -460ms; }
+@keyframes fig6liveFlow {
+  0% { transform: translateX(0); opacity: .15; }
+  15%, 72% { opacity: 1; }
+  100% { transform: translateX(var(--reach)); opacity: .1; }
+}
+
+/* Radar. Axes double as buttons for comparing a single rating across sources. */
+.ifig-fig6live .chart { border-left: 1px solid var(--rail); display: flex; flex-direction: column; }
+.ifig-fig6live .legend { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.ifig-fig6live .legend button { width: 100%; justify-content: start; padding-inline: 9px; font-size: 11.5px; }
+.ifig-fig6live .radar { width: 100%; max-width: 405px; margin: auto; display: block; }
+.ifig-fig6live .web { fill: none; stroke: var(--grid); stroke-width: 1.05; stroke-dasharray: 1; stroke-dashoffset: var(--draw); }
+.ifig-fig6live .web .compare { stroke: var(--accent); stroke-width: 2; }
+.ifig-fig6live .profiles { transform-origin: 200px 167px; transform: scale(var(--grow)); }
+.ifig-fig6live .profiles polygon { fill: var(--hue); stroke: var(--hue); stroke-width: 1.9; fill-opacity: .075; stroke-linejoin: round; }
+.ifig-fig6live .profiles .dim polygon { fill: none; stroke-opacity: .22; stroke-width: 1; }
+.ifig-fig6live .profiles .dim .mark, .ifig-fig6live .profiles .selected { visibility: hidden; }
+.ifig-fig6live .overlay polygon { stroke-width: 2.5; fill-opacity: .12; }
+.ifig-fig6live .radar text { text-anchor: middle; font: 600 13.5px var(--font-sans); fill: var(--ink); }
+.ifig-fig6live .axis { cursor: pointer; }
+.ifig-fig6live .axis[aria-pressed="true"] text { fill: var(--accent-text); }
+.ifig-fig6live .radar .tick { font: 600 11.5px var(--font-mono); fill: var(--muted); }
+.ifig-fig6live .rating {
+  font: 650 12.5px var(--font-mono);
+  fill: var(--tone);
+  opacity: var(--rating-opacity);
+}
+.ifig-fig6live .overlay .pulse { stroke: var(--hue); stroke-width: 1; fill: none; }
+.ifig-fig6live .scale {
+  min-height: 48px;
+  padding-top: 9px;
+  border-top: 1px solid var(--rail);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+}
+.ifig-fig6live .scale.compare { display: grid; grid-template-columns: 1fr 1fr; font-size: 11px; }
+.ifig-fig6live .scale span { display: inline-flex; gap: 5px; align-items: center; }
+.ifig-fig6live .scale b { background: var(--panel); padding: 3px 6px; color: var(--tone,var(--ink)); border-radius: 8px; font: 550 11px/1 var(--font-mono); }
+.ifig-fig6live dialog { width: min(92vw,570px); padding: 14px; border: 1px solid var(--stroke); background: var(--box); border-radius: 10px; color: var(--ink); }
+.ifig-fig6live dialog::backdrop { background: var(--backdrop); }
+.ifig-fig6live .detail { display: grid; gap: 10px; font-size: 15px; }
+.ifig-fig6live .detail button { justify-self: end; }
+.ifig-fig6live:not(.running) .band, .ifig-fig6live:not(.running) .pyr { transition: none; }
+.ifig-fig6live.reduced * { transition: none !important; animation: none !important; }
+.ifig-fig6live.reduced .bead { display: none; }
+@media (hover:hover) and (pointer:fine) {
+  .ifig-fig6live .refs a:hover { color: var(--tone); text-decoration: underline; text-underline-offset: 3px; }
+  .ifig-fig6live .photo:hover .clip { outline: 1px solid var(--hue); }
+  .ifig-fig6live .axis:hover text { fill: var(--accent-text); }
+}
+@container (max-width: 1070px) {
+  .ifig-fig6live .examples { --pyr: 156px; --refs: 75px; }
+  .ifig-fig6live .examples, .ifig-fig6live .chart { padding: 11px; }
+  .ifig-fig6live .pyr-text { font-size: 11px; }
+  .ifig-fig6live [data-tier="0"] .pyr-text { font-size: 9px; }
+  .ifig-fig6live .refs { margin-left: 5px; }
+  .ifig-fig6live .heads, .ifig-fig6live .refs a { font-size: 10px; }
+  .ifig-fig6live .legend button { font-size: 10.5px; }
+}
+@container (max-width: 900px) {
+  .ifig-fig6live .comparison { grid-template-columns: 1fr; }
+  .ifig-fig6live .chart { border-left: none; border-top: 1px solid var(--rail); }
+  .ifig-fig6live .legend, .ifig-fig6live .examples .heads, .ifig-fig6live .band .travel { display: none; }
+  .ifig-fig6live .bands { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; grid-auto-rows: auto; }
+  .ifig-fig6live .band { display: contents; }
+  .ifig-fig6live .pyr { grid-row: 1; height: 48px; min-width: 0; transform-origin: center; }
+  .ifig-fig6live .selected .pyr { transform: translateY(-1px); }
+  .ifig-fig6live .pyr > svg, .ifig-fig6live .pyr-text { display: none; }
+  .ifig-fig6live .mobile-scale {
+    display: grid; gap: 4px; align-items: center; justify-content: center;
+    grid-template-columns: auto auto; align-content: center;
+    font: 500 13px/1 var(--font-mono); color: var(--tone);
+    border-radius: 5px; border: 1px solid var(--stroke);
+    background: linear-gradient(to top, color-mix(in srgb, var(--hue) 15%, var(--box)) var(--height), transparent var(--height));
+    height: 100%;
+  }
+  .ifig-fig6live [data-tier="0"] .mobile-scale { --height: 25%; }
+  .ifig-fig6live [data-tier="1"] .mobile-scale { --height: 50%; }
+  .ifig-fig6live [data-tier="2"] .mobile-scale { --height: 75%; }
+  .ifig-fig6live [data-tier="3"] .mobile-scale { --height: 100%; }
+  .ifig-fig6live .selected .mobile-scale { border-color: var(--hue); }
+  .ifig-fig6live .mobile-scale svg { width: 13px; height: 13px; justify-self: end; }
+  .ifig-fig6live .mobile-scale b { justify-self: start; }
+  .ifig-fig6live .mobile-scale span { grid-column: 1/-1; font: 550 10.5px/1.1 var(--font-sans); }
+  .ifig-fig6live .strip { display: none; }
+  .ifig-fig6live .shown .strip {
+    grid-column: 1/-1; grid-row: 2;
+    display: flex; flex-direction: column-reverse; align-items: stretch; justify-content: start;
+    padding: 7px; min-height: 135px;
+  }
+  .ifig-fig6live .refs { display: flex; align-items: center; margin: 0 0 6px; gap: 7px; border: 0; }
+  .ifig-fig6live .refs strong { display: block; margin-right: auto; font-weight: 600; color: var(--tone); text-align: left; }
+  .ifig-fig6live .pictures { gap: 5px; }
+  .ifig-fig6live .photo { font-size: 10.5px; }
+  .ifig-fig6live .scale { min-height: 45px; }
+  .ifig-fig6live .chart .heads { margin-bottom: 0; font-size: 11px; }
+  .ifig-fig6live .selectors { flex-wrap: nowrap; max-width: 100%; padding: 4px; overflow-x: auto; scrollbar-width: thin; }
+}
+@container (max-width: 640px) {
+  .ifig-fig6live .selectors .ifig-chip:not([data-tier="-1"]) { display: none; }
+  .ifig-fig6live .selectors { padding: 0; overflow: visible; }
+  .ifig-fig6live .ifig-bar { flex-wrap: nowrap; }
+}
+@container (max-width: 315px) {
+  .ifig-fig6live .mobile-scale span { font-size: 9px; }
+  .ifig-fig6live .transport { gap: 4px; }
+  .ifig-fig6live .ifig-btn, .ifig-fig6live .ifig-chip { padding-inline: 7px; font-size: 11px; }
+  .ifig-fig6live [data-play] { min-width: 66px; }
+}
+@container (max-width: 480px) {
+  .ifig-fig6live .clip { height: 54px; display: grid; place-items: center; }
+  .ifig-fig6live .clip .crop { width: 100%; height: 54px; }
+  .ifig-fig6live .ifig-bar { gap: 4px; margin-bottom: 8px; }
+  .ifig-fig6live .examples, .ifig-fig6live .chart { padding: 9px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ifig-fig6live * { transition: none !important; animation: none !important; }
+}

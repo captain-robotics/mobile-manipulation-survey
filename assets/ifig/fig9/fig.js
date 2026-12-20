@@ -15,7 +15,7 @@ const DEFAULT_FIG_SRC = (() => {
 
 const STRINGS = {
   en: {
-    ariaRoot: 'Interactive figure 9: Action parameterization across body-part action primitives and whole-body control interfaces.',
+    ariaRoot: 'Interactive figure 10: Action parameterization across body-part action primitives and whole-body control interfaces.',
     panelATitle: 'Body-Part Action Primitives',
     panelBTitle: 'Whole-Body Control Interfaces',
     dofLegend: 'Degrees of freedom',
@@ -137,7 +137,7 @@ const STRINGS = {
     }
   },
   zh: {
-    ariaRoot: '交互式图 9：移动操作的动作参数化，包括各身体部位的关节空间与任务空间原语，以及直接控制与全身控制器接口对比。',
+    ariaRoot: '交互式图 10：移动操作的动作参数化，包括各身体部位的关节空间与任务空间原语，以及直接控制与全身控制器接口对比。',
     panelATitle: '身体部位动作原语',
     panelBTitle: '全身控制接口',
     dofLegend: '自由度',

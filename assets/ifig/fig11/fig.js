@@ -3,7 +3,7 @@
 
 const STRINGS = {
   en: {
-    ariaRoot: 'Interactive figure 11: Action encoding covering temporal reference, base-command lead timing, continuous and discrete chunk encoding, and latent actions.',
+    ariaRoot: 'Interactive figure 12: Action encoding covering temporal reference, base-command lead timing, continuous and discrete chunk encoding, and latent actions.',
     mobileTabA: '(a) Timing',
     mobileTabB: '(b) Encoding',
     mobileTabC: '(c) Latent',
@@ -91,7 +91,7 @@ const STRINGS = {
     }
   },
   zh: {
-    ariaRoot: '交互式图 11：移动操作的动作编码，包括时序锚定参考、底盘提前量时序、连续与离散动作块编码以及潜在动作。',
+    ariaRoot: '交互式图 12：移动操作的动作编码，包括时序锚定参考、底盘提前量时序、连续与离散动作块编码以及潜在动作。',
     mobileTabA: '(a) 时序',
     mobileTabB: '(b) 编码',
     mobileTabC: '(c) 潜在动作',

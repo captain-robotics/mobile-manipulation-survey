@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mobile Manipulation: A Survey from a Coordination Perspective</title>
+  <title>Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?</title>
   <link rel="canonical" href="https://captain-robotics.github.io/mobile-manipulation-survey/" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/morphi-favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon-180.png" />
   <meta name="description" content="Explore whole-body coordination in mobile manipulation through planning, acting and controlling (PAC), training data, benchmarks and real-world applications." />
 
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/mona-sans-latin-standard-normal.woff2" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/geist-mono-latin-wght-normal.woff2" />
 
-  <link rel="stylesheet" href="styles.css?v=20261220-m4" />
+  <link rel="stylesheet" href="styles.css?v=20261220-pi2" />
   <script type="importmap">
   {
     "imports": {
@@ -27,9 +30,14 @@
   <header class="masthead" id="masthead">
     <div class="wrap masthead-inner">
       <div class="brand">
-        <button type="button" id="greetMorphi" data-expression="0" aria-label="Smiling · Click to change Morphi’s expression." title="Click to change Morphi’s expression.">
-          <span class="brand-icon" aria-hidden="true"></span>
-        </button>
+        <a href="#top" class="brand-mark" aria-hidden="true" tabindex="-1">
+          <svg viewBox="0 0 64 64" width="28" height="28" focusable="false">
+            <path class="mm-blade mm-c" d="M 38.58 40.8 L 42.62 47.8 L 14.45 47.8 L 12.14 43.8 L 13.87 40.8 Z"/>
+            <path class="mm-blade mm-p" d="M 23.69 37.8 L 15.6 37.8 L 29.69 13.4 L 34.31 13.4 L 36.04 16.4 Z"/>
+            <path class="mm-blade mm-a" d="M 33.73 26.4 L 37.77 19.4 L 51.86 43.8 L 49.55 47.8 L 46.09 47.8 Z"/>
+            <circle class="mm-core" cx="32" cy="35" r="4.5"/>
+          </svg>
+        </a>
         <a href="#top" data-i18n="brandTitle">Mobile Manipulation Survey</a>
       </div>
 
@@ -55,8 +63,8 @@
       <header class="cover-header">
         <p class="cover-meta" id="coverMeta" data-i18n="coverIndex">Survey · 19 Dec 2026</p>
         <h1 class="cover-display">
-          <span class="cover-display-main" data-i18n="coverTitleMain">Mobile Manipulation</span>
-          <span class="cover-display-sub" data-i18n="coverTitleSub">A Survey from a Coordination Perspective</span>
+          <span class="cover-display-main" data-i18n="coverTitleMain">Whole-Body Coordination in Mobile Manipulation</span>
+          <span class="cover-display-sub" data-i18n="coverTitleSub">When, How, and to What End?</span>
         </h1>
 
         <!-- Live 3-Segment Continuous P/A/C Bar -->
@@ -202,6 +210,7 @@
 
         <!-- ===== §1 INTRODUCTION ===== -->
         <section class="article-section" id="perspective">
+          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act1">Act I · When</span><span class="act-marker-count">01 / 06</span></div>
           <h2 data-i18n="s1Title">Introduction</h2>
           <p class="prose" data-i18n="s1P1">As shown in Fig. 1 (left), door opening illustrates a progression from uncoordinated positioning to continuous whole-body coordination: (1) a poor stance loses reach partway through the pull; (2) a manipulation-aware planned stance enables a short opening from a fixed base; and (3) repositioning and rotating the body during the pull enables a wide opening.</p>
 
@@ -439,6 +448,7 @@
 
         <!-- ===== §3 COORDINATION MECHANISMS ===== -->
         <section class="article-section" id="framework">
+          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act2">Act II · How</span><span class="act-marker-count">02 / 06</span></div>
           <h2 data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</h2>
           <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms at Each Functional Layer</h3>
 
@@ -629,13 +639,13 @@
 
           <h3 id="framework-generalists" data-i18n="generalTitle">Generalist Agents or Robotics Specialists?</h3>
           <p class="prose" data-i18n="generalLead">When an upstream model must coordinate both body and limb motions, how does it acquire that expertise: can a generalist foundation model rely on tools, commands, and code, or must a model learn robot actions as a native modality alongside language? Robot training and native action output remain distinct—a robot-trained model can emit structured text commands, and a generalist can invoke a learned policy as a tool.</p>
-          <figure class="clean-figure exhibit-stage stage-wide" id="generalist-specialist" data-ifig="fig5">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/generalist-specialist.webp?v=20261219" aria-labelledby="generalist-specialist-caption">
-              <img src="assets/figs/generalist-specialist.webp?v=20261219" width="1263" height="738" loading="lazy" decoding="async" alt="Tool-using generalists vs. action-native robotics specialists. A generalist coordinates motion through tools, commands, or programs (left), whereas a specialist learns to predict actions natively alongside language (right). Both support cross-layer capabilities: a specialist can reason across tasks, and a generalist can invoke a learned policy as a tool." data-alt="fig5Cap" />
+          <figure class="clean-figure exhibit-stage stage-wide" id="generalist-specialist" data-ifig="fig5debate">
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/generalist-specialist.webp?v=20261220" aria-labelledby="generalist-specialist-caption">
+              <img src="assets/figs/generalist-specialist.webp?v=20261220" width="1344" height="756" loading="lazy" decoding="async" alt="Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools, commands, or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can call a learned policy as a tool." data-alt="fig5Cap" />
             </button>
             <figcaption id="generalist-specialist-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Tool-using generalists vs. action-native robotics specialists. A generalist coordinates motion through tools, commands, or programs (left), whereas a specialist learns to predict actions natively alongside language (right). Both support cross-layer capabilities: a specialist can reason across tasks, and a generalist can invoke a learned policy as a tool.</span></span>
-              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/generalist-specialist.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools, commands, or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can call a learned policy as a tool.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/generalist-specialist.webp?v=20261220" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
           <div class="hairline-3col general-comparison">
@@ -654,6 +664,7 @@
         </section>
 
         <section class="article-section" id="data">
+          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act3">Act III · Data</span><span class="act-marker-count">03 / 06</span></div>
           <h2 data-i18n="dataTitle">Data Acquisition and Processing</h2>
           <p class="prose" data-i18n="dataLead">Carrying a tray with both hands around a corner couples turning path, wrist compensation, and tray stability. Which of those coordination signals a robot can learn from depends on what each source records and how processing aligns heterogeneous streams in time and space.</p>
           <div class="pill-selector" id="dataTabs" role="group">
@@ -662,7 +673,7 @@
           </div>
           <div class="tab-panel active" id="tab-sources">
             <p class="prose" data-i18n="sourcesBody">Training data come from four complementary sources: human videos offer broad scene and task scale; sensorized demonstrations add tracked hand, body, or contact measurements; robot teleoperation records embodiment-matched states and commands; and simulation provides controllable scene state and repeatable rare events.</p>
-          <figure class="clean-figure exhibit-stage stage-wide" id="data-sources" data-ifig="fig6">
+          <figure class="clean-figure exhibit-stage stage-wide" id="data-sources" data-ifig="fig6live">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-sources.webp?v=20261219" aria-labelledby="data-sources-caption">
               <img src="assets/figs/data-sources.webp?v=20261219" alt="Data sources and their trade-offs in mobile manipulation: collection-scale pyramid (left), representative acquisition setups linked to Appendix Tables A.1–A.4 (middle), and qualitative comparison across five coordination-relevant dimensions (right)." data-alt="fig6Cap" width="3200" height="1269" loading="lazy" decoding="async" />
             </button>
@@ -671,12 +682,26 @@
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/data-sources.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
+          <figure class="clean-figure exhibit-stage stage-wide" id="dataset-durations" data-ifig="durations">
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/dataset-durations.webp?v=20261220" aria-labelledby="dataset-durations-caption">
+              <img src="assets/figs/dataset-durations.webp?v=20261220" alt="Reported dataset durations: a sunburst of the 80 entries with a reported duration in Tables A.1–A.4, grouped by data source and subgroup, with radial fill proportional to log10(1 + h)." data-alt="figDurAlt" width="1690" height="1743" loading="lazy" decoding="async" />
+            </button>
+            <figcaption id="dataset-durations-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="figDurLbl">Fig. 7.</strong> <span data-i18n-html="figDurCap">Reported dataset durations. Each outer sector represents one of the 80 entries with a duration in Tables A.1–A.4. The darker fill extends radially in proportion to log<sub>10</sub>(1&#8202;+&#8202;<i>h</i>) for <i>h</i> hours. Durations may include concurrent views, augmented trajectories, or tasks involving only locomotion or manipulation. Hours therefore do not directly measure the number of whole-body demonstrations.</span></span>
+              <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/dataset-durations.webp?v=20261220" data-i18n="btnInspect">Inspect</button>
+            </figcaption>
+          </figure>
+          <figure class="clean-figure exhibit-stage stage-wide sim-film-figure" id="sim-film" data-ifig="simfilm">
+            <figcaption id="sim-film-caption">
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="simFilmLbl">Simulation film.</strong> <span data-i18n="simFilmCap">The 45 simulation datasets of Table A.4, one scene after another, shown with frames from each dataset’s official project page, paper, or video.</span></span>
+            </figcaption>
+          </figure>
           <figure class="clean-figure exhibit-stage stage-wide" id="sensorized-demonstrations" data-ifig="fig7">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/sensorized-demonstrations.webp?v=20261219" aria-labelledby="sensorized-demonstrations-caption">
               <img src="assets/figs/sensorized-demonstrations.webp?v=20261219" alt="Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion." data-alt="fig7Cap" width="2600" height="1362" loading="lazy" decoding="async" />
             </button>
             <figcaption id="sensorized-demonstrations-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig7Lbl">Fig. 7.</strong> <span data-i18n="fig7Cap">Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion.</span></span>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig7Lbl">Fig. 8.</strong> <span data-i18n="fig7Cap">Hardware and measurements for sensorized demonstrations. Wearable cameras supply visual observations (camera-only recordings belong to human videos), while handheld grippers, hand interfaces, and whole-body trackers capture tool poses, hand kinematics, tactile or force signals, and body motion.</span></span>
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/sensorized-demonstrations.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
@@ -688,7 +713,7 @@
               <img src="assets/figs/data-processing.webp?v=pac-14-v1" alt="End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation." data-alt="fig8Cap" width="3601" height="4079" loading="lazy" decoding="async" />
             </button>
             <figcaption id="data-processing-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig8Lbl">Fig. 8.</strong> <span data-i18n="fig8Cap">End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation.</span></span>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig8Lbl">Fig. 9.</strong> <span data-i18n="fig8Cap">End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets, spanning source-dependent screening, temporal alignment, 3D reconstruction, kinematic adaptation, signal filtering, hierarchical multi-track annotation, and final validation.</span></span>
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/data-processing.webp?v=pac-14-v1" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
@@ -696,6 +721,7 @@
         </section>
 
         <section class="article-section" id="representations">
+          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act4">Act IV · Representations</span><span class="act-marker-count">04 / 06</span></div>
           <h2 data-i18n="s3Title">Observation and Action Representations</h2>
           <p class="prose" data-i18n="s3Lead">Turning or advancing the body changes both the onboard viewpoint and the arm’s reachable workspace. Head cameras capture broad scene context during approach, wrist cameras and tactile cues resolve fine alignment at contact, and spatial or task memory relates earlier observations to the robot’s current pose.</p>
           <div class="pill-selector" id="reprTabs" role="group">
@@ -710,7 +736,7 @@
               <img src="assets/figs/action-spaces.webp?v=20261219" alt="Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller." data-alt="fig9Cap" width="2600" height="1582" loading="lazy" decoding="async" />
             </button>
             <figcaption id="action-spaces-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig9Lbl">Fig. 9.</strong> <span data-i18n="fig9Cap">Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller.</span></span>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig9Lbl">Fig. 10.</strong> <span data-i18n="fig9Cap">Action parameterization for mobile manipulation: (a) joint-space and task-space primitives across head, torso, arms, hands, and base or legs; (b) direct subsystem commands versus task-space motion targets realized through a whole-body controller.</span></span>
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/action-spaces.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
@@ -722,7 +748,7 @@
               <img src="assets/figs/reference-frames.webp?v=20261219" alt="Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy." data-alt="fig10Cap" width="2600" height="2339" loading="lazy" decoding="async" />
             </button>
             <figcaption id="reference-frames-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig10Lbl">Fig. 10.</strong> <span data-i18n="fig10Cap">Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy.</span></span>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig10Lbl">Fig. 11.</strong> <span data-i18n="fig10Cap">Five reference frames for mobile manipulation—world, base, gripper, object or hinge, and camera—illustrating the task structure each frame exposes to a policy.</span></span>
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/reference-frames.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
@@ -734,7 +760,7 @@
               <img src="assets/figs/action-encoding.webp?v=20261219" alt="Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes." data-alt="fig11Cap" width="2600" height="1771" loading="lazy" decoding="async" />
             </button>
             <figcaption id="action-encoding-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig11Lbl">Fig. 11.</strong> <span data-i18n="fig11Cap">Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes.</span></span>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig11Lbl">Fig. 12.</strong> <span data-i18n="fig11Cap">Action encoding for mobile manipulation: (a) temporal target anchoring (absolute, start-offset, incremental) and base-command lead timing Δτ; (b) continuous trajectories, discrete tokens, and latent action codes.</span></span>
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/action-encoding.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
             </figcaption>
           </figure>
@@ -742,6 +768,7 @@
         </section>
 
         <section class="article-section" id="evaluation">
+          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act5">Act V · Evaluation</span><span class="act-marker-count">05 / 06</span></div>
           <h2 data-i18n="s4Title">Benchmarks and Evaluation</h2>
           <p class="prose" data-i18n="s4Lead">Two robots can both place a mug on the same shelf while one takes a longer route or knocks over a nearby glass. Task success alone cannot separate those runs—or tell us whether demonstrated skills carry over to sustained real-world workflows.</p>
 
@@ -784,7 +811,7 @@
                 <img src="assets/figs/benchmark-results.webp?v=20261219" alt="Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting." data-alt="fig12Cap" width="3600" height="2724" loading="lazy" decoding="async" />
               </button>
               <figcaption id="benchmark-results-caption">
-                <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig12Lbl">Fig. 12.</strong> <span data-i18n="fig12Cap">Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting.</span></span>
+                <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig12Lbl">Fig. 13.</strong> <span data-i18n="fig12Cap">Task success rates across seven simulated mobile manipulation capability dimensions. Dots show the top five reported entries per setting; dashed and solid lines trace the leading agent-based and non-agent-based results. Open circles at zero or empty bars indicate unreported categories, and ranks are comparable only within each setting.</span></span>
                 <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/benchmark-results.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
               </figcaption>
             </figure>
@@ -792,6 +819,7 @@
         </section>
 
         <section class="article-section" id="industry">
+          <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act6">Act VI · To What End</span><span class="act-marker-count">06 / 06</span></div>
           <h2 data-i18n="applicationsSectionTitle">Application Progress and Emerging Requirements</h2>
           <div id="panel-industry">
             <h3 data-i18n="industryTitle">Representative Applications and Demonstrations</h3>
@@ -812,19 +840,19 @@
               </div>
               <figcaption id="industry-timeline-caption">
                 <span class="fig-cap-body">
-                  <strong class="fig-lbl" data-i18n="fig13Lbl">Fig. 13.</strong> <span data-i18n="fig13Cap">Chronological timeline of enterprise technical releases in mobile manipulation (2022–2026), tracing publicly documented systems across early exploration (2022–2024), expansion (2025), and surge (2026). Release dates reflect public disclosure rather than deployment scale.</span>
+                  <strong class="fig-lbl" data-i18n="fig13Lbl">Fig. 14.</strong> <span data-i18n="fig13Cap">Chronological timeline of enterprise technical releases in mobile manipulation (2022–2026), tracing publicly documented systems across early exploration (2022–2024), expansion (2025), and surge (2026). Release dates reflect public disclosure rather than deployment scale.</span>
                   <span class="timeline-cap-hint" data-i18n="industryTimelineHint">Hover a release to preview · click for details, or ⌘/Ctrl-click to open the source.</span>
                   <span class="timeline-cap-hint timeline-swipe-hint" data-i18n="industrySwipeHint">Swipe horizontally to explore · tap a release for details.</span>
                 </span>
                 <button type="button" class="fig-inspect-btn timeline-zoom-btn" data-lightbox="assets/figs/industry-timeline.webp?v=20261219" title="Inspect full resolution" aria-label="Inspect full resolution" data-i18n="btnInspect">Inspect</button>
               </figcaption>
             </figure>
-            <figure class="clean-figure exhibit-stage stage-wide" id="application-domains" data-ifig="fig14">
+            <figure class="clean-figure exhibit-stage stage-wide" id="application-domains" data-ifig="fig14atlas">
               <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/application.webp?v=20261219" aria-labelledby="application-domains-caption">
                 <img src="assets/figs/application.webp?v=20261219" alt="Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1." data-alt="fig14Cap" width="3601" height="2635" loading="lazy" decoding="async" />
               </button>
               <figcaption id="application-domains-caption">
-                <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig14Lbl">Fig. 14.</strong> <span data-i18n="fig14Cap">Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1.</span></span>
+                <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig14Lbl">Fig. 15.</strong> <span data-i18n="fig14Cap">Representative real-world applications across everyday services (household, retail, food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, construction), and dynamic interaction (sports and public-space services), corresponding to Appendix Table B.1.</span></span>
                 <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/application.webp?v=20261219" data-i18n="btnInspect">Inspect</button>
               </figcaption>
             </figure>
@@ -856,7 +884,7 @@
           </div>
           <p class="table-note" data-i18n="citationDraftNote">Draft citation. The author list and publication identifier are pending.</p>
           <pre class="cite-pre" id="surveyBibtex">@misc{coordination2026mobilemanip,
-  title   = {Mobile Manipulation: A Survey from a Coordination Perspective},
+  title   = {Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?},
   year    = {2026},
   note    = {Unpublished manuscript, 19 December 2026}
 }</pre>
@@ -909,7 +937,7 @@
   <!-- ===================== MINIMAL FOOTER ===================== -->
   <footer class="site-footer">
     <div class="footer-row">
-      <span data-i18n="footerTitle">Mobile Manipulation: A Survey from a Coordination Perspective</span>
+      <span data-i18n="footerTitle">Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?</span>
       <span data-i18n="footerNote">Synced from Overleaf LaTeX &amp; BibTeX source</span>
     </div>
   </footer>
@@ -1006,7 +1034,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261220-m4"></script>
+  <script src="app.js?v=20261220-pi2"></script>
   <script type="module" src="assets/js/hero/scene.js?v=20261220-m4"></script>
 </body>
 </html>

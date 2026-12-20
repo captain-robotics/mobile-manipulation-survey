@@ -1,0 +1,303 @@
+.ifig-simfilm {
+  container-type: inline-size;
+  font: 13px/1.4 var(--font-sans);
+  color: var(--ink);
+  min-width: 0;
+}
+.ifig-simfilm[aria-busy] { min-height: 425px; }
+.ifig-simfilm [hidden] { display: none !important; }
+.ifig-simfilm :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ifig-simfilm button:disabled { opacity: .55; cursor: default; }
+.ifig-simfilm .ifig-chip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--planning) 8%, var(--box));
+  color: var(--planning);
+  border-color: var(--planning);
+}
+.ifig-simfilm .transport { margin-left: auto; }
+.ifig-simfilm [data-play] { min-width: 83px; }
+.ifig-simfilm .film {
+  --card: 360px;
+  --frame-h: 212px;
+  --fade: 32px;
+  background: var(--box);
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px var(--stroke);
+  overflow: hidden;
+}
+.ifig-simfilm .ribbon {
+  background: var(--panel);
+  border-block: 1px solid var(--stroke);
+  overflow: hidden;
+}
+/* The two matte perforation rails advance at the same speed as the emulsion. */
+.ifig-simfilm .rail {
+  width: calc(100% + 26px);
+  height: 15px;
+  background: color-mix(in srgb, var(--grid) 65%, var(--rail));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='15'%3E%3Crect x='8' y='5' width='10' height='5' rx='1.4'/%3E%3C/svg%3E") repeat-x center;
+}
+.ifig-simfilm .viewport {
+  overflow: clip;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-image: linear-gradient(to right, transparent, black var(--fade), black calc(100% - var(--fade)), transparent);
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.ifig-simfilm .viewport.native {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--stroke) transparent;
+  touch-action: auto;
+  scroll-behavior: auto;
+}
+
+.ifig-simfilm .track {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: max-content;
+  padding-block: 6px;
+}
+.ifig-simfilm.active :is(.track,.rail) { will-change: transform; }
+.ifig-simfilm .scene {
+  display: block;
+  width: var(--card);
+  scroll-snap-align: center;
+}
+.ifig-simfilm .plate {
+  position: relative;
+  display: block;
+  width: 100%;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: inherit;
+}
+.ifig-simfilm .plate:focus-visible { outline-offset: 3px; }
+.ifig-simfilm .frame {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: var(--frame-h);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+}
+.ifig-simfilm .current .frame { outline: 2px solid var(--accent); }
+.ifig-simfilm .frame img, .ifig-simfilm .type {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.ifig-simfilm .frame img {
+  object-fit: cover;
+  object-position: center;
+  background: var(--panel);
+  pointer-events: none;
+  opacity: 0;
+}
+.ifig-simfilm .frame img.ready { opacity: 1; }
+.ifig-simfilm .frame img.dissolve { transition: opacity 360ms ease-in-out; }
+@starting-style {
+  .ifig-simfilm .frame img.dissolve.ready { opacity: 0; }
+}
+.ifig-simfilm .type {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  color: var(--muted);
+  font: 450 11px/1.3 var(--font-mono);
+  text-align: left;
+  border-left: 3px solid var(--planning);
+}
+.ifig-simfilm .type strong { color: var(--ink); font: 700 16px/1.25 var(--font-sans); margin: auto 0; }
+.ifig-simfilm .type b { color: var(--planning); }
+.ifig-simfilm .loaded .type { display: none; }
+.ifig-simfilm .name {
+  display: flex;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 450 11px/1 var(--font-mono);
+  color: var(--muted);
+  white-space: nowrap;
+  padding: 3px 6px 0;
+}
+.ifig-simfilm .name strong {
+  color: var(--ink);
+  font: 600 12.5px/1.25 var(--font-sans);
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.ifig-simfilm .name strong + span::before, .ifig-simfilm .duration::before {
+  content: '·';
+  margin-right: 7px;
+  color: var(--faint);
+}
+.ifig-simfilm .number { font: 550 11px/1 var(--font-mono); color: var(--muted); }
+.ifig-simfilm .current .number, .ifig-simfilm .summary .number, .ifig-simfilm .mobile-caption .number { color: var(--accent-text); }
+.ifig-simfilm .mobile-caption { display: none; }
+.ifig-simfilm .duration { color: var(--planning); white-space: nowrap; }
+.ifig-simfilm sup { line-height: 0; font-size: .8em; }
+.ifig-simfilm .screening {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--stroke);
+}
+.ifig-simfilm .summary {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+  color: var(--muted);
+  font: 500 12px/1.55 var(--font-sans);
+}
+.ifig-simfilm .summary strong {
+  color: var(--ink);
+  font: 650 14px/1.45 var(--font-sans);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ifig-simfilm .year { font: 450 11px/1.2 var(--font-mono); }
+.ifig-simfilm .facts { border-left: 1px solid var(--stroke); padding-left: 10px; margin-left: 2px; }
+.ifig-simfilm .media-nav, .ifig-simfilm .links { display: flex; align-items: center; gap: 10px; }
+.ifig-simfilm .links { gap: 16px; }
+.ifig-simfilm .media-nav { font: 500 11px/1 var(--font-mono); gap: 6px; white-space: nowrap; }
+.ifig-simfilm .media-nav button { width: 29px; height: 29px; font-size: 18px; line-height: 1; }
+.ifig-simfilm [data-details] { height: 30px; font-size: 11.5px; }
+.ifig-simfilm [data-details]::after { content: '▾'; }
+.ifig-simfilm .open [data-details]::after { content: '▴'; }
+.ifig-simfilm .inspector a {
+  font: 550 12px/1.45 var(--font-sans);
+  color: var(--accent-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.ifig-simfilm .drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(.22,1,.36,1);
+}
+.ifig-simfilm .drawer > div { overflow: hidden; min-height: 0; }
+.ifig-simfilm .open .drawer { grid-template-rows: 1fr; }
+.ifig-simfilm .metadata {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border-bottom: 1px solid var(--rail);
+}
+.ifig-simfilm .metadata .links { display: none; }
+.ifig-simfilm .group { font-weight: 550; }
+.ifig-simfilm dl { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 0; }
+.ifig-simfilm dt {
+  color: var(--muted);
+  font: 450 10.5px/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+.ifig-simfilm dd { font-weight: 550; margin: 2px 0 0; overflow-wrap: anywhere; }
+.ifig-simfilm dl div:nth-child(3) dd { color: var(--planning); }
+.ifig-simfilm .sources { display: grid; min-width: 0; gap: 7px; border-left: 1px solid var(--stroke); padding-left: 12px; }
+.ifig-simfilm .sources .official { color: var(--planning); }
+.ifig-simfilm .sources .credit { color: var(--muted); font: 450 10.5px/1.5 var(--font-mono); }
+.ifig-simfilm .slider {
+  padding: 6px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: var(--muted);
+  font: 11px/1.3 var(--font-mono);
+}
+.ifig-simfilm .slider input {
+  flex: 1;
+  max-width: 480px;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 24px;
+}
+
+.ifig-simfilm.reduced *, .ifig-simfilm.still * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ifig-simfilm * { transition: none !important; }
+}
+@media (hover:hover) and (pointer:fine) {
+  .ifig-simfilm .inspector a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ifig-simfilm .viewport:active { cursor: grabbing; }
+}
+@container (max-width: 1010px) {
+  .ifig-simfilm .screening { gap: 9px; padding-inline: 10px; }
+  .ifig-simfilm .links { gap: 8px; }
+  .ifig-simfilm .summary { font-size: 11.5px; gap: 6px; }
+  .ifig-simfilm .summary .year { display: none; }
+}
+@container (max-width: 900px) {
+  .ifig-simfilm .filters { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; padding: 4px; scrollbar-width: thin; }
+  .ifig-simfilm .screening .links { display: none; }
+  .ifig-simfilm .metadata { grid-template-columns: 1fr 2fr; padding: 12px; gap: 12px; }
+  .ifig-simfilm .metadata .links { display: flex; gap: 15px; }
+  .ifig-simfilm .sources { border: 0; padding: 0; }
+  .ifig-simfilm .slider span:last-child { display: none; }
+}
+@container (max-width: 740px) {
+  .ifig-simfilm .summary .duration { display: none; }
+}
+@container (max-width: 640px) {
+  .ifig-simfilm .ifig-bar { gap: 4px; margin-bottom: 8px; }
+  .ifig-simfilm .film { --fade: 18px; --card: 78cqw; --frame-h: 176px; }
+  .ifig-simfilm .track { padding-bottom: 3px; }
+  /* Keep the mobile caption fixed in the aperture while pictures enter and exit. */
+  .ifig-simfilm .plate .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    padding: 0;
+  }
+  .ifig-simfilm .mobile-caption { display: flex; padding: 0 6px; gap: 6px; }
+  .ifig-simfilm .screening { padding: 0 8px; gap: 8px; }
+  .ifig-simfilm .summary { display: block; overflow: hidden; }
+  .ifig-simfilm .summary :is(.number,strong,.year) { display: none; }
+  .ifig-simfilm .facts { padding: 0; margin: 0; border: 0; font-size: 11px; white-space: normal; }
+  .ifig-simfilm [data-details] { padding-inline: 7px; gap: 4px; }
+  .ifig-simfilm .media-nav { gap: 4px; font-size: 10px; }
+  .ifig-simfilm .media-nav button { width: 30px; height: 32px; }
+  .ifig-simfilm .metadata { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+  .ifig-simfilm dl { grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+  .ifig-simfilm .metadata .links { justify-content: start; }
+  .ifig-simfilm .group, .ifig-simfilm dd { font-size: 12px; }
+  .ifig-simfilm .slider { gap: 8px; padding: 5px 10px; font-size: 10px; }
+}
+@container (max-width: 310px) {
+  .ifig-simfilm .mobile-caption { font-size: 10px; }
+  .ifig-simfilm .name strong { font-size: 11.5px; }
+  .ifig-simfilm .screening { gap: 4px; padding-inline: 5px; }
+  .ifig-simfilm .media-nav button { width: 26px; }
+  .ifig-simfilm .media-nav { gap: 3px; }
+  .ifig-simfilm .facts { font-size: 10px; }
+}

@@ -42,8 +42,28 @@ export function acquisitionClips(sources, onChange) {
     return clip && !failed.has(clip.src) ? clip : null;
   }
 
-  function credit(clip) {
-    return (language === 'zh' ? '视频来源：' : 'Clip: ') + clip.source + ' ↗';
+  function tileLabel(clip) {
+    const prefix = clip.match === 'topic'
+      ? (language === 'zh' ? '同主题视频：' : 'Topic clip: ')
+      : (language === 'zh' ? '视频（论文原图）：' : 'Clip (paper photo): ');
+    return prefix + clip.source + ' ↗';
+  }
+
+  function addPoster(button, clip) {
+    // The SVG sizes the tile and stays visible until the replacement loads.
+    const poster = new Image();
+    poster.className = 'clip-poster';
+    poster.alt = '';
+    poster.hidden = true;
+    poster.onload = () => { poster.hidden = false; };
+    poster.onerror = () => {
+      if (!button.isConnected) return;
+      stopPreview(button);
+      if (panel?.clip === clip) panel.fallback();
+      else fail(clip);
+    };
+    button.querySelector('.crop').after(poster);
+    poster.src = clip.poster;
   }
 
   function decorate() {
@@ -51,10 +71,14 @@ export function acquisitionClips(sources, onChange) {
       const clip = lookup(i,j);
       if (!clip) {
         button.querySelector('.clip-badge')?.remove();
+        button.querySelector('.clip-poster')?.remove();
         button.removeAttribute('title');
+        button.removeAttribute('aria-label');
         return;
       }
-      button.title = credit(clip);
+      button.title = tileLabel(clip);
+      button.setAttribute('aria-label', button.title);
+      if (clip.match === 'topic' && !button.querySelector('.clip-poster')) addPoster(button,clip);
       if (!button.querySelector('.clip-badge')) {
         const badge = document.createElement('span');
         badge.className = 'clip-badge';
@@ -161,7 +185,12 @@ export function acquisitionClips(sources, onChange) {
       const bytes = clip.bytes || 350 * 1024;
       if (bytes > remaining || bytes > 350 * 1024) continue;
       remaining -= bytes;
-      preview(button,clip,deadline);
+      const poster = button.querySelector('.clip-poster');
+      if (poster?.hidden) {
+        poster.addEventListener('load', () => {
+          if (request === serial) preview(button,clip,performance.now() + 1200);
+        }, {once:true});
+      } else preview(button,clip,deadline);
     }
   }
 
@@ -173,22 +202,30 @@ export function acquisitionClips(sources, onChange) {
     release(video);
   }
 
-  function openDetail(i, j, slot, link, autoplay) {
+  function openDetail(i, j, slot, attribution, autoplay) {
     closeDetail();
     const clip = lookup(i,j);
-    link.hidden = !clip;
+    attribution.hidden = !clip;
     if (!clip) return;
+    const topic = clip.match === 'topic', zh = language === 'zh';
+    const pill = attribution.querySelector('.clip-match');
+    pill.dataset.match = clip.match;
+    pill.textContent = topic
+      ? (zh ? '同主题官方示例' : 'Representative topic clip')
+      : (zh ? '论文原图来源' : 'Paper figure source');
+    attribution.querySelector('.clip-note').hidden = !topic;
+    const link = attribution.querySelector('.clip-credit');
     link.href = clip.pageUrl;
-    link.textContent = credit(clip);
+    link.textContent = (zh ? '视频来源：' : 'Clip: ') + clip.source + ' ↗';
     const video = videoTag(clip,true);
-    const state = panel = {video};
-    const fallback = () => {
+    const state = panel = {video, clip, fallback};
+    function fallback() {
       if (panel !== state) return;
       closeDetail();
       slot.classList.remove('with-clip');
-      link.hidden = true;
+      attribution.hidden = true;
       fail(clip);
-    };
+    }
     video.onerror = fallback;
     video.onplay = () => {
       clearTimeout(state.timeout);

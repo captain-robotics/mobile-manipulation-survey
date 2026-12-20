@@ -15,6 +15,10 @@ function inverse(x, a, b) {
 // cubic-bezier(.35, 0, .25, 1). Its inverse also dates each logo's entrance.
 const distanceAt = ms => ms >= sweep ? 1 : ms <= 0 ? 0 : bezier(inverse(ms / sweep, .35, .25), 0, 1);
 const timeAt = pos => bezier(inverse(pos, 0, 1), .35, .25) * sweep;
+// The latest month's releases keep twinkling once the curve has grown,
+// with the same star grammar as the December works in Fig. 2.
+const PERIOD = 4700, TWINKLE = 1200;
+const spark = 'M0 -8 Q1.3 -1.3 8 0 Q1.3 1.3 0 8 Q-1.3 1.3 -8 0 Q-1.3 -1.3 0 -8Z';
 
 export function mount(stage, opts = {}) {
   const root = stage.closest('figure');
@@ -31,7 +35,7 @@ export function mount(stage, opts = {}) {
   let following = true, hovering = false, focused = false, frame = 0, last;
   let elapsed = reduced() ? sweep : 0, scrubbing = false, revealedThrough = 0;
   let art, trace, trail, gradient, length, arrow, tip, bead, releases, marks, eras, boundaries, region;
-  let previousCount, previousEra, previousPos;
+  let previousCount, previousEra, previousPos, latest = [], latestMonth = '', settled = null;
   const t = (en, zh) => lang === 'zh' ? zh : en;
 
   const bar = document.createElement('div');
@@ -42,10 +46,13 @@ export function mount(stage, opts = {}) {
   const period = bar.querySelector('.ig-period'), date = bar.querySelector('b');
   const count = bar.querySelector('.ig-count'), playBtn = bar.querySelector('.ig-play');
   const replayBtn = bar.querySelector('.ig-replay');
+  let decKey;
   const foot = document.createElement('div');
   foot.className = 'ig-foot';
   foot.innerHTML = `<div class="ig-eras"><span></span><span></span><span></span></div>
-    <div class="ig-track">2022<input type="range" min="0" max="10000" step="1">2026</div>`;
+    <div class="ig-track">2022<input type="range" min="0" max="10000" step="1">2026</div>
+    <span class="ig-dec-key" aria-hidden="true"><svg viewBox="-9 -9 18 18" width="13" height="13" aria-hidden="true"><path d="${spark}"/></svg><span></span></span>`;
+  decKey = foot.querySelector('.ig-dec-key');
   const range = foot.querySelector('input'), legend = [...foot.querySelector('.ig-eras').children];
   const names = () => t(['Early', 'Expansion', 'Surge'], ['早期探索', '扩展', '爆发']);
   const eraAt = pos => pos < boundaries[0] ? 0 : pos < boundaries[1] ? 1 : 2;
@@ -73,6 +80,10 @@ export function mount(stage, opts = {}) {
       legend[i].replaceChildren(titles[i] + ' · ' + total + ' ', year);
     });
     count.title = t('Releases', '已发布条目');
+    if (latest.length) {
+      decKey.querySelector('span').textContent = latestMonth + ' · ' + latest.length;
+      decKey.title = t('Latest releases (' + latestMonth + ')', '最新发布（' + latestMonth.replace('.', ' 年 ') + ' 月）');
+    }
     range.setAttribute('aria-label',t('Explore releases by date', '按时间浏览发布条目'));
     previousEra = previousCount = null;
     draw();
@@ -101,6 +112,7 @@ export function mount(stage, opts = {}) {
   function draw() {
     if (!art) return;
     const pos = distanceAt(elapsed);
+    settle(pos >= 1);
     if (previousPos === 1 && pos === 1 && previousCount != null) return;
     const era = eraAt(pos);
     const instant = scrubbing || reduced();
@@ -169,6 +181,31 @@ export function mount(stage, opts = {}) {
     previousPos = pos;
   }
 
+  function settle(done) {
+    if (settled === done || !latest.length) return;
+    settled = done;
+    art.classList.toggle('ig-settled', done);
+    // Toggle visibility only, so neither the toolbar nor the scrubber reflows.
+    decKey.classList.toggle('is-visible', done);
+    decKey.setAttribute('aria-hidden', String(!done));
+    if (done) twinkle(reduced() ? null : Math.max(0, elapsed - sweep));
+  }
+
+  function twinkle(idle) {
+    latest.forEach((d, i) => {
+      const age = idle == null ? PERIOD : (idle + PERIOD - i * 730 % PERIOD) % PERIOD;
+      const u = age / TWINKLE;
+      const light = idle == null || u >= 1 ? 0 : Math.sin(Math.PI * u) ** 2;
+      if (d.light === light && d.still === (idle == null)) return;
+      d.light = light;
+      d.still = idle == null;
+      const size = .625 * (d.still ? .65 : .5 + .65 * light);
+      d.star.setAttribute('transform', 'rotate(' + 22 * light + ') scale(' + size + ')');
+      d.star.setAttribute('opacity', d.still ? .7 : .35 + .65 * light);
+      d.outline.setAttribute('opacity', .32 * light);
+    });
+  }
+
   function tick(now) {
     const dt = last == null ? 0 : Math.min(80, now-last);
     last = now;
@@ -178,6 +215,7 @@ export function mount(stage, opts = {}) {
       const progress = ((elapsed-sweep) % cycle) / cycle;
       position(bead,progress);
       bead.style.opacity = .47 * clamp(Math.min(progress, 1-progress)*16);
+      twinkle(elapsed - sweep);
     }
     frame = requestAnimationFrame(tick);
   }
@@ -262,6 +300,26 @@ export function mount(stage, opts = {}) {
     svg.append(tip,bead);
     art = svg;
     overlay.before(art);
+    // Mark the most recent month once the figure is in the DOM, so getBBox works.
+    latestMonth = releases.reduce((m, r) => r.el.dataset.released > m ? r.el.dataset.released : m, '');
+    latest = releases.filter(r => r.el.dataset.released === latestMonth).map(r => {
+      const box = r.el.getBBox();
+      const g = document.createElementNS(ns, 'g');
+      g.setAttribute('class', 'ig-dec');
+      const outline = document.createElementNS(ns, 'rect');
+      outline.setAttribute('class', 'ig-dec-outline');
+      Object.entries({x: box.x - 4, y: box.y - 3, width: box.width + 8, height: box.height + 6, rx: 6, opacity: 0})
+        .forEach(([k, v]) => outline.setAttribute(k, v));
+      const pin = document.createElementNS(ns, 'g');
+      pin.setAttribute('transform', 'translate(' + Math.min(1290, box.x + box.width + 3) + ' ' + (box.y - 2) + ')');
+      const star = document.createElementNS(ns, 'path');
+      star.setAttribute('class', 'ig-dec-star');
+      star.setAttribute('d', spark);
+      pin.append(star);
+      g.append(outline, pin);
+      r.el.append(g);
+      return {star, outline, light: null};
+    });
     toolbar.append(bar);
     scroll.after(foot);
     root.classList.add('ifig-fig14grow');
@@ -302,7 +360,7 @@ export function mount(stage, opts = {}) {
     listen(overlay,'focusin',() => { focused = true; following = false; sync(); });
     listen(overlay,'focusout',() => { focused = false; sync(); });
     listen(media,'change',() => {
-      if (reduced()) { elapsed = sweep; draw(); bead.style.opacity = 0; }
+      if (reduced()) { elapsed = sweep; draw(); bead.style.opacity = 0; twinkle(null); }
       sync();
     });
     listen(document,'visibilitychange', sync);

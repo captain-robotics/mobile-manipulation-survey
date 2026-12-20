@@ -238,7 +238,11 @@ export function mount(container, opts = {}) {
     </div>
     <dialog><div class="detail"><button class="ifig-btn" type="button" data-close>${t(['Close','关闭'])} ×</button>
       <div class="detail-media"></div><strong></strong>
-      <a class="clip-credit" target="_blank" rel="noopener noreferrer" hidden></a></div></dialog>`;
+      <div class="clip-attribution" hidden>
+        <span class="clip-match"></span>
+        <a class="clip-credit" target="_blank" rel="noopener noreferrer"></a>
+        <span class="clip-note" hidden>${t(['Paper figure still available via Inspect.', '论文原图可点击图注旁「放大查看」。'])}</span>
+      </div></div></dialog>`;
     dialog = $('dialog');
     dialog.addEventListener('close', () => {
       clips.closeDetail();
@@ -472,7 +476,7 @@ export function mount(container, opts = {}) {
       dialog.setAttribute('aria-label', caption);
       dialog.showModal();
       choose(el);
-      clips.openDetail(i,j,slot,$('.clip-credit'),allowVideo() && clipsInView);
+      clips.openDetail(i,j,slot,$('.clip-attribution'),allowVideo() && clipsInView);
       return;
     }
     choose(el, true);

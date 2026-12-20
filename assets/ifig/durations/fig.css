@@ -267,7 +267,12 @@
   font:450 12px/1.25 var(--font-sans);
 }
 .ifig-durations .dur-row[aria-expanded=true] { border-color:var(--dur-source); }
-.ifig-durations .dur-row:nth-child(n+13) { opacity:var(--dur-rest-opacity,1); }
+.ifig-durations[data-view=moving] .dur-row {
+  border-style:dashed;
+  border-color:color-mix(in srgb, var(--stroke) 76%, var(--muted) 24%);
+  background:color-mix(in srgb, var(--box) 62%, var(--panel));
+}
+.ifig-durations[data-view=moving] .dur-row > span { opacity:var(--dur-arrived,0); }
 .ifig-durations .dur-row-body { display:grid; gap:5px; min-width:0; }
 .ifig-durations .dur-year, .ifig-durations .dur-q {
   display:flex;

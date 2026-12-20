@@ -292,9 +292,10 @@ function makeSphere(canvas, model) {
     pen.restore();
   }
   const drawOrder = model.all.slice();
-  let width, height, chartX, chartY, globe, zoom, dpr, bg, shade;
+  let width, height, chartX, chartY, stacked, globe, zoom, dpr, bg, shade;
   function resize(layout) {
     width = layout.width;
+    stacked = layout.stacked;
     height = layout.height;
     chartX = layout.cx;
     chartY = layout.cy;
@@ -367,33 +368,57 @@ function makeSphere(canvas, model) {
     }
     drawOrder.sort((a,b) => a.z-b.z);
     const side = globe * (width < 580 ? .257 : .25);
-    // The outer ring has less room per face than the globe. Fit each timed
-    // tile into its sector as the projection flattens, including on phones.
-    const ringSide = .8 * 643 * zoom * tau / model.timed.length;
     for (const d of drawOrder) {
       const {x,y,z,angle:a} = d, depth = (z+1)/2;
       const untimed = d.hours == null;
-      const spread = morph((ms - 100*a/tau)/600);
+      // Louie prefers the first flight (before the R1 review): timed faces
+      // dock at the inner ring while untimed faces fly into their tray cards.
+      const spread = morph((ms - 120*a/tau)/700);
+      const flight = (ms - 500 - 350*a/tau)/1200;
+      const t = morph(flight);
       let opacity = mix(.22 + .78*Math.pow(depth,1.3),1,spread);
-      let size = mix(side*(.62 + .38*depth),ringSide,spread);
+      let size = side * mix(.62 + .38*depth,.76,spread);
       if (filter && filter !== d.source) opacity *= .23;
-      // Both paths stay radial. Reverse playback retraces the same rings.
-      let orbit;
-      if (untimed) {
+      // On phones the tray is a closed summary below the chart, so untimed
+      // faces fade at the perimeter instead of crowding the hub.
+      const toTray = untimed && !stacked;
+      const orbit = (untimed ? (toTray ? 745 : 700 + 38*morph((ms-360)/600)) : 643)*zoom;
+      let px = mix(cx+x*globe, chartX+orbit*Math.sin(a),spread);
+      let py = mix(mid+y*globe, chartY-orbit*Math.cos(a),spread);
+      if (t && toTray) {
+        const {tx,ty} = d;
+        // Keep each arc's apex below the tray header (Neon R5a).
+        const lift = (a < Math.PI ? 58 : 88)*zoom*2;
+        const bx = mix(px,tx,.55), by = Math.max(d.minBy ?? -Infinity, mix(py,ty,.5) - lift);
+        // Draw only the leading portion of the curve from the moving tile.
+        // There is no phantom endpoint for a card below the scroll window.
+        px = mix(mix(px,bx,t),mix(bx,tx,t),t);
+        py = mix(mix(py,by,t),mix(by,ty,t),t);
+        if (flight < .92 && flight > .2 && !d.offscreen) {
+          ctx.save();
+          ctx.globalAlpha = .28*Math.sin(Math.PI*t);
+          ctx.strokeStyle = color('faint');
+          ctx.setLineDash([3,5]);
+          ctx.beginPath();
+          ctx.moveTo(px,py);
+          ctx.quadraticCurveTo(mix(bx,tx,t),mix(by,ty,t),tx,ty);
+          ctx.stroke();
+          ctx.restore();
+        }
+        // Cards below the visible list dissolve early instead of piling on the last row.
+        opacity *= 1 - morph((flight - (d.offscreen ? .16 : .64))/(d.offscreen ? .30 : .32));
+        size *= 1 - t*.52;
+      } else if (untimed) {
         const fade = morph((ms-360)/600);
-        orbit = 700 + 38*fade;
         size *= 1 - .45*fade;
         opacity *= 1 - fade;
-      } else {
-        const flight = (ms - 500 - 220*a/tau)/780;
-        const glide = morph(flight);
-        orbit = mix(643,base,glide);
-        size *= 1 - .48*glide;
-        opacity *= 1 - morph((flight-.38)/.62);
+      } else if (t) {
+        px = mix(px,chartX+base*zoom*Math.sin(a),t);
+        py = mix(py,chartY-base*zoom*Math.cos(a),t);
+        size *= 1 - t*.65;
+        opacity *= 1 - morph((flight - .36)/.53);
       }
       if (opacity < .009) continue;
-      const px = mix(cx+x*globe, chartX+orbit*zoom*Math.sin(a),spread);
-      const py = mix(mid+y*globe, chartY-orbit*zoom*Math.cos(a),spread);
       // Project a plane tangent to the sphere. Its apparent area approaches
       // zero at the silhouette, then recovers as the tile turns face-on.
       const k = (1-spread)/(1+Math.abs(z));
@@ -483,7 +508,6 @@ export function mount(container, opts = {}) {
   let failed = false, busy = false, loaded = false, pending = [];
   let active = false, entered = false, paused = opts.autoplay === false;
   let frame = 0, last = 0, ms = reduced ? flightMs : 0, direction = 0;
-  let trayTime = reduced ? 600 : 0;
   let wait = reduced ? 0 : dwell, yaw = -.21, pitch = .12, vx = 0, vy = 0, drag;
   let focus = null, pinned = false, trigger = null, drawer = null;
   const t = (en,cn) => zh ? cn : en;
@@ -743,39 +767,45 @@ export function mount(container, opts = {}) {
       trayHead.setAttribute('aria-expanded', String(!stacked));
     }
     if (!layers || (old.size < 590) !== (size < 590)) rebuildChart();
+    if (direction) destinations();
     sphere.resize(layout);
     paint();
     if (focus && !drawer) positionCard(focus);
     syncClock();
   }
-  function paintTray() {
-    const progress = morph(trayTime/600);
-    tray.style.opacity = progress;
-    tray.style.transform = progress === 1 ? 'none' : layout.stacked
-      ? `translateY(${8*(1-progress)}px)` : `translateX(${12*(1-progress)}px)`;
-    // Only the first twelve cards stagger. The remainder arrive with the
-    // twelfth, even when the window is scrolled during a direction change.
-    for (let i=0; i<Math.min(12,model.rest.length); i++) {
-      const opacity = morph((trayTime-22*i)/358);
-      model.rest[i].row.style.opacity = opacity;
-      if (i === 11) list.style.setProperty('--dur-rest-opacity',opacity);
+  // Read slots in one batch before flight. Offscreen items join the bottom
+  // of their list column. On phones the destination is the closed summary.
+  function destinations() {
+    const bounds = stage.getBoundingClientRect(), box = trayHead.getBoundingClientRect();
+    const listTop = list.getBoundingClientRect().top - bounds.top;
+    for (const d of model.rest) {
+      const b = d.row.getBoundingClientRect();
+      d.offscreen = layout.stacked ? d.slot%5!==0 : b.bottom > bounds.bottom;
+      d.minBy = layout.stacked ? -Infinity : listTop + 8;
+      d.tx = layout.stacked ? layout.width*(.22+.56*d.s/3) : b.right-bounds.left-31;
+      d.ty = layout.stacked ? box.top-bounds.top+20 :
+        d.offscreen ? layout.height + 24 : b.top-bounds.top+b.height*.5;
     }
   }
   function paint() {
     if (!layers || !layout) return;
-    if (!inChart()) sphere.draw(yaw,pitch,ms,focus,direction ? '' : filter);
+    if (!inChart()) sphere.draw(yaw,pitch,ms,focus,filter);
     if (!ms && !direction && root.dataset.view === 'orb') return;
-    layers.inner.style.opacity = editorial((ms-340)/450);
+    layers.inner.style.opacity = editorial(ms/790);
     layers.outer.style.opacity = morph((ms-315)/685);
     const finish = editorial((ms-1600)/600);
     layers.labels.style.opacity = foot.style.opacity = finish;
-    paintTray();
+    tray.style.opacity = morph((ms-400)/800);
     for (const d of model.timed) {
-      const grow = editorial((ms - 810 - 220*d.angle/tau)/905);
+      const grow = editorial((ms - 940 - 350*d.angle/tau)/905);
       if (grow === d.grow && d.bar.hasAttribute('d')) continue;
       const half = Math.PI / model.timed.length;
       d.grow = grow;
       d.bar.setAttribute('d',arc(base, base+d.extent*grow, d.angle-half, d.angle+half));
+    }
+    for (const d of model.rest) {
+      const f = morph((ms-1210-350*d.angle/tau)/455);
+      d.row.style.setProperty('--dur-arrived',f);
     }
   }
   function move(toChart, auto = false) {
@@ -785,18 +815,15 @@ export function mount(container, opts = {}) {
     wait = 0;
     drag = null;
     vx = vy = 0;
-    // Preserve selection and scroll position during the reverse fade.
-    if (toChart || reduced) {
-      filter = '';
-      applyFilter();
-    }
+    filter = '';
+    applyFilter();
     if (reduced) {
       direction = 0;
       ms = toChart ? flightMs : 0;
-      trayTime = toChart ? 600 : 0;
     } else direction = toChart ? 1 : -1;
-    if (layout?.stacked && (toChart || reduced)) trayHead.setAttribute('aria-expanded','false');
+    if (layout?.stacked) trayHead.setAttribute('aria-expanded','false');
     updateUI();
+    if (layout && direction) destinations();
     paint();
   }
   function tick(now) {
@@ -805,27 +832,8 @@ export function mount(container, opts = {}) {
     const dt = last ? Math.min(80, now-last) : 0;
     last = now;
     if (direction) {
-      if (direction === 1) {
-        ms = Math.min(flightMs,ms+dt);
-        const reveal = clamp(ms-750,0,600);
-        if (trayTime < reveal) trayTime = Math.min(reveal,trayTime+dt);
-      } else {
-        // Retrace the wedge glide to the perimeter in 350 ms, then allow
-        // 1,050 ms for the ring of tiles to round back into the sphere.
-        const perimeter = 800;
-        const rate = (flightMs-perimeter)/350;
-        const glide = Math.min(dt,Math.max(0,ms-perimeter)/rate);
-        ms = Math.max(0,ms-glide*rate-(dt-glide)*perimeter/1050);
-        trayTime = Math.max(0,trayTime-dt*600/350);
-        if (!trayTime && layout.stacked && trayHead.getAttribute('aria-expanded') === 'true') {
-          trayHead.setAttribute('aria-expanded','false');
-        }
-      }
+      ms = clamp(ms + dt*(direction===1 ? 1 : -flightMs/1400), 0, flightMs);
       if (direction === 1 ? ms === flightMs : ms === 0) {
-        if (!ms) {
-          filter = '';
-          applyFilter();
-        }
         direction = 0;
         updateUI();
       }
@@ -864,7 +872,7 @@ export function mount(container, opts = {}) {
     entered = true;
     paused = false;
     wait = dwell;
-    ms = trayTime = direction = vx = vy = 0;
+    ms = direction = vx = vy = 0;
     drag = null;
     yaw = -.21;
     pitch = .12;
@@ -881,7 +889,6 @@ export function mount(container, opts = {}) {
       clear();
       wait = vx = vy = direction = 0;
       ms = flightMs;
-      trayTime = 600;
       drag = null;
     }
     updateUI();
@@ -892,6 +899,7 @@ export function mount(container, opts = {}) {
     clear();
     zh = lang === 'zh';
     localize();
+    if (layout && direction) destinations();
     paint();
   }
   function step(delta, keyboard) {

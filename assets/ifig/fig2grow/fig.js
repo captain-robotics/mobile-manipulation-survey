@@ -66,9 +66,13 @@ function buildArt(svg, data, junctions) {
   svgEl('stop', { offset: 0, 'stop-color': 'white' }, gradient);
   svgEl('stop', { offset: 1, 'stop-color': 'white', 'stop-opacity': 0 }, gradient);
   const mask = svgEl('mask', {
-    id: 'f2g-reveal', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: WIDTH, height: HEIGHT
+    id: 'f2g-reveal', maskUnits: 'userSpaceOnUse', x: -WIDTH, y: -HEIGHT, width: 3 * WIDTH, height: 3 * HEIGHT
   }, defs);
-  const edge = svgEl('rect', { x: -WIDTH, width: WIDTH, height: HEIGHT, fill: 'url(#f2g-edge)' }, mask);
+  // The edge slides up to 64 units past the right border while the cursor fades.
+  // Keep the white side wide enough that its left end never uncovers the trunks.
+  const edge = svgEl('rect', {
+    x: -3 * WIDTH, y: -HEIGHT, width: 3 * WIDTH, height: 3 * HEIGHT, fill: 'url(#f2g-edge)'
+  }, mask);
   const branches = get('.tl-branches');
   const ink = svgEl('g');
   branches.before(ink);

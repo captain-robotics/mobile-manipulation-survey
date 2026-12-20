@@ -282,6 +282,20 @@
 @container (max-width: 480px) {
   .ifig-fig6live .clip { height: 54px; display: grid; place-items: center; }
   .ifig-fig6live .clip .crop { width: 100%; height: 54px; }
+  /* Keep the label baseline and fit the entire topic frame in the 54px slot. */
+  .ifig-fig6live .photo:has(.clip-poster) {
+    display: grid;
+    grid-template-rows: 54px auto;
+    gap: 5px;
+  }
+  .ifig-fig6live .clip:has(.clip-poster) {
+    place-self: center;
+    width: min(100%, 54px * 347 / 168);
+    height: auto;
+    margin: 0;
+  }
+  .ifig-fig6live [data-tier="1"] .clip:has(.clip-poster) { width: min(100%, 54px * 255 / 168); }
+  .ifig-fig6live .clip:has(.clip-poster) .crop { height: auto; }
   .ifig-fig6live .ifig-bar { gap: 4px; margin-bottom: 8px; }
   .ifig-fig6live .examples, .ifig-fig6live .chart { padding: 9px; }
 }
@@ -289,20 +303,22 @@
   .ifig-fig6live * { transition: none !important; animation: none !important; }
 }
 
-/* Video is an overlay. The original crop is visible from first paint until
-   playing, including when the manifest is absent or a decoder is slow. */
+/* Keep the paper crop in flow. Topic posters and their videos share the
+   same bounds and cover fit, including during row changes. */
 .ifig-fig6live .clip { position: relative; isolation: isolate; }
-.ifig-fig6live .clip video {
+.ifig-fig6live .clip-poster[hidden] { display: none; }
+.ifig-fig6live .clip :is(.clip-poster, video) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
   pointer-events: none;
 }
+.ifig-fig6live .clip video { opacity: 0; }
 .ifig-fig6live .clip.playing video { opacity: 1; }
-.ifig-fig6live .clip.playing .crop { animation-play-state: paused; }
+.ifig-fig6live .clip.playing .crop,
+.ifig-fig6live .clip:has(.clip-poster) .crop { animation-play-state: paused; }
 .ifig-fig6live .clip-badge {
   position: absolute;
   z-index: 1;
@@ -347,10 +363,29 @@
   object-fit: contain;
   background: var(--panel);
 }
+.ifig-fig6live .clip-attribution:not([hidden]) {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+  color: var(--muted);
+  font: 500 11px/1.4 var(--font-mono);
+}
+.ifig-fig6live .clip-match {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  font-weight: 600;
+}
+.ifig-fig6live .clip-match[data-match="exact"] {
+  color: var(--controlling-text);
+  border-color: color-mix(in srgb, var(--controlling) 42%, var(--rail));
+  background: color-mix(in srgb, var(--controlling) 10%, var(--box));
+}
 .ifig-fig6live .clip-credit {
   font: 500 12px/1.4 var(--font-mono);
   color: var(--accent-text);
   width: fit-content;
   overflow-wrap: anywhere;
 }
-.ifig-fig6live .clip-credit[hidden] { display: none; }

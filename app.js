@@ -68,7 +68,7 @@ function ifigGo(href, event) {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
-const IFIG_VER = 'v=20261220-r3e';
+const IFIG_VER = 'v=20261220-r5j';
 function mountInteractiveFigure(fig) {
   const name = fig.dataset.ifig;
   const base = `assets/ifig/${name}/`;
@@ -2663,6 +2663,206 @@ function applyLanguage(lang) {
 
 window.MM_I18N_GET = () => ({ lang: CURRENT_LANG, dict: I18N[CURRENT_LANG] });
 
+/* ---------- Act part switcher (Acts III and IV): compact sticky part bar + slim hand-off ----------
+   Louie: the folio cards were too tall and too far from the figures. One slim bar now rides
+   under the masthead for the whole act, so the switch always sits right above the figure. */
+const ACT_FOLIOS = {
+  data: {
+    act: ['Act III', '第三幕'], next: '#representations', nextLabel: ['Continue to Act IV · Representations', '继续阅读第四幕 · 表示'],
+    parts: [
+      { tab: 'tab-sources', fig: ['Figs. 6–8 + film', '图 6–8 + 影片'], title: 'tabSources', short: ['Sources', '数据来源'] },
+      { tab: 'tab-pipeline', fig: ['Fig. 9', '图 9'], title: 'tabPipeline', short: ['Processing', '数据处理'] },
+    ],
+  },
+  repr: {
+    act: ['Act IV', '第四幕'], next: '#evaluation', nextLabel: ['Continue to Act V · Evaluation', '继续阅读第五幕 · 评测'],
+    parts: [
+      { tab: 'tab-repr', fig: ['Fig. 10', '图 10'], title: 'tabRepr', short: ['Param.', '参数化'] },
+      { tab: 'tab-frames', fig: ['Fig. 11', '图 11'], title: 'tabFrames', short: ['Frames', '参考系'] },
+      { tab: 'tab-encoding', fig: ['Fig. 12', '图 12'], title: 'tabEncoding', short: ['Encoding', '编码'] },
+    ],
+  },
+};
+const ACT_FOLIO_STATE = [];
+function folioText(pair) { return pair[CURRENT_LANG === 'zh' ? 1 : 0]; }
+function folioIdx(i) { return String(i + 1).padStart(2, '0'); }
+
+function initActFolios() {
+  const reduce = prefersReducedMotion();
+  // Louie chose the editorial chapter index (variant B); the CSS keys off data-bar.
+  document.documentElement.dataset.bar = 'b';
+  document.querySelectorAll('.act-partbar[data-folio]').forEach(host => {
+    const cfg = ACT_FOLIOS[host.dataset.folio];
+    if (!cfg) return;
+    const section = host.closest('section');
+    const panels = cfg.parts.map(p => document.getElementById(p.tab));
+    const st = { host, cfg, section, panels, active: Math.max(0, panels.findIndex(p => p && p.classList.contains('active'))) };
+    ACT_FOLIO_STATE.push(st);
+
+    host.insertAdjacentHTML('beforebegin', '<div class="act-partbar-sentinel" aria-hidden="true"></div>');
+    host.innerHTML = `<div class="partbar-inner">
+        <span class="pb-act" aria-hidden="true"></span>
+        <div class="partbar-tabs" role="tablist" style="--parts:${cfg.parts.length}">
+          ${cfg.parts.map((p, i) => `<button type="button" class="partbar-tab" role="tab" id="folio-${p.tab}" data-tab="${p.tab}" aria-controls="${p.tab}">
+            <span class="pb-idx">${folioIdx(i)}</span><span class="pb-title"></span><span class="pb-short" aria-hidden="true"></span><span class="pb-fig"></span>
+          </button>`).join('')}
+        </div>
+        <span class="partbar-count" aria-hidden="true"><span class="pb-count-text"></span><span class="pb-ticks">${cfg.parts.map(() => '<i></i>').join('')}</span></span>
+      </div>`;
+    st.cards = [...host.querySelectorAll('.partbar-tab')];
+    panels.forEach((panel, i) => {
+      if (!panel) return;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', st.cards[i].id);
+      const hand = document.createElement('div');
+      hand.className = 'act-handoff stage-wide';
+      hand.dataset.part = String(i);
+      panel.appendChild(hand);
+    });
+    st.handoffs = panels.map(p => p && p.querySelector(':scope > .act-handoff'));
+
+    const go = (i, fromBelow) => {
+      const stuck = isPartbarStuck(st);
+      activateFolio(st, i, true);
+      // Land on the start of the new part, directly under the bar, instead of
+      // leaving the reader deep inside a panel that just changed.
+      if (fromBelow || stuck) {
+        const panel = st.panels[i];
+        const y = panel.getBoundingClientRect().top + window.scrollY - partbarOffset(st);
+        window.scrollTo({ top: Math.max(0, y), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      }
+    };
+    st.cards.forEach((card, i) => {
+      card.addEventListener('click', () => go(i, false));
+      card.addEventListener('keydown', e => {
+        const n = st.cards.length;
+        let j = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = n - 1;
+        if (j === null) return;
+        e.preventDefault();
+        go(j, false);
+        st.cards[j].focus({ preventScroll: true });
+      });
+    });
+    st.handoffs.forEach(hand => hand && hand.addEventListener('click', e => {
+      const b = e.target.closest('[data-go]');
+      if (!b) return;
+      if (b.dataset.go === 'next-act') {
+        const target = document.querySelector(cfg.next);
+        if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
+      go(Number(b.dataset.go), true);
+    }));
+
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        if (!entries.some(en => en.intersectionRatio >= 0.4)) return;
+        io.disconnect();
+        host.dataset.seen = '1';
+        host.classList.add('folio-sweep');
+        setTimeout(() => host.classList.remove('folio-sweep'), 1400);
+      }, { threshold: [0, 0.4] });
+      io.observe(host);
+    }
+    renderActFolio(st);
+    activateFolio(st, st.active, false);
+  });
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      let any = false;
+      ACT_FOLIO_STATE.forEach(st => {
+        const stuck = isPartbarStuck(st);
+        st.host.classList.toggle('is-stuck', stuck);
+        any = any || stuck;
+      });
+      document.body.classList.toggle('has-stuck-partbar', any);
+    });
+  };
+  // The bar is stuck once its sentinel passes under the masthead and the act is still on screen.
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('mm:langchange', () => ACT_FOLIO_STATE.forEach(st => { renderActFolio(st); activateFolio(st, st.active, false); }));
+  onScroll();
+}
+
+function partbarTop(st) {
+  return parseFloat(getComputedStyle(st.host).top) || 66;
+}
+function partbarOffset(st) {
+  return partbarTop(st) + st.host.querySelector('.partbar-inner').offsetHeight + 16;
+}
+// The sentinel sits in flow just above the bar, so a bar that changes shape
+// when it sticks cannot flip its own state back and forth.
+function isPartbarStuck(st) {
+  const sentinel = st.host.previousElementSibling;
+  const top = sentinel ? sentinel.getBoundingClientRect().bottom : st.host.getBoundingClientRect().top;
+  const sec = st.section.getBoundingClientRect();
+  return top < partbarTop(st) && sec.bottom > partbarTop(st) + st.host.offsetHeight + 40;
+}
+
+function renderActFolio(st) {
+  const { cfg, host, cards } = st;
+  const zh = CURRENT_LANG === 'zh';
+  const dict = I18N[CURRENT_LANG];
+  const n = cfg.parts.length;
+  host.querySelector('.pb-act').textContent = zh ? `${cfg.act[1]} · ${n} 部分` : `${cfg.act[0]} · ${n} parts`;
+  host.querySelector('.partbar-tabs').setAttribute('aria-label', zh ? `${cfg.act[1]}的组成部分` : `${cfg.act[0]} parts`);
+  cfg.parts.forEach((p, i) => {
+    const c = cards[i];
+    c.querySelector('.pb-title').textContent = dict[p.title];
+    c.querySelector('.pb-short').textContent = folioText(p.short);
+    c.querySelector('.pb-fig').textContent = folioText(p.fig);
+  });
+  st.handoffs.forEach((hand, i) => {
+    if (!hand) return;
+    const prev = i > 0 ? cfg.parts[i - 1] : null;
+    const next = i < n - 1 ? cfg.parts[i + 1] : null;
+    const back = prev
+      ? `<button type="button" class="handoff-back" data-go="${i - 1}">← ${folioIdx(i - 1)} ${esc(dict[prev.title])} · ${esc(folioText(prev.fig))}</button>`
+      : `<span class="handoff-cue">${zh ? `第 ${i + 1} / ${n} 部分 · 读完` : `Part ${i + 1} / ${n} complete`}</span>`;
+    if (next) {
+      hand.classList.remove('is-last');
+      hand.innerHTML = `${back}<button type="button" class="handoff-btn" data-go="${i + 1}">${zh ? '下一节' : 'Next'} · ${esc(dict[next.title])} · ${esc(folioText(next.fig))} <b aria-hidden="true">→</b></button>`;
+    } else {
+      hand.classList.add('is-last');
+      hand.innerHTML = `${back}<button type="button" class="handoff-next-act" data-go="next-act">${esc(folioText(cfg.nextLabel))} <b aria-hidden="true">↓</b></button>`;
+    }
+  });
+}
+
+function activateFolio(st, i, animate) {
+  const { cfg, host, cards, panels } = st;
+  const n = cfg.parts.length;
+  const changed = st.active !== i;
+  st.active = i;
+  cards.forEach((c, j) => {
+    const on = j === i;
+    c.classList.toggle('is-active', on);
+    c.setAttribute('aria-selected', String(on));
+    c.tabIndex = on ? 0 : -1;
+  });
+  host.querySelector('.pb-count-text').textContent = `${i + 1} / ${n}`;
+  host.querySelectorAll('.pb-ticks i').forEach((t, j) => t.classList.toggle('on', j === i));
+  panels.forEach((p, j) => {
+    if (!p) return;
+    const on = j === i;
+    if (on && !p.classList.contains('active') && animate && changed && !prefersReducedMotion()) {
+      p.classList.add('is-entering');
+      p.classList.add('active');
+      requestAnimationFrame(() => requestAnimationFrame(() => p.classList.remove('is-entering')));
+    } else p.classList.toggle('active', on);
+  });
+}
+
 /* ---------- Interactive timelines (Figs. 2 and 13) + PAC Spotlight ---------- */
 const TIMELINE_BRANCH_TOKEN = {
   planning: '--pac-p',
@@ -3171,19 +3371,8 @@ document.addEventListener('DOMContentLoaded', () => {
       renderDoorAtAngle(targetDeg);
     });
   });
-  // Only data and representations use tab panels.
-  ['dataTabs', 'reprTabs'].forEach(id => {
-    const wrap = document.getElementById(id);
-    const btns = wrap.querySelectorAll('.sel-btn');
-    btns.forEach(btn => btn.addEventListener('click', () => {
-      btns.forEach(b => {
-        b.classList.toggle('active', b === btn);
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      const sec = wrap.closest('section');
-      sec.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
-    }));
-  });
+  // Only data and representations use tab panels (Acts III and IV).
+  initActFolios();
 
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {

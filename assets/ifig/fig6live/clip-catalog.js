@@ -13,9 +13,11 @@ function normalize(record) {
   const src = asset(record.src, /\.(mp4|webm)$/i);
   if (!src || !/^https?:\/\//i.test(record.pageUrl)) return null;
   const poster = asset(record.poster, /\.(jpe?g|webp|png)$/i);
+  const match = record.match;
+  if (match !== 'exact' && !(match === 'topic' && poster)) return null;
   const bytes = Number(record.bytes || record.sizeBytes);
   if (bytes > 350 * 1024) return null;
-  return { row:record.row, tileIndex:Number(record.tileIndex), src, poster,
+  return { row:record.row, tileIndex:Number(record.tileIndex), src, poster, match,
     source:record.source, pageUrl:record.pageUrl, bytes:bytes > 0 ? bytes : 0 };
 }
 

@@ -3897,3 +3897,165 @@ html[lang^="zh"] .ledger-kicker { text-transform: none; letter-spacing: 0.03em; 
 .ledger-generalist .ledger-kicker { color: var(--planning); }
 .ledger-specialist .ledger-kicker { color: var(--acting); }
 .ledger-kicker:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Act part bar (Acts III and IV): editorial chapter index on the prose column,
+   a slim pill once stuck under the masthead (Neon A2 variant B, chosen by Louie) ---------- */
+:root { --partbar-h: 44px; --partbar-top: calc(var(--nav-h) + 10px); }
+/* Soft page-tone curtain under the masthead while a part bar is stuck, so text
+   scrolling behind the floating capsule never shows as a half-sliced line. */
+body.has-stuck-partbar .masthead::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px;
+  background: linear-gradient(to bottom, var(--page) 30%, transparent); pointer-events: none;
+}
+.act-partbar-sentinel { height: 1px; margin-bottom: -1px; }
+.act-partbar.stage-wide {
+  position: sticky; top: var(--partbar-top); z-index: 40;
+  width: fit-content; max-width: calc(100% - 32px); margin: 20px auto 18px;
+}
+.act-partbar .folio-fallback { display: flex; margin: 4px; }
+.act-partbar:has(.partbar-inner) .folio-fallback { display: none; }
+.partbar-inner { display: inline-flex; align-items: center; gap: 3px; box-sizing: border-box; }
+.partbar-tabs { display: inline-flex; align-items: center; gap: 3px; min-width: 0; }
+.partbar-tab {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.pb-idx { flex: none; font: 500 11px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.pb-title { font: 550 13.5px/1 var(--font-sans); }
+.pb-short { display: none; }
+.pb-fig { flex: none; font: 500 10px/1 var(--font-mono); white-space: nowrap; }
+html[lang="en"] .pb-fig, html[lang="en"] .pb-act { text-transform: uppercase; }
+.pb-act { display: none; }
+.partbar-count { display: none; font: 500 11px/1 var(--font-mono); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pb-ticks { display: none; }
+.partbar-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* B · Editorial chapter index on the prose column; a slim pill once stuck (Neon A2-B polish) */
+html[data-bar="b"] .act-partbar.stage-wide { width: 100%; max-width: var(--prose-w); margin: 22px auto 18px; min-height: 56px; pointer-events: none; }
+html[data-bar="b"] .partbar-inner {
+  display: flex; align-items: flex-end; gap: 18px; width: 100%; pointer-events: auto;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 16%, var(--stroke));
+}
+html[data-bar="b"] .partbar-tabs { gap: 18px; align-items: flex-end; }
+html[data-bar="b"] .partbar-tab {
+  display: grid; grid-template-columns: max-content max-content 1fr; grid-template-areas: "idx fig ." "title title title";
+  justify-content: start; align-items: center; gap: 5px 7px;
+  padding: 7px 10px 10px; margin-bottom: -1.5px; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; text-align: left;
+}
+html[data-bar="b"] .pb-idx { grid-area: idx; font: 600 17px/1 var(--font-mono); letter-spacing: -.02em; color: var(--muted); }
+html[data-bar="b"] .pb-fig {
+  grid-area: fig; padding: 2px 6px; border: 1px solid var(--stroke); border-radius: 4px;
+  background: var(--panel); color: var(--muted); font: 500 10px/1.1 var(--font-mono);
+}
+html[data-bar="b"] .pb-title { grid-area: title; font: 600 14.5px/1.2 var(--font-sans); color: color-mix(in srgb, var(--ink) 80%, var(--muted)); }
+html[data-bar="b"] .partbar-tab.is-active {
+  border-bottom-color: var(--accent); cursor: default;
+  background: linear-gradient(to top, color-mix(in srgb, var(--accent) 10%, transparent), transparent 76%);
+}
+html[data-bar="b"] .partbar-tab.is-active .pb-idx { color: var(--accent); }
+html[data-bar="b"] .partbar-tab.is-active .pb-fig {
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--stroke));
+  background: color-mix(in srgb, var(--accent) 9%, var(--box)); color: var(--accent-text);
+}
+html[data-bar="b"] .partbar-tab.is-active .pb-title { color: var(--ink); font-weight: 650; }
+html[data-bar="b"] .partbar-count { display: inline-flex; align-items: center; margin-left: auto; align-self: center; color: var(--muted); }
+html[data-bar="b"] .pb-ticks { display: inline-flex; align-items: center; gap: 3px; margin-left: 7px; }
+html[data-bar="b"] .pb-ticks i { width: 10px; height: 2.5px; border-radius: 2px; background: var(--stroke); }
+html[data-bar="b"] .pb-ticks i.on { background: var(--accent); }
+html[data-bar="b"] { --partbar-top: calc(var(--nav-h) + 8px); }
+html[data-bar="b"] .act-partbar.is-stuck .partbar-inner {
+  width: fit-content; margin: 0 auto; gap: 3px; padding: 4px; align-items: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, var(--stroke)); border-radius: 10px;
+  background: color-mix(in srgb, var(--panel) 95%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px -8px color-mix(in srgb, var(--ink) 20%, transparent), 0 2px 6px -1px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+html[data-bar="b"] .act-partbar.is-stuck .partbar-tabs { gap: 3px; align-items: center; }
+html[data-bar="b"] .act-partbar.is-stuck .partbar-tab {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; margin-bottom: 0;
+  border: 1px solid transparent; border-radius: 7px; background: none;
+}
+html[data-bar="b"] .act-partbar.is-stuck .partbar-tab:not(.is-active) :is(.pb-title, .pb-short) { color: var(--muted); }
+html[data-bar="b"] .act-partbar.is-stuck .pb-idx { font-size: 11.5px; }
+html[data-bar="b"] .act-partbar.is-stuck .pb-title { font-size: 13.5px; }
+html[data-bar="b"] .act-partbar.is-stuck .pb-fig, html[data-bar="b"] .act-partbar.is-stuck .partbar-count { display: none; }
+html[data-bar="b"] .act-partbar.is-stuck .partbar-tab.is-active {
+  background: var(--box); border-color: color-mix(in srgb, var(--ink) 14%, var(--stroke));
+  box-shadow: inset 0 -2.5px 0 var(--accent), 0 1px 2px color-mix(in srgb, var(--ink) 7%, transparent);
+}
+html[data-bar="b"] .act-partbar.is-stuck .partbar-tab.is-active .pb-idx { color: var(--accent); }
+html[data-bar="b"] .act-partbar.is-stuck .partbar-tab.is-active :is(.pb-title, .pb-short) { color: var(--ink); font-weight: 640; }
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-bar="b"] .partbar-tab:not(.is-active):hover {
+    background: color-mix(in srgb, var(--panel) 82%, transparent);
+    border-bottom-color: color-mix(in srgb, var(--accent) 45%, var(--stroke));
+  }
+  html[data-bar="b"] .partbar-tab:not(.is-active):hover :is(.pb-idx, .pb-title) { color: var(--ink); }
+  html[data-bar="b"] .partbar-tab:not(.is-active):hover .pb-fig { border-color: color-mix(in srgb, var(--accent) 35%, var(--stroke)); color: var(--accent-text); }
+}
+
+/* One-time cue across the inactive parts. */
+@keyframes partbarGlint {
+  0%, 100% { border-bottom-color: transparent; background: transparent; }
+  45% { border-bottom-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+}
+.act-partbar.folio-sweep .partbar-tab:not(.is-active) { animation: partbarGlint 680ms ease-in-out both; }
+.act-partbar.folio-sweep .partbar-tab:nth-child(3) { animation-delay: 110ms; }
+
+/* Anchor jumps inside these acts land below the bar. */
+#data .tab-panel, #representations .tab-panel, #data figure[id], #representations figure[id] {
+  scroll-margin-top: calc(var(--partbar-h) + 28px);
+}
+
+/* Panel change: settle in without a horizontal slide. */
+.tab-panel.active { transition: opacity 220ms cubic-bezier(.22, 1, .36, 1), transform 220ms cubic-bezier(.22, 1, .36, 1); }
+.tab-panel.active.is-entering { opacity: 0; transform: translateY(6px); transition: none; }
+
+/* Slim hand-off row at the end of each part. */
+.act-handoff {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 20px 0 0; min-height: 52px; padding: 9px 16px; box-sizing: border-box;
+  border: 1px solid var(--stroke); border-radius: 9px; background: var(--box);
+}
+.handoff-cue { font: 500 11px/1.2 var(--font-mono); letter-spacing: .06em; color: var(--faint); }
+html[lang="en"] .handoff-cue { text-transform: uppercase; }
+.handoff-back { padding: 4px 0; border: 0; background: none; cursor: pointer; font: 400 12.5px/1.3 var(--font-sans); color: var(--muted); text-align: left; }
+.handoff-btn, .handoff-next-act {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 14px;
+  border-radius: 7px; cursor: pointer; font: 550 13.5px/1 var(--font-sans); white-space: nowrap;
+}
+.handoff-btn { border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--box)); color: var(--accent-text); }
+.handoff-next-act { border: 1px solid var(--stroke); background: var(--box); color: var(--planning); font-weight: 500; }
+.handoff-btn b, .handoff-next-act b { font-weight: 500; transition: transform 160ms ease-out; }
+@media (hover: hover) and (pointer: fine) {
+  .handoff-btn:hover { background: color-mix(in srgb, var(--accent) 13%, var(--box)); }
+  .handoff-btn:hover b { transform: translateX(3px); }
+  .handoff-back:hover, .handoff-next-act:hover { color: var(--ink); }
+}
+.handoff-btn:focus-visible, .handoff-back:focus-visible, .handoff-next-act:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 767.98px) {
+  html[data-bar] .pb-title, html[data-bar] .pb-fig, html[data-bar] .pb-act, html[data-bar] .partbar-count { display: none; }
+  html[data-bar] .pb-short { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 550 12px/1 var(--font-sans); }
+  html[lang^="zh"][data-bar] .pb-short { font-size: 12.5px; }
+  html[data-bar] .partbar-tab.is-active .pb-short { font-weight: 650; }
+  html[data-bar="b"] .act-partbar.stage-wide { max-width: 100%; min-height: 52px; }
+  html[data-bar="b"] .partbar-tabs { display: grid; grid-template-columns: repeat(var(--parts), minmax(0, 1fr)); gap: 0; width: 100%; }
+  html[data-bar="b"] .partbar-tab { grid-template-columns: 1fr; grid-template-areas: "idx" "short"; justify-items: center; padding: 6px 4px 8px; border-bottom-width: 2.5px; }
+  html[data-bar="b"] .pb-idx { font-size: 12.5px; }
+  html[data-bar="b"] .pb-short { grid-area: short; color: color-mix(in srgb, var(--ink) 80%, var(--muted)); }
+  html[data-bar="b"] .pb-idx { color: var(--muted); }
+  html[data-bar="b"] { --partbar-top: calc(var(--nav-h) + 6px); }
+  html[data-bar="b"] .partbar-tab.is-active .pb-short { color: var(--ink); }
+  html[data-bar="b"] .act-partbar.is-stuck .partbar-inner { width: calc(100% - 20px); }
+  html[data-bar="b"] .act-partbar.is-stuck .partbar-tabs { width: 100%; }
+  html[data-bar="b"] .act-partbar.is-stuck .partbar-tab { justify-content: center; }
+  .act-handoff { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; }
+  .handoff-btn, .handoff-next-act { width: 100%; min-height: 40px; white-space: normal; text-align: center; line-height: 1.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .act-partbar.folio-sweep .partbar-tab { animation: none !important; }
+  .tab-panel.active, .partbar-inner, .partbar-tab { transition: none !important; }
+}

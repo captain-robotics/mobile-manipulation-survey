@@ -1,6 +1,29 @@
 {
- "_source": "Official clips matched to the paper Fig. 6 photos (see ProjectPage-design/pi-round2 and /tmp/pp-data/fig6vid/manifest.json)",
+ "_source": "Four existing photo matches and nine official topic examples for Fig. 6.",
  "clips": [
+  {
+   "row": "teleop",
+   "tileIndex": 0,
+   "tile": "VR / gamepad",
+   "src": "teleop-vr-gamepad.mp4",
+   "poster": "teleop-vr-gamepad.jpg",
+   "source": "Pixel (Tao et al., CMU)",
+   "pageUrl": "https://pixel-robot.com/pixel/",
+   "bytes": 194860,
+   "note": "VR Joystick demo. Both hand controllers and the mobile robot are visible together. The operator wears the headset at his neck.",
+   "videoUrl": "https://pixel-robot.com/interface-videos/vr_joystick.mp4",
+   "timestamp": "00:07.920–00:11.795",
+   "crop": [
+    84,
+    0,
+    1488,
+    720
+   ],
+   "tier": "b",
+   "citeKey": "ch3ref04",
+   "datasetTitle": "Pixel",
+   "match": "topic"
+  },
   {
    "row": "teleop",
    "tileIndex": 1,
@@ -10,7 +33,8 @@
    "source": "Mobile ALOHA (Fu, Zhao, Finn; Stanford)",
    "pageUrl": "https://www.youtube.com/watch?v=VUxFhtGWD7w",
    "bytes": 86340,
-   "note": "Same shot as the photo: template match 0.963 at 01:37.7, with crop 984x476 at (176,146) in the 1280x720 source. The video is 'ALOHA Robot at Stanford University' on co-first author Zipeng Fu's channel"
+   "note": "Same shot as the photo: template match 0.963 at 01:37.7, with crop 984x476 at (176,146) in the 1280x720 source. The video is 'ALOHA Robot at Stanford University' on co-first author Zipeng Fu's channel",
+   "match": "exact"
   },
   {
    "row": "teleop",
@@ -21,7 +45,244 @@
    "source": "TWIST: Teleoperated Whole-Body Imitation System (Ze et al., CoRL 2025)",
    "pageUrl": "https://yanjieze.com/projects/TWIST/",
    "bytes": 123373,
-   "note": "Same shot as the photo: template match 0.948 at 00:03.7 (crop 1496x724 at 195,231 of 1920x1080). Project-page clip 'kit13 whole-body reach' (humanoid-teleop.github.io redirects here). The official cli"
+   "note": "Same shot as the photo: template match 0.948 at 00:03.7 (crop 1496x724 at 195,231 of 1920x1080). Project-page clip 'kit13 whole-body reach' (humanoid-teleop.github.io redirects here). The official cli",
+   "match": "exact"
+  },
+  {
+   "row": "sensorized",
+   "tileIndex": 0,
+   "tile": "Wearable camera",
+   "src": "sensorized-wearable-camera.mp4",
+   "poster": "sensorized-wearable-camera.jpg",
+   "source": "DexCap (Wang et al., RSS 2024)",
+   "pageUrl": "https://dex-cap.github.io/",
+   "bytes": 295616,
+   "note": "Chest-mounted camera rack in the left panel of the in-the-wild box demonstration. The wearer also has hand trackers.",
+   "videoUrl": "https://dex-cap.github.io/assets/system_in_wild.mp4",
+   "timestamp": "00:25.200–00:29.825",
+   "crop": [
+    114,
+    2,
+    600,
+    394
+   ],
+   "tier": "a",
+   "citeKey": "appAWangDexCap2024",
+   "datasetTitle": "DexCap",
+   "match": "topic"
+  },
+  {
+   "row": "sensorized",
+   "tileIndex": 1,
+   "tile": "Handheld gripper",
+   "src": "sensorized-handheld-gripper.mp4",
+   "poster": "sensorized-handheld-gripper.jpg",
+   "source": "UMI (Chi et al., RSS 2024)",
+   "pageUrl": "https://umi-gripper.github.io/",
+   "bytes": 288140,
+   "note": "The demonstrator uses two UMI grippers at the sink. This wide shot ends before the switch to the close-up.",
+   "videoUrl": "https://umi-gripper.github.io/videos/teaser_data_collection_dish.mp4",
+   "timestamp": "00:00.040–00:03.873",
+   "crop": [
+    300,
+    0,
+    1616,
+    1064
+   ],
+   "tier": "a",
+   "citeKey": "sec4chi2024umi",
+   "datasetTitle": "UMI",
+   "match": "topic"
+  },
+  {
+   "row": "sensorized",
+   "tileIndex": 2,
+   "tile": "Hand interface",
+   "src": "sensorized-hand-interface.mp4",
+   "poster": "sensorized-hand-interface.jpg",
+   "source": "DexWild (Tao et al., RSS 2025)",
+   "pageUrl": "https://dexwild.github.io/",
+   "bytes": 265683,
+   "note": "The marker block travels with the mocap glove as the demonstrator picks up a red bottle.",
+   "videoUrl": "https://dexwild.github.io/resources/misc/dexwild_system_sdr_2.mp4",
+   "timestamp": "00:00.960–00:04.627",
+   "crop": [
+    344,
+    292,
+    740,
+    488
+   ],
+   "tier": "a",
+   "citeKey": "new25arxiv250507813",
+   "datasetTitle": "DexWild",
+   "match": "topic"
+  },
+  {
+   "row": "sensorized",
+   "tileIndex": 3,
+   "tile": "Body tracking",
+   "src": "sensorized-body-tracking.mp4",
+   "poster": "sensorized-body-tracking.jpg",
+   "source": "RoboMoCap (Deshmukh et al., 2026)",
+   "pageUrl": "https://bitrobot-foundation.github.io/robomocap/",
+   "bytes": 193331,
+   "note": "The film pairs a person carrying a box with a tracked full-body model. The two synchronized panels are recropped side by side, with the external view on the left.",
+   "videoUrl": "https://bitrobot-foundation.github.io/robomocap/media/hero-film-v10.mp4",
+   "timestamp": "00:17.680–00:21.055",
+   "crop": [
+    1264,
+    548,
+    438,
+    510
+   ],
+   "tier": "a",
+   "citeKey": "new25arxiv261110994",
+   "datasetTitle": "RoboMoCap",
+   "panels": [
+    {
+     "videoUrl": "https://bitrobot-foundation.github.io/robomocap/media/hero-film-v10.mp4",
+     "timestamp": "00:17.680–00:21.055",
+     "crop": [
+      1264,
+      548,
+      438,
+      510
+     ],
+     "rate": 1,
+     "outputWidth": 270
+    },
+    {
+     "videoUrl": "https://bitrobot-foundation.github.io/robomocap/media/hero-film-v10.mp4",
+     "timestamp": "00:17.680–00:21.055",
+     "crop": [
+      158,
+      126,
+      584,
+      878
+     ],
+     "rate": 1,
+     "outputWidth": 210
+    }
+   ],
+   "match": "topic"
+  },
+  {
+   "row": "human",
+   "tileIndex": 0,
+   "tile": "Egocentric",
+   "src": "human-egocentric.mp4",
+   "poster": "human-egocentric.jpg",
+   "source": "Ego-Exo4D (Grauman et al.)",
+   "pageUrl": "https://ego-exo4d-data.org/",
+   "bytes": 243962,
+   "note": "Project Aria camera, cooking demo. The chef opens a packet. Paired with the same interval from cam04.",
+   "videoUrl": "https://ego-exo4d-data.org/assets/videos/cooking/aria.mp4",
+   "timestamp": "00:04.760–00:08.218",
+   "crop": [
+    50,
+    188,
+    260,
+    126
+   ],
+   "tier": "a",
+   "citeKey": "egoexo4dv2release",
+   "datasetTitle": "Ego-Exo4D v2",
+   "match": "topic"
+  },
+  {
+   "row": "human",
+   "tileIndex": 1,
+   "tile": "Exocentric",
+   "src": "human-exocentric.mp4",
+   "poster": "human-exocentric.jpg",
+   "source": "Ego-Exo4D (Grauman et al.)",
+   "pageUrl": "https://ego-exo4d-data.org/",
+   "bytes": 127788,
+   "note": "External cam04 shows the chef opening a packet. The matching first-person view comes from the Aria camera.",
+   "videoUrl": "https://ego-exo4d-data.org/assets/videos/cooking/cam04.mp4",
+   "timestamp": "00:04.760–00:08.218",
+   "crop": [
+    100,
+    6,
+    484,
+    234
+   ],
+   "tier": "a",
+   "citeKey": "egoexo4dv2release",
+   "datasetTitle": "Ego-Exo4D v2",
+   "match": "topic"
+  },
+  {
+   "row": "human",
+   "tileIndex": 2,
+   "tile": "Web video",
+   "src": "human-web-video.mp4",
+   "poster": "human-web-video.jpg",
+   "source": "VideoDex (Shaw, Bahl & Pathak)",
+   "pageUrl": "https://video-dex.github.io/",
+   "bytes": 272479,
+   "note": "The authors’ nine-panel internet video montage shows the human data used to learn robot manipulation.",
+   "videoUrl": "https://video-dex.github.io/resources/internet.mp4",
+   "timestamp": "00:00.080–00:03.538",
+   "crop": [
+    0,
+    48,
+    1280,
+    618
+   ],
+   "tier": "b",
+   "citeKey": "new25arxiv221204498",
+   "datasetTitle": "VideoDex",
+   "match": "topic"
+  },
+  {
+   "row": "sim",
+   "tileIndex": 0,
+   "tile": "Real-to-sim",
+   "src": "sim-real-to-sim.mp4",
+   "poster": "sim-real-to-sim.jpg",
+   "source": "LEGS (Kim et al., 2026)",
+   "pageUrl": "https://hojjunekim.github.io/legs/",
+   "bytes": 153139,
+   "note": "Task 3 side by side, real robot on the left and the reconstructed simulator on the right. The two project videos use the authors’ 1.866× real / 1× simulator timing.",
+   "videoUrl": "https://hojjunekim.github.io/legs/static/videos/simulator/task3_cut.mp4",
+   "timestamp": "00:06.438–00:14.057",
+   "crop": [
+    754,
+    26,
+    1048,
+    1014
+   ],
+   "tier": "a",
+   "citeKey": "tblsim260601458",
+   "datasetTitle": "LEGS",
+   "panels": [
+    {
+     "videoUrl": "https://hojjunekim.github.io/legs/static/videos/simulator/task3_cut.mp4",
+     "timestamp": "00:06.438–00:14.057",
+     "crop": [
+      754,
+      26,
+      1048,
+      1014
+     ],
+     "rate": 1.866,
+     "outputWidth": 240
+    },
+    {
+     "videoUrl": "https://hojjunekim.github.io/legs/static/videos/simulator/legs_t3_demo_cut.mp4",
+     "timestamp": "00:03.450–00:07.533",
+     "crop": [
+      434,
+      0,
+      692,
+      668
+     ],
+     "rate": 1,
+     "outputWidth": 240
+    }
+   ],
+   "match": "topic"
   },
   {
    "row": "sim",
@@ -32,7 +293,8 @@
    "source": "MoMaGen (Clean Pan task, D2 randomization, external camera; Galaxea R1 in BEHAVIOR/OmniGibson)",
    "pageUrl": "https://momagen.github.io/",
    "bytes": 77089,
-   "note": "The photo is a full frame of this video at t≈14.9 s (template-match score 0.976). The paper cites MoMaGen (new25arxiv251018316) in §4.1.4. The clip begins after the camera cut at 10 s, and its last fr"
+   "note": "The photo is a full frame of this video at t≈14.9 s (template-match score 0.976). The paper cites MoMaGen (new25arxiv251018316) in §4.1.4. The clip begins after the camera cut at 10 s, and its last fr",
+   "match": "exact"
   },
   {
    "row": "sim",
@@ -43,7 +305,8 @@
    "source": "Doppel: Render the Robot, Generate the World (arXiv 2611.24925), Doppel-8 model",
    "pageUrl": "https://doppelwm.github.io/",
    "bytes": 64476,
-   "note": "The photo is the 'Franka - a lab never seen in training' REAL / PREDICTED BY DOPPEL-8 pair from the 'Settings it has never seen' carousel video: each half matches at 0.967 at ~00:04.5 (left crop 360x3"
+   "note": "The photo is the 'Franka - a lab never seen in training' REAL / PREDICTED BY DOPPEL-8 pair from the 'Settings it has never seen' carousel video: each half matches at 0.967 at ~00:04.5 (left crop 360x3",
+   "match": "exact"
   }
  ]
 }

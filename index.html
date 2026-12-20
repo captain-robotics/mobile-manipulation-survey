@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bar="b">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/mona-sans-latin-standard-normal.woff2" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/geist-mono-latin-wght-normal.woff2" />
 
-  <link rel="stylesheet" href="styles.css?v=20261220-r3" />
+  <link rel="stylesheet" href="styles.css?v=20261220-r5h" />
   <script type="importmap">
   {
     "imports": {
@@ -670,9 +670,11 @@
           <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act3">Act III · Data</span><span class="act-marker-count">03 / 06</span></div>
           <h2 data-i18n="dataTitle">Data Acquisition and Processing</h2>
           <p class="prose" data-i18n="dataLead">A mobile manipulator can reach the same object by moving its base, extending its arm, or both, and when it carries a tray around a corner, different base–arm combinations can trace nearly identical tray paths. Interpreting a trajectory requires knowing who generated the motion and which signals were measured rather than inferred.</p>
-          <div class="pill-selector" id="dataTabs" role="group">
-            <button type="button" class="sel-btn active" data-tab="tab-sources" aria-controls="tab-sources" aria-pressed="true" data-i18n="tabSources">Data Sources</button>
-            <button type="button" class="sel-btn" data-tab="tab-pipeline" aria-controls="tab-pipeline" aria-pressed="false" data-i18n="tabPipeline">Data Processing</button>
+          <div class="act-partbar stage-wide" id="dataTabs" data-folio="data">
+            <div class="pill-selector folio-fallback" role="group">
+              <button type="button" class="sel-btn active" data-tab="tab-sources" aria-controls="tab-sources" aria-pressed="true" data-i18n="tabSources">Data Sources</button>
+              <button type="button" class="sel-btn" data-tab="tab-pipeline" aria-controls="tab-pipeline" aria-pressed="false" data-i18n="tabPipeline">Data Processing</button>
+            </div>
           </div>
           <div class="tab-panel active" id="tab-sources">
             <p class="prose" data-i18n="sourcesBody">Four sources supply supervision. Robot teleoperation ties the target robot’s motion to its physical consequences but costs operator time and hardware; sensorized human demonstrations record body or tool motion, and sometimes contact, without a robot on site; human videos cover diverse tasks at low cost but not forces; and simulation allows controlled comparisons of different actions.</p>
@@ -714,7 +716,7 @@
           </div>
           <div class="tab-panel" id="tab-pipeline">
             <p class="prose" data-i18n="processBody">Processing turns raw recordings into supervision that preserves the spatial and temporal relationships between body and hand motion and links coordinated actions to task outcomes. Action vectors can mix commands and measurements, and an apparent lag can combine clock offset with real actuator delay; screening, alignment, reconstruction, adaptation, filtering, annotation, and curation address these in turn.</p>
-          <figure class="clean-figure exhibit-stage stage-wide" id="data-processing" data-ifig="fig8">
+          <figure class="clean-figure exhibit-stage stage-wide" id="data-processing" data-ifig="fig9flow">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/data-processing.webp?v=20261220n" aria-labelledby="data-processing-caption">
               <img src="assets/figs/data-processing.webp?v=20261220n" alt="End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets. (1) Screening checks images, fields, units, and frames. (2) Alignment synchronizes streams while preserving response delays. (3) Reconstruction recovers motion from joint states, registered sensors, or images. (4) Adaptation retargets actions and adjusts viewpoints. (5) Filtering checks anomalies and pauses across signals. (6) Annotation links concurrent motions to events and outcomes. Here the cup is initially out of reach. Videos used only for semantics skip (2)–(5). (7) Curation validates actions and transitions, retains usable observations, and flags data for repair or quarantine." data-alt="fig8Cap" width="3601" height="4079" loading="lazy" decoding="async" />
             </button>
@@ -730,10 +732,12 @@
           <div class="act-marker" aria-hidden="true"><span class="act-marker-name" data-i18n="act4">Act IV · Representations</span><span class="act-marker-count">04 / 06</span></div>
           <h2 data-i18n="s3Title">Observation and Action Representations</h2>
           <p class="prose" data-i18n="s3Lead">As a mobile manipulator approaches a workbench, a hole may come within reach just as the gripper obscures it. A head camera covers the approach, a wrist camera and force sensing resolve contact, reachability masks signal when to reposition, and memory recalls what the robot saw and what it already tried.</p>
-          <div class="pill-selector" id="reprTabs" role="group">
-            <button type="button" class="sel-btn active" data-tab="tab-repr" aria-controls="tab-repr" aria-pressed="true" data-i18n="tabRepr">Action Parameterization</button>
-            <button type="button" class="sel-btn" data-tab="tab-frames" aria-controls="tab-frames" aria-pressed="false" data-i18n="tabFrames">Reference Frames</button>
-            <button type="button" class="sel-btn" data-tab="tab-encoding" aria-controls="tab-encoding" aria-pressed="false" data-i18n="tabEncoding">Action Encoding</button>
+          <div class="act-partbar stage-wide" id="reprTabs" data-folio="repr">
+            <div class="pill-selector folio-fallback" role="group">
+              <button type="button" class="sel-btn active" data-tab="tab-repr" aria-controls="tab-repr" aria-pressed="true" data-i18n="tabRepr">Action Parameterization</button>
+              <button type="button" class="sel-btn" data-tab="tab-frames" aria-controls="tab-frames" aria-pressed="false" data-i18n="tabFrames">Reference Frames</button>
+              <button type="button" class="sel-btn" data-tab="tab-encoding" aria-controls="tab-encoding" aria-pressed="false" data-i18n="tabEncoding">Action Encoding</button>
+            </div>
           </div>
           <div class="tab-panel active" id="tab-repr">
             <p class="prose" data-i18n="actionBody">Action parameterization involves two choices. For each body part, a policy specifies joint motion or a task-space target: to raise a peg to a hole, it can set lift height and arm joint angles or give only a gripper pose. For the whole robot, it commands body parts directly or supplies motion targets that a whole-body controller coordinates.</p>
@@ -1042,7 +1046,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261220-r3"></script>
+  <script src="app.js?v=20261220-r5h"></script>
   <script type="module" src="assets/js/hero/scene.js?v=20261220-r3"></script>
 </body>
 </html>

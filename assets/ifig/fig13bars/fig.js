@@ -22,7 +22,8 @@ const interfaceZh = {
   '13-D actions at 20 Hz':'20 Hz 的 13 维动作',
   'SONIC and Wuji hand actions':'SONIC 与 Wuji 灵巧手动作',
   'SONIC tokens and hand-closure commands':'SONIC 词元与手部闭合指令',
-  'Oracle skills':'预言机技能', 'Policy actions':'策略动作'
+  'Oracle skills':'预言机技能', 'Policy actions':'策略动作',
+  'EEF and base waypoints':'末端与底盘路径点'
 };
 function safe(value) {
   return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -270,7 +271,7 @@ export function mount(container, opts={}) {
   // Mount is synchronous for app.js. Return transport immediately, including
   // while the same-origin JSON request is pending.
   render();
-  const url = opts.dataUrl ? new URL(opts.dataUrl,opts.siteRoot || document.baseURI) : new URL('benchmark-topn.json',import.meta.url);
+  const url = opts.dataUrl ? new URL(opts.dataUrl,opts.siteRoot || document.baseURI) : new URL('benchmark-topn.json?v=20261221-sync',import.meta.url);
   const ready = fetch(url,{signal:abort.signal}).then(response=>{
     if (!response.ok) throw Error('Missing benchmark data');
     return response.json();

@@ -151,12 +151,12 @@ const COPY = {
     }
   },
   zh: {
-    ariaRoot: '移动操作各功能层协调机制交互图：规划、动作生成与实时控制',
+    ariaRoot: '移动操作各功能层协同机制交互图：规划、动作生成与实时控制',
     play: '播放', pause: '暂停', replay: '重播',
     looping: '循环中', resting: '间歇中', paused: '已暂停', tracing: '演示中',
     selection: '当前组合（众多可行路径之一）', clear: '清除',
     hint: '选择一种方法，查看它在协同中的作用。',
-    overview: '不同系统将这些功能分配给不同的组件，同一组件也可以承担多项功能。',
+    overview: '不同系统将这些功能分配给各组件的方式各异，单一组件也可承担多项功能。',
     example: '接近目标时，如果底盘移动的距离不足，机械臂可以进一步前伸，以维持预期的手部轨迹。',
     goalAndScene: '目标与场景',
     subtask: '子任务',
@@ -178,8 +178,8 @@ const COPY = {
         walk: '协调身体与手部运动的相对时序和位移。',
         sub: '协调身体与手部运动',
         flowNote: '子任务 → 动作生成 → 动作',
-        vignetteNote: '生成协调运动轨迹 (t … t + n)',
-        vignetteAlt: '策略从 t 到 t+n 生成协调的底盘与手部运动轨迹'
+        vignetteNote: '生成协同运动轨迹 (t … t + n)',
+        vignetteAlt: '策略从 t 到 t+n 生成朝向柜子把手的协同底盘与手部运动轨迹'
       },
       controlling: {
         name: '实时控制',
@@ -194,7 +194,7 @@ const COPY = {
       explicit: {
         title: '显式规划',
         short: '显式规划',
-        desc: '根据任务目标与环境状态进行搜索或优化，权衡移动与操作依赖并选择下一子任务。'
+        desc: '依据任务目标与状态，在技能序列与空间参数上搜索或优化，以选定下一子任务。'
       },
       llm_planner: {
         title: '大模型作为规划器',
@@ -209,17 +209,17 @@ const COPY = {
       visuomotor: {
         title: '视觉运动策略',
         short: '视觉运动',
-        desc: '将视觉观测（及可选语言指令）直接映射为协调的底盘与机械臂动作块。'
+        desc: '将视觉观测（及可选语言指令）直接映射为底盘与机械臂协同的动作块。'
       },
       vla: {
         title: 'VLA',
         short: 'VLA',
-        desc: '由视觉语言主干（VLM）结合观测与指令引导动作专家，生成协调动作块。'
+        desc: '以视觉语言主干（VLM）结合观测与指令，引导动作专家生成动作块。'
       },
       wam: {
         title: 'WAM',
         short: 'WAM',
-        desc: '结合预测未来帧的世界模型与动作专家（世界模型可作为条件输入）生成动作块。'
+        desc: '将预测未来帧的世界模型与动作专家（可选以世界模型为条件）相结合，生成动作块。'
       },
       llm_act: {
         title: '大模型',
@@ -239,7 +239,7 @@ const COPY = {
       hybrid_wbc: {
         title: '基于模型的分配 + 学习式移动',
         short: '混合 WBC',
-        desc: '在 MPC 中嵌入拟合的移动响应模型并与学习式移动策略配合，输出协调全身指令。'
+        desc: '将基于拟合移动响应模型的 MPC 与学习式移动策略相结合，输出协同全身指令。'
       }
     },
     nodes: {
@@ -269,7 +269,7 @@ const COPY = {
       orWord: '或',
       coopPolicy: '协同策略',
       mpc: 'MPC',
-      fittedResp1: '拟合的移动',
+      fittedResp1: '拟合移动',
       fittedResp2: '响应曲线',
       cmdSpeed: '指令速度',
       locoSpeed: '移动速度',

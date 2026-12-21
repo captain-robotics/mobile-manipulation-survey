@@ -411,7 +411,7 @@
      "sr": 44.6,
      "srText": "44.6",
      "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
-     "controlInterface": "Policy actions"
+     "controlInterface": "EEF and base waypoints"
     }
    ]
   }

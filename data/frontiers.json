@@ -16,7 +16,7 @@
  },
  "closing": {
   "en": "Which decisions must account for a future constraint, which can wait for physical feedback, and who can revise a decision while alternatives remain? The answer depends on the task and the body.",
-  "zh": "哪些决策必须考虑未来的约束，哪些可以等待物理反馈，又由谁在仍有替代方案时修正决策？答案取决于任务与身体本身。"
+  "zh": "哪些决策必须提前兼顾后续约束，哪些可以等待物理反馈，谁又能在仍有替代方案时修正决策？答案取决于任务与本体。"
  },
  "items": [
   {
@@ -48,11 +48,11 @@
     "direction": "At a fixed compute budget, compare equally easy placements that leave different numbers of viable approaches, and test whether selective verification beats a uniformly longer planning horizon."
    },
    "zh": {
-    "title": "长程时空协调",
+    "title": "长时程时空协同",
     "question": "机器人需要为后续步骤保留多远的余地？",
-    "approach": "不确定性下的规划、以可达性为导向的主动感知，以及对场景与物体状态的记忆，都有助于预判下游依赖，但其作用取决于当前面临的决策。",
-    "difficulty": "一次放置可能堵死几步之后通往货架的唯一路线，途中为定位而停顿也可能错过运动物体；任务步数很难说明这种损失从何时起变得不可逆。",
-    "direction": "在固定计算预算下，对比执行难度相同但留下可行接近路线数量不同的放置方案，检验选择性核验是否优于统一延长规划视野。"
+    "approach": "不确定性下的规划、可达性引导的主动感知以及场景与物体状态记忆，都有助于预判下游依赖，但其价值取决于具体面临的决策。",
+    "difficulty": "一次放置可能堵死数步后通往货架的唯一接近路线，途中为定位而停顿也可能错过运动物体；单看任务步数，很难判定这种损失从何时起变得不可逆。",
+    "direction": "在固定计算预算下，对比执行难度相同、但保留可行接近路线数量各异的放置方案，检验选择性核验是否优于统一延长规划视野。"
    }
   },
   {
@@ -84,8 +84,8 @@
     "direction": "At matched hand-tracking accuracy, vary the direction and onset of unexpected loads across a support transition to find when the robot must change contacts rather than redistribute forces."
    },
    "zh": {
-    "title": "全身接触与动态协调",
-    "question": "何时预先应对载荷的收益，会超过临场应变的灵活性？",
+    "title": "全身接触与动态协同",
+    "question": "何时预先应对载荷的收益大于临场应变的灵活性？",
     "approach": "Mobile ALOHA 联合预测底盘与手臂动作，HoMeR 与 UMI-on-Legs 则将手部目标交给全身控制器；多接触规划器、MuSe 等力觉策略与力自适应控制器分别应对接触与载荷。",
     "difficulty": "拉动推车时，机器人在起始与结束站姿下都能维持拉力，却可能在抬起一只脚时失去平衡；轮式平台加大推力，也可能因牵引力不足而难以转向。",
     "direction": "在手部跟踪精度一致的前提下，于支撑切换过程中改变突发载荷的方向与时刻，找出何时必须改变接触点，而非仅在现有接触间重新分配力。"
@@ -120,11 +120,11 @@
     "direction": "Vary access to an estimate of the directions in which the body can still retreat, independently of target-update delay, to test whether earlier warning compensates for slower decisions."
    },
    "zh": {
-    "title": "不确定性下的安全协调",
+    "title": "不确定性下的安全协同",
     "question": "工具一旦接触作业面，应由谁来修正目标？机器人又能等待多久？",
-    "approach": "在 OpenRUA 中，智能体编写的程序会在手部进展停滞时停止拉动，无需再次调用模型；MobileRUA 允许智能体同时指挥底盘与双手；π0.5 与 π1 以不同频率进行推理与动作生成。",
+    "approach": "在 OpenRUA 中，智能体编写的程序会在手部进展停滞时停止拉动，无需再次调用模型；MobileRUA 允许智能体同时指挥底盘与双手；π0.5 与 π1 则以不同频率完成推理与动作生成。",
     "difficulty": "接触发生后，微小的航向误差就可能威胁平衡或牵引；撑住带回弹力的门需要持续出力，几乎没有余力抵御新的扰动；靠移动机身维持工具轨迹，还可能耗尽撤回工具所需的空间。",
-    "direction": "独立于目标更新延迟，改变“机身仍可向哪些方向后撤”这一估计是否可用，检验更早的预警能否弥补更慢的决策。"
+    "direction": "改变系统能否获取“机身仍可后撤的方向”这一估计，并与目标更新延迟各自独立调节，以检验更早的预警能否弥补较慢的决策。"
    }
   },
   {
@@ -151,11 +151,11 @@
     "direction": "Hold object trajectories fixed while varying support needs across platforms, and test whether pose, contact timing, and load cues prevent both omitting a needed brace and copying an unneeded one."
    },
    "zh": {
-    "title": "跨本体的协调表示",
-    "question": "示范中的解法，哪些部分应由另一种身体保留下来？",
+    "title": "跨本体的协同表示",
+    "question": "示教解法中的哪些部分，应由另一本体保留？",
     "approach": "HoMMI 迁移手部与注视目标，由机器人专属控制器协调全身；CrossFormer 则在观测与动作空间各异的机器人之间共享策略参数。",
-    "difficulty": "完整规定全身动作会排除可行的替代方案，完全去除身体运动又可能掩盖示范所依赖的接触：搭在台面上的手，无论是在承重还是仅仅轻触，看起来都几乎一样。",
-    "direction": "固定物体轨迹并改变不同平台的支撑需求，检验位姿、接触时序与载荷信息能否同时避免漏掉必要支撑和照搬多余支撑。"
+    "difficulty": "完整规定全身动作可能排除可行的替代方案，而完全去除全身动作又可能掩盖示教所依赖的接触——例如搭在台面上的手，无论正在承重还是仅作轻触，外观上都一样。",
+    "direction": "在固定物体轨迹的同时改变各平台的支撑需求，检验位姿、接触时序与载荷线索能否兼顾两端——既不遗漏必要支撑，也不照搬多余支撑。"
    }
   },
   {
@@ -191,7 +191,7 @@
     "question": "熟悉的速度与熟悉的载荷首次同时出现时，机器人能否组合导航技能与固定基座技能？",
     "approach": "在 Mobile ALOHA 的 Wipe Wine 任务中，与固定基座数据联合训练提升了成功率，先预训练再微调则没有；M4M 与 Nav4Manip 利用操作结果改进移动决策。",
     "difficulty": "分离的日志缺少底盘负重转弯时的手腕运动；仅凭轨迹无法判断修正来自操作员、策略还是控制器；改进后的接近方式还可能让抓取策略面对陌生视角。",
-    "direction": "在固定预算下改变联合示范的占比，同步记录各层接口指令与实测运动，并从相同的保存状态出发交叉测试新旧抓取策略。"
+    "direction": "在固定预算下调节联合示教的占比，同步记录各层接口指令与实测运动，并从同一保存状态出发测试新旧抓取策略。"
    }
   },
   {
@@ -218,11 +218,11 @@
     "direction": "Vary how tightly mobility and manipulation constrain each other, such as the required drawer opening versus the available floor space, while logging synchronized base, arm, object, and contact-force trajectories and changing one decision at a time."
    },
    "zh": {
-    "title": "评测移动与操作的协调能力",
-    "question": "任务成功是否真正考验了协调能力？失败、延迟或碰撞又源于哪一步决策？",
+    "title": "移动–操作协同的评测",
+    "question": "任务成功是否真正依赖协同？失败、延迟或碰撞又源于哪一步决策？",
     "approach": "在 39 个评测基准中，15 个包含时间类指标，3 个衡量行驶距离，6 个评估碰撞，4 个评估稳定性；OVMM 的分阶段得分能显示任务在哪一环中断。",
-    "difficulty": "当附近几乎任意站位都能完成抓取时，成功率难以反映接近规划；一次失败的拾取可能源于几步之前选定的接近位姿；若仅以抽屉最终开度判定成功，反复挪位的延迟与底盘碰撞都不会受罚。",
-    "direction": "系统改变移动与操作相互约束的松紧程度（如抽屉所需开度与可用地面空间），同步记录底盘、手臂、物体轨迹与接触力，并每次只改变一项决策。"
+    "difficulty": "当附近几乎任意站位都能完成抓取时，成功率便难以反映接近规划的优劣；一次拾取失败可能源自早先选定的接近位姿；而若仅以抽屉最终开度判定成功，调整站位带来的延迟与底盘碰撞便不会受到惩罚。",
+    "direction": "调节移动与操作相互约束的松紧程度（如抽屉所需开度与可用地面空间的对比），同步记录底盘、手臂、物体轨迹与接触力，并每次仅变动一项决策。"
    }
   }
  ]

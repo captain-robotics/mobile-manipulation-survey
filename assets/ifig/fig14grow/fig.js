@@ -64,7 +64,7 @@ export function mount(stage, opts = {}) {
     <span class="ig-dec-key" aria-hidden="true"><svg viewBox="-12 -12 24 24" width="15" height="15" aria-hidden="true"><path class="star-rays" d="${rays}"/><circle class="star-core" r="2.1"/></svg><span></span></span>`;
   decKey = foot.querySelector('.ig-dec-key');
   const range = foot.querySelector('input'), legend = [...foot.querySelector('.ig-eras').children];
-  const names = () => t(['Early', 'Expansion', 'Surge'], ['早期探索', '扩展', '爆发']);
+  const names = () => t(['Early', 'Expansion', 'Surge'], ['早期', '扩展期', '爆发期']);
   const eraAt = pos => pos < boundaries[0] ? 0 : pos < boundaries[1] ? 1 : 2;
 
   function transport() {

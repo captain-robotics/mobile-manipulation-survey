@@ -3585,6 +3585,38 @@
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
   "order": 7,
+  "name": "RoboMatch",
+  "citeKeys": [
+   "liu2026robomatch"
+  ],
+  "nameMarks": [
+   "m"
+  ],
+  "year": "2026",
+  "fields": {
+   "arm": "B",
+   "cameras": "3 Onb.",
+   "depth": "✗",
+   "motion": "Joint+Base",
+   "episodes": "400†",
+   "hours": "3.6†"
+  },
+  "hoursRaw": "3.6†",
+  "hours": 3.6,
+  "hoursFlags": {
+   "approx": false,
+   "lowerBound": false,
+   "sumOfParts": true
+  },
+  "table": "table41c-approved.tex",
+  "tableNo": "A.1",
+  "section": "4.1.1"
+ },
+ {
+  "source": "teleop",
+  "sourceLabel": "Robot teleoperation",
+  "group": "Wheeled mobile manipulators",
+  "order": 8,
   "name": "RoboMIND 2.0",
   "citeKeys": [
    "new25arxiv251224653"
@@ -3627,7 +3659,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 8,
+  "order": 9,
   "name": "ManipArena",
   "citeKeys": [
    "tblmaniparena2026",
@@ -3671,7 +3703,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 9,
+  "order": 10,
   "name": "RoboChallenge WBC",
   "citeKeys": [
    "tblrobochallenge2026"
@@ -3708,7 +3740,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 10,
+  "order": 11,
   "name": "AIRoA MoMa 5K",
   "citeKeys": [
    "tblairoamoma5k2026"
@@ -3749,7 +3781,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 11,
+  "order": 12,
   "name": "PanoVLA",
   "citeKeys": [
    "sec4yang2026panovla"
@@ -3790,7 +3822,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 12,
+  "order": 13,
   "name": "PrimeBot (robot)",
   "citeKeys": [
    "tblprimebot2026"
@@ -3831,7 +3863,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 13,
+  "order": 14,
   "name": "AgiBot World RL",
   "citeKeys": [
    "agibot2026theme3",
@@ -3871,7 +3903,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 14,
+  "order": 15,
   "name": "MM-30",
   "citeKeys": [
    "tblmm302026"
@@ -3912,7 +3944,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Bipedal humanoids",
-  "order": 15,
+  "order": 16,
   "name": "Humanoid Everyday",
   "citeKeys": [
    "tblhumanoideveryday2025"
@@ -3949,7 +3981,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Bipedal humanoids",
-  "order": 16,
+  "order": 17,
   "name": "TWIST2",
   "citeKeys": [
    "tbltwist22025"
@@ -3986,7 +4018,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Bipedal humanoids",
-  "order": 17,
+  "order": 18,
   "name": "UnifoLM WBT v3",
   "citeKeys": [
    "tblunifolmwbt2026"
@@ -4027,7 +4059,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Bipedal humanoids",
-  "order": 18,
+  "order": 19,
   "name": "OpenHLM",
   "citeKeys": [
    "tblopenhlm2026"
@@ -4070,7 +4102,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Bipedal humanoids",
-  "order": 19,
+  "order": 20,
   "name": "HIW-500",
   "citeKeys": [
    "tblhiw5002026"
@@ -4111,7 +4143,37 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Bipedal humanoids",
-  "order": 20,
+  "order": 21,
+  "name": "ω-HOME",
+  "citeKeys": [
+   "sec4li2026omega0"
+  ],
+  "nameMarks": [],
+  "year": "2026",
+  "fields": {
+   "arm": "B",
+   "cameras": "Ego+Exo",
+   "depth": "✓",
+   "motion": "Joint+Root",
+   "episodes": "4,827",
+   "hours": "40.3"
+  },
+  "hoursRaw": "40.3",
+  "hours": 40.3,
+  "hoursFlags": {
+   "approx": false,
+   "lowerBound": false,
+   "sumOfParts": false
+  },
+  "table": "table41c-approved.tex",
+  "tableNo": "A.1",
+  "section": "4.1.1"
+ },
+ {
+  "source": "teleop",
+  "sourceLabel": "Robot teleoperation",
+  "group": "Bipedal humanoids",
+  "order": 22,
   "name": "WB-Datasets (III)",
   "citeKeys": [
    "tblwbdatasets2026",
@@ -7637,7 +7699,7 @@
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
   "order": 44,
-  "name": "SuperSONIC (sim.)",
+  "name": "SuperSONIC",
   "citeKeys": [
    "sec5luo2026supersonic"
   ],
@@ -7649,14 +7711,14 @@
    "actionSource": "Motion adapt.+plan.",
    "labels": "Task text, targets",
    "traj": "3,347,559",
-   "hours": "8,827.9"
+   "hours": "10,295†"
   },
-  "hoursRaw": "8,827.9",
-  "hours": 8827.9,
+  "hoursRaw": "10,295†",
+  "hours": 10295.0,
   "hoursFlags": {
    "approx": false,
    "lowerBound": false,
-   "sumOfParts": false
+   "sumOfParts": true
   },
   "table": "table41d-approved.tex",
   "tableNo": "A.4",

@@ -29,7 +29,7 @@ const copy = {
   },
   zh: {
     tryGames:'体验三个小游戏 ↓', scroll:'向下滚动，体验三个全身协同小游戏 · 捡起物体 · 拖开冰箱门 · 擦拭长桌',
-    kicker:'亲手试试 · 三个协同场景', heading:'看全身协同如何发生',
+    kicker:'亲手试试 · 三个协同场景', heading:'看全身协同如何运作',
     pick:'捡起地上物体', fridge:'拖开冰箱门', wipe:'擦拭长桌',
     pickDesc:'点击地面放置物体，看机器人如何边靠近边弯腰拾取。',
     fridgeDesc:'把门拉过 ' + fixedLimit + '°，看底盘如何后退，让夹爪始终握住把手。',

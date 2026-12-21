@@ -26,7 +26,7 @@ const copy = {
       "short": {"en": "Screening", "zh": "筛选"},
       "scope": {"en": "All sources", "zh": "全部来源"},
       "cap": {"en": "Screening checks images, fields, units, and frames.", "zh": "筛选：检查图像、字段、单位与坐标系。"},
-      "paper": {"en": "An action vector can mix commands and measurements. … Dropped frames or a frozen view near the onset of motion can make that instant difficult to identify from video alone.", "zh": "动作向量可能混合控制指令与实测量。……运动起始附近的丢帧或画面冻结，会让仅凭视频难以确定这一时刻。"},
+      "paper": {"en": "Identifying when mobility and manipulation overlap requires distinguishing commands from measured motion and checking for gaps in the recording. … A dropped frame or a frozen view near that instant can make the order of events ambiguous.", "zh": "要判断移动与操作何时重叠，需要区分控制指令与实测运动，并检查记录中是否有缺失。……在这一时刻附近出现丢帧或画面冻结，会使事件的先后顺序难以判断。"},
       "labels": {
         "clean": ["Clean", "清晰"],
         "blur": ["Blur", "模糊"],
@@ -42,7 +42,7 @@ const copy = {
       "short": {"en": "Alignment", "zh": "对齐"},
       "scope": {"en": "All motion data", "zh": "全部运动数据"},
       "cap": {"en": "Alignment synchronizes streams while preserving response delays.", "zh": "对齐：同步各数据流，同时保留响应延迟。"},
-      "paper": {"en": "The apparent lag between a command and the resulting motion can include both a clock offset and an actuator response delay. Correcting the offset should preserve the physical delay. … Once the streams share a clock, continuous states can be interpolated at image timestamps, with discrete events such as gripper closure retained at their recorded times.", "zh": "指令与其引发的运动之间的表观滞后，可能同时包含时钟偏移与执行器响应延迟。校正偏移时应保留物理延迟。……各数据流共用同一时钟后，连续状态可在图像时间戳处插值，而夹爪闭合等离散事件保留在其记录时刻。"},
+      "paper": {"en": "The apparent lag between a command and the resulting motion can include both a clock offset and an actuator response delay. Correcting the offset should preserve the physical delay. … Once the streams share a clock, continuous states can be interpolated at image timestamps, with discrete events such as gripper closure retained at their recorded times.", "zh": "指令与所引发运动之间的表观滞后，可能同时包含时钟偏移与执行器响应延迟；校正偏移时应保留物理延迟。……各数据流统一至同一时钟后，连续状态可在图像时间戳处插值，而夹爪闭合等离散事件则保留于原始记录时刻。"},
       "labels": {
         "command": ["Command", "指令"],
         "state": ["State", "状态"],
@@ -67,8 +67,8 @@ const copy = {
       "title": {"en": "Kinematic & 3D Reconstruction", "zh": "运动学与三维重建"},
       "short": {"en": "Reconstruction", "zh": "重建"},
       "scope": {"en": "By source", "zh": "按来源"},
-      "cap": {"en": "Reconstruction recovers motion from joint states, registered sensors, or images.", "zh": "重建：从关节状态、已配准的传感器或图像中恢复运动。"},
-      "paper": {"en": "For robot demonstrations, odometry supplies the base motion and forward kinematics gives the end-effector pose relative to the base. Together, these signals reveal when the arm retracts to offset base motion even as the gripper remains nearly stationary in the room. Egocentric video alone leaves this decomposition ambiguous.", "zh": "对于机器人示范，里程计给出底盘运动，正运动学给出末端执行器相对底盘的位姿。两者结合，可以看出手臂何时回缩以抵消底盘运动，即便夹爪在房间中几乎静止。仅凭第一人称视频，这种分解仍然存在歧义。"},
+      "cap": {"en": "Reconstruction recovers motion from joint states, registered sensors, or images.", "zh": "重建：从关节状态、已配准传感器或图像中恢复运动。"},
+      "paper": {"en": "For robot demonstrations, odometry supplies the base motion and forward kinematics gives the end-effector pose relative to the base. Together, these signals reveal when the arm retracts to offset base motion even as the gripper remains nearly stationary in the room. Egocentric video alone leaves this decomposition ambiguous.", "zh": "在机器人示教中，里程计提供底盘运动，正运动学给出末端执行器相对底盘的位姿。结合这两类信号，即便夹爪在房间中几乎静止，也能看出手臂何时通过回缩抵消底盘运动；而仅凭第一人称视频，这种分解仍存在歧义。"},
       "labels": {
         "teleop": ["Teleoperation", "遥操作"],
         "simStates": ["Sim. with states", "带状态的仿真"],
@@ -86,7 +86,7 @@ const copy = {
       "short": {"en": "Adaptation", "zh": "适配"},
       "scope": {"en": "By embodiment", "zh": "按本体"},
       "cap": {"en": "Adaptation retargets actions and adjusts viewpoints.", "zh": "适配：重定向动作并调整视角。"},
-      "paper": {"en": "When a person bends to reach an object, a wheeled robot may lower its torso and extend its arm or first move its base closer. Retargeting can redistribute motion across these components while preserving the hand path relative to the object. … A robot may reproduce the gripper path yet fail to reproduce the demonstrator's viewpoint.", "zh": "人弯腰去够物体时，轮式机器人可以降低躯干并伸出手臂，也可以先把底盘移近。重定向可以在这些部件之间重新分配运动，同时保持手相对物体的路径。……机器人可能复现了夹爪路径，却没有复现示范者的视角。"},
+      "paper": {"en": "Retargeting adapts a demonstration to the robot's kinematics while preserving task constraints such as the path of the hand relative to the object. Where a person bends forward to reach an object, a wheeled robot may lower its torso and extend its arm or move its base closer. … A robot may reproduce the gripper path yet fail to reproduce the demonstrator's viewpoint.", "zh": "重定向在保持任务约束（例如手相对物体的路径）的同时，使示教适配机器人的运动学。人向前弯腰去够物体时，轮式机器人可以降低躯干并伸出手臂，也可以把底盘移近。……机器人可能复现了夹爪路径，却没有复现示教者的视角。"},
       "labels": {
         "robotData": ["Robot data", "机器人数据"],
         "alignRates": ["Align frames & rates", "对齐坐标系与采样率"],
@@ -110,7 +110,7 @@ const copy = {
       "short": {"en": "Filtering", "zh": "过滤"},
       "scope": {"en": "All motion data", "zh": "全部运动数据"},
       "cap": {"en": "Filtering checks anomalies and pauses across signals.", "zh": "过滤：跨信号检查异常与停顿。"},
-      "paper": {"en": "A jump in the estimated base pose propagates to the computed end-effector path. Conversely, spinning wheels and a visually stationary chassis may indicate genuine slip. Small movements can carry useful supervision.", "zh": "估计的底盘位姿一旦跳变，会传导到计算出的末端执行器路径。反过来，车轮空转而画面中底盘静止，可能意味着真实的打滑。细小的运动也可能承载有用的监督信息。"},
+      "paper": {"en": "A jump in the estimated base pose propagates to the computed end-effector path. Conversely, spinning wheels and a visually stationary chassis may indicate genuine slip. Small movements can carry useful supervision.", "zh": "底盘位姿估计一旦出现跳变，便会传导至据此算得的末端执行器路径。反之，车轮空转而视觉画面中的底盘静止，则可能意味着真实打滑。细微运动也可能蕴含有用的监督信息。"},
       "labels": {
         "jumps": ["Jumps & dropouts", "跳变与丢帧"],
         "jump": ["jump", "跳变"],
@@ -136,7 +136,7 @@ const copy = {
       "short": {"en": "Annotation", "zh": "标注"},
       "scope": {"en": "All sources", "zh": "全部来源"},
       "cap": {"en": "Annotation links concurrent motions to events and outcomes. Here the cup is initially out of reach.", "zh": "标注：将并发运动与事件及结果关联；图中杯子起初位于可达范围之外。"},
-      "paper": {"en": "Splitting an entire demonstration when the base stops can divide a single reach in two. … Within a task and subtask hierarchy, separate mobility and manipulation tracks show how long the approach overlaps the reach and distinguish the two attempts on either side of repositioning.", "zh": "如果在底盘停下时切分整段示范，可能把一次伸手切成两段。……在任务与子任务的层级中，分开的移动轨与操作轨能显示接近与伸手重叠了多久，并区分重新站位前后的两次尝试。"},
+      "paper": {"en": "Splitting an entire demonstration when the base stops can divide a single reach in two. … Within a task and subtask hierarchy, separate mobility and manipulation tracks show how long the approach overlaps the reach and distinguish the two attempts on either side of repositioning.", "zh": "若在底盘停下时切分整段示教，可能将单次伸手动作截成两段。……在任务与子任务层级下，独立的移动轨与操作轨可显示接近与伸手重叠的时长，并区分重新站位前后的两次尝试。"},
       "labels": {
         "keyframes": ["Keyframes", "关键帧"],
         "task": ["Task", "任务"],
@@ -166,8 +166,8 @@ const copy = {
       "title": {"en": "Validation & Curation", "zh": "验证与治理"},
       "short": {"en": "Curation", "zh": "治理"},
       "scope": {"en": "All sources", "zh": "全部来源"},
-      "cap": {"en": "Curation validates actions and transitions, retains usable observations, and flags data for repair or quarantine.", "zh": "治理：验证动作与状态转移，保留可用观测，并标记需要修复或隔离的数据。"},
-      "paper": {"en": "An accurate reconstruction of human motion may still be infeasible for the target robot. … A failed attempt can teach a policy about the consequences of an action even when the action is a poor target for imitation. … When only the action labels are unreliable, they can be repaired or set aside while the images and task annotations remain available for training.", "zh": "即使人体运动重建得很准确，对目标机器人也可能无法执行。……一次失败的尝试即便不适合作为模仿目标，也能让策略了解动作的后果。……如果只是动作标签不可靠，可以修复或暂时搁置这些标签，而图像与任务标注仍可用于训练。"},
+      "cap": {"en": "Curation validates actions and transitions, retains usable observations, and flags data for repair or quarantine.", "zh": "治理：校验动作与状态转移，保留可用观测，并标记待修复或需隔离的数据。"},
+      "paper": {"en": "An accurate reconstruction of human motion may still be infeasible for the target robot. … A failed attempt can teach a policy about the consequences of an action even when the action is a poor target for imitation. … When only the action labels are unreliable, they can be repaired or set aside while the images and task annotations remain available for training.", "zh": "即便人体运动重建准确，对目标机器人而言仍可能不可行。……一次失败的尝试即便不宜作为模仿目标，也能让策略了解动作的后果。……若仅动作标签不可靠，可修复或搁置这些标签，图像与任务标注仍可用于训练。"},
       "labels": {
         "validIn": ["Valid actions or transitions, including failures", "有效的动作或状态转移（含失败）"],
         "validOut": ["Action / Transition Data", "动作 / 状态转移数据"],
@@ -180,7 +180,7 @@ const copy = {
   ]
 };
 const records = [
-  ['Cup episode · missed reach → recovery', '杯子回合 · 失败伸手 → 恢复'],
+  ['Cup episode · missed reach → recovery', '取杯片段 · 伸手未及 → 恢复'],
   ['Semantic-only human video', '仅语义人类视频'],
   ['Blurred or infeasible record', '模糊或不可行记录']
 ];

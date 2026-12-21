@@ -10,7 +10,7 @@ const STRINGS = {
     panelATitle: 'Temporal reference',
     play: 'Play',
     pause: 'Pause',
-    stepAria: 'Scrub trajectory step', startState: 'Starting state', latent: 'Latent',
+    stepAria: 'Scrub trajectory step', startState: 'Last observed state', latent: 'Latent',
     absTitle: 'Absolute',
     relTitle: 'Chunk-relative',
     delTitle: 'Delta',
@@ -85,7 +85,7 @@ const STRINGS = {
     panelATitle: '时序参考',
     play: '播放',
     pause: '暂停',
-    stepAria: '拖动轨迹时间步', startState: '起始状态', latent: '潜在动作',
+    stepAria: '拖动轨迹时间步', startState: '最后观测状态', latent: '潜在动作',
     absTitle: '绝对目标',
     relTitle: '块内相对',
     delTitle: '单步增量',
@@ -330,7 +330,7 @@ export function mount(container, { lang = 'en' } = {}) {
       sp.className = 'ifig-seg-btn f11-step-btn';
       sp.dataset.step = String(i);
       sp.setAttribute('aria-selected', String(state.stepIdx === i));
-      sp.innerHTML = `p<sub>${i}</sub>`;
+      sp.innerHTML = i === 0 ? 'p<sub>0</sub><sup>obs</sup>' : `p<sub>${i}</sub>`; // R-sync: paper labels p0 as the last observed state
       sp.addEventListener('click', () => {
         stopStepLoop();
         state.stepIdx = i;
@@ -384,7 +384,7 @@ export function mount(container, { lang = 'en' } = {}) {
 
     [
       { id: 'abs', title: t.absTitle, formula: 'a<sub>i</sub> = p<sub>i</sub>' },
-      { id: 'rel', title: t.relTitle, formula: 'a<sub>i</sub> = p<sub>i</sub> &minus; p<sub>0</sub>' },
+      { id: 'rel', title: t.relTitle, formula: 'a<sub>i</sub> = p<sub>i</sub> &minus; p<sub>0</sub><sup>obs</sup>' },
       { id: 'del', title: t.delTitle, formula: 'a<sub>i</sub> = p<sub>i</sub> &minus; p<sub>i&minus;1</sub>' }
     ].forEach((ad) => {
       const card = document.createElement('button');
@@ -966,7 +966,7 @@ export function mount(container, { lang = 'en' } = {}) {
             class: k === i ? 'f11-arc-active' : 'f11-arc-base'
           }));
         });
-        if (live) live.innerHTML = i === 0 ? 'a<sub>0</sub> = 0' : `a<sub>${i}</sub> = p<sub>${i}</sub> &minus; p<sub>0</sub>`;
+        if (live) live.innerHTML = i === 0 ? 'a<sub>0</sub> = 0' : `a<sub>${i}</sub> = p<sub>${i}</sub> &minus; p<sub>0</sub><sup>obs</sup>`;
       } else {
         [1, 2, 3].forEach((k) => {
           const x0 = slotXs[k - 1];

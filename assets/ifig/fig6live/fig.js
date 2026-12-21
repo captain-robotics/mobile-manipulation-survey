@@ -531,7 +531,7 @@ export function mount(container, opts = {}) {
   motion.addEventListener('change', updateMotion, { signal });
   connection?.addEventListener?.('change',syncClips,{signal});
   root.setAttribute('aria-busy','true');
-  fetch(new URL('data/datasets-latest.json', base), { signal })
+  fetch(new URL('data/datasets-latest.json?v=20261221-sync', base), { signal })
     .then(res => res.json()).then(rows => {
       if (signal.aborted) return;
       tiers = SOURCES.map(s => {

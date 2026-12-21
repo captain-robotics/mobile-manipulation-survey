@@ -93,6 +93,21 @@
   {
    "source": "Robot Teleoperation",
    "group": "Wheeled mobile manipulators",
+   "name": "RoboMatchᵐ",
+   "citeId": "liu2026robomatch",
+   "year": "2026",
+   "fields": {
+    "arms": "B",
+    "cameras": "3 Onb.",
+    "depth": "✗",
+    "motion": "Joint+Base",
+    "episodes": "400†",
+    "hours": "3.6†"
+   }
+  },
+  {
+   "source": "Robot Teleoperation",
+   "group": "Wheeled mobile manipulators",
    "name": "RoboMIND 2.0ᵐ",
    "citeId": "new25arxiv251224653",
    "year": "2025",
@@ -283,6 +298,21 @@
     "motion": "Joint+EEF+Root",
     "episodes": "23K+",
     "hours": "500+"
+   }
+  },
+  {
+   "source": "Robot Teleoperation",
+   "group": "Bipedal humanoids",
+   "name": "ω-HOME",
+   "citeId": "sec4li2026omega0",
+   "year": "2026",
+   "fields": {
+    "arms": "B",
+    "cameras": "Ego+Exo",
+    "depth": "✓",
+    "motion": "Joint+Root",
+    "episodes": "4,827",
+    "hours": "40.3"
    }
   },
   {
@@ -2312,7 +2342,7 @@
   {
    "source": "Simulation Data",
    "group": "Humanoids (including floating-base variants)",
-   "name": "SuperSONIC (sim.)",
+   "name": "SuperSONIC",
    "citeId": "sec5luo2026supersonic",
    "year": "2026",
    "fields": {
@@ -2321,7 +2351,7 @@
     "generation": "Motion adapt.+plan.",
     "labels": "Task text, targets",
     "trajectories": "3,347,559",
-    "hours": "8,827.9"
+    "hours": "10,295†"
    }
   },
   {

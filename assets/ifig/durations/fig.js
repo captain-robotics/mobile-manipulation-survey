@@ -1043,7 +1043,7 @@ export function mount(container, opts = {}) {
     root.remove();
   }
   localize();
-  fetch(new URL('data/datasets-latest.json',siteRoot),{signal:abort.signal}).then(r => {
+  fetch(new URL('data/datasets-latest.json?v=20261221-sync',siteRoot),{signal:abort.signal}).then(r => {
     if (!r.ok) throw new Error(String(r.status));
     return r.json();
   }).then(rows => {

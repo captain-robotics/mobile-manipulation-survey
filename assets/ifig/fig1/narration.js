@@ -17,7 +17,7 @@ export const chapters = [
       {
         "region": "q1.poor",
         "en": "From a poor stance, the robot grasps the handle but soon runs out of reach;",
-        "zh": "站位不当：抓住了把手，拉到一半就够不着了；"
+        "zh": "站位不当：虽抓住了把手，但很快就超出臂展；"
       },
       {
         "region": "q1.planned",
@@ -27,7 +27,7 @@ export const chapters = [
       {
         "region": "q1.wider",
         "en": "to open wider, the robot steps back while keeping its grasp.",
-        "zh": "要开得更大，就得边保持抓握边后退。"
+        "zh": "要开得更大，机器人在保持抓握的同时后撤。"
       }
     ]
   },
@@ -42,23 +42,23 @@ export const chapters = [
         "kind": "global",
         "region": "q2",
         "en": "Q2 · How should it be achieved? First a question of system design (Sec. 3), then of how coordination is learned (Secs. 4–5).",
-        "zh": "问题二 · 如何实现？先是系统设计问题（第 3 节），再是协同如何被学会的问题（第 4–5 节）。"
+        "zh": "问题二 · 如何实现？先讨论系统设计（第 3 节），再探讨协同如何习得（第 4–5 节）。"
       },
       {
         "kind": "global",
         "region": "q2.sec3",
         "en": "Section 3 · Mechanisms of coordination, organized into Planning, Acting, and Controlling (PAC).",
-        "zh": "第 3 节 · 协调机制：把协同组织为规划、动作生成与实时控制（PAC）三项功能。"
+        "zh": "第 3 节 · 协同机制：围绕规划、动作生成与实时控制（PAC）梳理协同。"
       },
       {
         "region": "q2.pac",
         "en": "PAC separates functions from modules, and module boundaries keep shifting;",
-        "zh": "PAC 把功能与模块区分开来，而模块之间的边界仍在移动；"
+        "zh": "PAC 将功能与模块区分开来，而模块边界仍在不断迁移；"
       },
       {
         "region": "q2.routes",
         "en": "two routes compete: tool-using generalists and action-native robotics specialists.",
-        "zh": "两条路线相互竞争：使用工具的通才，与动作原生的机器人专才。"
+        "zh": "两条路线展开竞争：调用工具的通才与动作原生的机器人专才。"
       },
       {
         "kind": "global",
@@ -74,12 +74,12 @@ export const chapters = [
       {
         "region": "q2.processing",
         "en": "processing that preserves the dependencies they capture, and what observations expose;",
-        "zh": "保留数据中协同依赖的处理流程，以及观测向策略暴露了什么；"
+        "zh": "保留数据所捕获依赖关系的处理流程，以及观测为策略呈现的信息；"
       },
       {
         "region": "q2.representation",
         "en": "and action representations — parameterization, frames, encoding — across wheeled, legged, humanoid, and hybrid bodies.",
-        "zh": "以及动作表示——参数化、参考系与编码——覆盖轮式、四足、人形与混合本体。"
+        "zh": "以及动作表示——参数化、参考系与编码——覆盖轮式、足式、人形与混合本体。"
       }
     ]
   },
@@ -94,17 +94,17 @@ export const chapters = [
         "kind": "global",
         "region": "q3",
         "en": "Q3 · What benefits does it bring? Task success alone cannot isolate what coordination contributes.",
-        "zh": "问题三 · 带来什么收益？仅凭任务成功率，分辨不出协同到底贡献了什么。"
+        "zh": "问题三 · 带来什么收益？仅凭任务成功率，无法剥离协同的独立贡献。"
       },
       {
         "region": "q3.benchmarks",
-        "en": "Section 6 compares agent-based and non-agent-based systems on jointly reported capabilities (full results in Fig. 13);",
-        "zh": "第 6 节在共同报告的能力上比较基于智能体与非智能体的系统（完整结果见图 13）；"
+        "en": "Section 6 compares agent-based and non-agent-based systems across seven capabilities, omitting line segments where results are unavailable (full results in Fig. 13);",
+        "zh": "第 6 节在七项能力上比较基于智能体与非智能体的系统，无结果处省略连线（完整结果见图 13）；"
       },
       {
         "region": "q3.applications",
         "en": "Section 7 relates demonstrated capabilities to emerging application demands;",
-        "zh": "第 7 节把已展示的能力与新兴的应用需求对照起来；"
+        "zh": "第 7 节将已展示的能力与新兴应用需求相对照；"
       },
       {
         "region": "q3.challenges",
@@ -135,7 +135,7 @@ export const panels = {
   },
   "q2.sec3": {
     "en": "§3 Mechanisms of Coordination",
-    "zh": "§3 协调机制",
+    "zh": "§3 协同机制",
     "href": "#framework"
   },
   "q2.sec45": {

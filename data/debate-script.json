@@ -3,7 +3,7 @@
  "question": {
   "speaker": "moderator",
   "en": "When an upstream model must choose both base and hand motion, how does it acquire that expertise: can a generalist rely on tools and code, or must a foundation model learn robot actions as a native modality?",
-  "zh": "当上游模型必须同时决定底盘和手的运动时，它如何获得这种能力：通才能否依靠工具和代码，还是基础模型必须把机器人动作作为一种原生模态来学习？",
+  "zh": "当上游模型必须同时决定底盘与手部运动时，这种运动专长从何而来：通才智能体能否依托工具与代码，还是基础模型必须将机器人动作作为原生模态来学习？",
   "cite": []
  },
  "openings": [
@@ -12,7 +12,7 @@
    "lead": "Generalists with tools suffice!",
    "en": "Generalists with tools suffice! They can coordinate motion through tools and code.",
    "leadZh": "通才 + 工具就够了！",
-   "zh": "通才 + 工具就够了！它可以通过工具和代码来协调运动。",
+   "zh": "通才 + 工具就够了！借助工具与代码可以协调运动。",
    "from": "Fig. 5 bubble"
   },
   {
@@ -20,7 +20,7 @@
    "lead": "Native actions are essential!",
    "en": "Native actions are essential! Dexterous coordination demands a model that learns to act.",
    "leadZh": "原生动作必不可少！",
-   "zh": "原生动作必不可少！灵巧的协调需要一个学会行动的模型。",
+   "zh": "原生动作必不可少！灵巧协同离不开学会行动的模型。",
    "from": "Fig. 5 bubble"
   }
  ],
@@ -39,7 +39,7 @@
     {
      "speaker": "generalist",
      "en": "Frontier multimodal LLMs already bring broad world knowledge, spatial reasoning, and in-context adaptability to robot control—without task-specific retraining.",
-     "zh": "前沿多模态大模型已经把广泛的世界知识、空间推理与上下文适应能力带进了机器人控制，而且无需针对任务重新训练。",
+     "zh": "前沿多模态大模型已为机器人控制带来广泛的世界知识、空间推理与上下文适应能力，且无需针对具体任务重新训练。",
      "lead": "broad world knowledge, spatial reasoning, and in-context adaptability",
      "leadZh": "广泛的世界知识、空间推理与上下文适应能力",
      "cite": [
@@ -52,7 +52,7 @@
     {
      "speaker": "specialist",
      "en": "Making actions a native modality of a vision–language model keeps open-world semantics and reasoning while enabling high-frequency, coupled physical control.",
-     "zh": "把动作作为视觉–语言模型的原生模态，既保留开放世界语义与推理能力，又能实现高频、耦合的物理控制。",
+     "zh": "将动作纳入视觉–语言模型的原生模态，既能保留开放世界语义与推理能力，又能支持高频耦合的物理控制。",
      "lead": "keeps open-world semantics and reasoning",
      "leadZh": "保留开放世界语义与推理能力",
      "cite": [
@@ -77,9 +77,9 @@
     {
      "speaker": "generalist",
      "en": "The latency gap is closing fast: streaming interfaces such as Skydive react in under a second through continuous video-in, action-out serving, and post-trained agents such as Fast-RUA bring command generation below one second.",
-     "zh": "延迟差距正在快速缩小：Skydive 等流式接口的反应时间已在一秒以内，靠的是“视频持续输入、动作持续输出”的服务方式；Fast-RUA 等经过后训练的智能体，也把指令生成压到了一秒以内。",
+     "zh": "延迟差距正迅速收窄：凭借“视频流式输入、动作流式输出”的推理服务，Skydive 等流式接口的响应时间已在一秒以内；经后训练的 Fast-RUA 等智能体，也将指令生成耗时压缩至一秒以内。",
      "lead": "streaming interfaces such as Skydive react in under a second",
-     "leadZh": "Skydive 等流式接口的反应时间已在一秒以内",
+     "leadZh": "Skydive 等流式接口的响应时间已在一秒以内",
      "cite": [
       "openai2026skydive",
       "guo2026fastrua"
@@ -89,9 +89,9 @@
     {
      "speaker": "specialist",
      "en": "Speed is not the whole story: coupled base–arm adjustments—wrist angle, pulling force, and base speed as contact changes—rely on fast sensorimotor reflexes rather than lengthy reasoning, so learning actions directly is the more natural inductive bias.",
-     "zh": "速度并不是全部：随接触变化而同时调整手腕角度、拉力与底盘速度这类底盘–手臂耦合动作，依靠的是快速的感觉运动反射，而不是冗长的推理；因此，直接学习动作是更自然的归纳偏置。",
+     "zh": "速度并非全部：接触状态变化时，底盘与手臂需同步调节腕部角度、拉力与底盘速度——这类耦合调整依赖快速的感觉运动反射，而非冗长的推理；因此，直接学习动作是更自然的归纳偏置。",
      "lead": "rely on fast sensorimotor reflexes rather than lengthy reasoning",
-     "leadZh": "依靠的是快速的感觉运动反射，而不是冗长的推理",
+     "leadZh": "依赖快速的感觉运动反射，而非冗长的推理",
      "cite": [],
      "src": "Sec3-3"
     }
@@ -111,16 +111,16 @@
     {
      "speaker": "generalist",
      "en": "Robot data has not yet shown predictable scaling laws, whereas general-purpose models already scale reliably—so channeling general intelligence through better tool and control interfaces is the more fundamental path.",
-     "zh": "机器人数据尚未显现可预测的缩放规律，而通用模型已经能可靠地缩放——因此，借助更好的工具与控制接口来释放通用智能，是更根本的路径。",
+     "zh": "机器人数据尚未显现可预测的规模扩展规律，而通用模型已能可靠地规模化扩展——因此，借助更完善的工具与控制接口来释放通用智能，是更根本的路径。",
      "lead": "general-purpose models already scale reliably",
-     "leadZh": "通用模型已经能可靠地缩放",
+     "leadZh": "通用模型已能可靠地规模化扩展",
      "cite": [],
      "src": "Sec3-3"
     },
     {
      "speaker": "specialist",
      "en": "The data bottleneck is easing too: real-to-sim-to-real frameworks such as Narcissus reconstruct physically faithful digital twins from ordinary videos, making simulated experience a practical engine for scaling action-native models.",
-     "zh": "数据瓶颈也在缓解：Narcissus 等“实景–仿真–实景”框架能从普通视频中重建物理上可信的数字孪生，让仿真经验成为扩展动作原生模型的实用引擎。",
+     "zh": "数据瓶颈也在缓解：Narcissus 等“实景–仿真–实景”框架能从普通视频中重建物理保真的数字孪生，使仿真经验成为推动动作原生模型规模化的实用引擎。",
      "lead": "The data bottleneck is easing too",
      "leadZh": "数据瓶颈也在缓解",
      "cite": [
@@ -136,9 +136,9 @@
   "lead": "remains an open question",
   "en": "As both paradigms advance—low-latency generalist serving and scalable embodied simulation—whether real-time, dexterous mobile manipulation will converge on tool-using generalists or action-native specialists remains an open question.",
   "leadZh": "仍是一个开放问题",
-  "zh": "两条路线都在快速推进——一边是低延迟的通才服务，一边是可扩展的具身仿真；实时、灵巧的移动操作最终会走向使用工具的通才，还是动作原生的专才，仍是一个开放问题。",
+  "zh": "两条路线都在不断推进——一边是低延迟的通才推理服务，一边是可扩展的具身仿真；实时、灵巧的移动操作最终会收敛于调用工具的通才，还是动作原生的专才，仍是一个开放问题。",
   "cite": []
  },
  "caption": "Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can predict motion directly.",
- "captionZh": "使用工具的通才 VS 动作原生的专才。通才通过工具或程序协调运动（左）；机器人专才在学习语言的同时学会原生地预测动作（右）。两种设计都允许跨层能力：专才可以跨任务推理，通才也可以直接预测运动。"
+ "captionZh": "调用工具的通才 vs. 动作原生的专才。通才借助工具或程序协调运动（左）；机器人专才则在学习语言的同时习得原生动作预测能力（右）。两种设计均支持跨层能力：专才可跨任务推理，通才也可直接预测运动。"
 }

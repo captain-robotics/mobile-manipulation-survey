@@ -4,7 +4,7 @@ export const domains = [
   {
     tableApp: 'Retail & convenience',
     titleEn: 'Retail',
-    titleZh: '零售与便利店',
+    titleZh: '零售',
     taskEn: 'Picking items for an online order',
     taskZh: '分拣线上订单商品',
     system: 'Galaxea G0.5',
@@ -32,7 +32,7 @@ export const domains = [
   {
     tableApp: 'Household services',
     titleEn: 'Household',
-    titleZh: '家庭服务',
+    titleZh: '家庭',
     taskEn: 'Loading the dishwasher',
     taskZh: '向洗碗机装载餐具',
     system: 'ACT-1',
@@ -41,7 +41,7 @@ export const domains = [
   {
     tableApp: 'Public-space services',
     titleEn: 'Public Spaces',
-    titleZh: '公共空间服务',
+    titleZh: '公共空间',
     taskEn: 'Carrying a parcel to the stairs',
     taskZh: '搬运包裹行至楼梯处',
     system: 'Reflect v1.0',

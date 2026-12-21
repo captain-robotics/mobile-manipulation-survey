@@ -21,7 +21,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.ifig-fig4expand button {
+.ifig-fig4expand :where(button:not(.ifig-btn, .fx-chip)) {
   appearance: none;
   font: inherit;
   color: inherit;
@@ -44,31 +44,109 @@
   overflow: hidden;
 }
 
-.ifig-fig4expand .fx-toolbar,
-.ifig-fig4expand .fx-help,
-.ifig-fig4expand .fx-reset {
+.ifig-fig4expand {
+  --ripple-op: .55;
+}
+/* R14 toolbar: numbered step chips (left) and the site's transport buttons (right). */
+.ifig-fig4expand .fx-toolbar {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-.ifig-fig4expand .fx-toolbar {
   justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
   margin: 0 0 12px;
-  color: var(--ink-body);
-  font-size: 13px;
 }
-.ifig-fig4expand .fx-help svg { flex: 0 0 21px; width: 21px; color: var(--planning); }
-.ifig-fig4expand .fx-help span { color: var(--dark, inherit); }
-.ifig-fig4expand .fx-reset {
-  padding: 8px 13px;
+.ifig-fig4expand .fx-steps,
+.ifig-fig4expand .fx-transport { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ifig-fig4expand .fx-transport { margin-left: auto; }
+.ifig-fig4expand .fx-transport .ifig-btn { min-width: 78px; }
+.ifig-fig4expand .fx-toggle:not(.is-playing) .fx-ico-pause,
+.ifig-fig4expand .fx-toggle.is-playing .fx-ico-play { display: none; }
+.ifig-fig4expand .fx-chip {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
   border: 1px solid var(--stroke);
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--card);
+  color: var(--muted);
+  font: 550 12.5px/1 var(--font-sans);
   white-space: nowrap;
-  font-weight: 620;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease;
 }
-.ifig-fig4expand .fx-reset:disabled { color: var(--muted); cursor: default; background: var(--box); }
-.ifig-fig4expand .fx-reset svg { width: 16px; }
+.ifig-fig4expand .fx-chip-no {
+  font: 600 11px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--tone);
+  opacity: .75;
+}
+.ifig-fig4expand .fx-chip-arrow { color: var(--tone); opacity: .75; }
+.ifig-fig4expand .fx-chip:is([aria-pressed="true"], .is-touring) {
+  color: var(--dark);
+  font-weight: 620;
+  border-color: color-mix(in srgb, var(--tone) 55%, var(--stroke));
+  background: color-mix(in srgb, var(--tone) 9%, var(--card));
+}
+.ifig-fig4expand .fx-chip:is([aria-pressed="true"], .is-touring) :is(.fx-chip-no, .fx-chip-arrow) { opacity: 1; }
+.ifig-fig4expand .fx-chip-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--tone);
+  opacity: 0;
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+.ifig-fig4expand.is-touring .fx-chip.is-touring .fx-chip-bar { opacity: .85; }
+
+/* Readout strip under the scene: prompt at rest, result sentence while merged. */
+.ifig-fig4expand .fx-readout {
+  box-sizing: border-box;
+  min-height: 2.9em;
+  margin: 8px 0 0;
+  padding: 4px 12px;
+  border-left: 3px solid var(--tone, var(--stroke));
+  color: var(--ink);
+  font: 500 13.5px/1.45 var(--font-sans);
+  text-wrap: pretty;
+  transition: border-color .18s ease;
+}
+.ifig-fig4expand .fx-readout.is-rest { color: var(--muted); }
+.ifig-fig4expand .fx-readout > span { display: block; animation: fx-read .18s ease both; }
+.ifig-fig4expand .fx-readout em { font-style: normal; font-weight: 620; color: var(--dark); }
+@keyframes fx-read { from { opacity: 0; } to { opacity: 1; } }
+
+/* Touch-dot and ripple of the guided tour. */
+.ifig-fig4expand .fx-tap,
+.ifig-fig4expand .fx-ripple {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.ifig-fig4expand .fx-tap {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  background: color-mix(in srgb, var(--tone) 88%, var(--card));
+  border: 2px solid var(--card);
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--tone) 28%, transparent);
+  transition: background-color .36s ease, box-shadow .36s ease;
+}
+.ifig-fig4expand .fx-ripple {
+  box-sizing: border-box;
+  border: 1.5px solid var(--tone);
+}
 
 .ifig-fig4expand .fx-scene {
   --split: 30%;
@@ -115,6 +193,9 @@
 .ifig-fig4expand .fx-field .fx-edge[data-tone=""] { stroke-opacity: .14; }
 .ifig-fig4expand .fx-links { left: var(--split); width: var(--link); }
 .ifig-fig4expand .fx-links path { stroke: var(--tone); stroke-opacity: .7; }
+.ifig-fig4expand .fx-links .fx-transfer { stroke-width: 2.1px; stroke-opacity: .95; }
+.ifig-fig4expand .fx-name,
+.ifig-fig4expand .fx-task { transition: opacity .28s ease; }
 
 .ifig-fig4expand .fx-layer {
   position: absolute;
@@ -136,8 +217,9 @@
   height: 100%;
   padding: 0 1.6cqi 0 3.2cqi;
   touch-action: pinch-zoom;
+  transform-origin: left center;
 }
-.ifig-fig4expand .fx-name::after,
+.ifig-fig4expand .fx-layer::after,
 .ifig-fig4expand .fx-description::before {
   content: '';
   position: absolute;
@@ -162,6 +244,7 @@
   line-height: 1.22;
   text-wrap: balance;
 }
+.ifig-fig4expand .fx-duty.is-dual { font-weight: 640; }
 .ifig-fig4expand .fx-duty {
   display: block;
   font-size: clamp(12px, 1.37cqi, 14px);
@@ -207,13 +290,22 @@
 .ifig-fig4expand .fx-task[data-tone="2"]:lang(zh) strong { word-break: keep-all; text-wrap: wrap; }
 .ifig-fig4expand .fx-method {
   display: block;
+  width: fit-content;
+  box-sizing: border-box;
   font-size: clamp(13px, 1.45cqi, 15px);
-  font-weight: 540;
+  font-weight: 560;
+  color: var(--to-ink);
   opacity: var(--transfer);
-  margin-top: calc(var(--transfer) * 6px);
+  margin-top: calc(var(--transfer) * 7px);
   max-height: calc(8em * var(--transfer));
   overflow: hidden;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--current) 13%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--current) 24%, transparent);
+  transform: translateY(calc((1 - var(--transfer)) * 4px));
 }
+.ifig-fig4expand .fx-method:empty { display: none; }
 .ifig-fig4expand .fx-drawing {
   width: clamp(100px, 15cqi, 160px);
   flex: none;
@@ -273,10 +365,10 @@
 }
 
 @media (hover:hover) and (pointer:fine) {
-  .ifig-fig4expand :is(.fx-grip, .fx-reset svg, .fx-name svg, .fx-layer) {
+  .ifig-fig4expand :is(.fx-grip, .fx-name svg, .fx-layer) {
     transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
   }
-  .ifig-fig4expand .fx-reset:enabled:hover svg { transform: rotate(-35deg); }
+  .ifig-fig4expand .fx-chip:hover { color: var(--dark); border-color: color-mix(in srgb, var(--tone) 45%, var(--stroke)); }
   .ifig-fig4expand .fx-scene:not(.is-dragging) .fx-seam:hover .fx-grip {
     transform: scale(1.09);
     box-shadow: 0 3px 12px #1225411a;
@@ -287,7 +379,8 @@
   .ifig-fig4expand .fx-layer:enabled:hover .fx-name svg { transform: scale(1.08); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ifig-fig4expand :is(.fx-grip, .fx-reset svg, .fx-name svg, .fx-layer) { transition: none; }
+  .ifig-fig4expand :is(.fx-grip, .fx-name svg, .fx-layer, .fx-name, .fx-task, .fx-chip) { transition: none; }
+  .ifig-fig4expand .fx-readout > span { animation: none; }
 }
 @container fig4 (max-width: 780px) {
   .ifig-fig4expand .fx-scene { --split: 33%; --link: 8%; }
@@ -295,7 +388,6 @@
   .ifig-fig4expand .fx-description { font-size: 15px; }
   .ifig-fig4expand .fx-name { padding-left: 2.4cqi; }
   .ifig-fig4expand .fx-name strong { font-size: 15px; }
-  .ifig-fig4expand .fx-toolbar { font-size: 12px; }
   .ifig-fig4expand .fx-drawing { width: 14cqi; }
 }
 @container fig4 (max-width: 610px) {
@@ -319,10 +411,15 @@
   }
   .ifig-fig4expand .fx-name svg { width: 26px; }
   .ifig-fig4expand .fx-duty { margin-top: 4px; }
-  .ifig-fig4expand .fx-toolbar { min-height: 40px; margin-bottom: 9px; }
-  .ifig-fig4expand .fx-reset { gap: 4px; padding-inline: 8px; min-height: 40px; }
-  .ifig-fig4expand .fx-help { text-wrap: pretty; }
-  .ifig-fig4expand .fx-help svg { display: none; }
+  .ifig-fig4expand .fx-toolbar { margin-bottom: 9px; }
+  .ifig-fig4expand .fx-steps { width: 100%; flex-wrap: nowrap; }
+  .ifig-fig4expand .fx-chip { flex: 1 1 0; min-width: 0; height: 36px; padding: 0 8px; justify-content: center; }
+  .ifig-fig4expand .fx-chip-name { overflow: hidden; text-overflow: ellipsis; }
+  .ifig-fig4expand .fx-transport { margin-left: 0; }
+  .ifig-fig4expand .fx-readout { font-size: 13px; min-height: 4.4em; }
+}
+@container fig4 (max-width: 440px) {
+  .ifig-fig4expand .fx-chip-no { display: none; }
 }
 @container fig4 (max-width: 360px) {
   .ifig-fig4expand .fx-name strong, .ifig-fig4expand .fx-description { font-size: 14px; }
@@ -332,5 +429,22 @@
 }
 @container fig4 (max-width: 310px) {
   .ifig-fig4expand .fx-drawing { display: none; }
-  .ifig-fig4expand .fx-toolbar:lang(en) { min-height: 52px; }
+  .ifig-fig4expand .fx-chip { padding: 0 5px; font-size: 11.5px; }
+}
+
+/* R14 · Neon dark-theme notes. */
+html[data-theme="dark"] .ifig-fig4expand { --ripple-op: .68; }
+html[data-theme="dark"] .ifig-fig4expand .fx-field [data-tone] { fill: color-mix(in srgb, var(--tone) 14%, var(--card)); }
+html[data-theme="dark"] .ifig-fig4expand .fx-grip {
+  background: #1E2A3D;
+  border-color: color-mix(in srgb, currentColor 38%, #2C384C);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .36);
+}
+html[data-theme="dark"] .ifig-fig4expand .fx-chip:is([aria-pressed="true"], .is-touring) {
+  background: color-mix(in srgb, var(--tone) 16%, var(--card));
+}
+html[data-theme="dark"] .ifig-fig4expand.is-touring .fx-chip.is-touring .fx-chip-bar { opacity: .95; }
+html[data-theme="dark"] .ifig-fig4expand .fx-method {
+  background: color-mix(in srgb, var(--current) 20%, var(--card));
+  border-color: color-mix(in srgb, var(--current) 34%, transparent);
 }

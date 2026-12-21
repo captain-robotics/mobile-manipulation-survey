@@ -3,11 +3,14 @@
 const COPY = {
   zh: {
     title: '移动操作中的跨层功能扩展',
-    hint: '拖动分界线或点击模块，合并相邻两层。',
+    hint: '点击任一模块或拖动分界线，合并相邻两层。',
     undo: '反向拖动或再次点击，拆开两层。',
     snap: ['松手合并，规划智能体也能生成动作。', '松手合并，学习策略也能规划。', '松手合并，全身控制器也能生成动作。'],
     split: '松手还原三层。',
     reset: '还原三层',
+    play: '播放', pause: '暂停', replay: '重播',
+    steps: ['规划智能体', '学习策略', '全身控制器'],
+    tour: '演示：依次点击三个模块，各点两次',
     names: ['规划智能体', '学习策略', '全身控制器'],
     layers: ['规划', '动作生成', '实时控制'],
     tasks: ['推理、规划与修正', '预测运动', '跟踪运动目标、保持平衡'],
@@ -26,11 +29,14 @@ const COPY = {
   },
   en: {
     title: 'Functional expansion across layers in mobile manipulation',
-    hint: 'Drag a boundary or tap a module to merge layers.',
+    hint: 'Tap any module or drag a boundary to merge layers.',
     undo: 'Drag back or tap again to separate the layers.',
     snap: ['Release to let the planner predict motion.', 'Release to let the learned policy plan.', 'Release to let the controller predict motion.'],
     split: 'Release to restore all three layers.',
     reset: 'Reset layers',
+    play: 'Play', pause: 'Pause', replay: 'Replay',
+    steps: ['Planning agent', 'Learned policy', 'Whole-body controller'],
+    tour: 'Demo: tapping each module twice, top to bottom',
     names: ['Planning agent', 'Learned policy', 'Whole-body controller'],
     layers: ['Planning', 'Acting', 'Controlling'],
     tasks: ['Reason, plan, and revise', 'Predict motion', 'Track motion targets and maintain balance'],
@@ -117,15 +123,29 @@ const DIR = [1, -1, -1];
 const clamp = x => Math.max(0, Math.min(1, x));
 const arrow = `<svg class="fx-arrow" viewBox="0 0 16 16"><path d="M8 2v12M3 9l5 5 5-5"/></svg>`;
 
+// R14 (PI: "上中下各点两次"): a guided tour taps the top, middle and bottom
+// modules twice each (merge, then split). Neon spec: travelling touch-dot + ripple,
+// numbered step chips with a progress bar, a readout strip under the scene.
+const ARROWS = ['↓', '↑', '↑'];
 function markup() {
   return `<div class="fx-toolbar">
-    <span class="fx-help">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v10m-3-7 3-3 3 3m-6 4 3 3 3-3M11 14V6a1.6 1.6 0 0 1 3.2 0v5l5.5 1.4q2 .5 1.6 3.4L20 22h-9l-4-5a1.7 1.7 0 0 1 2.4-2.4l1.6 1.2Z"/></svg>
-      <span></span>
-    </span>
-    <button type="button" class="fx-reset">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 7"/></svg><span></span>
-    </button>
+    <div class="fx-steps" role="group">
+      ${TARGET.map((_, i) => `<button type="button" class="fx-chip" data-tone="${i}" aria-pressed="false">
+        <span class="fx-chip-no">0${i + 1}</span><span class="fx-chip-name"></span><span class="fx-chip-arrow" aria-hidden="true">${ARROWS[i]}</span>
+        <span class="fx-chip-bar" aria-hidden="true"></span>
+      </button>`).join('')}
+    </div>
+    <div class="fx-transport">
+      <button type="button" class="ifig-btn fx-toggle">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor" stroke="none">
+          <path class="fx-ico-pause" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="fx-ico-play" d="M4 2l10 6-10 6z"/>
+        </svg><span></span>
+      </button>
+      <button type="button" class="ifig-btn fx-replay">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor"
+          stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6a5.7 5.7 0 1 1 0 4M2.5 1.8V6h4.2"/></svg><span></span>
+      </button>
+    </div>
   </div>
   <div class="fx-scene">
     <svg class="fx-field" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
@@ -148,7 +168,9 @@ function markup() {
     ${[0, 1].map(i => `<div class="fx-seam" data-seam="${i}" aria-hidden="true">
       <span class="fx-grip">${arrow}<svg viewBox="0 0 20 12"><path d="M4 3h.1m6 0h.1m6 0h.1M4 9h.1m6 0h.1m6 0h.1" stroke-width="3"/></svg>${arrow}</span>
     </div>`).join('')}
+    <span class="fx-tap" aria-hidden="true"></span>
   </div>
+  <p class="fx-readout" aria-hidden="true"></p>
   <span class="fx-status" role="status" aria-atomic="true"></span>`;
 }
 
@@ -184,9 +206,13 @@ export function mount(container, opts = {}) {
   const guides = all('.fx-guide');
   const links = all('.fx-links path[data-tone]');
   const branch = root.querySelector('.fx-transfer');
-  const reset = root.querySelector('.fx-reset');
   const status = root.querySelector('.fx-status');
-  const hint = root.querySelector('.fx-help span');
+  const readout = root.querySelector('.fx-readout');
+  const chips = all('.fx-chip');
+  const toggle = root.querySelector('.fx-toggle');
+  const replay = root.querySelector('.fx-replay');
+  const dot = root.querySelector('.fx-tap');
+  const icons = layers.map(el => el.querySelector('.fx-name svg'));
   const duties = all('.fx-duty');
   const methods = all('.fx-method');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -194,20 +220,31 @@ export function mount(container, opts = {}) {
   let selected = -1, owner = 0, x = 500;
   let point = 0, edge = 0, speed = 0, edgeSpeed = 0;
 
+  const escapeHtml = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  // The readout strip: a muted prompt at rest, the drag cue while dragging, and the
+  // result sentence (method clause emphasised) while a module is merged.
   function showHint() {
     const ready = drag?.moved && drag.destination !== selected;
-    const message = ready
-      ? copy.snap[drag.destination] || copy.split
-      : selected < 0 ? copy.hint : copy.undo;
-    if (hint.textContent !== message) {
-      hint.textContent = message;
-      hint.dataset.tone = ready ? owner : '';
+    let html, tone = '';
+    if (ready) {
+      html = escapeHtml(copy.snap[drag.destination] || copy.split);
+      tone = String(owner);
+    } else if (selected >= 0) {
+      const method = copy.methods[selected];
+      html = escapeHtml(copy.result[selected]).replace(escapeHtml(method), `<em>${escapeHtml(method)}</em>`);
+      tone = String(selected);
+    } else html = escapeHtml(tour && !tour.done ? copy.tour : copy.hint);
+    if (readout.dataset.html !== html) {
+      readout.dataset.html = html;
+      readout.innerHTML = `<span>${html}</span>`;
+      readout.classList.toggle('is-rest', !tone);
     }
+    readout.dataset.tone = tone;
   }
 
   function describe() {
     showHint();
-    reset.disabled = selected < 0;
+    chips.forEach((el, i) => el.setAttribute('aria-pressed', String(selected === i)));
     status.textContent = copy.result[selected] || copy.initial;
     layers.forEach((el, i) => {
       const active = selected === i;
@@ -223,7 +260,12 @@ export function mount(container, opts = {}) {
   function setLang(lang) {
     copy = lang === 'zh' ? COPY.zh : COPY.en;
     root.setAttribute('aria-label', copy.title);
-    reset.querySelector('span').textContent = copy.reset;
+    chips.forEach((el, i) => {
+      el.querySelector('.fx-chip-name').textContent = copy.steps[i];
+      el.setAttribute('aria-label', [copy.names[i], copy.actions[i]].join(copy === COPY.zh ? '，' : '. '));
+    });
+    root.querySelector('.fx-steps').setAttribute('aria-label', copy.tour);
+    updateTransport();
     layers.forEach((el, i) => {
       el.querySelector('strong').textContent = copy.names[i];
       tasks[i].querySelector('strong').textContent = copy.tasks[i];
@@ -260,10 +302,16 @@ export function mount(container, opts = {}) {
       el.dataset.tone = moving && (selected === owner || point > 0) ? owner : '';
     });
 
+    // Neon R14 (e3): the row that takes no part in the merge steps back.
+    const quietRow = 3 - owner - target;
+    const quiet = 1 - .48 * clamp((p - .3) / .5);
     layers.forEach((el, i) => {
       const y = (bounds[i] + bounds[i + 1]) * 50;
       const isTarget = i === target;
       const alpha = isTarget ? clamp(1 - p * 1.9) : 1;
+      const dim = i === quietRow ? quiet : 1;
+      el.firstElementChild.style.opacity = dim;
+      tasks[i].style.opacity = dim;
       el.style.top = bounds[i] * 100 / 3 + '%';
       el.style.height = (bounds[i + 1] - bounds[i]) * 100 / 3 + '%';
       el.style.opacity = alpha;
@@ -272,8 +320,9 @@ export function mount(container, opts = {}) {
         ? copy.layers.slice(Math.min(owner, target), Math.max(owner, target) + 1).join(' + ')
         : copy.layers[i];
       if (duties[i].textContent !== duty) duties[i].textContent = duty;
+      duties[i].classList.toggle('is-dual', i === owner && p > .5);
       const transfer = isTarget ? handover : 0;
-      connect(links[i], y, i, alpha);
+      connect(links[i], y, i, alpha * dim);
       if (i === owner) {
         branch.dataset.tone = owner;
         connect(branch, y, target, handover);
@@ -413,9 +462,9 @@ export function mount(container, opts = {}) {
     else if (selected >= 0) choose(-1);
     else choose(seam ? 2 : e.clientX < scene.getBoundingClientRect().left + scene.clientWidth / 2 ? 1 : 0);
   });
-  reset.addEventListener('click', () => choose(-1));
   root.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
+      stopTour();
       drag = null;
       scene.classList.remove('is-dragging');
       choose(-1);
@@ -427,41 +476,171 @@ export function mount(container, opts = {}) {
     else if (selected === layer) choose(-1);
   });
 
-  // One small tug hints at the interaction, leaving the original three layers
-  // in place. Any input takes over immediately, even during the initial delay.
-  let timer;
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.intersectionRatio >= .55)) return;
-    observer.disconnect();
-    timer = setTimeout(() => {
-      intro = true;
-      animate();
-      timer = setTimeout(stopIntro, 380);
-    }, 750);
-  }, { threshold: .55 });
-  function stopIntro() {
-    observer.disconnect();
-    clearTimeout(timer);
-    if (intro) {
-      intro = false;
-      animate();
+  // ---------------------------------------------------------------- guided tour
+  // Per step: glide 360 ms → tap (merge at +160 ms) → hold → tap (split at +150 ms)
+  // → 650 ms breath. Holds follow the length of each method line (Neon R14 b).
+  const HOLD = [2300, 2600, 2900];
+  const GLIDE = 360, PRESS = 280, PRESS2 = 260, BREATH = 650, FADE = 300;
+  const stepLength = i => GLIDE + PRESS + HOLD[i] + PRESS2 + (i === 2 ? FADE : BREATH);
+  let tour = null, tourRaf = 0, startTimer = 0, inView = false, started = false;
+  const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+
+  function dotTarget(i) {
+    const box = scene.getBoundingClientRect(), r = icons[i].getBoundingClientRect();
+    return [r.right - box.left - 4, r.top - box.top + r.height / 2 + 8];
+  }
+  function placeDot(x, y) { dot.style.translate = `${x}px ${y}px`; }
+  function press(i, dip) {
+    if (reduce.matches) return;
+    dot.animate([{ scale: 1 }, { scale: .8, offset: .5 }, { scale: 1 }], { duration: dip, easing: 'ease-out' });
+    const ring = document.createElement('span');
+    ring.className = 'fx-ripple';
+    ring.dataset.tone = i;
+    ring.style.translate = dot.style.translate;
+    scene.append(ring);
+    const start = parseFloat(getComputedStyle(root).getPropertyValue('--ripple-op')) || .55;
+    ring.animate([{ width: '16px', height: '16px', opacity: start }, { width: '48px', height: '48px', opacity: 0 }],
+      { duration: 440, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => ring.remove();
+    layers[i].firstElementChild.animate([{ scale: 1 }, { scale: .975 }, { scale: 1 }],
+      { duration: dip, easing: 'ease-out' });
+  }
+
+  function updateTransport() {
+    if (!copy) return;
+    const running = !!tour && !tour.done && !tour.paused;
+    toggle.hidden = replay.hidden = reduce.matches;
+    toggle.setAttribute('aria-pressed', String(running));
+    toggle.classList.toggle('is-playing', running);
+    toggle.querySelector('span').textContent = running ? copy.pause : copy.play;
+    replay.querySelector('span').textContent = copy.replay;
+    chips.forEach((el, i) => {
+      const live = !!tour && !tour.done && tour.step === i;
+      el.classList.toggle('is-touring', live);
+    });
+  }
+
+  function startTour() {
+    if (reduce.matches) return;
+    stopTour(true);
+    started = true;
+    const lead = selected >= 0 ? 700 : 0;
+    if (selected >= 0) choose(-1);
+    tour = { t: -lead, step: 0, phase: -1, paused: false, done: false, from: null, last: performance.now() };
+    dot.dataset.tone = 0;
+    root.classList.add('is-touring');
+    showHint();
+    updateTransport();
+    tourRaf = requestAnimationFrame(tourTick);
+  }
+
+  function stopTour(silent) {
+    cancelAnimationFrame(tourRaf);
+    tourRaf = 0;
+    if (tour && !silent) dot.animate([{ opacity: getComputedStyle(dot).opacity }, { opacity: 0 }], { duration: 200 });
+    dot.style.opacity = 0;
+    if (tour) tour.done = true;
+    root.classList.remove('is-touring');
+    chips.forEach(el => el.style.setProperty('--p', 0));
+    if (copy) { showHint(); updateTransport(); }
+  }
+
+  function tourTick(now) {
+    tourRaf = 0;
+    if (!tour || tour.done) return;
+    const dt = Math.min(50, now - tour.last);
+    tour.last = now;
+    if (!tour.paused) tour.t += dt;
+    let t = tour.t, i = 0;
+    while (i < 2 && t >= stepLength(i)) t -= stepLength(i++);
+    if (tour.t >= 0 && i !== tour.step) { tour.step = i; tour.phase = -1; tour.from = null; updateTransport(); }
+    const marks = [0, GLIDE, GLIDE + 160, GLIDE + PRESS + HOLD[i], GLIDE + PRESS + HOLD[i] + 150, stepLength(i)];
+    // Fire each beat once, in order.
+    while (tour.t >= 0 && tour.phase < 5 && t >= marks[tour.phase + 1]) {
+      tour.phase++;
+      if (tour.phase === 0) { tour.from = tour.from || null; dot.dataset.tone = i; }
+      if (tour.phase === 1) press(i, PRESS);
+      if (tour.phase === 2) choose(i);
+      if (tour.phase === 3) press(i, PRESS2);
+      if (tour.phase === 4) choose(-1);
+      if (tour.phase === 5 && i === 2) {
+        tour.done = true;
+        root.classList.remove('is-touring');
+        chips.forEach(el => el.style.setProperty('--p', 0));
+        showHint();
+        updateTransport();
+      }
     }
+    // The touch-dot glides to the module, then rides with its icon as the layer moves.
+    if (tour.t >= 0) {
+      const [tx, ty] = dotTarget(i);
+      let x = tx, y = ty, op = 1;
+      if (t < GLIDE) {
+        if (!tour.from) tour.from = i === 0 ? [tx, ty] : dotTarget(i - 1);
+        const k = ease(t / GLIDE);
+        x = tour.from[0] + (tx - tour.from[0]) * k;
+        y = tour.from[1] + (ty - tour.from[1]) * k;
+        if (i === 0) op = Math.min(1, t / 220);
+      }
+      if (i === 2 && t > stepLength(2) - FADE) op = Math.max(0, (stepLength(2) - t) / FADE);
+      placeDot(x, y);
+      dot.style.opacity = tour.done ? 0 : op * (t >= GLIDE && t < GLIDE + PRESS ? 1 : .9);
+      chips.forEach((el, k) => el.style.setProperty('--p', k === i ? Math.min(1, t / stepLength(i)) : 0));
+    }
+    if (!tour.done) tourRaf = requestAnimationFrame(tourTick);
   }
-  for (const event of ['pointerdown', 'focusin', 'keydown', 'click']) {
-    root.addEventListener(event, stopIntro, { capture: true, once: true });
+
+  // Reader input inside the figure hands control over at once.
+  // Input before the autostart cancels it, so the tour never undoes a reader's tap.
+  for (const event of ['pointerdown', 'keydown', 'focusin']) {
+    for (const el of [scene, root.querySelector('.fx-steps')]) el.addEventListener(event, e => {
+      if (event === 'focusin' && !e.target.matches(':focus-visible')) return;
+      started = true;
+      clearTimeout(startTimer);
+      if (tour && !tour.done) stopTour();
+    }, { capture: true });
   }
+  chips.forEach((el, i) => el.addEventListener('click', () => {
+    if (tour && !tour.done) stopTour();
+    x = 500;
+    choose(selected === i ? -1 : i);
+  }));
+  toggle.addEventListener('click', () => {
+    if (!tour || tour.done) return startTour();
+    tour.paused = tour.userPaused = !tour.paused;
+    tour.hidden = false;
+    tour.last = performance.now();
+    updateTransport();
+  });
+  replay.addEventListener('click', startTour);
+
+  // Start once ≥55% visible (500 ms settle); pause while scrolled away.
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .55;
+    if (inView && !started && !reduce.matches) {
+      clearTimeout(startTimer);
+      startTimer = setTimeout(() => { if (inView && !started) startTour(); }, 500);
+    }
+    if (tour && !tour.done && !tour.userPaused) {
+      if (entry.intersectionRatio < .05) tour.hidden = tour.paused = true;
+      else if (tour.hidden && inView) { tour.hidden = tour.paused = false; tour.last = performance.now(); }
+      updateTransport();
+    }
+  }, { threshold: [0, .05, .55] });
   function onMotionChange() {
-    stopIntro();
+    if (reduce.matches) stopTour();
+    updateTransport();
     animate();
   }
   reduce.addEventListener('change', onMotionChange);
   setLang(opts.lang);
-  if (opts.autoplay !== false && !reduce.matches) observer.observe(scene);
+  if (opts.autoplay !== false) observer.observe(scene);
 
   return {
     setLang,
     destroy() {
-      stopIntro();
+      stopTour(true);
+      observer.disconnect();
+      clearTimeout(startTimer);
       cancelAnimationFrame(raf);
       reduce.removeEventListener('change', onMotionChange);
       root.remove();

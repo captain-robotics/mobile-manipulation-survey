@@ -74,7 +74,7 @@ function mountInteractiveFigure(fig) {
 function mountInteractiveFigureOnce(fig) {
   const name = fig.dataset.ifig;
   const base = `assets/ifig/${name}/`;
-  const ver = name === 'fig4expand' ? 'v=20261221-layers' : IFIG_VER;
+  const ver = name === 'fig4expand' ? 'v=20261222-r14' : IFIG_VER;
   const frame = fig.querySelector('.clean-figure-frame');
   const img = frame ? frame.querySelector('img') : null;
   const cssReady = new Promise(resolve => {

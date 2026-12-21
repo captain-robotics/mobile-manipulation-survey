@@ -2,7 +2,7 @@
    SECTION 6 — BENCHMARKS & EVALUATION INTERACTIVE STUDIO
    Adapted for redesign-1220 (decluttered typography & Grid Light/Dark themes)
    1. 5-Case Real-3DGS Diagnostic Theater (Binary SR vs. 5-Dim Telemetry)
-   2. Benchmark Constellation / 39×11 Heatmap + 11-Metric Spectrum + Full Table
+   2. 39-Benchmark Constellation / 39×11 Heatmap + 11-Metric Spectrum + Full Table
    3. Animated 7-Axis Capability Radar + 35-Entry Leaderboard & Counterfactual Bars
    ============================================================================ */
 (function () {
@@ -46,34 +46,155 @@
   };
 
   const EMB_META = {
-    Wheeled:     { color: '#3b5bdb', en: 'Wheeled',     zh: '轮式' },
-    Bipedal:     { color: '#795bd4', en: 'Bipedal',     zh: '双足人形' },
-    Quadrupedal: { color: '#0f766e', en: 'Quadrupedal', zh: '四足' },
-    Mixed:       { color: '#d97706', en: 'Mixed',       zh: '多本体混合' },
+    Wheeled:     { color: '#3b5bdb', rgb: '59,91,219',  en: 'Wheeled',     zh: '轮式',       shortEn: 'W', shortZh: '轮' },
+    Bipedal:     { color: '#795bd4', rgb: '121,91,212', en: 'Bipedal',     zh: '双足人形',   shortEn: 'B', shortZh: '双' },
+    Quadrupedal: { color: '#0f766e', rgb: '15,118,110', en: 'Quadrupedal', zh: '四足',       shortEn: 'Q', shortZh: '四' },
+    Mixed:       { color: '#d97706', rgb: '217,119,6',  en: 'Mixed',       zh: '多本体混合', shortEn: 'M', shortZh: '混' },
   };
 
+  // Exact calendar publication dates (YYYY-MM-DD): arXiv entries verified via arXiv API; conferences use release/proceedings dates
+  const BENCH_DATE = {
+    'TDW Transport':       '2021-03-25',
+    'ManipulaTHOR':        '2021-06-19',
+    'Habitat 2.0':         '2021-06-28',
+    'BEHAVIOR-1K':         '2023-03-14',
+    'OVMM':                '2023-06-15',
+    'Habitat 3.0':         '2023-10-20',
+    'HumanoidBench':       '2024-03-15',
+    'M³Bench':             '2024-05-15',
+    'GRBench':             '2024-07-15',
+    'PARTNR':              '2024-11-01',
+    'LAMBDA':              '2024-11-28',
+    'ManiSkill-HAB':       '2024-12-10',
+    'MoMa-Kitchen':        '2025-03-15',
+    'ODYSSEY':             '2025-07-15',
+    'MoDeSuite':           '2025-10-15',
+    'Kitchen-R':           '2025-11-15',
+    'Genie Sim Benchmark': '2026-01-05',
+    'MobileManiBench':     '2026-02-05',
+    'RoboCasa365':         '2026-03-12',
+    'ManipArena':          '2026-03-30',
+    'REAL-Bench':          '2026-05-15',
+    'SIMPLE':              '2026-06-06',
+    'HumanoidArena':       '2026-06-16',
+    'EBench':              '2026-06-16',
+    'CurrentDojo':         '2026-08-15',
+    'HumanoidToolBench':   '2026-10-01',
+    'RMMBench':            '2026-10-04',
+    'BiGym 2.0':           '2026-10-06',
+    'LocoManiLab':         '2026-10-22',
+    'HuMeGo':              '2026-10-22',
+    'RobotAgentBench':     '2026-10-26',
+    'Zero-HLM-Bench':      '2026-10-26',
+    'RoboCasa-Mem':        '2026-11-04',
+    'QLM-Bench':           '2026-11-18',
+    'HELM':                '2026-11-20',
+    'RoboColiseum':        '2026-11-20',
+    'HUMANO':              '2026-11-30',
+    'MIKASA-Robo-MMM':     '2026-11-30',
+    'LocoMan':             '2026-12-01',
+    'PAMM':                '2026-12-01',
+    'Humanoid World':      '2026-12-07',
+    'HumanoidDojo':        '2026-12-07',
+  };
+
+  function benchDateStr(b) {
+    return BENCH_DATE[b.name] || `${b.year}-06-15`;
+  }
+
+  function benchYearMonth(b) {
+    return benchDateStr(b);
+  }
+
+  function parseTaskCount(t) {
+    if (t == null) return null;
+    const s = String(t).replace(/,/g, '').trim();
+    if (!s || s === '—' || s === '-' || s === '–') return null;
+    const m = s.match(/(\d+)/);
+    return m ? Number(m[1]) : null;
+  }
+
+  function radiusForTasks(n) {
+    if (n == null) return 4.0;
+    return 4.6 + Math.pow(Math.log10(Math.max(1, n)), 1.10) * 4.0;
+  }
+
+  function benchBubbleRadius(b) {
+    return radiusForTasks(parseTaskCount(b.tasks));
+  }
+
+  function dateToUtcDays(dateStr) {
+    const [y, m, d] = String(dateStr).split('-').map(Number);
+    return Date.UTC(y || 2026, (m || 6) - 1, d || 15) / 86400000;
+  }
+
+  // Exact-day progressive timeline: Years (left) -> Months (2026 Jan–Sep) -> Exact Days (2026 Oct–Dec)
+  const TIME_KNOTS = [
+    ['2021-01-01', 0.00],
+    ['2023-01-01', 0.07],
+    ['2024-01-01', 0.14],
+    ['2025-01-01', 0.22],
+    ['2026-01-01', 0.31],
+    ['2026-07-01', 0.47],
+    ['2026-10-01', 0.55],
+    ['2026-11-01', 0.73],
+    ['2026-12-01', 0.90],
+    ['2026-12-14', 1.00],
+  ].map(([ds, x]) => [dateToUtcDays(ds), x]);
+
+  function timeToXFrac(dateStr) {
+    const t = dateToUtcDays(dateStr);
+    if (t <= TIME_KNOTS[0][0]) return 0;
+    for (let i = 0; i < TIME_KNOTS.length - 1; i++) {
+      const [t0, x0] = TIME_KNOTS[i];
+      const [t1, x1] = TIME_KNOTS[i + 1];
+      if (t <= t1) return x0 + ((t - t0) / (t1 - t0)) * (x1 - x0);
+    }
+    return 1.0;
+  }
+
+  const GUIDE_DIMS = [
+    { num: '01', key: 'comp',  en: 'Completion',   zh: '完成度', subsEn: 'Success · Progress',          subsZh: '成功 · 进度',           qEn: 'Did it finish, and where did it stop?',            qZh: '任务是否完成，失败发生在哪一步？' },
+    { num: '02', key: 'eff',   en: 'Efficiency',   zh: '效率',   subsEn: 'Time · Distance · Cost',      subsZh: '时间 · 距离 · 计算开销', qEn: 'How fast, direct, and economical?',                 qZh: '耗时、路径与算力代价如何？' },
+    { num: '03', key: 'safe',  en: 'Safety',       zh: '安全',   subsEn: 'Collision · Stability',       subsZh: '碰撞 · 稳定性',          qEn: 'Did it avoid collisions and stay balanced?',       qZh: '是否避开碰撞并保持全身稳定？' },
+    { num: '04', key: 'acc',   en: 'Accuracy',     zh: '准确性', subsEn: 'Decision · Spatial',          subsZh: '决策 · 空间位置',        qEn: 'Right target, and precise pose?',                  qZh: '目标判断与落点控制是否精准？' },
+    { num: '05', key: 'adapt', en: 'Adaptability', zh: '适应性', subsEn: 'Generalization · Robustness', subsZh: '泛化 · 鲁棒性',          qEn: 'Does it hold up in new scenes or under shifts?',   qZh: '换场景或遇扰动时能否稳定完成？' },
+  ];
+
+  const GUIDE_CAPS = [
+    { num: '01', axisIdx: 6, en: 'Long-Horizon Planning',      zh: '长程规划', bench: 'BEHAVIOR-1K 2026', qEn: 'Sequence interdependent subgoals across rooms.',         qZh: '跨区域安排子目标并追踪长程执行。' },
+    { num: '02', axisIdx: 0, en: 'Active Perception',          zh: '主动感知', bench: 'RMMBench',         qEn: 'Move camera or base to resolve occlusion.',              qZh: '主动调整视角与站位以消除遮挡。' },
+    { num: '03', axisIdx: 1, en: 'Memory',                     zh: '记忆',     bench: 'RoboCasa-Mem',     qEn: 'Retain object states and workflow progress.',            qZh: '保留历史物体状态与跨步过程进度。' },
+    { num: '04', axisIdx: 2, en: 'Fine Manipulation',          zh: '精细操作', bench: 'HumanoidDojo-Dex', qEn: 'Control tight finger contacts and placement.',           qZh: '调控指尖接触构型与高精度放置。' },
+    { num: '05', axisIdx: 3, en: 'Whole-Body Coordination',    zh: '全身协调', bench: 'LocoMan',          qEn: 'Sync legs, torso, and arms under dynamic balance.',      qZh: '在姿态变化与载荷下同步全身平衡。' },
+    { num: '06', axisIdx: 4, en: 'Human–Robot Interaction',    zh: '人机交互', bench: 'Habitat 3.0',      qEn: 'Adapt division of labor to diverse partners.',           qZh: '响应伙伴意图动态调整协作分工。' },
+    { num: '07', axisIdx: 5, en: 'Generalization',             zh: '综合泛化', bench: 'EBench Mix',       qEn: 'Handle unseen objects, backgrounds, and instructions jointly.', qZh: '联合应对未见物体、场景背景与改写指令。' },
+  ];
+
   const FAMILY_META = {
-    'Agent':                { color: '#4f46e5', en: 'Agent',                zh: '智能体' },
-    'Hybrid system':        { color: '#10b981', en: 'Hybrid system',        zh: '混合系统' },
-    'WAM':                  { color: '#ea580c', en: 'WAM',                  zh: 'WAM' },
-    'VLA':                  { color: '#3b82f6', en: 'VLA',                  zh: 'VLA' },
-    'Other learned policy': { color: '#eab308', en: 'Other learned policy', zh: '其他策略' },
+    'Agent':                { color: '#4f46e5', en: 'Agent',      zh: '智能体',       tipEn: 'LLM / VLM Agent (Agent-based)',                 tipZh: '大模型智能体（智能体类）' },
+    'Hybrid system':        { color: '#10b981', en: 'Hybrid',     zh: '混合系统',     tipEn: 'Hybrid Agent + Policy system (Agent-based)',    tipZh: '智能体与策略混合系统（智能体类）' },
+    'WAM':                  { color: '#ea580c', en: 'WAM',        zh: 'WAM',          tipEn: 'World-Action Model (Non-agent)',                tipZh: '世界动作模型（非智能体）' },
+    'VLA':                  { color: '#3b82f6', en: 'VLA',        zh: 'VLA',          tipEn: 'Vision-Language-Action model (Non-agent)',      tipZh: '视觉-语言-动作模型（非智能体）' },
+    'Other learned policy': { color: '#eab308', en: 'Visuomotor', zh: '视觉运动策略', tipEn: 'Visuomotor imitation policy: DP, ACT (Non-agent)', tipZh: '视觉运动模仿策略：DP / ACT（非智能体）' },
+    'RL policy':            { color: '#ec4899', en: 'Others',     zh: '其他策略',     tipEn: 'Other learned skill policies: Plan-Pop, Learn-Single (Non-agent)', tipZh: '其他学习策略：Plan-Pop / Learn-Single（非智能体）' },
   };
 
   const RADAR_AXES = [
     {
       key: 'ap',
       code: '(b)',
+      dp: 2,
       en: 'Active Perception',
       zh: '主动感知',
-      shortEn: 'Active\nPerception',
+      shortEn: 'Active Perception',
       shortZh: '主动感知',
       bench: 'RMMBench',
       citeId: 'sec5li2026rmmbench',
       ifaceEn: 'Discrete skills',
       ifaceZh: '离散技能原语',
       headToHead: false,
-      bestAgent: 40.0,
+      bestAgent: 40.00,
       bestNonAgent: null,
       entries: [
         { rank: 1, name: 'GPT-6-Astra',         family: 'Agent', group: 'agent', sr: 40.00 },
@@ -93,13 +214,14 @@
     {
       key: 'mem',
       code: '(c)',
-      en: 'Spatiotemporal Memory',
-      zh: '时空记忆',
+      dp: 1,
+      en: 'Memory',
+      zh: '记忆',
       shortEn: 'Memory',
-      shortZh: '时空记忆',
+      shortZh: '记忆',
       bench: 'RoboCasa-Mem',
       citeId: 'sec5chen2026robocasamem',
-      ifaceEn: '13-D actions @ 20 Hz',
+      ifaceEn: '13-D actions at 20 Hz',
       ifaceZh: '20 Hz 13 维连续动作',
       headToHead: true,
       bestAgent: 24.2,
@@ -122,13 +244,14 @@
     {
       key: 'dex',
       code: '(d)',
+      dp: 1,
       en: 'Fine Manipulation',
       zh: '精细操作',
       shortEn: 'Fine\nManipulation',
       shortZh: '精细操作',
       bench: 'HumanoidDojo-Dex',
       citeId: 'sec5guo2026humanoiddojo',
-      ifaceEn: 'SONIC + Wuji Hand',
+      ifaceEn: 'SONIC and Wuji hand actions',
       ifaceZh: 'SONIC 全身 + Wuji 灵巧手',
       headToHead: false,
       bestAgent: null,
@@ -151,14 +274,15 @@
     {
       key: 'wbc',
       code: '(e)',
+      dp: 2,
       en: 'Whole-Body Coordination',
       zh: '全身协调',
       shortEn: 'Whole-Body\nCoordination',
       shortZh: '全身协调',
       bench: 'LocoMan',
       citeId: 'sec5zhu2026locoman',
-      ifaceEn: 'SONIC motion tokens',
-      ifaceZh: 'SONIC 运动令牌',
+      ifaceEn: 'SONIC tokens & hand-closure',
+      ifaceZh: 'SONIC 令牌 + 夹爪闭合指令',
       headToHead: false,
       bestAgent: null,
       bestNonAgent: 55.67,
@@ -180,23 +304,24 @@
     {
       key: 'hri',
       code: '(f)',
+      dp: 2,
       en: 'Human–Robot Interaction',
       zh: '人机交互',
       shortEn: 'Human–Robot\nInteraction',
       shortZh: '人机交互',
       bench: 'Habitat 3.0',
       citeId: 'sec6puig2024habitat3',
-      ifaceEn: 'Oracle vs. learned skills',
-      ifaceZh: '理想技能 vs. 学习技能',
+      ifaceEn: 'Oracle skills',
+      ifaceZh: '理想技能原语',
       headToHead: false,
       bestAgent: null,
       bestNonAgent: 71.79,
       entries: [
-        { rank: 1, name: 'Plan-Pop3',    family: 'Other learned policy', group: 'nonagent', sr: 71.79 },
-        { rank: 2, name: 'Plan-Pop4',    family: 'Other learned policy', group: 'nonagent', sr: 71.32 },
-        { rank: 3, name: 'Plan-Pop2',    family: 'Other learned policy', group: 'nonagent', sr: 70.23 },
-        { rank: 4, name: 'Learn-Single', family: 'Other learned policy', group: 'nonagent', sr: 50.94 },
-        { rank: 5, name: 'Plan-Pop1',    family: 'Other learned policy', group: 'nonagent', sr: 50.44 },
+        { rank: 1, name: 'Plan-Pop3',    family: 'RL policy', group: 'nonagent', sr: 71.79 },
+        { rank: 2, name: 'Plan-Pop4',    family: 'RL policy', group: 'nonagent', sr: 71.32 },
+        { rank: 3, name: 'Plan-Pop2',    family: 'RL policy', group: 'nonagent', sr: 70.23 },
+        { rank: 4, name: 'Learn-Single', family: 'RL policy', group: 'nonagent', sr: 50.94 },
+        { rank: 5, name: 'Plan-Pop1',    family: 'RL policy', group: 'nonagent', sr: 50.44 },
       ],
       insightTitle: ['Oracle-to-Learned Drop (−50.4 pp)', '底层技能退化（−50.4%）与伙伴切换反转'],
       insightBars: [
@@ -209,53 +334,59 @@
     {
       key: 'inst',
       code: '(g)',
+      dp: 1,
       en: 'Generalization',
-      zh: '泛化',
+      zh: '综合泛化',
       shortEn: 'Generalization',
-      shortZh: '泛化',
+      shortZh: '综合泛化',
       bench: 'EBench Mix',
       citeId: 'sec5gao2026ebench',
-      ifaceEn: 'Policy actions vs. waypoints',
-      ifaceZh: '端到端动作 vs. 路点控制',
+      ifaceEn: 'Waypoints / Policy actions',
+      ifaceZh: '路点控制 / 策略动作',
       headToHead: true,
       bestAgent: 46.2,
       bestNonAgent: 44.6,
       entries: [
         { rank: 1, name: 'GPT-6-Astra (direct)', family: 'Agent', group: 'agent',    sr: 46.2 },
-        { rank: 2, name: 'OpenWAM-α',           family: 'WAM',   group: 'nonagent', sr: 44.6 },
-        { rank: 2, name: 'InternW0-∆',          family: 'WAM',   group: 'nonagent', sr: 44.6 },
-        { rank: 4, name: 'π0.5',                family: 'VLA',   group: 'nonagent', sr: 34.6 },
-        { rank: 5, name: 'Qwen-RobotManip',     family: 'VLA',   group: 'nonagent', sr: 33.8 },
+        { rank: 2, name: 'OpenWAM-α',            family: 'WAM',   group: 'nonagent', sr: 44.6 },
+        { rank: 2, name: 'InternW0-∆',           family: 'WAM',   group: 'nonagent', sr: 44.6 },
+        { rank: 4, name: 'π0.5',                 family: 'VLA',   group: 'nonagent', sr: 34.6 },
+        { rank: 5, name: 'Qwen-RobotManip',      family: 'VLA',   group: 'nonagent', sr: 33.8 },
       ],
-      // Sec. 5 (21 Dec): Background-only vs. Mix (objects + background + wording), EBench Tab. B.4.
-      insightTitle: ['Background-only lead reverses under Mix', '仅换背景时的领先在组合变化下反转'],
+      insightTitle: ['Background-Only vs. Joint Mix Drop', '单条件（背景）vs. 联合扰动（Mix）跌幅'],
       insightBars: [
-        { lbl: ['OpenWAM-α · Background', 'OpenWAM-α · 仅换背景'], val: 61.5, tone: 'policy' },
-        { lbl: ['OpenWAM-α · Mix (−16.9 pp)', 'OpenWAM-α · 组合变化（−16.9）'], val: 44.6, tone: 'warn' },
-        { lbl: ['GPT-6-Astra · Background', 'GPT-6-Astra · 仅换背景'], val: 50.8, tone: 'muted' },
-        { lbl: ['GPT-6-Astra · Mix (−4.6 pp)', 'GPT-6-Astra · 组合变化（−4.6）'], val: 46.2, tone: 'agent' },
+        { lbl: ['OpenWAM-α · Background Only', 'OpenWAM-α · 仅换背景'], val: 61.5, tone: 'policy' },
+        { lbl: ['OpenWAM-α · Mix (−16.9 pp)', 'OpenWAM-α · 联合 Mix (−16.9%)'], val: 44.6, tone: 'warn' },
+        { lbl: ['GPT-6-Astra · Background Only', 'GPT-6-Astra · 仅换背景'], val: 50.8, tone: 'agent' },
+        { lbl: ['GPT-6-Astra · Mix (−4.6 pp)', 'GPT-6-Astra · 联合 Mix (−4.6%)'], val: 46.2, tone: 'agent' },
       ],
     },
     {
       key: 'lhp',
       code: '(a)',
+      dp: 1,
       en: 'Long-Horizon Planning',
       zh: '长程规划',
       shortEn: 'Long-Horizon\nPlanning',
       shortZh: '长程规划',
       bench: 'BEHAVIOR-1K 2026',
       citeId: 'sec4li2023behavior1k',
-      ifaceEn: 'Action vectors / chunks',
+      ifaceEn: 'Robot action vectors / chunks',
       ifaceZh: '动作向量 / 动作块',
       headToHead: true,
-      bestAgent: 48.2,
+      bestAgent: 60.8,
       bestNonAgent: 41.2,
+      sourceNote: [
+        '* GPT-Ada (60.8%) sourced from OpenAI Voyager',
+        '* GPT-Ada（60.8%）数据来源：OpenAI Voyager',
+        'https://openai.com/index/voyager/#robotics',
+      ],
       entries: [
-        { rank: 1, name: 'The North Star', family: 'Hybrid system', group: 'agent',    sr: 48.2 },
-        { rank: 2, name: 'IF1001',         family: 'WAM',           group: 'nonagent', sr: 41.2 },
-        { rank: 3, name: 'Cyber',          family: 'WAM',           group: 'nonagent', sr: 39.6 },
-        { rank: 4, name: 'Anyverse',       family: 'Hybrid system', group: 'agent',    sr: 32.0 },
-        { rank: 5, name: 'Autolab',        family: 'WAM',           group: 'nonagent', sr: 30.9 },
+        { rank: 1, name: 'GPT-Ada*',       family: 'Agent',         group: 'agent',    sr: 60.8 },
+        { rank: 2, name: 'The North Star', family: 'Hybrid system', group: 'agent',    sr: 48.2 },
+        { rank: 3, name: 'IF1001',         family: 'WAM',           group: 'nonagent', sr: 41.2 },
+        { rank: 4, name: 'Cyber',          family: 'WAM',           group: 'nonagent', sr: 39.6 },
+        { rank: 5, name: 'Anyverse',       family: 'Hybrid system', group: 'agent',    sr: 32.0 },
       ],
       insightTitle: ['Execution Bottleneck vs. Planning Errors', '失败归因：抓取与超时约为规划错误的 3 倍'],
       insightBars: [
@@ -272,7 +403,7 @@
   const SCENARIOS = {
     tray: {
       id: '01',
-      video: 'assets/videos/mm-01-tray.mp4?v=fig9',
+      video: 'assets/videos/mm-01-tray.mp4?v=fig9hd',
       duration: 9.40,
       en: '1 · Completion',
       leftEn: 'Locked-Wrist Hold',
@@ -304,7 +435,7 @@
     },
     cart: {
       id: '02',
-      video: 'assets/videos/mm-02-cart.mp4?v=fig9',
+      video: 'assets/videos/mm-02-cart.mp4?v=fig9hd',
       duration: 12.60,
       en: '2 · Efficiency',
       leftEn: 'Segmented Push & Turn',
@@ -336,22 +467,22 @@
     },
     dishwasher: {
       id: '03',
-      video: 'assets/videos/mm-03-dishwasher.mp4?v=orig3',
-      duration: 5.5625,
+      video: 'assets/videos/mm-03-dishwasher.mp4?v=fig9hd',
+      duration: 5.60,
       en: '3 · Safety',
       leftEn: 'Fixed Initial Stance',
-      rightEn: 'Straight Retreat & Pitch Ctrl',
-      headlineDiag: 'Safety Violation — Fixed stance breaches clearance at 1.72s; coordinated retreat opens cleanly (7/41 assess collisions).',
+      rightEn: 'Safe Side-Step & Pitch Ctrl',
+      headlineDiag: 'Safety Violation — Fixed stance collides with the swinging door at 1.72s; coordinated side-step clears the arc cleanly (7/42 assess collisions).',
       headlineBin: 'Without collision telemetry, forcing an articulated door open masks physical safety breaches.',
       events: [
         { t: 0.00, en: 'Grip handle' },
         { t: 0.90, en: 'Begin opening' },
-        { t: 1.72, en: 'Safety line breached', alert: true },
-        { t: 4.67, en: 'Straight retreat · full open' },
-        { t: 5.44, en: 'Release & retract' },
+        { t: 1.72, en: 'Chassis hits door arc', alert: true },
+        { t: 4.65, en: 'Side-step · full open' },
+        { t: 5.45, en: 'Release & retract' },
       ],
       aTitle: 'Left · Fixed-Stance Baseline',
-      bTitle: 'Right · Coordinated Step-Back',
+      bTitle: 'Right · Coordinated Safe Side-Step',
       aBinaryOk: false,
       metricsA: [
         { k: 'comp', en: 'Door Opening',  v: 36, text: 'Halted @ 1.72s', tone: 'warn' },
@@ -368,12 +499,12 @@
     },
     grasp: {
       id: '04',
-      video: 'assets/videos/mm-04-peg.mp4?v=fig9',
+      video: 'assets/videos/mm-04-peg.mp4?v=fig9hd',
       duration: 8.40,
       en: '4 · Accuracy',
       leftEn: 'Coarse Stop · Rim Jam',
       rightEn: 'Whole-Body Coaxial Align',
-      headlineDiag: 'Spatial Accuracy — 46 mm base drift jams the pin on the housing; whole-body trim seats it within 1.5 mm (7/41 assess spatial acc.).',
+      headlineDiag: 'Spatial Accuracy — 46 mm base drift jams the pin on the housing; whole-body trim seats it within 1.5 mm (8/42 assess spatial acc.).',
       headlineBin: 'Coarse proximity flags hide sub-centimeter coaxial alignment errors in tight insertion.',
       events: [
         { t: 0.00, en: 'Approach fixture' },
@@ -400,7 +531,7 @@
     },
     adapt: {
       id: '05',
-      video: 'assets/videos/mm-05-adapt.mp4?v=fig9',
+      video: 'assets/videos/mm-05-adapt.mp4?v=fig9hd',
       duration: 8.60,
       en: '5 · Adaptability',
       leftEn: 'Source · Kitchen Island',
@@ -444,7 +575,7 @@
     loadedVideoKey: '',
     lastActiveEventIdx: -1,
     scanPhase: 0,
-    atlasMode: 'embodiment',
+    atlasMode: 'scatter',
     embFilter: 'ALL',
     settingFilter: 'ALL',
     selectedMetrics: new Set(),
@@ -453,8 +584,9 @@
     pickedBenchNames: new Set(),
     pickedOnly: false,
     searchQuery: '',
-    sortBy: 'default',
-    tableDetail: 'all11',
+    sortBy: 'year_asc',
+    expandedGroups: new Set(['comp', 'eff', 'safe', 'acc', 'adapt']),
+    guideTab: 'dims',
     hoveredBenchIdx: -1,
     spotlightIdx: -1,
     matrixHoverMetricIdx: -1,
@@ -608,7 +740,7 @@
   }
 
   /* ==========================================================================
-     MODULE 2: BENCHMARK CONSTELLATION / HEATMAP + 11-METRIC SPECTRUM + TABLE
+     MODULE 2: 39-BENCHMARK CONSTELLATION / HEATMAP + 11-METRIC SPECTRUM + TABLE
      ========================================================================== */
 
   function benchMetricCount(b) {
@@ -668,6 +800,8 @@
     }
 
     const groups = ['comp', 'eff', 'safe', 'acc', 'adapt'];
+    const R = 24, C = 2 * Math.PI * R;
+    const anyMetricSel = s6.selectedMetrics.size > 0;
     el.innerHTML = groups.map(g => {
       const defs = METRIC_DEFS.filter(m => m.group === g);
       const glbl = GROUP_LABELS[g][zh ? 1 : 0];
@@ -679,21 +813,31 @@
             <span>${escHtml(glbl)}</span>
             <span>${gCnt}/${pool.length}</span>
           </button>
-          <div class="s6-ms-items">
+          <div class="s6-ms-rings">
             ${defs.map(m => {
               const cnt = pool.filter(b => b.metrics?.[m.key] === 'full').length;
               const miss = pool.length - cnt;
               const showCnt = s6.metricMode === 'covered' ? cnt : miss;
               const pct = Math.round((showCnt / denom) * 100);
+              const dashOff = (C * (1 - pct / 100)).toFixed(2);
               const active = s6.selectedMetrics.has(m.key);
+              const dim = anyMetricSel && !active;
               return `
-                <button type="button" class="s6-ms-pill${active ? ' is-active' : ''}${m.alert ? ' is-alert' : ''}"
-                  data-mkey="${m.key}" aria-pressed="${active}" style="--mc:${m.color}">
-                  <span class="s6-ms-top">
-                    <span class="s6-ms-name">${escHtml(zh ? m.zh : m.en)}</span>
-                    <span class="s6-ms-cnt">${showCnt}<small>/${pool.length}</small></span>
+                <button type="button" class="s6-ms-ring-btn${active ? ' is-active' : ''}${dim ? ' is-dim' : ''}"
+                  data-mkey="${m.key}" aria-pressed="${active}" style="--mc:${m.color}"
+                  title="${escHtml(`${zh ? m.zh : m.en}: ${showCnt}/${pool.length} (${pct}%)`)}">
+                  <span class="s6-ring-svg-wrap" aria-hidden="true">
+                    <svg class="s6-ring-svg" viewBox="0 0 60 60">
+                      <circle class="s6-ring-bg" cx="30" cy="30" r="${R}"/>
+                      <circle class="s6-ring-track" cx="30" cy="30" r="${R}"/>
+                      <circle class="s6-ring-arc" cx="30" cy="30" r="${R}" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${dashOff}"/>
+                    </svg>
+                    <span class="s6-ring-center">
+                      <span class="s6-ring-pct">${pct}%</span>
+                      <span class="s6-ring-frac">${showCnt}/${pool.length}</span>
+                    </span>
                   </span>
-                  <span class="s6-ms-bar"><span style="width:${pct}%"></span></span>
+                  <span class="s6-ring-name">${escHtml(zh ? m.zh : m.en)}</span>
                 </button>
               `;
             }).join('')}
@@ -708,16 +852,25 @@
         const defs = METRIC_DEFS.filter(m => m.group === g);
         const allOn = defs.every(m => s6.selectedMetrics.has(m.key));
         if (allOn) defs.forEach(m => s6.selectedMetrics.delete(m.key));
-        else defs.forEach(m => s6.selectedMetrics.add(m.key));
+        else {
+          defs.forEach(m => s6.selectedMetrics.add(m.key));
+          s6.expandedGroups.add(g);
+        }
+        syncStaticLabels();
         refreshAtlasAndTable();
       });
     });
 
-    el.querySelectorAll('.s6-ms-pill').forEach(btn => {
+    el.querySelectorAll('.s6-ms-ring-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.mkey;
         if (s6.selectedMetrics.has(key)) s6.selectedMetrics.delete(key);
-        else s6.selectedMetrics.add(key);
+        else {
+          s6.selectedMetrics.add(key);
+          const md = METRIC_DEFS.find(m => m.key === key);
+          if (md) s6.expandedGroups.add(md.group);
+        }
+        syncStaticLabels();
         refreshAtlasAndTable();
       });
     });
@@ -734,7 +887,8 @@
     const nPicked = s6.pickedBenchNames.size;
 
     if (titleEl) {
-      titleEl.innerHTML = `${zh ? `全部 ${s6.benchmarks.length} 个基准` : `All ${s6.benchmarks.length} Benchmarks`}${nPicked > 0 ? `<span class="s6-picker-badge">${nPicked}/${s6.benchmarks.length}</span>` : ''}`;
+      const nTot = s6.benchmarks.length;
+      titleEl.innerHTML = `${zh ? `全部 ${nTot} 个基准` : `All ${nTot} Benchmarks`}${nPicked > 0 ? `<span class="s6-picker-badge">${nPicked}/${nTot}</span>` : ''}`;
     }
     if (pickMatchedBtn) pickMatchedBtn.textContent = zh ? '全选当前筛选' : 'Select Matched';
     if (pickedOnlyBtn) {
@@ -799,51 +953,38 @@
   }
 
   function computeAtlasTargets(W, H) {
-    const padL = 94, padR = 26, padT = 22, padB = 34;
-    const plotW = Math.max(120, W - padL - padR);
-    const plotH = Math.max(120, H - padT - padB);
-    const years = ['2021', '2023', '2024', '2025', '2026'];
-    const embs = ['Wheeled', 'Bipedal', 'Quadrupedal', 'Mixed'];
+    const padL = 74, padR = 28, padT = 26, padB = 42;
+    const plotW = Math.max(140, W - padL - padR);
+    const plotH = Math.max(140, H - padT - padB);
 
     const buckets = new Map();
     const list = s6.benchmarks.map((b, i) => {
-      const yi = Math.max(0, years.indexOf(String(b.year)));
+      const ds = benchDateStr(b);
       const cov = benchMetricCount(b);
-      const rowKey = s6.atlasMode === 'embodiment' ? embs.indexOf(b.embodiment) : cov;
-      const bk = `${yi}:${rowKey}`;
+      // Only separate points that share the EXACT same calendar day & same metric count
+      const bk = `${ds}:${cov}`;
       if (!buckets.has(bk)) buckets.set(bk, []);
       buckets.get(bk).push(i);
-      return { i, yi, cov, rowKey, bk };
+      return { i, ds, cov, bk };
     });
 
     const targets = new Array(s6.benchmarks.length);
     for (const item of list) {
+      const b = s6.benchmarks[item.i];
       const grp = buckets.get(item.bk);
       const pos = grp.indexOf(item.i);
       const n = grp.length;
-      const colCenter = padL + (item.yi === 4 ? plotW * 0.87 : plotW * (0.07 + item.yi * 0.18));
+      const baseX = padL + timeToXFrac(item.ds) * plotW;
+      const yNorm = clamp01(item.cov / 8.0);
+      const baseY = padT + (1.0 - yNorm) * plotH;
 
-      let baseY;
-      if (s6.atlasMode === 'embodiment') {
-        baseY = padT + ((item.rowKey + 0.5) / embs.length) * plotH;
-      } else {
-        const norm = clamp01((item.cov - 1) / 6);
-        baseY = padT + (1 - norm) * (plotH - 22) + 11;
-      }
-
-      let dx = 0, dy = 0;
+      let dx = 0;
       if (n > 1) {
-        const cols = n <= 3 ? n : Math.min(4, Math.ceil(Math.sqrt(n * 1.4)));
-        const rows = Math.ceil(n / cols);
-        const c = pos % cols;
-        const r = Math.floor(pos / cols);
-        const spX = item.yi === 4 ? Math.min(28, (plotW * 0.25) / cols) : 22;
-        const spY = s6.atlasMode === 'embodiment' ? Math.min(20, (plotH / 4.8) / Math.max(rows, 1)) : 18;
-        dx = (c - (cols - 1) / 2) * spX;
-        dy = (r - (rows - 1) / 2) * spY;
+        // Keep exact Y = exact cov/11 gridline; tiny horizontal separation only for same-day & same-cov pairs
+        dx = (pos - (n - 1) / 2) * 7.0;
       }
-      const r = 5.6 + Math.min(item.cov, 7) * 0.72;
-      targets[item.i] = { x: colCenter + dx, y: baseY + dy, r };
+      const r = benchBubbleRadius(b);
+      targets[item.i] = { x: baseX + dx, y: baseY, r };
     }
     return targets;
   }
@@ -1000,141 +1141,244 @@
     const zh = isZh();
     const bg = dark ? '#172131' : '#FAFBFD';
     const lineCol = dark ? 'rgba(148,163,184,0.14)' : 'rgba(23,35,60,0.08)';
+    const axisCol = dark ? 'rgba(148,163,184,0.30)' : 'rgba(23,35,60,0.18)';
     const muted = dark ? '#90A0B8' : '#59677B';
     const ink = dark ? '#E8EEF8' : '#17233C';
 
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    const padL = 94, padR = 26, padT = 22, padB = 34;
-    const plotW = Math.max(120, W - padL - padR);
-    const plotH = Math.max(120, H - padT - padB);
-    const years = ['2021', '2023', '2024', '2025', '2026'];
-    const embs = ['Wheeled', 'Bipedal', 'Quadrupedal', 'Mixed'];
+    const padL = 74, padR = 28, padT = 26, padB = 42;
+    const plotW = Math.max(140, W - padL - padR);
+    const plotH = Math.max(140, H - padT - padB);
 
-    years.forEach((yr, yi) => {
-      const x = padL + (yi === 4 ? plotW * 0.87 : plotW * (0.07 + yi * 0.18));
-      if (yi === 4) {
-        ctx.fillStyle = dark ? 'rgba(157,178,255,0.06)' : 'rgba(66,99,235,0.045)';
-        ctx.fillRect(x - plotW * 0.135, padT - 6, plotW * 0.27, plotH + 12);
-      }
-      ctx.strokeStyle = lineCol;
+    // Subtle highlight bands for 2026 surge (months) & Q4 2026 weekly zoom
+    const x2026 = padL + timeToXFrac('2026-01-01') * plotW;
+    const x26Q4 = padL + timeToXFrac('2026-10-01') * plotW;
+    ctx.fillStyle = dark ? 'rgba(157,178,255,0.032)' : 'rgba(66,99,235,0.022)';
+    ctx.fillRect(x2026, padT, x26Q4 - x2026, plotH);
+    ctx.fillStyle = dark ? 'rgba(157,178,255,0.062)' : 'rgba(66,99,235,0.044)';
+    ctx.fillRect(x26Q4, padT, W - padR - x26Q4 + 4, plotH);
+
+    // Fine weekly hairline gridlines + mid-month day markers inside 2026.10 – 2026.12
+    const daySubTicks = [
+      { d: '2026-10-08', lbl: '' },
+      { d: '2026-10-15', lbl: '10.15' },
+      { d: '2026-10-22', lbl: '' },
+      { d: '2026-11-08', lbl: '' },
+      { d: '2026-11-15', lbl: '11.15' },
+      { d: '2026-11-22', lbl: '' },
+      { d: '2026-12-08', lbl: '12.08' },
+    ];
+    daySubTicks.forEach(dt => {
+      const x = padL + timeToXFrac(dt.d) * plotW;
+      ctx.strokeStyle = dark ? 'rgba(157,178,255,0.10)' : 'rgba(66,99,235,0.08)';
       ctx.lineWidth = 1;
-      ctx.setLineDash([3, 4]);
+      ctx.setLineDash([2, 3]);
       ctx.beginPath();
-      ctx.moveTo(x, padT - 4);
-      ctx.lineTo(x, padT + plotH + 4);
+      ctx.moveTo(x, padT);
+      ctx.lineTo(x, padT + plotH);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.font = yi === 4 ? '700 11.5px "Geist Mono", monospace' : '500 11px "Geist Mono", monospace';
-      ctx.fillStyle = yi === 4 ? (dark ? '#9DB2FF' : '#294CC8') : muted;
-      ctx.textAlign = 'center';
-      const cnt = s6.benchmarks.filter(b => String(b.year) === yr).length;
-      ctx.fillText(`${yr} (${cnt})`, x, H - 12);
+      if (W >= 620 && dt.lbl) {
+        ctx.font = '500 8.8px "Geist Mono", monospace';
+        ctx.fillStyle = dark ? 'rgba(157,178,255,0.68)' : 'rgba(41,76,200,0.62)';
+        ctx.textAlign = 'center';
+        ctx.fillText(dt.lbl, x, padT + plotH + 15);
+      }
     });
 
-    if (s6.atlasMode === 'embodiment') {
-      embs.forEach((e, idx) => {
-        const y = padT + ((idx + 0.5) / embs.length) * plotH;
-        ctx.strokeStyle = lineCol;
-        ctx.beginPath();
-        ctx.moveTo(padL - 4, y);
-        ctx.lineTo(W - padR, y);
-        ctx.stroke();
+    // Progressive major X-axis ticks: Years -> Months -> Exact Calendar Dates (26.10.01, 26.11.01, 26.12.01)
+    const xTicks = [
+      { d: '2021-01-01', lbl: '2021' },
+      { d: '2023-01-01', lbl: '2023' },
+      { d: '2024-01-01', lbl: '2024' },
+      { d: '2025-01-01', lbl: '2025' },
+      { d: '2026-01-01', lbl: '26.01', hi: true },
+      { d: '2026-04-01', lbl: '26.04', hi: true },
+      { d: '2026-07-01', lbl: '26.07', hi: true },
+      { d: '2026-10-01', lbl: '26.10.01', hi: true, fine: true },
+      { d: '2026-11-01', lbl: '26.11.01', hi: true, fine: true },
+      { d: '2026-12-01', lbl: '26.12.01', hi: true, fine: true },
+    ];
+    xTicks.forEach(tk => {
+      const x = padL + timeToXFrac(tk.d) * plotW;
+      ctx.strokeStyle = tk.fine ? (dark ? 'rgba(157,178,255,0.24)' : 'rgba(66,99,235,0.20)') : lineCol;
+      ctx.lineWidth = tk.fine ? 1.1 : 1;
+      ctx.setLineDash(tk.fine ? [4, 3] : [3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(x, padT);
+      ctx.lineTo(x, padT + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
 
-        ctx.font = '600 11px "Mona Sans", "PingFang SC", sans-serif';
-        ctx.fillStyle = EMB_META[e].color;
-        ctx.textAlign = 'right';
-        ctx.fillText(zh ? EMB_META[e].zh : EMB_META[e].en, padL - 12, y + 4);
-      });
-    } else {
-      [1, 3, 5, 7].forEach(v => {
-        const norm = (v - 1) / 6;
-        const y = padT + (1 - norm) * (plotH - 22) + 11;
-        ctx.strokeStyle = lineCol;
-        ctx.beginPath();
-        ctx.moveTo(padL - 4, y);
-        ctx.lineTo(W - padR, y);
-        ctx.stroke();
-        ctx.font = '500 10.5px "Geist Mono", monospace';
-        ctx.fillStyle = muted;
-        ctx.textAlign = 'right';
-        ctx.fillText(`${v}/11`, padL - 10, y + 4);
-      });
-    }
+      ctx.font = tk.fine ? '700 10.4px "Geist Mono", monospace' : (tk.hi ? '600 10px "Geist Mono", monospace' : '500 10px "Geist Mono", monospace');
+      ctx.fillStyle = tk.hi ? (dark ? '#9DB2FF' : '#294CC8') : muted;
+      ctx.textAlign = 'center';
+      ctx.fillText(tk.lbl, x, padT + plotH + 16);
+    });
+
+    // Y-axis horizontal grid lines: Metric Coverage (0..8 out of 11)
+    [1, 2, 3, 4, 5, 6, 7].forEach(v => {
+      const y = padT + (1.0 - v / 8.0) * plotH;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(W - padR, y);
+      ctx.stroke();
+
+      ctx.font = '500 10.4px "Geist Mono", monospace';
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'right';
+      ctx.fillText(`${v}/11`, padL - 10, y + 3.5);
+    });
+
+    // Crisp L-shaped plot frame axes with directional arrowheads (Y ↑, X →)
+    const yTop = padT - 10;
+    const xEnd = W - padR + 10;
+    const yBot = padT + plotH;
+    const arrowAxisCol = dark ? 'rgba(186,200,224,0.62)' : 'rgba(23,35,60,0.44)';
+    ctx.strokeStyle = arrowAxisCol;
+    ctx.fillStyle = arrowAxisCol;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, yTop + 4);
+    ctx.lineTo(padL, yBot);
+    ctx.lineTo(xEnd - 4, yBot);
+    ctx.stroke();
+
+    // Upward arrowhead on Y-axis
+    ctx.beginPath();
+    ctx.moveTo(padL, yTop - 3);
+    ctx.lineTo(padL - 4.5, yTop + 6);
+    ctx.lineTo(padL + 4.5, yTop + 6);
+    ctx.closePath();
+    ctx.fill();
+
+    // Rightward arrowhead on X-axis
+    ctx.beginPath();
+    ctx.moveTo(xEnd + 3, yBot);
+    ctx.lineTo(xEnd - 6, yBot - 4.5);
+    ctx.lineTo(xEnd - 6, yBot + 4.5);
+    ctx.closePath();
+    ctx.fill();
+
+    // Axis titles (Y: Metric Coverage, X: Release Date YYYY.MM)
+    ctx.save();
+    ctx.translate(16, padT + plotH / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.font = '600 10.6px "Mona Sans", "PingFang SC", sans-serif';
+    ctx.fillStyle = muted;
+    ctx.textAlign = 'center';
+    ctx.fillText(zh ? '指标覆盖数（/11 项）' : 'Metrics Covered (/11)', 0, 0);
+    ctx.restore();
+
+    ctx.font = '600 10.4px "Mona Sans", "PingFang SC", sans-serif';
+    ctx.fillStyle = muted;
+    ctx.textAlign = 'center';
+    ctx.fillText(zh ? '发布日期（按年 → 月 → 具体日渐进展开）' : 'Release Date (Exact Calendar Day · Progressive Scale)', padL + plotW / 2, H - 6);
 
     const matchedIdx = [];
     s6.benchmarks.forEach((b, i) => { if (matchesBenchFilters(b, true)) matchedIdx.push(i); });
 
-    if ((s6.selectedMetrics.size > 0 || s6.pickedBenchNames.size > 1 || s6.hoveredBenchIdx >= 0) && matchedIdx.length > 1 && matchedIdx.length <= 16) {
-      const firstKey = Array.from(s6.selectedMetrics)[0];
-      const linkColor = firstKey
-        ? (METRIC_DEFS.find(m => m.key === firstKey)?.color || '#4263EB')
-        : EMB_META[s6.benchmarks[s6.hoveredBenchIdx]?.embodiment]?.color || '#4263EB';
-      ctx.strokeStyle = linkColor;
-      ctx.globalAlpha = dark ? 0.30 : 0.22;
-      ctx.lineWidth = 1.2;
-      for (let a = 0; a < matchedIdx.length - 1; a++) {
-        const n1 = s6.atlasNodes[matchedIdx[a]];
-        const n2 = s6.atlasNodes[matchedIdx[a + 1]];
-        const mx = (n1.x + n2.x) / 2;
-        const my = (n1.y + n2.y) / 2 - 14;
-        ctx.beginPath();
-        ctx.moveTo(n1.x, n1.y);
-        ctx.quadraticCurveTo(mx, my, n2.x, n2.y);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-    }
-
     const pulse = reducedMotion() ? 0 : (Math.sin(s6.scanPhase * 3.2) * 0.5 + 0.5);
-    s6.benchmarks.forEach((b, i) => {
+    const hasPicked = s6.pickedBenchNames.size > 0;
+    const hasFilter = s6.selectedMetrics.size > 0 || s6.embFilter !== 'ALL' || s6.settingFilter !== 'ALL' || Boolean(s6.searchQuery);
+    const hasHover = s6.hoveredBenchIdx >= 0;
+
+    // Draw largest bubbles FIRST and smallest bubbles LAST (plus hovered/picked on very top)
+    const drawOrder = s6.benchmarks.map((_, i) => i).sort((ia, ib) => {
+      const pa = (ia === s6.hoveredBenchIdx ? 2 : 0) + (s6.pickedBenchNames.has(s6.benchmarks[ia].name) ? 1 : 0);
+      const pb = (ib === s6.hoveredBenchIdx ? 2 : 0) + (s6.pickedBenchNames.has(s6.benchmarks[ib].name) ? 1 : 0);
+      if (pa !== pb) return pa - pb;
+      return (s6.atlasNodes[ib]?.r || 0) - (s6.atlasNodes[ia]?.r || 0);
+    });
+
+    drawOrder.forEach(i => {
+      const b = s6.benchmarks[i];
       const node = s6.atlasNodes[i];
       const active = matchesBenchFilters(b, true);
       const picked = s6.pickedBenchNames.has(b.name);
       const hovered = i === s6.hoveredBenchIdx;
-      const meta = EMB_META[b.embodiment] || { color: '#64748b' };
-      const hasSafety = b.metrics?.collision === 'full' || b.metrics?.stability === 'full';
+      const meta = EMB_META[b.embodiment] || { color: '#64748b', rgb: '100,116,139' };
+      const noTaskCount = parseTaskCount(b.tasks) == null;
 
+      // Publication-grade translucent bubble alpha:
+      // Default: fill 0.50 + crisp 0.90 stroke (overlapping bubbles stay clearly visible!)
+      // Selected / Filtered: foreground fill 0.84, background dimmed to 0.09!
+      let fillAlpha = 0.50;
+      let strokeAlpha = 0.90;
+      let layerAlpha = 1.0;
+      if (hasPicked) {
+        if (picked || hovered) { fillAlpha = 0.86; strokeAlpha = 1.0; }
+        else { layerAlpha = 0.10; fillAlpha = 0.45; strokeAlpha = 0.55; }
+      } else if (hasFilter) {
+        if (active || hovered) { fillAlpha = 0.82; strokeAlpha = 1.0; }
+        else { layerAlpha = 0.10; fillAlpha = 0.45; strokeAlpha = 0.55; }
+      } else if (hasHover) {
+        if (hovered) { fillAlpha = 0.90; strokeAlpha = 1.0; }
+        else { layerAlpha = 0.25; }
+      }
+
+      const rad = hovered ? node.r + 1.8 : node.r;
       ctx.save();
-      ctx.globalAlpha = active || picked ? 1 : 0.16;
+      ctx.globalAlpha = layerAlpha;
 
+      // Animated emphasis halo for picked / hovered / metric-matched bubbles
       if ((hovered || picked || (active && s6.selectedMetrics.size > 0)) && !reducedMotion()) {
         ctx.strokeStyle = picked ? '#d97706' : meta.color;
-        ctx.globalAlpha = hovered || picked ? 0.72 : 0.22 + pulse * 0.18;
+        ctx.globalAlpha = layerAlpha * (hovered || picked ? 0.72 : 0.22 + pulse * 0.18);
         ctx.lineWidth = hovered || picked ? 2.1 : 1.2;
         ctx.beginPath();
-        ctx.arc(node.x, node.y, node.r + (hovered || picked ? 6 : 3 + pulse * 3), 0, Math.PI * 2);
+        ctx.arc(node.x, node.y, rad + (hovered || picked ? 5.0 : 2.5 + pulse * 2.8), 0, Math.PI * 2);
         ctx.stroke();
-        ctx.globalAlpha = active || picked ? 1 : 0.16;
+        ctx.globalAlpha = layerAlpha;
       }
 
-      if (b.setting === 'S+R' || b.setting === 'R') {
-        ctx.strokeStyle = b.setting === 'R' ? '#e11d48' : meta.color;
-        ctx.lineWidth = b.setting === 'R' ? 1.8 : 1.1;
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, node.r + 2.6, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = meta.color;
+      // Crisp white separation rim (matches academic overlapping bubble plots)
+      ctx.strokeStyle = dark ? 'rgba(23,33,49,0.92)' : 'rgba(255,255,255,0.92)';
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.arc(node.x, node.y, hovered ? node.r + 1.5 : node.r, 0, Math.PI * 2);
+      ctx.arc(node.x, node.y, rad + 0.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Translucent colored bubble fill
+      ctx.fillStyle = `rgba(${meta.rgb}, ${fillAlpha})`;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, rad, 0, Math.PI * 2);
       ctx.fill();
 
-      if (hasSafety) {
-        ctx.fillStyle = '#ffffff';
+      // Crisp high-opacity colored border for the bubble itself (dashed when task count is unreported "—")
+      ctx.strokeStyle = `rgba(${meta.rgb}, ${strokeAlpha})`;
+      ctx.lineWidth = 1.4;
+      if (noTaskCount) ctx.setLineDash([2.5, 2]);
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, rad, 0, Math.PI * 2);
+      ctx.stroke();
+      if (noTaskCount) ctx.setLineDash([]);
+
+      // Distinct outer ring encoding evaluation setting:
+      //   S   (Sim only)   -> no outer ring
+      //   S+R (Sim + Real) -> outer ring in embodiment color
+      //   R   (Real only)  -> bold coral-red outer ring
+      if (b.setting === 'S+R' || b.setting === 'R') {
+        ctx.strokeStyle = b.setting === 'R' ? '#e11d48' : `rgba(${meta.rgb}, ${strokeAlpha})`;
+        ctx.lineWidth = b.setting === 'R' ? 2.0 : 1.3;
         ctx.beginPath();
-        ctx.arc(node.x, node.y, 2.2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.arc(node.x, node.y, rad + 3.2, 0, Math.PI * 2);
+        ctx.stroke();
       }
 
-      if (hovered || (active && matchedIdx.length <= 10)) {
-        ctx.font = hovered ? '700 11px "Mona Sans", sans-serif' : '500 9.5px "Mona Sans", sans-serif';
+      // Label standout / hovered / picked / narrow-filter nodes
+      const standout = !hasFilter && !hasPicked && !hasHover && (b.name === 'BEHAVIOR-1K' || b.name === 'Habitat 2.0' || b.name === 'PAMM' || b.name === 'RoboCasa365' || b.name === 'LocoManiLab');
+      if (hovered || picked || standout || (active && hasFilter && matchedIdx.length <= 8)) {
+        ctx.globalAlpha = 1.0;
+        ctx.font = hovered ? '700 11px "Mona Sans", sans-serif' : '600 9.6px "Mona Sans", sans-serif';
         ctx.fillStyle = ink;
         ctx.textAlign = 'center';
-        ctx.fillText(b.name, node.x, node.y - node.r - 5);
+        ctx.fillText(b.name, node.x, node.y - rad - 5);
       }
 
       ctx.restore();
@@ -1158,12 +1402,11 @@
     tip.innerHTML = `
       <div class="s6-tip-head">
         <strong>${escHtml(b.name)}</strong>
-        <span class="s6-tip-yr">${escHtml(b.year)} · ${escHtml(b.setting)}</span>
+        <span class="s6-tip-yr">${escHtml(benchYearMonth(b))} · ${escHtml(b.setting)}</span>
       </div>
       <div class="s6-tip-meta">
         <span style="color:${meta.color};font-weight:600">${escHtml(zh ? meta.zh : meta.en)}</span>
         <span>${zh ? '任务' : 'Tasks'}: ${escHtml(b.tasks)}</span>
-        <span>${zh ? '场景' : 'Scenes'}: ${escHtml(b.scenes)}</span>
         <span>${cov}/11</span>
       </div>
       <div class="s6-tip-chips">${badges}</div>
@@ -1210,8 +1453,9 @@
     const embs = ['ALL', ...Array.from(new Set(s6.benchmarks.map(b => b.embodiment)))];
     const embWrap = document.getElementById('benchEmbPills');
     if (embWrap) {
+      const nTot = s6.benchmarks.length;
       embWrap.innerHTML = embs.map(e => {
-        const lbl = e === 'ALL' ? (zh ? `全部本体 (${s6.benchmarks.length})` : `All (${s6.benchmarks.length})`) : (zh ? (EMB_META[e]?.zh || e) : (EMB_META[e]?.en || e));
+        const lbl = e === 'ALL' ? (zh ? `全部本体 (${nTot})` : `All (${nTot})`) : (zh ? (EMB_META[e]?.zh || e) : (EMB_META[e]?.en || e));
         return `<button type="button" class="sel-btn ${s6.embFilter === e ? 'active' : ''}" aria-pressed="${s6.embFilter === e}" data-be="${escHtml(e)}">${escHtml(lbl)}</button>`;
       }).join('');
       embWrap.querySelectorAll('.sel-btn').forEach(btn => {
@@ -1223,15 +1467,13 @@
     }
 
     let rows = s6.benchmarks.filter(b => matchesBenchFilters(b, true, true));
-    if (s6.sortBy === 'year') {
-      rows = [...rows].sort((a, b) => Number(b.year) - Number(a.year) || benchMetricCount(b) - benchMetricCount(a));
+    if (s6.sortBy === 'year_desc') {
+      rows = [...rows].sort((a, b) => benchDateStr(b).localeCompare(benchDateStr(a)) || benchMetricCount(b) - benchMetricCount(a));
+    } else if (s6.sortBy === 'year_asc') {
+      rows = [...rows].sort((a, b) => benchDateStr(a).localeCompare(benchDateStr(b)) || benchMetricCount(b) - benchMetricCount(a));
     } else if (s6.sortBy === 'coverage') {
-      rows = [...rows].sort((a, b) => benchMetricCount(b) - benchMetricCount(a) || Number(b.year) - Number(a.year));
+      rows = [...rows].sort((a, b) => benchMetricCount(b) - benchMetricCount(a) || benchDateStr(b).localeCompare(benchDateStr(a)));
     }
-
-    const tableEl = document.querySelector('#panel-bench .clean-table');
-    const isAll11 = s6.tableDetail === 'all11';
-    if (tableEl) tableEl.classList.toggle('is-all11', isAll11);
 
     const dims = [
       { key: 'comp',  en: 'Comp.',  zh: '完成', keys: ['success', 'progress'] },
@@ -1240,53 +1482,92 @@
       { key: 'acc',   en: 'Acc.',   zh: '准确', keys: ['position', 'decision'] },
       { key: 'adapt', en: 'Adapt.', zh: '适应', keys: ['generalization', 'robustness'] },
     ];
-    const activeCols = isAll11
-      ? METRIC_DEFS.map(m => ({ key: m.key, group: m.group, en: m.shortEn, zh: m.shortZh, fullEn: m.en, fullZh: m.zh, keys: [m.key], color: m.color }))
-      : dims;
+    const hasExpanded = s6.expandedGroups.size > 0;
+    const tableEl = document.querySelector('#panel-bench .clean-table');
+    if (tableEl) tableEl.classList.toggle('is-all11', hasExpanded);
+
+    const activeCols = [];
+    dims.forEach(d => {
+      if (s6.expandedGroups.has(d.key)) {
+        d.keys.forEach((mk, idx) => {
+          const m = METRIC_DEFS.find(x => x.key === mk);
+          if (m) {
+            activeCols.push({
+              key: m.key,
+              group: d.key,
+              isSub: true,
+              isGroupStart: idx === 0,
+              en: m.shortEn,
+              zh: m.shortZh,
+              fullEn: m.en,
+              fullZh: m.zh,
+              keys: [m.key],
+              color: m.color,
+            });
+          }
+        });
+      } else {
+        activeCols.push({
+          key: d.key,
+          group: d.key,
+          isSub: false,
+          isGroupStart: true,
+          en: d.en,
+          zh: d.zh,
+          fullEn: d.en,
+          fullZh: d.zh,
+          keys: d.keys,
+          color: null,
+        });
+      }
+    });
+
+    const yearIcon = s6.sortBy === 'year_desc' ? '↓' : (s6.sortBy === 'year_asc' ? '↑' : '↕');
+    const yearActive = s6.sortBy === 'year_desc' || s6.sortBy === 'year_asc';
+    const yearThBtn = `<button type="button" class="s6-th-btn s6-th-sort${yearActive ? ' is-active' : ''}" id="sec6YearSortBtn" title="${zh ? '点击切换年份正序/倒序' : 'Toggle year ascending / descending'}">${zh ? '年份' : 'Year'} <i class="s6-th-caret">${yearIcon}</i></button>`;
 
     const thead = document.getElementById('sec6BenchThead');
     if (thead) {
       const allRowsPicked = rows.length > 0 && rows.every(r => s6.pickedBenchNames.has(r.name));
-      if (isAll11) {
+      if (hasExpanded) {
         const gCells = dims.map(d => {
-          const allOn = d.keys.every(k => s6.selectedMetrics.has(k));
-          return `<th colspan="${d.keys.length}" class="td-c s6-grp-sep"><button type="button" class="s6-th-btn${allOn ? ' is-active' : ''}" data-th-grp="${d.key}">${escHtml(zh ? d.zh : d.en)} (${d.keys.length})</button></th>`;
+          const exp = s6.expandedGroups.has(d.key);
+          const anySel = d.keys.some(k => s6.selectedMetrics.has(k));
+          if (exp) {
+            return `<th colspan="${d.keys.length}" class="td-c s6-grp-sep"><button type="button" class="s6-th-btn s6-th-expand is-expanded${anySel ? ' is-active' : ''}" data-th-toggle="${d.key}" aria-expanded="true" title="${escHtml(zh ? `收起「${d.zh}」` : `Collapse ${d.en}`)}">${escHtml(zh ? d.zh : d.en)} <i class="s6-th-caret">▾</i></button></th>`;
+          }
+          return `<th rowspan="2" class="td-c s6-grp-sep"><button type="button" class="s6-th-btn s6-th-expand${anySel ? ' is-active' : ''}" data-th-toggle="${d.key}" aria-expanded="false" title="${escHtml(zh ? `展开「${d.zh}」(${d.keys.length}项)` : `Expand ${d.en} (${d.keys.length})`)}">${escHtml(zh ? d.zh : d.en)} <i class="s6-th-caret">▸</i></button></th>`;
         }).join('');
-        const subCells = activeCols.map((c, idx) => {
-          const prevGrp = idx > 0 ? activeCols[idx - 1].group : null;
-          const sep = idx === 0 || c.group !== prevGrp ? ' s6-grp-sep' : '';
+        const subCells = activeCols.filter(c => c.isSub).map(c => {
+          const sep = c.isGroupStart ? ' s6-grp-sep' : '';
           const act = s6.selectedMetrics.has(c.key);
           return `<th class="td-c${sep}"><button type="button" class="s6-th-btn${act ? ' is-active' : ''}" data-th-mkey="${c.key}" style="${act ? '' : `color:${c.color}`}" title="${escHtml(zh ? c.fullZh : c.fullEn)}">${escHtml(zh ? c.zh : c.en)}</button></th>`;
         }).join('');
         thead.innerHTML = `
           <tr class="s6-th-groups">
             <th rowspan="2" class="td-c" style="width:28px;"><input type="checkbox" class="s6-row-chk" id="sec6ChkAll" ${allRowsPicked ? 'checked' : ''} aria-label="${zh ? '全选' : 'Select visible rows'}" /></th>
-            <th rowspan="2">${zh ? '本体' : 'Embodiment'}</th>
             <th rowspan="2">${zh ? `评测基准 (${s6.benchmarks.length})` : `Benchmark (${s6.benchmarks.length})`}</th>
-            <th rowspan="2" class="td-c">${zh ? '年份' : 'Year'}</th>
+            <th rowspan="2" class="td-c">${yearThBtn}</th>
+            <th rowspan="2" class="td-c">${zh ? '本体' : 'Emb.'}</th>
             <th rowspan="2" class="td-c">${zh ? '环境' : 'Set'}</th>
             <th rowspan="2" class="td-c">${zh ? '任务' : 'Tasks'}</th>
-            <th rowspan="2" class="td-c">${zh ? '场景' : 'Scenes'}</th>
-            <th rowspan="2" class="td-c">${zh ? '覆盖' : 'Score'}</th>
             ${gCells}
           </tr>
           <tr class="s6-th-sub">${subCells}</tr>
         `;
       } else {
         const gCells = dims.map(d => {
-          const allOn = d.keys.every(k => s6.selectedMetrics.has(k));
-          return `<th class="td-c"><button type="button" class="s6-th-btn${allOn ? ' is-active' : ''}" data-th-grp="${d.key}">${escHtml(zh ? d.zh : d.en)}</button></th>`;
+          const anySel = d.keys.some(k => s6.selectedMetrics.has(k));
+          return `<th class="td-c s6-grp-sep"><button type="button" class="s6-th-btn s6-th-expand${anySel ? ' is-active' : ''}" data-th-toggle="${d.key}" aria-expanded="false" title="${escHtml(zh ? `展开「${d.zh}」(${d.keys.length}项)` : `Expand ${d.en} (${d.keys.length})`)}">${escHtml(zh ? d.zh : d.en)} <i class="s6-th-caret">▸</i></button></th>`;
         }).join('');
         thead.innerHTML = `
           <tr>
             <th class="td-c" style="width:28px;"><input type="checkbox" class="s6-row-chk" id="sec6ChkAll" ${allRowsPicked ? 'checked' : ''} aria-label="${zh ? '全选' : 'Select visible rows'}" /></th>
-            <th>${zh ? '本体' : 'Embodiment'}</th>
             <th>${zh ? `评测基准 (${s6.benchmarks.length})` : `Benchmark (${s6.benchmarks.length})`}</th>
-            <th class="td-c">${zh ? '年份' : 'Year'}</th>
-            <th class="td-c">${zh ? '环境' : 'Setting'}</th>
-            <th class="td-c">${zh ? '任务数' : 'Tasks'}</th>
-            <th class="td-c">${zh ? '场景数' : 'Scenes'}</th>
-            <th class="td-c">${zh ? '覆盖' : 'Score'}</th>
+            <th class="td-c">${yearThBtn}</th>
+            <th class="td-c">${zh ? '本体' : 'Emb.'}</th>
+            <th class="td-c">${zh ? '环境' : 'Set'}</th>
+            <th class="td-c">${zh ? '任务' : 'Tasks'}</th>
             ${gCells}
           </tr>
         `;
@@ -1298,14 +1579,19 @@
         if (s6.pickedBenchNames.size === 0) s6.pickedOnly = false;
         refreshAtlasAndTable();
       });
-      thead.querySelectorAll('[data-th-grp]').forEach(btn => {
+      thead.querySelector('#sec6YearSortBtn')?.addEventListener('click', () => {
+        s6.sortBy = s6.sortBy === 'year_desc' ? 'year_asc' : (s6.sortBy === 'year_asc' ? 'default' : 'year_desc');
+        const sortSel = document.getElementById('sec6BenchSort');
+        if (sortSel) sortSel.value = s6.sortBy;
+        renderEnhancedBenchmarksTable();
+      });
+      thead.querySelectorAll('[data-th-toggle]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const g = btn.dataset.thGrp;
-          const keys = METRIC_DEFS.filter(m => m.group === g).map(m => m.key);
-          const allOn = keys.every(k => s6.selectedMetrics.has(k));
-          if (allOn) keys.forEach(k => s6.selectedMetrics.delete(k));
-          else keys.forEach(k => s6.selectedMetrics.add(k));
-          refreshAtlasAndTable();
+          const g = btn.dataset.thToggle;
+          if (s6.expandedGroups.has(g)) s6.expandedGroups.delete(g);
+          else s6.expandedGroups.add(g);
+          syncStaticLabels();
+          renderEnhancedBenchmarksTable();
         });
       });
       thead.querySelectorAll('[data-th-mkey]').forEach(btn => {
@@ -1319,41 +1605,38 @@
     }
 
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="${8 + activeCols.length}" style="text-align:center;padding:24px;color:var(--muted);">${zh ? '无匹配评测基准' : 'No matching benchmarks.'}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${6 + activeCols.length}" style="text-align:center;padding:24px;color:var(--muted);">${zh ? '无匹配评测基准' : 'No matching benchmarks.'}</td></tr>`;
       return;
     }
 
     tbody.innerHTML = rows.map(b => {
       const origIdx = s6.benchmarks.indexOf(b);
-      const cov = benchMetricCount(b);
       const picked = s6.pickedBenchNames.has(b.name);
-      const embMeta = EMB_META[b.embodiment] || { color: 'var(--muted)', en: b.embodiment, zh: b.embodiment };
-      const dimCells = activeCols.map((d, ci) => {
+      const embMeta = EMB_META[b.embodiment] || { color: 'var(--muted)', en: b.embodiment, zh: b.embodiment, shortEn: '?', shortZh: '?' };
+      const dimCells = activeCols.map(d => {
         const hit = d.keys.some(k => b.metrics?.[k] === 'full');
         const breakdown = d.keys.map(k => {
           const md = METRIC_DEFS.find(m => m.key === k);
           const nm = md ? (zh ? md.zh : md.en) : k;
           return `${nm}: ${b.metrics?.[k] === 'full' ? '✓' : '✗'}`;
         }).join(' · ');
-        const prevGrp = ci > 0 ? activeCols[ci - 1].group : null;
-        const sep = isAll11 && (ci === 0 || d.group !== prevGrp) ? ' s6-grp-sep' : '';
+        const sep = d.isGroupStart ? ' s6-grp-sep' : '';
+        const cellStyle = hit ? ` style="--cell-c:${d.color || 'var(--accent)'}"` : '';
         const dotStyle = hit && d.color ? ` style="background:${d.color};border-color:${d.color}"` : '';
-        return `<td class="td-c${sep}" data-label="${escHtml(zh ? d.zh : d.en)}"><span class="cov-dot cov-${hit ? 'full' : 'none'}"${dotStyle} role="img" aria-label="${escHtml(breakdown)}" title="${escHtml(breakdown)}"></span></td>`;
+        return `<td class="td-c s6-mcell${hit ? ' is-hit' : ''}${sep}"${cellStyle} data-label="${escHtml(zh ? d.zh : d.en)}"><span class="cov-dot cov-${hit ? 'full' : 'none'}"${dotStyle} role="img" aria-label="${escHtml(breakdown)}" title="${escHtml(breakdown)}"></span></td>`;
       }).join('');
       const hasPaper = b.citeId && s6.papersById[b.citeId];
       const cls = [origIdx === s6.spotlightIdx ? 'is-spotlit' : '', picked ? 'is-picked' : ''].filter(Boolean).join(' ');
       return `
         <tr data-bidx="${origIdx}" data-bname="${escHtml(b.name)}"${cls ? ` class="${cls}"` : ''}>
           <td class="td-c"><input type="checkbox" class="s6-row-chk" data-pick-row="${escHtml(b.name)}" ${picked ? 'checked' : ''} aria-label="${escHtml(b.name)}" /></td>
-          <td style="white-space:nowrap;font-size:11.6px;"><span class="s6-emb-dot" style="background:${embMeta.color}"></span>${escHtml(zh ? embMeta.zh : embMeta.en)}</td>
           <td style="white-space:nowrap;">${hasPaper
             ? `<button type="button" class="ref-link" onclick="openPaperModal('${b.citeId}')">${escHtml(b.name)}</button>`
             : `<strong>${escHtml(b.name)}</strong>`}</td>
           <td class="td-c table-number">${escHtml(b.year)}</td>
+          <td class="td-c" style="white-space:nowrap;" title="${escHtml(zh ? embMeta.zh : embMeta.en)}"><span class="s6-emb-abbr"><i class="s6-emb-dot" style="background:${embMeta.color};margin-right:4px;"></i>${escHtml(zh ? embMeta.shortZh : embMeta.shortEn)}</span></td>
           <td class="td-c table-number"><span class="s6-set-pill set-${b.setting === 'R' ? 'r' : (b.setting === 'S+R' ? 'sr' : 's')}">${escHtml(b.setting)}</span></td>
           <td class="td-c table-number">${escHtml(b.tasks)}</td>
-          <td class="td-c table-number">${escHtml(b.scenes)}</td>
-          <td class="td-c table-number"><span class="s6-cov-mini"><i style="width:${Math.round((cov / 11) * 100)}%"></i></span> <b>${cov}</b>/11</td>
           ${dimCells}
         </tr>
       `;
@@ -1382,14 +1665,13 @@
 
     const tfoot = document.getElementById('sec6BenchTfoot');
     if (tfoot) {
-      const sumCells = activeCols.map((d, ci) => {
+      const sumCells = activeCols.map(d => {
         const cnt = rows.filter(r => d.keys.some(k => r.metrics?.[k] === 'full')).length;
-        const prevGrp = ci > 0 ? activeCols[ci - 1].group : null;
-        const sep = isAll11 && (ci === 0 || d.group !== prevGrp) ? ' s6-grp-sep' : '';
+        const sep = d.isGroupStart ? ' s6-grp-sep' : '';
         return `<td class="td-c table-number${sep}" style="font-weight:700;color:var(--ink);">${cnt}</td>`;
       }).join('');
       tfoot.innerHTML = `<tr style="background:var(--panel);border-top:1.5px solid var(--stroke);">
-        <td colspan="8" style="font-weight:700;color:var(--ink);font-size:12px;">${zh ? `覆盖基准数（共 ${rows.length} 项）` : `Total covered (of ${rows.length})`}</td>
+        <td colspan="6" style="font-weight:700;color:var(--ink);font-size:12px;">${zh ? `覆盖基准数（共 ${rows.length} 项）` : `Total covered (of ${rows.length})`}</td>
         ${sumCells}
       </tr>`;
     }
@@ -1435,7 +1717,96 @@
     `;
   }
 
+  function renderGuideTable() {
+    const list = document.getElementById('sec6GuideList');
+    if (!list) return;
+    const zh = isZh();
+    const t5 = document.getElementById('sec6GuideTab5');
+    const t7 = document.getElementById('sec6GuideTab7');
+    const whyEl = document.getElementById('sec6GuideWhy');
+    if (t5) {
+      t5.textContent = zh ? '五个评测维度' : '5 Evaluation Dimensions';
+      t5.classList.toggle('active', s6.guideTab === 'dims');
+      t5.setAttribute('aria-selected', String(s6.guideTab === 'dims'));
+    }
+    if (t7) {
+      t7.textContent = zh ? '七项代表能力' : '7 Capabilities';
+      t7.classList.toggle('active', s6.guideTab === 'caps');
+      t7.setAttribute('aria-selected', String(s6.guideTab === 'caps'));
+    }
+    if (whyEl) {
+      whyEl.textContent = s6.guideTab === 'dims'
+        ? (zh ? '为什么需要评测这五个维度？' : 'Why evaluate across these five dimensions?')
+        : (zh ? '为什么需要考察这七项能力？' : 'Why test across these seven capabilities?');
+    }
+
+    if (s6.guideTab === 'dims') {
+      const total = s6.benchmarks.length || 42;
+      list.innerHTML = GUIDE_DIMS.map(d => {
+        const keys = METRIC_DEFS.filter(m => m.group === d.key).map(m => m.key);
+        const cnt = s6.benchmarks.length
+          ? s6.benchmarks.filter(b => keys.some(k => b.metrics?.[k] === 'full')).length
+          : 0;
+        const active = keys.every(k => s6.selectedMetrics.has(k));
+        return `
+          <button type="button" class="s6-guide-row${active ? ' is-active' : ''}" data-guide-dim="${d.key}">
+            <span class="s6-guide-num">${d.num}</span>
+            <span class="s6-guide-main">
+              <strong>${escHtml(zh ? d.zh : d.en)}</strong>
+              <span class="s6-guide-sub">${escHtml(zh ? d.subsZh : d.subsEn)} ↘</span>
+            </span>
+            <span class="s6-guide-q">${escHtml(zh ? d.qZh : d.qEn)}</span>
+            <span class="s6-guide-stat">${cnt}/${total}</span>
+          </button>
+        `;
+      }).join('');
+      list.querySelectorAll('[data-guide-dim]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = btn.dataset.guideDim;
+          const keys = METRIC_DEFS.filter(m => m.group === g).map(m => m.key);
+          const already = keys.every(k => s6.selectedMetrics.has(k)) && s6.selectedMetrics.size === keys.length;
+          s6.selectedMetrics.clear();
+          if (!already) {
+            keys.forEach(k => s6.selectedMetrics.add(k));
+            s6.expandedGroups.add(g);
+          }
+          syncStaticLabels();
+          refreshAtlasAndTable();
+          document.querySelector('#panel-bench .s6-atlas-shell')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    } else {
+      list.innerHTML = GUIDE_CAPS.map(c => {
+        const ax = RADAR_AXES[c.axisIdx];
+        const peak = Math.max(ax?.bestAgent || 0, ax?.bestNonAgent || 0);
+        const active = s6.activeAxis === c.axisIdx;
+        return `
+          <button type="button" class="s6-guide-row${active ? ' is-active' : ''}" data-guide-cap="${c.axisIdx}">
+            <span class="s6-guide-num">${c.num}</span>
+            <span class="s6-guide-main">
+              <strong>${escHtml(zh ? c.zh : c.en)}</strong>
+              <span class="s6-guide-sub">${escHtml(c.bench)} ↘</span>
+            </span>
+            <span class="s6-guide-q">${escHtml(zh ? c.qZh : c.qEn)}</span>
+            <span class="s6-guide-stat">${peak.toFixed(1)}%</span>
+          </button>
+        `;
+      }).join('');
+      list.querySelectorAll('[data-guide-cap]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          s6.activeAxis = Number(btn.dataset.guideCap);
+          s6.autoTour = false;
+          syncRadarTourBtn();
+          renderRadarStudio();
+          renderGuideTable();
+          document.getElementById('benchmark-results')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    }
+  }
+
   function refreshAtlasAndTable() {
+    renderGuideTable();
     renderMetricSpectrum();
     renderBenchPicker();
     renderEnhancedBenchmarksTable();
@@ -1447,10 +1818,20 @@
      MODULE 3: ANIMATED 7-AXIS CAPABILITY RADAR + 35-ENTRY LEADERBOARD
      ========================================================================== */
 
-  function radarCoord(axisIdx, pct, cx, cy, maxR) {
+  function radarRadius(pct, maxR, r0 = 26) {
+    return r0 + clamp01(pct / 100) * (maxR - r0);
+  }
+
+  function radarCoord(axisIdx, pct, cx, cy, maxR, r0 = 26) {
     const angle = -Math.PI / 2 + (axisIdx * Math.PI * 2) / RADAR_AXES.length;
-    const r = (clamp01(pct / 85) * maxR);
-    return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), angle };
+    const r = radarRadius(pct, maxR, r0);
+    return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), angle, r };
+  }
+
+  function formatAxisSr(sr, ax) {
+    const dp = ax?.dp ?? 1;
+    if (ax?.key === 'mem' && (sr === 2 || sr === 0)) return `${sr.toFixed(0)}%`;
+    return `${sr.toFixed(dp)}%`;
   }
 
   function entryMatchesRadarFilter(entry, axis) {
@@ -1462,131 +1843,190 @@
     return entry.family === f;
   }
 
+  function computeContourOffsets(entries, ax) {
+    // Shift ONLY dots within ~6.5 pp of each other along the equal-SR contour; keep isolated/lead vertices on the spoke
+    const n = entries.length;
+    const offsets = new Array(n).fill(0);
+    let i = 0;
+    while (i < n) {
+      let j = i;
+      while (j + 1 < n && Math.abs(entries[j].sr - entries[j + 1].sr) <= 6.2) j++;
+      const cnt = j - i + 1;
+      if (cnt === 2) {
+        const aIsLead = (entries[i].group === 'agent' && entries[i].sr === ax.bestAgent)
+          || (entries[i].group === 'nonagent' && entries[i].sr === ax.bestNonAgent);
+        const sameSr = Math.abs(entries[i].sr - entries[j].sr) < 0.01;
+        if (aIsLead && !sameSr) {
+          offsets[i] = 0;
+          offsets[j] = 10.5;
+        } else {
+          offsets[i] = -6.5;
+          offsets[j] = 6.5;
+        }
+      } else if (cnt === 3) {
+        // Put the #1 lead dot dead-center on spoke, and flank the other two symmetrically along the contour
+        offsets[i] = 0;
+        offsets[i + 1] = -10.5;
+        offsets[i + 2] = 10.5;
+      } else if (cnt > 3) {
+        for (let k = 0; k < cnt; k++) offsets[i + k] = (k - (cnt - 1) / 2) * 8.5;
+      }
+      i = j + 1;
+    }
+    return offsets;
+  }
+
   function renderRadarSvg() {
     const svg = document.getElementById('sec6RadarSvg');
     if (!svg) return;
     const zh = isZh();
     const dark = isDark();
-    const cx = 230, cy = 205, maxR = 132;
-    const levels = [20, 40, 60, 80];
+    const cx = 268, cy = 207, r0 = 26, maxR = 144;
+    const levels = [0, 20, 40, 60, 80, 100];
 
-    const ringStroke = dark ? 'rgba(148,163,184,0.18)' : 'rgba(23,35,60,0.11)';
-    const ringFill = dark ? 'rgba(30,41,59,0.34)' : 'rgba(241,245,252,0.55)';
-    const labelColor = dark ? '#C6D2E5' : '#17233C';
+    const ringStroke = dark ? 'rgba(148,163,184,0.20)' : 'rgba(23,35,60,0.12)';
+    const bandEven = dark ? 'rgba(30,41,59,0.40)' : 'rgba(241,245,252,0.72)';
+    const bandOdd = dark ? 'rgba(22,31,46,0.24)' : 'rgba(255,255,255,0.82)';
+    const innerBg = dark ? '#172131' : '#ffffff';
+    const labelColor = dark ? '#D6E0F0' : '#17233C';
     const muted = dark ? '#90A0B8' : '#59677B';
     const agentStroke = dark ? '#9DB2FF' : '#4f46e5';
     const nonStroke = dark ? '#5ED0A5' : '#0f766e';
 
     let html = `<defs>
       <radialGradient id="s6RadarGlow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#4263EB" stop-opacity="${dark ? '0.16' : '0.09'}"/>
+        <stop offset="0%" stop-color="#4263EB" stop-opacity="${dark ? '0.14' : '0.07'}"/>
         <stop offset="100%" stop-color="#4263EB" stop-opacity="0"/>
       </radialGradient>
-      <linearGradient id="s6SweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#4263EB" stop-opacity="0"/>
-        <stop offset="100%" stop-color="#4263EB" stop-opacity="${dark ? '0.22' : '0.13'}"/>
-      </linearGradient>
     </defs>`;
 
-    html += `<circle cx="${cx}" cy="${cy}" r="${maxR + 6}" fill="url(#s6RadarGlow)"/>`;
+    html += `<circle cx="${cx}" cy="${cy}" r="${maxR + 4}" fill="url(#s6RadarGlow)"/>`;
 
+    // Concentric heptagons: 100% down to 0% (matching Paper Fig. 13 exact 0–100% scale)
     for (let li = levels.length - 1; li >= 0; li--) {
       const lv = levels[li];
       const pts = RADAR_AXES.map((_, i) => {
-        const p = radarCoord(i, lv, cx, cy, maxR);
+        const p = radarCoord(i, lv, cx, cy, maxR, r0);
         return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
       }).join(' ');
-      html += `<polygon points="${pts}" fill="${li % 2 === 1 ? ringFill : 'none'}" stroke="${ringStroke}" stroke-width="1"/>`;
-      const tick = radarCoord(0, lv, cx, cy, maxR);
-      html += `<text x="${(tick.x + 5).toFixed(1)}" y="${(tick.y + 3).toFixed(1)}" fill="${muted}" font-size="9" font-family="Geist Mono, monospace">${lv}%</text>`;
+      const fill = lv === 0 ? innerBg : (li % 2 === 1 ? bandEven : bandOdd);
+      html += `<polygon points="${pts}" fill="${fill}" stroke="${ringStroke}" stroke-width="${lv === 0 || lv === 100 ? 1.25 : 0.95}"/>`;
     }
 
+    // Active axis highlight sector (between 0% inner ring and 100% outer ring)
     const activeAngle = -Math.PI / 2 + (s6.activeAxis * Math.PI * 2) / RADAR_AXES.length;
     const halfStep = Math.PI / RADAR_AXES.length;
-    const wx1 = cx + (maxR + 4) * Math.cos(activeAngle - halfStep);
-    const wy1 = cy + (maxR + 4) * Math.sin(activeAngle - halfStep);
-    const wx2 = cx + (maxR + 4) * Math.cos(activeAngle + halfStep);
-    const wy2 = cy + (maxR + 4) * Math.sin(activeAngle + halfStep);
-    html += `<path d="M ${cx} ${cy} L ${wx1.toFixed(1)} ${wy1.toFixed(1)} A ${maxR + 4} ${maxR + 4} 0 0 1 ${wx2.toFixed(1)} ${wy2.toFixed(1)} Z" fill="${dark ? 'rgba(157,178,255,0.13)' : 'rgba(66,99,235,0.08)'}" class="s6-radar-wedge"/>`;
+    const a1 = activeAngle - halfStep, a2 = activeAngle + halfStep;
+    const pIn1 = `${(cx + r0 * Math.cos(a1)).toFixed(1)} ${(cy + r0 * Math.sin(a1)).toFixed(1)}`;
+    const pOut1 = `${(cx + maxR * Math.cos(a1)).toFixed(1)} ${(cy + maxR * Math.sin(a1)).toFixed(1)}`;
+    const pOut2 = `${(cx + maxR * Math.cos(a2)).toFixed(1)} ${(cy + maxR * Math.sin(a2)).toFixed(1)}`;
+    const pIn2 = `${(cx + r0 * Math.cos(a2)).toFixed(1)} ${(cy + r0 * Math.sin(a2)).toFixed(1)}`;
+    html += `<path d="M ${pIn1} L ${pOut1} A ${maxR} ${maxR} 0 0 1 ${pOut2} L ${pIn2} A ${r0} ${r0} 0 0 0 ${pIn1} Z" fill="${dark ? 'rgba(157,178,255,0.12)' : 'rgba(66,99,235,0.075)'}" class="s6-radar-wedge"/>`;
 
-    if (!reducedMotion()) {
-      html += `<g class="s6-radar-sweep" style="transform-origin:${cx}px ${cy}px">
-        <path d="M ${cx} ${cy} L ${cx} ${cy - maxR} A ${maxR} ${maxR} 0 0 1 ${(cx + maxR * 0.42).toFixed(1)} ${(cy - maxR * 0.90).toFixed(1)} Z" fill="url(#s6SweepGrad)"/>
-      </g>`;
-    }
-
+    // 7 radial spokes from 0% inner heptagon to 100% outer heptagon
     RADAR_AXES.forEach((ax, i) => {
-      const tip = radarCoord(i, 85, cx, cy, maxR);
+      const p0 = radarCoord(i, 0, cx, cy, maxR, r0);
+      const p1 = radarCoord(i, 100, cx, cy, maxR, r0);
       const isAct = i === s6.activeAxis;
       const dimH2H = s6.radarFilter === 'h2h' && !ax.headToHead;
-      html += `<line x1="${cx}" y1="${cy}" x2="${tip.x.toFixed(1)}" y2="${tip.y.toFixed(1)}"
+      html += `<line x1="${p0.x.toFixed(1)}" y1="${p0.y.toFixed(1)}" x2="${p1.x.toFixed(1)}" y2="${p1.y.toFixed(1)}"
         stroke="${isAct ? (dark ? '#9DB2FF' : '#4263EB') : ringStroke}"
         stroke-width="${isAct ? 1.8 : 1}" stroke-dasharray="${isAct ? '' : '3 3'}" opacity="${dimH2H ? 0.3 : 1}"/>`;
+      html += `<circle cx="${p1.x.toFixed(1)}" cy="${p1.y.toFixed(1)}" r="${isAct ? 3.0 : 2.1}" fill="${isAct ? (dark ? '#9DB2FF' : '#4263EB') : muted}" opacity="${dimH2H ? 0.3 : 0.72}"/>`;
     });
 
-    const showAgentEnv = s6.radarFilter === 'all' || s6.radarFilter === 'h2h' || s6.radarFilter === 'agent';
-    const showNonAgentEnv = s6.radarFilter === 'all' || s6.radarFilter === 'h2h' || s6.radarFilter === 'nonagent';
+    // Percentage scale ticks placed strictly in the empty bottom vertical gap (between WBC and HRI) — ZERO overlap!
+    const apothemFactor = Math.cos(Math.PI / RADAR_AXES.length);
+    levels.forEach(lv => {
+      const r = radarRadius(lv, maxR, r0);
+      const ty = cy + r * apothemFactor;
+      html += `<line x1="${cx}" y1="${(ty - 2.5).toFixed(1)}" x2="${cx}" y2="${(ty + 2.5).toFixed(1)}" stroke="${muted}" stroke-width="1" opacity="0.55"/>`;
+      html += `<text x="${cx}" y="${(ty - 4).toFixed(1)}" text-anchor="middle" fill="${muted}" font-size="9.2" font-weight="600" font-family="Geist Mono, monospace">${lv}%</text>`;
+    });
 
-    if (showNonAgentEnv) {
-      const pts = RADAR_AXES.map((ax, i) => {
-        const p = radarCoord(i, ax.bestNonAgent ?? 0, cx, cy, maxR);
-        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
-      }).join(' ');
-      html += `<polygon points="${pts}" fill="${dark ? 'rgba(94,208,165,0.14)' : 'rgba(15,118,110,0.12)'}" stroke="${nonStroke}" stroke-width="2.1" class="s6-env-poly"/>`;
-    }
-    if (showAgentEnv) {
-      const pts = RADAR_AXES.map((ax, i) => {
-        const p = radarCoord(i, ax.bestAgent ?? 0, cx, cy, maxR);
-        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
-      }).join(' ');
-      html += `<polygon points="${pts}" fill="${dark ? 'rgba(157,178,255,0.12)' : 'rgba(79,70,229,0.10)'}" stroke="${agentStroke}" stroke-width="2.1" stroke-dasharray="6 4" class="s6-env-poly"/>`;
-    }
+    const showAgentEnv = s6.radarFilter === 'all' || s6.radarFilter === 'agent' || s6.radarFilter === 'Agent' || s6.radarFilter === 'Hybrid system';
+    const showNonAgentEnv = s6.radarFilter === 'all' || s6.radarFilter === 'nonagent' || s6.radarFilter === 'WAM' || s6.radarFilter === 'VLA' || s6.radarFilter === 'Other learned policy' || s6.radarFilter === 'RL policy';
 
+    // Interrupted envelope lines: connect ONLY adjacent axes where BOTH report results (NEVER drop to 0%!)
+    const drawInterrupted = (getter, stroke, dash) => {
+      const N = RADAR_AXES.length;
+      for (let i = 0; i < N; i++) {
+        const j = (i + 1) % N;
+        const v1 = getter(RADAR_AXES[i]);
+        const v2 = getter(RADAR_AXES[j]);
+        if (v1 == null || v2 == null) continue;
+        const p1 = radarCoord(i, v1, cx, cy, maxR, r0);
+        const p2 = radarCoord(j, v2, cx, cy, maxR, r0);
+        html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}"
+          stroke="${stroke}" stroke-width="2.3" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''} class="s6-env-poly"/>`;
+      }
+    };
+
+    if (showNonAgentEnv) drawInterrupted(ax => ax.bestNonAgent, nonStroke, '');
+    if (showAgentEnv) drawInterrupted(ax => ax.bestAgent, agentStroke, '6 4');
+
+    // Plot all 35 Table C.1 entries at exact SR radial contours with tangential de-overlap only where needed
     RADAR_AXES.forEach((ax, i) => {
       const baseAngle = -Math.PI / 2 + (i * Math.PI * 2) / RADAR_AXES.length;
-      if (showAgentEnv && ax.bestAgent == null) {
-        html += `<circle cx="${(cx + Math.cos(baseAngle) * 7).toFixed(1)}" cy="${(cy + Math.sin(baseAngle) * 7).toFixed(1)}" r="3.4" fill="${dark ? '#192334' : '#ffffff'}" stroke="${agentStroke}" stroke-width="1.5" opacity="0.88"/>`;
-      }
-      if (showNonAgentEnv && ax.bestNonAgent == null) {
-        html += `<circle cx="${(cx + Math.cos(baseAngle) * 7).toFixed(1)}" cy="${(cy + Math.sin(baseAngle) * 7).toFixed(1)}" r="3.4" fill="${dark ? '#192334' : '#ffffff'}" stroke="${nonStroke}" stroke-width="1.5" opacity="0.88"/>`;
-      }
-      ax.entries.forEach((entry, ei) => {
+      const ux = Math.cos(baseAngle), uy = Math.sin(baseAngle);
+      const tx = -uy, ty = ux; // tangent unit vector along equal-SR contour
+      const offsets = computeContourOffsets(ax.entries, ax);
+      const isActAxis = i === s6.activeAxis;
+
+      // Draw lower-ranked dots first so #1 lead dots sit cleanly on top
+      for (let ei = ax.entries.length - 1; ei >= 0; ei--) {
+        const entry = ax.entries[ei];
         const match = entryMatchesRadarFilter(entry, ax);
         const fam = FAMILY_META[entry.family] || { color: '#64748b' };
-        const jitter = (ei - 2) * 0.048;
-        const r = clamp01(entry.sr / 85) * maxR;
-        const x = cx + r * Math.cos(baseAngle + jitter);
-        const y = cy + r * Math.sin(baseAngle + jitter);
-        const isActAxis = i === s6.activeAxis;
-        const rad = entry.rank === 1 ? (isActAxis ? 6.2 : 5.2) : (isActAxis ? 4.8 : 4.0);
+        const r = radarRadius(entry.sr, maxR, r0);
+        const off = offsets[ei] || 0;
+        const x = cx + r * ux + off * tx;
+        const y = cy + r * uy + off * ty;
+        const isGroupLead = (entry.group === 'agent' && entry.sr === ax.bestAgent)
+          || (entry.group === 'nonagent' && entry.sr === ax.bestNonAgent);
+        const rad = entry.rank === 1 ? (isActAxis ? 6.0 : 5.2) : (isGroupLead ? 4.9 : (isActAxis ? 4.5 : 4.0));
+        const ringCol = isGroupLead
+          ? (entry.group === 'agent' ? agentStroke : nonStroke)
+          : (dark ? '#172131' : '#ffffff');
+
         if (isActAxis && entry.rank === 1 && match) {
           html += `<circle class="s6-radar-pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.5" fill="none" stroke="${fam.color}" stroke-width="1.8"/>`;
         }
         html += `<circle class="s6-radar-dot" data-ax="${i}" data-ei="${ei}"
           cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}"
-          fill="${fam.color}" stroke="${dark ? '#192334' : '#ffffff'}" stroke-width="${entry.rank === 1 ? 1.8 : 1.2}"
-          opacity="${match ? (isActAxis ? 1 : 0.85) : 0.14}"/>`;
-      });
+          fill="${fam.color}" stroke="${ringCol}" stroke-width="${isGroupLead ? 1.9 : 1.25}"
+          opacity="${match ? (isActAxis ? 1 : 0.90) : 0.14}"/>`;
+      }
     });
 
+    // Dedicated non-overlapping outer label positions (guaranteed clear of the 100% heptagon on all 7 axes)
+    const labelLayout = [
+      { x: 268, y: 22,  anchor: 'middle', lx1: 268, ly1: 59,  lx2: 268, ly2: 44 },  // 0: Active Perception (top)
+      { x: 400, y: 102, anchor: 'start',  lx1: 384, ly1: 114, lx2: 395, ly2: 107 }, // 1: Memory (upper-right)
+      { x: 423, y: 231, anchor: 'start',  lx1: 412, ly1: 240, lx2: 419, ly2: 240 }, // 2: Fine Manipulation (lower-right)
+      { x: 344, y: 362, anchor: 'start',  lx1: 333, ly1: 340, lx2: 340, ly2: 353 }, // 3: Whole-Body Coordination (bottom-right)
+      { x: 192, y: 362, anchor: 'end',    lx1: 203, ly1: 340, lx2: 196, ly2: 353 }, // 4: Human-Robot Interaction (bottom-left)
+      { x: 113, y: 231, anchor: 'end',    lx1: 124, ly1: 240, lx2: 117, ly2: 240 }, // 5: Generalization (lower-left)
+      { x: 136, y: 102, anchor: 'end',    lx1: 152, ly1: 114, lx2: 141, ly2: 107 }, // 6: Long-Horizon Planning (upper-left)
+    ];
+
     RADAR_AXES.forEach((ax, i) => {
-      const lblPos = radarCoord(i, 102, cx, cy, maxR);
+      const pos = labelLayout[i];
       const isAct = i === s6.activeAxis;
       const lines = (zh ? ax.shortZh : ax.shortEn).split('\n');
-      const anchor = Math.abs(lblPos.x - cx) < 16 ? 'middle' : (lblPos.x > cx ? 'start' : 'end');
-      const ox = anchor === 'start' ? 4 : (anchor === 'end' ? -4 : 0);
       const dimH2H = s6.radarFilter === 'h2h' && !ax.headToHead;
 
       html += `<g class="s6-radar-lbl${isAct ? ' is-active' : ''}" data-ax-select="${i}" role="button" tabindex="0" opacity="${dimH2H ? 0.35 : 1}">`;
+      html += `<line x1="${pos.lx1}" y1="${pos.ly1}" x2="${pos.lx2}" y2="${pos.ly2}" stroke="${isAct ? (dark ? '#9DB2FF' : '#4263EB') : ringStroke}" stroke-width="${isAct ? 1.4 : 1}"/>`;
       lines.forEach((ln, li) => {
-        const dy = (li - (lines.length - 1) / 2) * 13;
-        html += `<text x="${(lblPos.x + ox).toFixed(1)}" y="${(lblPos.y + dy).toFixed(1)}" text-anchor="${anchor}"
+        const y = pos.y + li * 13.5;
+        html += `<text x="${pos.x}" y="${y.toFixed(1)}" text-anchor="${pos.anchor}"
           fill="${isAct ? (dark ? '#9DB2FF' : '#294CC8') : labelColor}"
-          font-size="${isAct ? 11.5 : 10.8}" font-weight="${isAct ? 700 : 600}" font-family="Mona Sans, PingFang SC, sans-serif">${escHtml(ln)}</text>`;
+          font-size="${isAct ? 11.6 : 11.0}" font-weight="${isAct ? 700 : 600}" font-family="Mona Sans, PingFang SC, sans-serif">${escHtml(ln)}</text>`;
       });
-      const badgeY = lblPos.y + (lines.length * 6.5) + 8;
-      html += `<text x="${(lblPos.x + ox).toFixed(1)}" y="${badgeY.toFixed(1)}" text-anchor="${anchor}"
-        fill="${muted}" font-size="8.6" font-weight="600" font-family="Geist Mono, monospace">${escHtml(ax.bench.split(' ')[0])}</text>`;
+      const badgeY = pos.y + lines.length * 13.5 + 1;
+      html += `<text x="${pos.x}" y="${badgeY.toFixed(1)}" text-anchor="${pos.anchor}"
+        fill="${muted}" font-size="9.0" font-weight="600" font-family="Geist Mono, monospace">${escHtml(ax.bench)}</text>`;
       html += `</g>`;
     });
 
@@ -1614,7 +2054,7 @@
         if (!tip || !stage) return;
         const fam = FAMILY_META[entry.family] || { color: '#64748b', en: entry.family, zh: entry.family };
         tip.innerHTML = `
-          <div class="s6-rt-name">#${entry.rank} ${escHtml(entry.name)} <b>${entry.sr.toFixed(1)}%</b></div>
+          <div class="s6-rt-name">#${entry.rank} ${escHtml(entry.name)} <b>${formatAxisSr(entry.sr, ax)}</b></div>
           <div class="s6-rt-sub"><span class="s6-emb-dot" style="background:${fam.color}"></span>${escHtml(zh ? fam.zh : fam.en)} · ${escHtml(ax.bench)}</div>
         `;
         const sr = stage.getBoundingClientRect();
@@ -1658,15 +2098,14 @@
             <div class="s6-lb-top">
               <span class="s6-lb-name">${escHtml(entry.name)}</span>
               <span class="s6-lb-tags">
-                <span class="s6-fam-chip" style="--fc:${fam.color}">${escHtml(zh ? fam.zh : entry.family)}</span>
-                <span class="s6-grp-chip ${isAgent ? 'is-agent' : 'is-non'}">${isAgent ? (zh ? '智能体' : 'Agent') : (zh ? '策略' : 'Policy')}</span>
+                <span class="s6-fam-chip" style="--fc:${fam.color}" title="${escHtml(zh ? (fam.tipZh || fam.zh) : (fam.tipEn || fam.en))}">${escHtml(zh ? fam.zh : fam.en)}</span>
               </span>
             </div>
             <div class="s6-lb-track">
               <span class="s6-lb-fill ${isAgent ? 'is-agent' : 'is-non'}" style="width:${Math.max(entry.sr, 1.5)}%"></span>
             </div>
           </div>
-          <span class="s6-lb-sr">${entry.sr.toFixed(1)}%</span>
+          <span class="s6-lb-sr">${formatAxisSr(entry.sr, ax)}</span>
         </div>
       `;
     }).join('');
@@ -1681,11 +2120,18 @@
 
     box.innerHTML = `
       <div class="s6-lb-head">
-        <div class="s6-lb-kicker">${ax.code} · ${escHtml(zh ? ax.zh : ax.en)} ${h2hBadge}</div>
-        <div class="s6-lb-meta">${benchChip} · <span>${escHtml(zh ? ax.ifaceZh : ax.ifaceEn)}</span></div>
+        <div class="s6-lb-kicker">${escHtml(zh ? ax.zh : ax.en)}</div>
+        <div class="s6-lb-meta">
+          <div class="s6-lb-meta-row">
+            ${benchChip}
+            <span class="s6-top5-pill">Top-5</span>
+          </div>
+          <div class="s6-lb-iface">${escHtml(zh ? ax.ifaceZh : ax.ifaceEn)}</div>
+        </div>
       </div>
 
       <div class="s6-lb-list">${barsHtml}</div>
+      ${ax.sourceNote ? `<div class="s6-lb-src">${escHtml(zh ? ax.sourceNote[1] : ax.sourceNote[0])} (<a href="${ax.sourceNote[2]}" target="_blank" rel="noopener noreferrer">openai.com/index/voyager ↗</a>)</div>` : ''}
 
       <div class="s6-cf-card">
         <div class="s6-cf-head">
@@ -1700,10 +2146,11 @@
     const deck = document.getElementById('sec6AxisDeck');
     if (!deck) return;
     const zh = isZh();
-    deck.innerHTML = RADAR_AXES.map((ax, i) => {
+    const order = [6, 0, 1, 2, 3, 4, 5];
+    deck.innerHTML = order.map(i => {
+      const ax = RADAR_AXES[i];
+      if (!ax) return '';
       const act = i === s6.activeAxis;
-      const aTxt = ax.bestAgent != null ? `${ax.bestAgent.toFixed(1)}%` : '—';
-      const nTxt = ax.bestNonAgent != null ? `${ax.bestNonAgent.toFixed(1)}%` : '—';
       return `
         <button type="button" class="s6-ax-card${act ? ' is-active' : ''}${ax.headToHead ? ' is-h2h' : ''}"
           data-ax="${i}" aria-pressed="${act}">
@@ -1711,10 +2158,6 @@
             <span class="s6-ax-title">${escHtml(zh ? ax.zh : ax.en)}</span>
           </span>
           <span class="s6-ax-bench">${escHtml(ax.bench)}</span>
-          <span class="s6-ax-scores">
-            <span class="sc-a">A ${aTxt}</span>
-            <span class="sc-n">P ${nTxt}</span>
-          </span>
         </button>
       `;
     }).join('');
@@ -1804,53 +2247,88 @@
       cycleBtn.setAttribute('aria-pressed', String(s6.autoCycle));
     }
 
+    const nTot = s6.benchmarks.length || 42;
     const atlasTitle = document.getElementById('sec6AtlasRailTitle');
-    if (atlasTitle) atlasTitle.textContent = zh ? `${s6.benchmarks.length || 41} 基准全景图谱` : `${s6.benchmarks.length || 41}-Benchmark Atlas`;
+    if (atlasTitle) atlasTitle.textContent = zh ? `${nTot} 基准全景图谱` : `${nTot}-Benchmark Atlas`;
 
-    const aEmb = document.getElementById('sec6AtlasByEmb');
-    const aRich = document.getElementById('sec6AtlasByRich');
+    const aScat = document.getElementById('sec6AtlasByScatter');
     const aMat = document.getElementById('sec6AtlasByMatrix');
-    if (aEmb) {
-      aEmb.textContent = zh ? '按本体' : 'By Embodiment';
-      aEmb.classList.toggle('active', s6.atlasMode === 'embodiment');
-      aEmb.setAttribute('aria-pressed', String(s6.atlasMode === 'embodiment'));
-    }
-    if (aRich) {
-      aRich.textContent = zh ? '按指标数' : 'By Richness';
-      aRich.classList.toggle('active', s6.atlasMode === 'richness');
-      aRich.setAttribute('aria-pressed', String(s6.atlasMode === 'richness'));
+    if (aScat) {
+      aScat.textContent = zh ? '气泡时间轴' : 'Bubble Timeline';
+      aScat.classList.toggle('active', s6.atlasMode === 'scatter');
+      aScat.setAttribute('aria-pressed', String(s6.atlasMode === 'scatter'));
     }
     if (aMat) {
-      aMat.textContent = zh ? `${s6.benchmarks.length || 41}×11 热力图` : `${s6.benchmarks.length || 41}×11 Heatmap`;
+      aMat.textContent = zh ? `${nTot}×11 热力图` : `${nTot}×11 Heatmap`;
       aMat.classList.toggle('active', s6.atlasMode === 'matrix');
       aMat.setAttribute('aria-pressed', String(s6.atlasMode === 'matrix'));
     }
 
     const detBtn = document.getElementById('sec6TableDetailBtn');
     if (detBtn) {
-      const all11 = s6.tableDetail === 'all11';
-      detBtn.textContent = all11 ? (zh ? '收起为 5 维' : '5-Group View') : (zh ? '展开 11 指标' : 'All 11 Metrics');
-      detBtn.classList.toggle('active', all11);
-      detBtn.setAttribute('aria-pressed', String(all11));
+      const allExp = s6.expandedGroups.size === 5;
+      detBtn.textContent = allExp ? (zh ? '收起为 5 维' : 'Collapse to 5') : (zh ? '全部展开 (11)' : 'Expand All (11)');
+      detBtn.classList.toggle('active', allExp);
+      detBtn.setAttribute('aria-pressed', String(allExp));
     }
 
+    const embCnt = key => s6.benchmarks.filter(b => b.embodiment === key).length;
+    const setCnt = key => s6.benchmarks.filter(b => b.setting === key).length;
     const atlasLeg = document.getElementById('sec6AtlasLegend');
     if (atlasLeg) {
+      const nW = embCnt('Wheeled') || 21;
+      const nB = embCnt('Bipedal') || 12;
+      const nQ = embCnt('Quadrupedal') || 4;
+      const nM = embCnt('Mixed') || 4;
+      const nS = setCnt('S') || 15;
+      const nSR = setCnt('S+R') || 24;
+      const nR = setCnt('R') || 2;
+      const sizeSamples = [
+        { n: null, lbl: zh ? '— (未报告)' : '— (N/A)', na: true },
+        { n: 1,    lbl: '1' },
+        { n: 10,   lbl: '10' },
+        { n: 100,  lbl: '100' },
+        { n: 1000, lbl: '1k' },
+      ];
+      const sizeRow = s6.atlasMode === 'scatter'
+        ? `<div class="s6-radar-leg-row s6-leg-size-row">
+             <span class="s6-leg-size-label">${zh ? '圆点大小 = 任务规模 (log₁₀):' : 'Bubble size = Tasks (log₁₀):'}</span>
+             ${sizeSamples.map(sp => {
+               const d = (radiusForTasks(sp.n) * 2).toFixed(1);
+               return `<span class="s6-leg-size-item"><i class="s6-leg-size-dot${sp.na ? ' is-na' : ''}" style="width:${d}px;height:${d}px"></i>${escHtml(sp.lbl)}</span>`;
+             }).join('')}
+           </div>`
+        : '';
       atlasLeg.innerHTML = zh
-        ? `<span><i class="s6-leg-dot" style="background:#3b5bdb"></i> 轮式 (20)</span>
-           <span><i class="s6-leg-dot" style="background:#795bd4"></i> 双足人形 (12)</span>
-           <span><i class="s6-leg-dot" style="background:#0f766e"></i> 四足 (4)</span>
-           <span><i class="s6-leg-dot" style="background:#d97706"></i> 多本体混合 (3)</span>
-           <span class="s6-leg-sep">·</span>
-           <span><i class="s6-leg-ring"></i> S+R / R</span>
-           <span><i class="s6-leg-spark"></i> 含安全/稳定</span>`
-        : `<span><i class="s6-leg-dot" style="background:#3b5bdb"></i> Wheeled (20)</span>
-           <span><i class="s6-leg-dot" style="background:#795bd4"></i> Bipedal (12)</span>
-           <span><i class="s6-leg-dot" style="background:#0f766e"></i> Quadrupedal (4)</span>
-           <span><i class="s6-leg-dot" style="background:#d97706"></i> Mixed (3)</span>
-           <span class="s6-leg-sep">·</span>
-           <span><i class="s6-leg-ring"></i> S+R / R</span>
-           <span><i class="s6-leg-spark"></i> Safety-scored</span>`;
+        ? `<div class="s6-radar-leg-row">
+             <span><i class="s6-leg-dot" style="background:#3b5bdb"></i> 轮式 (${nW})</span>
+             <span><i class="s6-leg-dot" style="background:#795bd4"></i> 双足人形 (${nB})</span>
+             <span><i class="s6-leg-dot" style="background:#0f766e"></i> 四足 (${nQ})</span>
+             <span><i class="s6-leg-dot" style="background:#d97706"></i> 多本体混合 (${nM})</span>
+             <span class="s6-leg-sep" aria-hidden="true">·</span>
+             <span><i class="s6-leg-sim"></i> 仅仿真 S (${nS})</span>
+             <span><i class="s6-leg-sr"></i> 仿真+实机 S+R (${nSR})</span>
+             <span><i class="s6-leg-real"></i> 纯实机 R (${nR})</span>
+           </div>
+           ${sizeRow}`
+        : `<div class="s6-radar-leg-row">
+             <span><i class="s6-leg-dot" style="background:#3b5bdb"></i> Wheeled (${nW})</span>
+             <span><i class="s6-leg-dot" style="background:#795bd4"></i> Bipedal (${nB})</span>
+             <span><i class="s6-leg-dot" style="background:#0f766e"></i> Quadrupedal (${nQ})</span>
+             <span><i class="s6-leg-dot" style="background:#d97706"></i> Mixed (${nM})</span>
+             <span class="s6-leg-sep" aria-hidden="true">·</span>
+             <span><i class="s6-leg-sim"></i> Sim only · S (${nS})</span>
+             <span><i class="s6-leg-sr"></i> Sim + Real · S+R (${nSR})</span>
+             <span><i class="s6-leg-real"></i> Real only · R (${nR})</span>
+           </div>
+           ${sizeRow}`;
+    }
+
+    const atlasCap = document.getElementById('sec6AtlasCaption');
+    if (atlasCap) {
+      atlasCap.innerHTML = zh
+        ? `<strong class="fig-lbl">${nTot} 基准全景图谱（表 1）。</strong> 本图按精确发布日期（横轴自左向右按年 → 月 → 具体日渐进展开）与评测指标覆盖数（纵轴 1/11–7/11，对应表 1 中的 11 项细分指标）展示全部 ${nTot} 个移动操作基准的演进分布与评测缺口。气泡<strong>填充颜色</strong>表示机器人本体（轮式、双足人形、四足、多本体混合）；气泡<strong>大小</strong>按 log₁₀ 比例编码基准任务规模（Tasks，1–1,000），其中<strong>虚线描边小圆（—）</strong>表示论文未报告任务数量；气泡<strong>外圈样式</strong>表示评测环境——<strong>无外圈</strong>为仅仿真（S），<strong>同色外圈</strong>为仿真+实机（S+R），<strong>红色外圈</strong>为纯实机（R）。点击上方 11 项指标圆环或任意气泡可联动筛选，也可切换至 ${nTot}×11 热力图查看逐项覆盖矩阵。`
+        : `<strong class="fig-lbl">${nTot}-Benchmark Atlas (Table 1).</strong> Overview of all ${nTot} mobile manipulation benchmarks plotted by exact publication date (progressive x-axis: yearly 2021–2025, monthly 2026.01–09, and exact calendar days 2026.10–12) against metric coverage (y-axis: 1/11–7/11 across the 11 evaluation metrics in Table 1), highlighting both the 2026 release surge and persistent evaluation gaps. Bubble <strong>fill color</strong> encodes robot embodiment (Wheeled, Bipedal, Quadrupedal, Mixed); bubble <strong>size</strong> encodes reported task scale on a log₁₀ scale (1–1,000), with a <strong>dashed border (—)</strong> marking suites with unreported task counts; and the <strong>outer ring</strong> encodes evaluation setting—<strong>no outer ring</strong> for simulation only (S), a <strong>same-color outer ring</strong> for simulation + real-world (S+R), and a <strong>red outer ring</strong> for real-world only (R). Click any metric ring above or bubble below to cross-filter, or switch to the ${nTot}×11 Heatmap for the full per-metric matrix.`;
     }
 
     const radarLeg = document.getElementById('sec6RadarLegend');
@@ -1858,14 +2336,18 @@
       const agAct = s6.radarFilter === 'agent' ? ' is-active' : '';
       const naAct = s6.radarFilter === 'nonagent' ? ' is-active' : '';
       radarLeg.innerHTML = `
-        <button type="button" class="s6-radar-leg-btn${agAct}" data-leg-rf="agent"><i class="s6-env-dash"></i> ${zh ? '智能体' : 'Agent-based'}</button>
-        <button type="button" class="s6-radar-leg-btn${naAct}" data-leg-rf="nonagent"><i class="s6-env-solid"></i> ${zh ? '非智能体' : 'Non-agent'}</button>
-        <span class="s6-leg-sep">·</span>
-        <span><i class="s6-leg-dot" style="background:#4f46e5"></i> ${zh ? '智能体' : 'Agent'}</span>
-        <span><i class="s6-leg-dot" style="background:#10b981"></i> ${zh ? '混合' : 'Hybrid'}</span>
-        <span><i class="s6-leg-dot" style="background:#ea580c"></i> WAM</span>
-        <span><i class="s6-leg-dot" style="background:#3b82f6"></i> VLA</span>
-        <span><i class="s6-leg-dot" style="background:#eab308"></i> ${zh ? '其他' : 'Policy'}</span>
+        <div class="s6-radar-leg-row">
+          <button type="button" class="s6-radar-leg-btn${agAct}" data-leg-rf="agent"><i class="s6-env-dash"></i> ${zh ? '智能体' : 'Agent-based'}</button>
+          <button type="button" class="s6-radar-leg-btn${naAct}" data-leg-rf="nonagent"><i class="s6-env-solid"></i> ${zh ? '非智能体' : 'Non-agent'}</button>
+        </div>
+        <div class="s6-radar-leg-row">
+          <span title="${escHtml(zh ? '大模型智能体' : 'LLM / VLM Agent')}"><i class="s6-leg-dot" style="background:#4f46e5"></i> ${zh ? '智能体' : 'Agent'}</span>
+          <span title="${escHtml(zh ? '智能体+策略混合系统' : 'Hybrid Agent + Policy')}"><i class="s6-leg-dot" style="background:#10b981"></i> ${zh ? '混合系统' : 'Hybrid'}</span>
+          <span title="${escHtml(zh ? '世界动作模型' : 'World-Action Model')}"><i class="s6-leg-dot" style="background:#ea580c"></i> WAM</span>
+          <span title="${escHtml(zh ? '视觉-语言-动作模型' : 'Vision-Language-Action')}"><i class="s6-leg-dot" style="background:#3b82f6"></i> VLA</span>
+          <span title="${escHtml(zh ? '视觉运动模仿策略（DP / ACT）' : 'Visuomotor policy (DP, ACT)')}"><i class="s6-leg-dot" style="background:#eab308"></i> ${zh ? '视觉运动策略' : 'Visuomotor'}</span>
+          <span title="${escHtml(zh ? '其他学习策略（Plan-Pop / Learn-Single）' : 'Other learned skill policies (Plan-Pop, Learn-Single)')}"><i class="s6-leg-dot" style="background:#ec4899"></i> ${zh ? '其他策略' : 'Others'}</span>
+        </div>
       `;
       radarLeg.querySelectorAll('[data-leg-rf]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1877,14 +2359,23 @@
       });
     }
 
+    const adaCapNote = document.getElementById('sec6AdaSourceNote');
+    if (adaCapNote) {
+      adaCapNote.innerHTML = zh
+        ? ` * GPT-Ada（BEHAVIOR-1K 2026：60.8%）数据来源：<a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a>。`
+        : ` * GPT-Ada (60.8% on BEHAVIOR-1K 2026) sourced from <a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a>.`;
+    }
+
     const search = document.getElementById('sec6BenchSearch');
-    if (search) search.placeholder = zh ? `搜索 ${s6.benchmarks.length || 41} 个基准…` : `Search ${s6.benchmarks.length || 41} benchmarks…`;
+    if (search) search.placeholder = zh ? `搜索 ${nTot} 个基准…` : `Search ${nTot} benchmarks…`;
 
     const sortSel = document.getElementById('sec6BenchSort');
     if (sortSel) {
-      sortSel.options[0].textContent = zh ? '默认排序' : 'Default Order';
-      sortSel.options[1].textContent = zh ? '最新优先' : 'Newest First';
-      sortSel.options[2].textContent = zh ? '指标覆盖 ↓' : 'Most Metrics ↓';
+      sortSel.options[0].textContent = zh ? '年份 ↑（最早）' : 'Year ↑ (Oldest)';
+      sortSel.options[1].textContent = zh ? '年份 ↓（最新）' : 'Year ↓ (Newest)';
+      sortSel.options[2].textContent = zh ? '按本体分组' : 'By Embodiment';
+      sortSel.options[3].textContent = zh ? '指标覆盖 ↓' : 'Most Metrics ↓';
+      sortSel.value = s6.sortBy;
     }
 
     const setMap = { ALL: ['All', '全部'], S: ['Sim', '仿真'], 'S+R': ['Sim+Real', '仿真+实机'], R: ['Real', '实机'] };
@@ -1895,12 +2386,12 @@
 
     const rfMap = {
       all: ['All (35)', '全部 (35)'],
-      h2h: ['Both Reported (3)', '两类均有 (3)'],
-      agent: ['Agent', '智能体'],
-      nonagent: ['Non-agent', '非智能体'],
+      Agent: ['Agent', '智能体'],
+      'Hybrid system': ['Hybrid', '混合系统'],
       WAM: ['WAM', 'WAM'],
       VLA: ['VLA', 'VLA'],
-      'Hybrid system': ['Hybrid', '混合'],
+      'Other learned policy': ['Visuomotor', '视觉运动策略'],
+      'RL policy': ['Others', '其他策略'],
     };
     document.querySelectorAll('#sec6RadarFilters .sel-btn').forEach(btn => {
       const m = rfMap[btn.dataset.rf];
@@ -2019,14 +2510,8 @@
       refreshAtlasAndTable();
     });
 
-    document.getElementById('sec6AtlasByEmb')?.addEventListener('click', () => {
-      s6.atlasMode = 'embodiment';
-      s6.matrixHoverMetricIdx = -1;
-      syncStaticLabels();
-      paintAtlasCanvas();
-    });
-    document.getElementById('sec6AtlasByRich')?.addEventListener('click', () => {
-      s6.atlasMode = 'richness';
+    document.getElementById('sec6AtlasByScatter')?.addEventListener('click', () => {
+      s6.atlasMode = 'scatter';
       s6.matrixHoverMetricIdx = -1;
       syncStaticLabels();
       paintAtlasCanvas();
@@ -2036,8 +2521,12 @@
       syncStaticLabels();
       paintAtlasCanvas();
     });
+    document.getElementById('sec6GuideTab5')?.addEventListener('click', () => { s6.guideTab = 'dims'; renderGuideTable(); });
+    document.getElementById('sec6GuideTab7')?.addEventListener('click', () => { s6.guideTab = 'caps'; renderGuideTable(); });
+
     document.getElementById('sec6TableDetailBtn')?.addEventListener('click', () => {
-      s6.tableDetail = s6.tableDetail === 'all11' ? 'groups' : 'all11';
+      if (s6.expandedGroups.size === 5) s6.expandedGroups.clear();
+      else ['comp', 'eff', 'safe', 'acc', 'adapt'].forEach(g => s6.expandedGroups.add(g));
       syncStaticLabels();
       renderEnhancedBenchmarksTable();
     });
@@ -2069,11 +2558,16 @@
           return (ri >= 0 && ri < s6.benchmarks.length && my >= g.padT) ? ri : -1;
         }
         s6.matrixHoverMetricIdx = -1;
-        let best = -1, bestD = 16;
+        let best = -1, bestScore = Infinity;
         for (let i = 0; i < s6.atlasNodes.length; i++) {
           const n = s6.atlasNodes[i];
           const d = Math.hypot(mx - n.x, my - n.y);
-          if (d < Math.max(n.r + 5, 13) && d < bestD) { best = i; bestD = d; }
+          const hitR = Math.max(n.r + 4, 11);
+          if (d <= hitR) {
+            // Prefer smaller foreground bubbles drawn on top, then closer center
+            const score = n.r * 0.45 + d;
+            if (score < bestScore) { best = i; bestScore = score; }
+          }
         }
         return best;
       };
@@ -2143,6 +2637,7 @@
     }
     bindEvents();
     syncStaticLabels();
+    renderGuideTable();
     renderArenaTelemetry();
     loadScenarioMedia(false);
     renderRadarStudio();

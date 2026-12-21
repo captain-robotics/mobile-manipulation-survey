@@ -2108,9 +2108,6 @@ function renderStacks() {
     state.activeStack === 'all' ? s.tone : state.activeStack,
     state.activeStack === 'all' ? s.progress : undefined
   );
-
-  document.getElementById('toolRefs').innerHTML = renderInlineRefs(['guo2026fastrua', 'song2026mobilerua']);
-  document.getElementById('policyRefs').innerHTML = renderInlineRefs(['xue2026ora', 'pi2026pi1']);
 }
 
 /* ---------- Data, benchmarks and applications ---------- */

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { FRIDGE, TABLE, handleAt, makeDoor, makeWipe } from './game-motion.js';
 import { buildGameProps } from './game-props.js';
-import { gameCopy } from './games-i18n.js';
+import { gameCopy } from './games-i18n.js?v=20261221-r11b';
 
 const clampX = x => THREE.MathUtils.clamp(x,-TABLE.limit,TABLE.limit);
 const all = [-TABLE.limit,TABLE.limit];

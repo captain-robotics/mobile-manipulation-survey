@@ -1,5 +1,5 @@
 import { Vector3 } from 'three';
-import { gameCopy } from './games-i18n.js';
+import { gameCopy } from './games-i18n.js?v=20261221-r11b';
 
 export function addHeroHint({ viewport, capacity, camera, preview }) {
   const hud = document.createElement('div');

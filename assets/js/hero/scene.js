@@ -3,10 +3,10 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { WORLD as RAW_WORLD, KIN as RAW_KIN, createCoordinator } from './coord.js';
 import { buildMorphi } from './robot.js';
-import { addHeroHint } from './hero-hint.js';
-import { addGame } from './games.js';
+import { addHeroHint } from './hero-hint.js?v=20261221-r11b';
+import { addGame } from './games.js?v=20261221-r11b';
 import { FRIDGE } from './game-motion.js';
-import { gameCopy, gamePhase, localizeGames } from './games-i18n.js';
+import { gameCopy, gamePhase, localizeGames } from './games-i18n.js?v=20261221-r11b';
 import { buildRoom } from './room.js';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

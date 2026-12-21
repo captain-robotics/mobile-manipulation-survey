@@ -107,10 +107,10 @@
    "turns": [
     {
      "speaker": "generalist",
-     "en": "Skydive reacts in real time, and Fast-RUA generates commands in under a second.",
-     "zh": "Skydive 能实时响应，Fast-RUA 生成指令用时不到一秒。",
-     "lead": "Skydive reacts in real time",
-     "leadZh": "Skydive 能实时响应",
+     "en": "Streaming inference and post-training are reducing response latency, with some robot agents now generating tool calls in under a second.",
+     "zh": "流式推理与模型后训练正在缩短智能体的响应延迟，部分机器人智能体已能在一秒内生成工具调用指令。",
+     "lead": "Streaming inference and post-training",
+     "leadZh": "流式推理与模型后训练",
      "cite": [
       "openai2026skydive",
       "guo2026fastrua"
@@ -120,7 +120,7 @@
     {
      "speaker": "specialist",
      "en": "Fine manipulation requires rapid, continuous corrections that action policies can learn directly.",
-     "zh": "精细操作需要快速、持续地修正动作。动作策略可以直接学会这些调整。",
+     "zh": "精细操作需要快速、持续地修正动作，动作策略可以直接学会这些调整。",
      "lead": "rapid, continuous corrections",
      "leadZh": "快速、持续地修正动作",
      "cite": [],

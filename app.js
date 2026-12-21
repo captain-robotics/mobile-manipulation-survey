@@ -63,7 +63,7 @@ function ifigGo(href, event) {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
-const IFIG_VER = 'v=20261221-r9';
+const IFIG_VER = 'v=20261221-r9b';
 function mountInteractiveFigure(fig) {
   // One mount per figure: the lazy observer and jump links (e.g. the evaluation
   // overview selecting a Fig. 13 band) may both ask for it.
@@ -3251,7 +3251,7 @@ const EVAL_CAP_CLUSTERS = [
   { key: 'capGroup2', tone: 'controlling', bands: ['d', 'e'] },
   { key: 'capGroup3', tone: 'acting', bands: ['f', 'g'] },
 ];
-const EVAL_FIG13_URL = 'assets/ifig/fig13bars/benchmark-topn.json?v=20261221-r9';
+const EVAL_FIG13_URL = 'assets/ifig/fig13bars/benchmark-topn.json?v=20261221-r9b';
 let EVAL_FIG13 = null;
 let EVAL_FIG13_PROMISE = null;
 function loadEvalFig13() {
@@ -3786,8 +3786,8 @@ function renderTimelineOverlay(svgId, nodes, opts = {}) {
 async function init() {
   try {
     const [pRes, tRes, tlRes] = await Promise.all([
-      fetch('data/papers.json?v=20261221-r9'),
-      fetch('data/tables.json?v=20261221-r9'),
+      fetch('data/papers.json?v=20261221-r9b'),
+      fetch('data/tables.json?v=20261221-r9b'),
       fetch('data/timeline-nodes.json?v=20261220-r3')
     ]);
     const pData = await pRes.json();

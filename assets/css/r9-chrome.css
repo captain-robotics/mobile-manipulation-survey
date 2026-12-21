@@ -556,3 +556,18 @@ html[data-line-relax] .clean-figure figcaption { line-height: calc(1.62 + var(--
 html[data-line-relax][lang^="zh"] .clean-figure figcaption { line-height: calc(1.72 + var(--leading-add)); }
 html[data-line-relax] .table-note { line-height: calc(1.68 + var(--leading-add)); }
 html[data-line-relax] :is(.q-triptych-body, .hairline-3col p, .eval-takeaway-body) { line-height: calc(1.62 + var(--leading-add)); }
+
+/* Neon R9 review M1: one flush control rail on phones (34px, 32px below 375px). */
+@media (max-width: 500px) {
+  .lang-pill { height: 34px; }
+  .lang-pill button { font-size: 11.5px; }
+  .masthead-act-btn { height: 34px; }
+}
+@media (max-width: 374.98px) {
+  .masthead-inner { gap: 6px; padding-inline: 8px; }
+  .masthead-right { gap: 4px; }
+  .masthead-act-btn { height: 32px; padding: 0 6px; font-size: 11px; gap: 4px; }
+  .lang-pill { height: 32px; }
+}
+/* Neon R9 review N1: keep the bold term in the TL;DR unhyphenated. */
+#coverHero .cover-tldr-body strong { -webkit-hyphens: none; hyphens: none; }

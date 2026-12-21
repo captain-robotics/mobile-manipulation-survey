@@ -639,7 +639,7 @@ html[data-theme="dark"] .ifig-fig5debate .db-stage { background: #FFFFFF; }
 .ifig-fig5debate:not(.db-running):not(.db-reading) .db-current .db-line span { animation-play-state: paused; }
 @keyframes db-reveal { from { opacity: 0; transform: translateY(6px); } }
 @keyframes db-handoff { from { opacity: 0; transform: translateX(var(--db-from)); } }
-@keyframes db-enter { from { opacity: 0; transform: translateY(12px); } }
+@keyframes db-enter { from { opacity: .92; transform: translateY(8px); } } /* R9 review M2: visible frame 0 before the scroll gate */
 @keyframes db-breathe { 50% { transform: translateY(-1.8px); } }
 @keyframes db-pulse { from { opacity: 0; } 25% { opacity: 1; } to { opacity: 0; top: 78%; } }
 @keyframes db-cadence { from { transform: scaleY(.25); } to { transform: scaleY(1); } }

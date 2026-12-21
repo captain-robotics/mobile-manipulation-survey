@@ -377,16 +377,16 @@
       bestAgent: 60.8,
       bestNonAgent: 41.2,
       sourceNote: [
-        '* GPT-Ada (60.8%) sourced from OpenAI Voyager',
-        '* GPT-Ada（60.8%）数据来源：OpenAI Voyager',
+        '* GPT-Ada (60.8%) & GPT-6.3 Astra (40.4%) sourced from OpenAI Voyager',
+        '* GPT-Ada（60.8%）与 GPT-6.3 Astra（40.4%）数据来源：OpenAI Voyager',
         'https://openai.com/index/voyager/#robotics',
       ],
       entries: [
         { rank: 1, name: 'GPT-Ada*',       family: 'Agent',         group: 'agent',    sr: 60.8 },
         { rank: 2, name: 'The North Star', family: 'Hybrid system', group: 'agent',    sr: 48.2 },
         { rank: 3, name: 'IF1001',         family: 'WAM',           group: 'nonagent', sr: 41.2 },
-        { rank: 4, name: 'Cyber',          family: 'WAM',           group: 'nonagent', sr: 39.6 },
-        { rank: 5, name: 'Anyverse',       family: 'Hybrid system', group: 'agent',    sr: 32.0 },
+        { rank: 4, name: 'GPT-6.3 Astra*', family: 'Agent',         group: 'agent',    sr: 40.4 },
+        { rank: 5, name: 'Cyber',          family: 'WAM',           group: 'nonagent', sr: 39.6 },
       ],
       insightTitle: ['Execution Bottleneck vs. Planning Errors', '失败归因：抓取与超时约为规划错误的 3 倍'],
       insightBars: [
@@ -2362,8 +2362,8 @@
     const adaCapNote = document.getElementById('sec6AdaSourceNote');
     if (adaCapNote) {
       adaCapNote.innerHTML = zh
-        ? ` * GPT-Ada（BEHAVIOR-1K 2026：60.8%）数据来源：<a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a>。`
-        : ` * GPT-Ada (60.8% on BEHAVIOR-1K 2026) sourced from <a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a>.`;
+        ? ` * BEHAVIOR-1K 2026 中 GPT-Ada（60.8%）与 GPT-6.3 Astra（40.4%）数据来源：<a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a>。`
+        : ` * GPT-Ada (60.8%) and GPT-6.3 Astra (40.4%) on BEHAVIOR-1K 2026 sourced from <a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a>.`;
     }
 
     const search = document.getElementById('sec6BenchSearch');

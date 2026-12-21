@@ -1,0 +1,558 @@
+/* ==========================================================================
+   R9 chrome — PI review of 21 Dec (Neon R9_SPECS §A1–A6, Opus W1).
+   Loaded after r7-polish.css. The hero stylesheets (games.css, hero-hint.css)
+   load later inside <body>, so hero rules here carry #coverHero for weight.
+   ========================================================================== */
+
+/* ---------- Reading-control tokens (§A6) ----------
+   assets/js/reading-controls.js and the inline boot script in <head> set
+   html[data-text-scale] (absent at 100%) and html[data-line-relax="1"].     */
+:root {
+  --text-scale: 1;
+  --head-scale: 1;
+  --toc-scale: 1;
+  --leading-add: 0;
+  --fig-text-scale: 1;
+}
+html[data-text-scale="1.12"] { --text-scale: 1.12; --head-scale: 1.066; --toc-scale: 1.072; --fig-text-scale: 1.12; }
+html[data-text-scale="1.25"] { --text-scale: 1.25; --head-scale: 1.138; --toc-scale: 1.15;  --fig-text-scale: 1.25; }
+html[data-text-scale="1.4"]  { --text-scale: 1.4;  --head-scale: 1.22;  --toc-scale: 1.24;  --fig-text-scale: 1.25; }
+html[data-line-relax="1"]    { --leading-add: 0.16; }
+
+
+/* ==========================================================================
+   §A1 TL;DR band under the emblems
+   ========================================================================== */
+#coverHero .cover-tldr {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px; /* Neon 720px; widened for the 21 Dec copy (coordinator OK) */
+  margin: 28px auto 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  text-align: left;
+  font-size: 15px;
+}
+#coverHero .cover-tldr-label {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  margin-top: 2px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--stroke));
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font: 650 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#coverHero .cover-tldr-body {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: calc(15px * var(--text-scale));
+  line-height: calc(1.64 + var(--leading-add));
+}
+#coverHero .cover-tldr strong { color: var(--ink); font-weight: 600; }
+html[lang^="zh"] #coverHero .cover-tldr-body {
+  font-size: calc(14.5px * var(--text-scale));
+  line-height: calc(1.78 + var(--leading-add));
+}
+@media (max-width: 1279.98px) {
+  #coverHero .cover-tldr { max-width: 700px; margin-top: 22px; padding-top: 15px; column-gap: 14px; }
+  #coverHero .cover-tldr-body { font-size: calc(14.5px * var(--text-scale)); line-height: calc(1.62 + var(--leading-add)); }
+  html[lang^="zh"] #coverHero .cover-tldr-body { font-size: calc(14.5px * var(--text-scale)); line-height: calc(1.76 + var(--leading-add)); }
+}
+@media (max-width: 1023.98px) {
+  #coverHero .cover-tldr { max-width: 640px; padding-top: 14px; }
+  html[lang^="zh"] #coverHero .cover-tldr-body { font-size: calc(14px * var(--text-scale)); line-height: calc(1.74 + var(--leading-add)); }
+}
+@media (max-width: 639.98px) {
+  #coverHero .cover-tldr { max-width: 100%; margin-top: 18px; padding-top: 14px; grid-template-columns: minmax(0, 1fr); row-gap: 8px; justify-items: start; }
+  #coverHero .cover-tldr-body { font-size: calc(14px * var(--text-scale)); line-height: calc(1.6 + var(--leading-add)); }
+  html[lang^="zh"] #coverHero .cover-tldr-body { font-size: calc(14px * var(--text-scale)); line-height: calc(1.72 + var(--leading-add)); }
+}
+html[data-theme="dark"] #coverHero .cover-tldr { border-top-color: #263245; }
+html[data-theme="dark"] #coverHero .cover-tldr-label {
+  background: rgba(116, 143, 252, 0.14);
+  border-color: rgba(116, 143, 252, 0.34);
+  color: #A5B8FF;
+}
+html[data-theme="dark"] #coverHero .cover-tldr-body { color: #C6D2E5; }
+html[data-theme="dark"] #coverHero .cover-tldr strong { color: #E8EEF8; }
+
+/* Hero rhythm: title, triad, CTAs, emblems, TL;DR and the scroll hint share
+   the first screen at 1440x900 and 1280x800 (phones keep games.css values). */
+@media (min-width: 768px) {
+  #coverHero.cover-inner {
+    padding: clamp(26px, 4.8vh, 58px) var(--shell-pad, 24px) clamp(18px, 2.8vh, 30px);
+    gap: 20px;
+  }
+  #coverHero .cover-pac-triad { margin: 22px auto 24px; }
+  #coverHero .cover-actions { margin: 0 0 26px; }
+}
+
+
+/* ==========================================================================
+   §A2 Larger scroll hint (font sizes live in games.css)
+   ========================================================================== */
+#coverHero .cover-scroll-cue {
+  gap: 9px;
+  padding: 10px 18px;
+  color: var(--ink-body);
+  font-weight: 550;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+html[lang^="zh"] #coverHero .cover-scroll-cue { font-weight: 500; line-height: 1.5; letter-spacing: 0.01em; }
+#coverHero .cover-scroll-cue:is(:hover, :focus-visible) { color: var(--accent-text); }
+#coverHero .csc-arrow {
+  width: 38px;
+  height: 38px;
+  font-size: 17px;
+  font-weight: 600;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 40%, var(--stroke));
+  background: var(--card);
+  color: var(--accent-text);
+  box-shadow: 0 3px 10px -4px color-mix(in srgb, var(--accent) 28%, transparent);
+  animation: r9CueBob 2200ms ease-in-out infinite;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+#coverHero .cover-scroll-cue:is(:hover, :focus-visible) .csc-arrow { border-color: var(--accent); background: var(--accent-soft); }
+@keyframes r9CueBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+html[data-theme="dark"] #coverHero .cover-scroll-cue { color: #C6D2E5; }
+html[data-theme="dark"] #coverHero .cover-scroll-cue:is(:hover, :focus-visible) { color: #9BB2FF; }
+html[data-theme="dark"] #coverHero .csc-arrow {
+  background: #192334;
+  border-color: rgba(116, 143, 252, 0.45);
+  color: #9BB2FF;
+  box-shadow: 0 3px 12px -4px rgba(116, 143, 252, 0.30);
+}
+@media (max-width: 767.98px) {
+  #coverHero .cover-scroll-cue { gap: 7px; padding: 8px 12px; }
+  #coverHero .csc-arrow { width: 34px; height: 34px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #coverHero .csc-arrow { animation: none !important; }
+}
+
+
+/* ---------- Short desktop screens (after §A1 rhythm and §A2 so these win) ---------- */
+/* Desktop screens up to 920px tall (1440x900, 1280x800): tighter rhythm so the
+   21 Dec TL;DR and the scroll hint share the first screen; <= 860px tall also
+   takes Neon's 1280 type row. */
+@media (min-width: 1024px) and (max-height: 920px) {
+  #coverHero .cover-tldr { margin-top: 18px; padding-top: 13px; column-gap: 14px; }
+  #coverHero.cover-inner { padding-top: clamp(18px, 3vh, 40px); padding-bottom: 12px; gap: 14px; }
+  #coverHero .cover-meta { margin-bottom: 14px; }
+  #coverHero .cover-display { gap: 12px; }
+  #coverHero .cover-pac-triad { margin: 18px auto 20px; }
+  #coverHero .cover-actions { margin-bottom: 20px; }
+  /* Arrow beside the label instead of under it (saves ~45px). */
+  #coverHero .cover-scroll-cue { flex-direction: row; gap: 12px; padding-top: 4px; padding-bottom: 4px; }
+}
+@media (min-width: 1024px) and (max-height: 860px) {
+  #coverHero.cover-inner { padding-top: clamp(14px, 2.2vh, 40px); }
+  #coverHero .cover-meta { margin-bottom: 10px; }
+  #coverHero .cover-pac-triad { margin: 14px auto 16px; }
+  #coverHero .cover-actions { margin-bottom: 16px; }
+  #coverHero .cover-emblems { width: min(100%, 380px); }
+  #coverHero .cover-tldr { margin-top: 14px; padding-top: 11px; }
+  #coverHero.cover-inner { padding-bottom: 8px; }
+  #coverHero .cover-scroll-cue { padding-top: 2px; padding-bottom: 2px; }
+  #coverHero .csc-arrow { width: 34px; height: 34px; font-size: 15px; }
+  #coverHero .cover-tldr-body { font-size: calc(14.5px * var(--text-scale)); line-height: calc(1.54 + var(--leading-add)); }
+  html[lang^="zh"] #coverHero .cover-tldr-body { font-size: calc(14.5px * var(--text-scale)); line-height: calc(1.72 + var(--leading-add)); }
+}
+
+/* ==========================================================================
+   §A3 Justified prose (EN >= 640px, ZH at all widths)
+   :is() takes its most specific argument, so #abstract > .prose lifts every
+   match above the old "#abstract > .prose { text-align: left }" rule.
+   ========================================================================== */
+/* Measured on
+   21 Dec with hyphens:auto active (html lang="en"): Mona Sans has a narrow word
+   space, so justified English opened gaps of 2.4-2.7x a normal space in the
+   TL;DR and abstract at 1440 and >1.5x in 20 of 39 prose blocks (32 of 39 at
+   960), even with hyphenate-limit-chars 5 2 2.
+   English justification follows the PI request (item 3; coordinator decision, gaps accepted). */
+@media (min-width: 640px) {
+  html:not([lang^="zh"]) :is(#abstract > .prose, .prose, .ql-lead, #coverHero .cover-tldr-body, .editorial-insight p, .eval-band-why, .eval-why-bar, .ledger-lead) {
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+    -webkit-hyphenate-limit-before: 3;
+    -webkit-hyphenate-limit-after: 3;
+    hyphenate-limit-lines: 2;
+    text-wrap: pretty;
+  }
+}
+html[lang^="zh"] :is(#abstract > .prose, .prose, .ql-lead, #coverHero .cover-tldr-body, .editorial-insight p, .eval-band-why, .eval-why-bar, .ledger-lead) {
+  text-align: justify;
+  text-justify: inter-ideograph;
+  -webkit-hyphens: none;
+  hyphens: none;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+/* Names, refs and code never break at a hyphenation point. */
+:is(.prose, .ql-lead, .cover-tldr, .editorial-insight, .eval-band-why, .eval-why-bar) :is(code, kbd, .ref-link, .keep-group, a[href^="#"]) {
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+/* Always ragged, whatever the ancestor. */
+:is(figcaption, .fig-cap-body, .table-note, .q-triptych-body, .hairline-3col p, .eval-takeaway-body, .edc-q, .ecap-note, .egc-body, .sc-row, .toc-list, .toc-sublist, .frontier-card) {
+  text-align: left;
+}
+
+
+/* ==========================================================================
+   §A4 Larger left TOC
+   ========================================================================== */
+@media (min-width: 1280px) {
+  :root { --toc-w: 232px; --layout-gap: 36px; }
+}
+@media (min-width: 960px) and (max-width: 1279.98px) {
+  :root { --toc-w: 216px; --layout-gap: 28px; }
+}
+.toc-list > li.toc-group-label {
+  margin: 10px 0 2px;
+  font: 600 calc(12px * var(--toc-scale))/1.25 var(--font-mono);
+  letter-spacing: 0.055em;
+  color: var(--muted);
+}
+html[lang^="zh"] .toc-list > li.toc-group-label {
+  font: 600 calc(12.5px * var(--toc-scale))/1.3 var(--font-sans);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.toc-list > li.toc-group-label.is-act-active { color: var(--accent-text); }
+.toc-list a {
+  font-size: calc(14px * var(--toc-scale));
+  line-height: 1.38;
+  padding: 4.5px 10px 4.5px 12px;
+}
+html[lang^="zh"] .toc-list a { line-height: 1.42; }
+.toc-list a[data-section] { grid-template-columns: 1.45rem minmax(0, 1fr); }
+.toc-list a[data-section]::before { font-size: calc(12px * var(--toc-scale)); line-height: 1.62; }
+.toc-sublist { margin-left: calc(12px + 1.45rem); }
+.toc-list .toc-sublist a {
+  font-size: calc(13px * var(--toc-scale));
+  line-height: 1.36;
+  padding: 3.5px 8px 3.5px 10px;
+}
+.toc-sublist a::before { font-size: calc(11.5px * var(--toc-scale)); }
+.toc-list li.toc-divider a,
+.toc-list li.toc-divider ~ li a {
+  font-size: calc(13.5px * var(--toc-scale));
+  line-height: 1.36;
+  padding: 4px 10px 4px 12px;
+  color: var(--muted);
+}
+.toc-list li.toc-divider a.active,
+.toc-list li.toc-divider ~ li a.active { color: var(--accent-text); }
+.toc-progress-pct { font-size: 12px; }
+/* Neon: <= 860px tall; widened to 920px so 1440x900 fits with Act IV open (EN). */
+@media (min-width: 960px) and (max-height: 920px) {
+  .toc-list a,
+  .toc-list li.toc-divider a,
+  .toc-list li.toc-divider ~ li a { padding-top: 3px; padding-bottom: 3px; }
+  .toc-list .toc-sublist a { padding-top: 2px; padding-bottom: 2px; }
+  .toc-list > li.toc-group-label { margin: 7px 0 1px; }
+}
+/* Phone / tablet TOC sheet follows the same dampened scale. */
+html[data-text-scale] .mobile-toc-list a { font-size: calc(14.5px * var(--toc-scale)); }
+
+
+/* ==========================================================================
+   §A5 Inspect button on its own row above the caption
+   (index.html puts the button first inside <figcaption>; order:-1 backs it up.)
+   ========================================================================== */
+.clean-figure figcaption:has(> .fig-inspect-btn) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 0;
+  border-top: 0;
+}
+.clean-figure figcaption:has(> .fig-inspect-btn) > .fig-cap-body {
+  width: 100%;
+  max-width: none;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.clean-figure figcaption > .fig-inspect-btn,
+.fig-inspect-btn {
+  order: -1;
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  min-height: 28px;
+  min-width: 0;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--stroke);
+  background: var(--box);
+  color: var(--muted);
+  font: 500 12px/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fig-inspect-btn::before {
+  content: "";
+  flex: none;
+  width: 13px;
+  height: 13px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.fig-inspect-btn:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--stroke));
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+html[data-theme="dark"] .fig-inspect-btn { background: #172131; border-color: #2C384C; color: #A6B4C9; }
+html[data-theme="dark"] .fig-inspect-btn:hover {
+  background: rgba(116, 143, 252, 0.14);
+  border-color: rgba(116, 143, 252, 0.45);
+  color: #A5B8FF;
+}
+@media (max-width: 767.98px) {
+  .clean-figure figcaption:has(> .fig-inspect-btn) { gap: 8px; }
+  .clean-figure figcaption > .fig-inspect-btn,
+  .fig-inspect-btn { align-self: flex-end; min-height: 34px; height: 34px; padding: 0 11px; font-size: 12.5px; }
+}
+
+
+/* ==========================================================================
+   §A6 Reading controls — masthead trigger and popover
+   ========================================================================== */
+.reading-prefs { position: relative; flex: none; }
+.nav-text-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 13.5px/1 var(--font-sans);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.nav-text-btn:hover { border-color: color-mix(in srgb, var(--accent) 38%, var(--stroke)); background: var(--panel); }
+.nav-text-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ntb-glyph { display: inline-flex; align-items: baseline; letter-spacing: -0.01em; }
+.ntb-glyph small { font-size: 10.5px; font-weight: 600; margin-left: 0.5px; }
+.ntb-pct { display: none; font: 600 11px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.ntb-dot { display: none; position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.nav-text-btn.is-active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--stroke));
+  color: var(--accent-text);
+}
+html[data-theme="dark"] .nav-text-btn { background: #1A2433; border-color: #303B4D; color: #E8EEF8; }
+html[data-theme="dark"] .nav-text-btn:hover { background: #2A374D; }
+html[data-theme="dark"] .nav-text-btn.is-active { background: rgba(116, 143, 252, 0.16); border-color: rgba(116, 143, 252, 0.45); color: #A5B8FF; }
+
+.reading-prefs-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 130;
+  box-sizing: border-box;
+  width: 256px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  box-shadow: 0 14px 34px -10px var(--shadow-float);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 150ms ease, transform 160ms var(--ease-out), visibility 0s linear 160ms;
+}
+.reading-prefs.is-open .reading-prefs-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity 150ms ease, transform 160ms var(--ease-out), visibility 0s;
+}
+html[data-theme="dark"] .reading-prefs-pop { background: #192334; border-color: #303B4D; box-shadow: 0 16px 38px -10px rgba(0, 0, 0, 0.55); }
+.rp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; }
+.rp-label { font: 600 12px/1.3 var(--font-sans); color: var(--ink); }
+.rp-reset {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: 500 11.5px/1.3 var(--font-sans);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+.rp-reset:hover { text-decoration: underline; text-underline-offset: 2px; }
+.rp-reset[aria-hidden="true"] { visibility: hidden; }
+.rp-seg { display: grid; gap: 5px; margin-top: 8px; }
+.rp-seg-size { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rp-seg-lead { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.rp-seg button {
+  min-height: 36px;
+  padding: 0 2px;
+  border-radius: 7px;
+  border: 1px solid var(--stroke);
+  background: var(--box);
+  color: var(--ink-body);
+  font-family: var(--font-mono);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.rp-seg-lead button { min-height: 34px; font: 500 12.5px/1 var(--font-sans); }
+.rp-seg-size button[data-scale="1"]    { font-size: 12px; }
+.rp-seg-size button[data-scale="1.12"] { font-size: 13.5px; }
+.rp-seg-size button[data-scale="1.25"] { font-size: 15px; }
+.rp-seg-size button[data-scale="1.4"]  { font-size: 16.5px; letter-spacing: -0.03em; }
+.rp-seg button:hover { border-color: color-mix(in srgb, var(--accent) 38%, var(--stroke)); color: var(--ink); }
+.rp-seg button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 650;
+}
+html[data-theme="dark"] .rp-seg button[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill-border); color: #FFFFFF; }
+.rp-seg button:focus-visible,
+.rp-reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rp-block { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) {
+  .reading-prefs-pop,
+  .reading-prefs.is-open .reading-prefs-pop { transition: none; transform: none; }
+}
+
+@media (min-width: 640px) {
+  .nav-text-btn.is-active .ntb-pct:not(:empty) { display: inline; }
+}
+@media (max-width: 639.98px) {
+  .nav-text-btn.is-active .ntb-pct { display: none !important; }
+  .nav-text-btn.is-active .ntb-dot { display: block; }
+  .reading-prefs { position: static; }
+  .reading-prefs-pop { position: fixed; top: calc(var(--nav-h) + 6px); left: 12px; right: 12px; width: auto; }
+}
+@media (max-width: 500px) {
+  .nav-text-btn { width: 34px; height: 34px; min-width: 34px; padding: 0; }
+}
+/* One more masthead button: the brand words leave earlier, and the Reading
+   List icon goes to Neon's 34px square, so [mark][act][list][Aa][EN|中文][moon] fit. */
+@media (max-width: 639.98px) {
+  .masthead .brand > a:not(.brand-mark) { display: none; }
+}
+@media (max-width: 479.98px) {
+  .nav-saved-btn { min-width: 34px; min-height: 34px; height: 34px; }
+  .nav-saved-btn:not(:has(.nav-saved-count:not([hidden]))) { width: 34px; padding: 0; }
+}
+@media (max-width: 374.98px) {
+  .nav-text-btn { width: 32px; height: 32px; min-width: 32px; }
+  .nav-theme-btn { width: 32px; height: 32px; }
+  .lang-pill { width: 80px; }
+  .nav-saved-btn, .nav-saved-btn:not(:has(.nav-saved-count:not([hidden]))) { width: 32px; min-width: 32px; height: 32px; min-height: 32px; }
+  .masthead-act-btn { padding: 0 6px; }
+}
+@media (max-width: 339.98px) {
+  .masthead-act-btn .mab-caret { display: none; } /* 320px: keeps >= 4px between the act button and the list icon */
+}
+
+
+/* ==========================================================================
+   §A6 What scales
+   Rules are gated on html[data-text-scale] / [data-line-relax], so the page
+   at 100% is exactly the R8 page plus the §A1–A5 changes above.
+   - Prose, captions, notes: font-size = base x --text-scale (bases copied
+     from styles.css / r6-chrome.css / r7-polish.css).
+   - Headings, tables and compact card copy carry many per-element sizes, so
+     they use CSS zoom (the box keeps its column width; text reflows inside).
+   - Figure readouts: capped at 1.25x (--fig-text-scale).
+   Never scaled: masthead, hero title / triad / CTAs / emblems, canvases,
+   images, SVG diagrams, figure toolbars, the Inspect button, the BibTeX box.
+   ========================================================================== */
+
+/* Body prose */
+html[data-text-scale] .prose { font-size: calc(16.5px * var(--text-scale)); }
+html[data-text-scale][lang^="zh"] .prose { font-size: calc(16px * var(--text-scale)); }
+@media (min-width: 1280px) {
+  html[data-text-scale]:not([lang^="zh"]) .prose { font-size: calc(17.5px * var(--text-scale)); }
+}
+html[data-text-scale] .ql-lead { font-size: calc(16px * var(--text-scale)); }
+html[data-text-scale] .editorial-insight p { font-size: calc(15px * var(--text-scale)); }
+html[data-text-scale] .eval-band-why { font-size: calc(14px * var(--text-scale)); }
+html[data-text-scale] .eval-why-bar { font-size: calc(13.5px * var(--text-scale)); }
+
+/* Captions and table notes */
+html[data-text-scale] .clean-figure figcaption { font-size: calc(13.5px * var(--text-scale)); }
+html[data-text-scale][lang^="zh"] .clean-figure figcaption { font-size: calc(13px * var(--text-scale)); }
+html[data-text-scale] .clean-figure figcaption .fig-lbl { font-size: calc(13px * var(--text-scale)); }
+html[data-text-scale] .clean-figure figcaption .timeline-cap-hint { font-size: calc(11.5px * var(--text-scale)); }
+html[data-text-scale] .table-note,
+html[data-text-scale] .table-stage .table-note { font-size: calc(13px * var(--text-scale)); }
+html[data-text-scale] .clean-figure figcaption > .fig-inspect-btn { font-size: 12px; } /* never scales */
+@media (max-width: 767.98px) {
+  html[data-text-scale] .clean-figure figcaption > .fig-inspect-btn { font-size: 12.5px; }
+}
+
+/* Headings (dampened) */
+html[data-text-scale] .article-section :is(h2, h3, h4):not(figure *, .ifig-host *),
+html[data-text-scale] .act-marker-theme { zoom: var(--head-scale); }
+
+/* Tables and compact card copy */
+html[data-text-scale] .clean-table,
+html[data-text-scale] :is(.hairline-3col p, .q-triptych-body, .eval-takeaway-body, .edc-q, .ecap-note, .egc-body, .sc-row, .ledger-lead, .frontier-card p, .ecl-why, .ecap-name, .sc-title, .dataset-card-copy) { zoom: var(--text-scale); }
+
+/* Figure readouts (capped at 1.25x) */
+html[data-text-scale] .clean-figure .ifig-readout { font-size: calc(13.5px * var(--fig-text-scale)); }
+html[data-text-scale] .clean-figure :is(.f9-paper, .f9-cap) { font-size: calc(13.5px * var(--fig-text-scale)); }
+@media (max-width: 767.98px) {
+  html[data-text-scale] .clean-figure :is(.f9-paper, .f9-cap) { font-size: calc(12.5px * var(--fig-text-scale)); }
+}
+
+/* Relaxed line spacing (+0.16) on running text */
+html[data-line-relax] .prose { line-height: calc(1.78 + var(--leading-add)); }
+html[data-line-relax][lang^="zh"] .prose { line-height: calc(1.92 + var(--leading-add)); }
+@media (min-width: 1280px) {
+  html[data-line-relax]:not([lang^="zh"]) .prose { line-height: calc(1.82 + var(--leading-add)); }
+}
+html[data-line-relax] .ql-lead { line-height: calc(1.7 + var(--leading-add)); }
+html[data-line-relax] .editorial-insight p { line-height: calc(1.68 + var(--leading-add)); }
+html[data-line-relax] .eval-band-why { line-height: calc(1.62 + var(--leading-add)); }
+html[data-line-relax] .eval-why-bar { line-height: calc(1.6 + var(--leading-add)); }
+html[data-line-relax] .clean-figure figcaption { line-height: calc(1.62 + var(--leading-add)); }
+html[data-line-relax][lang^="zh"] .clean-figure figcaption { line-height: calc(1.72 + var(--leading-add)); }
+html[data-line-relax] .table-note { line-height: calc(1.68 + var(--leading-add)); }
+html[data-line-relax] :is(.q-triptych-body, .hairline-3col p, .eval-takeaway-body) { line-height: calc(1.62 + var(--leading-add)); }

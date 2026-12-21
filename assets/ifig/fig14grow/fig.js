@@ -16,8 +16,9 @@ function inverse(x, a, b) {
 const distanceAt = ms => ms >= sweep ? 1 : ms <= 0 ? 0 : bezier(inverse(ms / sweep, .35, .25), 0, 1);
 const timeAt = pos => bezier(inverse(pos, 0, 1), .35, .25) * sweep;
 // The latest month's releases keep twinkling once the curve has grown,
-// with the same star grammar as the December works in Fig. 2.
-const PERIOD = 4400, TWINKLE = 1350, STAGGER = 680;
+// with the same star grammar and R9 §B13 timing as the December works in Fig. 2:
+// long period, short twinkle, golden-ratio phases so only ~2 stars peak at once.
+const PERIOD = 7200, TWINKLE = 1200, GOLDEN = .6180339887;
 // Lit star (R6 spec B.1): soft corona, diagonal sub-rays, main rays and a white
 // pinpoint core. fig.css drives every layer from one --lit value (0 rest … 1 peak).
 const rays = 'M0 -11 Q.95 -.95 11 0 Q.95 .95 0 11 Q-.95 .95 -11 0 Q-.95 -.95 0 -11Z';
@@ -30,13 +31,43 @@ const litStar = '<circle class="star-halo" r="15" fill="url(#ig14-star-halo)"/>'
 const head = 'M8.6 0 L-10.4 -8.7 Q-6.1 -3.8 -6.1 0 Q-6.1 3.8 -10.4 8.7Z';
 const TANGENT = 9;
 
+// R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
+// figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
+// The 56 px masthead and the bottom 8% of the viewport don't count as visible.
+function viewGate(el, on) {
+  let timer = 0, inView = false;
+  const shown = () => {
+    const r = el.getBoundingClientRect();
+    return Math.max(0, Math.min(innerHeight * .92, r.bottom) - Math.max(56, r.top)) / Math.max(1, r.height);
+  };
+  const io = new IntersectionObserver(([e]) => {
+    const h = e.boundingClientRect.height, vh = innerHeight;
+    const need = h > .85 * vh ? Math.min(.35, .45 * vh / h) : .35;
+    if (e.intersectionRatio >= need - 1e-3) {
+      // Re-measure when the debounce ends: a late callback during a layout shift must
+      // not start a figure that has already moved away.
+      if (!inView && !timer) timer = setTimeout(() => {
+        timer = 0;
+        if (shown() < need - 1e-3) return;
+        inView = true;
+        on(true);
+      }, 120);
+      return;
+    }
+    clearTimeout(timer);
+    timer = 0;
+    if (inView && e.intersectionRatio < .05) { inView = false; on(false); }
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: [0, .05, .1, .15, .2, .25, .3, .35, .5] });
+  io.observe(el);
+  return { disconnect() { clearTimeout(timer); io.disconnect(); } };
+}
+
 export function mount(stage, opts = {}) {
   const root = stage.closest('figure');
   const toolbar = opts.toolbar || root.querySelector('.timeline-toolbar');
   const overlay = stage.querySelector('.timeline-overlay');
   const scroll = stage.closest('.timeline-scroll');
   const media = matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile = matchMedia('(max-width: 640px)');
   const life = new AbortController();
   const {signal} = life;
   const listen = (el, event, fn) => el.addEventListener(event, fn, {signal});
@@ -213,10 +244,10 @@ export function mount(stage, opts = {}) {
 
   function twinkle(idle) {
     latest.forEach((d, i) => {
-      const age = idle == null ? PERIOD : (idle + PERIOD - i * STAGGER % PERIOD) % PERIOD;
+      const age = idle == null ? PERIOD : (idle + PERIOD - (i * GOLDEN) % 1 * PERIOD) % PERIOD;
       const u = age / TWINKLE;
-      // Reduced motion holds a steady, half-lit star.
-      const light = idle == null ? .48 : u >= 1 ? 0 : Math.sin(Math.PI * u) ** 1.6;
+      // Reduced motion holds a calm, steady star (§B13).
+      const light = idle == null ? .35 : u >= 1 ? 0 : Math.sin(Math.PI * u) ** 2;
       if (d.light === light) return;
       d.light = light;
       d.star.style.setProperty('--lit', light.toFixed(3));
@@ -248,6 +279,10 @@ export function mount(stage, opts = {}) {
       last = null;
     }
     transport();
+    // Exposed for the R9 in-view check: idle = frame 0, never started.
+    root.dataset.motion = reduced() ? 'static' : !entered ? 'idle'
+      : elapsed >= sweep ? 'done' : frame ? 'run' : 'pause';
+    root.dataset.motionT = Math.round(Math.min(elapsed, sweep));
   }
 
   function pause() { paused = true; sync(); }
@@ -276,13 +311,9 @@ export function mount(stage, opts = {}) {
     draw();
   }
 
-  const observe = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      visible = e.intersectionRatio >= .05;
-      if (e.intersectionRatio >= (mobile.matches ? .16 : .28)) entered = true;
-    }
-    sync();
-  }, {threshold: [.05,.16,.28], rootMargin: '0px 0px -8% 0px'});
+  // §C: hold the curve at frame 0 until the reader reaches it; pause off-screen and
+  // resume (never restart) on the way back. The gate is attached in setup().
+  let observe = null;
   function measure() {
     const width = stage.clientWidth;
     region = {width, window: scroll.clientWidth, extra: width - scroll.clientWidth};
@@ -360,7 +391,12 @@ export function mount(stage, opts = {}) {
     label();
     watch.observe(overlay, {subtree:true,childList:true,attributes:true,attributeFilter:['class']});
     resize.observe(scroll);
-    observe.observe(scroll);
+    observe = viewGate(scroll, inView => {
+      visible = inView;
+      if (inView) entered = true;
+      sync();
+    });
+    sync();
     listen(playBtn,'click',() => paused ? play() : pause());
     listen(replayBtn,'click',replay);
     listen(range,'input',() => seek(+range.value/10000));
@@ -397,7 +433,7 @@ export function mount(stage, opts = {}) {
 
   function destroy() {
     life.abort();
-    observe.disconnect();
+    observe?.disconnect();
     resize.disconnect();
     watch.disconnect();
     cancelAnimationFrame(frame);

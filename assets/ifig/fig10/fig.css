@@ -60,11 +60,17 @@ html[data-theme="dark"] .ifig-fig10 .ifig-readout > div:last-child span { color:
 }
 .ifig-fig10 .frames-annotations .selected text {font-weight:680;fill:var(--accent-text)}
 .ifig-fig10 .frames-annotations .letter {font: 550 clamp(11px,1.2cqi,13px)/1 var(--font-mono);stroke-width:3}
-.ifig-fig10 .frames-annotations .x {color:var(--accent)}
-.ifig-fig10 .frames-annotations .y {color:var(--highlight)}
-.ifig-fig10 .frames-annotations .z {color:var(--ink)}
+/* R9 §B11 (PI item 17): standard RGB axes, x red, y green, z blue, as in the caption. */
+.ifig-fig10 .frames-annotations .x {color:#DC2626}
+.ifig-fig10 .frames-annotations .y {color:#15803D}
+.ifig-fig10 .frames-annotations .z {color:#2563EB}
+html[data-theme="dark"] .ifig-fig10 .frames-annotations .x {color:#F87171}
+html[data-theme="dark"] .ifig-fig10 .frames-annotations .y {color:#4ADE80}
+html[data-theme="dark"] .ifig-fig10 .frames-annotations .z {color:#60A5FA}
+.ifig-fig10 .frames-annotations :is(.x,.y,.z) .letter {fill:currentColor;stroke:var(--page);stroke-width:3.5;paint-order:stroke}
 .ifig-fig10 .frames-annotations .axis {stroke:currentColor;stroke-width:2;fill:currentColor}
 .ifig-fig10 .frames-annotations .outline {stroke:var(--page);stroke-width:4.8;fill:var(--page)}
+html[data-theme="dark"] .ifig-fig10 .frames-annotations .outline {stroke:rgba(16,23,34,.88);fill:rgba(16,23,34,.88)}
 .ifig-fig10 .frames-annotations .selected .axis {stroke-width:3}
 .ifig-fig10 .frames-annotations .selected .outline {stroke-width:6}
 .ifig-fig10 .frames-annotations .leader {fill:none;stroke:var(--muted);stroke-width:1.2}

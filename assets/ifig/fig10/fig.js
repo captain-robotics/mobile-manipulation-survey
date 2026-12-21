@@ -569,7 +569,8 @@ export function mount(container, {lang = 'en'} = {}) {
   const drive = approach();
   const layer = view.querySelector('.frames-annotations');
   const draw = annotations(layer,drive);
-  let width=0, height=0, visible=false, disposed=false, raf=0, last=null;
+  // near: close enough to draw frame 0 at rest; inView/entered: R9 §C playback gate.
+  let width=0, height=0, near=false, inView=false, entered=false, disposed=false, raf=0, last=null;
   let selected=0, langKey, paused=false, elapsed=0, transition=0, start, scene, fallback;
   let q = motion(drive,0,0), position = views[0], initialView;
   const buttons = views.map((_,i) => {
@@ -577,7 +578,7 @@ export function mount(container, {lang = 'en'} = {}) {
     btn.type = 'button';
     btn.className = 'ifig-seg-btn';
     nav.append(btn);
-    btn.onclick = () => select(i);
+    btn.onclick = () => { entered = true; select(i); };
     return btn;
   });
   function playback() {
@@ -621,7 +622,7 @@ export function mount(container, {lang = 'en'} = {}) {
     queue();
   }
   function queue() {
-    if (!disposed && !raf && visible && !document.hidden && width && height) raf = requestAnimationFrame(tick);
+    if (!disposed && !raf && near && !document.hidden && width && height) raf = requestAnimationFrame(tick);
   }
   function stop() {
     cancelAnimationFrame(raf);
@@ -646,8 +647,10 @@ export function mount(container, {lang = 'en'} = {}) {
         return;
       }
     }
-    if (!prefersReduced() && !paused && last!==null) elapsed += Math.min(.066,(now-last)/1000);
-    last = now;
+    // Before entry (or off-screen) the clock holds, so the loop starts from frame 0.
+    const running = entered && inView && !paused && !prefersReduced();
+    if (running && last!==null) elapsed += Math.min(.066,(now-last)/1000);
+    last = running ? now : null;
     const phase = prefersReduced() ? reducedPoses[selected] : loopPhase(elapsed-transition);
     const t = !transition || prefersReduced() ? 1 : smooth(elapsed/transition);
     q = blend(start,motion(drive,selected,phase),t);
@@ -657,9 +660,10 @@ export function mount(container, {lang = 'en'} = {}) {
     if (width < 2 || height < 2) return;
     const frame = scene.render(q,prefersReduced() ? .25 : elapsed+.3,position,width,height);
     draw(frame,selected,langKey,width,height,phase,t);
-    if (!paused && !prefersReduced()) queue();
+    if (running) queue();
   }
   play.onclick = () => {
+    entered = true;
     paused = !paused;
     playback();
     resume();
@@ -669,10 +673,23 @@ export function mount(container, {lang = 'en'} = {}) {
     height = Math.round(entry.contentRect.height);
     queue();
   });
+  // Draw the resting frame 0 a little before the figure scrolls in, so it is never blank.
   const observer = new IntersectionObserver(([entry])=>{
-    visible = entry.isIntersecting && entry.intersectionRatio >= .1;
+    near = entry.isIntersecting;
     resume();
-  }, { threshold: 0.1 });
+  }, { rootMargin: '200px 0px' });
+  // R9 §C: advance once >= 35 % (tall: 45 % of the viewport) has stayed visible for
+  // 120 ms below the 56 px masthead; pause below 5 %; resume from the paused frame.
+  let arm = 0;
+  const gate = new IntersectionObserver(entries => {
+    const entry = entries[entries.length-1];
+    const ratio = entry.intersectionRatio, h = entry.boundingClientRect.height;
+    const need = h > .85*innerHeight ? Math.min(.35,.45*innerHeight/h) : .35;
+    inView = ratio >= .05;
+    if (entered || ratio < need) { clearTimeout(arm); arm = 0; }
+    else if (!arm) arm = setTimeout(() => { arm = 0; entered = true; resume(); }, 120);
+    resume();
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: Array.from({length:11},(_,i)=>i/20) });
   function preference() { select(selected); }
   // Materials and lights read the site tokens once; rebuild on a theme flip.
   function retheme() {
@@ -683,6 +700,7 @@ export function mount(container, {lang = 'en'} = {}) {
   }
   resizer.observe(view);
   observer.observe(view);
+  gate.observe(root);
   document.addEventListener('visibilitychange',resume);
   reduced.addEventListener('change',preference);
   window.addEventListener('mm:themechange',retheme);
@@ -693,7 +711,9 @@ export function mount(container, {lang = 'en'} = {}) {
     destroy() {
       disposed = true;
       stop();
+      clearTimeout(arm);
       observer.disconnect();
+      gate.disconnect();
       resizer.disconnect();
       document.removeEventListener('visibilitychange',resume);
       reduced.removeEventListener('change',preference);

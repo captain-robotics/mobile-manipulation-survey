@@ -1,4 +1,5 @@
 .ifig-samepose {
+  --sp-axis-x: #DC2626; --sp-axis-y: #15803D; --sp-axis-z: #2563EB;
   --sp-a: #4F5D8C; --sp-a-text: #384570; --sp-a-soft: #ECEFF8;
   --sp-b: #C17A1E; --sp-b-text: #9A5D10; --sp-b-soft: #FDF3E3;
   --sp-c: #C85A4B; --sp-c-text: #A13F32; --sp-c-soft: #FDECE9;
@@ -8,6 +9,7 @@
   container-type: inline-size;
 }
 html[data-theme="dark"] .ifig-samepose {
+  --sp-axis-x: #F87171; --sp-axis-y: #4ADE80; --sp-axis-z: #60A5FA;
   --sp-a: #9AA8D8; --sp-a-text: #B5C1EC; --sp-a-soft: rgba(154, 168, 216, 0.16);
   --sp-b: #EAB96B; --sp-b-text: #F5CC88; --sp-b-soft: rgba(234, 185, 107, 0.16);
   --sp-c: #F09284; --sp-c-text: #F8B0A5; --sp-c-soft: rgba(240, 146, 132, 0.16);
@@ -37,6 +39,7 @@ html[data-theme="dark"] .ifig-samepose {
   border: 1px solid var(--stroke); background: var(--card);
   font: 550 11.5px/1 var(--font-mono); color: var(--muted); white-space: nowrap;
 }
+.ifig-samepose .sp-phase[data-phase=""] { visibility: hidden; }
 .ifig-samepose .sp-phase[data-phase="align"] { border-color: color-mix(in srgb, var(--accent) 45%, var(--stroke)); background: var(--accent-soft); color: var(--accent-text); }
 .ifig-samepose .sp-phase[data-phase="close"] { border-color: color-mix(in srgb, var(--controlling) 50%, var(--stroke)); background: var(--pac-c-soft); color: var(--controlling-text); }
 .ifig-samepose .sp-err-pill {
@@ -94,14 +97,21 @@ html[data-theme="dark"] .ifig-samepose {
 
 /* Scrubber Footer */
 .ifig-samepose .sp-foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  display: grid; grid-template-columns: minmax(0,1fr);
   margin-top: 10px; padding: 7px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm);
   background: var(--card); font: 500 11.5px/1.2 var(--font-mono); color: var(--muted);
 }
-.ifig-samepose .sp-stops { display: inline-flex; gap: 10px; }
-.ifig-samepose .sp-stops button { border: 0; background: none; padding: 3px 0; font: inherit; color: var(--muted); cursor: pointer; }
+.ifig-samepose .sp-stops { position: relative; margin: 0 8px; height: 28px; }
+.ifig-samepose .sp-stops button {
+  position: absolute; top: 0; transform: translateX(-50%);
+  border: 0; background: none; padding: 3px 0; font: inherit; color: var(--muted); cursor: pointer;
+}
+.ifig-samepose .sp-stops button::after {
+  content: ""; position: absolute; left: 50%; bottom: -2px;
+  width: 1px; height: 5px; background: currentColor;
+}
 .ifig-samepose .sp-stops button.is-now { color: var(--accent-text); font-weight: 650; }
-.ifig-samepose .sp-scrub { flex: 1 1 200px; accent-color: var(--accent); cursor: pointer; }
+.ifig-samepose .sp-scrub { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
 /* Phone Switcher (hidden on desktop, active ≤ 640px container) */
 .ifig-samepose .sp-mobile-tabs { display: none; }
@@ -150,6 +160,10 @@ html[data-theme="dark"] .ifig-samepose {
   width: max-content; max-width: 95%; text-align: center; text-wrap: balance; pointer-events: none; transition: opacity .2s;
 }
 .ifig-samepose .sp-hint.is-done { opacity: 0; }
+.ifig-samepose[data-mode="grid"] .sp-hint { left: 40%; max-width: 42%; }
+.ifig-samepose[data-mode="overlay"] .sp-hint {
+  top: 10px; bottom: auto; left: auto; right: 10px; transform: none; max-width: 46%;
+}
 .ifig-samepose .sp-metrics span, .ifig-samepose .sp-err { white-space: nowrap; }
 .ifig-samepose .sp-err { margin-left: auto; font: 500 11px/1.2 var(--font-mono); color: var(--muted); } /* R7 M2: was 10.5px */
 .ifig-samepose .sp-err.is-locked { color: var(--controlling-text); }
@@ -178,9 +192,9 @@ html[data-theme="dark"] .ifig-samepose {
 @container (max-width: 640px) {
   .ifig-samepose[data-mode="grid"] .sp-hint { position: relative; bottom: auto; left: auto; transform: none;
     width: 100%; max-width: none; padding: 6px; border: 0; color: var(--muted); background: none; }
-  .ifig-samepose[data-mode="overlay"] .sp-hint { font-size: 10px; bottom: 4px; padding: 3px 7px; }
-  .ifig-samepose .sp-foot { gap: 4px; justify-content: center; margin-top: 6px; }
-  .ifig-samepose .sp-stops { justify-content: space-around; width: 100%; }
+  .ifig-samepose[data-mode="overlay"] .sp-hint { font-size: 10px; top: 4px; right: 4px; padding: 3px 7px; }
+  .ifig-samepose .sp-foot { margin-top: 6px; padding-inline: 6px; }
+  .ifig-samepose .sp-stops { height: 36px; }
   .ifig-samepose .sp-mob-tab, .ifig-samepose .sp-stops button { min-height: 36px; }
   .ifig-samepose .sp-overlay-vp { aspect-ratio: 5/4; height: auto; }
   .ifig-samepose .sp-overlay-chips { padding: 6px; }

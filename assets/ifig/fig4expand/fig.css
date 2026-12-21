@@ -134,7 +134,7 @@ html[data-theme="dark"] .ifig-fig4expand [data-step="1"] {
 }
 .ifig-fig4expand [data-step="1"] .fx-base .fx-icon { width: 132px; }
 .ifig-fig4expand .fx-row[aria-pressed="true"] .fx-key {
-  box-shadow: inset 4px 0 var(--fx-accent);
+  box-shadow: inset 3px 0 var(--fx-accent);
 }
 
 /* The first seam is split at the common endpoint of the blue and teal
@@ -157,8 +157,6 @@ html[data-theme="dark"] .ifig-fig4expand [data-step="1"] {
   pointer-events: none;
   stroke: var(--faint);
   stroke-width: 1.6;
-  transform: scaleX(var(--fx-datum));
-  transform-origin: left;
 }
 .ifig-fig4expand [data-step="0"] .fx-seam { top: -2px; width: 64%; }
 .ifig-fig4expand [data-step="1"] .fx-seam { left: 64%; width: 36%; }
@@ -184,8 +182,18 @@ html[data-theme="dark"] .ifig-fig4expand [data-step="1"] {
   height: 100%;
   fill: var(--fx-lobe);
   stroke: currentColor;
-  stroke-width: 2.2;
+  /* R9 §B7: 1.75px on the active pocket, 1.25px on pockets already revealed (emphasis .78). */
+  stroke-width: calc(1.25px + (var(--fx-emphasis, 1) - .78) * 2.2727px);
   transform: scaleY(-1);
+}
+/* A pinned step (chip or card click) refocuses over 220 ms; the running tour is
+   driven frame by frame, so it gets no CSS transition. */
+.ifig-fig4expand.fx-pinned :is(.fx-membrane, .fx-arrow) {
+  transition: opacity 220ms cubic-bezier(.22, 1, .36, 1), stroke-width 220ms cubic-bezier(.22, 1, .36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ifig-fig4expand.fx-pinned :is(.fx-membrane, .fx-arrow),
+  .ifig-fig4expand .fx-summary { transition: none; }
 }
 .ifig-fig4expand [data-step="0"] .fx-membrane { transform: none; }
 .ifig-fig4expand .fx-arrow {

@@ -5,6 +5,37 @@
 // horizontally pannable window with a legibility floor on the scale, and each
 // step pans the window to its region unless the reader has just panned.
 import { chapters, panels, challenges } from './narration.js';
+
+// R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
+// figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
+// The 56 px masthead and the bottom 8% of the viewport don't count as visible.
+function viewGate(el, on) {
+  let timer = 0, inView = false;
+  const shown = () => {
+    const r = el.getBoundingClientRect();
+    return Math.max(0, Math.min(innerHeight * .92, r.bottom) - Math.max(56, r.top)) / Math.max(1, r.height);
+  };
+  const io = new IntersectionObserver(([e]) => {
+    const h = e.boundingClientRect.height, vh = innerHeight;
+    const need = h > .85 * vh ? Math.min(.35, .45 * vh / h) : .35;
+    if (e.intersectionRatio >= need - 1e-3) {
+      // Re-measure when the debounce ends: a late callback during a layout shift must
+      // not start a figure that has already moved away.
+      if (!inView && !timer) timer = setTimeout(() => {
+        timer = 0;
+        if (shown() < need - 1e-3) return;
+        inView = true;
+        on(true);
+      }, 120);
+      return;
+    }
+    clearTimeout(timer);
+    timer = 0;
+    if (inView && e.intersectionRatio < .05) { inView = false; on(false); }
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: [0, .05, .1, .15, .2, .25, .3, .35, .5] });
+  io.observe(el);
+  return { disconnect() { clearTimeout(timer); io.disconnect(); } };
+}
 import { doorMarks, challengeIcons, reprIcons } from './art.js';
 
 const W = 1200, H = 690;
@@ -38,10 +69,10 @@ const T = {
   agent: ['Agent', '智能体'], policy: ['Policy', '策略'], wbc: ['WBC', 'WBC'],
   boundary: ['Functional boundary', '功能边界'], expanding: ['Expanding scope', '范围扩展'],
   routes: ['Possible Routes', '可能的路线'],
-  generalist: ['Generalist Agent', '通才智能体'], generalistNote: ['Calls tools or writes programs', '调用工具或编写程序'],
+  generalist: ['Generalist Agent', '通用智能体'], generalistNote: ['Calls tools or writes programs', '调用工具或编写程序'],
   toolLLM: ['Tool-Using LLM', '使用工具的大模型'], viaTools: ['via tools / code', '经由工具 / 代码'],
   wbController: ['WB Controller', '全身控制器'],
-  specialist: ['Robotics Specialist', '机器人专才'], specialistNote: ['Learns actions alongside language', '与语言一同学习动作'],
+  specialist: ['Robotics Specialist', '机器人专用模型'], specialistNote: ['Learns actions alongside language', '与语言一同学习动作'],
   nativePolicy: ['Action-Native Policy', '动作原生策略'], viaNative: ['via native actions', '经由原生动作'],
   // §4–5
   teleop: ['Robot Teleoperation', '机器人遥操作'], sensorized: ['Sensorized Demos', '传感器示教'],
@@ -533,11 +564,11 @@ export function mount(container, opts = {}) {
   let index = -1, fraction = 0;
   let mode = 'idle';         // 'auto' while the tour plays, 'manual' after an explicit action
   let hover = false;         // transient pause while a fine pointer moves over the figure
-  let ratio = 0, destroyed = false, raf = 0, prevTime = null;
+  let inView = false, toured = false, destroyed = false, raf = 0, prevTime = null;
   let holdTimer = 0, resumeTimer = 0;
   const OVERVIEW_MS = 1800;
 
-  function visible() { return !destroyed && ratio >= .2 && !document.hidden; }
+  function visible() { return !destroyed && inView && !document.hidden; }
   function running() { return mode === 'auto' && !hover && visible() && !reduced; }
   function duration(i) {
     if (i < 0) return OVERVIEW_MS;
@@ -582,6 +613,11 @@ export function mount(container, opts = {}) {
     toggle.hidden = reduced;
     holdTag.textContent = auto && hover ? L(T.hold) : '';
     root.classList.toggle('is-held', auto && hover);
+    // Exposed for the R9 in-view check: idle = overview frame, tour not started.
+    const host = root.closest('figure') || root;
+    host.dataset.motion = reduced ? 'static' : mode === 'idle' ? 'idle' : toured ? 'done'
+      : auto && visible() && !hover ? 'run' : 'pause';
+    host.dataset.motionT = index;
   }
 
   function render() {
@@ -636,13 +672,14 @@ export function mount(container, opts = {}) {
     if (reduced) return;
     mode = 'auto';
     hover = false;
+    toured = false;
     if (index === last && fraction >= 1) seek(0);
     else if (index === -1 && fraction >= 1) seek(0);
     transport();
     schedule();
   }
   function pause() { mode = 'manual'; transport(); schedule(); }
-  function replay() { mode = reduced ? 'manual' : 'auto'; hover = false; seek(-1, { force: true }); transport(); }
+  function replay() { mode = reduced ? 'manual' : 'auto'; hover = false; toured = false; seek(-1, { force: true }); transport(); }
 
   function schedule() {
     const need = visible() && (running() || flight);
@@ -660,7 +697,7 @@ export function mount(container, opts = {}) {
       progress();
       if (fraction >= 1) {
         if (index < last) seek(index + 1);
-        else { mode = 'manual'; seek(-1); fraction = 1; transport(); }
+        else { mode = 'manual'; toured = true; seek(-1); fraction = 1; transport(); }
       }
     }
     if (visible() && (running() || flight)) raf = requestAnimationFrame(frame);
@@ -792,12 +829,13 @@ export function mount(container, opts = {}) {
     edges();
   }
   function wake() {
-    if (mode === 'idle' && opts.autoplay !== false && !reduced && ratio >= .28 && !document.hidden) {
+    if (mode === 'idle' && opts.autoplay !== false && !reduced && inView && !document.hidden) {
       mode = 'auto';
       seek(-1, { instant: true });
     }
     prevTime = null;
     schedule();
+    transport();
   }
   function onMotion(e) {
     reduced = e.matches;
@@ -806,10 +844,9 @@ export function mount(container, opts = {}) {
     transport();
     schedule();
   }
-  const io = new IntersectionObserver(entries => {
-    ratio = entries[entries.length - 1].intersectionRatio;
-    wake();
-  }, { threshold: [0, .2, .28, .5] });
+  // §C: the tour starts from the overview once the figure has held ≥35% in view for
+  // 120 ms, pauses below 5%, and resumes the same step when the reader returns.
+  let io = null;
   const ro = new ResizeObserver(resize);
 
   root.classList.toggle('is-reduced', reduced);
@@ -818,7 +855,7 @@ export function mount(container, opts = {}) {
   measureRegions();
   setLang(lang);
   ro.observe(viewport);
-  io.observe(root);
+  io = viewGate(root, v => { inView = v; wake(); });
   document.addEventListener('visibilitychange', wake);
   reduce.addEventListener('change', onMotion);
   // Re-measure once web fonts settle (text never changes box geometry, but be safe).

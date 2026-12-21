@@ -268,6 +268,37 @@ function renderPhoto(src,key,overlay='',base) {
 // End photos
 
 let serial = 0;
+// R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
+// figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
+// The 56 px masthead and the bottom 8% of the viewport don't count as visible.
+function viewGate(el, on) {
+  let timer = 0, inView = false;
+  const shown = () => {
+    const r = el.getBoundingClientRect();
+    return Math.max(0, Math.min(innerHeight * .92, r.bottom) - Math.max(56, r.top)) / Math.max(1, r.height);
+  };
+  const io = new IntersectionObserver(([e]) => {
+    const h = e.boundingClientRect.height, vh = innerHeight;
+    const need = h > .85 * vh ? Math.min(.35, .45 * vh / h) : .35;
+    if (e.intersectionRatio >= need - 1e-3) {
+      // Re-measure when the debounce ends: a late callback during a layout shift must
+      // not start a figure that has already moved away.
+      if (!inView && !timer) timer = setTimeout(() => {
+        timer = 0;
+        if (shown() < need - 1e-3) return;
+        inView = true;
+        on(true);
+      }, 120);
+      return;
+    }
+    clearTimeout(timer);
+    timer = 0;
+    if (inView && e.intersectionRatio < .05) { inView = false; on(false); }
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: [0, .05, .1, .15, .2, .25, .3, .35, .5] });
+  io.observe(el);
+  return { disconnect() { clearTimeout(timer); io.disconnect(); } };
+}
+
 export function mount(container, opts={}) {
   const src = new URL(opts.imageSrc || 'assets/figs/data-processing.webp',opts.siteRoot || document.baseURI).href.replaceAll('&','&amp;').replaceAll('"','&quot;');
   const uid = 'f9-' + (++serial);
@@ -471,11 +502,13 @@ export function mount(container, opts={}) {
 
   // Stage 4. Keep robot normalization and the two human-data choices separate.
   function adaptation() {
+    // Standard RGB frame (PI R9 item 17, Neon §B11). No axis letters are drawn, so the
+    // paper convention applies: z up, x toward the viewer (lower left), y to the right.
     function triad(cls='') {
       return `<g class="${cls}">
-        ${path('M0 0V-30m-4 5l4 -5 4 5','planning',2.5)}
-        ${path('M0 0L-24 16m1 -6l-1 6h6','acting',2.5)}
-        ${path('M0 0L29 9m-5 -5l5 5 -7 2','f9-alert',2.5)}
+        ${path('M0 0V-30m-4 5l4 -5 4 5','f9-axis-z',2.5)}
+        ${path('M0 0L-24 16m1 -6l-1 6h6','f9-axis-x',2.5)}
+        ${path('M0 0L29 9m-5 -5l5 5 -7 2','f9-axis-y',2.5)}
         ${dot(0,0,3,'ink')}</g>`;
     }
     const axes = svg(148,66,`<g transform="translate(37 39)">${triad('f9-spin')}</g>
@@ -858,6 +891,10 @@ export function mount(container, opts={}) {
       raf=0;
       last=null;
     }
+    // Exposed for the R9 in-view check: idle = stage 01 at rest, not started.
+    const host = root.closest('figure') || root;
+    host.dataset.motion = reduced ? 'static' : !entered ? 'idle' : raf ? 'run' : 'pause';
+    host.dataset.motionT = `${stage}:${Math.round(elapsed)}`;
   }
   function play() {
     if (reduced || destroyed) return;
@@ -969,13 +1006,9 @@ export function mount(container, opts={}) {
   }
   shell();
   render();
-  const observer = new IntersectionObserver(entries => {
-    const latest = entries.at(-1);
-    if (!latest) return;
-    visible = latest.isIntersecting && latest.intersectionRatio >= 0.08;
-    if (entries.some(e => e.intersectionRatio >= 0.25)) entered = true;
-    sync();
-  }, { threshold: [0, 0.08, 0.25] });
+  // §C: the tour starts at stage 01 once ≥35% has been in view for 120 ms, pauses
+  // below 5%, and resumes the same stage on the way back.
+  let observer = null;
   const resize=new ResizeObserver(entries=>{
     width=entries.at(-1).contentRect.width;
     if (width>=2) {
@@ -985,14 +1018,18 @@ export function mount(container, opts={}) {
     }
     sync();
   });
-  observer.observe(root);
+  observer = viewGate(root, inView => {
+    visible = inView;
+    if (inView) entered = true;
+    sync();
+  });
   resize.observe(root);
   document.addEventListener('visibilitychange',sync);
   motion.addEventListener('change',changeMotion);
   function destroy() {
     destroyed=true;
     sync();
-    observer.disconnect();
+    observer?.disconnect();
     resize.disconnect();
     document.removeEventListener('visibilitychange',sync);
     motion.removeEventListener('change',changeMotion);

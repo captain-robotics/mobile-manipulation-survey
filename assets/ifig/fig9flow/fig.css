@@ -7,6 +7,10 @@
   --f9-alert:var(--src-human);
   --f9-alert-text:var(--src-human-ink);
   --f9-alert-soft:color-mix(in srgb,var(--src-human) 12%,transparent);
+  /* x/y/z frame triad in standard RGB (R9 §B11). */
+  --f9-axis-x:#DC2626;
+  --f9-axis-y:#15803D;
+  --f9-axis-z:#2563EB;
   --active:var(--planning);
   --mono-xs:500 11px/1.3 var(--font-mono);
   --mono-sm:500 12px/1.3 var(--font-mono);
@@ -447,4 +451,9 @@
     & .f9-adapt .f9-pairs { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:start; column-gap:14px; }
     & .f9-adapt .f9-pairs > span { align-self:center; }
   }
+}
+html[data-theme="dark"] .ifig-fig9flow {
+  --f9-axis-x:#F87171;
+  --f9-axis-y:#4ADE80;
+  --f9-axis-z:#60A5FA;
 }

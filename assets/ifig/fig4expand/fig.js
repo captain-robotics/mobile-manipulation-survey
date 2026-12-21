@@ -69,7 +69,13 @@ function icon(i) {
 
 const STEPS = [0, 1, 2];
 const ARROWS = ['↓', '↑', '↑'];
-const BEAT = 2800, REVEAL = 620, END = 3 * BEAT, LOOP = END + 2200;
+// R9 §B7: one clean pass that settles. A 160 ms lead-in, then three 1650 ms beats:
+// the pocket opens (0–380 ms), the fixed arrow glides in (40–340 ms), the role card
+// enters as one unit (120–360 ms), and the rest of the beat is a calm reading dwell.
+// At END every pocket eases to full emphasis over 280 ms (All 3) and the clock stops.
+const LEAD = 160, BEAT = 1650, REVEAL = 380, END = LEAD + 3 * BEAT, SETTLE = 280, REWIND = 200;
+const REST = .78; // emphasis of pockets already revealed while another step is active
+const start = i => LEAD + i * BEAT;
 
 function nativeRole(i) {
   return `<span class="fx-base">${icon(i + 3)}<span data-base="${i}"></span></span>`;
@@ -91,8 +97,8 @@ function row(i) {
           <path vector-effect="non-scaling-stroke"/>
         </svg>
         <svg class="fx-arrow" aria-hidden="true" viewBox="-26 -44 52 88">
-          <circle r="12" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path fill="currentColor" stroke="var(--box)" stroke-width="2.7" stroke-linejoin="round"/>
+          <path fill="currentColor" stroke="var(--box)" stroke-width="1.8" stroke-linejoin="round"
+            d="M-8 -36H8V11H20L0 35L-20 11H-8Z"/>
         </svg>
         <span class="fx-role"></span>
       </span>
@@ -142,30 +148,58 @@ function ease(t) {
   return 1 - (1 - x) ** 3;
 }
 
-function drawCrossing(parts, amount, age, emphasis) {
-  // Skip DOM writes between reveals and through the final hold.
-  age = Math.max(0, Math.min(age, 780));
-  if (parts.age === age && parts.amount === amount && parts.emphasis === emphasis) return;
-  Object.assign(parts, { age, amount, emphasis });
-  const { lobe, arrow, ring, membrane, title, methods, target } = parts;
-  // Only the pocket and solid arrow flex. The dashed seam stays in place.
+// R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
+// figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
+// The 56 px masthead and the bottom 8% of the viewport don't count as visible.
+function viewGate(el, on) {
+  let timer = 0, inView = false;
+  const shown = () => {
+    const r = el.getBoundingClientRect();
+    return Math.max(0, Math.min(innerHeight * .92, r.bottom) - Math.max(56, r.top)) / Math.max(1, r.height);
+  };
+  const io = new IntersectionObserver(([e]) => {
+    const h = e.boundingClientRect.height, vh = innerHeight;
+    const need = h > .85 * vh ? Math.min(.35, .45 * vh / h) : .35;
+    if (e.intersectionRatio >= need - 1e-3) {
+      // Re-measure when the debounce ends: a late callback during a layout shift must
+      // not start a figure that has already moved away.
+      if (!inView && !timer) timer = setTimeout(() => {
+        timer = 0;
+        if (shown() < need - 1e-3) return;
+        inView = true;
+        on(true);
+      }, 120);
+      return;
+    }
+    clearTimeout(timer);
+    timer = 0;
+    if (inView && e.intersectionRatio < .05) { inView = false; on(false); }
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: [0, .05, .1, .15, .2, .25, .3, .35, .5] });
+  io.observe(el);
+  return { disconnect() { clearTimeout(timer); io.disconnect(); } };
+}
+
+const easeOut = t => 1 - (1 - clamp(t)) ** 3;
+
+// amount: pocket depth (0–1); arrow, card: entrance progress (0–1); emphasis: lobe opacity.
+function drawCrossing(parts, amount, arrow, card, emphasis) {
+  const key = `${amount}|${arrow}|${card}|${emphasis}`;
+  if (parts.key === key) return; // skip DOM writes through the dwell and final hold
+  parts.key = key;
+  parts.amount = amount;
+  const { lobe, role, membrane, target, glide } = parts;
+  // Only the pocket opens; the dashed seam stays put and the arrow keeps its full shape.
   const h = (100 * amount).toFixed(2);
-  membrane.setAttribute('d', `M0 0C32 0 19 ${h} 57 ${h}H343C381 ${h} 368 0 400 0`);
-  const tip = 35 * amount;
-  arrow.setAttribute('d', `M-8 -36H8V${tip - 24}H20L0 ${tip}L-20 ${tip - 24}H-8Z`);
-  const pulse = clamp((age - 120) / 480);
-  ring.setAttribute('r', 12 + pulse * 10);
-  ring.style.opacity = age < 120 ? 0 : .4 * (1 - pulse);
+  membrane.setAttribute('d', `M0 0C24 0 28 ${h} 64 ${h}H336C372 ${h} 376 0 400 0`);
+  // Glide along the arrow's own direction (local units; ↑ arrows are mirrored in CSS).
+  parts.arrow.setAttribute('transform', `translate(0 ${(-(1 - arrow) * glide).toFixed(2)})`);
+  parts.arrow.style.opacity = arrow;
   target.style.opacity = 1 - amount;
   lobe.style.opacity = Math.min(1, amount * 3);
   lobe.style.pointerEvents = amount > .9 ? 'auto' : 'none';
   lobe.style.setProperty('--fx-emphasis', emphasis);
-  const rise = ease((age - 175) / 400) * amount;
-  const chips = ease((age - 330) / 450) * amount;
-  title.style.opacity = rise;
-  title.style.transform = `translateY(${(1 - rise) * 9}px)`;
-  methods.style.opacity = chips;
-  methods.style.transform = `translateY(${(1 - chips) * 7}px)`;
+  role.style.opacity = card;
+  role.style.transform = card < 1 ? `translateY(${((1 - card) * 6).toFixed(2)}px)` : '';
 }
 
 export function mount(container, opts = {}) {
@@ -183,27 +217,36 @@ export function mount(container, opts = {}) {
     el,
     target: el.querySelector('.fx-target'),
     lobe: el.querySelector('.fx-lobe'), role: el.querySelector('.fx-role'),
-    arrow: el.querySelector('.fx-arrow path'), ring: el.querySelector('.fx-arrow circle'),
-    membrane: el.querySelector('.fx-membrane path'),
+    arrow: el.querySelector('.fx-arrow path'), membrane: el.querySelector('.fx-membrane path'),
+    // 12 px on screen ≈ 12 viewBox units at the arrow's ~52 px width.
+    glide: 12 * 52 / 46,
   }));
   const selection = [...root.querySelectorAll('[data-step]')];
   const summary = [...root.querySelectorAll('.fx-summary')];
 
   let reduced = media.matches || !!opts.reducedMotion;
   let running = !reduced && opts.autoplay !== false;
-  let elapsed = running ? 0 : END;
-  let entered = false, visible = false, held = false, repeat = false;
+  let elapsed = running ? 0 : END + SETTLE;
+  let entered = false, visible = false, held = false, rewindFrom = null;
   let frame = 0, previous = null, selected = -1, pinned = running ? null : 3, copy;
+  const settled = () => pinned === null && elapsed >= END + SETTLE;
 
   function updateControls() {
     toggle.setAttribute('aria-pressed', String(running));
     toggle.querySelector('span').textContent = running ? copy.pause : copy.play;
     find('.fx-counter').textContent = selected === 3 ? '' : `${copy.beat} ${selected + 1} / 3`;
     root.classList.toggle('fx-static', reduced);
+    root.classList.toggle('fx-pinned', pinned !== null);
+    // Exposed for the R9 in-view check: idle = frame 0, never started.
+    const host = root.closest('figure') || root;
+    host.dataset.motion = reduced ? 'static' : pinned !== null ? 'pinned' : settled() ? 'done'
+      : !entered && elapsed <= 0 ? 'idle' : frame ? 'run' : 'pause';
+    host.dataset.motionT = Math.round(Math.max(0, Math.min(elapsed, END + SETTLE)));
   }
 
   function paint() {
-    const step = pinned ?? Math.min(3, Math.floor(elapsed / BEAT));
+    const e = elapsed;
+    const step = pinned ?? (e >= END ? 3 : Math.max(0, Math.min(2, Math.floor((e - LEAD) / BEAT))));
     if (step !== selected) {
       selected = step;
       for (const button of selection) {
@@ -211,59 +254,77 @@ export function mount(container, opts = {}) {
       }
       updateControls();
     }
-    const start = elapsed < 240 && pinned === null;
-    const reset = start && repeat;
-    root.style.setProperty('--fx-datum', start && !repeat ? ease(elapsed / 240) : 1);
     rows.forEach((parts, i) => {
-      const age = pinned !== null ? BEAT : elapsed - (i * BEAT || 240);
-      const amount = reset ? 1 - ease(elapsed / 240) : ease(age / REVEAL);
-      let focus = step === 3 || step === i ? 1 : .62;
-      if (pinned === null && step < 3) {
-        if (i === step - 1) focus = 1 - .38 * ease((elapsed % BEAT) / 260);
-        if (elapsed > END - 260) focus += (1 - focus) * ease((elapsed - END + 260) / 260);
+      let amount, arrow, card, emphasis, progress;
+      if (pinned !== null) {
+        // A pinned step shows the full diagram with that step in focus (CSS eases 220 ms).
+        amount = arrow = card = 1;
+        emphasis = pinned === 3 || pinned === i ? 1 : REST;
+        progress = Number(pinned === 3 || pinned === i);
+      } else if (e < 0) {
+        // Replay: fold whatever is open back to the seams over 200 ms.
+        const k = 1 - easeOut((e + REWIND) / REWIND);
+        amount = arrow = card = (rewindFrom?.[i] ?? 0) * k;
+        emphasis = 1;
+        progress = 0;
+      } else {
+        const age = e - start(i);
+        amount = ease(age / REVEAL);
+        arrow = ease((age - 40) / 300);
+        card = ease((age - 120) / 240);
+        progress = clamp((age - REVEAL) / (BEAT - REVEAL));
+        // Earlier steps step back to REST once the next one begins (220 ms), then
+        // everything returns to full emphasis as the tour settles into All 3.
+        const after = e - start(i + 1);
+        emphasis = i < 2 && after > 0 ? 1 - (1 - REST) * easeOut(after / 220) : 1;
+        if (e > END) emphasis += (1 - emphasis) * easeOut((e - END) / SETTLE);
       }
-      drawCrossing(parts, amount, reset ? BEAT : age, focus);
-      summary[i].style.setProperty('--fx-progress', pinned !== null ? Number(i === pinned || pinned === 3) : clamp(elapsed / BEAT - i));
+      drawCrossing(parts, amount, arrow, card, emphasis);
+      summary[i].style.setProperty('--fx-progress', progress);
     });
   }
 
   function tick(now) {
     if (previous !== null) elapsed += now - previous;
     previous = now;
-    if (elapsed >= LOOP) {
-      elapsed %= LOOP;
-      repeat = true;
+    if (elapsed >= END + SETTLE) {
+      elapsed = END + SETTLE;
+      running = false; // one pass, then rest in All 3
     }
     paint();
-    frame = requestAnimationFrame(tick);
+    if (running) frame = requestAnimationFrame(tick);
+    else {
+      frame = 0;
+      previous = null;
+      updateControls();
+    }
   }
 
   function sync() {
     const active = running && entered && visible && !held && !document.hidden;
-    if (active && !frame) frame = requestAnimationFrame(tick);
+    if (active && !frame) {
+      previous = null; // first frame after a (re)start advances by 0 ms
+      frame = requestAnimationFrame(tick);
+    }
     if (!active && frame) {
       cancelAnimationFrame(frame);
       frame = 0;
       previous = null;
     }
+    updateControls();
   }
 
   function pause() {
     running = false;
     sync();
-    updateControls();
   }
 
   function play() {
     if (reduced) return;
-    if (pinned !== null) {
-      elapsed = pinned === 3 ? 0 : pinned * BEAT + 1050;
-      pinned = null;
-    }
+    // From a pinned step or the settled All 3 view, Play starts the tour again.
+    if (pinned !== null || settled()) return replay();
     entered = running = true;
     held = false;
-    paint();
-    updateControls();
     sync();
   }
 
@@ -275,10 +336,13 @@ export function mount(container, opts = {}) {
 
   function replay() {
     if (reduced) return focusStep(3);
-    elapsed = 0;
+    rewindFrom = pinned !== null ? rows.map(() => 1) : rows.map(p => p.amount ?? 0);
+    elapsed = rewindFrom.some(v => v > 0) ? -REWIND : 0;
     pinned = previous = null;
-    repeat = false;
-    play();
+    entered = running = true;
+    held = false;
+    paint();
+    sync();
   }
 
   function setLang(lang) {
@@ -298,7 +362,7 @@ export function mount(container, opts = {}) {
       el.querySelector('.fx-key strong').textContent = name;
       el.querySelector('.fx-key em').textContent = copy.layers[i];
       parts.target.textContent = copy.layers[i === 1 ? 0 : 1];
-      parts.age = null;
+      parts.key = null;
       role.innerHTML = copy.roles[i];
       const base = i === 2 ? copy.base.slice(2).join(' · ') : copy.base[i];
       el.setAttribute('aria-label', `${name} · ${copy.layers[i]} · ${base} ${ARROWS[i]} ${parts.target.textContent} · ${role.textContent}`);
@@ -349,14 +413,14 @@ export function mount(container, opts = {}) {
   setLang(opts.lang);
   media.addEventListener('change', motionChange);
   document.addEventListener('visibilitychange', sync);
-  const observer = new IntersectionObserver(entries => {
-    const { intersectionRatio } = entries[entries.length - 1];
-    if (intersectionRatio >= .28) entered = true;
-    visible = intersectionRatio >= .05;
-    if (!visible) held = false;
+  // §C: wait at frame 0 (seams drawn, pockets closed) until the reader arrives;
+  // pause below 5% visible and resume where it stopped.
+  const observer = viewGate(root, inView => {
+    visible = inView;
+    if (inView) entered = true;
+    else held = false;
     sync();
-  }, { threshold: [0, .05, .28], rootMargin: '0px 0px -8% 0px' });
-  observer.observe(root);
+  });
 
   return {
     setLang, play, pause, replay,

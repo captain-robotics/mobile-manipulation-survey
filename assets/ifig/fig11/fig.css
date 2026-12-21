@@ -10,7 +10,11 @@
   --f11-disc-soft: color-mix(in srgb, var(--accent) 8%, var(--box));
   --f11-lat: var(--acting);
   --f11-lat-soft: color-mix(in srgb, var(--pastel-acting) 20%, var(--box));
-  --f11-lat-ink: var(--acting-text, #0A6C7F); /* R7 M1: acting words + white-on-fill hub */
+  --f11-lat-ink: var(--acting-text, #0A6C7F); /* R7 M1: acting words */
+  /* R9 §B12 (PI item 18): softer z_t hub, still the teal hub of Section (c). */
+  --f11-zt-fill: #E2F1F4;
+  --f11-zt-line: #5AA9B8;
+  --f11-zt-ink: #0E6273;
   display: flex;
   flex-direction: column;
   font-family: var(--font-sans);
@@ -534,7 +538,7 @@
 
 /* Borderless structural group fills */
 .ifig-fig11 .f11-lat-box {
-  background: var(--f11-lat-soft);
+  background: color-mix(in srgb, var(--pastel-acting) 14%, var(--box)); /* R9 §B12: was 20% */
   border-radius: 6px;
   padding: 9px;
   display: flex;
@@ -609,8 +613,8 @@
   font-weight: 620;
   padding: 2px 6px;
   border-radius: 4px;
-  background: var(--f11-lat-soft);
-  color: var(--f11-lat-ink); /* R7 M1: was --acting (3.5:1) */
+  background: #E6F3F6; /* R9 §B12 */
+  color: #0E6273;
   white-space: nowrap;
 }
 
@@ -618,8 +622,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--f11-lat-ink); /* R7 M1: was --acting (3.6:1) */
-  color: var(--box);
+  background: var(--f11-zt-fill); /* R9 §B12: calm tinted badge (was a solid teal disk) */
+  color: var(--f11-zt-ink);
   font-family: var(--font-mono);
   font-size: 12.5px;
   font-weight: 650;
@@ -627,8 +631,8 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  border: 2px solid var(--box);
-  box-shadow: 0 0 0 1.5px var(--f11-lat-ink);
+  border: 1.5px solid var(--f11-zt-line);
+  box-shadow: none;
   transition: background-color var(--dur-ui) ease;
 }
 
@@ -636,8 +640,8 @@
 
 .ifig-fig11 .f11-zt-hub.is-pretrain {
   background: var(--box);
-  color: var(--f11-lat-ink);
-  border: 2px dashed var(--f11-lat-ink);
+  color: var(--f11-zt-ink);
+  border: 1.5px dashed var(--f11-zt-line);
   box-shadow: none;
 }
 
@@ -688,7 +692,13 @@
 }
 
 /* R7: dark mode keeps its original acting ink. */
-html[data-theme="dark"] .ifig-fig11 { --f11-lat-ink: var(--acting); }
+html[data-theme="dark"] .ifig-fig11 {
+  --f11-lat-ink: var(--acting);
+  --f11-zt-fill: #1A313D;
+  --f11-zt-line: #3C8A9C;
+  --f11-zt-ink: #8CD6E4;
+}
+html[data-theme="dark"] .ifig-fig11 .f11-lat-badge { background: #1A313D; color: #8CD6E4; }
 
 /* ---------- Fine-Pointer Hover ---------- */
 @media (hover: hover) and (pointer: fine) {

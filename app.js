@@ -63,7 +63,7 @@ function ifigGo(href, event) {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
-const IFIG_VER = 'v=20261221-sync';
+const IFIG_VER = 'v=20261221-r9';
 function mountInteractiveFigure(fig) {
   // One mount per figure: the lazy observer and jump links (e.g. the evaluation
   // overview selecting a Fig. 13 band) may both ask for it.
@@ -260,6 +260,7 @@ const I18N = {
     modePoor: '1 · Poor Stance',
     modePlanned: '2 · Planned Stance',
     modeWider: '3 · Coordinated Step-Back',
+    doorModesHead: 'How far each stance can pull the door open',
     doorAutoCycle: '↻ Auto 1→2→3',
     doorPanelTitle: 'Stance envelopes',
     doorScrubLabel: 'Door angle',
@@ -381,6 +382,10 @@ const I18N = {
     s4Title: "Benchmarks and Evaluation",
     applicationsSectionTitle: 'Real-World Applications',
     s4Lead: 'Two robots can both open a door and pass through it: one pushes the door from a stationary stance and then walks through, while the other keeps a hand on the door as it steps forward. Success is compatible with either strategy, so we examine where mobile manipulators are tested, how they are scored, and what evidence links coordination to better performance.',
+    benchOverviewTitle: 'Benchmark Overview',
+    benchOverviewP1: 'We select benchmarks with at least one task that involves both mobility and physical interaction with an object or the environment. This scope includes sequential navigation and manipulation as well as tasks that couple them during contact. A suite may also contain stationary manipulation or locomotion tasks, so its size alone says little about how often coordinated motion is required.',
+    benchOverviewP2: 'In simulation, ManipulaTHOR, the TDW Transport Challenge, and the Home Assistant Benchmark of Habitat 2.0 chain navigation with grasping, carrying, and placing. BEHAVIOR-1K (1,000 everyday activities in 50 scenes) and HomeRobot OVMM test long-horizon execution; M³Bench and ManiSkill-HAB probe motion feasibility and contact; RoboCasa365, MobileManiBench, and EBench vary tasks, objects, or scenes to test generalization. Embodiment also changes the constraints on a solution: RoboColiseum includes a whole-body track, SIMPLE and HumanoidDojo test balance and object interaction in the same rollout, and in QLM-Bench a quadruped manipulates with a front leg that also serves as a support.',
+    benchOverviewP3: 'Real-world evaluation adds sensor noise, uncertain object contacts, and execution delays. HomeRobot OVMM, ManipArena, CurrentDojo, and HumanoidDojo-Real run their tasks on physical robots, but their protocols and units of success differ: some score at the goal level and count retries, others evaluate skill executions and end-to-end episodes separately. Meaningful comparisons therefore require explicit reporting of robot embodiments, action interfaces, initial conditions, success criteria, retry and reset procedures, and human intervention.',
     performanceTitle: "Benchmark Performance Analysis",
     performanceBody: 'The survey compares task success in one simulated setting for each of seven capabilities: long-horizon planning, active perception, memory, whole-body coordination, fine manipulation, instruction generalization, and human–robot interaction. Only three settings report both agent-based and non-agent-based systems: agents lead on BEHAVIOR-1K 2026 (48.2% vs. 41.2%) and RoboCasa-Mem (24.2% vs. 16.2%) but trail on EBench paraphrased instructions (44.6% vs. 60.0%), and differences in data and control interfaces prevent attributing these gaps to agents alone.',
     coverageTitle: "Evaluation Metrics",
@@ -453,9 +458,9 @@ const I18N = {
     fig6Cap: 'Data sources and their trade-offs in mobile manipulation. Left: Data pyramid. Wider tiers indicate a greater potential volume of collected or generated data. Middle: Acquisition examples. Each row pairs representative acquisition methods with the relevant subsection and the corresponding dataset table in Appendix A. Right: Qualitative comparison. The radar chart compares the four sources in terms of scalability (ease of expanding data collection), diversity (range of tasks and environments), reusability (transfer across tasks or platforms), robot alignment (compatibility with the target robot’s embodiment and action space), and physical fidelity (how faithfully the data capture real-world motion and contact dynamics). Markers with identical ratings are slightly offset for clarity.',
     fig6Lbl: 'Fig. 6.',
     fig7Cap: 'Sensing a human demonstration of turning with a tray. Wearable cameras capture the scene and hand–object interactions. We classify recordings used solely for their video content as human videos. Handheld grippers provide tool poses and gripper states as the hands move the tray. Hand interfaces measure finger motion, touch, or surface electromyographic signals. Whole-body sensing relates hand motion to posture, gait, and changes in support during the turn. Foot contact inferred from markers and directly measured contact forces provide different supervision.',
-    durLead: "Fig. 6 compares what the four sources can provide and the trade-offs among them. Fig. 7 then adds the reported durations of the 82 datasets that state one, so the scale of these records can be compared; the reel after it shows the simulation datasets of Table A.4 in motion.",
+    durLead: "Fig. 6 compares what the four sources can provide and the trade-offs among them. Fig. 7 then adds the reported durations of the 82 datasets that state one, so the scale of these records can be compared.",
     simFilmTag: 'TABLE A.4 IN MOTION · 45 SIMULATION DATASETS · 166 FRAMES',
-    simFilmLead: 'Beyond recorded demonstrations, simulation lets actions and their consequences be controlled and compared. The reel below gathers real frames from the simulation datasets of Table A.4, in table order—one scene after another.',
+    simFilmLead: 'Of the four sources in Fig. 7, simulation generates trajectories under controlled conditions and records both robot states and environmental responses, such as whether a cup slides on a tray. The reel below shows frames from the 45 simulation datasets of Table A.4, in table order.',
     simFilmLbl: 'Film reel · Table A.4.',
     simFilmCap: 'The 45 simulation datasets of Table A.4 shown with frames from each dataset’s official project page, paper, or video. Hover or tap a frame to pause and read its fields.',
     figDurLbl: 'Fig. 7.',
@@ -546,6 +551,7 @@ const I18N = {
     generalInsightKicker: "What is really at stake",
     generalInsight: "The divide is not between robot-trained and general-purpose models: a robot-trained model can still emit structured text commands, and a generalist can invoke a learned policy as a tool. What differs is <strong>where action knowledge resides</strong>. Fig. 5 stages the case in three rounds—generalization and scene understanding, real-time reaction, and data and scaling—each argued with evidence from the survey.",
     evalArc: "This act answers three questions in turn: how performance is scored (five dimensions), which capabilities are tested (seven), and what the current evidence says.",
+    coverTldr: 'Where a robot stands shapes what its hands can do, and what its hands must do often decides where and how its body should move. This survey calls this two-way dependency <strong>whole-body coordination</strong> and asks, across wheeled, legged, and hybrid robots, when it is essential, how it should be achieved, and what benefits it brings. Because the boundaries between planner, policy, and controller have blurred, we treat Planning, Acting, and Controlling as functions that different components can take on, rather than as fixed modules. How coordination is achieved also depends on how it is learned, so we compare the coordination information that different data sources provide and examine how representations shape what a policy must learn and what it can leave to the controller. Reviewing 39 benchmarks and real-world applications, we find that task success alone often hides what coordination contributes, and we identify six open challenges.',
     evalDimsKicker: "Part 1 · How we score",
     evalDimsTitle: "Five evaluation dimensions",
     evalDimsMeta: "39 benchmarks · 11 metric categories",
@@ -659,6 +665,7 @@ const I18N = {
     modePoor: '1 · 站位不当',
     modePlanned: '2 · 接触前规划站位',
     modeWider: '3 · 拉门中协同后撤',
+    doorModesHead: '每种站位最多能把门拉开的角度',
     doorAutoCycle: '↻ 依次演示 1→2→3',
     doorPanelTitle: '站位可达包络',
     doorScrubLabel: '门板开角',
@@ -740,16 +747,16 @@ const I18N = {
     bexpExpPolicy2: '借助思维链、记忆或搜索',
     bexpExpCtrl1: '预测运动',
     bexpExpCtrl2: '借助优化、强化学习或运动先验',
-    generalTitle: '通才智能体还是机器人专才？',
-    generalLead: '第 3.2 节表明，协同职责可在不同模块间迁移，而这一问题最尖锐的体现，落在系统最上游的模型上。当前的基础模型来自两个方向：一类是已掌握丰富物体、空间与语言知识的前沿多模态大模型，另一类是面向动作输出训练的机器人基础模型。当上游模型需要同时决定底盘与手部运动时，这种运动专长究竟应归于何处——封装在供通才调用的工具与代码中，还是内化在将机器人动作作为原生模态来学习的模型内部？',
+    generalTitle: '通用智能体，还是机器人专用模型？',
+    generalLead: '第 3.2 节表明，协同职责可在不同模块间迁移，而这一问题最尖锐的体现，落在系统最上游的模型上。当前的基础模型来自两个方向：一类是已掌握丰富物体、空间与语言知识的前沿多模态大模型，另一类是面向动作输出训练的机器人基础模型。当上游模型需要同时决定底盘与手部运动时，这种运动专长究竟应归于何处——封装在供通用模型调用的工具与代码中，还是内化在将机器人动作作为原生模态来学习的模型内部？',
     ledgerLead: '图 5 辩论双方的支撑证据：',
-    ledgerGen: "通才 · 图 5 左侧",
-    ledgerSpec: "机器人专才 · 图 5 右侧",
-    toolHead: '通才的论据',
+    ledgerGen: "通用模型 · 图 5 左侧",
+    ledgerSpec: "机器人专用模型 · 图 5 右侧",
+    toolHead: '通用模型的论据',
     toolBody: '前沿多模态大模型自带广泛的世界知识、空间推理与上下文适应能力，无需针对具体任务重新训练。参数冻结的模型在 GPT-Policy 中借助上下文示教完成适配，在 RoboDojo 中选择经运动规划的末端执行器位姿，在 MobileRUA 中协调底盘速度与躯干—手臂运动，在 OpenRUA 中合成闭环反馈代码，并在 PLAMI 与 EBench Instruction 中将学得的运动策略作为工具调用。在规模扩展方面，机器人数据集尚未呈现出可预测的扩展规律，而通用模型已展现出可靠的规模化扩展能力。长期备受质疑的延迟问题也正逐步缓解：Skydive 通过“视频流式输入、动作流式输出”实现了亚秒级响应，Fast-RUA 也将指令生成耗时压缩至一秒以内。',
-    policyHead: '机器人专才的论据',
-    policyBody: '原生动作既保留了开放世界语义与高层推理能力，又支持高频耦合控制：Ora 将语言推理与 30 Hz 解码的五 token 动作块交替输出；π1 在多模态预训练阶段即引入动作预测，其物理执行吞吐量大幅领先调用工具的前沿通才模型。面对接触状态变化，底盘与手臂需要同步调节腕部角度、拉力与底盘速度——这类耦合调整依赖快速的感觉运动反射，而非思维链式的深思熟虑。与此同时，数据瓶颈也在缓解：Narcissus 能够从普通视频中重建物理保真的数字孪生，使仿真经验成为推动动作原生模型规模化的实用引擎。',
-    generalNote: '随着低延迟通才推理服务与可扩展具身仿真齐头并进，实时、灵巧的移动操作最终将收敛于调用工具的通才，还是动作原生基础模型，仍是一个开放问题。',
+    policyHead: '机器人专用模型的论据',
+    policyBody: '原生动作既保留了开放世界语义与高层推理能力，又支持高频耦合控制：Ora 将语言推理与 30 Hz 解码的五 token 动作块交替输出；π1 在多模态预训练阶段即引入动作预测，其物理执行吞吐量大幅领先调用工具的前沿通用模型。面对接触状态变化，底盘与手臂需要同步调节腕部角度、拉力与底盘速度——这类耦合调整依赖快速的感觉运动反射，而非思维链式的深思熟虑。与此同时，数据瓶颈也在缓解：Narcissus 能够从普通视频中重建物理保真的数字孪生，使仿真经验成为推动动作原生模型规模化的实用引擎。',
+    generalNote: '随着低延迟通用模型推理服务与可扩展具身仿真齐头并进，实时、灵巧的移动操作最终将收敛于调用工具的通用模型，还是动作原生基础模型，仍是一个开放问题。',
     dataTitle: '数据采集与处理',
     dataLead: '要学习移动与操作的协同，数据不仅需记录任务是否成功，更要揭示机身与手部运动如何共同促成这一结果。机器人既可移动底盘、也可伸展手臂，或二者配合来触及同一物体；端托盘转弯时，即便托盘轨迹相近，杯子仍可能发生滑动。因此，单靠一条轨迹可能既看不出运动在全身各部位的分配方式，也反映不出负载的状态变化。此外，系统在策略与控制器之间如何划分职责（第二幕），也决定了哪些决策需要监督信号。数据采集必须明确运动由谁产生，以及机身、手部、接触和物体的哪些信号来自直接测量而非推断；数据处理则需在时空上对齐这些信号，同时保留其间的物理依赖及与任务成败的关联。第 01 部分对比四类监督来源——机器人遥操作、传感器化人类示教、人类视频与仿真（图 6）；第 02 部分以一条数据记录为线索，依次呈现筛选、对齐、重建、适配、过滤、标注与治理全流程（图 9）。',
     tabSources: '数据来源',
@@ -780,6 +787,10 @@ const I18N = {
     s4Title: "基准与评测",
     applicationsSectionTitle: '实际应用',
     s4Lead: '两台机器人都能开门并穿过门洞：一台先原地站定推开门再行通过，另一台则边迈步边扶门前行。两种策略都能完成任务，因此我们进一步考察移动操作机器人在何种环境下评测、依据何种指标评分，以及哪些证据将协同与性能提升联系起来。',
+    benchOverviewTitle: '基准概览',
+    benchOverviewP1: '本文收录的基准至少包含一项同时涉及移动与物理交互的任务，交互对象可以是物体，也可以是环境。这一范围既包括先导航、后操作的顺序任务，也包括二者在接触过程中相互耦合的任务。一个基准套件还可能包含固定底座的操作任务或纯运动任务，因此仅看套件规模，很难看出其中有多少任务需要协同运动。',
+    benchOverviewP2: '在仿真中，ManipulaTHOR、TDW Transport Challenge 和 Habitat 2.0 的 Home Assistant Benchmark 把导航与抓取、搬运、放置串联成任务。BEHAVIOR-1K（50 个场景中的 1,000 项日常活动）与 HomeRobot OVMM 考察长时程执行；M³Bench 与 ManiSkill-HAB 关注运动可行性与接触；RoboCasa365、MobileManiBench 与 EBench 通过改变任务、物体或场景来测试泛化。本体也会改变求解约束：RoboColiseum 设有全身赛道，SIMPLE 与 HumanoidDojo 在同一次执行中同时考察平衡与物体交互；在 QLM-Bench 中，四足机器人用一条前腿操作，而这条腿同时也承担支撑。',
+    benchOverviewP3: '真实环境评测还要面对传感器噪声、不确定的物体接触和执行延迟。HomeRobot OVMM、ManipArena、CurrentDojo 与 HumanoidDojo-Real 都在实体机器人上运行任务，但评测协议与成功的计量单位各不相同：有的在目标层面计分并计入重试，有的把技能执行与端到端回合分开评测。因此，有意义的比较需要明确报告机器人本体、动作接口、初始条件、成功标准、重试与重置流程，以及人工干预情况。',
     performanceTitle: "基准性能分析",
     performanceBody: '针对长程规划、主动感知、记忆、全身协同、精细操作、指令泛化与人机交互七项能力，本文各选取一项仿真评测设置以对比任务成功率。其中，仅有三项设置同时报告了基于智能体与非智能体系统的成绩：智能体方法在 BEHAVIOR-1K 2026（48.2% vs. 41.2%）与 RoboCasa-Mem（24.2% vs. 16.2%）上领先，但在 EBench 改述指令测试中落后（44.6% vs. 60.0%）。由于各方法的数据与控制接口存在差异，这些性能差距不能仅归因于智能体本身。',
     coverageTitle: "评测指标",
@@ -820,7 +831,7 @@ const I18N = {
     conclusionBody: '移动操作能否实现有效协同，不仅取决于是否联合建模移动与操作，更取决于系统如何在任务推理与规划、动作生成与实时控制之间处理二者的相互依赖。不同系统依据任务需求、机器人本体与可用控制接口分配协同职责；而这些选择又与刻画时空依赖的表示方式，以及支撑协同行为学习的数据紧密相连。要将单项能力转化为可靠、可持续的自主运行，需要实现跨功能层的有效协同、跨数据源与跨本体的高效迁移、长时程交互中始终一致的时空表示，并建立能够在总体任务成功率之外揭示协同贡献的评测方法。',
     citationDraftNote: '以下为草稿引用，作者名单与正式发表标识待补。',
     fig1Lbl: '图 1',
-    fig1Cap: '协同视角下的移动操作。左——何时需要？以开门为例，站位不当会导致超出臂展，预先规划站位可完成短程拉门，协同调整机身位置则能把门拉得更开。中——如何实现？第 3 节将协同划分为规划、动作生成与实时控制（PAC），突出不断演变的功能边界，并对比通才智能体与机器人专才两种视角；第 4、5 节考察跨本体的数据来源、处理流程与表示方式。右——带来什么收益？第 6 节在七项能力上比较基于智能体与非智能体方法的性能，无可用结果处省略相应连线（完整结果见图 13）。第 7、8 节回顾应用进展与六项开放挑战。',
+    fig1Cap: '协同视角下的移动操作。左——何时需要？以开门为例，站位不当会导致超出臂展，预先规划站位可完成短程拉门，协同调整机身位置则能把门拉得更开。中——如何实现？第 3 节将协同划分为规划、动作生成与实时控制（PAC），突出不断演变的功能边界，并对比通用智能体与机器人专用模型两种视角；第 4、5 节考察跨本体的数据来源、处理流程与表示方式。右——带来什么收益？第 6 节在七项能力上比较基于智能体与非智能体方法的性能，无可用结果处省略相应连线（完整结果见图 13）。第 7、8 节回顾应用进展与六项开放挑战。',
     fig2Cap: '移动操作协同的时间演进。三条主干代表移动操作的三项核心功能：规划（P）、动作生成（A）与实时控制（C）。规划通过任务分解、技能选择与底盘落位，决定“做什么”以及“在何处操作”；动作生成将任务目标转化为运动目标、轨迹或动作序列；实时控制则通过反馈控制、全身协同、平衡调节与接触管理实现这些运动目标。各项方法依据方法学贡献与所展示的能力，按明确涉及的功能归类；通用全身控制器因与移动操作相关，也一并纳入。时间轴自左向右推进，各分支按年份或月份区间汇集方法，同一分支内由主干向末梢按时间顺排。节点底色标识功能覆盖范围：浅蓝、浅青与浅绿分别对应单一涉及 P、A、C 的方法；浅紫与浅橙分别对应跨越 P+A 与 A+C 的方法，其分支同时连向两条主干。白底节点中，蓝、绿双点表示 P+C，三色圆点表示 P+A+C，并挂接于主要贡献对应的主干上。',
     fig2Lbl: '图 2',
     timelineOverlayAria: 'PAC 演进时间线上的交互论文节点',
@@ -847,14 +858,14 @@ const I18N = {
     bexpPhaseController: '3/3 · 控制层上探 ↑',
     bexpPhaseFull: '三层边界全部展开',
     bexpClickHint: '查看案例',
-    fig5Cap: '调用工具的通才 vs. 动作原生的专才。通才借助工具或程序协调运动（左）；机器人专才则在学习语言的同时习得原生动作预测能力（右）。两种设计均支持跨层能力：专才可跨任务推理，通才也可直接预测运动。',
+    fig5Cap: '调用工具的通用模型 vs. 原生输出动作的专用模型。通用模型借助工具或程序协调运动（左）；机器人专用模型则在学习语言的同时习得原生动作预测能力（右）。两种设计均支持跨层能力：专用模型可跨任务推理，通用模型也可直接预测运动。',
     fig5Lbl: '图 5',
     fig6Cap: '移动操作的数据来源与权衡。左：数据金字塔，层级越宽，代表可采集或生成数据的潜在规模越大。中：采集示例，每行将代表性采集方式与对应小节及附录 A 中的数据集表格一一关联。右：定性对比，雷达图从五个维度比较四类数据来源——可扩展性（扩大数据采集的难易程度）、多样性（任务与环境的覆盖范围）、可复用性（跨任务或跨平台迁移）、机器人对齐度（与目标机器人本体及动作空间的兼容程度）以及物理保真度（对真实世界运动与接触动力学的还原程度）。评级相同的标记点略作错位，以便辨识。',
     fig6Lbl: '图 6',
     fig7Cap: '“端托盘转身”人类示教的传感测量。可穿戴相机捕捉场景与手物交互；凡仅利用其视频内容的录制数据，均归类为人类视频。手持夹爪在双手移动托盘时记录工具位姿与夹爪状态；手部接口测量手指运动、触觉或表面肌电信号；全身感知则将手部运动与转身过程中的姿态、步态及支撑变化关联起来。借助标记点推断的足部接触与直接测得的接触力，所提供的监督信号各不相同。',
-    durLead: '图 6 比较了四类数据来源所能提供的信息及其各自权衡。图 7 在此基础上补充了其中 82 个已报告时长的数据集，以便比较各类数据的规模；随后的胶片则以动态画面展示表 A.4 中的仿真数据集。',
+    durLead: '图 6 比较了四类数据来源所能提供的信息及其各自权衡。图 7 在此基础上补充了其中 82 个已报告时长的数据集，以便比较各类数据的规模。',
     simFilmTag: '附录表 A.4 动态放映 · 45 个仿真数据集 · 166 帧真实画面',
-    simFilmLead: '相较于录制示教，仿真允许人为控制并对比不同动作及其后果。下方胶片按表 A.4 的收录顺序，依次汇集各仿真数据集的真实画面并逐幕放映。',
+    simFilmLead: '在图 7 的四类数据来源中，仿真在受控条件下生成轨迹，并同时记录机器人状态与环境响应，例如托盘上的杯子是否滑动。下方按表 A.4 的顺序，展示这 45 个仿真数据集的画面。',
     simFilmLbl: '胶片 · 表 A.4',
     simFilmCap: '表 A.4 收录的 45 个仿真数据集，画面均取自各自官方项目页、论文或视频。悬停或轻点任意一帧即可暂停并查看各项字段。',
     figDurLbl: '图 7',
@@ -943,8 +954,9 @@ const I18N = {
     stacksIns3H: '全身控制器 ↑ 上探动作生成',
     stacksIns3B: '上游策略对身体运动规定得越少，协同决策就越向下游转移：HoMeR 由末端执行器位姿分配底盘与手臂运动，UMI-on-Legs 依据手部轨迹预判迈步，SuperSONIC 则将紧凑的意图 token 解码为全身运动。',
     generalInsightKicker: "真正的分歧",
-    generalInsight: '分歧并不在于模型是否经由机器人数据训练：经机器人训练的模型同样可以输出结构化文本指令，通才也能将学得的策略作为工具调用；核心差异在于<strong>动作知识究竟存放在何处</strong>。图 5 将这场争论分为三个回合——泛化与场景理解、实时响应，以及数据与规模化——每一回合均援引综述中的证据展开辩论。',
+    generalInsight: '分歧并不在于模型是否经由机器人数据训练：经机器人训练的模型同样可以输出结构化文本指令，通用模型也能将学得的策略作为工具调用；核心差异在于<strong>动作知识究竟存放在何处</strong>。图 5 将这场争论分为三个回合——泛化与场景理解、实时响应，以及数据与规模化——每一回合均援引综述中的证据展开辩论。',
     evalArc: "本幕依次回答三个问题：如何评分（五个维度）、测哪些能力（七项），以及现有证据说明了什么。",
+    coverTldr: '机器人站在哪里，决定了双手能做什么；而双手要做的事，又常常决定身体该移到哪里、怎样移动。本综述把这种双向依赖称为<strong>全身协同</strong>，并围绕轮式、足式与混合构型机器人追问三个问题：何时需要全身协同，如何实现，又能带来哪些收益。如今，规划器、策略与控制器之间的分工边界已经模糊，因此我们不再把规划、动作生成与实时控制绑定在固定模块上，而是把它们看作不同组件都能承担的功能。全身协同如何实现，也取决于它如何被学会。因此我们比较不同数据来源能提供哪些协同信息，并分析表示方式如何影响策略需要自己学会什么、又能把什么交给控制器。梳理 39 个基准与真实应用后，我们发现仅凭任务成功率往往看不出协同的贡献，并归纳出六项开放挑战。',
     evalDimsKicker: "第一部分 · 如何评分",
     evalDimsTitle: "五个评测维度",
     evalDimsMeta: "39 个基准 · 11 类指标",
@@ -1509,9 +1521,19 @@ function updateSimCopy() {
   el.textContent = map[state.simMode] || map.poor;
 }
 
-function startDoorLoop() {
+// Door demo state for the R9 in-view check: idle = first frame, never started.
+function markDoor(motion) {
+  const demo = document.getElementById('door-demo');
+  if (demo) demo.dataset.motion = motion;
+}
+
+// resume = true continues the paused pull (scrolling back, R9 §C); a pill or the
+// auto-cycle button starts the chosen mode from its first frame.
+function startDoorLoop(resume = false) {
   cancelAnimationFrame(state.simAnimId);
+  state.simAnimId = null;
   if (prefersReducedMotion()) {
+    markDoor('static');
     state.simAutoCycle = false;
     syncDoorPills();
     const staticAngle = state.simMode === 'poor' ? 30 : (state.simMode === 'planned' ? 42 : 84);
@@ -1519,23 +1541,30 @@ function startDoorLoop() {
     return;
   }
   if (state.simManual && !state.simAutoCycle) {
+    markDoor('manual');
     syncDoorPills();
     renderDoorAtAngle(state.simAngle);
     return;
   }
-  const start = performance.now();
   const motionMs = 2200;
   const holdMs = 1150;
   const cycleMs = motionMs + holdMs;
-  const baseIdx = Math.max(0, DOOR_MODES.indexOf(state.simMode));
-  let lastStageIdx = 0;
+  if (!resume || !state.doorLoop) {
+    state.doorLoop = { elapsed: 0, baseIdx: Math.max(0, DOOR_MODES.indexOf(state.simMode)), stage: 0 };
+  }
+  const loop = state.doorLoop;
+  let last = null;
 
   function tick(now) {
-    const total = now - start;
+    // Local clock: a hidden tab or an off-screen pause never skips ahead.
+    if (last !== null) loop.elapsed += Math.min(80, now - last);
+    last = now;
+    const total = loop.elapsed;
+    const baseIdx = loop.baseIdx;
     if (state.simAutoCycle) {
       const stageOffset = Math.floor(total / cycleMs);
-      if (stageOffset !== lastStageIdx) {
-        lastStageIdx = stageOffset;
+      if (stageOffset !== loop.stage) {
+        loop.stage = stageOffset;
         state.simMode = DOOR_MODES[(baseIdx + stageOffset) % DOOR_MODES.length];
         syncDoorPills();
         updateSimCopy();
@@ -1548,7 +1577,8 @@ function startDoorLoop() {
     state.simAnimId = requestAnimationFrame(tick);
   }
   syncDoorPills();
-  renderDoorSim(0);
+  if (!resume || !loop.elapsed) renderDoorSim(0);
+  markDoor('run');
   state.simAnimId = requestAnimationFrame(tick);
 }
 
@@ -3221,7 +3251,7 @@ const EVAL_CAP_CLUSTERS = [
   { key: 'capGroup2', tone: 'controlling', bands: ['d', 'e'] },
   { key: 'capGroup3', tone: 'acting', bands: ['f', 'g'] },
 ];
-const EVAL_FIG13_URL = 'assets/ifig/fig13bars/benchmark-topn.json?v=20261221-sync';
+const EVAL_FIG13_URL = 'assets/ifig/fig13bars/benchmark-topn.json?v=20261221-r9';
 let EVAL_FIG13 = null;
 let EVAL_FIG13_PROMISE = null;
 function loadEvalFig13() {
@@ -3756,8 +3786,8 @@ function renderTimelineOverlay(svgId, nodes, opts = {}) {
 async function init() {
   try {
     const [pRes, tRes, tlRes] = await Promise.all([
-      fetch('data/papers.json?v=20261221-sync'),
-      fetch('data/tables.json?v=20261221-sync'),
+      fetch('data/papers.json?v=20261221-r9'),
+      fetch('data/tables.json?v=20261221-r9'),
       fetch('data/timeline-nodes.json?v=20261220-r3')
     ]);
     const pData = await pRes.json();
@@ -3848,10 +3878,37 @@ document.addEventListener('DOMContentLoaded', () => {
   const demo = document.getElementById('door-demo');
   renderDoorSim(0);
   updateSimCopy();
+  // R9 §C: the door cycle starts from its first frame once ≥35% of the demo (45% of
+  // the viewport when the demo is taller than 85% of it) has stayed in view for
+  // 120 ms below the 56 px masthead; it pauses below 5% and resumes the same pull.
+  let doorArm = 0, doorInView = false;
+  markDoor(prefersReducedMotion() ? 'static' : 'idle');
   const autoplay = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) startDoorLoop();
-    else cancelAnimationFrame(state.simAnimId);
-  });
+    const h = entry.boundingClientRect.height, vh = window.innerHeight;
+    const need = h > .85 * vh ? Math.min(.35, .45 * vh / h) : .35;
+    if (entry.intersectionRatio >= need - 1e-3) {
+      if (!doorInView && !doorArm) {
+        doorArm = setTimeout(() => {
+          doorArm = 0;
+          // Re-measure: a late callback during a layout shift must not start the demo.
+          const r = demo.getBoundingClientRect();
+          const shown = Math.max(0, Math.min(window.innerHeight * .92, r.bottom) - Math.max(56, r.top)) / Math.max(1, r.height);
+          if (shown < need - 1e-3) return;
+          doorInView = true;
+          startDoorLoop(true);
+        }, 120);
+      }
+      return;
+    }
+    clearTimeout(doorArm);
+    doorArm = 0;
+    if (doorInView && entry.intersectionRatio < .05) {
+      doorInView = false;
+      cancelAnimationFrame(state.simAnimId);
+      state.simAnimId = null;
+      if (demo.dataset.motion === 'run') markDoor('pause');
+    }
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: [0, .05, .1, .15, .2, .25, .3, .35, .5] });
   autoplay.observe(demo);
   initBoundaryFigure();
   document.querySelectorAll('.mode-pill').forEach(btn => {

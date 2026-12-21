@@ -58,7 +58,7 @@ export const chapters = [
       {
         "region": "q2.routes",
         "en": "two routes compete: tool-using generalists and action-native robotics specialists.",
-        "zh": "两条路线展开竞争：调用工具的通才与动作原生的机器人专才。"
+        "zh": "两条路线展开竞争：调用工具的通用模型与原生输出动作的机器人专用模型。"
       },
       {
         "kind": "global",

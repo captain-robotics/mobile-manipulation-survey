@@ -460,6 +460,37 @@ function makeSphere(canvas, model) {
 }
 
 const dwell = 3200, flightMs = 2200;
+// R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
+// figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
+// The 56 px masthead and the bottom 8% of the viewport don't count as visible.
+function viewGate(el, on) {
+  let timer = 0, inView = false;
+  const shown = () => {
+    const r = el.getBoundingClientRect();
+    return Math.max(0, Math.min(innerHeight * .92, r.bottom) - Math.max(56, r.top)) / Math.max(1, r.height);
+  };
+  const io = new IntersectionObserver(([e]) => {
+    const h = e.boundingClientRect.height, vh = innerHeight;
+    const need = h > .85 * vh ? Math.min(.35, .45 * vh / h) : .35;
+    if (e.intersectionRatio >= need - 1e-3) {
+      // Re-measure when the debounce ends: a late callback during a layout shift must
+      // not start a figure that has already moved away.
+      if (!inView && !timer) timer = setTimeout(() => {
+        timer = 0;
+        if (shown() < need - 1e-3) return;
+        inView = true;
+        on(true);
+      }, 120);
+      return;
+    }
+    clearTimeout(timer);
+    timer = 0;
+    if (inView && e.intersectionRatio < .05) { inView = false; on(false); }
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: [0, .05, .1, .15, .2, .25, .3, .35, .5] });
+  io.observe(el);
+  return { disconnect() { clearTimeout(timer); io.disconnect(); } };
+}
+
 export function mount(container, opts = {}) {
   const root = document.createElement('div');
   root.className = 'ifig-durations';
@@ -865,6 +896,10 @@ export function mount(container, opts = {}) {
       if (frame) cancelAnimationFrame(frame);
       last = frame = 0;
     }
+    // Exposed for the R9 in-view check: idle = frame 0, not started.
+    const host = root.closest('figure') || root;
+    host.dataset.motion = reduced ? 'static' : !entered ? 'idle' : inChart() ? 'done' : frame ? 'run' : 'pause';
+    host.dataset.motionT = Math.round(ms);
   }
   function pause() { paused = true; updateUI(); }
   function play() {
@@ -1026,8 +1061,13 @@ export function mount(container, opts = {}) {
   });
   const resize = new ResizeObserver(measure);
   resize.observe(stage);
+  // Photos load and the clock may run while ≥5% is visible; the globe only starts
+  // spinning once the §C gate has fired (≥35% in view for 120 ms).
+  const gate = viewGate(root, inView => {
+    if (inView) entered = true;
+    syncClock();
+  });
   const io = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio >= .28) entered = true;
     active = entry.intersectionRatio >= .05;
     if (!active && !pinned) clear();
     loadPhotos();
@@ -1039,6 +1079,7 @@ export function mount(container, opts = {}) {
     abort.abort();
     resize.disconnect();
     io.disconnect();
+    gate.disconnect();
     cancelAnimationFrame(frame);
     root.remove();
   }

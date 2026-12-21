@@ -1,5 +1,5 @@
 import { copy } from './copy.js';
-import { duration, solve, targetAt, timeline } from './solve.js';
+import { duration, solve, stops, targetAt, timeline } from './solve.js';
 import { studio } from './studio.js';
 
 const icons = {
@@ -8,7 +8,6 @@ const icons = {
   replay:'<path fill="none" stroke="currentColor" stroke-width="2" d="M4 3v7h7M4 10a8.5 8.5 0 1 1 1 7"/>'
 };
 const names = ['base','lift','waist','elbow'];
-const phases = ['approach','align','close'];
 const set = (node,value) => { if (node.textContent!==value) node.textContent = value; };
 const press = (node,v) => node.setAttribute('aria-pressed',String(v));
 const language = lang => lang?.startsWith('zh') ? 'zh' : 'en';
@@ -52,7 +51,8 @@ export function mount(container,{lang,autoplay=true}={}) {
       </div>
       <div class="sp-hint"></div>
     </div>
-    <div class="sp-foot"><div class="sp-stops">${phases.map(()=>'<button type="button"></button>').join('')}</div>
+    <div class="sp-foot"><div class="sp-stops">${stops.map(({time})=>
+      `<button type="button" style="left:${time/duration*100}%"></button>`).join('')}</div>
       <input class="sp-scrub" type="range" min="0" max="100" step=".01" value="0">
     </div>`;
   container.append(root);
@@ -60,7 +60,7 @@ export function mount(container,{lang,autoplay=true}={}) {
   const all = selector => [...root.querySelectorAll(selector)];
   const stage = find('.sp-stage'), slider = find('.sp-scrub'), hint = find('.sp-hint');
   const mode = all('.ifig-seg-btn'), panels = all('.sp-panel'), tabs = all('.sp-mob-tab');
-  const chips = all('.sp-ov-chip'), stops = all('.sp-stops button'), targets = all('.sp-target');
+  const chips = all('.sp-ov-chip'), jumps = all('.sp-stops button'), targets = all('.sp-target');
   const status = find('.sp-phase'), worst = find('.sp-err-pill');
   const transport = find('.sp-play'), restart = find('.sp-replay');
   const readouts = [...panels,...chips].map(node=>({
@@ -76,8 +76,8 @@ export function mount(container,{lang,autoplay=true}={}) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let text = copy[language(lang || document.documentElement.lang)];
   let overlay = false, active = 0, focus = -1, hover = false, drag = null;
-  let playing = autoplay && !reduced.matches, hovering = false, inView = false;
-  let t = playing ? 0 : 4.8, raf = 0, last = 0;
+  let playing = autoplay && !reduced.matches, userPaused = !autoplay, hovering = false, inView = false;
+  let t = playing ? 0 : stops[1].time, raf = 0, last = null;
   const visible = ids.map(()=>true);
   let target = targetAt(0,0), solutions = ids.map((_,i)=>solve(target,i));
 
@@ -92,21 +92,21 @@ export function mount(container,{lang,autoplay=true}={}) {
   }
   function draw() {
     const clock = timeline(t);
-    const samples = scene.draw({solutions,target,clock,t,overlay,visible,focus,hover});
+    const samples = scene.draw({solutions,target,clock,overlay,visible,focus,hover});
     if (!samples) return;
     const valid = samples.every(s=>s.reachable);
-    const locked = valid && samples.every(within) && clock.phase!=='approach';
+    const locked = valid && samples.every(within) && clock.aligned;
     const max = k => Math.max(...samples.map(s=>s[k]));
     set(worst,valid ? 'ΔTCP '+errorText(max('mm'),max('deg')) : text.unreachable);
     worst.classList.toggle('is-locked',locked);
     const phase = clock.phase;
-    set(status,valid ? text.phases[phase] : text.unreachable);
-    const next = valid ? phase : 'lost';
+    set(status,valid ? text.phases[phase] || '' : text.unreachable);
+    const next = valid ? phase || '' : 'lost';
     if (status.dataset.phase!==next) status.dataset.phase = next;
-    stops.forEach((node,i)=>node.classList.toggle('is-now',phases[i]===phase));
+    jumps.forEach((node,i)=>node.classList.toggle('is-now',stops[i].phase===phase));
     for (const [i,s] of samples.entries()) update(s,readouts[(overlay?4:0)+i]);
     slider.value = t/duration*100;
-    slider.setAttribute('aria-valuetext',t.toFixed(2)+' s · '+status.textContent);
+    slider.setAttribute('aria-valuetext',t.toFixed(2)+' s'+(status.textContent ? ' · '+status.textContent : ''));
   }
   function layout() {
     root.dataset.mode = overlay ? 'overlay' : 'grid';
@@ -143,7 +143,7 @@ export function mount(container,{lang,autoplay=true}={}) {
     set(mode[1],text.controls.overlay);
     set(hint,text.controls.drag);
     label(restart,'replay',text.controls.replay);
-    stops.forEach((el,i)=>set(el,text.stops[i]));
+    jumps.forEach((el,i)=>set(el,text.stops[i]));
     slider.setAttribute('aria-label',text.title);
     worst.title = text.readouts.err;
     readouts.forEach(({name,error,labels},idx)=>{
@@ -165,19 +165,19 @@ export function mount(container,{lang,autoplay=true}={}) {
     sync();
   }
   function tick(now) {
-    if (last) t = (t+Math.min(.08,(now-last)/1000))%duration;
+    if (last!==null) t = (t+Math.min(.08,(now-last)/1000))%duration;
     last = now;
     draw();
     raf = requestAnimationFrame(tick);
   }
   function sync() {
     cancelAnimationFrame(raf);
-    last = 0;
+    last = null;
     label(transport,playing?'pause':'play',playing?text.pause:text.play);
     if (playing && !hovering && !drag && inView && !document.hidden) raf = requestAnimationFrame(tick);
   }
-  function play() { playing = true; hovering = false; sync(); }
-  function pause() { playing = false; sync(); }
+  function play() { playing = true; userPaused = false; hovering = false; observe(); sync(); }
+  function pause() { playing = false; userPaused = true; sync(); }
   function replay() { t = 0; draw(); play(); }
   function seek(time) { pause(); t = time; draw(); }
   function move(x,z) {
@@ -190,7 +190,7 @@ export function mount(container,{lang,autoplay=true}={}) {
   on(transport,'click',()=>playing ? pause() : play());
   on(restart,'click',replay);
   on(slider,'input',()=>seek(+slider.value*duration/100));
-  stops.forEach((node,i)=>on(node,'click',()=>seek([1.4,3.25,4.8][i])));
+  jumps.forEach((node,i)=>on(node,'click',()=>seek(stops[i].time)));
   mode.forEach((node,i)=>on(node,'click',()=>{ overlay = !!i; focus = -1; layout(); }));
   tabs.forEach((node,i)=>on(node,'click',()=>{ active = i; layout(); }));
   chips.forEach((node,i)=>{
@@ -203,7 +203,13 @@ export function mount(container,{lang,autoplay=true}={}) {
     on(node,'pointerenter',e=>{ if (e.pointerType==='mouse' && visible[i]) { focus=i; draw(); } });
     on(node,'pointerleave',()=>{ focus=-1; draw(); });
   });
-  on(stage,'pointerenter',e=>{ if (e.pointerType==='mouse') { hovering = true; sync(); } });
+  // A stationary mouse can enter the stage on scroll. Pause for real hovering only.
+  on(stage,'pointermove',e=>{
+    if (!hovering && !drag && e.pointerType==='mouse' && (e.movementX || e.movementY)) {
+      hovering = true;
+      sync();
+    }
+  });
   on(stage,'pointerleave',()=>{ hovering = false; sync(); });
   for (const node of targets) {
     on(node,'pointerenter',()=>{ hover=true; draw(); });
@@ -230,18 +236,56 @@ export function mount(container,{lang,autoplay=true}={}) {
       move(target.x+.01*delta[0],target.z+.01*delta[1]);
     });
   }
-  on(document,'visibilitychange',sync);
+  // Wait for a deliberate viewport entry, then allow a partial scroll without
+  // losing the current frame. Playback intent is independent of visibility.
+  let io, startAt, ratio = 0, timer = 0;
+  function visibility() {
+    if (document.hidden || ratio < (inView ? .05 : startAt)) {
+      clearTimeout(timer);
+      timer = 0;
+      if (inView) { inView = false; sync(); }
+    } else if (!inView && !timer && playing) {
+      timer = setTimeout(()=>{
+        timer = 0;
+        inView = true;
+        sync();
+      },120);
+    }
+  }
+  function observe() {
+    if (!playing) return;
+    const h = stage.getBoundingClientRect().height;
+    const threshold = h>.85*innerHeight ? Math.min(.35,.45*innerHeight/h) : .35;
+    if (io && startAt===threshold) return visibility();
+    io?.disconnect();
+    startAt = threshold;
+    io = new IntersectionObserver(entries=>{
+      for (const entry of entries) {
+        ratio = entry.intersectionRatio;
+        visibility();
+      }
+    },{rootMargin:'-56px 0px -8% 0px',threshold:[0,.05,.15,.25,.35,.5,...(startAt<.35 ? [startAt] : [])]});
+    io.observe(stage);
+  }
+  on(document,'visibilitychange',visibility);
+  on(window,'resize',observe);
   on(window,'mm:themechange',()=>{ scene.recolor(); draw(); });
   on(window,'mm:langchange',()=>setLang(document.documentElement.lang));
-  on(reduced,'change',()=>reduced.matches ? seek(4.8) : autoplay && play());
-  const io = new IntersectionObserver(([entry])=>{ inView = entry.isIntersecting; sync(); });
-  const ro = new ResizeObserver(layout);
-  io.observe(stage);
+  on(reduced,'change',()=>{
+    if (userPaused) return;
+    playing = !reduced.matches;
+    t = playing ? 0 : stops[1].time;
+    if (playing) observe();
+    draw();
+    sync();
+  });
+  const ro = new ResizeObserver(()=>{ layout(); observe(); });
   ro.observe(stage);
   setLang(lang);
   return {setLang,play,pause,replay,destroy() {
     cancelAnimationFrame(raf);
-    io.disconnect();
+    clearTimeout(timer);
+    io?.disconnect();
     ro.disconnect();
     events.abort();
     scene.dispose();

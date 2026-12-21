@@ -143,7 +143,7 @@ html[data-theme="dark"] .action-btn.accent-soft {
   padding: 6px 14px;
   text-decoration: none;
   color: var(--muted);
-  font: 500 12.5px/1.45 var(--font-sans);
+  font: 500 15px/1.45 var(--font-sans); /* R9 §A2 (was 12.5px) */
   transition: color 160ms ease;
 }
 .cover-scroll-cue:hover { color: var(--accent-text); text-decoration: none; }
@@ -176,7 +176,7 @@ html[data-theme="dark"] .action-btn.accent-soft {
   .cover-actions { width: 100%; max-width: 340px; margin-bottom: 24px; }
   .cover-actions .action-btn { flex: 1 1 calc(50% - 6px); padding: 0 12px; min-height: 42px; font-size: 13.5px; }
   .cover-emblems { width: min(100%, 310px); }
-  .csc-label { font-size: 12px; }
+  .cover-scroll-cue, .csc-label { font-size: 13.5px; } /* R9 §A2 (was 12px) */
 }
 @media (prefers-reduced-motion: reduce) {
   .csc-arrow { animation: none !important; }

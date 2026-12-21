@@ -18,14 +18,14 @@ const deg = Math.PI/180;
 // coordinate. Each family also retains a preferred shoulder-to-wrist span
 // and an elbow pole, so the two-link IK stays on the same branch on a drag.
 const families = [
-  { seed:[-.525,-.17,  3*deg,.820,  3*deg], weight:[.07,.11,.17,.10,.06], span:.55, pole:[-.35,-.9,.55] },
-  { seed:[-.930,-.09, -5*deg,.712, 47*deg], weight:[.14,.10,.12,.06,.18], span:.60, pole:[-.12,-.7,.9] },
-  { seed:[-.562,-.60, 30*deg,.665, 18*deg], weight:[.09,.065,.24,.07,.12], span:.51, pole:[-.48,1.20,1] },
-  { seed:[-.70, .23,-32*deg,.583, 12*deg], weight:[.11,.06,.17,.05,.10], span:.64, pole:[.03,.58,1] },
+  { seed:[-.525,-.17,  3*deg,.820,  3*deg], weight:[.07,.11,.17,.10,.06], span:.55, pole:[-.35,-.9,.55], drive:.46 },
+  { seed:[-.930,-.09, -5*deg,.712, 47*deg], weight:[.14,.10,.12,.06,.18], span:.60, pole:[-.12,-.7,.9], drive:.32 },
+  { seed:[-.562,-.60, 30*deg,.665, 18*deg], weight:[.09,.065,.24,.07,.12], span:.51, pole:[-.48,1.20,1], drive:.42 },
+  { seed:[-.70, .23,-32*deg,.583, 12*deg], weight:[.11,.06,.17,.05,.10], span:.64, pole:[.03,.58,1], drive:.34 },
 ];
 
 export function solve(target, index) {
-  const {seed,weight,span,pole} = families[index];
+  const {seed,weight,span,pole,drive} = families[index];
   const reach = span + (index === 3 ? .05 : .18)*target.x + .018*target.z;
   const q = seed.slice();
   // Let the stance follow lateral motion more than depth. The preferred
@@ -61,30 +61,41 @@ export function solve(target, index) {
   const pose = {x,z,yaw,waistY,pitch,elbowHint,handDirR:hand,jawAxis:jaw,toolR:target};
   const fk = forwardKinematics(pose);
   const distance = fk.extR*(L1+L2);
-  return {pose, shoulder:fk.seg.upperR.a, reachable:fk.reachDeficit===0 && distance>Math.abs(L1-L2)+.001};
+  return {pose, drive, shoulder:fk.seg.upperR.a, reachable:fk.reachDeficit===0 && distance>Math.abs(L1-L2)+.001};
 }
 
-// The base rolls in along its own heading. Grasp and release are shared
-// events, even when scrubbing backwards or switching between views.
-export const duration = 7.2;
+// One clock for all four robots, phase labels, jump buttons and the TCP pulse.
+export const duration = 10;
+const align = 5, closeAt = 6.2, contact = 7, release = 8.2, backOut = 8.5;
+export const stops = [
+  {phase:'approach',time:align/2},
+  {phase:'align',time:(align+closeAt)/2},
+  {phase:'close',time:(closeAt+release)/2}
+];
 export function timeline(t) {
-  const retreat = t<2.8 ? 1-ramp(t/2.8) : ramp((t-6.6)/.6);
-  const close = ramp((t-3.8)/.8)-ramp((t-6.4)/.2);
+  // Reverse the same path after the fingers have cleared the cube.
+  const u = t<backOut ? Math.min(1,t/align) : (duration-t)/(duration-backOut);
+  const roll = 1-ramp(u/.75);
+  const fold = 1-ramp((u-.15)/.65);
+  const height = .4*fold + .6*(1-ramp((u-.62)/.38));
+  const close = ramp((t-closeAt)/(contact-closeAt))-ramp((t-release)/(backOut-release));
   const open = 1-(1-2*cube.r/KIN.maxGap)*close;
-  const phase = t<2.8 || t>=6.6 ? 'approach' : t<3.8 ? 'align' : 'close';
-  return {retreat,open,phase,close};
+  const phase = t<align ? 'approach' : t<closeAt ? 'align' : t<release ? 'close' : null;
+  const aligned = t>=align && t<=backOut;
+  const pulse = (t-(t>=contact ? contact : align))*1.5;
+  return {roll,fold,height,open,phase,close,aligned,pulse};
 }
 
-export function frame(solution, {retreat,open}) {
-  const {pose,shoulder} = solution, t = pose.toolR;
-  // Retract the hand vertically before folding inwards. Flat endpoints
-  // ensure the fingers are clear of the block during the lateral move.
-  const travel = -.084*retreat**3;
+export function frame(solution, {roll,fold,height,open}) {
+  const {pose,drive,shoulder} = solution, t = pose.toolR;
+  // Roll along this solution's heading, unfold toward the target above
+  // the block, then descend vertically. Re-solve both links at every step.
+  const travel = -drive*roll;
   const dx = travel*Math.cos(pose.yaw), dz = travel*Math.sin(pose.yaw);
-  const toolR = { x:t.x+dx+(shoulder.x-t.x)*.32*retreat**3,
-    y:t.y+.19*retreat, z:t.z+dz+(shoulder.z-t.z)*.32*retreat**3 };
+  const toolR = { x:t.x+dx+(shoulder.x-t.x)*.32*fold,
+    y:t.y+.19*height, z:t.z+dz+(shoulder.z-t.z)*.32*fold };
   const q = {...pose,x:pose.x+dx,z:pose.z+dz,toolR,
-    pitch:pose.pitch*(1-.52*retreat**3),waistY:pose.waistY+(.72-pose.waistY)*.35*retreat};
+    pitch:pose.pitch*(1-.65*fold),waistY:pose.waistY+(.72-pose.waistY)*.70*fold};
   const fk = forwardKinematics(q);
   const {upperR:a,foreR:b} = fk.seg;
   const dot = (a.b.x-a.a.x)*(b.b.x-b.a.x)+(a.b.y-a.a.y)*(b.b.y-b.a.y)+(a.b.z-a.a.z)*(b.b.z-b.a.z);

@@ -89,6 +89,21 @@ html[data-theme="dark"] .ifig-fig2grow {
   --star-turn: 22deg;
   --star-glint-peak: 1;
 }
+/* R9 §B13: every paper from the newest month (Dec 2026, 13 nodes across the three
+   trunks) now carries a lit star, so each one is smaller and calmer than when only the
+   rightmost column twinkled. Same values in light and dark (plate-scoped). */
+.ifig-fig2grow .f2g-pane,
+html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
+  --star-rays-from: .68;
+  --star-rays-gain: .34;
+  --star-halo-from: .78;
+  --star-halo-gain: .36;
+  --star-halo-rest: .14;
+  --star-halo-peak: .72;
+  --star-core-gain: .38;
+  --star-turn: 12deg;
+  --star-outline-op-peak: .24;
+}
 html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
   --star-fill: #FFD23F;
   --star-stroke: #7A4E00;

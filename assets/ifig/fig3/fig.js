@@ -599,6 +599,37 @@ function buildVignetteSvg(layerId, imageSrc) {
   return svg;
 }
 
+// R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
+// figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
+// The 56 px masthead and the bottom 8% of the viewport don't count as visible.
+function viewGate(el, on) {
+  let timer = 0, inView = false;
+  const shown = () => {
+    const r = el.getBoundingClientRect();
+    return Math.max(0, Math.min(innerHeight * .92, r.bottom) - Math.max(56, r.top)) / Math.max(1, r.height);
+  };
+  const io = new IntersectionObserver(([e]) => {
+    const h = e.boundingClientRect.height, vh = innerHeight;
+    const need = h > .85 * vh ? Math.min(.35, .45 * vh / h) : .35;
+    if (e.intersectionRatio >= need - 1e-3) {
+      // Re-measure when the debounce ends: a late callback during a layout shift must
+      // not start a figure that has already moved away.
+      if (!inView && !timer) timer = setTimeout(() => {
+        timer = 0;
+        if (shown() < need - 1e-3) return;
+        inView = true;
+        on(true);
+      }, 120);
+      return;
+    }
+    clearTimeout(timer);
+    timer = 0;
+    if (inView && e.intersectionRatio < .05) { inView = false; on(false); }
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: [0, .05, .1, .15, .2, .25, .3, .35, .5] });
+  io.observe(el);
+  return { disconnect() { clearTimeout(timer); io.disconnect(); } };
+}
+
 export function mount(container, { lang = 'en', imageSrc, siteRoot, autoplay = true } = {}) {
   const resolvedImageSrc = imageSrc || (siteRoot
     ? new URL('assets/figs/coordination-mechanisms.webp', siteRoot).href
@@ -1096,6 +1127,10 @@ export function mount(container, { lang = 'en', imageSrc, siteRoot, autoplay = t
       last = null;
     }
     updateControls();
+    // Exposed for the R9 in-view check: idle = first frame, not started.
+    const host = root.closest('figure') || root;
+    host.dataset.motion = reducedMotionMq.matches ? 'static' : !state.started ? 'idle' : run ? 'run' : 'pause';
+    host.dataset.motionT = Math.round(state.elapsed);
   }
 
   function resetPulse() {
@@ -1148,18 +1183,20 @@ export function mount(container, { lang = 'en', imageSrc, siteRoot, autoplay = t
     else root.focus({ preventScroll: true });
   });
   root.tabIndex = -1;
-  const observer = new IntersectionObserver(([entry]) => {
-    state.visible = entry.intersectionRatio >= .05;
-    if (!state.started && !state.paused && entry.intersectionRatio >= .28) {
+  // §C: start from the first frame after ≥35% has been in view for 120 ms; pause
+  // below 5% and resume where the loop stopped.
+  let observer = null;
+
+  applyTexts();
+  resetPulse();
+  observer = viewGate(root, inView => {
+    state.visible = inView;
+    if (inView && !state.started && !state.paused) {
       state.started = true;
       paint();
     }
     sync();
-  }, { threshold: [.05, .28] });
-
-  applyTexts();
-  resetPulse();
-  observer.observe(root);
+  });
   document.addEventListener('visibilitychange', sync);
   reducedMotionMq.addEventListener('change', motionChanged);
 
@@ -1171,7 +1208,7 @@ export function mount(container, { lang = 'en', imageSrc, siteRoot, autoplay = t
     play, pause, replay,
     destroy() {
       destroyed = true;
-      observer.disconnect();
+      observer?.disconnect();
       document.removeEventListener('visibilitychange', sync);
       reducedMotionMq.removeEventListener('change', motionChanged);
       cancelAnimationFrame(raf);

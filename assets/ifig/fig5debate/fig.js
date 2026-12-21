@@ -41,9 +41,9 @@ const COPY = {
     previous: '上一条发言', next: '下一条发言', rail: '辩论回合', vs: 'VS',
     roundOf: (n, total) => `第 ${n} 轮 · 共 ${total} 轮`, roundShort: n => `第 ${n} 轮`,
     weight: n => `第${n}轮`, figure: '图 5',
-    generalist: ['通才', '使用工具的 LLM', '调用工具或编写代码', '通过工具 / 代码'],
-    specialist: ['机器人专才', '动作原生策略', '推理并预测动作', '原生动作'],
-    short: { generalist: '通才', specialist: '机器人专才' },
+    generalist: ['通用模型', '使用工具的 LLM', '调用工具或编写代码', '通过工具 / 代码'],
+    specialist: ['机器人专用模型', '动作原生策略', '推理并预测动作', '原生动作'],
+    short: { generalist: '通用模型', specialist: '专用模型' },
     motion: '手臂与底盘运动', unavailable: '未能加载辩论实录。'
   }
 };
@@ -117,6 +117,37 @@ function sections(src = '') {
 }
 
 let serial = 0;
+// R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
+// figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
+// The 56 px masthead and the bottom 8% of the viewport don't count as visible.
+function viewGate(el, on) {
+  let timer = 0, inView = false;
+  const shown = () => {
+    const r = el.getBoundingClientRect();
+    return Math.max(0, Math.min(innerHeight * .92, r.bottom) - Math.max(56, r.top)) / Math.max(1, r.height);
+  };
+  const io = new IntersectionObserver(([e]) => {
+    const h = e.boundingClientRect.height, vh = innerHeight;
+    const need = h > .85 * vh ? Math.min(.35, .45 * vh / h) : .35;
+    if (e.intersectionRatio >= need - 1e-3) {
+      // Re-measure when the debounce ends: a late callback during a layout shift must
+      // not start a figure that has already moved away.
+      if (!inView && !timer) timer = setTimeout(() => {
+        timer = 0;
+        if (shown() < need - 1e-3) return;
+        inView = true;
+        on(true);
+      }, 120);
+      return;
+    }
+    clearTimeout(timer);
+    timer = 0;
+    if (inView && e.intersectionRatio < .05) { inView = false; on(false); }
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: [0, .05, .1, .15, .2, .25, .3, .35, .5] });
+  io.observe(el);
+  return { disconnect() { clearTimeout(timer); io.disconnect(); } };
+}
+
 export function mount(container, opts = {}) {
   const site = opts.siteRoot || new URL('../../../', import.meta.url);
   const signal = new AbortController();
@@ -306,13 +337,13 @@ export function mount(container, opts = {}) {
     root.addEventListener('pointerleave', () => { if (hovering) unhold(); }, events);
     window.addEventListener('blur', () => { if (hovering) unhold(); }, events);
 
-    observer = new IntersectionObserver(entries => {
-      const ratio = entries.at(-1).intersectionRatio;
-      visible = ratio >= 0.05;
-      if (pending && ratio >= 0.28 && !document.hidden) replay();
+    // §C: the debate opens on its first line once ≥35% has been in view for 120 ms,
+    // pauses below 5%, and resumes the same line when the reader returns.
+    observer = viewGate(root, inView => {
+      visible = inView;
+      if (pending && inView && !document.hidden) replay();
       else sync();
-    }, { threshold: [0, 0.05, 0.28], rootMargin: '0px 0px -8% 0px' });
-    observer.observe(root);
+    });
     // Keep manual navigation and transcript highlights aligned with the single
     // opening slot in the 640 px container query, including on orientation changes.
     sizeObserver = new ResizeObserver(([entry]) => {
@@ -324,10 +355,8 @@ export function mount(container, opts = {}) {
     });
     sizeObserver.observe(root);
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && pending) {
-        observer.unobserve(root);
-        observer.observe(root);
-      } else sync();
+      if (!document.hidden && pending && visible) replay();
+      else sync();
     }, events);
     motion.addEventListener('change', () => {
       reduced = motion.matches || !!opts.reducedMotion;
@@ -608,6 +637,10 @@ export function mount(container, opts = {}) {
       transport.querySelector('svg').outerHTML = icon(action, 3);
     }
     transport.querySelector('span').textContent = copy()[action];
+    // Exposed for the R9 in-view check: idle = first line, not started.
+    const host = root.closest('figure') || root;
+    host.dataset.motion = reduced ? 'static' : pending ? 'idle' : running ? 'run' : 'pause';
+    host.dataset.motionT = step;
     if (running) {
       lastTick = performance.now();
       schedule();

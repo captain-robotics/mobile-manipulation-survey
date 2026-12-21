@@ -153,8 +153,8 @@ export function studio(root,canvas) {
   const axes = new THREE.Group();
   axes.rotation.x = Math.PI/2;
   mark.add(axes);
-  for (const [axis,token] of [['x','--signal-fail'],['y','--controlling'],['z','--planning']]) {
-    const material = finish(token,true,{depthTest:false});
+  for (const axis of ['x','y','z']) {
+    const material = finish('--sp-axis-'+axis,true,{depthTest:false});
     const line = mesh(axes,new THREE.CylinderGeometry(.004,.004,.042,8),material,0,0,0);
     line.position[axis] = .021;
     line.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),line.position.clone().normalize());
@@ -183,12 +183,14 @@ export function studio(root,canvas) {
     const viewport = viewports.find(v => v.w);
     if (!viewport) return;
     const aspect = viewport.w/viewport.h;
-    const span = Math.max(overlay ? 2.0 : 1.92,2.54/aspect);
+    // Fixed framing includes the farthest starting wheels and footprint
+    // rings even with the target dragged to a corner of the patch.
+    const span = Math.max(overlay ? 2.10 : 2.04,2.64/aspect);
     camera.top = span/2;
     camera.right = camera.top*aspect;
     camera.bottom = -camera.top;
     camera.left = -camera.right;
-    const center = new THREE.Vector3(-.35,.58,0);
+    const center = new THREE.Vector3(-.445,.565,0);
     camera.position.setFromSphericalCoords(5,66*Math.PI/180,-24*Math.PI/180).add(center);
     camera.lookAt(center);
     camera.updateProjectionMatrix();
@@ -212,7 +214,7 @@ export function studio(root,canvas) {
     sample.mm = 1000*pos.distanceTo(target);
     sample.deg = THREE.MathUtils.radToDeg(rot.angleTo(expected));
   }
-  function draw({solutions,target,clock,t,overlay,visible,focus,hover}) {
+  function draw({solutions,target,clock,overlay,visible,focus,hover}) {
     if (!viewports.length) return;
     const samples = solutions.map(solution => frame(solution,clock));
     block.position.copy(target);
@@ -221,8 +223,8 @@ export function studio(root,canvas) {
     const beat = clock.close===1 ? success : accent;
     lock.material.color.copy(beat);
     pulse.material.color.copy(beat);
-    const wave = ((t>=4.6 ? t-4.6 : t-2.8)*1.5)%1;
-    pulse.visible = clock.phase!=='approach';
+    const wave = clock.pulse%1;
+    pulse.visible = clock.aligned && !!clock.phase;
     pulse.scale.setScalar(1+1.3*wave);
     pulse.material.opacity = .88*(1-wave);
     for (const [i,fp] of footprints.entries()) {
@@ -247,7 +249,7 @@ export function studio(root,canvas) {
     for (const [i,sample] of samples.entries()) {
       bento.applyState(sample.state);
       measure(sample,target);
-      if (clock.phase!=='approach' && (sample.mm>=5 || sample.deg>=1)) sample.reachable = false;
+      if (clock.aligned && (sample.mm>=5 || sample.deg>=1)) sample.reachable = false;
       robot.visible = sample.reachable;
       if (!overlay) {
         if (!viewports[i].w) continue;
@@ -257,7 +259,7 @@ export function studio(root,canvas) {
       } else if (visible[i] && sample.reachable) {
         // Each ghost gets a separate depth buffer, but only one color
         // layer. Leave the common palm out until the final opaque pass.
-        palm.visible = clock.phase==='approach';
+        palm.visible = !clock.aligned;
         solid = sample.state;
         renderer.clearDepth();
         scene.overrideMaterial = depth;
@@ -273,7 +275,7 @@ export function studio(root,canvas) {
     if (overlay) {
       renderer.clearDepth();
       block.visible = mark.visible = true;
-      robot.visible = !!solid && clock.phase!=='approach';
+      robot.visible = !!solid && clock.aligned;
       if (robot.visible) bento.applyState(solid);
       const others = robot.children.filter(node => node!==palm && node.visible);
       for (const node of others) node.visible = false;

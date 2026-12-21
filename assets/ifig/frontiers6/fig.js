@@ -69,6 +69,37 @@ function el(tag, cls, text) {
 }
 
 let serial = 0;
+// R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
+// figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
+// The 56 px masthead and the bottom 8% of the viewport don't count as visible.
+function viewGate(el, on) {
+  let timer = 0, inView = false;
+  const shown = () => {
+    const r = el.getBoundingClientRect();
+    return Math.max(0, Math.min(innerHeight * .92, r.bottom) - Math.max(56, r.top)) / Math.max(1, r.height);
+  };
+  const io = new IntersectionObserver(([e]) => {
+    const h = e.boundingClientRect.height, vh = innerHeight;
+    const need = h > .85 * vh ? Math.min(.35, .45 * vh / h) : .35;
+    if (e.intersectionRatio >= need - 1e-3) {
+      // Re-measure when the debounce ends: a late callback during a layout shift must
+      // not start a figure that has already moved away.
+      if (!inView && !timer) timer = setTimeout(() => {
+        timer = 0;
+        if (shown() < need - 1e-3) return;
+        inView = true;
+        on(true);
+      }, 120);
+      return;
+    }
+    clearTimeout(timer);
+    timer = 0;
+    if (inView && e.intersectionRatio < .05) { inView = false; on(false); }
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: [0, .05, .1, .15, .2, .25, .3, .35, .5] });
+  io.observe(el);
+  return { disconnect() { clearTimeout(timer); io.disconnect(); } };
+}
+
 export function mount(container, opts = {}) {
   const uid = `frontiers6-${++serial}`;
   const life = new AbortController();
@@ -97,6 +128,10 @@ export function mount(container, opts = {}) {
     toggle.textContent = paused ? STRINGS[lang].play : STRINGS[lang].pause;
     toggle.setAttribute('aria-pressed', String(paused));
     restart.textContent = '↻ ' + STRINGS[lang].replay;
+    // Exposed for the R9 in-view check: idle = frame 0, not started.
+    const host = root.closest('figure') || root;
+    host.dataset.motion = reduced ? 'static' : root.classList.contains('f6-settled') ? 'done'
+      : !entered ? 'idle' : root.classList.contains('f6-running') ? 'run' : 'pause';
     if (reduced) {
       root.classList.add('f6-settled');
       if (resize?.playState === 'running') resize.finish();
@@ -280,13 +315,14 @@ export function mount(container, opts = {}) {
     container.append(root);
     media.addEventListener('change', syncMotion, { signal });
     document.addEventListener('visibilitychange', syncMotion, { signal });
-    observer = new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= .05;
-      const threshold = entry.boundingClientRect.width < 600 ? .16 : .28;
-      if (!paused && entry.intersectionRatio >= threshold) entered = true;
+    // §C: the cards wait at frame 0 until ≥35% of the grid (45% of the viewport for a
+    // tall phone grid) has been in view for 120 ms; pause below 5%, resume on return.
+    observer = viewGate(grid, v => {
+      inView = v;
+      if (v && !paused) entered = true;
       syncMotion();
-    }, { rootMargin: '0px 0px -8% 0px', threshold: [.05, .16, .28] });
-    observer.observe(grid);
+    });
+    syncMotion();
   }
 
   if (opts.items) init(opts);

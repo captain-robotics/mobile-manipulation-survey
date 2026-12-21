@@ -279,8 +279,9 @@
 }
 
 /* One entrance, then a staggered 4.5-second cycle per glyph. */
+/* R9 §C: frame 0 before the reader arrives must read as the figure, not an empty box. */
 .ifig-frontiers6.f6-waiting:not(.f6-settled) .f6-card {
-  opacity: .22;
+  opacity: .5;
   transform: translateY(9px);
 }
 .ifig-frontiers6.f6-started:not(.f6-settled) .f6-card {
@@ -307,7 +308,7 @@
 .ifig-frontiers6.f6-reduced .ifig-bar { display: none; }
 .ifig-frontiers6.f6-reduced * { transition: none; animation: none; }
 @keyframes f6-arrive {
-  from { opacity: .22; transform: translateY(9px); }
+  from { opacity: .5; transform: translateY(9px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes f6-trace {

@@ -1,6 +1,6 @@
 .ifig-fig6live {
-  --pyr: 232px;
-  --refs: 80px;
+  --pyr: 296px; /* R9 §B8: pyramid column wider, refs + radar narrower */
+  --refs: 62px;
   --duration: 180ms;
   --motion: paused;
   color: var(--ink);
@@ -27,12 +27,12 @@
 .ifig-fig6live .mark { stroke: var(--hue); stroke-width: 2; fill: var(--box); stroke-linejoin: round; }
 .ifig-fig6live .comparison {
   display: grid;
-  grid-template-columns: minmax(0, 1.82fr) minmax(348px, 1fr);
+  grid-template-columns: minmax(0, 2.05fr) minmax(308px, 1fr);
   background: var(--box);
   border: 1px solid var(--stroke);
   border-radius: 8px;
 }
-.ifig-fig6live .examples, .ifig-fig6live .chart { padding: 15px; min-width: 0; }
+.ifig-fig6live .examples, .ifig-fig6live .chart { padding: 14px; min-width: 0; }
 .ifig-fig6live .heads {
   display: flex;
   align-items: center;
@@ -48,11 +48,13 @@
   grid-template-columns: var(--pyr) 1fr calc(var(--refs) + 6px);
   text-align: center;
 }
-/* Centre the column head over the pyramid axis (cx = 95 of 232), not the column. */
-.ifig-fig6live .examples .heads > span:first-child { padding-right: 18%; }
+/* Centre the column head over the pyramid axis (cx = 132 of 296), not the column. */
+.ifig-fig6live .examples .heads > span:first-child { padding-right: 11%; }
 /* One line over the narrow refs column; it may extend left into the strip head. */
 .ifig-fig6live .examples .heads > span:last-child { justify-self: end; white-space: nowrap; }
-.ifig-fig6live .bands { display: grid; grid-auto-rows: 112px; }
+/* The apex rises 40/112 of a row above the first tier: reserve that space (plus a
+   little air) under the column heads so the point never touches them. */
+.ifig-fig6live .bands { --row: 112px; display: grid; grid-auto-rows: var(--row); padding-top: calc(var(--row) * 40 / 112 + 4px); }
 .ifig-fig6live .band {
   position: relative;
   display: grid;
@@ -84,16 +86,16 @@
 .ifig-fig6live .pyr .seam { fill: none; stroke: color-mix(in srgb, var(--hue) 46%, transparent); stroke-width: .9; }
 .ifig-fig6live .pyr .rim { fill: none; stroke: var(--hue); stroke-width: 1.25; stroke-linejoin: miter; }
 .ifig-fig6live .pyr :is(.seam, .rim) { vector-effect: non-scaling-stroke; }
-.ifig-fig6live .pyr .line { stroke: var(--hue); fill: none; stroke-width: 1.5; stroke-dasharray: 1; }
+.ifig-fig6live .pyr .line { stroke: var(--hue); fill: none; stroke-width: 1.5; stroke-dasharray: 1; vector-effect: non-scaling-stroke; }
 .ifig-fig6live .selected .pyr .top { fill: color-mix(in srgb, var(--hue) 14%, var(--card, var(--box))); }
 .ifig-fig6live .selected .pyr .face { fill: color-mix(in srgb, var(--hue) 24%, var(--card, var(--box))); }
 .ifig-fig6live .selected .pyr .shade { fill: color-mix(in srgb, var(--hue) 48%, var(--card, var(--box))); }
 .ifig-fig6live .selected .pyr .rim { stroke-width: 1.75; }
-/* Every tier label sits inside its own flat front face, centred on cx = 95 / 232. */
+/* Every tier label sits inside its own flat front face, centred on cx = 132 / 296. */
 .ifig-fig6live .pyr-text {
   position: absolute;
-  left: 40.95%;
-  top: 56%;
+  left: 44.6%;
+  top: 55%;
   transform: translate(-50%, -50%);
   color: var(--ink);
   font: 600 12px/1.16 var(--font-sans);
@@ -102,12 +104,13 @@
   pointer-events: none;
 }
 .ifig-fig6live .pyr-text b { display: block; margin-top: 2px; color: var(--tone); font: 600 13.5px/1.05 var(--font-mono); }
-/* The apex and second tiers sit a little lower, in the wider part of their tier. */
-.ifig-fig6live [data-tier="0"] .pyr-text { top: 66%; font-size: 10.5px; line-height: 1.12; }
-.ifig-fig6live [data-tier="0"] .pyr-text b { font-size: 12px; margin-top: 1.5px; }
-.ifig-fig6live [data-tier="1"] .pyr-text { top: 59%; font-size: 11px; line-height: 1.14; }
+/* The apex tier is a sharp triangle: its 3-line label sits in the wide lower part. */
+.ifig-fig6live [data-tier="0"] .pyr-text { top: 71%; font-size: 10px; line-height: 1.12; }
+.ifig-fig6live:lang(zh) [data-tier="0"] .pyr-text { line-height: 1.14; }
+.ifig-fig6live [data-tier="0"] .pyr-text b { font-size: 11.5px; margin-top: 1.5px; }
+.ifig-fig6live [data-tier="1"] .pyr-text { top: 56%; font-size: 11px; line-height: 1.14; }
+.ifig-fig6live:lang(zh) [data-tier="1"] .pyr-text { font-size: 11.5px; line-height: 1.15; }
 .ifig-fig6live [data-tier="1"] .pyr-text b { font-size: 13px; }
-.ifig-fig6live [data-tier="3"] .pyr-text { top: 55%; }
 .ifig-fig6live .strip {
   position: relative;
   display: grid;
@@ -230,38 +233,29 @@
   .ifig-fig6live .photo:hover .clip { outline: 1px solid var(--hue); }
   .ifig-fig6live .axis:hover text { fill: var(--accent-text); }
 }
-@container (max-width: 1070px) {
-  /* PYRAMID_SPEC §3: a wider pyramid column so every label fits inside its tier. */
-  .ifig-fig6live .comparison { grid-template-columns: minmax(0, 1.92fr) minmax(318px, 1fr); }
-  .ifig-fig6live .examples { --pyr: 224px; --refs: 68px; }
-  .ifig-fig6live .bands { grid-auto-rows: 108px; }
-  .ifig-fig6live .strip { min-height: 90px; }
+@container (max-width: 1000px) {
+  /* R9 §B8: 901-1000 px container (1280 px desktop). */
+  .ifig-fig6live .comparison { grid-template-columns: minmax(0, 2.08fr) minmax(302px, 1fr); }
+  .ifig-fig6live .examples { --pyr: 278px; --refs: 60px; }
+  .ifig-fig6live .bands { --row: 108px; }
+  .ifig-fig6live .strip { min-height: 88px; padding: 6px 0 6px 8px; }
   .ifig-fig6live .examples, .ifig-fig6live .chart { padding: 11px; }
   .ifig-fig6live .refs { margin-left: 5px; }
-  .ifig-fig6live .heads, .ifig-fig6live .refs a { font-size: 11px; } /* R7: 11px floor (was 10px) */
-  .ifig-fig6live .legend button { font-size: 11px; } /* R7 M2: was 10.5px */
-}
-@container (max-width: 980px) {
-  .ifig-fig6live .comparison { grid-template-columns: minmax(0, 2.02fr) minmax(304px, 1fr); }
-  .ifig-fig6live .examples { --pyr: 210px; --refs: 64px; padding: 11px 10px 11px 11px; }
-  .ifig-fig6live .chart { padding: 11px; }
-  .ifig-fig6live .bands { grid-auto-rows: 104px; }
-  .ifig-fig6live .strip { min-height: 86px; padding: 6px 0 6px 8px; }
   .ifig-fig6live .pictures { gap: 6px; }
   .ifig-fig6live [data-tier="1"] .pictures { gap: 5px; }
+  .ifig-fig6live .heads, .ifig-fig6live .refs a { font-size: 11px; } /* R7: 11px floor (was 10px) */
   .ifig-fig6live .refs [data-section] { font-size: 12px; }
-  .ifig-fig6live .pyr-text { font-size: 11.5px; }
-  .ifig-fig6live [data-tier="0"] .pyr-text { font-size: 10px; }
-  .ifig-fig6live [data-tier="1"] .pyr-text { font-size: 10.5px; }
-  .ifig-fig6live .radar text { font-size: 14px; }
+  .ifig-fig6live .legend button { font-size: 11px; } /* R7 M2: was 10.5px */
 }
-/* Stacked: the full pyramid and strips stay, with the radar below them. */
+/* Stacked (681-900 px container): the full pyramid and strips stay, with the radar below them. */
 @container (max-width: 900px) {
   .ifig-fig6live .comparison { grid-template-columns: 1fr; }
   .ifig-fig6live .chart { border-left: none; border-top: 1px solid var(--rail); }
-  .ifig-fig6live .examples { --pyr: 220px; --refs: 74px; padding: 11px; }
-  .ifig-fig6live .bands { grid-auto-rows: 108px; }
+  .ifig-fig6live .examples { --pyr: 284px; --refs: 68px; padding: 12px; }
+  .ifig-fig6live .chart { padding: 12px; }
+  .ifig-fig6live .bands { --row: 110px; }
   .ifig-fig6live .strip { min-height: 90px; padding: 7px 0 7px 10px; }
+  .ifig-fig6live .refs { margin-left: 9px; }
   .ifig-fig6live .pictures, .ifig-fig6live [data-tier="1"] .pictures { gap: 7px; }
   .ifig-fig6live .band .travel { display: none; }
   .ifig-fig6live .legend { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -269,14 +263,13 @@
   .ifig-fig6live .radar text { font-size: 13.5px; }
 }
 @container (max-width: 760px) {
-  .ifig-fig6live .examples { --pyr: 204px; --refs: 64px; }
   .ifig-fig6live .pictures, .ifig-fig6live [data-tier="1"] .pictures { gap: 5px; }
 }
 /* Phones and narrow panes: four tier cards above the active strip. */
 @container (max-width: 680px) {
   .ifig-fig6live .legend, .ifig-fig6live .examples .heads { display: none; }
-  .ifig-fig6live .examples { padding: 11px; }
-  .ifig-fig6live .bands { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; grid-auto-rows: auto; }
+  .ifig-fig6live .examples, .ifig-fig6live .chart { padding: 11px; }
+  .ifig-fig6live .bands { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; grid-auto-rows: auto; padding-top: 0; }
   .ifig-fig6live .band { display: contents; }
   .ifig-fig6live .pyr { grid-row: 1; height: 48px; min-width: 0; transform-origin: center; }
   .ifig-fig6live .selected .pyr { transform: translateY(-1px); }

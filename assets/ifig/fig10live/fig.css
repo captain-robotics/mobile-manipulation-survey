@@ -118,19 +118,58 @@
 .ifig-fig10live .ac-mini { position: relative; flex: none; width: 29%; max-width: 82px; mix-blend-mode: multiply; }
 .ifig-fig10live .ac-mini img { width: 100%; display: block; } /* R8: no inline baseline gap */
 .ifig-fig10live .ac-mini i {
-  position: absolute; transform: translate(-50%,-50%); opacity: var(--pulse,0);
+  position: absolute; transform: translate(-50%,-50%); opacity: .85; /* R9 §B9: static landmarks */
   background: var(--plum); width: 13%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in srgb,var(--plum) 22%,transparent);
 }
-.ifig-fig10live .ac-unit { display: block; font: 450 11px/1.6 var(--font-mono); color: var(--muted); }
-.ifig-fig10live .ac-counts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; max-width: 136px; }
-.ifig-fig10live .ac-counts button {
-  padding: 0; border: 1px solid var(--stroke); color: var(--muted); border-radius: 5px; background: var(--white);
-  font: 500 12px var(--font-mono); width: 29px; height: 26px;
+.ifig-fig10live .ac-unit { display: block; margin: 2px 0 4px; font: 500 10.5px/1.3 var(--font-mono); color: var(--muted); }
+/* R9 §B9: the paper's counts are read-only tags, never buttons. */
+.ifig-fig10live .ac-counts { display: flex; flex-wrap: wrap; gap: 4px; }
+.ifig-fig10live .ac-count-tag {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 21px; padding: 0 6px;
+  border: 0; border-radius: 4px; box-shadow: none; cursor: default;
+  background: #EEF2F8; color: #2B3952;
+  font: 550 11.5px/1 var(--font-mono); font-variant-numeric: tabular-nums;
 }
-.ifig-fig10live .ac-counts button[aria-pressed=true] { background: var(--acting-text, #0A6C7F); border-color: var(--acting-text, #0A6C7F); color: var(--card); } /* R7 M1: was --acting (3.8:1) */
-html[data-theme="dark"] .ifig-fig10live .ac-counts button[aria-pressed=true] { background: var(--acting); border-color: var(--acting); } /* dark unchanged */
+html[data-theme="dark"] .ifig-fig10live .ac-count-tag { background: #222E42; color: #C6D2E5; }
+/* One shared note under the four cards (R9 §B9 .ac-card-note style) and the count footnote. */
+.ifig-fig10live .ac-card-note {
+  margin: 10px 0 0; padding-top: 7px; border-top: 1px solid var(--line, var(--rail));
+  font: 400 11.5px/1.48 var(--font-sans); color: var(--muted); text-align: left;
+}
+.ifig-fig10live:lang(zh) .ac-card-note { line-height: 1.56; }
+.ifig-fig10live .ac-count-note { margin: 5px 0 0; font: 400 10.5px/1.4 var(--font-sans); color: var(--muted); }
+html[data-theme="dark"] .ifig-fig10live .ac-card-note { border-top-color: #263245; color: #A6B4C9; }
+html[data-theme="dark"] .ifig-fig10live .ac-count-note { color: #A6B4C9; }
+/* R9 §B10: why these four policies, under the panel title. */
+.ifig-fig10live .ac-direct-lead {
+  margin: 4px 0 10px; padding: 0 0 9px; border-bottom: 1px solid var(--line, var(--rail));
+  font: 400 12px/1.5 var(--font-sans); color: var(--muted); text-align: left;
+}
+.ifig-fig10live:lang(zh) .ac-direct-lead { line-height: 1.58; }
+html[data-theme="dark"] .ifig-fig10live .ac-direct-lead { border-bottom-color: #263245; color: #A6B4C9; }
+/* Per-policy (i) disclosure: a 18 px glyph with a 24 px hit area. */
+.ifig-fig10live .ac-name { gap: 6px; }
+.ifig-fig10live .ac-name strong { margin-left: auto; }
+.ifig-fig10live .ac-about {
+  position: relative; flex: none; align-self: center; width: 18px; height: 18px; padding: 0;
+  display: inline-grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--stroke); background: var(--box); color: var(--muted);
+  font: 600 11px/1 var(--font-mono); font-style: italic; cursor: pointer;
+}
+.ifig-fig10live .ac-about::after { content: ''; position: absolute; inset: -4px; }
+.ifig-fig10live .ac-about[aria-expanded=true] {
+  border-color: var(--accent); color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 10%, var(--box));
+}
+.ifig-fig10live .ac-about-note {
+  grid-column: 1 / -1; margin: 1px 0 2px; padding: 6px 9px; border-radius: 6px;
+  background: var(--panel); color: var(--ink-body);
+  font: 400 11.5px/1.48 var(--font-sans); text-align: left;
+}
+.ifig-fig10live:lang(zh) .ac-about-note { line-height: 1.56; }
+.ifig-fig10live .ac-about-note[hidden] { display: none; }
 @media (hover:hover) and (pointer:fine) {
-  .ifig-fig10live .ac-counts button:hover { border-color: var(--acting); }
+  .ifig-fig10live .ac-about:hover { border-color: var(--accent); color: var(--accent-text); }
   .ifig-fig10live .ac-stack span:hover::after {
     content: attr(title); position: absolute; bottom: calc(100% + 4px); right: 0;
     z-index: 2; background: var(--page); color: var(--ink); font: 500 12px/1.3 var(--font-mono);
@@ -143,12 +182,10 @@ html[data-theme="dark"] .ifig-fig10live .ac-counts button[aria-pressed=true] { b
   .ifig-fig10live .ac-m3 .ac-entry { padding: 0 3px; }
   .ifig-fig10live .ac-card { padding: 7px; gap: 5px; }
   .ifig-fig10live .ac-mini { width: 24%; }
-  .ifig-fig10live .ac-counts button { width: 25px; }
 }
 @container (max-width: 920px) {
   .ifig-fig10live .ac-controls { grid-template-columns: 1fr; }
   .ifig-fig10live .ac-targets .ac-label { min-height: 22px; }
-  .ifig-fig10live .ac-counts button { width: 29px; }
   .ifig-fig10live .ac-m3 .ac-entry { font-size: 11.5px; }
   .ifig-fig10live .ac-row[data-part="4"] .ac-cell { flex-direction: column; align-items: stretch; }
   .ifig-fig10live .ac-row[data-part="4"] .ac-entry { display: flex; gap: 2px; align-items: center; justify-content: space-between; border: none; padding: 0 7px; }
@@ -199,7 +236,6 @@ html[data-theme="dark"] .ifig-fig10live .ac-counts button[aria-pressed=true] { b
   .ifig-fig10live .ac-card { flex-direction: column; justify-content: center; text-align: center; padding: 7px 3px; font-size: 12px; }
   .ifig-fig10live .ac-mini { width: 57px; }
   .ifig-fig10live .ac-counts { justify-content: center; }
-  .ifig-fig10live .ac-counts button { height: 29px; width: 28px; }
   .ifig-fig10live .ac-system { grid-template-columns: 1fr; padding: 5px 0; }
   .ifig-fig10live .ac-stack { height: 12px; }
 }
@@ -207,7 +243,7 @@ html[data-theme="dark"] .ifig-fig10live .ac-counts button[aria-pressed=true] { b
   .ifig-fig10live .ac-tabs .ifig-chip { font-size: 10.5px; padding: 0 2px; }
   .ifig-fig10live .ac-body { grid-template-columns: 30% 1fr; }
   .ifig-fig10live .ac-row[data-part] .ac-entry strong { font-size: 10px; }
-  .ifig-fig10live .ac-counts button { width: 24px; }
+  .ifig-fig10live .ac-count-tag { min-width: 22px; padding: 0 4px; }
 }
 
 /* Cool-slate backing keeps robot silhouettes crisp in both themes. */

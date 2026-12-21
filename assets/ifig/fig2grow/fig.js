@@ -1,12 +1,15 @@
 const WIDTH = 1440, HEIGHT = 838.8, SWEEP = 5200, END = 5600;
-// Rightmost Dec tips in Fig. 2, in branch order. Use the printed groups, not
-// publication dates inferred from links (some point to project pages).
-const DEC_TIPS = [
-  'pieri2026plami', 'tl_ace2026kairos32', 'tl_nav2manip2026',
-  'pi2026pi1', 'tl_amazon2026far1', 'tl_spirit2026v18', 'tl_xsquare2026xrzerog1', 'tl_horizon2026hwm0',
-  'tl_nvlabs_supersonic', 'tl_liu2026supervisualmimic', 'tl_bd2026atlas50hz'
-];
-const PERIOD = 4400, TWINKLE = 1350, STAGGER = 680;
+// Lit stars mark every paper from the newest month in the figure (PI R9 item 6:
+// all of December, not only the rightmost column). Months come from the `date`
+// field in timeline-anim.json (the printed figure's date column), never from links.
+// R9 §B13: a long period, short twinkle and golden-ratio phases keep only ~2–3 of
+// the ~13 stars bright at once, without a wave sweeping down adjacent rows.
+const PERIOD = 7200, TWINKLE = 1200, GOLDEN = .6180339887;
+function newestMonth(nodes) {
+  const month = n => String(n.date || '').slice(0, 7);
+  const latest = nodes.map(month).sort().pop();
+  return new Set(nodes.filter(n => latest && month(n) === latest).map(n => n.id));
+}
 const copy = {
   en: {
     play: 'Play', pause: 'Pause', replay: 'Replay', reset: 'Show all',
@@ -49,6 +52,37 @@ const litStar = '<circle class="star-halo" r="15" fill="url(#f2g-star-halo)"/>' 
   `<path class="star-rays-sub" d="${subRays}"/><path class="star-rays" d="${rays}"/>` +
   '<circle class="star-core" r="2.2"/>';
 
+// R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
+// figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
+// The 56 px masthead and the bottom 8% of the viewport don't count as visible.
+function viewGate(el, on) {
+  let timer = 0, inView = false;
+  const shown = () => {
+    const r = el.getBoundingClientRect();
+    return Math.max(0, Math.min(innerHeight * .92, r.bottom) - Math.max(56, r.top)) / Math.max(1, r.height);
+  };
+  const io = new IntersectionObserver(([e]) => {
+    const h = e.boundingClientRect.height, vh = innerHeight;
+    const need = h > .85 * vh ? Math.min(.35, .45 * vh / h) : .35;
+    if (e.intersectionRatio >= need - 1e-3) {
+      // Re-measure when the debounce ends: a late callback during a layout shift must
+      // not start a figure that has already moved away.
+      if (!inView && !timer) timer = setTimeout(() => {
+        timer = 0;
+        if (shown() < need - 1e-3) return;
+        inView = true;
+        on(true);
+      }, 120);
+      return;
+    }
+    clearTimeout(timer);
+    timer = 0;
+    if (inView && e.intersectionRatio < .05) { inView = false; on(false); }
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: [0, .05, .1, .15, .2, .25, .3, .35, .5] });
+  io.observe(el);
+  return { disconnect() { clearTimeout(timer); io.disconnect(); } };
+}
+
 function svgEl(name, attrs = {}, parent) {
   const el = document.createElementNS('http://www.w3.org/2000/svg', name);
   for (const [a, v] of Object.entries(attrs)) el.setAttribute(a, v);
@@ -56,7 +90,9 @@ function svgEl(name, attrs = {}, parent) {
   return el;
 }
 
-function buildArt(svg, data, junctions) {
+function buildArt(svg, data, geometry) {
+  const { junctions } = geometry;
+  const newest = newestMonth(geometry.nodes);
   svg.classList.add('f2g-art');
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('preserveAspectRatio', 'none');
@@ -126,8 +162,8 @@ function buildArt(svg, data, junctions) {
       const star = svgEl('path', { class: 'f2g-star f2g-flash', d: spark }, node.glint);
       glints.push({ marker: node.glint, star, at: node.at, visible: false });
     }
-    const index = DEC_TIPS.indexOf(id);
-    if (index !== -1) {
+    if (newest.has(id)) {
+      const index = tips.length;
       // Stay inside the source group so spotlight dimming follows the paper.
       // Trace the printed outline, which can be narrower than the hit target.
       const outline = svgEl('path', {
@@ -136,13 +172,13 @@ function buildArt(svg, data, junctions) {
       // A convergence pin that is also a Dec work swaps its flat star for the lit one once settled.
       const host = node.pin?.marker ||
         svgEl('g', { transform: translate(Math.min(WIDTH - 6, n.x + n.w + 1), n.y - 1) }, el);
-      const star = svgEl('g', { class: 'lit-star f2g-dec-star', transform: `scale(${node.pin ? .9 : .8})` }, host);
+      const star = svgEl('g', { class: 'lit-star f2g-dec-star', transform: `scale(${node.pin ? .8 : .72})` }, host);
       star.innerHTML = litStar;
       if (node.pin) {
         node.pin.dec = true;
         host.classList.add('f2g-pin-dec');
       }
-      tips.push({ star, outline, phase: index * STAGGER % PERIOD });
+      tips.push({ star, outline, phase: (index * GOLDEN) % 1 * PERIOD });
     }
     return node;
   });
@@ -207,8 +243,8 @@ function buildArt(svg, data, junctions) {
     for (const tip of tips) {
       const age = (idle + PERIOD - tip.phase) % PERIOD;
       const u = age / TWINKLE;
-      // Scintillation envelope; reduced motion holds a steady, half-lit star.
-      const light = reduced ? .48 : u >= 1 ? 0 : Math.sin(Math.PI * u) ** 1.6;
+      // Scintillation envelope; reduced motion holds a calm, steady star (§B13).
+      const light = reduced ? .35 : u >= 1 ? 0 : Math.sin(Math.PI * u) ** 2;
       if (tip.light === light && tip.reduced === reduced) continue;
       tip.light = light;
       tip.reduced = reduced;
@@ -400,6 +436,7 @@ export function mount(stage, opts = {}) {
   function paint(seeking = false) {
     if (!art) return;
     const { x, era } = art.draw(t, settledThrough, motion.matches);
+    if ((t >= END) !== (root.dataset.motion === 'done')) mark();
     if (ui.dec.hidden !== (t < END)) ui.dec.hidden = t < END;
     const value = Math.round(x);
     if (+ui.slider.value !== value || seeking) {
@@ -429,6 +466,15 @@ export function mount(stage, opts = {}) {
       frame = 0;
       last = null;
     }
+    mark();
+  }
+
+  // Exposed for the R9 in-view check: idle = frame 0, never started.
+  function mark() {
+    if (!root) return;
+    root.dataset.motion = motion.matches ? 'static' : !started ? 'idle'
+      : t >= END ? 'done' : frame ? 'run' : 'pause';
+    root.dataset.motionT = Math.round(Math.min(t, END));
   }
 
   function play() {
@@ -530,12 +576,13 @@ export function mount(stage, opts = {}) {
       sync();
       update();
     });
-    intersection = new IntersectionObserver(([entry]) => {
-      active = entry.intersectionRatio >= .05;
-      if (playing && entry.intersectionRatio >= .28) started = true;
+    // §C: the sweep waits at frame 0 until the reader reaches the figure, pauses
+    // off-screen, and resumes (never restarts) when it comes back.
+    intersection = viewGate(pane, inView => {
+      active = inView;
+      if (inView && playing) started = true;
       sync();
-    }, { threshold: [.05, .28] });
-    intersection.observe(pane);
+    });
   }
 
   function destroy() {
@@ -569,7 +616,7 @@ export function mount(stage, opts = {}) {
     const vector = new DOMParser().parseFromString(xml, 'image/svg+xml').documentElement;
     if (vector.nodeName !== 'svg') throw new Error('Invalid timeline SVG');
     svg = document.importNode(vector, true);
-    art = buildArt(svg, papers, geometry.junctions);
+    art = buildArt(svg, papers, geometry);
     pane = document.createElement('div');
     pane.className = 'f2g-pane';
     stage.before(pane);
@@ -581,6 +628,7 @@ export function mount(stage, opts = {}) {
     update();
     paint();
     bind();
+    mark();
   }
 
   enhance().catch(error => {

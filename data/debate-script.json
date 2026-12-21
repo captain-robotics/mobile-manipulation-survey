@@ -3,7 +3,7 @@
  "question": {
   "speaker": "moderator",
   "en": "When an upstream model must choose both base and hand motion, how does it acquire that expertise: can a generalist rely on tools and code, or must a foundation model learn robot actions as a native modality?",
-  "zh": "当上游模型必须同时决定底盘与手部运动时，这种运动专长从何而来：通才智能体能否依托工具与代码，还是基础模型必须将机器人动作作为原生模态来学习？",
+  "zh": "当上游模型必须同时决定底盘与手部运动时，这种运动专长从何而来：通用智能体能否依托工具与代码，还是基础模型必须将机器人动作作为原生模态来学习？",
   "cite": []
  },
  "openings": [
@@ -11,8 +11,8 @@
    "speaker": "generalist",
    "lead": "Generalists with tools suffice!",
    "en": "Generalists with tools suffice! They can coordinate motion through tools and code.",
-   "leadZh": "通才 + 工具就够了！",
-   "zh": "通才 + 工具就够了！借助工具与代码可以协调运动。",
+   "leadZh": "通用模型 + 工具就够了！",
+   "zh": "通用模型 + 工具就够了！借助工具与代码可以协调运动。",
    "from": "Fig. 5 bubble"
   },
   {
@@ -136,9 +136,9 @@
   "lead": "remains an open question",
   "en": "As both paradigms advance—low-latency generalist serving and scalable embodied simulation—whether real-time, dexterous mobile manipulation will converge on tool-using generalists or action-native specialists remains an open question.",
   "leadZh": "仍是一个开放问题",
-  "zh": "两条路线都在不断推进——一边是低延迟的通才推理服务，一边是可扩展的具身仿真；实时、灵巧的移动操作最终会收敛于调用工具的通才，还是动作原生的专才，仍是一个开放问题。",
+  "zh": "两条路线都在不断推进——一边是低延迟的通用模型推理服务，一边是可扩展的具身仿真；实时、灵巧的移动操作最终会收敛于调用工具的通用模型，还是原生输出动作的专用模型，仍是一个开放问题。",
   "cite": []
  },
  "caption": "Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can predict motion directly.",
- "captionZh": "调用工具的通才 vs. 动作原生的专才。通才借助工具或程序协调运动（左）；机器人专才则在学习语言的同时习得原生动作预测能力（右）。两种设计均支持跨层能力：专才可跨任务推理，通才也可直接预测运动。"
+ "captionZh": "调用工具的通用模型 vs. 原生输出动作的专用模型。通用模型借助工具或程序协调运动（左）；机器人专用模型则在学习语言的同时习得原生动作预测能力（右）。两种设计均支持跨层能力：专用模型可跨任务推理，通用模型也可直接预测运动。"
 }

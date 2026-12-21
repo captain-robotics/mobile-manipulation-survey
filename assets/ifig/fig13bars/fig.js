@@ -130,6 +130,11 @@ export function mount(container, opts={}) {
     const button = find('[data-action=toggle]');
     button.textContent = playing ? t('Ⅱ Pause','Ⅱ 暂停') : t('▷ Play','▷ 播放');
     button.setAttribute('aria-pressed',playing);
+    // Exposed for the R9 in-view check (the §C gate itself lives in fig10live/scene.js).
+    const host = root.closest('figure') || root;
+    const box = host.getBoundingClientRect(), onScreen = box.bottom > 56 && box.top < innerHeight;
+    host.dataset.motion = reduced ? 'static' : motion?.waiting !== false ? 'idle' : playing && onScreen ? 'run' : 'pause';
+    host.dataset.motionT = selected;
   }
 
   function grow(track,row,duration,delay) {

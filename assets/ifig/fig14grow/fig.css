@@ -167,6 +167,19 @@ html[data-theme="dark"] .ifig-fig14grow {
   --star-turn: 22deg;
   --star-glint-peak: 1;
 }
+/* R9 §B13: same calm amplitude as the Fig. 2 December stars (both themes, plate-scoped). */
+.ifig-fig14grow .timeline-scroll,
+html[data-theme="dark"] .ifig-fig14grow .timeline-scroll {
+  --star-rays-from: .68;
+  --star-rays-gain: .34;
+  --star-halo-from: .78;
+  --star-halo-gain: .36;
+  --star-halo-rest: .14;
+  --star-halo-peak: .72;
+  --star-core-gain: .38;
+  --star-turn: 12deg;
+  --star-outline-op-peak: .24;
+}
 html[data-theme="dark"] .ifig-fig14grow .timeline-scroll {
   --star-fill: #FFD23F;
   --star-stroke: #7A4E00;

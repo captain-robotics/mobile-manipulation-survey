@@ -95,45 +95,54 @@ const DWELL = 650;
 const BEAT = 2800;
 const MORPH = 460;
 const LANDING = MORPH + 320;
+// Frame 0 before the reader arrives (R9 §C.3): a faint scaffold, never a blank box.
+const FLOOR = .16;
 
-// The data pyramid is one square-based truncated pyramid sliced into four equal
-// rows (row 106, slice 94, gap 12) and pulled apart, so every tier's front edges
-// lie on one unbroken slope: the front face widens linearly from 38 to 184 units
-// (4.84 : 1) and the flat crown leaves room for the apex label inside its tier.
-// A thin lit top bevel and a shaded right bevel (axonometric dx = .136 w,
-// dy = .048 w) keep the rear-right edge collinear too, while the front face stays
+// The data pyramid is one square pyramid with a sharp apex, sliced into four
+// tiers (R9 §B8) and pulled apart by a uniform 8-unit gap, so every tier's front
+// edges lie on one unbroken slope: the front face widens linearly from a point
+// to a 256-unit base. The apex rises 40 units above the first row (into the
+// column's top padding) so the apex tier is tall enough to hold its 3-line label
+// in its lower part, as in the paper figure. Tier 0 has no top bevel; the lower
+// tiers keep a thin lit top bevel. A shaded right bevel (axonometric dx = .07 w,
+// dy = .032 w) keeps the rear-right edge collinear too, while the front face stays
 // flat so every label sits on an even tint. Each tier is its own SVG row aligned
-// with its example strip, so the geometry is computed in the shared 232 x 106 frame.
+// with its example strip, so the geometry is computed in the shared 296 x 112 frame
+// (global pyramid y = row * vbH + local y).
 const PYR = {
-  vbW: 232, vbH: 106,
-  cx: 95,
-  halfTop: 19,
-  halfBot: 92,
-  y0: 6,
-  height: 94,
-  kx: 0.136,
-  ky: 0.048,
-  markerX: 218,
+  vbW: 296, vbH: 112,
+  cx: 132,
+  halfTop: 0,
+  halfBot: 128,
+  // Local [y0, height] per tier inside its 112-unit row: the gap between tiers is 8.
+  // Tier 0 starts at the apex, 40 units above its row (drawn with overflow visible).
+  slices: [[-40, 148], [4, 104], [4, 104], [4, 104]],
+  kx: 0.070,
+  ky: 0.032,
+  markerX: 283,
 };
 function pyramid(i) {
-  const { vbW, vbH, cx, halfTop, halfBot, y0, height, kx, ky, markerX } = PYR;
+  const { vbW, vbH, cx, halfTop, halfBot, slices, kx, ky, markerX } = PYR;
+  const [y0, height] = slices[i];
   const y1 = y0 + height;
-  const span = 4 * vbH - (vbH - height);
-  const w0 = halfTop + (halfBot - halfTop) * (i * vbH) / span;
-  const w1 = halfTop + (halfBot - halfTop) * (i * vbH + height) / span;
+  const apex = slices[0][0];
+  const base = 3 * vbH + slices[3][0] + slices[3][1];
+  const half = y => halfTop + (halfBot - halfTop) * (y - apex) / (base - apex);
+  const w0 = half(i * vbH + y0), w1 = half(i * vbH + y1);
   const f = n => +n.toFixed(2);
   const L0 = f(cx - w0), R0 = f(cx + w0), L1 = f(cx - w1), R1 = f(cx + w1);
   const TLx = f(L0 + w0 * kx), TRx = f(R0 + w0 * kx), Ty = f(y0 - w0 * ky);
   const BRx = f(R1 + w1 * kx), By = f(y1 - w1 * ky);
-  const mid = f(y0 + height / 2);
+  const mid = f(vbH / 2); // row centre, level with the example strip
   const start = f(TRx + (BRx - TRx) * (mid - Ty) / (By - Ty));
-  const top = `M${L0} ${y0}L${TLx} ${Ty}H${TRx}L${R0} ${y0}Z`;
+  const top = i ? `<path class="top" d="M${L0} ${y0}L${TLx} ${Ty}H${TRx}L${R0} ${y0}Z"/>` : '';
   const face = `M${L0} ${y0}H${R0}L${R1} ${y1}H${L1}Z`;
   const side = `M${R0} ${y0}L${TRx} ${Ty}L${BRx} ${By}L${R1} ${y1}Z`;
-  const seams = `M${L0} ${y0}H${R0}L${R1} ${y1}M${R0} ${y0}L${TRx} ${Ty}`;
-  const rim = `M${L0} ${y0}L${TLx} ${Ty}H${TRx}L${BRx} ${By}L${R1} ${y1}H${L1}Z`;
+  const seams = i ? `M${L0} ${y0}H${R0}L${R1} ${y1}M${R0} ${y0}L${TRx} ${Ty}` : `M${R0} ${y0}L${R1} ${y1}`;
+  const rim = i ? `M${L0} ${y0}L${TLx} ${Ty}H${TRx}L${BRx} ${By}L${R1} ${y1}H${L1}Z`
+    : `M${cx} ${y0}L${BRx} ${By}L${R1} ${y1}H${L1}Z`;
   return `<svg viewBox="0 0 ${vbW} ${vbH}" preserveAspectRatio="none" aria-hidden="true">
-    <path class="top" d="${top}"/>
+    ${top}
     <path class="face" d="${face}"/>
     <path class="shade" d="${side}"/>
     <path class="seam" d="${seams}"/>
@@ -276,7 +285,7 @@ export function mount(container, opts = {}) {
       <div class="clip-attribution" hidden>
         <span class="clip-match"></span>
         <a class="clip-credit" target="_blank" rel="noopener noreferrer"></a>
-        <span class="clip-note" hidden>${t(['Paper figure still available via Inspect.', '论文原图可点击图注旁「放大查看」。'])}</span>
+        <span class="clip-note" hidden>${t(['Paper figure still available via Inspect.', '可点击「放大查看」查看论文原图。'])}</span>
       </div></div></dialog>`;
     dialog = $('dialog');
     dialog.addEventListener('close', () => {
@@ -303,19 +312,19 @@ export function mount(container, opts = {}) {
     bands.forEach(({pyr, counts, line, strip, photos}, i) => {
       const ms = intro - (3-i)*110;
       const k = ease(ms/390);
-      pyr.style.opacity = k;
+      pyr.style.opacity = FLOOR + (1 - FLOOR) * k;
       pyr.style.translate = `0 ${14*(1-k)}px`;
       line.style.strokeDashoffset = 1 - ease((ms-90)/315);
       const value = String(Math.round(tiers[i].count * clamp(ms/400)));
       counts.forEach(el => { if (el.textContent !== value) el.textContent = value; });
-      strip.style.opacity = ease((ms-150)/330);
+      strip.style.opacity = FLOOR + (1 - FLOOR) * ease((ms-150)/330);
       photos.forEach((photo, j) => {
         const f = ease((ms-190-j*52)/325);
-        photo.style.opacity = f;
+        photo.style.opacity = FLOOR + (1 - FLOOR) * f;
         photo.style.transform = `translateX(${8*(f-1)}px)`;
       });
     });
-    web.style.opacity = ease((intro-520)/350);
+    web.style.opacity = FLOOR + (1 - FLOOR) * ease((intro-520)/350);
     web.style.setProperty('--draw', 1 - ease((intro-520)/490));
     web.style.setProperty('--grow', .08 + .92*ease((intro-720)/575));
   }
@@ -517,15 +526,22 @@ export function mount(container, opts = {}) {
     choose(el, true);
   });
 
+  // R9 §C: the intro starts from frame 0 once the figure has stayed >= 35 % visible
+  // (tall figures: >= 45 % of the viewport) for 120 ms, below the 56 px masthead.
+  // Below 5 % it pauses; back in view it resumes from the paused frame.
+  let arm = 0;
   const observer = new IntersectionObserver(entries => {
     // A scroll can deliver several threshold crossings in one batch; the newest entry is the current state.
     const entry = entries[entries.length - 1];
     if (!entry) return;
-    visible = entry.intersectionRatio >= .05;
-    clipsInView = entry.intersectionRatio >= .15;
-    if (entries.some(e => e.intersectionRatio >= .28)) entered = true;
+    const ratio = entry.intersectionRatio, h = entry.boundingClientRect.height;
+    const need = h > .85 * innerHeight ? Math.min(.35, .45 * innerHeight / h) : .35;
+    visible = ratio >= .05;
+    clipsInView = ratio >= .15;
+    if (entered || ratio < need) { clearTimeout(arm); arm = 0; }
+    else if (!arm) arm = setTimeout(() => { arm = 0; entered = true; sync(); }, 120);
     sync();
-  }, { threshold:[0,.05,.15,.28] });
+  }, { rootMargin: '-56px 0px -8% 0px', threshold: Array.from({ length: 11 }, (_, i) => i / 20) });
   observer.observe(container);
   document.addEventListener('visibilitychange', sync, { signal });
   motion.addEventListener('change', updateMotion, { signal });
@@ -555,6 +571,7 @@ export function mount(container, opts = {}) {
     setLang(lang) { zh = lang === 'zh'; hover = focused = false; render(); },
     setReducedMotion(value) { forceReduce = value; updateMotion(); },
     destroy() {
+      clearTimeout(arm);
       clips.destroy();
       controller.abort();
       observer.disconnect();

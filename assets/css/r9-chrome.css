@@ -792,7 +792,7 @@ html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems {
 }
 .games-home .games-eyebrow-bar.playground-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 16px;
@@ -802,9 +802,26 @@ html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems {
 }
 .games-home .games-eyebrow-title {
   margin: 0;
-  font: 600 12.5px/1.3 var(--font-sans);
-  letter-spacing: 0;
-  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 650 12.5px/1.3 var(--font-sans);
+  letter-spacing: -0.005em;
+  color: #C24E22;
+}
+.games-home .games-eyebrow-title::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #D96838;
+  box-shadow: 0 0 0 3px rgba(217, 104, 56, 0.16);
+  flex: none;
+}
+html[data-theme="dark"] .games-home .games-eyebrow-title { color: #F29268; }
+html[data-theme="dark"] .games-home .games-eyebrow-title::before {
+  background: #F29268;
+  box-shadow: 0 0 0 3px rgba(242, 146, 104, 0.2);
 }
 .games-home .playground-legend { font: 500 11.5px/1 var(--font-mono); color: var(--muted); gap: 14px; }
 .games-home .playground-grid { gap: 16px; }

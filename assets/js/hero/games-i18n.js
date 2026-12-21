@@ -4,7 +4,7 @@ const copy = {
   en: {
     tryGames:'Try 3 demos ↓', scroll:'Scroll to try all three games · Pick · Fridge · Wipe',
     kicker:'Try it yourself · three coordination scenes',
-    heading:'See whole-body coordination in action',
+    heading:'Let’s play! Try 3 mini-games',
     pick:'Pick from the floor', fridge:'Drag the fridge door', wipe:'Wipe the table',
     pickDesc:'Drop objects on the floor and watch the robot bend down as it approaches.',
     fridgeDesc:'Pull the door past ' + fixedLimit + '° to see the base step back while the gripper holds on.',
@@ -29,7 +29,7 @@ const copy = {
   },
   zh: {
     tryGames:'体验三个小游戏 ↓', scroll:'向下滚动，体验三个全身协同小游戏 · 捡起物体 · 拖开冰箱门 · 擦拭长桌',
-    kicker:'亲手试试 · 三个协同场景', heading:'看全身协同如何运作',
+    kicker:'亲手试试 · 三个协同场景', heading:'来玩吧！试试这三个小游戏',
     pick:'捡起地上物体', fridge:'拖开冰箱门', wipe:'擦拭长桌',
     pickDesc:'点击地面放置物体，看机器人如何边靠近边弯腰拾取。',
     fridgeDesc:'把门拉过 ' + fixedLimit + '°，看底盘如何后退，让夹爪始终握住把手。',

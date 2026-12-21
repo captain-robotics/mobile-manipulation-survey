@@ -3041,6 +3041,28 @@
   },
   {
    "embodiment": "Bipedal",
+   "name": "HELM",
+   "citeId": "yang2026beyondego",
+   "year": "2026",
+   "setting": "S",
+   "tasks": "5",
+   "scenes": "200",
+   "metrics": {
+    "success": "full",
+    "progress": "full",
+    "time": "none",
+    "distance": "none",
+    "cost": "none",
+    "collision": "none",
+    "stability": "none",
+    "position": "full",
+    "decision": "full",
+    "generalization": "full",
+    "robustness": "none"
+   }
+  },
+  {
+   "embodiment": "Bipedal",
    "name": "HUMANO",
    "citeId": "sec5fu2026humano",
    "year": "2026",

@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="assets/css/theme-dark.css?v=20261221-r10" />
   <link rel="stylesheet" href="assets/css/r7-polish.css?v=20261221-r10" />
   <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261221-r12" />
-  <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261221-s6b" />
+  <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261221-s6ada" />
   <script type="importmap">
   {
     "imports": {
@@ -370,7 +370,13 @@
               </ul>
             </li>
             <li class="toc-group-label" data-act="5" data-i18n="act5">Act V · Evaluation</li>
-            <li><a href="#evaluation" data-section="6" data-act="5" data-i18n="s4Title">Benchmarks and Evaluation</a></li>
+            <li class="has-sub"><a href="#evaluation" data-section="6" data-act="5" data-i18n="s4Title">Benchmarks and Evaluation</a>
+              <ul class="toc-sublist">
+                <li><a href="#tab-eval-diag" data-sub="6.1" data-i18n="tabEvalDiag">Evaluation Dimensions</a></li>
+                <li><a href="#tab-eval-atlas" data-sub="6.2" data-i18n="tabEvalAtlas">Benchmark Overview</a></li>
+                <li><a href="#tab-eval-perf" data-sub="6.3" data-i18n="tabEvalPerf">Performance Analysis</a></li>
+              </ul>
+            </li>
             <li class="toc-group-label" data-act="6" data-i18n="act6">Act VI · To What End</li>
             <li><a href="#industry" data-section="7" data-act="6" data-i18n="applicationsSectionTitle">Real-World Applications</a></li>
             <li><a href="#frontiers" data-section="8" data-act="6" data-i18n="s5Title">Open Challenges and the Road Ahead</a></li>
@@ -1066,8 +1072,17 @@
         <section class="article-section" id="evaluation">
           <div class="act-marker" data-act="5"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">05</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ3">Q3</span><span class="act-marker-name" data-i18n="act5">Act V · Evaluation</span></span><span class="act-marker-theme" data-i18n="actTheme5">How the benefits are measured</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">05 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i><i></i></span></div></div>
           <h2 data-i18n="s4Title">Benchmarks and Evaluation</h2>
-          <p class="prose" data-i18n-html="s4LeadHtml">Binary task success treats very different physical executions as equivalent—masking the <strong>completion progress, efficiency, safety, accuracy, and adaptability</strong> margins that govern real-world deployment.</p>
+          <p class="prose" data-i18n-html="s4LeadHtml">Two robots can both carry a tray to a table or open a door and pass through it: one stops, pivots, or clips the door frame along the way, while the other adjusts its base and arm together to keep the load steady. A binary success score treats both trials alike, hiding what coordination (Act II), data (Act III), and representations (Act IV) actually contribute in physical execution. Evaluating mobile manipulation therefore requires looking beyond whether a task finished to how it was executed across suites, embodiments, and capabilities. Part 01 contrasts binary success with five diagnostic dimensions across five side-by-side cases; Part 02 surveys 42 benchmarks and their metric coverage (Table 1); and Part 03 analyzes leading performance across seven core capabilities (Fig. 13).</p>
+          <div class="act-partbar stage-wide" id="evalTabs" data-folio="eval">
+            <div class="pill-selector folio-fallback" role="group">
+              <a class="sel-btn" href="#tab-eval-diag" data-i18n="tabEvalDiag">Evaluation Dimensions</a>
+              <a class="sel-btn" href="#tab-eval-atlas" data-i18n="tabEvalAtlas">Benchmark Overview</a>
+              <a class="sel-btn" href="#tab-eval-perf" data-i18n="tabEvalPerf">Performance Analysis</a>
+            </div>
+          </div>
 
+          <div class="tab-panel act-part active" id="tab-eval-diag" data-part="1">
+            <p class="prose" data-i18n="s6DiagBody">Five dimensions capture what binary task success leaves out: completion tracks both final outcomes and intermediate stage progress; efficiency measures time, path length, and computational cost; safety monitors collisions and whole-body stability; accuracy separates decision errors from spatial pose errors; and adaptability tests generalization across scenes and robustness to disturbances. The five side-by-side cases below contrast baseline and coordinated executions under a binary lens versus a five-dimensional diagnostic view.</p>
           <!-- ===== MODULE 1: 5-CASE REAL-3DGS DIAGNOSTIC THEATER ===== -->
           <div class="stage-wide s6-diag-panel" id="sec6DiagLab">
             <div class="s6-diag-toolbar">
@@ -1100,7 +1115,7 @@
                   <span class="s6-vhud-pill is-right" id="sec6VhudRight">RIGHT · COORDINATED</span>
                 </div>
                 <video id="sec6DiagVideo" class="s6-diag-video" playsinline muted preload="metadata" aria-label="Dual-track 3DGS mobile manipulation diagnostic comparison">
-                  <source src="assets/videos/mm-01-tray.mp4?v=fig9" type="video/mp4" />
+                  <source src="assets/videos/mm-01-tray.mp4?v=fig9hd" type="video/mp4" />
                 </video>
               </div>
               <div class="s6-scrub-bar">
@@ -1118,21 +1133,34 @@
             </div>
           </div>
 
-          <!-- ===== MODULE 2: BENCHMARK ATLAS + 11-METRIC SPECTRUM + FULL TABLE ===== -->
+          <!-- ===== INTERACTIVE 5-DIMENSION / 7-CAPABILITY GUIDE ===== -->
+          <div class="stage-wide s6-guide-shell" id="sec6GuideShell">
+            <div class="s6-guide-head">
+              <div class="s6-lens-switch" role="tablist" aria-label="Evaluation framework overview">
+                <button type="button" class="s6-lens-btn active" id="sec6GuideTab5" role="tab" aria-selected="true">5 Evaluation Dimensions</button>
+                <button type="button" class="s6-lens-btn" id="sec6GuideTab7" role="tab" aria-selected="false">7 Capabilities</button>
+              </div>
+              <span class="s6-guide-why" id="sec6GuideWhy">Why evaluate beyond binary task success?</span>
+            </div>
+            <div class="s6-guide-list" id="sec6GuideList"></div>
+          </div>
+          </div>
+
+          <div class="tab-panel act-part active" id="tab-eval-atlas" data-part="2">
+            <div class="part-opener"><div class="part-opener-meta"><span class="part-opener-num">02 / 03</span><span class="part-opener-fig" data-part-fig="tab-eval-atlas"></span></div><h3 class="part-opener-title" data-i18n="tabEvalAtlas">Benchmark Overview</h3></div>
+          <!-- ===== MODULE 2: 42-BENCHMARK ATLAS + 11-METRIC SPECTRUM + FULL TABLE ===== -->
           <div id="panel-bench">
-            <h3 data-i18n="hS6Metrics">Metric Coverage Across 41 Benchmarks</h3>
-            <p class="prose" data-i18n="s6AtlasLead">Across 41 simulation and real-world suites, 39 measure task success and 22 track stage progress, while only 7 assess collisions and 4 measure stability.</p>
+            <p class="prose" data-i18n="s6AtlasLead">We survey 42 simulation and real-world benchmarks across wheeled, bipedal, quadrupedal, and mixed platforms, each requiring both mobility and physical interaction, and map their metrics onto 11 categories across the five dimensions. The interactive atlas and Table 1 show a sharp release surge in 2026 alongside a persistent evaluation imbalance: 40 of the 42 benchmarks measure task success and 23 track stage progress, whereas only 7 assess collisions and 4 measure stability—leaving 29 of the 40 success-scoring suites with neither safety metric.</p>
 
             <div class="stage-wide s6-shell s6-atlas-shell">
               <div class="s6-rail">
                 <div class="s6-rail-left">
-                  <span class="s6-rail-title" id="sec6AtlasRailTitle">41-Benchmark Atlas</span>
+                  <span class="s6-rail-title" id="sec6AtlasRailTitle">42-Benchmark Atlas</span>
                 </div>
                 <div class="s6-rail-right">
                   <div class="s6-lens-switch" role="group" aria-label="Atlas view">
-                    <button type="button" class="s6-lens-btn active" id="sec6AtlasByEmb" aria-pressed="true">By Embodiment</button>
-                    <button type="button" class="s6-lens-btn" id="sec6AtlasByRich" aria-pressed="false">By Richness</button>
-                    <button type="button" class="s6-lens-btn" id="sec6AtlasByMatrix" aria-pressed="false">41×11 Heatmap</button>
+                    <button type="button" class="s6-lens-btn active" id="sec6AtlasByScatter" aria-pressed="true">Bubble Timeline</button>
+                    <button type="button" class="s6-lens-btn" id="sec6AtlasByMatrix" aria-pressed="false">42×11 Heatmap</button>
                   </div>
                 </div>
               </div>
@@ -1154,16 +1182,17 @@
               <div class="s6-metric-spectrum" id="sec6MetricSpectrum" role="group" aria-label="11 benchmark evaluation metrics"></div>
 
               <div class="s6-atlas-wrap" id="sec6AtlasWrap">
-                <canvas id="sec6AtlasCanvas" aria-label="Interactive atlas of 41 mobile manipulation benchmarks"></canvas>
+                <canvas id="sec6AtlasCanvas" aria-label="Interactive atlas of 42 mobile manipulation benchmarks"></canvas>
                 <div class="s6-atlas-tip" id="sec6AtlasTip" role="tooltip"></div>
               </div>
-              <div class="s6-atlas-spotlight" id="sec6AtlasSpotlight" aria-live="polite"></div>
               <div class="s6-atlas-legend" id="sec6AtlasLegend"></div>
+              <div class="s6-atlas-spotlight" id="sec6AtlasSpotlight" aria-live="polite"></div>
+              <div class="s6-atlas-cap" id="sec6AtlasCaption"></div>
             </div>
 
             <div class="stage-wide s6-picker-box" id="sec6BenchPickerBox">
               <div class="s6-picker-head">
-                <div class="s6-picker-title" id="sec6PickerTitle">All 41 Benchmarks</div>
+                <div class="s6-picker-title" id="sec6PickerTitle">All 42 Benchmarks</div>
                 <div class="s6-picker-actions">
                   <button type="button" class="s6-util-btn" id="sec6PickAllMatched">Select Matched</button>
                   <button type="button" class="s6-util-btn" id="sec6TogglePickedOnly" aria-pressed="false" style="display:none">Selected Only</button>
@@ -1184,13 +1213,14 @@
                 </div>
               </div>
               <div class="s6-search-row">
-                <input type="search" id="sec6BenchSearch" class="s6-search-input" placeholder="Search 41 benchmarks…" aria-label="Search benchmarks" />
+                <input type="search" id="sec6BenchSearch" class="s6-search-input" placeholder="Search 42 benchmarks…" aria-label="Search benchmarks" />
                 <select id="sec6BenchSort" class="s6-sort-select" aria-label="Sort benchmarks">
-                  <option value="default">Default Order</option>
-                  <option value="year">Newest First</option>
+                  <option value="year_asc" selected>Year ↑ (Oldest)</option>
+                  <option value="year_desc">Year ↓ (Newest)</option>
+                  <option value="default">By Embodiment</option>
                   <option value="coverage">Most Metrics ↓</option>
                 </select>
-                <button type="button" class="s6-util-btn active" id="sec6TableDetailBtn" aria-pressed="true">5-Group View</button>
+                <button type="button" class="s6-util-btn active" id="sec6TableDetailBtn" aria-pressed="true">Collapse to 5</button>
                 <span class="s6-active-chip" id="sec6ActiveMetricChip" style="display:none"></span>
               </div>
             </div>
@@ -1203,10 +1233,13 @@
                 <tfoot id="sec6BenchTfoot"></tfoot>
               </table>
             </div>
+          </div>
+          </div>
 
+          <div class="tab-panel act-part active" id="tab-eval-perf" data-part="3">
+            <div class="part-opener"><div class="part-opener-meta"><span class="part-opener-num">03 / 03</span><span class="part-opener-fig" data-part-fig="tab-eval-perf"></span></div><h3 class="part-opener-title" data-i18n="tabEvalPerf">Performance Analysis</h3></div>
             <!-- ===== MODULE 3: ANIMATED 7-AXIS CAPABILITY RADAR ===== -->
-            <h3 data-i18n="hS6Perf">Capability Profile Across Seven Axes</h3>
-            <p class="prose" data-i18n-html="performanceBodyHtml">We examine seven representative capabilities across simulated settings—ranking the five leading systems per axis and interpreting aggregate success rates through stage-level breakdowns, controlled ablations, and failure analyses. Across six of the seven axes, leading task success remains at or below <strong>60%</strong> (down to <strong>24.2%</strong> in memory and <strong>31.3%</strong> in fine manipulation), as high-level gains are consistently bottlenecked by low-level physical execution and locomotion–manipulation coordination.</p>
+            <p class="prose" data-i18n-html="performanceBodyHtml">Because the 42 benchmarks differ in task suites, embodiments, and control interfaces, reported scores cannot be ranked directly across suites. Fig. 13 therefore organizes the analysis around seven recurring capabilities, comparing the five leading systems in a representative simulated setting per axis alongside stage breakdowns and controlled ablations. Across six of the seven axes, leading task success stays at or below 60.8%—dropping to 24.2% in memory and 31.3% in fine manipulation—while the sole higher score (71.8% in Habitat 3.0) relies on oracle skills and falls to 21.4% once those skills are learned, pointing to low-level physical execution and whole-body coordination as the main bottlenecks.</p>
 
             <figure class="clean-figure stage-wide s6-radar-figure" id="benchmark-results">
               <div class="s6-shell s6-radar-shell">
@@ -1214,30 +1247,33 @@
                   <div class="s6-rail-left">
                     <div class="pill-selector left s6-compact-pills" id="sec6RadarFilters" role="group" aria-label="Filter method family">
                       <button type="button" class="sel-btn active" data-rf="all" aria-pressed="true">All (35)</button>
-                      <button type="button" class="sel-btn" data-rf="h2h" aria-pressed="false">Both Reported (3)</button>
-                      <button type="button" class="sel-btn" data-rf="agent" aria-pressed="false">Agent</button>
-                      <button type="button" class="sel-btn" data-rf="nonagent" aria-pressed="false">Non-agent</button>
+                      <button type="button" class="sel-btn" data-rf="Agent" aria-pressed="false">Agent</button>
+                      <button type="button" class="sel-btn" data-rf="Hybrid system" aria-pressed="false">Hybrid</button>
                       <button type="button" class="sel-btn" data-rf="WAM" aria-pressed="false">WAM</button>
                       <button type="button" class="sel-btn" data-rf="VLA" aria-pressed="false">VLA</button>
-                      <button type="button" class="sel-btn" data-rf="Hybrid system" aria-pressed="false">Hybrid</button>
+                      <button type="button" class="sel-btn" data-rf="Other learned policy" aria-pressed="false">Visuomotor</button>
+                      <button type="button" class="sel-btn" data-rf="RL policy" aria-pressed="false">Others</button>
                     </div>
                   </div>
                   <div class="s6-rail-right">
                     <button type="button" class="s6-util-btn active" id="sec6TourBtn" aria-pressed="true">❚❚ Auto-Tour</button>
-                    <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/benchmark-results.webp?v=20261221-r12" data-i18n="s6PaperFig13">Paper Fig. 13</button>
+                    <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/benchmark-results.webp?v=20261221-s6ada" data-i18n="s6PaperFig13">Paper Fig. 13</button>
                   </div>
                 </div>
 
                 <div class="s6-radar-grid">
                   <div class="s6-radar-stage" id="sec6RadarStage">
-                    <svg id="sec6RadarSvg" viewBox="0 0 460 404" role="img" aria-label="Interactive 7-axis capability radar"></svg>
+                    <svg id="sec6RadarSvg" viewBox="0 0 536 410" role="img" aria-label="Interactive 7-axis capability radar"></svg>
                     <div class="s6-radar-tip" id="sec6RadarTip" role="tooltip"></div>
                     <div class="s6-radar-legend" id="sec6RadarLegend"></div>
                   </div>
+                  <div class="s6-axis-deck" id="sec6AxisDeck" role="tablist" aria-label="Select capability axis"></div>
                   <div class="s6-leader-panel" id="sec6LeaderPanel" aria-live="polite"></div>
                 </div>
 
-                <div class="s6-axis-deck" id="sec6AxisDeck" role="tablist" aria-label="Select capability axis"></div>
+                <figcaption id="benchmark-results-caption" class="s6-radar-cap">
+                  <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig12Lbl">Fig. 13.</strong> <span data-i18n="fig12Cap">Task success rates across seven capabilities in simulated mobile manipulation. Filled circles show the task success rates of the five leading entries in each setting. Circle fill colors indicate method families. To reduce overlap, some circles are shifted along contours of equal success rate. Dashed and solid lines connect the best agent-based and non-agent-based results, respectively. The surrounding bars show the highest success rate for each group. Numbers inside the bars indicate each method’s rank among all entries compared within that setting. Where no result is reported for a group, its line is interrupted and its bar is left empty. Detailed results, evaluation settings, and data sources are provided in Table C.1.</span><span class="s6-cap-src" id="sec6AdaSourceNote"> * GPT-Ada (60.8% on BEHAVIOR-1K 2026) sourced from <a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a>.</span></span>
+                </figcaption>
               </div>
             </figure>
           </div>
@@ -1464,8 +1500,8 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="sec6-benchmarks.js?v=20261221-r12"></script>
-  <script src="app.js?v=20261222-r13"></script>
+  <script src="sec6-benchmarks.js?v=20261221-s6ada"></script>
+  <script src="app.js?v=20261222-r13-eval"></script>
   <script type="module" src="assets/js/hero/scene.js?v=20261221-r11b"></script>
   <script defer src="assets/js/reading-controls.js?v=20261221-r10"></script>
 </body>

@@ -2,7 +2,7 @@
 
 Companion reading list for *Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?*
 
-**481 reference entries** · 352 cited in the main text and 129 additional entries from the appendices · [Project repository](../)
+**557 reference entries** · 429 cited in the main text and 128 additional entries from the appendices · [Project repository](../)
 
 [Related surveys](#surveys) · [Planning](#planning) · [Acting](#acting) · [Controlling](#controlling) · [Datasets](#s4-1) · [Benchmarks](#benchmarks) · [Applications](#s7-1)
 
@@ -10,16 +10,16 @@ Companion reading list for *Whole-Body Coordination in Mobile Manipulation: When
 
 | Survey section | Topics | Refs |
 | :--- | :--- | ---: |
-| [1. Introduction](#s1) | Why mobility and manipulation need coordination | 30 |
-| [2. Background](#s2) | [Foundations](#s2-1) · [Evolution](#s2-2) · [Related surveys](#surveys) | 30 |
-| [3. Coordination mechanisms](#s3) | [Functional layers](#s3-1) · [Cross-layer systems](#s3-2) · [Generalists and specialists](#s3-3) | 127 |
-| [4. Data acquisition and processing](#s4) | [Teleoperation](#s4-1-1) · [Sensorized demonstrations](#s4-1-2) · [Human videos](#s4-1-3) · [Simulation](#s4-1-4) · [Data processing](#s4-2) | 237 |
-| [5. Observation and action representations](#s5) | [Observations](#s5-1) · [Actions](#s5-2) · [Reference frames](#s5-3) · [Action encoding](#s5-4) | 76 |
-| [6. Benchmarks and evaluation](#s6) | [Settings](#s6-1) · [Evaluation metrics](#benchmarks) · [Performance](#s6-3) | 43 |
-| [7. Real-world applications](#s7) | [Everyday services](#s7-1-1) · [Professional operations](#s7-1-2) · [Dynamic interaction](#s7-1-3) | 48 |
-| [8. Open challenges](#s8) | [Long horizons](#s8-1) · [Contact](#s8-2) · [Safety](#s8-3) · [Transfer](#s8-4) · [Data scaling](#s8-5) · [Evaluation](#s8-6) | 25 |
+| [1. Introduction](#s1) | Why mobility and manipulation need coordination | 33 |
+| [2. Background](#s2) | [Foundations](#s2-1) · [Evolution](#s2-2) · [Related surveys](#surveys) | 34 |
+| [3. Coordination mechanisms](#s3) | [Functional layers](#s3-1) · [Cross-layer systems](#s3-2) · [Generalists and specialists](#s3-3) | 158 |
+| [4. Data acquisition and processing](#s4) | [Teleoperation](#s4-1-1) · [Sensorized demonstrations](#s4-1-2) · [Human videos](#s4-1-3) · [Simulation](#s4-1-4) · [Data processing](#s4-2) | 256 |
+| [5. Observation and action representations](#s5) | [Observations](#s5-1) · [Actions](#s5-2) · [Reference frames](#s5-3) · [Action encoding](#s5-4) | 91 |
+| [6. Benchmarks and evaluation](#s6) | [Settings](#s6-1) · [Evaluation metrics](#benchmarks) · [Performance](#s6-3) | 44 |
+| [7. Real-world applications](#s7) | [Everyday services](#s7-1-1) · [Professional operations](#s7-1-2) · [Dynamic interaction](#s7-1-3) · [Requirements](#s7-2) | 51 |
+| [8. Open challenges](#s8) | [Long horizons](#s8-1) · [Contact](#s8-2) · [Safety](#s8-3) · [Transfer](#s8-4) · [Data scaling](#s8-5) · [Evaluation](#s8-6) | 26 |
 
-Select a title to open its source. Each section counts a reference once, even when it appears in several topics. Years follow the survey bibliography. *n.d.* indicates an undated source.
+Select a title to open its source. Bold labels before titles identify systems, datasets, benchmarks and names used in the timelines. Each section counts a reference once across topics. Years follow the survey bibliography. *n.d.* indicates an undated source.
 
 <a name="s1"></a>
 
@@ -28,17 +28,20 @@ Select a title to open its source. Each section counts a reference once, even wh
 - [Embodied robot manipulation in the era of foundation models: Planning and learning perspectives][bai2026embodied] · IEEE T-RO 2026
 - [**ForPC**: Force-aware whole-body control for precise humanoid cart pushing][zou2026forpc] · arXiv 2026
 - [From human videos to robot manipulation: A survey on scalable vision-language-action learning with human-centric data][feng2026humanvideos] · IJCAI 2026
-- [**G0.5**: One autoregressive stream for robot reasoning and action][new25arxiv260811739] · arXiv 2026 · [Project][new25arxiv260811739-project]
+- **Galaxea G0.5** · [G0.5: One autoregressive stream for robot reasoning and action][new25arxiv260811739] · arXiv 2026 · [Project][new25arxiv260811739-project]
 - [**HoMeR**: Learning in-the-wild mobile manipulation via hybrid imitation and whole-body control][sundaresan2026homer] · ICRA 2026 · [Code][sundaresan2026homer-code] · [Project][sundaresan2026homer-project]
 - [**HoMMI**: Learning whole-body mobile manipulation from human demonstrations][xu2026hommi] · RSS 2026 · [Code][xu2026hommi-code] · [Project][xu2026hommi-project]
 - [Humanoid locomotion and manipulation: Current progress and challenges in control, planning, and learning][gu2026humanoid] · IEEE/ASME T-MECH 2026
-- [Loco-manipulation with quadruped robots: Modeling, task taxonomy, and control methods–-a critical review][rahman2026quadruped] · IEEE Access 2026
+- **SMPC2RL** · [Learning loco-manipulation from SMPC demonstrations with sparse offline-to-online RL][schuck2026smpc2rl] · CoRL 2026 · [Project][schuck2026smpc2rl-project]
+- [Loco-manipulation with quadruped robots: Modeling, task taxonomy, and control methods—a critical review][rahman2026quadruped] · IEEE Access 2026
 - **MoF** · [Mixture of frames policy: Multi-frame action denoising for bimanual mobile manipulation][sec4wang2026mof] · CoRL 2026 · [Code][sec4wang2026mof-code] · [Project][sec4wang2026mof-project]
 - [Mobile manipulation of embodied robots: A survey on manipulators, methods, datasets and challenges][chen2026mobile] · SSRN 2026
 - [**MobileRUA**: An agent framework for household mobile manipulation][song2026mobilerua] · arXiv 2026 · [Code][song2026mobilerua-code]
+- **AMP1** · [On agentic manipulation policies][chen2026agenticmanip] · arXiv 2026 · [Code][chen2026agenticmanip-code] · [Project][chen2026agenticmanip-project]
 - [**OpenRUA**: Robot-use agents are zero-shot visuomotor policies][chu2026openrua] · arXiv 2026
 - **WANDA** · [Worlds in one demo: A synthetic data engine for learning open-world mobile manipulation][guo2026wanda] · CoRL 2026 · [Project][guo2026wanda-project] · [Dataset][guo2026wanda-dataset]
 - [**λ0**: Scaling open-world egocentric human data for humanoid loco-manipulation][sec4lambda02026] · arXiv 2026
+- [**Gemini Robotics 1.5**: Pushing the frontier of generalist robots with advanced embodied reasoning, thinking, and motion transfer][geminiroboticsteam2025gr15] · arXiv 2025 · [Project][geminiroboticsteam2025gr15-project]
 - **SMMP** · [Integration of robot and scene kinematics for sequential mobile manipulation planning][jiao2025smmp] · IEEE T-RO 2025
 - [Large VLM-based vision-language-action models for robotic manipulation: A survey][shao2025large] · arXiv 2025
 - [**Mobile ALOHA**: Learning bimanual mobile manipulation using low-cost whole-body teleoperation][fu2025mobilealoha] · CoRL 2025 · [Code][fu2025mobilealoha-code] · [Hardware][fu2025mobilealoha-hardware] · [Project][fu2025mobilealoha-project] · [Dataset][fu2025mobilealoha-dataset]
@@ -53,7 +56,7 @@ Select a title to open its source. Each section counts a reference once, even wh
 - [An architecture for reactive mobile manipulation on-the-move][sec6burgess2023otm] · ICRA 2023
 - [Legged robots for object manipulation: A review][gong2023legged] · Frontiers in Mechanical Engineering 2023
 - [Motion planning for mobile manipulators: A systematic review][sandakalum2022motion] · Machines 2022
-- [Learning and reasoning with action-related places for robust mobile manipulation][stulp2012arplace] · JAIR 2012
+- **ARPlace** · [Learning and reasoning with action-related places for robust mobile manipulation][stulp2012arplace] · JAIR 2012
 - [Manipulability of wheeled mobile manipulators: Application to motion generation][bayle2003manipulability] · IJRR 2003
 
 [↑ Contents](#contents)
@@ -69,11 +72,13 @@ Select a title to open its source. Each section counts a reference once, even wh
 ### 2.1 Foundations of Mobile Manipulation
 
 - [Humanoid locomotion and manipulation: Current progress and challenges in control, planning, and learning][gu2026humanoid] · IEEE/ASME T-MECH 2026
-- [Loco-manipulation with quadruped robots: Modeling, task taxonomy, and control methods–-a critical review][rahman2026quadruped] · IEEE Access 2026
+- [Loco-manipulation with quadruped robots: Modeling, task taxonomy, and control methods—a critical review][rahman2026quadruped] · IEEE Access 2026
 - **SMMP** · [Integration of robot and scene kinematics for sequential mobile manipulation planning][jiao2025smmp] · IEEE T-RO 2025
+- **Legged Door Traversal** · [Learning to open and traverse doors with a legged manipulator][zhang2025leggeddoors] · CoRL 2025
+- **ReLIC** · [Versatile loco-manipulation through flexible interlimb coordination][zhu2025relic] · CoRL 2025
 - **ActPerMoMa** · [Active-perceptive motion generation for mobile manipulation][sec4jauhri2024actpermoma] · ICRA 2024 · [Project][sec4jauhri2024actpermoma-project]
 - [Legged robots for object manipulation: A review][gong2023legged] · Frontiers in Mechanical Engineering 2023
-- [Learning and reasoning with action-related places for robust mobile manipulation][stulp2012arplace] · JAIR 2012
+- **ARPlace** · [Learning and reasoning with action-related places for robust mobile manipulation][stulp2012arplace] · JAIR 2012
 - [Manipulability of wheeled mobile manipulators: Application to motion generation][bayle2003manipulability] · IJRR 2003
 
 <a name="s2-2"></a>
@@ -81,21 +86,23 @@ Select a title to open its source. Each section counts a reference once, even wh
 ### 2.2 Evolution of Mobile Manipulation
 
 - [**MobileRUA**: An agent framework for household mobile manipulation][song2026mobilerua] · arXiv 2026 · [Code][song2026mobilerua-code]
+- [**DoorBot**: Closed-loop task planning and manipulation for door opening in the wild with haptic feedback][wang2025doorbot] · ICRA 2025
 - [**Mobile ALOHA**: Learning bimanual mobile manipulation using low-cost whole-body teleoperation][fu2025mobilealoha] · CoRL 2025 · [Code][fu2025mobilealoha-code] · [Hardware][fu2025mobilealoha-hardware] · [Project][fu2025mobilealoha-project] · [Dataset][fu2025mobilealoha-dataset]
 - [**MoManipVLA**: Transferring vision-language-action models for general mobile manipulation][wu2025momanipvla] · CVPR 2025 · [Project][wu2025momanipvla-project]
 - [**UMI-on-Legs**: Making manipulation policies mobile with manipulation-centric whole-body controllers][ha2025umionlegs] · CoRL 2025 · [Code][ha2025umionlegs-code] · [Project][ha2025umionlegs-project]
 - [Demonstrating **OK-Robot**: What really matters in integrating open-knowledge models for robotics][liu2024okrobot] · RSS 2024 · [Code][liu2024okrobot-code] · [Project][liu2024okrobot-project]
+- **Quadruped Whole-Body Manipulation** · [Learning whole-body manipulation for quadrupedal robot][jeon2024quadrupedal] · IEEE RA-L 2024
 - [An architecture for reactive mobile manipulation on-the-move][sec6burgess2023otm] · ICRA 2023
-- [**Deep whole-body control**: Learning a unified policy for manipulation and locomotion][fu2023deepwholebody] · CoRL 2023
-- [Articulated object interaction in unknown scenes with whole-body mobile manipulation][ch3ref29] · IROS 2022
+- **Deep WBC** · [Deep whole-body control: Learning a unified policy for manipulation and locomotion][fu2023deepwholebody] · CoRL 2023
+- **Articulated Interaction** · [Articulated object interaction in unknown scenes with whole-body mobile manipulation][ch3ref29] · IROS 2022
 - [**PDDLStream**: Integrating symbolic planners and blackbox samplers via optimistic adaptive planning][garrett2020pddlstream] · ICAPS 2020 · [Code][garrett2020pddlstream-code]
 - [**FFRob**: Leveraging symbolic planning for efficient task and motion planning][ch3ref02] · IJRR 2018
-- [Integrated task and motion planning in belief space][kaelbling2013integrated] · IJRR 2013
-- [Learning and reasoning with action-related places for robust mobile manipulation][stulp2012arplace] · JAIR 2012
+- **Belief-Space TAMP** · [Integrated task and motion planning in belief space][kaelbling2013integrated] · IJRR 2013
+- **ARPlace** · [Learning and reasoning with action-related places for robust mobile manipulation][stulp2012arplace] · JAIR 2012
 - [Manipulability of wheeled mobile manipulators: Application to motion generation][bayle2003manipulability] · IJRR 2003
 - [**Mobile manipulation**: The robotic assistant][khatib1999mobile] · Robotics and Autonomous Systems 1999
-- [A unified approach to motion control of mobile manipulators][seraji1998unified] · IJRR 1998
-- [Coordinating locomotion and manipulation of a mobile manipulator][yamamoto1994coordinating] · IEEE TAC 1994
+- **Seraji Unified Control** · [A unified approach to motion control of mobile manipulators][seraji1998unified] · IJRR 1998
+- **Coord. Loco-Manip.** · [Coordinating locomotion and manipulation of a mobile manipulator][yamamoto1994coordinating] · IEEE TAC 1994
 
 <a name="surveys"></a>
 
@@ -106,7 +113,7 @@ Select a title to open its source. Each section counts a reference once, even wh
 - [From human videos to robot manipulation: A survey on scalable vision-language-action learning with human-centric data][feng2026humanvideos] · IJCAI 2026
 - [**HoMeR**: Learning in-the-wild mobile manipulation via hybrid imitation and whole-body control][sundaresan2026homer] · ICRA 2026 · [Code][sundaresan2026homer-code] · [Project][sundaresan2026homer-project]
 - [Humanoid locomotion and manipulation: Current progress and challenges in control, planning, and learning][gu2026humanoid] · IEEE/ASME T-MECH 2026
-- [Loco-manipulation with quadruped robots: Modeling, task taxonomy, and control methods–-a critical review][rahman2026quadruped] · IEEE Access 2026
+- [Loco-manipulation with quadruped robots: Modeling, task taxonomy, and control methods—a critical review][rahman2026quadruped] · IEEE Access 2026
 - [Mobile manipulation of embodied robots: A survey on manipulators, methods, datasets and challenges][chen2026mobile] · SSRN 2026
 - [Large VLM-based vision-language-action models for robotic manipulation: A survey][shao2025large] · arXiv 2025
 - [**Mobile ALOHA**: Learning bimanual mobile manipulation using low-cost whole-body teleoperation][fu2025mobilealoha] · CoRL 2025 · [Code][fu2025mobilealoha-code] · [Hardware][fu2025mobilealoha-hardware] · [Project][fu2025mobilealoha-project] · [Dataset][fu2025mobilealoha-dataset]
@@ -124,6 +131,11 @@ Select a title to open its source. Each section counts a reference once, even wh
 
 ## 3. Mechanisms of Coordination between Mobility and Manipulation
 
+**Overview**
+
+- **Atlas 50 Hz WBC** · [Actions and agents for long-horizon work][rodriguez2026actionsagents] · Article 2026
+- [LimX COSA, the first-of-its kind agentic OS for humanoid robots][limx2026cosa] · Release 2026
+
 <a name="s3-1"></a>
 
 ### 3.1 Coordination Mechanisms at Each Functional Layer
@@ -133,6 +145,11 @@ Select a title to open its source. Each section counts a reference once, even wh
 <a name="planning"></a>
 
 #### 3.1.1 Coordination in Planning
+
+**Action policies and motion generation**
+
+- [Gemini Robotics 2 brings whole body intelligence to robots][deepmind2026geminirobotics2] · Release 2026
+- [**Hi Robot**: Open-ended instruction following with hierarchical vision-language-action models][shi2025hirobot] · ICML 2025 · [Project][shi2025hirobot-project]
 
 **Explicit planning and optimization**
 
@@ -144,11 +161,12 @@ Select a title to open its source. Each section counts a reference once, even wh
 - [Demonstrating **OK-Robot**: What really matters in integrating open-knowledge models for robotics][liu2024okrobot] · RSS 2024 · [Code][liu2024okrobot-code] · [Project][liu2024okrobot-project]
 - [**PDDLStream**: Integrating symbolic planners and blackbox samplers via optimistic adaptive planning][garrett2020pddlstream] · ICAPS 2020 · [Code][garrett2020pddlstream-code]
 - [**FFRob**: Leveraging symbolic planning for efficient task and motion planning][ch3ref02] · IJRR 2018
-- [Integrated task and motion planning in belief space][kaelbling2013integrated] · IJRR 2013
-- [Learning and reasoning with action-related places for robust mobile manipulation][stulp2012arplace] · JAIR 2012
+- **Belief-Space TAMP** · [Integrated task and motion planning in belief space][kaelbling2013integrated] · IJRR 2013
+- **ARPlace** · [Learning and reasoning with action-related places for robust mobile manipulation][stulp2012arplace] · JAIR 2012
 
 **Agent-based methods**
 
+- [**CARIO**: Coding agents for long-horizon mobile manipulation][jin2026cario] · arXiv 2026
 - [**Cracking mobile manipulation**: From failure diagnosis to agentic robot system][ch3v2ref181] · arXiv 2026
 - [**Cybo-Waiter**: A physical agentic framework for humanoid whole-body locomotion-manipulation][cybowaiter2026] · arXiv 2026
 - [**Envisioning agentic robotics**: A new era of robotic systems][grid2026agentic] · arXiv 2026
@@ -178,16 +196,23 @@ Select a title to open its source. Each section counts a reference once, even wh
 
 **Action policies and motion generation**
 
+- [**Cosmos 3**: Omnimodal world models for physical AI][nvidia2026cosmos3] · arXiv 2026 · [Project][nvidia2026cosmos3-project]
+- **Door Diffusion Policy** · [Diffusion policy for coordinated control of a nonholonomic mobile base and dual arms in door opening and passing][yu2026doordiffusion] · arXiv 2026
 - **M4M** · [Learning to move from and for manipulation policies: Spatializing latent action representations for goal-pose-free mobile manipulation][m4m] · arXiv 2026
 - [**M2Diffuser**: Diffusion-based trajectory optimization for mobile manipulation in 3D scenes][ch3ref15] · IEEE TPAMI 2026 · [Code][ch3ref15-code] · [Project][ch3ref15-project]
 - **MoF** · [Mixture of frames policy: Multi-frame action denoising for bimanual mobile manipulation][sec4wang2026mof] · CoRL 2026 · [Code][sec4wang2026mof-code] · [Project][sec4wang2026mof-project]
 - [**Nav4Manip**: From navigation to dexterous mobile manipulation through co-evolution][nav4manip] · arXiv 2026
 - [**Pixel**: A co-designed full-stack robot system for learning general-purpose mobile manipulation][ch3ref04] · arXiv 2026
 - [Self-improving embodied agents: Making the leap from virtual to real worlds][dong2026selfimproving] · arXiv 2026
+- [**UnifoLM-WLA-1.0**: Training and evaluating an action expert][unitree2026unifolmwla] · Documentation 2026 · [Code][unitree2026unifolmwla-code] · [Project][unitree2026unifolmwla-project]
 - [Whole-body mobile manipulation using offline reinforcement learning on sub-optimal controllers][sec5jauhri2026wholemoma] · arXiv 2026
+- [**π0.7**: A steerable generalist robotic foundation model with emergent capabilities][pi07_2026] · arXiv 2026 · [Project][pi07_2026-project]
+- [**GR-3** technical report][cheang2025gr3] · arXiv 2025 · [Project][cheang2025gr3-project]
+- **Atlas LBM** · [Large behavior models and Atlas find new footing][cousineau2025atlaslbm] · Article 2025
 - [**RDT-1B**: A diffusion foundation model for bimanual manipulation][sec42liu2025rdt] · ICLR 2025 · [Code][sec42liu2025rdt-code] · [Project][sec42liu2025rdt-project]
 - [**Octo**: An open-source generalist robot policy][sec4octo2024] · RSS 2024 · [Code][sec4octo2024-code] · [Project][sec4octo2024-project]
 - [Causal policy gradient for whole-body mobile manipulation][new25arxiv230504866] · RSS 2023
+- **Unified Loco-MPC** · [A unified MPC framework for whole-body dynamic locomotion and manipulation][sleiman2021unifiedmpc] · IEEE RA-L 2021
 
 **Visuomotor policies**
 
@@ -196,10 +221,13 @@ Select a title to open its source. Each section counts a reference once, even wh
 - [**GeoHAT**: Geometry-adaptive hybrid action transformer for mobile manipulation][sec4zhu2026geohat] · arXiv 2026
 - [**InCoM**: Intent-driven perception and structured coordination for mobile manipulation][sec4liu2026incom] · CoRL 2026 · [Code][sec4liu2026incom-code] · [Project][sec4liu2026incom-project]
 - [**Mobile UMI**: Cross-view diffusion policy with decoupled kinematics for mobile manipulation][sec4huang2026mobileumi] · arXiv 2026
+- [**XRZero-G1**: Cross-embodiment whole-body loco-manipulation from robot-free data][wang2026xrzerog1] · Code 2026
 - [**AC-DiT**: Adaptive coordination diffusion transformer for mobile manipulation][chen2025acdit] · NeurIPS 2025
-- [**BEHAVIOR Robot Suite**: Streamlining real-world whole-body manipulation for everyday household activities][ch3ref13] · CoRL 2025 · [Code][ch3ref13-code] · [Project][ch3ref13-project]
+- **WB-VIMA** · [BEHAVIOR Robot Suite: Streamlining real-world whole-body manipulation for everyday household activities][ch3ref13] · CoRL 2025 · [Code][ch3ref13-code] · [Project][ch3ref13-project]
+- **Galaxea G0** · [Galaxea open-world dataset and G0 dual-system VLA model][jiang2025galaxeag0] · arXiv 2025 · [Project][jiang2025galaxeag0-project]
 - [**Mobile ALOHA**: Learning bimanual mobile manipulation using low-cost whole-body teleoperation][fu2025mobilealoha] · CoRL 2025 · [Code][fu2025mobilealoha-code] · [Hardware][fu2025mobilealoha-hardware] · [Project][fu2025mobilealoha-project] · [Dataset][fu2025mobilealoha-dataset]
 - [**TidyBot++**: An open-source holonomic mobile manipulator for robot learning][ch3ref23] · CoRL 2025 · [Code][ch3ref23-code] · [Project][ch3ref23-project]
+- **DuoCore-WB** · [Towards human-level intelligence via human-like whole-body manipulation][gao2025duocorewb] · arXiv 2025 · [Video][gao2025duocorewb-video]
 - [**GAMMA**: Graspability-aware mobile manipulation policy learning based on online grasping pose fusion][zhang2024gamma] · ICRA 2024 · [Code][zhang2024gamma-code] · [Project][zhang2024gamma-project]
 - **HarmonicMM** · [Harmonic mobile manipulation][yang2024harmonicmm] · IROS 2024
 - [**SPIN**: Simultaneous perception, interaction and navigation][ch3ref17] · CVPR 2024
@@ -210,11 +238,12 @@ Select a title to open its source. Each section counts a reference once, even wh
 
 **Vision–language–action models**
 
+- [**Anchor 1**: Precise and stable humanoid control for whole-body manipulation][archon2026anchor1] · arXiv 2026 · [Project][archon2026anchor1-project]
 - [**CHAMP**: Coordinated humanoid loco-manipulation with whole-body motion priors][sec42han2026champ] · arXiv 2026
 - [**DexRoam**: Learning mobile bimanual dexterous manipulation from egocentric whole-body human demonstrations][sec4zhou2026dexroam] · CoRL 2026 · [Code][sec4zhou2026dexroam-code] · [Project][sec4zhou2026dexroam-project]
-- [**G0.5**: One autoregressive stream for robot reasoning and action][new25arxiv260811739] · arXiv 2026 · [Project][new25arxiv260811739-project]
+- **Galaxea G0.5** · [G0.5: One autoregressive stream for robot reasoning and action][new25arxiv260811739] · arXiv 2026 · [Project][new25arxiv260811739-project]
 - [GR00T-E2E-Reference-Workflow-SIM-G1-N1.7-AppletoPlate-Model][nvidia2026gr00tn17g1] · Model 2026
-- [Learning panorama-aware VLA for mobile manipulation with whole-body teleoperation][sec4yang2026panovla] · arXiv 2026
+- **PanoVLA** · [Learning panorama-aware VLA for mobile manipulation with whole-body teleoperation][sec4yang2026panovla] · arXiv 2026
 - [**Memory before goal**: Role of pre-history memory for humanoid loco-manipulation][sec5chen2026humego] · arXiv 2026 · [Code][sec5chen2026humego-code] · [Benchmark][sec5chen2026humego-benchmark]
 - [**MoPA**: Coordinated mobile manipulation via subsystem-specific perception alignment][chen2026mopa] · arXiv 2026 · [Project][chen2026mopa-project]
 - [**MOST**: Memory of object states and task progress for long-horizon mobile manipulation][ch3ref19] · arXiv 2026 · [Project][ch3ref19-project] · [Dataset][ch3ref19-dataset]
@@ -231,15 +260,19 @@ Select a title to open its source. Each section counts a reference once, even wh
 
 - [**ABot-M0.5**: Unified mobility-and-manipulation world action model][chen2026abotm05] · arXiv 2026 · [Code][chen2026abotm05-code] · [Project][chen2026abotm05-project]
 - [**Being-M0.7**: A latent world-action model for humanoid robots][ch3v2ref190] · arXiv 2026
+- [**BeyondEgo**: Learning to act beyond egocentric perception via humanoid ego-exo foresight][yang2026beyondego] · arXiv 2026
 - [**DreamTrajectory**: Trajectory-guided action generation with world model alignment for mobile manipulation][ch3ref21] · arXiv 2026
-- [**GR00T 2**: Scaling robot foundation models for generalization, dexterity, and adaptation][ch3v2ref171] · Project 2026
+- [**Genie Envisioner**: A unified world foundation platform for robotic manipulation][liao2026genieenvisioner] · ICLR 2026 · [Project][liao2026genieenvisioner-project]
+- **GR00T 2 Turbo** · [GR00T 2: Scaling robot foundation models for generalization, dexterity, and adaptation][ch3v2ref171] · Project 2026
+- [**HWM-0 technical report**: Scaling robot learning through unified world modeling][wang2026hwm0] · arXiv 2026 · [Project][wang2026hwm0-project]
+- [**Kairos3.2**: Steerability-centric scaling of world-action pretraining for reliable embodied agents][you2026kairos32] · arXiv 2026 · [Project][you2026kairos32-project]
 - [**MobileWAM**: Bridging world action models to mobile manipulation with chain-of-foresight][fan2026mobilewam] · arXiv 2026
 - [**MotionWAM**: Towards foundation world action models for real-time humanoid loco-manipulation][encsyncmotionwam] · arXiv 2026
 - [**UniWAM technical report**: Unified mobile manipulation via mixed-stream world-action modeling and manipulation anchor pose supervision][ch3v2ref191] · arXiv 2026
 - [**WAM-Policy**: World action models with on-policy distillation for quadrupedal loco-manipulation][sec5long2026qlmbench] · arXiv 2026
 - [**WB-WAM**: Heterogeneous body-hand pre-training for humanoid loco-manipulation][ch3v2ref169] · arXiv 2026 · [Project][ch3v2ref169-project]
-- [**XPACE**: Joint World and Action Modeling from Heterogeneous Experience][wei2026xpace] · arXiv 2026
-- [**ω-0**: A latent predictive world action model for concurrent humanoid loco-manipulation][sec4li2026omega0] · arXiv 2026
+- [**XPACE**: Joint world and action modeling from heterogeneous experience][wei2026xpace] · arXiv 2026
+- [**ω-0**: A latent predictive world action model for concurrent humanoid loco-manipulation][sec4li2026omega0] · arXiv 2026 · [Project][sec4li2026omega0-project]
 
 **Large language models**
 
@@ -251,49 +284,59 @@ Select a title to open its source. Each section counts a reference once, even wh
 
 #### 3.1.3 Coordination in Controlling
 
+**Action policies and motion generation**
+
+- [**FWBC-VLA**: Force-aware whole-body compensation for contact-rich loco-manipulation][zhang2026fwbcvla] · arXiv 2026
+- [**HoloMotion-2** technical report][liu2026holomotion2] · arXiv 2026 · [Project][liu2026holomotion2-project]
+
 **Model-based whole-body control**
 
 - [**HoMeR**: Learning in-the-wild mobile manipulation via hybrid imitation and whole-body control][sundaresan2026homer] · ICRA 2026 · [Code][sundaresan2026homer-code] · [Project][sundaresan2026homer-project]
 - [**HoMMI**: Learning whole-body mobile manipulation from human demonstrations][xu2026hommi] · RSS 2026 · [Code][xu2026hommi-code] · [Project][xu2026hommi-project]
 - [Whole-body model predictive control for mobile manipulation with task priority transition][ch3ref28] · ICRA 2025 · [Project][ch3ref28-project]
-- [Articulated object interaction in unknown scenes with whole-body mobile manipulation][ch3ref29] · IROS 2022
+- **Articulated Interaction** · [Articulated object interaction in unknown scenes with whole-body mobile manipulation][ch3ref29] · IROS 2022
 - [**ALMA**: Articulated locomotion and manipulation for a torque-controllable robot][bellicoso2019alma] · ICRA 2019
-- [Whole-body impedance control of wheeled mobile manipulators: Stability analysis and experiments on the humanoid robot Rollin' Justin][dietrich2016justin] · Autonomous Robots 2016
+- **Rollin’ Justin WBC** · [Whole-body impedance control of wheeled mobile manipulators: Stability analysis and experiments on the humanoid robot Rollin' Justin][dietrich2016justin] · Autonomous Robots 2016
 - [Manipulability of wheeled mobile manipulators: Application to motion generation][bayle2003manipulability] · IJRR 2003
 - [**Elastic strips**: A framework for motion generation in human environments][brock2002elastic] · IJRR 2002
 - [**Mobile manipulation**: The robotic assistant][khatib1999mobile] · Robotics and Autonomous Systems 1999
-- [A unified approach to motion control of mobile manipulators][seraji1998unified] · IJRR 1998
-- [Coordinating locomotion and manipulation of a mobile manipulator][yamamoto1994coordinating] · IEEE TAC 1994
+- **Seraji Unified Control** · [A unified approach to motion control of mobile manipulators][seraji1998unified] · IJRR 1998
+- **Coord. Loco-Manip.** · [Coordinating locomotion and manipulation of a mobile manipulator][yamamoto1994coordinating] · IEEE TAC 1994
 
 **Learned whole-body control**
 
+- [**BeyondMimic**: From motion tracking to versatile humanoid control via guided diffusion][liao2026beyondmimic] · Science Robotics 2026
 - [**Ctrl-F**: Force as an interface for humanoid loco-manipulation][zhao2026ctrlf] · arXiv 2026
 - [**FALCON**: Learning force-adaptive humanoid loco-manipulation][zhang2025falcon] · L4DC 2026
 - [**ForPC**: Force-aware whole-body control for precise humanoid cart pushing][zou2026forpc] · arXiv 2026
 - [**HANDOFF**: Humanoid agentic task-space whole-body control via distilled complementary teachers][ch3v2ref184] · arXiv 2026
+- [**Hi-WBC**: Whole-body control for humanoid intelligence][xhumanoid2026hiwbc] · Release 2026
 - [**HiWET**: Hierarchical world-frame end-effector tracking for long-horizon humanoid loco-manipulation][cao2026hiwet] · RSS 2026
 - [**HULK**: Learning whole-body forceful loco-manipulation for humanoids][ch3v2ref199] · arXiv 2026
+- [**KINO**: A keyframe interface for VLM planning and whole-body control in humanoid loco-manipulation][ch3ref05] · arXiv 2026
 - [**PILOT**: A perceptive integrated low-level controller for loco-manipulation over unstructured scenes][cui2026pilot] · IEEE TIE 2026
 - [**SONIC**: Supersizing motion tracking for natural humanoid whole-body control][ch3v15source2] · Science Robotics 2026 · [Code][ch3v15source2-code] · [Project][ch3v15source2-project]
 - [**SP-HLM**: Sparse-pose-driven motion generation and whole-body control for humanoid loco-manipulation][ch3v2ref170] · arXiv 2026
 - [**Workhorse**: Learning robust whole-body humanoid loco-manipulation from human data][ch3v2ref178] · arXiv 2026
 - [**ResMimic**: From general motion tracking to humanoid whole-body loco-manipulation via residual learning][ch3v2ref179] · arXiv 2025 · [Code][ch3v2ref179-code] · [Project][ch3v2ref179-project]
 - [**RoboDuet**: Learning a cooperative policy for whole-body legged loco-manipulation][ch3ref31] · IEEE RA-L 2025 · [Code][ch3ref31-code] · [Project][ch3ref31-project]
-- [**UMI-on-Legs**: Making manipulation policies mobile with manipulation-centric whole-body controllers][ha2025umionlegs] · CoRL 2025 · [Code][ha2025umionlegs-code] · [Project][ha2025umionlegs-project]
-- [Curiosity-driven learning of joint locomotion and manipulation tasks][schwarke2023curiosity] · CoRL 2023
-- [**Deep whole-body control**: Learning a unified policy for manipulation and locomotion][fu2023deepwholebody] · CoRL 2023
+- **Visual WBC** · [Visual whole-body control for legged loco-manipulation][liu2025visualwbc] · CoRL 2025
+- **Curiosity-Driven RL** · [Curiosity-driven learning of joint locomotion and manipulation tasks][schwarke2023curiosity] · CoRL 2023
+- **Deep WBC** · [Deep whole-body control: Learning a unified policy for manipulation and locomotion][fu2023deepwholebody] · CoRL 2023
 
 **Model-based allocation with learned locomotion**
 
 - [**ReCo**: Response-consistent locomotion with policy-aware MPC for legged manipulation][ch3ref34] · arXiv 2026
 - [**Sumo**: Dynamic and generalizable whole-body loco-manipulation][zhang2026sumo] · arXiv 2026 · [Code][zhang2026sumo-code] · [Project][zhang2026sumo-project]
-- [Combining learning-based locomotion policy with model-based manipulation for legged mobile manipulators][ma2022combining] · IEEE RA-L 2022
+- **RL + Model Control** · [Combining learning-based locomotion policy with model-based manipulation for legged mobile manipulators][ma2022combining] · IEEE RA-L 2022
 
 [↑ Contents](#contents)
 
 <a name="s3-2"></a>
 
 ### 3.2 One Module Can Span Multiple Functional Layers
+
+- [**AstraBrain**: Embodied foundation model][galbotAstraBrain] · Project n.d.
 
 **Planning agents**
 
@@ -313,7 +356,7 @@ Select a title to open its source. Each section counts a reference once, even wh
 - [**HoMeR**: Learning in-the-wild mobile manipulation via hybrid imitation and whole-body control][sundaresan2026homer] · ICRA 2026 · [Code][sundaresan2026homer-code] · [Project][sundaresan2026homer-project]
 - [**PolyMorphWBC**: Whole-body control from end-effector trajectories for quadrupedal mobile manipulation across arm morphologies with extended reach][li2026polymorphwbc] · arXiv 2026
 - [**SP-HLM**: Sparse-pose-driven motion generation and whole-body control for humanoid loco-manipulation][ch3v2ref170] · arXiv 2026
-- [**SuperSONIC**: Scaling and Unifying Perceptive Skills for Humanoid Loco-Manipulation][sec5luo2026supersonic] · Technical report 2026 · [Project][sec5luo2026supersonic-project]
+- [**SuperSONIC**: Scaling and unifying perceptive skills for humanoid loco-manipulation][sec5luo2026supersonic] · Technical report 2026 · [Project][sec5luo2026supersonic-project]
 - [**Whole-body UMI**: Transferring UMI manipulation skills to humanoid whole-body manipulation via real-time motion generation][nai2026wholebodyumi] · arXiv 2026
 - [**UMI-on-Legs**: Making manipulation policies mobile with manipulation-centric whole-body controllers][ha2025umionlegs] · CoRL 2025 · [Code][ha2025umionlegs-code] · [Project][ha2025umionlegs-project]
 
@@ -321,18 +364,22 @@ Select a title to open its source. Each section counts a reference once, even wh
 
 ### 3.3 Generalist Agents or Robotics Specialists?
 
+- [**AgentHOI**: A promptable agentic framework for robust humanoid-object interaction][liu2026agenthoi] · arXiv 2026
 - [**An unexpected robot policy**: Early evaluations of GPT-6 Astra on RoboDojo and beyond][zhang2026astra] · arXiv 2026
+- [**ATLAS**: Agentic harness for whole-body intelligence from human video][ren2026atlas] · arXiv 2026
+- [**FAR-1**: A robotics-native omni-model][far2026far1] · arXiv 2026 · [Project][far2026far1-project]
 - [**Fast-RUA**: Post-training a real-time robot-use agent][guo2026fastrua] · arXiv 2026
+- [**HITCH**: Teaching a vision-language model to operate a humanoid through a whole-body harness][ch3v2ref183] · arXiv 2026
 - [In-context robot learning with VLM agents][cheng2026context] · arXiv 2026
-- [Meet skydive][openai2026skydive] · Project 2026
+- [Meet Skydive][openai2026skydive] · Project 2026
 - [**MobileRUA**: An agent framework for household mobile manipulation][song2026mobilerua] · arXiv 2026 · [Code][song2026mobilerua-code]
-- [**Narcissus**: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution][sec4cao2026narcissus] · arXiv 2026
+- [**Narcissus**: Any-video, any-robot real-to-sim for sim-to-real agent evolution][sec4cao2026narcissus] · arXiv 2026
 - [**OpenRUA**: Robot-use agents are zero-shot visuomotor policies][chu2026openrua] · arXiv 2026
-- [**Ora**: Real-Time, Long-Context Robot Intelligence][xue2026ora] · Project 2026 · [Code][xue2026ora-code]
+- [**Ora**: Real-time, long-context robot intelligence][xue2026ora] · Project 2026 · [Code][xue2026ora-code]
 - [**PLAMI**: Efficient robot agents for long-horizon manipulation][pieri2026plami] · arXiv 2026
 - [Profiling a frontier agent with EBench: From direct control to harness with policy][yao2026ebench] · arXiv 2026
 - [Training reasoning models in simulation to natively use real robots][tang2026pear] · arXiv 2026
-- [**π1**: Action-Native Pre-Training for Long-Horizon Reasoning and Dexterous Control][pi2026pi1] · Technical report 2026
+- [**π1**: Action-native pre-training for long-horizon reasoning and dexterous control][pi2026pi1] · Technical report 2026
 
 [↑ Contents](#contents)
 
@@ -352,6 +399,7 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 
 **Overview**
 
+- [**Any2Act**: Scaling in-context robot learning from heterogeneous demonstrations][ren2026any2act] · arXiv 2026
 - [Data pyramid for embodied manipulation: A survey][sec41ye2026pyramid] · arXiv 2026
 
 <a name="s4-1-1"></a>
@@ -360,13 +408,16 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 
 **Papers and methods**
 
-- [**Holosoma-Tracker**: Open, Reproducible, and Deployable Humanoid Whole-Body Tracking][sec4cao2026holosoma] · arXiv 2026
+- [**Holosoma-Tracker**: Open, reproducible, and deployable humanoid whole-body tracking][sec4cao2026holosoma] · arXiv 2026
 - [**Pixel-UMI**: Learning environment-aware whole-body manipulation from sensorized human demonstrations][sec4liu2026pixelumi] · arXiv 2026
 - [**Pixel**: A co-designed full-stack robot system for learning general-purpose mobile manipulation][ch3ref04] · arXiv 2026
-- [Real-Time Whole-Body Teleoperation of a Humanoid Robot Using IMU-Based Motion Capture with Sim2Sim and Sim2Real Validation][sec41arxiv260512347] · arXiv 2026
-- [**SoloXR**: Streamlined XR Teleoperation for Humanoid Data Collection][sec41arxiv261221978] · arXiv 2026
-- [**OmniH2O**: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning][sec41he2025omnih2o] · CoRL 2025
+- [Real-time whole-body teleoperation of a humanoid robot using IMU-based motion capture with Sim2Sim and Sim2Real validation][sec41arxiv260512347] · arXiv 2026
+- [**SoloXR**: Streamlined XR teleoperation for humanoid data collection][sec41arxiv261221978] · arXiv 2026
+- [**HOMIE**: Humanoid loco-manipulation with isomorphic exoskeleton cockpit][ch3v15source1] · RSS 2025
+- [**HumanPlus**: Humanoid shadowing and imitation from humans][fu2025humanplus] · CoRL 2025
+- [**OmniH2O**: Universal and dexterous human-to-humanoid whole-body teleoperation and learning][sec41he2025omnih2o] · CoRL 2025
 - [Whole-body teleoperation for mobile manipulation at zero added cost][new25arxiv240915095] · IEEE RA-L 2025
+- [**AutoRT**: Embodied foundation models for large scale orchestration of robotic agents][ahn2024autort] · arXiv 2024 · [Project][ahn2024autort-project]
 - [**Open X-Embodiment**: Robotic learning datasets and RT-X models][sec4openx2024] · ICRA 2024 · [Code][sec4openx2024-code] · [Project][sec4openx2024-project]
 - [**TeleMoMa**: A modular and versatile teleoperation system for mobile manipulation][new25arxiv240307869] · arXiv 2024
 - [**Mobile ALOHA**: Demonstration data collection code][sec45mobilealohacode] · Code 2023
@@ -377,7 +428,7 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 **Datasets · Appendix A.1**
 
 - **AgiBot World RL** · [AGIBOT releases AGIBOT WORLD 2026 theme 3 for real-world robot reinforcement learning][agibot2026theme3] · Release 2026 · [Dataset][agibot2026theme3-dataset]
-- **AgiBot World RL** · [AGIBOT WORLD 2026 Theme 3: Reinforcement Learning][agibotRlSchema26] · Documentation 2026
+- **AgiBot World RL** · [AGIBOT WORLD 2026 Theme 3: Reinforcement learning][agibotRlSchema26] · Documentation 2026
 - [**AIRoA MoMa 5K**][tblairoamoma5k2026] · Dataset 2026
 - [**HIW-500**: Humanoids In-the-Wild Dataset for Robot Learning][tblhiw5002026] · Dataset 2026 · [Dataset][tblhiw5002026-dataset]
 - **PanoVLA** · [Learning panorama-aware VLA for mobile manipulation with whole-body teleoperation][sec4yang2026panovla] · arXiv 2026
@@ -385,13 +436,13 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 - [**ManipArena**: A controlled benchmark for diagnosing generalization in real-robot manipulation][sec5sun2026maniparena] · arXiv 2026 · [Code][sec5sun2026maniparena-code] · [Project][sec5sun2026maniparena-project] · [Dataset][sec5sun2026maniparena-dataset]
 - [**MM-30**][tblmm302026] · Dataset 2026
 - [OpenHLM-data][tblopenhlm2026] · Dataset 2026 · [Project][tblopenhlm2026-project]
-- **RoboChallenge WBC** · [RoboChallenge ICRA Whole Body Control Dataset][tblrobochallenge2026] · Dataset 2026
-- [**RoboMatch**: A Unified Mobile-Manipulation Teleoperation Platform with Auto-Matching Network Architecture for Long-Horizon Tasks][liu2026robomatch] · ICRA 2026 · [Project][liu2026robomatch-project]
-- **PrimeBot (robot)** · [Scaling Bimanual Household Manipulation from 1,500 hours of Demonstrations to On-Policy Corrections][tblprimebot2026] · arXiv 2026 · [Dataset][tblprimebot2026-dataset]
+- **RoboChallenge WBC** · [RoboChallenge ICRA whole body control dataset][tblrobochallenge2026] · Dataset 2026
+- [**RoboMatch**: A unified mobile-manipulation teleoperation platform with auto-matching network architecture for long-horizon tasks][liu2026robomatch] · ICRA 2026 · [Project][liu2026robomatch-project]
+- **PrimeBot (robot)** · [Scaling bimanual household manipulation from 1,500 hours of demonstrations to on-policy corrections][tblprimebot2026] · arXiv 2026 · [Dataset][tblprimebot2026-dataset]
 - **UnifoLM WBT v3** · [Unitree open-source: UnifoLM-WBT-Dataset V3.0, 300+ hours of whole-body manipulation data][tblunifolmwbt2026] · Release 2026 · [Dataset][tblunifolmwbt2026-dataset]
-- **WB-Datasets (III)** · [WB-Datasets: PICO and Real-Robot Teleoperation Data][tblwbdatasets2026] · Dataset 2026 · [Dataset][tblwbdatasets2026-dataset]
+- **WB-Datasets (III)** · [WB-Datasets: PICO and real-robot teleoperation data][tblwbdatasets2026] · Dataset 2026 · [Dataset][tblwbdatasets2026-dataset]
 - **WB-Datasets (III)** · [WB-WAM: Heterogeneous body-hand pre-training for humanoid loco-manipulation][ch3v2ref169] · arXiv 2026 · [Project][ch3v2ref169-project]
-- **ω-HOME** · [ω-0: A Latent Predictive World Action Model for Concurrent Humanoid Loco-Manipulation][omegaHome] · arXiv 2026 · [Project][omegaHome-project]
+- **ω-HOME** · [ω-0: A latent predictive world action model for concurrent humanoid loco-manipulation][sec4li2026omega0] · arXiv 2026 · [Project][sec4li2026omega0-project]
 - [**AgiBot World Beta**][tblagibotworldbeta2025] · Dataset 2025 · [Code][tblagibotworldbeta2025-code]
 - [**BEHAVIOR Robot Suite**: Streamlining real-world whole-body manipulation for everyday household activities][ch3ref13] · CoRL 2025 · [Code][ch3ref13-code] · [Project][ch3ref13-project]
 - [**Galaxea Open-World** Dataset][tblgalaxeaopenworld2025] · Dataset 2025
@@ -400,7 +451,7 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 - [**RoboMIND 2.0**: A multimodal, bimanual mobile manipulation dataset for generalizable embodied intelligence][new25arxiv251224653] · arXiv 2025 · [Project][new25arxiv251224653-project] · [Dataset][new25arxiv251224653-dataset]
 - [**TWIST2**][tbltwist22025] · Dataset 2025
 - [**BRMData**][tblbrmdata2024] · Dataset 2024
-- **BRMData** · [Empowering Embodied Manipulation: A Bimanual-Mobile Robot Manipulation Dataset for Household Tasks][brmOriginal24] · arXiv 2024 · [Dataset][brmOriginal24-dataset]
+- **BRMData** · [Empowering embodied manipulation: A bimanual-mobile robot manipulation dataset for household tasks][brmOriginal24] · arXiv 2024 · [Dataset][brmOriginal24-dataset]
 - [**RT-1**: Robotics transformer for real-world control at scale][sec4brohan2022rt1] · RSS 2023 · [Code][sec4brohan2022rt1-code] · [Project][sec4brohan2022rt1-project]
 
 [↑ Contents](#contents)
@@ -411,23 +462,26 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 
 **Papers and methods**
 
-- [**ActiveUMI**: Robotic Manipulation with Active Perception from Robot-Free Human Demonstrations][sec4zeng2025activeumi] · ICRA 2026
+- [**ActiveUMI**: Robotic manipulation with active perception from robot-free human demonstrations][sec4zeng2025activeumi] · ICRA 2026
 - [**AIRoA-0**: Long-horizon, precise, cross-embodiment manipulation from handheld data][airoa0_2026] · arXiv 2026
 - [**DexRoam**: Learning mobile bimanual dexterous manipulation from egocentric whole-body human demonstrations][sec4zhou2026dexroam] · CoRL 2026 · [Code][sec4zhou2026dexroam-code] · [Project][sec4zhou2026dexroam-project]
-- [**EMBODY**: From Egocentric Human Demonstrations to Whole-Body Humanoid Loco-Manipulation][sec41arxiv261210702] · arXiv 2026
-- [**HALOMI**: Learning Humanoid Loco-Manipulation with Active Perception from Human Demonstrations][sec41zhao2026halomi] · arXiv 2026
+- [**EgoMI**: Learning active vision and whole-body manipulation from egocentric human demonstrations][sec4yu2026egomi] · ICRA 2026
+- [**EMBODY**: From egocentric human demonstrations to whole-body humanoid loco-manipulation][sec41arxiv261210702] · arXiv 2026
+- [**HALOMI**: Learning humanoid loco-manipulation with active perception from human demonstrations][sec41zhao2026halomi] · arXiv 2026
 - [**HoMMI**: Learning whole-body mobile manipulation from human demonstrations][xu2026hommi] · RSS 2026 · [Code][xu2026hommi-code] · [Project][xu2026hommi-project]
 - [**Mobile UMI**: Cross-view diffusion policy with decoupled kinematics for mobile manipulation][sec4huang2026mobileumi] · arXiv 2026
+- [**OM-1**: Frontier robot intelligence, learned firsthand from humans][rewardai2026om1] · Release 2026
 - [**PanTact**: Teaching whole-body dexterity with a wearable contact interface][new25arxiv261012558] · arXiv 2026
 - [**Pixel-UMI**: Learning environment-aware whole-body manipulation from sensorized human demonstrations][sec4liu2026pixelumi] · arXiv 2026
-- [**RDT2**: Exploring the Scaling Limit of UMI Data Towards Zero-Shot Cross-Embodiment Generalization][sec4liu2026rdt2] · arXiv 2026
+- [**RDT2**: Exploring the scaling limit of UMI data towards zero-shot cross-embodiment generalization][sec4liu2026rdt2] · ICML 2026
+- [**SceneBot**: Contact-prompted general humanoid whole body tracking with scene-interaction][chen2026scenebot] · arXiv 2026
+- [**SuperSuit**: An isomorphic bimodal interface for scalable mobile manipulation][sec4chen2026supersuit] · arXiv 2026
 - [**TouchScale**: 500 hours of human vision and touch for visual-tactile learning][new25arxiv261010288] · arXiv 2026
 - [**WT-UMI**: Tactile-based whole-body manipulation via force-supervised contact-aware planning][sec4jang2026wtumi] · CoRL 2026 · [Project][sec4jang2026wtumi-project]
 - [A generic non-invasive neuromotor interface for human-computer interaction][sec41kaifosh2025neuromotor] · Nature 2025
-- [**EgoMI**: Learning Active Vision and Whole-Body Manipulation from Egocentric Human Demonstrations][sec4yu2026egomi] · arXiv 2025
 - [**ForceMimic**: Force-centric imitation learning with force-motion capture system for contact-rich manipulation][new25arxiv241007554] · ICRA 2025
-- [Quasi-Static and Dynamic Measurement Capabilities Provided by an Electromagnetic Field-Based Sensory Glove][sec41saggio2025glove] · Biosensors 2025
-- [**emg2pose**: A Large and Diverse Benchmark for Surface Electromyographic Hand Pose Estimation][sec41salter2024emg2pose] · NeurIPS 2024
+- [Quasi-static and dynamic measurement capabilities provided by an electromagnetic field-based sensory glove][sec41saggio2025glove] · Biosensors 2025
+- [**emg2pose**: A large and diverse benchmark for surface electromyographic hand pose estimation][sec41salter2024emg2pose] · NeurIPS 2024
 - [**Nymeria**: A massive collection of multimodal egocentric daily motion in the wild][new25arxiv240609905] · ECCV 2024
 
 <a name="datasets-2"></a>
@@ -435,7 +489,7 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 **Datasets · Appendix A.2**
 
 - **GenRobot RealOmin** · [10Kh-RealOmin-OpenData][tblgenrobotrealomin2026] · Dataset 2026
-- **Awaken-Human (full)** · [Awaken-HI: Scaling Humanoid Intelligence with Whole-Body Human Experience][sec4engineai2026awakenhi] · arXiv 2026 · [Project][sec4engineai2026awakenhi-project]
+- **Awaken-Human (full)** · [Awaken-HI: Scaling humanoid intelligence with whole-body human experience][sec4engineai2026awakenhi] · arXiv 2026 · [Project][sec4engineai2026awakenhi-project]
 - [**BONES-SEED**: Skeletal Everyday Embodiment Dataset][tblbonesseed2026] · Dataset 2026
 - **Crobotia iUMI** · [Crobotia Household Bimanual Manipulation Challenge Dataset (iUMI)][tblcrobotiaiumi2026] · Dataset 2026
 - [**EgoDex**: Learning dexterous manipulation from large-scale egocentric video][sec4hoque2025egodex] · ICLR 2026 · [Code][sec4hoque2025egodex-code]
@@ -447,26 +501,26 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 - [**HandUMI**: A modular hand-worn parallel-jaw interface for robot-free bimanual data capture][tblhandumi2026] · arXiv 2026 · [Project][tblhandumi2026-project]
 - **HiFi-UMI (full)** · [HiFi-UMI: Learning deployable manipulation policies from high-fidelity UMI data alone][new25arxiv260725895] · arXiv 2026 · [Project][new25arxiv260725895-project]
 - [**HiPHI**][tblhiphi2026] · Dataset 2026
-- [**HumanCOIN**: A 12,500-Hour Dataset for Human Intent in Egocentric Manipulation][tblhumancoin2026] · arXiv 2026 · [Dataset][tblhumancoin2026-dataset]
+- [**HumanCOIN**: A 12,500-hour dataset for human intent in egocentric manipulation][tblhumancoin2026] · arXiv 2026 · [Dataset][tblhumancoin2026-dataset]
 - [**HuMI**: Humanoid whole-body manipulation from humanoid-free demonstrations][sec4nai2026humi] · arXiv 2026 · [Project][sec4nai2026humi-project]
-- **UMI-FT** · [In-the-Wild Compliant Manipulation with UMI-FT][appAChoiUMIFT2026] · arXiv 2026 · [Project][appAChoiUMIFT2026-project]
+- **UMI-FT** · [In-the-wild compliant manipulation with UMI-FT][appAChoiUMIFT2026] · ICRA 2026 · [Project][appAChoiUMIFT2026-project]
 - [**NymeriaPlus**: Enriching Nymeria dataset with additional annotations and data][tblnymeriaplus2026] · arXiv 2026 · [Code][tblnymeriaplus2026-code] · [Dataset][tblnymeriaplus2026-dataset]
 - [**PULSE**][tblpulse2026] · Dataset 2026 · [Project][tblpulse2026-project]
 - [**RoboMoCap**: A large-scale whole-body motion capture dataset with egocentric vision for robot learning][new25arxiv261110994] · arXiv 2026 · [Dataset][new25arxiv261110994-dataset]
 - [**SenseXperience UMI** Human Demonstration Dataset][tblsensexperienceumi2026] · Dataset 2026
-- [**TacVerse**: A Large-Scale Bimanual Visuo-Tactile Manipulation Dataset][tbltacverse2026] · Dataset 2026
-- **UMI Firm/Gentle** · [UMI Firm and Gentle Pick-and-Place][appAUMIFirm2026] · Dataset 2026
+- [**TacVerse**: A large-scale bimanual visuo-tactile manipulation dataset][tbltacverse2026] · Dataset 2026
+- **UMI Firm/Gentle** · [UMI firm and gentle pick-and-place][appAUMIFirm2026] · Dataset 2026
 - [**UMI-Live**][tblumilive2026] · Dataset 2026
 - [ViTaMIn_OXT][tblvitamin2025] · Dataset 2026
 - **CORE4D-Real** · [CORE4D: A 4D human-object-human interaction dataset for collaborative object REarrangement][tblcore4d2025] · CVPR 2025 · [Dataset][tblcore4d2025-dataset]
-- [**Data Scaling Laws** in Imitation Learning for Robotic Manipulation][appALinScaling2025] · ICLR 2025 · [Project][appALinScaling2025-project]
+- [**Data scaling laws** in imitation learning for robotic manipulation][appALinScaling2025] · ICLR 2025 · [Project][appALinScaling2025-project]
 - [**DexUMI**][tbldexumi2025] · Dataset 2025 · [Project][tbldexumi2025-project] · [Data access][tbldexumi2025-dataset]
 - [**DexWild**: Dexterous human interactions for in-the-wild robot policies][new25arxiv250507813] · RSS 2025 · [Project][new25arxiv250507813-project]
 - [**HOT3D**: Hand and object tracking in 3D from egocentric multi-view videos][new25arxiv241119167] · CVPR 2025 · [Dataset][new25arxiv241119167-dataset]
 - [**HUMOTO**][tblhumoto2025] · Dataset 2025 · [Project][tblhumoto2025-project]
 - [**ParaHome**: Parameterizing everyday home activities towards 3D generative modeling of human-object interactions][sec4kim2025parahome] · CVPR 2025 · [Dataset][sec4kim2025parahome-dataset]
 - [**Touch in the Wild**][tbltouchinthewild2025] · Dataset 2025 · [Project][tbltouchinthewild2025-project]
-- [**DexCap**: Scalable and Portable Mocap Data Collection System for Dexterous Manipulation][appAWangDexCap2024] · RSS 2024 · [Code][appAWangDexCap2024-code] · [Project][appAWangDexCap2024-project] · [Dataset][appAWangDexCap2024-dataset]
+- [**DexCap**: Scalable and portable mocap data collection system for dexterous manipulation][appAWangDexCap2024] · RSS 2024 · [Code][appAWangDexCap2024-code] · [Project][appAWangDexCap2024-project] · [Dataset][appAWangDexCap2024-dataset]
 - [FastUMI-Data][tblfastumi2024] · Dataset 2024
 - [**HIMO**][tblhimo2024] · Dataset 2024
 - [**ManiWAV**][tblmaniwav2024] · Dataset 2024
@@ -475,11 +529,11 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 - [**TRUMANS**][tbltrumans2024] · Dataset 2024
 - **UMI** · [Universal manipulation interface: In-the-wild robot teaching without in-the-wild robots][sec4chi2024umi] · RSS 2024 · [Code][sec4chi2024umi-code] · [Project][sec4chi2024umi-project]
 - [**ARCTIC**: A dataset for dexterous bimanual hand-object manipulation][sec4fan2023arctic] · CVPR 2023 · [Dataset][sec4fan2023arctic-dataset]
-- [**CHAIRS**: Towards Full-Body Articulated Human-Object Interaction][appAJiangChairs2023] · ICCV 2023 · [Code][appAJiangChairs2023-code]
+- [**CHAIRS**: Towards full-body articulated human-object interaction][appAJiangChairs2023] · ICCV 2023 · [Code][appAJiangChairs2023-code]
 - [**HoloAssist**: An egocentric human interaction dataset for interactive AI assistants in the real world][tblholoassist2023] · ICCV 2023 · [Dataset][tblholoassist2023-dataset]
 - [**OMOMO**][tblomomo2023] · Dataset 2023
 - **OakInk-Image** · [OakInk][tbloakink2022] · Dataset 2022 · [Data access][tbloakink2022-dataset]
-- [**GRAB**: A Dataset of Whole-Body Human Grasping of Objects][tblgrab2020] · ECCV 2020 · [Code][tblgrab2020-code] · [Project][tblgrab2020-project]
+- [**GRAB**: A dataset of whole-body human grasping of objects][tblgrab2020] · ECCV 2020 · [Code][tblgrab2020-code] · [Project][tblgrab2020-project]
 - **FPHA** · [First-Person Hand Action Benchmark (FPHA)][tblfpha2018] · Dataset 2018
 
 [↑ Contents](#contents)
@@ -490,14 +544,17 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 
 **Papers and methods**
 
-- [**Ego2Robot**: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra][sec41arxiv261228251] · arXiv 2026
-- [**EMBODY**: From Egocentric Human Demonstrations to Whole-Body Humanoid Loco-Manipulation][sec41arxiv261210702] · arXiv 2026
-- [**Human, Meta-Human, Humanoid**: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos][sec41arxiv261223185] · arXiv 2026
+- [**Ego2Robot**: Generating object-centric robot demonstrations from egocentric videos with Astra][sec41arxiv261228251] · arXiv 2026
+- [**EgoCraft**: A recipe for turning human experience into robot skills][huang2026egocraft] · arXiv 2026 · [Code][huang2026egocraft-code] · [Project][huang2026egocraft-project]
+- [**EMBODY**: From egocentric human demonstrations to whole-body humanoid loco-manipulation][sec41arxiv261210702] · arXiv 2026
+- [**Human, Meta-Human, Humanoid**: One small step toward scaling whole-body dexterous humanoid data from third-person videos][sec41arxiv261223185] · arXiv 2026
+- [**Introducing S1**: In-context learning for robotics][skild2026s1] · Release 2026
 - [**Masquerade**: Learning from in-the-wild human videos using data-editing][new25arxiv250809976] · ICRA 2026 · [Project][new25arxiv250809976-project]
 - [**Pixel-UMI**: Learning environment-aware whole-body manipulation from sensorized human demonstrations][sec4liu2026pixelumi] · arXiv 2026
 - [Robot learning from human videos: A survey][sec41ma2026humanvideos] · arXiv 2026
 - [**Ag2x2**: Robust agent-agnostic visual representations for zero-shot bimanual manipulation][new25arxiv250719817] · IROS 2025
 - [Latent action pretraining from videos][sec4ye2025lapa] · ICLR 2025
+- **VideoMimic** · [Visual imitation enables contextual humanoid control][allshire2025videomimic] · CoRL 2025
 - [Any-point trajectory modeling for policy learning][new25arxiv240100025] · RSS 2024
 - [**Ego-Exo4D**: Understanding skilled human activity from first- and third-person perspectives][sec4grauman2024egoexo4d] · CVPR 2024
 - [**Track2Act**: Predicting point tracks from internet videos enables generalizable robot manipulation][new25arxiv240501527] · ECCV 2024
@@ -555,29 +612,35 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 
 **Papers and methods**
 
-- [**AGILE**: A Comprehensive Workflow for Humanoid Loco-Manipulation Learning][sec4zhao2026agile] · arXiv 2026
-- [**AHa-3D**: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim][sec41xu2026aha3d] · arXiv 2026
-- [**Ego2Robot**: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra][sec41arxiv261228251] · arXiv 2026
-- [**EmbodiedGen V2**: An Agentic, Simulation-Ready 3D World Engine for Embodied AI][sec4wang2026embodiedgenv2] · arXiv 2026
-- [**Into the Omniverse**: How Developers Turn Ideas Into Simulations With Frontier AI Agents][sec41nvidia2026agentsim] · Article 2026
-- [**ManiLadder**: Benchmarking Robot Manipulation Through a Categorized and Multi-Difficulty Level Task Ladder][mmGaoLadder] · arXiv 2026
-- [**Mobile Manipulation**: OpenCabinetDrawer][mmFetchDrawer] · Documentation 2026
-- [**Narcissus**: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution][sec4cao2026narcissus] · arXiv 2026
-- [**OSCAR**: Omni-Embodiment Action-Conditioned World Model for Robotics][sec41arxiv260604463] · arXiv 2026
-- [**Real2Gym**: Building Gyms from Videos, Bringing Skills to Robots][sec41ren2026real2gym] · arXiv 2026
+- [**AGILE**: A comprehensive workflow for humanoid loco-manipulation learning][sec4zhao2026agile] · arXiv 2026
+- [**AHa-3D**: 3D-based feedback and refinement loop for agentic Real2Sim][sec41xu2026aha3d] · arXiv 2026
+- [**DiffGR00T**: Execution-aware differentiable training for humanoid whole-body vision-language-action models][wu2026diffgr00t] · arXiv 2026
+- [**Ego2Robot**: Generating object-centric robot demonstrations from egocentric videos with Astra][sec41arxiv261228251] · arXiv 2026
+- [**EmbodiedGen V2**: An agentic, simulation-ready 3D world engine for embodied AI][sec4wang2026embodiedgenv2] · arXiv 2026
+- [**Emelia**: An exploration–mastery–distillation loop for generalizable humanoid locomanipulation][xu2026emelia] · arXiv 2026
+- **Humanoid-GPT** · [Humanoid generative pre-training for zero-shot motion tracking][ch3v2ref200] · CVPR 2026
+- [**Into the Omniverse**: How developers turn ideas into simulations with frontier AI agents][sec41nvidia2026agentsim] · Article 2026
+- [**ManiLadder**: Benchmarking robot manipulation through a categorized and multi-difficulty level task ladder][mmGaoLadder] · arXiv 2026
+- [**Mobile manipulation**: OpenCabinetDrawer][mmFetchDrawer] · Documentation 2026
+- [**Narcissus**: Any-video, any-robot real-to-sim for sim-to-real agent evolution][sec4cao2026narcissus] · arXiv 2026
+- [Opening the sim-to-real door for humanoid pixel-to-action policy transfer][mmXueDoor] · CVPR 2026
+- [**OSCAR**: Omni-embodiment action-conditioned world model for robotics][sec41arxiv260604463] · arXiv 2026
+- [**Real2Gym**: Building gyms from videos, bringing skills to robots][sec41ren2026real2gym] · arXiv 2026
 - [**Real2Worlds2Real**: Scaling self-improving agentic Real2Sim2Real for robot manipulation][gu2026r2w] · arXiv 2026
-- [Replaying and Converting Trajectories][mmReplayDocs] · Documentation 2026
-- [**RigidEntity**: Contact Forces and Friction][mmGenesisContact] · Documentation 2026
-- [**RISC-3D**: Reconstructing Interactive 3D Scenes from Real-World Captures][sec41chen2026risc3d] · arXiv 2026
-- [**RoboSimStudio**: An Interactive Toolkit for Human and Agent Rapid Real2Sim of Robot Manipulation Tasks][sec41arxiv261018835] · arXiv 2026
-- [**SAGE**: Scalable Agentic 3D Scene Generation for Embodied AI][sec41xia2026sage] · CVPR 2026
-- [**SoMA**: A Real-to-Sim Neural Simulator for Robotic Soft-Body Manipulation][sec41huang2026soma] · ICML 2026
+- [Replaying and converting trajectories][mmReplayDocs] · Documentation 2026
+- [**RigidEntity**: Contact forces and friction][mmGenesisContact] · Documentation 2026
+- [**RISC-3D**: Reconstructing interactive 3D scenes from real-world captures][sec41chen2026risc3d] · arXiv 2026
+- [**RoboSimStudio**: An interactive toolkit for human and agent rapid Real2Sim of robot manipulation tasks][sec41arxiv261018835] · arXiv 2026
+- [**SAGE**: Scalable agentic 3D scene generation for embodied AI][sec41xia2026sage] · CVPR 2026
+- [**SoMA**: A real-to-sim neural simulator for robotic soft-body manipulation][sec41huang2026soma] · ICML 2026
 - [**SteadyTray**: Learning object balancing tasks in humanoid tray transport via residual reinforcement learning][sec41huang2026steadytray] · arXiv 2026
-- [**VIRAL**: Visual Sim-to-Real at Scale for Humanoid Loco-Manipulation][mmHeViral] · CVPR 2026
-- [**ASAP**: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills][mmHeASAP] · RSS 2025
-- [Demonstrating GPU Parallelized Robot Simulation and Rendering for Generalizable Embodied AI with ManiSkill3][mmTaoMS3] · RSS 2025
+- [**Super Visual Mimic**: Learning perceptive humanoid control in hours][liu2026supervisualmimic] · arXiv 2026
+- [**SuperMimic**: Scaling humanoid whole-body control with one differentiable world model][ch3v2ref174] · CoRL 2026 · [Project][ch3v2ref174-project]
+- [**VIRAL**: Visual sim-to-real at scale for humanoid loco-manipulation][mmHeViral] · CVPR 2026
+- [**∇Mimic**: Ultra-efficient humanoid control with differentiable simulation][lu2026nablamimic] · arXiv 2026
+- [**ASAP**: Aligning simulation and real-world physics for learning agile humanoid whole-body skills][mmHeASAP] · RSS 2025
+- [Demonstrating GPU parallelized robot simulation and rendering for generalizable embodied AI with ManiSkill3][mmTaoMS3] · RSS 2025
 - [**Mobile ALOHA**: Learning bimanual mobile manipulation using low-cost whole-body teleoperation][fu2025mobilealoha] · CoRL 2025 · [Code][fu2025mobilealoha-code] · [Hardware][fu2025mobilealoha-hardware] · [Project][fu2025mobilealoha-project] · [Dataset][fu2025mobilealoha-dataset]
-- [Opening the Sim-to-Real Door for Humanoid Pixel-to-Action Policy Transfer][mmXueDoor] · arXiv 2025
 - [**UMI-on-Legs**: Making manipulation policies mobile with manipulation-centric whole-body controllers][ha2025umionlegs] · CoRL 2025 · [Code][ha2025umionlegs-code] · [Project][ha2025umionlegs-project]
 - [Whole-body teleoperation for mobile manipulation at zero added cost][new25arxiv240915095] · IEEE RA-L 2025
 - [**Habitat 2.0**: Training home assistants to rearrange their habitat][sec6szot2021habitat2] · NeurIPS 2021 · [Code][sec6szot2021habitat2-code] · [Benchmark][sec6szot2021habitat2-benchmark]
@@ -594,16 +657,16 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 - **FetchMan (multi-object and bowl)** · [FetchMan: Learning visual humanoid loco-manipulation policies from simulated experiences][ch3v2ref192] · arXiv 2026 · [Project][ch3v2ref192-project]
 - [**G1 Factory** Benchmark][tblsimg1factory2026] · Benchmark 2026
 - [**Genie Sim 3.0**: A high-fidelity comprehensive simulation platform for humanoid robot][sec6yin2026geniesim] · arXiv 2026 · [Code][sec6yin2026geniesim-code] · [Project][sec6yin2026geniesim-project]
-- **NVIDIA GRAIL** · [GRAIL: Generating Humanoid Loco-Manipulation from World Models][tblsim260605160] · arXiv 2026 · [Project][tblsim260605160-project]
+- **NVIDIA GRAIL** · [GRAIL: Generating humanoid loco-manipulation from world models][tblsim260605160] · arXiv 2026 · [Project][tblsim260605160-project]
 - **PAMM** · [How should robots ACT? evaluating preference-aligned mobile manipulation][sec5song2026pamm] · arXiv 2026 · [Project][sec5song2026pamm-project] · [Dataset][sec5song2026pamm-dataset]
 - [**HUMANO**: A large-scale benchmark for generalist humanoid loco-manipulation][sec5fu2026humano] · arXiv 2026 · [Code][sec5fu2026humano-code] · [Project][sec5fu2026humano-project]
 - [**Humanoid World** collected data][HumWorldData26] · Dataset 2026
 - [**Humanoid world**: A comprehensive benchmark for humanoid loco-manipulation from simulation to the real world][sec5zuo2026humanoidworld] · arXiv 2026 · [Project][sec5zuo2026humanoidworld-project] · [Dataset][sec5zuo2026humanoidworld-dataset]
 - [**HumanoidArena**: Benchmarking egocentric hierarchical whole-body learning][sec5wang2026humanoidarena] · arXiv 2026 · [Project][sec5wang2026humanoidarena-project]
 - [**HumanoidDojo**: A comprehensive humanoid loco-manipulation benchmark for whole-body coordination and long-horizon tasks][sec5guo2026humanoiddojo] · arXiv 2026 · [Code][sec5guo2026humanoiddojo-code] · [Project][sec5guo2026humanoiddojo-project]
-- [**HumanoidMimicGen**: Data Generation for Loco-Manipulation via Whole-Body Planning][tblsim260527724] · arXiv 2026 · [Project][tblsim260527724-project]
-- [**HuScale**: Scalable Task-Level Data Generation for Humanoid Loco-Manipulation with KeypointVLA][tblsim261136260] · arXiv 2026 · [Project][tblsim261136260-project]
-- [**LEGS**: Fine-Tuning Teleop-Free VLAs for Humanoid Loco-manipulation in an Embodied Gaussian Splatting World][tblsim260601458] · arXiv 2026 · [Project][tblsim260601458-project]
+- [**HumanoidMimicGen**: Data generation for loco-manipulation via whole-body planning][tblsim260527724] · arXiv 2026 · [Project][tblsim260527724-project]
+- [**HuScale**: Scalable task-level data generation for humanoid loco-manipulation with KeypointVLA][tblsim261136260] · arXiv 2026 · [Project][tblsim261136260-project]
+- [**LEGS**: Fine-tuning teleop-free VLAs for humanoid loco-manipulation in an embodied Gaussian splatting world][tblsim260601458] · arXiv 2026 · [Project][tblsim260601458-project]
 - [**LocoMan**: A large-scale dataset and benchmark for whole-body humanoid loco-manipulation][sec5zhu2026locoman] · arXiv 2026 · [Code][sec5zhu2026locoman-code] · [Project][sec5zhu2026locoman-project]
 - [**LocoManiLab**: A unified testbed for data, policies, controllers, and deployment in humanoid loco-manipulation][sec5wang2026locomanilab] · arXiv 2026 · [Code][sec5wang2026locomanilab-code] · [Project][sec5wang2026locomanilab-project]
 - [**MIKASA-Robo-MMM**: Evaluating memory in mobile manipulation][sec5volovikov2026mikasarobommm] · arXiv 2026 · [Code][sec5volovikov2026mikasarobommm-code] · [Project][sec5volovikov2026mikasarobommm-project]
@@ -611,30 +674,30 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 - **MolmoBot-Data** · [MolmoB0T: Large-scale simulation enables zero-shot manipulation][new25arxiv260316861] · arXiv 2026 · [Project][new25arxiv260316861-project]
 - [**MoMaGen**: Generating demonstrations under soft and hard constraints for multi-step bimanual mobile manipulation][new25arxiv251018316] · ICLR 2026 · [Project][new25arxiv251018316-project]
 - **RoboCasa-Long** · [MOST: Memory of object states and task progress for long-horizon mobile manipulation][ch3ref19] · arXiv 2026 · [Project][ch3ref19-project] · [Dataset][ch3ref19-dataset]
-- [**OASIS**: From Simulation Data Collection to Real-World Humanoid Loco-Manipulation][tblsim260608548] · arXiv 2026 · [Project][tblsim260608548-project]
+- [**OASIS**: From simulation data collection to real-world humanoid loco-manipulation][tblsim260608548] · arXiv 2026 · [Project][tblsim260608548-project]
 - [**PAMM** Franka simulation dataset][PAMMData26] · Dataset 2026
 - [**RoboCasa-Mem**: Benchmarking environment and process memory in long-horizon mobile manipulation][sec5chen2026robocasamem] · arXiv 2026 · [Code][sec5chen2026robocasamem-code] · [Project][sec5chen2026robocasamem-project]
 - [**RoboCasa365**: A large-scale simulation framework for training and benchmarking generalist robots][sec5nasiriany2026robocasa365] · ICLR 2026 · [Code][sec5nasiriany2026robocasa365-code] · [Project][sec5nasiriany2026robocasa365-project]
 - **RoboCasa-Long** · [RoboCasaLong data and episode annotations][RCLongData26] · Dataset 2026
-- [**RoboHome**: Whole-Home Simulation Scene and Data Generation for Embodied Long-Horizon Loco-Manipulation][tblsim261137700] · arXiv 2026 · [Project][tblsim261137700-project]
-- **AutoMoMa** · [Scalable Trajectory Generation for Whole-Body Mobile Manipulation][tblsim260412565] · CVPR 2026 · [Project][tblsim260412565-project] · [Dataset][tblsim260412565-dataset]
+- [**RoboHome**: Whole-home simulation scene and data generation for embodied long-horizon loco-manipulation][tblsim261137700] · arXiv 2026 · [Project][tblsim261137700-project]
+- **AutoMoMa** · [Scalable trajectory generation for whole-body mobile manipulation][tblsim260412565] · CVPR 2026 · [Project][tblsim260412565-project] · [Dataset][tblsim260412565-dataset]
 - **SIMPLE (rendered)** · [SIMPLE: Simulation-based policy learning and evaluation for humanoid loco-manipulation][sec5wei2026simple] · arXiv 2026 · [Code][sec5wei2026simple-code] · [Project][sec5wei2026simple-project]
 - **SimAction / SimDeploy** · [SimVLA: Zero-shot sim-to-real VLA learning for mobile manipulation][sec4baik2026simvla] · arXiv 2026 · [Project][sec4baik2026simvla-project]
-- [**SuperSONIC**: Scaling and Unifying Perceptive Skills for Humanoid Loco-Manipulation][sec5luo2026supersonic] · Technical report 2026 · [Project][sec5luo2026supersonic-project]
+- [**SuperSONIC**: Scaling and unifying perceptive skills for humanoid loco-manipulation][sec5luo2026supersonic] · Technical report 2026 · [Project][sec5luo2026supersonic-project]
 - [**WANDA** generated training datasets][WANDAData26] · Dataset 2026
 - **WANDA** · [Worlds in one demo: A synthetic data engine for learning open-world mobile manipulation][guo2026wanda] · CoRL 2026 · [Project][guo2026wanda-project] · [Dataset][guo2026wanda-dataset]
 - [**Zero-HLM**: Generalizable humanoid loco-manipulation without real robot data][sec5yang2026zerohlm] · arXiv 2026 · [Project][sec5yang2026zerohlm-project]
 - [**BiGym**: A demo-driven mobile bi-manual manipulation benchmark][new25arxiv240707788] · CoRL 2025 · [Project][new25arxiv240707788-project]
-- **DexMimicGen (BiGym)** · [DexMimicGen: Automated Data Generation for Bimanual Dexterous Manipulation via Imitation Learning][tblsim241024185] · ICRA 2025 · [Project][tblsim241024185-project]
+- [**DexMimicGen**: Automated data generation for bimanual dexterous manipulation via imitation learning][tblsim241024185] · ICRA 2025 · [Project][tblsim241024185-project]
 - **Isaac Lab Arena** · [G1 loco-manipulation task][tblsimisaaclabarena2025] · Dataset 2025
-- **MobileH2R (n0)** · [MobileH2R: Learning Generalizable Human to Mobile Robot Handover Exclusively from Scalable and Diverse Synthetic Data][tblsim250104595] · CVPR 2025 · [Project][tblsim250104595-project]
+- [**MobileH2R**: Learning generalizable human to mobile robot handover exclusively from scalable and diverse synthetic data][tblsim250104595] · CVPR 2025 · [Project][tblsim250104595-project]
 - [**M³Bench**: Benchmarking whole-body motion generation for mobile manipulation in 3D scenes][sec5zhang2025m3bench] · IEEE RA-L 2025 · [Code][sec5zhang2025m3bench-code] · [Project][sec5zhang2025m3bench-project]
-- [**RoboBenchMart**: Benchmarking Robots in Retail Environment][tblsim251110276] · arXiv 2025 · [Project][tblsim251110276-project]
+- [**RoboBenchMart**: Benchmarking robots in retail environment][tblsim251110276] · arXiv 2025 · [Project][tblsim251110276-project]
 - **LAMBDA** · [λ: A benchmark for data-efficiency in long-horizon indoor mobile manipulation robotics][sec5jaafar2024lambda] · IROS 2025 · [Code][sec5jaafar2024lambda-code] · [Project][sec5jaafar2024lambda-project]
-- [**RoboCasa**: Large-Scale Simulation of Everyday Tasks for Generalist Robots][tblsim240602523] · RSS 2024 · [Project][tblsim240602523-project]
-- [**ManiSkill2**: A Unified Benchmark for Generalizable Manipulation Skills][tblsim230204659] · ICLR 2023 · [Project][tblsim230204659-project]
+- [**RoboCasa**: Large-scale simulation of everyday tasks for generalist robots][tblsim240602523] · RSS 2024 · [Project][tblsim240602523-project]
+- [**ManiSkill2**: A unified benchmark for generalizable manipulation skills][tblsim230204659] · ICLR 2023 · [Project][tblsim230204659-project]
 - [**MimicGen**: A data generation system for scalable robot learning using human demonstrations][sec4mandlekar2023mimicgen] · CoRL 2023 · [Code][sec4mandlekar2023mimicgen-code] · [Project][sec4mandlekar2023mimicgen-project]
-- [**ManiSkill**: Generalizable Manipulation Skill Benchmark with Large-Scale Demonstrations][tblsim210714483] · NeurIPS Datasets and Benchmarks 2021 · [Code][tblsim210714483-code]
+- [**ManiSkill**: Generalizable manipulation skill benchmark with large-scale demonstrations][tblsim210714483] · NeurIPS 2021 · [Code][tblsim210714483-code]
 
 [↑ Contents](#contents)
 
@@ -656,33 +719,36 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 
 - [**CARI4D**: Category agnostic 4D reconstruction of human-object interaction][new25arxiv251211988] · CVPR 2026
 - [**Mobile UMI**: Cross-view diffusion policy with decoupled kinematics for mobile manipulation][sec4huang2026mobileumi] · arXiv 2026
-- [**OSCAR**: Omni-Embodiment Action-Conditioned World Model for Robotics][sec41arxiv260604463] · arXiv 2026
+- [**OSCAR**: Omni-embodiment action-conditioned world model for robotics][sec41arxiv260604463] · arXiv 2026
 - [**CLONE**: Closed-loop whole-body humanoid teleoperation for long-horizon tasks][sec4li2025clone] · CoRL 2025
 - [**HaWoR**: World-space hand motion reconstruction from egocentric videos][new25arxiv250102973] · CVPR 2025
 
 **Embodiment and observation adaptation**
 
-- [**EgoTrack**: Learning Humanoid Loco-Manipulation from Human Egocentric Demonstrations][wang2026egotrack] · arXiv 2026
+- [**EgoTrack**: Learning humanoid loco-manipulation from human egocentric demonstrations][wang2026egotrack] · arXiv 2026
 - [**From legs to wheels**: Embodiment-aware human motion retargeting for mobile-base humanoids][new25arxiv261008381] · arXiv 2026
 - [**MoMaSplat**: Dynamic novel-view demonstration augmentation for mobile manipulation][sec4kumar2026momasplat] · arXiv 2026
 - [**OmniRetarget**: Interaction-preserving data generation for humanoid whole-body loco-manipulation and scene interaction][new25arxiv250926633] · ICRA 2026
-- [**Σ0**: From Human Interaction and Motion to Humanoid Loco-Manipulation][guan2026sigma0] · arXiv 2026
+- [**Σ0**: From human interaction and motion to humanoid loco-manipulation][guan2026sigma0] · arXiv 2026
 
 **Signal and cross-modal filtering**
 
+- [A careful examination of large behavior models for multitask dexterous manipulation][trilbm2025careful] · Science Robotics 2026
 - [**GigaBrain-0.7**: Scaling embodied foundation models to emergent capabilities with a three-system architecture][gigabrain2026scaling] · arXiv 2026
 - [Qwen-RobotManip technical report: Alignment unlocks scale for robotic manipulation foundation models][new25arxiv260617846] · arXiv 2026
-- [A careful examination of large behavior models for multitask dexterous manipulation][trilbm2025careful] · arXiv 2025
 
 **Hierarchical and multi-track annotation**
 
 - [Automatic labelling for bimanual mobile manipulation][new25arxiv260924059] · arXiv 2026
 - [Subtask annotations][robocasa2026subtaskdocs] · Documentation 2026
+- [**WALL-OSS-1.0**: Understand more, act better][new25walloss] · Release 2026
 
 **Validation and curation**
 
 - [**HiFi-UMI**: Learning deployable manipulation policies from high-fidelity UMI data alone][new25arxiv260725895] · arXiv 2026 · [Project][new25arxiv260725895-project]
+- [**RAPID**: Architecture-agnostic post-training for real-world humanoid manipulation][song2026rapid] · arXiv 2026
 - [Whole-body mobile manipulation using offline reinforcement learning on sub-optimal controllers][sec5jauhri2026wholemoma] · arXiv 2026
+- [**π*0.6**: A VLA that learns from experience][amin2026pistar06] · RSS 2026 · [Project][amin2026pistar06-project]
 
 [↑ Contents](#contents)
 
@@ -700,12 +766,14 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 
 ### 5.1 Observation Representation
 
+- [**AI WAVE**: AGIBOT introduces the Genie Master embodied agent framework and demonstrates Physical RSI in a real-world application for the first time][agibot2026geniemaster] · Release 2026
 - [**DSPv2**: Improved dense policy for effective and generalizable whole-body mobile manipulation][su2026dspv2] · ICRA 2026 · [Code][su2026dspv2-code] · [Project][su2026dspv2-project]
 - [**MobileRUA**: An agent framework for household mobile manipulation][song2026mobilerua] · arXiv 2026 · [Code][song2026mobilerua-code]
 - [**MOST**: Memory of object states and task progress for long-horizon mobile manipulation][ch3ref19] · arXiv 2026 · [Project][ch3ref19-project] · [Dataset][ch3ref19-dataset]
 - [**RoboCasa-Mem**: Benchmarking environment and process memory in long-horizon mobile manipulation][sec5chen2026robocasamem] · arXiv 2026 · [Code][sec5chen2026robocasamem-code] · [Project][sec5chen2026robocasamem-project]
-- [**SG-VLA**: Learning Spatially-Grounded Vision-Language-Action Models for Mobile Manipulation][tu2026sgvla] · arXiv 2026
+- [**SG-VLA**: Learning spatially-grounded vision-language-action models for mobile manipulation][tu2026sgvla] · arXiv 2026
 - [Spatial memory for out-of-vision manipulation in vision-language-action][new25arxiv260522283] · ICML 2026
+- [**WB-RSI**: Recursive self-improvement for humanoid whole-body manipulation through world-model planning and active perception][zhang2026wbrsi] · arXiv 2026
 - [**ConceptGraphs**: Open-vocabulary 3D scene graphs for perception and planning][gu2024conceptgraphs] · ICRA 2024
 
 <a name="s5-2"></a>
@@ -715,27 +783,33 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 **Body-part actions**
 
 - [**Body schema policy**: Body as the vision-action interface for efficient robot loco-manipulation][sec42zhang2026bsp] · arXiv 2026
-- [Demystifying Action Space Design for Robotic Manipulation Policies][feng2026demystifying] · arXiv 2026
+- [Demystifying action space design for robotic manipulation policies][feng2026demystifying] · arXiv 2026
 - [**HoMeR**: Learning in-the-wild mobile manipulation via hybrid imitation and whole-body control][sundaresan2026homer] · ICRA 2026 · [Code][sundaresan2026homer-code] · [Project][sundaresan2026homer-project]
 - [**HoMMI**: Learning whole-body mobile manipulation from human demonstrations][xu2026hommi] · RSS 2026 · [Code][xu2026hommi-code] · [Project][xu2026hommi-project]
+- [**KPI**: A promptable kernel for physical interaction on humanoids][ch3v2ref201] · arXiv 2026
+- **FLoRe** · [Learning force-reactive humanoid loco-manipulation][li2026flore] · arXiv 2026
 - [**MoPA**: Coordinated mobile manipulation via subsystem-specific perception alignment][chen2026mopa] · arXiv 2026 · [Project][chen2026mopa-project]
 - [Multisensory continual learning: Adapting pretrained visuomotor policies to force][new25arxiv260630988] · arXiv 2026
-- [**Opt2VLA**: Force-Aware Vision-Language-Action for Contact-Rich Humanoid Whole-Body Manipulation][liu2026opt2vla] · arXiv 2026
+- [**Opt2VLA**: Force-aware vision-language-action for contact-rich humanoid whole-body manipulation][liu2026opt2vla] · arXiv 2026
 - [**Pixel**: A co-designed full-stack robot system for learning general-purpose mobile manipulation][ch3ref04] · arXiv 2026
-- [Action Space Design in Reinforcement Learning for Robot Motor Skills][esser2025actionspace] · CoRL 2025
+- [Action space design in reinforcement learning for robot motor skills][esser2025actionspace] · CoRL 2025
 - [**Mobile ALOHA**: Learning bimanual mobile manipulation using low-cost whole-body teleoperation][fu2025mobilealoha] · CoRL 2025 · [Code][fu2025mobilealoha-code] · [Hardware][fu2025mobilealoha-hardware] · [Project][fu2025mobilealoha-project] · [Dataset][fu2025mobilealoha-dataset]
 - [**UMI-on-Legs**: Making manipulation policies mobile with manipulation-centric whole-body controllers][ha2025umionlegs] · CoRL 2025 · [Code][ha2025umionlegs-code] · [Project][ha2025umionlegs-project]
-- [Optimizing Active Perception for Learning Simultaneous Viewpoint Selection and Manipulation with Diffusion Policy][sun2024optimizing] · arXiv 2024
-- [On the Continuity of Rotation Representations in Neural Networks][zhou2019continuity] · CVPR 2019
+- [Optimizing active perception for learning simultaneous viewpoint selection and manipulation with diffusion policy][sun2024optimizing] · arXiv 2024
+- [On the continuity of rotation representations in neural networks][zhou2019continuity] · CVPR 2019
 
 **Whole-body actions**
 
 - [**CHAMP**: Coordinated humanoid loco-manipulation with whole-body motion priors][sec42han2026champ] · arXiv 2026
 - [**Dyna-2.1**: A physical agent for end-to-end workflows][dyna2026dyna21] · System 2026
 - [GR00T-E2E-Reference-Workflow-SIM-G1-N1.7-AppletoPlate-Model][nvidia2026gr00tn17g1] · Model 2026
+- [GR00T-N1.7-3B model card][nvidia2026gr00tn17] · Model 2026 · [Project][nvidia2026gr00tn17-project]
+- [**Introducing COSA 0.5**: A whole-body capability upgrade for the humanoid VLA V³-0][limx2026cosa05] · Release 2026 · [Project][limx2026cosa05-project]
 - [**MotionWAM**: Towards foundation world action models for real-time humanoid loco-manipulation][encsyncmotionwam] · arXiv 2026
+- [**Nav2Manip**: Bridging long-horizon navigation and physical manipulation with a unified model][liu2026nav2manip] · arXiv 2026
 - [**RDT-1B**: A diffusion foundation model for bimanual manipulation][sec42liu2025rdt] · ICLR 2025 · [Code][sec42liu2025rdt-code] · [Project][sec42liu2025rdt-project]
-- [**HOVER**: Versatile Neural Whole-Body Controller for Humanoid Robots][he2024hover] · arXiv 2024
+- [**HOVER**: Versatile neural whole-body controller for humanoid robots][he2024hover] · arXiv 2024
+- [**MaskedMimic**: Unified physics-based character control through masked motion inpainting][tessler2024maskedmimic] · ACM Transactions on Graphics 2024
 - [**RDT-1B**: AgileX deployment adapter][sec45rdtagilexcode] · Code 2024
 - [**RDT-1B**: Unified state and action vector specification][sec45rdtstatecode] · Code 2024
 - [**RT-1**: Robotics transformer for real-world control at scale][sec4brohan2022rt1] · RSS 2023 · [Code][sec4brohan2022rt1-code] · [Project][sec4brohan2022rt1-project]
@@ -767,7 +841,7 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 **Object**
 
 - [**Acting in meters**: Learning metric interactions for precise robotic manipulation][rf260918243] · arXiv 2026
-- [Generalizable Hierarchical Skill Learning via Object-Centric Representation][zhao2025generalizable] · arXiv 2025
+- [Generalizable hierarchical skill learning via object-centric representation][zhao2025generalizable] · arXiv 2025
 - [**Learning from 10 demos**: Generalisable and sample-efficient policy learning with oriented affordance frames][rfoaf] · CoRL 2025
 - [**MSG**: Multi-stream generative policies for sample-efficient robotic manipulation][sec4vonhartz2025msg] · arXiv 2025
 - [**MimicGen**: A data generation system for scalable robot learning using human demonstrations][sec4mandlekar2023mimicgen] · CoRL 2023 · [Code][sec4mandlekar2023mimicgen-code] · [Project][sec4mandlekar2023mimicgen-project]
@@ -787,7 +861,8 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 
 **Temporal reference**
 
-- [Demystifying Action Space Design for Robotic Manipulation Policies][feng2026demystifying] · arXiv 2026
+- [Demystifying action space design for robotic manipulation policies][feng2026demystifying] · arXiv 2026
+- [**GR00T N1.6**: An improved open foundation model for generalist humanoid robots][gear2025gr00tn16] · Model 2025 · [Code][gear2025gr00tn16-code]
 - [**mimic-one**: A scalable model recipe for general purpose robot dexterity][rf250611916] · arXiv 2025 · [Project][rf250611916-project]
 - **UMI** · [Universal manipulation interface: In-the-wild robot teaching without in-the-wild robots][sec4chi2024umi] · RSS 2024 · [Code][sec4chi2024umi-code] · [Project][sec4chi2024umi-project]
 - [**Modern Robotics**: Mechanics, Planning, and Control][lynch2017modernrobotics] · Book 2017 · [Code][lynch2017modernrobotics-code] · [Project][lynch2017modernrobotics-project]
@@ -795,8 +870,11 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 **Continuous and discrete encoding**
 
 - [**BiCAT**: Bimanual coordination action tokenization][mmencodingbicat] · arXiv 2026
+- [DM05 tutorial][dexmal2026dm05] · Documentation 2026 · [Code][dexmal2026dm05-code] · [Project][dexmal2026dm05-project]
+- [**DM0**: An embodied-native vision-language-action model towards physical AI][yu2026dmzero] · arXiv 2026 · [Project][yu2026dmzero-project]
 - [**FASTer**: Toward efficient autoregressive vision language action modeling via neural action tokenization][encsyncfaster] · ICLR 2026
 - [Residual ordered action tokenization][mmencodingroat] · arXiv 2026
+- [WALL-OSS-0.5 technical report][yu2026walloss05] · arXiv 2026 · [Project][yu2026walloss05-project]
 - [**X-Tokenizer**: A multimodal action tokenizer for vision-language-action pretraining][new25arxiv260614752] · arXiv 2026
 - [**BEAST**: Efficient tokenization of B-splines encoded action sequences for imitation learning][mmencbeast] · NeurIPS 2025
 - [**FAST**: Efficient action tokenization for vision-language-action models][sec4pertsch2025fast] · RSS 2025 · [Project][sec4pertsch2025fast-project]
@@ -810,21 +888,24 @@ The four catalogs cover the 148 dataset entries in Appendix A. A paper and its d
 
 **Latent actions**
 
+- [**BFM-Zero**: A promptable behavioral foundation model for humanoid control using unsupervised reinforcement learning][li2026bfmzero] · ICLR 2026
 - [**CHAMP**: Coordinated humanoid loco-manipulation with whole-body motion priors][sec42han2026champ] · arXiv 2026
 - [**CLAM**: Continuous latent action models for robot learning from unlabeled demonstrations][mmencodingclam] · IROS 2026
 - [**CLAP**: Contrastive latent action pretraining for learning vision-language-action models from human videos][ae11clap] · arXiv 2026
 - [**CoMo**: Learning continuous latent motion from internet videos for scalable robot learning][mmencodingcomo] · CVPR 2026
-- [**CrossBFM**: Distilling a Shared Latent Behavior Space Across Humanoid Embodiments][do2026crossbfm] · arXiv 2026
-- [**DECOWAM**: Decoupled Whole-Body World-Action Model for Legged Mobile Manipulation][ma2026decowam] · arXiv 2026
+- [**CrossBFM**: Distilling a shared latent behavior space across humanoid embodiments][do2026crossbfm] · arXiv 2026
+- [**DECOWAM**: Decoupled whole-body world-action model for legged mobile manipulation][ma2026decowam] · arXiv 2026
 - [**DLAM**: Distributional latent actions with temporal constraints][ae11dlam] · arXiv 2026
 - [**GALA**: Geometry-aware latent action modeling for vision-language-action model pretraining across embodiments][mmencodinggala] · arXiv 2026
+- [**GigaBrain-WBC-0.5**: A behavior world model for robust humanoid whole-body tracking with environment interaction][cheng2026gigabrainwbc] · arXiv 2026 · [Project][cheng2026gigabrainwbc-project]
 - [**Joint-aligned latent action**: Towards scalable VLA pretraining in the wild][mmencodingjala] · CVPR 2026
 - [**LAOF**: Robust latent action learning with optical flow constraints][mmencodinglaof] · CVPR 2026
 - [**RynnVLA-Latent**: Scaling robotic manipulation foundation models with 3D-grounded latent actions][mmencodingrynn] · arXiv 2026
 - [**SONIC**: Supersizing motion tracking for natural humanoid whole-body control][ch3v15source2] · Science Robotics 2026 · [Code][ch3v15source2-code] · [Project][ch3v15source2-project]
-- [**SuperSONIC**: Scaling and Unifying Perceptive Skills for Humanoid Loco-Manipulation][sec5luo2026supersonic] · Technical report 2026 · [Project][sec5luo2026supersonic-project]
-- [Whole-Body Humanoid Control via Stochastic Motion Tokenization][drolet2026stochastic] · arXiv 2026
+- [**SuperSONIC**: Scaling and unifying perceptive skills for humanoid loco-manipulation][sec5luo2026supersonic] · Technical report 2026 · [Project][sec5luo2026supersonic-project]
+- [Whole-body humanoid control via stochastic motion tokenization][drolet2026stochastic] · arXiv 2026
 - [**WholeBodyVLA**: Towards unified latent VLA for whole-body loco-manipulation control][jiang2026wholebodyvla] · ICLR 2026 · [Code][jiang2026wholebodyvla-code] · [Project][jiang2026wholebodyvla-project] · [Proceedings][jiang2026wholebodyvla-proceedings]
+- **GO-1** · [AgiBot World Colosseo: A large-scale manipulation platform for scalable and intelligent embodied systems][agibot2025colosseo] · IROS 2025 · [Project][agibot2025colosseo-project]
 - [Latent action pretraining from videos][sec4ye2025lapa] · ICLR 2025
 - [Learning to act anywhere with task-centric latent actions][new25arxiv250506111] · RSS 2025
 
@@ -944,16 +1025,19 @@ The survey compares 41 benchmarks across completion, efficiency, safety, accurac
 
 ### 6.3 Benchmark Performance Analysis
 
+- [BEHAVIOR-1K 2026 challenge leaderboard][behavior2026finalresults] · Leaderboard 2026
 - [**EBench**: Elemental diagnosis of generalist mobile manipulation policies][sec5gao2026ebench] · arXiv 2026 · [Code][sec5gao2026ebench-code] · [Project][sec5gao2026ebench-project] · [Benchmark][sec5gao2026ebench-benchmark]
 - [**Humanoid world**: A comprehensive benchmark for humanoid loco-manipulation from simulation to the real world][sec5zuo2026humanoidworld] · arXiv 2026 · [Project][sec5zuo2026humanoidworld-project] · [Dataset][sec5zuo2026humanoidworld-dataset]
 - [**HumanoidDojo**: A comprehensive humanoid loco-manipulation benchmark for whole-body coordination and long-horizon tasks][sec5guo2026humanoiddojo] · arXiv 2026 · [Code][sec5guo2026humanoiddojo-code] · [Project][sec5guo2026humanoiddojo-project]
 - [**LocoMan**: A large-scale dataset and benchmark for whole-body humanoid loco-manipulation][sec5zhu2026locoman] · arXiv 2026 · [Code][sec5zhu2026locoman-code] · [Project][sec5zhu2026locoman-project]
 - [**MIKASA-Robo-MMM**: Evaluating memory in mobile manipulation][sec5volovikov2026mikasarobommm] · arXiv 2026 · [Code][sec5volovikov2026mikasarobommm-code] · [Project][sec5volovikov2026mikasarobommm-project]
+- [**ODYSSEY**: Open-world quadrupeds exploration and manipulation for long-horizon tasks][sec5wang2026odyssey] · AAAI 2026
 - [Profiling a frontier agent with EBench: From direct control to harness with policy][yao2026ebench] · arXiv 2026
 - [**RMMBench**: A comprehensive benchmark for robotic mobile manipulation][sec5li2026rmmbench] · arXiv 2026 · [Code][sec5li2026rmmbench-code] · [Benchmark][sec5li2026rmmbench-benchmark]
 - [**RoboCasa-Mem**: Benchmarking environment and process memory in long-horizon mobile manipulation][sec5chen2026robocasamem] · arXiv 2026 · [Code][sec5chen2026robocasamem-code] · [Project][sec5chen2026robocasamem-project]
 - [**RoboCasa365**: A large-scale simulation framework for training and benchmarking generalist robots][sec5nasiriany2026robocasa365] · ICLR 2026 · [Code][sec5nasiriany2026robocasa365-code] · [Project][sec5nasiriany2026robocasa365-project]
-- [**Scaling by structure**: What forms can scaling take in embodied AI?][hiphysrsi2026] · Technical report 2026 · [Project][hiphysrsi2026-project]
+- **HiPhys-RSI** · [Scaling by structure: What forms can scaling take in embodied AI?][hiphysrsi2026] · Technical report 2026 · [Project][hiphysrsi2026-project]
+- [**M³Bench**: Benchmarking whole-body motion generation for mobile manipulation in 3D scenes][sec5zhang2025m3bench] · IEEE RA-L 2025 · [Code][sec5zhang2025m3bench-code] · [Project][sec5zhang2025m3bench-project]
 - [**PARTNR**: A benchmark for planning and reasoning in embodied multi-agent tasks][sec6chang2025partnr] · ICLR 2025 · [Code][sec6chang2025partnr-code] · [Benchmark][sec6chang2025partnr-benchmark]
 - [**Habitat 3.0**: A co-habitat for humans, avatars, and robots][sec6puig2024habitat3] · ICLR 2024 · [Code][sec6puig2024habitat3-code] · [Benchmark][sec6puig2024habitat3-benchmark]
 - [**BEHAVIOR-1K**: A benchmark for embodied AI with 1,000 everyday activities and realistic simulation][sec4li2023behavior1k] · CoRL 2023 · [Code][sec4li2023behavior1k-code] · [Benchmark][sec4li2023behavior1k-benchmark]
@@ -1013,6 +1097,7 @@ Appendix B documents demonstrations, field trials and deployments. Select a syst
 
 - **Atlas** · [End-to-end sequencing at HMGMA][bostondynamics2026atlasHMGMA] · System 2026 · Manufacturing
 - **Figure 03** · [F.03 arrives at BMW][figure2026bmw] · System 2026 · Manufacturing
+- [Gemini Robotics 2.5 accelerates real-world general dexterity][parada2026geminirobotics25] · Release 2026
 - **AEON** · [Hexagon and Schaeffler to deploy a fleet of AEON humanoids across global factory network][hexagon2026aeon] · System 2026 · Manufacturing
 - **HMND 01** · [Humanoid and Siemens completed a proof of concept to test humanoid robots in industrial logistics][humanoid2026siemens] · System 2026 · Logistics
 - [**Mind-0**: One mind for multiple robots, learned from human data][mindon2026mind0] · System 2026 · Logistics
@@ -1023,9 +1108,10 @@ Appendix B documents demonstrations, field trials and deployments. Select a syst
 - **H10-W** · [Industrial AI Cloud: The cloud infrastructure behind our foundation model][agileRobots2025ServerMaintenance] · System 2025 · Maintenance
 - [Making Atlas see the world][bostondynamicsAtlasPerception] · System 2025
 - [Okibo and PCI team up on Netflix House project in Pennsylvania][okibo2025pci] · System 2025
+- **H10-W** · [Physcial \[sic\] AI at automatica 2025: AI-driven server maintenance][agileRobots2025AutomaticaVideo] · Video 2025
 - **CL-1** · [LimX Dynamics humanoid robot CL-1 performs continuous heavy objects loading][limx2024cl1] · System 2024 · Logistics
 - [Moxi reaches milestone of 100,000 autonomous elevator rides in hospitals][diligent2024moxielevators] · System 2024
-- **GR-100** · [Robotic Tomato Harvesting Enables Faster Innovations in Research and Development][syngenta2023gr100trial] · System 2023 · Construction & field
+- **GR-100** · [Robotic tomato harvesting enables faster innovations in research and development][syngenta2023gr100trial] · System 2023 · Construction & field
 - [**Spot Arm**][bostondynamicsSpotArm] · System 2023 · Maintenance
 - **Okibo** · [Autonomous wall and ceiling painting robot][okiboWallPainting] · System n.d. · Construction & field
 - **Stanford–Amazon** · [Fiber optic module replacement][stanfordFiberOpticReplacement] · System n.d. · Maintenance
@@ -1057,6 +1143,8 @@ Appendix B documents demonstrations, field trials and deployments. Select a syst
 
 Three questions connect the examples above. How does a robot coordinate motion [across task stages](#s7-1-1), [adapt during physical interaction](#s7-1-3) and [recover during sustained operation](#s7-1-2)?
 
+- [**ACT-2 preview**: Generalizing reliability][sunday2026act2] · Release 2026
+
 [↑ Contents](#contents)
 
 ---
@@ -1073,7 +1161,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 - [**TAMPAgent**: Agentic belief-space planning for mobile manipulation][ch3ref08] · arXiv 2026
 - [**DynaMem**: Online dynamic spatio-semantic memory for open world mobile manipulation][sec4liu2025dynamem] · ICRA 2025 · [Project][sec4liu2025dynamem-project]
 - **ActPerMoMa** · [Active-perceptive motion generation for mobile manipulation][sec4jauhri2024actpermoma] · ICRA 2024 · [Project][sec4jauhri2024actpermoma-project]
-- [Integrated task and motion planning in belief space][kaelbling2013integrated] · IJRR 2013
+- **Belief-Space TAMP** · [Integrated task and motion planning in belief space][kaelbling2013integrated] · IJRR 2013
 
 <a name="s8-2"></a>
 
@@ -1084,7 +1172,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 - [**HoMeR**: Learning in-the-wild mobile manipulation via hybrid imitation and whole-body control][sundaresan2026homer] · ICRA 2026 · [Code][sundaresan2026homer-code] · [Project][sundaresan2026homer-project]
 - [Multisensory continual learning: Adapting pretrained visuomotor policies to force][new25arxiv260630988] · arXiv 2026
 - [**Mobile ALOHA**: Learning bimanual mobile manipulation using low-cost whole-body teleoperation][fu2025mobilealoha] · CoRL 2025 · [Code][fu2025mobilealoha-code] · [Hardware][fu2025mobilealoha-hardware] · [Project][fu2025mobilealoha-project] · [Dataset][fu2025mobilealoha-dataset]
-- [Task and Motion Planning for Humanoid Loco-Manipulation][ciebielski2025task] · Humanoids 2025
+- [Task and motion planning for humanoid loco-manipulation][ciebielski2025task] · Humanoids 2025
 - [**UMI-on-Legs**: Making manipulation policies mobile with manipulation-centric whole-body controllers][ha2025umionlegs] · CoRL 2025 · [Code][ha2025umionlegs-code] · [Project][ha2025umionlegs-project]
 - [Versatile multicontact planning and control for legged loco-manipulation][sleiman2023versatile] · Science Robotics 2023
 - [Manipulability of wheeled mobile manipulators: Application to motion generation][bayle2003manipulability] · IJRR 2003
@@ -1095,7 +1183,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 
 - [**MobileRUA**: An agent framework for household mobile manipulation][song2026mobilerua] · arXiv 2026 · [Code][song2026mobilerua-code]
 - [**OpenRUA**: Robot-use agents are zero-shot visuomotor policies][chu2026openrua] · arXiv 2026
-- [**π1**: Action-Native Pre-Training for Long-Horizon Reasoning and Dexterous Control][pi2026pi1] · Technical report 2026
+- [**π1**: Action-native pre-training for long-horizon reasoning and dexterous control][pi2026pi1] · Technical report 2026
 - [Real-time execution of action chunking flow policies][mmencrtc] · NeurIPS 2025
 - [**π0.5**: A vision-language-action model with open-world generalization][pi2025pi05] · CoRL 2025 · [Code][pi2025pi05-code] · [Project][pi2025pi05-project]
 
@@ -1112,6 +1200,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 
 - **M4M** · [Learning to move from and for manipulation policies: Spatializing latent action representations for goal-pose-free mobile manipulation][m4m] · arXiv 2026
 - [**Nav4Manip**: From navigation to dexterous mobile manipulation through co-evolution][nav4manip] · arXiv 2026
+- [**Spirit v1.8**: Improve the curve before scaling the data][spiritai2026spirit18] · Release 2026 · [Code][spiritai2026spirit18-code]
 - [**Mobile ALOHA**: Learning bimanual mobile manipulation using low-cost whole-body teleoperation][fu2025mobilealoha] · CoRL 2025 · [Code][fu2025mobilealoha-code] · [Hardware][fu2025mobilealoha-hardware] · [Project][fu2025mobilealoha-project] · [Dataset][fu2025mobilealoha-dataset]
 
 <a name="s8-6"></a>
@@ -1127,15 +1216,24 @@ Three questions connect the examples above. How does a robot coordinate motion [
 
 [ae11clap]: <https://arxiv.org/abs/2601.04061v2>
 [ae11dlam]: <https://arxiv.org/abs/2607.27138v1>
+[agibot2025colosseo]: <https://doi.org/10.1109/IROS60139.2025.11247088>
+[agibot2025colosseo-project]: <https://agibot-world.com/blog/go1/>
 [agibot2026a3tabletennis]: <https://github.com/hitchopen/HOPE>
 [agibot2026genieg2store]: <https://www.agibot.com/news/newsroom/post-134>
+[agibot2026geniemaster]: <https://www.agibot.com.cn/news/company/post-257>
 [agibot2026theme3]: <https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95>
 [agibot2026theme3-dataset]: <https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/blob/main/ReinforcementLearning/README_THEME_3.md>
 [agibotRlSchema26]: <https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/blob/main/ReinforcementLearning/README_THEME_3.md>
+[agileRobots2025AutomaticaVideo]: <https://www.youtube.com/watch?v=s0az7igNUso>
 [agileRobots2025ServerMaintenance]: <https://www.agile-robots.com/en/news/detail/industrial-ai-cloud-the-cloud-infrastructure-behind-our-foundation-model/>
 [agilityDigitNextSteps]: <https://www.agilityrobotics.com/content/digits-next-steps>
+[ahn2024autort]: <https://arxiv.org/abs/2401.12963>
+[ahn2024autort-project]: <https://auto-rt.github.io/>
 [airoa0_2026]: <https://arxiv.org/abs/2611.03815v1>
-[appAChoiUMIFT2026]: <https://arxiv.org/abs/2601.09988>
+[allshire2025videomimic]: <https://proceedings.mlr.press/v305/allshire25a.html>
+[amin2026pistar06]: <https://doi.org/10.15607/RSS.2026.XXII.087>
+[amin2026pistar06-project]: <https://www.pi.website/blog/pistar06>
+[appAChoiUMIFT2026]: <https://doi.org/10.1109/ICRA57385.2026.11697261>
 [appAChoiUMIFT2026-project]: <https://umi-ft.github.io/>
 [appAJiangChairs2023]: <https://tengyu.ai/assets/pdf/ICCV23_CHAIRS.pdf>
 [appAJiangChairs2023-code]: <https://github.com/jnnan/chairs>
@@ -1146,9 +1244,12 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [appAWangDexCap2024-code]: <https://github.com/j96w/DexCap>
 [appAWangDexCap2024-project]: <https://dex-cap.github.io/>
 [appAWangDexCap2024-dataset]: <https://huggingface.co/datasets/chenwangj/DexCap-Data>
+[archon2026anchor1]: <https://arxiv.org/abs/2611.00193>
+[archon2026anchor1-project]: <https://www.archon.tech/research/anchor1>
 [AutoMoMaData26]: <https://huggingface.co/datasets/automoma/automoma-500k/blob/traj-500k/README.md>
 [bai2026embodied]: <https://ieeexplore.ieee.org/abstract/document/11691064>
 [bayle2003manipulability]: <https://journals.sagepub.com/doi/10.1177/02783649030227007>
+[behavior2026finalresults]: <https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/blob/1bfdaf1303bbc3a524acefadc6eb5c4d3e415e8f/data/results.jsonl>
 [bellicoso2019alma]: <https://www.research-collection.ethz.ch/items/d19cbfad-2016-470e-90e1-f7f6baa88868>
 [bernhard2026rcn]: <https://ramagazine.ieee.org/2026/06/29/the-robotic-circulating-nurse-a-worlds-first-prototype-to-support-clinicians/>
 [black2025pi0]: <https://roboticsproceedings.org/rss21/p010.html>
@@ -1167,6 +1268,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [cao2026hiwet]: <https://www.roboticsproceedings.org/rss22/p030.html>
 [ch3ref02]: <https://journals.sagepub.com/doi/10.1177/0278364917739114>
 [ch3ref04]: <https://arxiv.org/abs/2611.03648v1>
+[ch3ref05]: <https://arxiv.org/abs/2609.18869>
 [ch3ref06]: <https://proceedings.mlr.press/v305/yang25b.html>
 [ch3ref06-code]: <https://github.com/yjy0625/mobipi>
 [ch3ref06-project]: <https://mobipi.github.io/>
@@ -1197,6 +1299,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [ch3ref31-code]: <https://github.com/locomanip-duet/RoboDuet>
 [ch3ref31-project]: <https://locomanip-duet.github.io/>
 [ch3ref34]: <https://arxiv.org/abs/2610.01612v1>
+[ch3v15source1]: <https://www.roboticsproceedings.org/rss21/p070.html>
 [ch3v15source2]: <https://www.science.org/doi/10.1126/scirobotics.aed4592>
 [ch3v15source2-code]: <https://github.com/NVlabs/GR00T-WholeBodyControl>
 [ch3v15source2-project]: <https://nvlabs.github.io/GEAR-SONIC/>
@@ -1206,12 +1309,15 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [ch3v2ref169-project]: <https://wb-wam.github.io/>
 [ch3v2ref170]: <https://arxiv.org/abs/2610.30044v1>
 [ch3v2ref171]: <https://research.nvidia.com/labs/gear/gr00t-2/>
+[ch3v2ref174]: <https://arxiv.org/abs/2610.28480>
+[ch3v2ref174-project]: <https://supermimic.github.io/>
 [ch3v2ref178]: <https://arxiv.org/abs/2610.09117v2>
 [ch3v2ref179]: <https://arxiv.org/abs/2510.05070>
 [ch3v2ref179-code]: <https://github.com/amazon-far/ResMimic>
 [ch3v2ref179-project]: <https://resmimic.github.io/>
 [ch3v2ref180]: <https://arxiv.org/abs/2610.20998v1>
 [ch3v2ref181]: <https://arxiv.org/abs/2610.19600v1>
+[ch3v2ref183]: <https://arxiv.org/abs/2611.08039>
 [ch3v2ref184]: <https://arxiv.org/abs/2606.06493v4>
 [ch3v2ref185]: <https://arxiv.org/abs/2609.22538>
 [ch3v2ref186]: <https://arxiv.org/abs/2611.04080v1>
@@ -1220,19 +1326,34 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [ch3v2ref192]: <https://arxiv.org/abs/2608.17027v2>
 [ch3v2ref192-project]: <https://orayyan.com/fetchman>
 [ch3v2ref199]: <https://arxiv.org/abs/2610.08970v1>
+[ch3v2ref200]: <https://openaccess.thecvf.com/content/CVPR2026/html/Qi_Humanoid_Generative_Pre-Training_for_Zero-Shot_Motion_Tracking_CVPR_2026_paper.html>
+[ch3v2ref201]: <https://arxiv.org/abs/2609.36151>
+[cheang2025gr3]: <https://arxiv.org/abs/2507.15493>
+[cheang2025gr3-project]: <https://seed.bytedance.com/en/GR3/>
 [chen2025acdit]: <https://proceedings.neurips.cc/paper_files/paper/2025/hash/5c6c63b7ec141825ff1327563e699f76-Abstract-Conference.html>
 [chen2026abotm05]: <https://arxiv.org/abs/2607.00678v2>
 [chen2026abotm05-code]: <https://github.com/amap-cvlab/ABot-Manipulation>
 [chen2026abotm05-project]: <https://amap-cvlab.github.io/ABot-Manipulation/>
+[chen2026agenticmanip]: <https://arxiv.org/abs/2611.09892v4>
+[chen2026agenticmanip-code]: <https://github.com/apple-aiml-research/ml-amp>
+[chen2026agenticmanip-project]: <https://apple-aiml-research.github.io/ml-amp/>
 [chen2026mobile]: <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7403472>
 [chen2026mopa]: <https://arxiv.org/abs/2609.12081v2>
 [chen2026mopa-project]: <https://mopa-policy.github.io/>
+[chen2026scenebot]: <https://arxiv.org/abs/2606.27581>
 [cheng2026context]: <https://arxiv.org/abs/2609.19138>
+[cheng2026gigabrainwbc]: <https://arxiv.org/abs/2608.18234>
+[cheng2026gigabrainwbc-project]: <https://shepherd1226.github.io/gigabrain-wbc-0.5/>
 [chu2026openrua]: <https://arxiv.org/abs/2610.02459v1>
 [ciebielski2025task]: <https://doi.org/10.1109/Humanoids65713.2025.11203197>
+[cousineau2025atlaslbm]: <https://bostondynamics.com/blog/large-behavior-models-atlas-find-new-footing/>
 [cui2026pilot]: <https://doi.org/10.1109/TIE.2026.3718165>
 [currentdojo2026]: <https://current-robotics.com/blog/currentdojo>
 [cybowaiter2026]: <https://arxiv.org/abs/2603.10675v1>
+[deepmind2026geminirobotics2]: <https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/>
+[dexmal2026dm05]: <https://github.com/dexmal/dexbotic/blob/main/docs/DM05.md>
+[dexmal2026dm05-code]: <https://github.com/dexmal/opendm>
+[dexmal2026dm05-project]: <https://dev.dexmal.com/product/dm05>
 [dietrich2016justin]: <https://portal.fis.tum.de/en/publications/whole-body-impedance-control-of-wheeled-mobile-manipulators-stabi/>
 [diligent2024moxielevators]: <https://www.diligentrobots.com/press/moxi-reaches-milestone-of-100000-autonomous-elevator-rides-in-hospitals>
 [diligentMoxi]: <https://www.diligentrobots.com/moxi/>
@@ -1249,6 +1370,8 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [encsyncmotionwam]: <https://arxiv.org/abs/2606.09215v1>
 [esser2025actionspace]: <https://proceedings.mlr.press/v270/esser25a.html>
 [fan2026mobilewam]: <https://arxiv.org/abs/2608.04657v2>
+[far2026far1]: <https://arxiv.org/abs/2612.06623>
+[far2026far1-project]: <https://far.amazon/blog/far-1-base/>
 [feng2026demystifying]: <https://arxiv.org/abs/2602.23408>
 [feng2026humanvideos]: <https://ijcai.org/proceedings/2026/871>
 [figure2026bmw]: <https://www.figure.ai/news/f-03-at-bmw>
@@ -1257,6 +1380,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [flexion2026reflect]: <https://flexion.ai/news/flexion-reflect-v1.0>
 [fourgrowersGR100]: <https://fourgrowers.com/products/>
 [fu2023deepwholebody]: <https://proceedings.mlr.press/v205/fu23a.html>
+[fu2025humanplus]: <https://proceedings.mlr.press/v270/fu25a.html>
 [fu2025mobilealoha]: <https://proceedings.mlr.press/v270/fu25b.html>
 [fu2025mobilealoha-code]: <https://github.com/MarkFzp/act-plus-plus>
 [fu2025mobilealoha-hardware]: <https://github.com/MarkFzp/mobile-aloha>
@@ -1264,9 +1388,16 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [fu2025mobilealoha-dataset]: <https://drive.google.com/drive/folders/1FP5eakcxQrsHyiWBRDsMRvUfSxeykiDc>
 [galaxeaG05fulfillment]: <https://www.galaxea-ai.com/en/productivitydetail.html>
 [galbot2026astratennis]: <https://www.prnewswire.com/news-releases/worlds-first-autonomous-humanoid-tennis-match-galbot-robots-complete-100-consecutive-rallies-302857810.html>
+[galbotAstraBrain]: <https://www.galbot.com/about/>
 [galbotG1]: <https://galbot.com/g1/>
+[gao2025duocorewb]: <https://arxiv.org/abs/2507.17141>
+[gao2025duocorewb-video]: <https://www.youtube.com/watch?v=eAAkAaN8ROo>
 [garrett2020pddlstream]: <https://ojs.aaai.org/index.php/ICAPS/article/download/6739/6593/9968>
 [garrett2020pddlstream-code]: <https://github.com/caelan/pddlstream>
+[gear2025gr00tn16]: <https://research.nvidia.com/labs/gear/gr00t-n1_6/>
+[gear2025gr00tn16-code]: <https://github.com/NVIDIA/Isaac-GR00T/blob/n1.6-release/gr00t/data/state_action/state_action_processor.py>
+[geminiroboticsteam2025gr15]: <https://arxiv.org/abs/2510.03342v3>
+[geminiroboticsteam2025gr15-project]: <https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/>
 [gigabrain2026scaling]: <https://arxiv.org/abs/2608.15875>
 [gong2023legged]: <https://www.frontiersin.org/journals/mechanical-engineering/articles/10.3389/fmech.2023.1142421/full>
 [grid2026agentic]: <https://arxiv.org/abs/2611.18359>
@@ -1286,16 +1417,23 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [hexagon2026aeon]: <https://hexagon.com/about/news-media/press-releases/2026/hexagon-schaeffler-deploy-aeon-humanoids-across-global-factory-network>
 [hiphysrsi2026]: <https://behavior1k-champion.com/assets/HiPhys-RSI_tech_report.pdf>
 [hiphysrsi2026-project]: <https://behavior1k-champion.com/>
+[huang2026egocraft]: <https://arxiv.org/abs/2612.29351>
+[huang2026egocraft-code]: <https://github.com/AgibotTech/EgoCraft>
+[huang2026egocraft-project]: <https://egocraft-research.github.io/>
 [humanoid2026siemens]: <https://thehumanoid.ai/humanoid-and-siemens-completed-a-proof-of-concept-to-test-humanoidrobots-in-industrial-logistics/>
 [HumWorldData26]: <https://huggingface.co/datasets/ntumars/HumanoidWorld/blob/main/data/README.md>
 [ichter2023saycan]: <https://proceedings.mlr.press/v205/ichter23a.html>
 [ichter2023saycan-code]: <https://github.com/google-research/google-research/tree/master/saycan>
 [ichter2023saycan-project]: <https://say-can.github.io/>
+[jeon2024quadrupedal]: <https://doi.org/10.1109/LRA.2023.3335777>
+[jiang2025galaxeag0]: <https://arxiv.org/abs/2509.00576>
+[jiang2025galaxeag0-project]: <https://opengalaxea.github.io/GalaxeaVLA/>
 [jiang2026wholebodyvla]: <https://arxiv.org/abs/2512.11047>
 [jiang2026wholebodyvla-code]: <https://github.com/OpenDriveLab/WholebodyVLA>
 [jiang2026wholebodyvla-project]: <https://wholebodyvla.github.io/>
 [jiang2026wholebodyvla-proceedings]: <https://openreview.net/pdf/3067651d96704608727027ec28fda2eb8c2a7c4a.pdf>
 [jiao2025smmp]: <https://doi.org/10.1109/TRO.2025.3605261>
+[jin2026cario]: <https://arxiv.org/abs/2612.10357>
 [kaelbling2013integrated]: <https://journals.sagepub.com/doi/10.1177/0278364913484072>
 [kapusta2019bedside]: <https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0221854>
 [kawaharazuka2025vla]: <https://ieeexplore.ieee.org/document/11164279>
@@ -1303,18 +1441,33 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [kinetix2026smash]: <https://doi.org/10.1109/TRO.2026.3734282>
 [kinetix2026smash-project]: <https://mmlab.hk/Smash/>
 [li2017trina]: <https://doi.org/10.1109/ICRA.2017.7989411>
+[li2026bfmzero]: <https://proceedings.iclr.cc/paper_files/paper/2026/hash/80b677bb4d17f77220be88e1d1fdebde-Abstract-Conference.html>
+[li2026flore]: <https://arxiv.org/abs/2610.35862>
 [li2026polymorphwbc]: <https://arxiv.org/abs/2611.15117v1>
 [liang2023codeaspolicies]: <https://ieeexplore.ieee.org/abstract/document/10160591/authors>
 [liang2023codeaspolicies-code]: <https://github.com/google-research/google-research/tree/master/code_as_policies>
 [liang2023codeaspolicies-project]: <https://code-as-policies.github.io/>
+[liao2026beyondmimic]: <https://doi.org/10.1126/scirobotics.adx8924>
+[liao2026genieenvisioner]: <https://openreview.net/pdf?id=fHLtSxDFKC>
+[liao2026genieenvisioner-project]: <https://genie-envisioner.github.io/>
 [lightorigins2026lighto1]: <https://www.lightorigins.cn/en/blog/light-o1>
 [limx2024cl1]: <https://www.limxdynamics.com/en/news/BK000049>
+[limx2026cosa]: <https://www.limxdynamics.com/en/news/BK000055>
+[limx2026cosa05]: <https://www.limxdynamics.com/cosa05v3/>
+[limx2026cosa05-project]: <https://www.limxdynamics.com/en/news/limx-cosa-0-5-update>
 [liu2024okrobot]: <https://roboticsproceedings.org/rss20/p091.html>
 [liu2024okrobot-code]: <https://github.com/ok-robot/ok-robot>
 [liu2024okrobot-project]: <https://ok-robot.github.io/>
+[liu2025visualwbc]: <https://proceedings.mlr.press/v270/liu25b.html>
+[liu2026agenthoi]: <https://arxiv.org/abs/2612.07435>
+[liu2026holomotion2]: <https://arxiv.org/abs/2611.41643>
+[liu2026holomotion2-project]: <https://horizonrobotics.github.io/robot_lab/holomotion_2/>
+[liu2026nav2manip]: <https://arxiv.org/abs/2612.20732>
 [liu2026opt2vla]: <https://arxiv.org/abs/2609.23968>
 [liu2026robomatch]: <https://arxiv.org/abs/2509.08522>
 [liu2026robomatch-project]: <https://robomatch.github.io/>
+[liu2026supervisualmimic]: <https://arxiv.org/abs/2612.23596>
+[lu2026nablamimic]: <https://arxiv.org/abs/2610.41654>
 [lynch2017modernrobotics]: <https://www.cambridge.org/core/books/modern-robotics/57C3BB1C6D5CB40320FA96E5FA3BCEC6>
 [lynch2017modernrobotics-code]: <https://github.com/NxRLab/ModernRobotics>
 [lynch2017modernrobotics-project]: <https://modernrobotics.northwestern.edu/>
@@ -1335,11 +1488,11 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [mmFetchDrawer]: <https://maniskill.readthedocs.io/en/latest/api/mani_skill/envs/tasks/mobile_manipulation/open_cabinet_drawer/index.html>
 [mmGaoLadder]: <https://arxiv.org/abs/2611.16374>
 [mmGenesisContact]: <https://genesis-world.readthedocs.io/en/v1.4.5/api_reference/engine/entity/rigid_entity/rigid_entity.html>
-[mmHeASAP]: <https://www.roboticsproceedings.org/rss21/p066.html>
+[mmHeASAP]: <https://doi.org/10.15607/RSS.2025.XXI.066>
 [mmHeViral]: <https://arxiv.org/abs/2511.15200>
 [mmReplayDocs]: <https://maniskill.readthedocs.io/en/latest/user_guide/datasets/replay.html>
-[mmTaoMS3]: <https://www.roboticsproceedings.org/rss21/p021.html>
-[mmXueDoor]: <https://arxiv.org/abs/2512.01061>
+[mmTaoMS3]: <https://doi.org/10.15607/RSS.2025.XXI.021>
+[mmXueDoor]: <https://openaccess.thecvf.com/content/CVPR2026/html/Xue_Opening_the_Sim-to-Real_Door_for_Humanoid_Pixel-to-Action_Policy_Transfer_CVPR_2026_paper.html>
 [nai2026wholebodyumi]: <https://arxiv.org/abs/2609.22829v2>
 [nambiappan2022mina]: <https://www.mdpi.com/2227-7080/10/2/41>
 [nav4manip]: <https://arxiv.org/abs/2611.34655v2>
@@ -1400,19 +1553,25 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [new25arxiv261012558]: <https://arxiv.org/abs/2610.12558v1>
 [new25arxiv261110994]: <https://arxiv.org/abs/2611.10994v1>
 [new25arxiv261110994-dataset]: <https://bitrobot-foundation.github.io/robomocap/>
+[new25walloss]: <https://x2robot.com/blogs/wall-oss-1-en/>
+[nvidia2026cosmos3]: <https://arxiv.org/abs/2606.02800>
+[nvidia2026cosmos3-project]: <https://research.nvidia.com/labs/cosmos-lab/cosmos3/>
+[nvidia2026gr00tn17]: <https://huggingface.co/nvidia/GR00T-N1.7-3B>
+[nvidia2026gr00tn17-project]: <https://huggingface.co/blog/nvidia/gr00t-n1-7>
 [nvidia2026gr00tn17g1]: <https://huggingface.co/nvidia/GR00T-E2E-Reference-Workflow-SIM-G1-N1.7-AppletoPlate-Model>
 [nvidiaIsaacSimWeb]: <https://developer.nvidia.com/isaac/sim/>
 [okibo2025pci]: <https://www.prnewswire.com/news-releases/okibo-and-pci-team-up-on-netflix-house-project-in-pennsylvania-302513425.html>
 [okiboConstruction]: <https://okibo.com/applications/>
 [okiboWallPainting]: <https://okibo.com/applications/wall-painting-robot/>
-[omegaHome]: <https://arxiv.org/abs/2608.06375>
-[omegaHome-project]: <https://gentlefress.github.io/OMEGA-0_page/>
 [onex2025redwood]: <https://www.1x.tech/discover/redwood-ai>
 [openai2026skydive]: <https://openai.com/index/meet-skydive/>
 [owmmagent]: <https://proceedings.neurips.cc/paper_files/paper/2025/hash/bc97207e3979d1cc23109db0be0e8ed2-Abstract-Conference.html>
 [owmmagent-code]: <https://github.com/HHYHRHY/OWMM-Agent>
 [owmmagent-project]: <https://hhyhrhy.github.io/owmm-agent-project/>
 [PAMMData26]: <https://huggingface.co/datasets/pamm-project/pamm-franka-simulation>
+[parada2026geminirobotics25]: <https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/>
+[pi07_2026]: <https://arxiv.org/abs/2604.15483>
+[pi07_2026-project]: <https://www.pi.website/blog/pi07>
 [pi2025pi05]: <https://proceedings.mlr.press/v305/black25a.html>
 [pi2025pi05-code]: <https://github.com/Physical-Intelligence/openpi>
 [pi2025pi05-project]: <https://www.pi.website/blog/pi05>
@@ -1425,6 +1584,9 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [RCLongData26]: <https://huggingface.co/datasets/diqihe666/robocasa_long>
 [realbench]: <https://link.springer.com/chapter/10.1007/978-3-032-37422-6_36>
 [realbench-code]: <https://github.com/Sage-PhysicalAI/REAL>
+[ren2026any2act]: <https://arxiv.org/abs/2611.32353>
+[ren2026atlas]: <https://arxiv.org/abs/2611.39194>
+[rewardai2026om1]: <https://www.rewardai.com/blog/OM-1/>
 [rf250611916]: <https://arxiv.org/abs/2506.11916>
 [rf250611916-project]: <https://mimicrobotics.github.io/mimic-one/>
 [rf251117001]: <https://arxiv.org/abs/2511.17001v2>
@@ -1436,8 +1598,11 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [rfocvla]: <https://ojs.aaai.org/index.php/AAAI/article/download/38947/42909>
 [rfsrt]: <https://proceedings.mlr.press/v270/kim25a.html>
 [robocasa2026subtaskdocs]: <https://robocasa.ai/docs/build/html/use_cases/subtask_annotations.html>
+[rodriguez2026actionsagents]: <https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/>
 [sanctuary2023marks]: <https://sanctuary.ai/news/sanctuary-ai-deploys-first-humanoid-general-purpose-robot-commercially/>
 [sandakalum2022motion]: <https://www.mdpi.com/2075-1702/10/2/97>
+[schuck2026smpc2rl]: <https://arxiv.org/abs/2608.12063>
+[schuck2026smpc2rl-project]: <https://pages.rai-inst.com/smpc2rl/>
 [schwarke2023curiosity]: <https://proceedings.mlr.press/v229/schwarke23a.html>
 [sec41arxiv260512347]: <https://arxiv.org/abs/2605.12347>
 [sec41arxiv260604463]: <https://arxiv.org/abs/2606.04463>
@@ -1476,6 +1641,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [sec4brohan2022rt1-project]: <https://robotics-transformer1.github.io/>
 [sec4cao2026holosoma]: <https://arxiv.org/abs/2611.40248v1>
 [sec4cao2026narcissus]: <https://arxiv.org/abs/2612.26114>
+[sec4chen2026supersuit]: <https://arxiv.org/abs/2603.06280>
 [sec4chi2023diffusionpolicy]: <https://www.roboticsproceedings.org/rss19/p026.html>
 [sec4chi2023diffusionpolicy-code]: <https://github.com/real-stanford/diffusion_policy>
 [sec4chi2023diffusionpolicy-project]: <https://diffusion-policy.cs.columbia.edu/>
@@ -1512,6 +1678,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [sec4li2023behavior1k-benchmark]: <https://behavior.stanford.edu/>
 [sec4li2025clone]: <https://proceedings.mlr.press/v305/li25h.html>
 [sec4li2026omega0]: <https://arxiv.org/abs/2608.06375v2>
+[sec4li2026omega0-project]: <https://gentlefress.github.io/OMEGA-0_page/>
 [sec4liu2022hoi4d]: <https://openaccess.thecvf.com/content/CVPR2022/papers/Liu_HOI4D_A_4D_Egocentric_Dataset_for_Category-Level_Human-Object_Interaction_CVPR_2022_paper.pdf>
 [sec4liu2022hoi4d-dataset]: <https://hoi4d.github.io/>
 [sec4liu2025dynamem]: <https://ieeexplore.ieee.org/abstract/document/11127619>
@@ -1520,7 +1687,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [sec4liu2026incom-code]: <https://github.com/liujiahao2077/InCoM>
 [sec4liu2026incom-project]: <https://liujiahao2077.github.io/InCoM.github.io/>
 [sec4liu2026pixelumi]: <https://arxiv.org/abs/2611.03647v1>
-[sec4liu2026rdt2]: <https://arxiv.org/abs/2602.03310>
+[sec4liu2026rdt2]: <https://proceedings.mlr.press/v306/liu26bx.html>
 [sec4liu2026umr]: <https://arxiv.org/abs/2609.34256v2>
 [sec4mandlekar2023mimicgen]: <https://proceedings.mlr.press/v229/mandlekar23a.html>
 [sec4mandlekar2023mimicgen-code]: <https://github.com/NVlabs/mimicgen>
@@ -1549,7 +1716,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [sec4xiaomi2026robotics1-project]: <https://robotics.xiaomi.com/xiaomi-robotics-1.html>
 [sec4yang2026panovla]: <https://arxiv.org/abs/2608.02257v1>
 [sec4ye2025lapa]: <https://proceedings.iclr.cc/paper_files/paper/2025/hash/45d74e190008c7bff2845ffc8e3facd3-Abstract-Conference.html>
-[sec4yu2026egomi]: <https://arxiv.org/abs/2511.00153>
+[sec4yu2026egomi]: <https://doi.org/10.1109/ICRA57385.2026.11696886>
 [sec4zeng2025activeumi]: <https://doi.org/10.1109/ICRA57385.2026.11696372>
 [sec4zhao2023act]: <https://www.roboticsproceedings.org/rss19/p016.html>
 [sec4zhao2023act-code]: <https://github.com/tonyzhaozh/act>
@@ -1671,12 +1838,19 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [serf-project]: <https://existentialrobotics.org/serf/>
 [shao2025large]: <https://arxiv.org/abs/2508.13073v3>
 [sharpa2026dq]: <https://www.sharpa.com/pages/sharpa-dq>
+[shi2025hirobot]: <https://proceedings.mlr.press/v267/shi25d.html>
+[shi2025hirobot-project]: <https://www.pi.website/research/hirobot>
 [shi2026maestro]: <https://maestro-robot.github.io/static/Maestro.pdf?v=ee933c58>
 [shi2026maestro-code]: <https://github.com/penn-pal-lab/maestro>
 [shi2026maestro-project]: <https://maestro-robot.github.io/>
+[skild2026s1]: <https://skild.ai/blogs/s1>
+[sleiman2021unifiedmpc]: <https://doi.org/10.1109/LRA.2021.3068908>
 [sleiman2023versatile]: <https://doi.org/10.1126/scirobotics.adg5014>
 [song2026mobilerua]: <https://arxiv.org/abs/2612.14377v2>
 [song2026mobilerua-code]: <https://github.com/kaname-madoka18/MobileRUA>
+[song2026rapid]: <https://arxiv.org/abs/2611.41658>
+[spiritai2026spirit18]: <https://www.spirit-ai.com/research/spirit-v1-8>
+[spiritai2026spirit18-code]: <https://github.com/Spirit-AI-Tech/spirit-v1.8>
 [stanfordFiberOpticReplacement]: <https://src.stanford.edu/demo/fiber-optic-module-replacement>
 [stretch2025dhl]: <https://group.dhl.com/en/media-relations/press-releases/2025/dhl-group-signs-mou-with-boston-dynamics-and-accelerates-cross-business-automation-strategy.html>
 [stulp2012arplace]: <https://doi.org/10.1613/jair.3451>
@@ -1688,6 +1862,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [sundaresan2026homer-code]: <https://github.com/priyasundaresan/homer>
 [sundaresan2026homer-project]: <https://homer-manip.github.io/>
 [sunday2025act1]: <https://www.sunday.ai/blog/no-robot-data>
+[sunday2026act2]: <https://www.sunday.ai/blog/act-2-preview>
 [syngenta2023gr100trial]: <https://www.syngentavegetables.com/news/expert-insights/robotic-tomato-harvesting-enables-faster-innovations-research-and-development>
 [tang2026pear]: <https://arxiv.org/abs/2611.18562v2>
 [tblagibotworldbeta2025]: <https://huggingface.co/datasets/agibot-world/AgiBotWorld-Beta>
@@ -1823,13 +1998,21 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [tblwbdatasets2026]: <https://wb-wam.github.io/>
 [tblwbdatasets2026-dataset]: <https://huggingface.co/datasets/WB-WAM/Self-Collected>
 [tblzegocore2026]: <https://huggingface.co/datasets/zatt-ai/ZEGO>
+[tessler2024maskedmimic]: <https://doi.org/10.1145/3687951>
 [thakar2023survey]: <https://doi.org/10.1115/1.4054611>
 [torne2026mem]: <https://arxiv.org/abs/2603.03596v2>
-[trilbm2025careful]: <https://arxiv.org/abs/2507.05331>
+[trilbm2025careful]: <https://doi.org/10.1126/scirobotics.aea6201>
 [tu2026sgvla]: <https://arxiv.org/abs/2603.22760>
 [ubtech2025walker]: <https://www.ubtrobot.com/en/humanoid/products/walker-s1/>
+[unitree2026unifolmwla]: <https://github.com/unitreerobotics/unifolm-wla/blob/main/docs/train_action_expert_en.md>
+[unitree2026unifolmwla-code]: <https://github.com/unitreerobotics/unifolm-wla>
+[unitree2026unifolmwla-project]: <https://unigen-x.github.io/unifolm-wla.github.io/>
 [WANDAData26]: <https://huggingface.co/datasets/LeCAR-Lab/Wanda>
+[wang2025doorbot]: <https://doi.org/10.1109/ICRA55743.2025.11128394>
 [wang2026egotrack]: <https://arxiv.org/abs/2612.25410>
+[wang2026hwm0]: <https://arxiv.org/abs/2612.24933>
+[wang2026hwm0-project]: <https://horizonrobotics.github.io/HWM/>
+[wang2026xrzerog1]: <https://github.com/X-Square-Robot/XRZero-G1>
 [wei2026psi0]: <https://arxiv.org/abs/2603.12263>
 [wei2026psi0-code]: <https://github.com/physical-superintelligence-lab/Psi0>
 [wei2026psi0-proceedings]: <https://roboticsproceedings.org/rss22/p021.html>
@@ -1837,7 +2020,10 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [wu2025momanipvla]: <https://ieeexplore.ieee.org/abstract/document/11093909>
 [wu2025momanipvla-project]: <https://gary3410.github.io/momanipVLA/>
 [wu2025moto]: <https://proceedings.mlr.press/v305/wu25c.html>
+[wu2026diffgr00t]: <https://arxiv.org/abs/2611.32665>
+[xhumanoid2026hiwbc]: <https://www.x-humanoid.com/news-view-363.html>
 [xia2021relmogen]: <https://ieeexplore.ieee.org/document/9561315/>
+[xu2026emelia]: <https://arxiv.org/abs/2612.16207>
 [xu2026hommi]: <https://roboticsproceedings.org/rss22/p205.html>
 [xu2026hommi-code]: <https://github.com/xxm19/hommi>
 [xu2026hommi-project]: <https://hommi-robot.github.io/>
@@ -1845,21 +2031,33 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [xue2026ora-code]: <https://github.com/amazon-far/Ora>
 [yamamoto1994coordinating]: <https://doi.org/10.1109/9.293207>
 [yang2024harmonicmm]: <https://doi.org/10.1109/IROS58592.2024.10802201>
+[yang2026beyondego]: <https://arxiv.org/abs/2611.27047>
 [yao2026ebench]: <https://arxiv.org/abs/2610.35832>
 [yenamandra2023homerobot]: <https://proceedings.mlr.press/v229/yenamandra23a.html>
 [yenamandra2023homerobot-code]: <https://github.com/facebookresearch/home-robot>
 [yenamandra2023homerobot-project]: <https://home-robot-ovmm.github.io/>
 [yenamandra2023homerobot-benchmark]: <https://aihabitat.org/challenge/2023_homerobot_ovmm/>
+[you2026kairos32]: <https://arxiv.org/abs/2612.00978>
+[you2026kairos32-project]: <https://kairos-agi.github.io/kairos32_website/>
+[yu2026dmzero]: <https://arxiv.org/abs/2602.14974>
+[yu2026dmzero-project]: <https://dev.dexmal.com/product/dm0>
+[yu2026doordiffusion]: <https://arxiv.org/abs/2605.15352>
 [yu2026efficientvla]: <https://ieeexplore.ieee.org/abstract/document/11692675/authors>
+[yu2026walloss05]: <https://arxiv.org/abs/2605.30877>
+[yu2026walloss05-project]: <https://x2robot.com/en/oss>
 [zhang2024gamma]: <https://arxiv.org/abs/2309.15459>
 [zhang2024gamma-code]: <https://github.com/user432/gamma>
 [zhang2024gamma-project]: <https://pku-epic.github.io/GAMMA/>
 [zhang2025falcon]: <https://proceedings.mlr.press/v331/zhang26a.html>
+[zhang2025leggeddoors]: <https://proceedings.mlr.press/v270/zhang25g.html>
 [zhang2026astra]: <https://arxiv.org/abs/2609.24170v3>
+[zhang2026fwbcvla]: <https://arxiv.org/abs/2609.03889>
 [zhang2026sumo]: <https://arxiv.org/abs/2604.08508>
 [zhang2026sumo-code]: <https://github.com/rai-opensource/sumo>
 [zhang2026sumo-project]: <https://sumo.rai-inst.com/>
+[zhang2026wbrsi]: <https://arxiv.org/abs/2611.41697>
 [zhao2025generalizable]: <https://arxiv.org/abs/2510.21121>
 [zhao2026ctrlf]: <https://arxiv.org/abs/2611.05507v1>
 [zhou2019continuity]: <https://openaccess.thecvf.com/content_CVPR_2019/papers/Zhou_On_the_Continuity_of_Rotation_Representations_in_Neural_Networks_CVPR_2019_paper.pdf>
+[zhu2025relic]: <https://proceedings.mlr.press/v305/zhu25a.html>
 [zou2026forpc]: <https://arxiv.org/abs/2611.08664v1>

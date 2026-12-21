@@ -60,7 +60,7 @@ const COPY = {
         sub: 'Real-time control',
         flowNote: 'Action → Controlling → Whole-body commands',
         vignetteNote: 'If the base moves less than intended, the arm can extend farther.',
-        vignetteAlt: 'Controller turning target motion and robot state into whole-body hand and base commands'
+        vignetteAlt: 'Controller turning the task reference and robot state into whole-body hand and base commands'
       }
     },
     families: {
@@ -80,39 +80,39 @@ const COPY = {
         desc: 'Uses an LLM with callable tools to write an executable program encoding conditions that link movement to manipulation.'
       },
       visuomotor: {
-        title: 'Visuomotor policies',
+        title: 'Visuomotor policy',
         short: 'Visuomotor',
         desc: 'Maps visual observations (and optionally a language instruction) directly to a coordinated base-and-arm action chunk.'
       },
       vla: {
-        title: 'VLAs',
-        short: 'VLAs',
+        title: 'VLA',
+        short: 'VLA',
         desc: 'Uses a vision-language backbone (VLM) conditioned on observation and instruction to guide an action expert producing an action chunk.'
       },
       wam: {
-        title: 'WAMs',
-        short: 'WAMs',
+        title: 'WAM',
+        short: 'WAM',
         desc: 'Pairs a world model predicting future frames with an action expert (optionally conditioned on the world model) to produce an action chunk.'
       },
       llm_act: {
-        title: 'LLMs',
-        short: 'LLMs',
+        title: 'LLM',
+        short: 'LLM',
         desc: 'Conditions an LLM directly on current observation and instruction to emit a motion target or short action chunk.'
       },
       mb_wbc: {
         title: 'Model-based WBC',
         short: 'Model WBC',
-        desc: 'Solves whole-body commands from robot state and target motion using an explicit robot model, joint limits, and task priorities.'
+        desc: 'Turns the task reference and robot state into whole-body commands with a whole-body solver built on an explicit robot model and constraints.'
       },
       learned_wbc: {
         title: 'Learned WBC',
         short: 'Learned WBC',
-        desc: 'Maps robot state and target motion to whole-body commands via a unified learned policy or cooperative limb and base policies.'
+        desc: 'Maps the task reference and robot state to whole-body commands with a single learned policy or cooperative policies.'
       },
       hybrid_wbc: {
-        title: 'Model-based alloc. + learned loco.',
+        title: 'Hybrid WBC',
         short: 'Hybrid WBC',
-        desc: 'Combines MPC using a fitted locomotion response model with a learned locomotion policy to output coordinated whole-body commands.'
+        desc: 'Combines model-based allocation (MPC) with a learned locomotion policy to output whole-body commands.'
       }
     },
     nodes: {
@@ -147,7 +147,12 @@ const COPY = {
       cmdSpeed: 'Cmd. speed',
       locoSpeed: 'Loco-speed',
       locoPolicy: 'Loco policy',
-      wbCmd: 'Whole-body cmd'
+      wbCmd: 'Whole-body cmd',
+      taskRef: 'Task reference',
+      wbCmds: 'Whole-body commands',
+      constraints: 'Constraints',
+      singlePolicy: 'Single policy',
+      learnedLoco: 'Learned loco policy'
     }
   },
   zh: {
@@ -187,7 +192,7 @@ const COPY = {
         sub: '根据反馈调整全身指令',
         flowNote: '动作 → 实时控制 → 全身控制指令',
         vignetteNote: '若底盘移动距离不足，机械臂可以进一步前伸。',
-        vignetteAlt: '控制器根据目标运动和机器人状态输出全身指令'
+        vignetteAlt: '控制器根据任务参考和机器人状态输出全身指令'
       }
     },
     families: {
@@ -229,17 +234,17 @@ const COPY = {
       mb_wbc: {
         title: '基于模型的 WBC',
         short: '模型 WBC',
-        desc: '结合机器人模型、关节限位与任务优先级，在全身求解器中计算全身控制指令。'
+        desc: '基于机器人模型与约束的全身求解器，将任务参考与机器人状态转化为全身控制指令。'
       },
       learned_wbc: {
         title: '学习式 WBC',
         short: '学习 WBC',
-        desc: '通过统一全身策略或协同策略，将机器人状态与目标运动映射为全身控制指令。'
+        desc: '通过单一学习策略或协同策略，将任务参考与机器人状态映射为全身控制指令。'
       },
       hybrid_wbc: {
-        title: '基于模型的分配 + 学习式移动',
+        title: '混合式 WBC',
         short: '混合 WBC',
-        desc: '将基于拟合移动响应模型的 MPC 与学习式移动策略相结合，输出协同全身指令。'
+        desc: '将基于模型的分配（MPC）与学习式移动策略相结合，输出全身控制指令。'
       }
     },
     nodes: {
@@ -274,7 +279,12 @@ const COPY = {
       cmdSpeed: '指令速度',
       locoSpeed: '移动速度',
       locoPolicy: '移动策略',
-      wbCmd: '全身指令'
+      wbCmd: '全身指令',
+      taskRef: '任务参考',
+      wbCmds: '全身控制指令',
+      constraints: '约束',
+      singlePolicy: '单一策略',
+      learnedLoco: '学习式移动策略'
     }
   }
 };
@@ -459,112 +469,52 @@ function buildFamilyDiagramSvg(familyId, uid) {
     return svg;
   }
 
-  if (familyId === 'mb_wbc') {
-    const svg = svgEl('svg', { viewBox: '0 0 246 168', class: 'f3-card-svg', 'aria-hidden': 'true' });
+  // Controlling row, R13: mirrors the 21 Dec paper figure (assets/coordination-mechanisms.pdf).
+  // Inputs: Task reference + Robot state; outputs: Whole-body commands.
+  const wbcFrame = (svg) => {
+    addBox(svg, { x: 6, y: 6, w: 108, h: 24, cls: 'f3-svg-pill f3-node-in', labelKey: 'taskRef', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
+    addBox(svg, { x: 126, y: 6, w: 108, h: 24, cls: 'f3-svg-pill f3-node-in', labelKey: 'robotState', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
+    addArrowPath(svg, 'M 60 30 L 60 39 L 120 39 L 120 47', { markerId: mid });
+    addArrowPath(svg, 'M 180 30 L 180 39 L 120 39 L 120 47', { markerId: mid });
+    svg.appendChild(svgEl('rect', { x: 6, y: 49, width: 228, height: 76, rx: 6, class: 'f3-svg-frame' }));
+    addArrowPath(svg, 'M 120 125 L 120 140', { markerId: mid });
+    addBox(svg, { x: 46, y: 142, w: 148, h: 24, cls: 'f3-svg-pill f3-node-out', labelKey: 'wbCmds', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
+  };
+  const wbcSvg = () => {
+    const svg = svgEl('svg', { viewBox: '0 0 240 170', class: 'f3-card-svg', 'aria-hidden': 'true' });
     svg.style.color = 'var(--f3-wire)';
     svg.appendChild(buildMarkerDefs(uid));
+    wbcFrame(svg);
+    return svg;
+  };
 
-    addBox(svg, { x: 4, y: 6, w: 84, h: 24, cls: 'f3-svg-pill f3-node-in', labelKey: 'robotState', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
-    addBox(svg, { x: 94, y: 6, w: 92, h: 24, cls: 'f3-svg-pill f3-node-in', labelKey: 'targetMotion', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
-
-    addArrowPath(svg, 'M 46 30 L 46 39 L 70 39 L 70 46', { markerId: mid });
-    addArrowPath(svg, 'M 140 30 L 140 39 L 70 39 L 70 46', { markerId: mid });
-
-    svg.appendChild(svgEl('rect', { x: 6, y: 48, width: 126, height: 114, rx: 6, class: 'f3-svg-frame f3-node-model' }));
-    const head = svgEl('text', { x: 69, y: 61, class: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
-    head.dataset.nodeKey = 'wbSolver';
-    svg.appendChild(head);
-
-    addBox(svg, { x: 14, y: 72, w: 110, h: 21, rx: 4, cls: 'f3-svg-model', labelKey: 'robotModel', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
-    addBox(svg, { x: 14, y: 97, w: 110, h: 21, rx: 4, cls: 'f3-svg-model', labelKey: 'jointLimits', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
-    addBox(svg, { x: 14, y: 122, w: 110, h: 21, rx: 4, cls: 'f3-svg-model', labelKey: 'taskPriorities', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
-    svg.appendChild(svgEl('text', { x: 69, y: 152, class: 'f3-svg-txt f3-svg-txt-sm' }, '…'));
-
-    addArrowPath(svg, 'M 132 105 L 145 105', { markerId: mid });
-    addBox(svg, { x: 147, y: 92, w: 95, h: 26, cls: 'f3-svg-pill f3-node-out', labelKey: 'wbCmd', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
+  if (familyId === 'mb_wbc') {
+    const svg = wbcSvg();
+    addBox(svg, { x: 14, y: 56, w: 100, h: 24, rx: 5, cls: 'f3-svg-model f3-node-model', labelKey: 'robotModel', txtCls: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
+    addBox(svg, { x: 126, y: 56, w: 100, h: 24, rx: 5, cls: 'f3-svg-model f3-node-model', labelKey: 'constraints', txtCls: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
+    addArrowPath(svg, 'M 64 80 L 64 92', { markerId: mid });
+    addArrowPath(svg, 'M 176 80 L 176 92', { markerId: mid });
+    addBox(svg, { x: 44, y: 94, w: 152, h: 24, rx: 5, cls: 'f3-svg-model f3-node-model', labelKey: 'wbSolver', txtCls: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
     return svg;
   }
 
   if (familyId === 'learned_wbc') {
-    const svg = svgEl('svg', { viewBox: '0 0 246 168', class: 'f3-card-svg', 'aria-hidden': 'true' });
-    svg.style.color = 'var(--f3-wire)';
-    svg.appendChild(buildMarkerDefs(uid));
-
-    addBox(svg, { x: 4, y: 6, w: 84, h: 24, cls: 'f3-svg-pill f3-node-in', labelKey: 'robotState', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
-    addBox(svg, { x: 94, y: 6, w: 92, h: 24, cls: 'f3-svg-pill f3-node-in', labelKey: 'targetMotion', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
-
-    addArrowPath(svg, 'M 46 30 L 46 39 L 70 39 L 70 46', { markerId: mid });
-    addArrowPath(svg, 'M 140 30 L 140 39 L 70 39 L 70 46', { markerId: mid });
-
-    svg.appendChild(svgEl('rect', { x: 6, y: 48, width: 126, height: 114, rx: 6, class: 'f3-svg-frame f3-node-model' }));
-    const head = svgEl('text', { x: 69, y: 61, class: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
-    head.dataset.nodeKey = 'wbPolicy';
-    svg.appendChild(head);
-
-    addBox(svg, { x: 14, y: 76, w: 110, h: 24, rx: 4, cls: 'f3-svg-model', labelKey: 'unifiedPolicy', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
-    const orTxt = svgEl('text', { x: 69, y: 112, class: 'f3-svg-txt f3-svg-txt-muted' });
+    const svg = wbcSvg();
+    addBox(svg, { x: 12, y: 75, w: 90, h: 26, rx: 5, cls: 'f3-svg-model f3-node-model', labelKey: 'singlePolicy', txtCls: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
+    const orTxt = svgEl('text', { x: 112, y: 92, class: 'f3-svg-txt f3-svg-txt-muted' });
     orTxt.dataset.nodeKey = 'orWord';
     svg.appendChild(orTxt);
-    addBox(svg, { x: 14, y: 124, w: 110, h: 24, rx: 4, cls: 'f3-svg-model', labelKey: 'coopPolicy', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
-
-    addArrowPath(svg, 'M 132 105 L 145 105', { markerId: mid });
-    addBox(svg, { x: 147, y: 92, w: 95, h: 26, cls: 'f3-svg-pill f3-node-out', labelKey: 'wbCmd', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
+    addBox(svg, { x: 122, y: 75, w: 106, h: 26, rx: 5, cls: 'f3-svg-model f3-node-model', labelKey: 'coopPolicy', txtCls: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
     return svg;
   }
 
   // hybrid_wbc
-  const svg = svgEl('svg', { viewBox: '0 0 264 168', class: 'f3-card-svg', 'aria-hidden': 'true' });
-  svg.style.color = 'var(--f3-wire)';
-  svg.appendChild(buildMarkerDefs(uid));
-
-  addBox(svg, { x: 4, y: 6, w: 86, h: 24, cls: 'f3-svg-pill f3-node-in', labelKey: 'robotState', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
-  addBox(svg, { x: 96, y: 6, w: 94, h: 24, cls: 'f3-svg-pill f3-node-in', labelKey: 'targetMotion', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
-
-  addArrowPath(svg, 'M 47 30 L 47 39 L 76 39 L 76 46', { markerId: mid });
-  addArrowPath(svg, 'M 143 30 L 143 39 L 76 39 L 76 46', { markerId: mid });
-
-  svg.appendChild(svgEl('rect', { x: 6, y: 48, width: 138, height: 114, rx: 6, class: 'f3-svg-frame f3-node-model' }));
-  const mpcHead = svgEl('text', { x: 75, y: 60, class: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
-  mpcHead.dataset.nodeKey = 'mpc';
-  svg.appendChild(mpcHead);
-  svg.appendChild(svgEl('line', { x1: 6, y1: 69, x2: 144, y2: 69, class: 'f3-wire', opacity: '0.4' }));
-
-  svg.appendChild(svgEl('rect', { x: 12, y: 73, width: 126, height: 84, rx: 5, class: 'f3-svg-model' }));
-  const resp1 = svgEl('text', { x: 75, y: 82, class: 'f3-svg-txt f3-svg-txt-model', 'font-size': '8.8' });
-  resp1.dataset.nodeKey = 'fittedResp1';
-  svg.appendChild(resp1);
-  const resp2 = svgEl('text', { x: 75, y: 92, class: 'f3-svg-txt f3-svg-txt-model', 'font-size': '8.8' });
-  resp2.dataset.nodeKey = 'fittedResp2';
-  svg.appendChild(resp2);
-
-  svg.appendChild(svgEl('path', { d: 'M 20 102 L 20 126 L 130 126', class: 'f3-mpc-axis' }));
-  svg.appendChild(svgEl('path', { d: 'M 22 123 L 44 123 L 44 106 L 124 106', class: 'f3-mpc-cmd' }));
-  svg.appendChild(svgEl('path', { d: 'M 22 123 L 48 123 C 62 123 66 107 92 106 L 124 106', class: 'f3-mpc-loco' }));
-  svg.appendChild(svgEl('text', { x: 126, y: 121, class: 'f3-svg-txt f3-svg-txt-muted', 'font-size': '8.5' }, 't'));
-
-  svg.appendChild(svgEl('line', { x1: 22, y1: 137, x2: 42, y2: 137, class: 'f3-mpc-cmd' }));
-  const legCmd = svgEl('text', { x: 47, y: 137, class: 'f3-svg-txt', 'font-size': '8.5' });
-  legCmd.style.textAnchor = 'start';
-  legCmd.dataset.nodeKey = 'cmdSpeed';
-  svg.appendChild(legCmd);
-
-  svg.appendChild(svgEl('line', { x1: 22, y1: 149, x2: 42, y2: 149, class: 'f3-mpc-loco' }));
-  const legLoco = svgEl('text', { x: 47, y: 149, class: 'f3-svg-txt', 'font-size': '8.5' });
-  legLoco.style.textAnchor = 'start';
-  legLoco.dataset.nodeKey = 'locoSpeed';
-  svg.appendChild(legLoco);
-
-  addArrowPath(svg, 'M 144 65 L 166 65', { markerId: mid });
-  addBox(svg, {
-    x: 168, y: 52, w: 90, h: 26, rx: 5,
-    cls: 'f3-svg-model f3-node-model',
-    labelKey: 'locoPolicy',
-    txtCls: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm'
-  });
-
-  addArrowPath(svg, 'M 213 78 L 213 107', { markerId: mid });
-  addArrowPath(svg, 'M 144 122 L 162 122', { markerId: mid });
-  addBox(svg, { x: 164, y: 109, w: 96, h: 26, cls: 'f3-svg-pill f3-node-out', labelKey: 'wbCmd', txtCls: 'f3-svg-txt f3-svg-txt-sm' });
+  const svg = wbcSvg();
+  svg.appendChild(svgEl('path', { d: 'M 50 75 L 50 64 L 176 64 L 176 72', class: 'f3-wire', fill: 'none' }));
+  addArrowPath(svg, 'M 176 64 L 176 73', { markerId: mid });
+  addBox(svg, { x: 12, y: 75, w: 76, h: 26, rx: 5, cls: 'f3-svg-model f3-node-model', labelKey: 'mpc', txtCls: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
+  addBox(svg, { x: 100, y: 75, w: 128, h: 26, rx: 5, cls: 'f3-svg-model f3-node-model', labelKey: 'learnedLoco', txtCls: 'f3-svg-txt f3-svg-txt-model f3-svg-txt-sm' });
+  svg.appendChild(svgEl('path', { d: 'M 50 101 L 50 112 L 176 112 L 176 101', class: 'f3-wire', fill: 'none' }));
   return svg;
 }
 
@@ -981,7 +931,8 @@ export function mount(container, { lang = 'en', imageSrc, siteRoot, autoplay = t
 
     LAYER_ORDER.forEach((layerId) => {
       const l = t.layers[layerId];
-      layerHeadEls[layerId].textContent = l.name;
+      // Paper (21 Dec) labels the three layers (a) / (b) / (c).
+      layerHeadEls[layerId].textContent = `(${'abc'[LAYER_ORDER.indexOf(layerId)]}) ${l.name}`;
       layerSubEls[layerId].textContent = l.sub;
       vignetteNotes[layerId].textContent = l.vignetteNote;
       vignetteSvgs[layerId].setAttribute('aria-label', l.vignetteAlt);

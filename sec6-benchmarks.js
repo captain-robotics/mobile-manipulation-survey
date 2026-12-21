@@ -1828,6 +1828,18 @@
     return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), angle, r };
   }
 
+  function radarContourCoord(axisIdx, pct, shift, cx, cy, maxR, r0 = 26) {
+    const N = RADAR_AXES.length;
+    const p = radarCoord(axisIdx, pct, cx, cy, maxR, r0);
+    if (!shift) return p;
+    const nbIdx = shift > 0 ? (axisIdx + 1) % N : (axisIdx - 1 + N) % N;
+    const nb = radarCoord(nbIdx, pct, cx, cy, maxR, r0);
+    const dx = nb.x - p.x, dy = nb.y - p.y;
+    const dist = Math.hypot(dx, dy) || 1;
+    const d = Math.abs(shift);
+    return { x: p.x + (dx / dist) * d, y: p.y + (dy / dist) * d, angle: p.angle, r: p.r };
+  }
+
   function formatAxisSr(sr, ax) {
     const dp = ax?.dp ?? 1;
     if (ax?.key === 'mem' && (sr === 2 || sr === 0)) return `${sr.toFixed(0)}%`;
@@ -1858,18 +1870,18 @@
         const sameSr = Math.abs(entries[i].sr - entries[j].sr) < 0.01;
         if (aIsLead && !sameSr) {
           offsets[i] = 0;
-          offsets[j] = 10.5;
+          offsets[j] = 8.8;
         } else {
-          offsets[i] = -6.5;
-          offsets[j] = 6.5;
+          offsets[i] = -6.2;
+          offsets[j] = 6.2;
         }
       } else if (cnt === 3) {
-        // Put the #1 lead dot dead-center on spoke, and flank the other two symmetrically along the contour
+        // Put the #1 lead dot dead-center on spoke, and flank the other two symmetrically along the true heptagon contour
         offsets[i] = 0;
-        offsets[i + 1] = -10.5;
-        offsets[i + 2] = 10.5;
+        offsets[i + 1] = -8.8;
+        offsets[i + 2] = 8.8;
       } else if (cnt > 3) {
-        for (let k = 0; k < cnt; k++) offsets[i + k] = (k - (cnt - 1) / 2) * 8.5;
+        for (let k = 0; k < cnt; k++) offsets[i + k] = (k - (cnt - 1) / 2) * 7.8;
       }
       i = j + 1;
     }
@@ -1965,11 +1977,8 @@
     if (showNonAgentEnv) drawInterrupted(ax => ax.bestNonAgent, nonStroke, '');
     if (showAgentEnv) drawInterrupted(ax => ax.bestAgent, agentStroke, '6 4');
 
-    // Plot all 35 Table C.1 entries at exact SR radial contours with tangential de-overlap only where needed
+    // Plot all 35 Table C.1 entries strictly along TRUE heptagon equal-SR contours (zero radial distortion!)
     RADAR_AXES.forEach((ax, i) => {
-      const baseAngle = -Math.PI / 2 + (i * Math.PI * 2) / RADAR_AXES.length;
-      const ux = Math.cos(baseAngle), uy = Math.sin(baseAngle);
-      const tx = -uy, ty = ux; // tangent unit vector along equal-SR contour
       const offsets = computeContourOffsets(ax.entries, ax);
       const isActAxis = i === s6.activeAxis;
 
@@ -1978,10 +1987,8 @@
         const entry = ax.entries[ei];
         const match = entryMatchesRadarFilter(entry, ax);
         const fam = FAMILY_META[entry.family] || { color: '#64748b' };
-        const r = radarRadius(entry.sr, maxR, r0);
-        const off = offsets[ei] || 0;
-        const x = cx + r * ux + off * tx;
-        const y = cy + r * uy + off * ty;
+        const pt = radarContourCoord(i, entry.sr, offsets[ei] || 0, cx, cy, maxR, r0);
+        const x = pt.x, y = pt.y;
         const isGroupLead = (entry.group === 'agent' && entry.sr === ax.bestAgent)
           || (entry.group === 'nonagent' && entry.sr === ax.bestNonAgent);
         const rad = entry.rank === 1 ? (isActAxis ? 6.0 : 5.2) : (isGroupLead ? 4.9 : (isActAxis ? 4.5 : 4.0));

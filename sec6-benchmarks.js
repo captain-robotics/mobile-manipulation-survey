@@ -1855,37 +1855,24 @@
     return entry.family === f;
   }
 
+  // Per-axis contour shifts along true heptagon equal-SR edges (synced with Fig. 13 PDF):
+  // Keeps every single group lead dead-center on its envelope vertex, cleanly separates tied pairs,
+  // and ensures both tied #1 Non-agent entries on (g) Generalization are distinctly linked on the teal line.
+  const AXIS_CONTOUR_OFFSETS = {
+    '(b)': [0, 0, 9.5, -8.5, 8.5],
+    '(c)': [0, 0, -11.0, 11.0, 0],
+    '(d)': [0, -10.5, 9.5, -4.5, 4.5],
+    '(e)': [0, 0, -8.5, 8.5, 0],
+    '(f)': [0, -12.0, 12.0, -8.5, 8.5],
+    '(g)': [0, -15.0, 15.0, -8.5, 8.5],
+    '(a)': [0, 0, 0, 12.0, -12.0],
+  };
+
   function computeContourOffsets(entries, ax) {
-    // Shift ONLY dots within ~6.5 pp of each other along the equal-SR contour; keep isolated/lead vertices on the spoke
-    const n = entries.length;
-    const offsets = new Array(n).fill(0);
-    let i = 0;
-    while (i < n) {
-      let j = i;
-      while (j + 1 < n && Math.abs(entries[j].sr - entries[j + 1].sr) <= 6.2) j++;
-      const cnt = j - i + 1;
-      if (cnt === 2) {
-        const aIsLead = (entries[i].group === 'agent' && entries[i].sr === ax.bestAgent)
-          || (entries[i].group === 'nonagent' && entries[i].sr === ax.bestNonAgent);
-        const sameSr = Math.abs(entries[i].sr - entries[j].sr) < 0.01;
-        if (aIsLead && !sameSr) {
-          offsets[i] = 0;
-          offsets[j] = 8.8;
-        } else {
-          offsets[i] = -6.2;
-          offsets[j] = 6.2;
-        }
-      } else if (cnt === 3) {
-        // Put the #1 lead dot dead-center on spoke, and flank the other two symmetrically along the true heptagon contour
-        offsets[i] = 0;
-        offsets[i + 1] = -8.8;
-        offsets[i + 2] = 8.8;
-      } else if (cnt > 3) {
-        for (let k = 0; k < cnt; k++) offsets[i + k] = (k - (cnt - 1) / 2) * 7.8;
-      }
-      i = j + 1;
+    if (ax && AXIS_CONTOUR_OFFSETS[ax.code] && AXIS_CONTOUR_OFFSETS[ax.code].length === entries.length) {
+      return AXIS_CONTOUR_OFFSETS[ax.code].slice();
     }
-    return offsets;
+    return new Array(entries.length).fill(0);
   }
 
   function renderRadarSvg() {
@@ -1959,23 +1946,54 @@
     const showAgentEnv = s6.radarFilter === 'all' || s6.radarFilter === 'agent' || s6.radarFilter === 'Agent' || s6.radarFilter === 'Hybrid system';
     const showNonAgentEnv = s6.radarFilter === 'all' || s6.radarFilter === 'nonagent' || s6.radarFilter === 'WAM' || s6.radarFilter === 'VLA' || s6.radarFilter === 'Other learned policy' || s6.radarFilter === 'RL policy';
 
-    // Interrupted envelope lines: connect ONLY adjacent axes where BOTH report results (NEVER drop to 0%!)
-    const drawInterrupted = (getter, stroke, dash) => {
+    // Collect all best-performing dot coordinates for a group on axis i, ordered from (i-1) side to (i+1) side
+    const bestDotPts = (i, group) => {
+      const ax = RADAR_AXES[i];
+      const bestSr = group === 'agent' ? ax.bestAgent : ax.bestNonAgent;
+      if (bestSr == null) return [];
+      const offsets = computeContourOffsets(ax.entries, ax);
+      const hits = [];
+      ax.entries.forEach((entry, ei) => {
+        if (entry.group === group && Math.abs(entry.sr - bestSr) < 1e-6) {
+          const sh = offsets[ei] || 0;
+          const pt = radarContourCoord(i, entry.sr, sh, cx, cy, maxR, r0);
+          hits.push({ sh, x: pt.x, y: pt.y });
+        }
+      });
+      hits.sort((a, b) => a.sh - b.sh);
+      return hits;
+    };
+
+    // Interrupted envelope polylines: connect adjacent reported axes AND bridge across tied best entries (e.g. (g) 44.6%)
+    const drawInterrupted = (group, stroke, dash) => {
       const N = RADAR_AXES.length;
-      for (let i = 0; i < N; i++) {
-        const j = (i + 1) % N;
-        const v1 = getter(RADAR_AXES[i]);
-        const v2 = getter(RADAR_AXES[j]);
-        if (v1 == null || v2 == null) continue;
-        const p1 = radarCoord(i, v1, cx, cy, maxR, r0);
-        const p2 = radarCoord(j, v2, cx, cy, maxR, r0);
-        html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}"
-          stroke="${stroke}" stroke-width="2.3" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''} class="s6-env-poly"/>`;
+      const axisPts = RADAR_AXES.map((_, i) => bestDotPts(i, group));
+      const reported = axisPts.map(pts => pts.length > 0);
+      const emitPath = (pts, closed) => {
+        if (pts.length < 2) return;
+        const d = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ') + (closed ? ' Z' : '');
+        html += `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''} class="s6-env-poly"/>`;
+      };
+      if (reported.every(Boolean)) {
+        emitPath(axisPts.flat(), true);
+        return;
+      }
+      const visited = new Array(N).fill(false);
+      for (let start = 0; start < N; start++) {
+        if (!reported[start] || reported[(start - 1 + N) % N]) continue;
+        const runPts = [];
+        let cur = start;
+        while (reported[cur] && !visited[cur]) {
+          visited[cur] = true;
+          runPts.push(...axisPts[cur]);
+          cur = (cur + 1) % N;
+        }
+        emitPath(runPts, false);
       }
     };
 
-    if (showNonAgentEnv) drawInterrupted(ax => ax.bestNonAgent, nonStroke, '');
-    if (showAgentEnv) drawInterrupted(ax => ax.bestAgent, agentStroke, '6 4');
+    if (showNonAgentEnv) drawInterrupted('nonagent', nonStroke, '');
+    if (showAgentEnv) drawInterrupted('agent', agentStroke, '6 4');
 
     // Plot all 35 Table C.1 entries strictly along TRUE heptagon equal-SR contours (zero radial distortion!)
     RADAR_AXES.forEach((ax, i) => {

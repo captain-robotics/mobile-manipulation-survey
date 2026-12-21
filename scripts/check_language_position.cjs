@@ -14,11 +14,12 @@ async function check(browser, width, initial) {
   await page.waitForSelector('#benchmarksTbody tr');
   await page.evaluate(() => document.fonts.ready);
 
-  const table = '#panel-bench .table-wrap';
+  const table = '#applications .table-wrap';
   const figure = '#data-processing';
-  const paragraph = '[data-i18n="benchOverviewP2"]';
+  const paragraph = '[data-i18n="s6AtlasLead"]';
+  const benchmark = '#benchmarksTbody tr[data-bidx="15"]';
   const other = initial === 'zh' ? 'en' : 'zh';
-  for (const selector of [figure, paragraph, table]) {
+  for (const selector of [figure, '#sec6DiagLab', paragraph, '.s6-atlas-shell', benchmark, '#benchmark-results', table]) {
     const block = page.locator(selector);
     await block.scrollIntoViewIfNeeded();
     if (selector === figure) await page.waitForSelector(figure + '.ifig-ready');
@@ -26,7 +27,7 @@ async function check(browser, width, initial) {
 
     // Give nearby lazy figures time to mount before measuring the baseline.
     await block.evaluate(async el => {
-      const offset = () => el.getBoundingClientRect().top - 175;
+      const offset = () => el.getBoundingClientRect().top - 208;
       for (let attempt = 0; attempt < 5; attempt++) {
         window.scrollBy({ top: offset(), behavior: 'instant' });
         await new Promise(resolve => setTimeout(resolve, 300));
@@ -41,7 +42,7 @@ async function check(browser, width, initial) {
       return { top: el.getBoundingClientRect().top, row };
     });
     const before = await snapshot();
-    assert.ok(Math.abs(before.top - 175) < 2, 'Could not position ' + selector);
+    assert.ok(Math.abs(before.top - 208) < 2, 'Could not position ' + selector);
     if (selector === table) assert.ok(before.row > 0);
     for (const lang of [other, initial]) {
       // Click at viewport coordinates so automation does not scroll the fixed header.

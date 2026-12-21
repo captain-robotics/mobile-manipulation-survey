@@ -381,6 +381,12 @@ const I18N = {
     encodingBody: 'Action encoding determines how a policy represents the motion it predicts. Targets in a chunk may be absolute, relative to the last measured state in the observation window (chunk-relative), or stepwise increments (delta); the choice shapes how errors propagate, and both UMI and Feng et al. found an advantage for a common starting state. Actions may be continuous values, discrete tokens, or latent actions learned from video or motion data.',
     s4Title: "Benchmarks and Evaluation",
     applicationsSectionTitle: 'Real-World Applications',
+    s4LeadHtml: 'Binary task success treats very different physical executions as equivalent—masking the <strong>completion progress, efficiency, safety, accuracy, and adaptability</strong> margins that govern real-world deployment.',
+    hS6Metrics: 'Metric Coverage Across 39 Benchmarks',
+    s6AtlasLead: 'Across 39 simulation and real-world suites, 37 measure task success and 20 track stage progress, while only 6 assess collisions and 4 measure stability.',
+    hS6Perf: 'Capability Profile Across Seven Axes',
+    performanceBodyHtml: 'We examine seven representative capabilities across simulated settings—ranking the five leading systems per axis and interpreting aggregate success rates through stage-level breakdowns, controlled ablations, and failure analyses. Across six of the seven axes, leading task success remains at or below <strong>60%</strong> (down to <strong>24.2%</strong> in memory and <strong>31.3%</strong> in fine manipulation), as high-level gains are consistently bottlenecked by low-level physical execution and locomotion–manipulation coordination.',
+    s6PaperFig13: 'Paper Fig. 13',
     s4Lead: 'Two robots can both open a door and pass through it: one pushes the door from a stationary stance and then walks through, while the other keeps a hand on the door as it steps forward. Success is compatible with either strategy, so we examine where mobile manipulators are tested, how they are scored, and what evidence links coordination to better performance.',
     benchOverviewTitle: 'Benchmark Overview',
     benchOverviewP1: 'We select benchmarks with at least one task that involves both mobility and physical interaction with an object or the environment. This scope includes sequential navigation and manipulation as well as tasks that couple them during contact. A suite may also contain stationary manipulation or locomotion tasks, so its size alone says little about how often coordinated motion is required.',
@@ -786,6 +792,12 @@ const I18N = {
     encodingBody: '动作编码决定策略如何表示所预测的运动。动作块中的目标可以是绝对值、相对观测窗口内最后一次实测状态的偏移（块内相对），或逐步增量（增量）；这一选择影响误差传播方式，UMI 与 Feng 等人都发现以共同起始状态为参照更具优势。动作可编码为连续值、离散词元，或从视频或运动数据中学到的潜在动作。',
     s4Title: "基准与评测",
     applicationsSectionTitle: '实际应用',
+    s4LeadHtml: '单一二值“任务成功率”将截然不同的物理执行一笔抹平，掩盖了决定真实落地的<strong>阶段完成度、效率、安全、精度与适应性</strong>裕度。',
+    hS6Metrics: '39 个基准的指标覆盖图谱',
+    s6AtlasLead: '在 39 个仿真与实机基准中，37 个衡量任务成功率、20 个记录阶段进度，而评估碰撞安全与全身稳定性的分别仅有 6 个和 4 个。',
+    hS6Perf: '七维能力对比雷达',
+    performanceBodyHtml: '围绕长程规划、主动感知、记忆、精细操作、全身协调、人机交互与指令泛化七项代表性能力，我们在各自仿真设置下对比前五名系统的任务成功率，并结合阶段拆解、对照消融与失败分析解读总分背后的瓶颈。七项设置中有六项最高成功率不超过 <strong>60%</strong>（记忆仅 <strong>24.2%</strong>、精细操作 <strong>31.3%</strong>），高层推理与规划的收益普遍受制于底层物理执行与移动操作协同。',
+    s6PaperFig13: '原论文图 13',
     s4Lead: '两台机器人都能开门并穿过门洞：一台先原地站定推开门再行通过，另一台则边迈步边扶门前行。两种策略都能完成任务，因此我们进一步考察移动操作机器人在何种环境下评测、依据何种指标评分，以及哪些证据将协同与性能提升联系起来。',
     benchOverviewTitle: '基准概览',
     benchOverviewP1: '本文收录的基准至少包含一项同时涉及移动与物理交互的任务，交互对象可以是物体，也可以是环境。这一范围既包括先导航、后操作的顺序任务，也包括二者在接触过程中相互耦合的任务。一个基准套件还可能包含固定底座的操作任务或纯运动任务，因此仅看套件规模，很难看出其中有多少任务需要协同运动。',
@@ -2511,6 +2523,10 @@ function renderMetricColumns(rows) {
 }
 
 function renderBenchmarksTable() {
+  if (typeof window.__refreshSec6Benchmarks === 'function') {
+    window.__refreshSec6Benchmarks(TABLES.benchmarks, PAPERS_BY_ID);
+    return;
+  }
   const isZh = CURRENT_LANG === 'zh';
   const embs = ['ALL', ...Array.from(new Set(TABLES.benchmarks.map(b => b.embodiment)))];
   const wrap = document.getElementById('benchEmbPills');
@@ -2825,13 +2841,18 @@ const READING_LINE = 220;
 const READING_BLOCKS = `
   #coverHero h1, #coverTldr, .game-card,
   .article-main :is(.act-marker, h2, h3, h4, p[data-i18n], p[data-i18n-html], .prose,
-    .part-opener, figure, #door-demo, #evalOverview, .table-controls-row,
-    #benchMetricPills, #metricCounts, .application-filters, .table-wrap,
-    .dataset-card, .dataset-panel, pre):not(figure *, #door-demo *, #evalOverview *)`;
+    .part-opener, figure, #door-demo, #sec6DiagLab, .s6-atlas-shell,
+    #sec6BenchPickerBox, .s6-table-toolbar, #benchmarksTbody tr[data-bidx],
+    .application-filters, #applications .table-wrap, .dataset-card, .dataset-panel,
+    pre):not(figure *, #door-demo *)`;
 
-// The dataset catalog regenerates its cards and panels with the same IDs.
+// The full-page benchmark table and the dataset catalog rebuild their children.
 function translatedBlock(block) {
-  return block.isConnected ? block : document.getElementById(block.id);
+  if (block.isConnected) return block;
+  if (block.dataset.bidx) {
+    return document.querySelector(`#benchmarksTbody tr[data-bidx="${block.dataset.bidx}"]`);
+  }
+  return document.getElementById(block.id);
 }
 
 function captureReadingPosition() {
@@ -3960,6 +3981,7 @@ let syncMobileTocList = () => {};
 
 document.addEventListener('DOMContentLoaded', () => {
   initDatasetCards();
+  if (typeof window.initSection6Studio === 'function') window.initSection6Studio();
   const greetButton = document.getElementById('greetMorphi');
   let faceIndex = 0;
   updateMorphiLabel();

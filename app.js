@@ -2819,6 +2819,114 @@ function updateMorphiLabel() {
 /* ---------- Bilingual & Theme Switching ---------- */
 let lightboxTrigger = null;
 
+// These outer blocks survive translation, even when a figure rebuilds its contents.
+// Use the same reading line as the TOC, below both the masthead and sticky part bar.
+const READING_LINE = 220;
+const READING_BLOCKS = `
+  #coverHero h1, #coverTldr, .game-card,
+  .article-main :is(.act-marker, h2, h3, h4, p[data-i18n], p[data-i18n-html], .prose,
+    .part-opener, figure, #door-demo, #evalOverview, .table-controls-row,
+    #benchMetricPills, #metricCounts, .application-filters, .table-wrap,
+    .dataset-card, .dataset-panel, pre):not(figure *, #door-demo *, #evalOverview *)`;
+
+// The dataset catalog regenerates its cards and panels with the same IDs.
+function translatedBlock(block) {
+  return block.isConnected ? block : document.getElementById(block.id);
+}
+
+function captureReadingPosition() {
+  if (window.scrollY <= 1) return () => 0;
+  const pageEnd = () => document.documentElement.scrollHeight - window.innerHeight;
+  if (pageEnd() - window.scrollY <= 1) return pageEnd;
+
+  const line = Math.min(READING_LINE, window.innerHeight / 2);
+  const navBottom = document.getElementById('masthead').getBoundingClientRect().bottom;
+  let nearest = Infinity, position = null;
+  for (const block of document.querySelectorAll(READING_BLOCKS)) {
+    const rect = block.getBoundingClientRect();
+    if (!rect.height || rect.bottom <= navBottom || rect.top >= window.innerHeight) continue;
+    const distance = Math.max(rect.top - line, line - rect.bottom, 0);
+    if (distance >= nearest) continue;
+    nearest = distance;
+    // Pin a visible start exactly. Partway through a long block, retain the
+    // fraction already read so a shorter translation cannot scroll out of view.
+    const fraction = rect.top < navBottom ? Math.min(1, (line - rect.top) / rect.height) : 0;
+    const y = rect.top + fraction * rect.height;
+    position = () => {
+      const next = translatedBlock(block)?.getBoundingClientRect();
+      if (!next) return window.scrollY;
+      return window.scrollY + next.top + fraction * next.height - y;
+    };
+    if (!distance) break;
+  }
+  return position;
+}
+
+// Localizing tables replaces rows but keeps their filtered order. Save the first
+// readable row rather than a pixel offset, since translated cells wrap differently.
+function captureListPositions() {
+  const restore = [];
+  for (const box of document.querySelectorAll('.table-wrap, .dataset-panel:not([hidden])')) {
+    const { scrollTop, scrollLeft } = box;
+    if (!scrollTop && !scrollLeft) continue;
+    const rowSelector = 'tbody tr, .dataset-list > li';
+    const inset = el => el.querySelector('thead th')?.getBoundingClientRect().bottom
+      ?? el.getBoundingClientRect().top;
+    const top = inset(box);
+    const rows = [...box.querySelectorAll(rowSelector)];
+    const index = rows.findIndex(row => row.getBoundingClientRect().bottom > top);
+    const rect = rows[index]?.getBoundingClientRect();
+    const fraction = rect ? (top - rect.top) / rect.height : 0;
+    restore.push(() => {
+      const target = translatedBlock(box);
+      if (!target) return;
+      target.scrollLeft = scrollLeft;
+      const row = target.querySelectorAll(rowSelector)[index];
+      if (!row || !scrollTop) return;
+      const next = row.getBoundingClientRect();
+      target.scrollTop += next.top + fraction * next.height - inset(target);
+    });
+  }
+  return () => restore.forEach(fn => fn());
+}
+
+function switchLanguage(lang) {
+  if (lang === CURRENT_LANG) return;
+  const position = captureReadingPosition();
+  const restoreLists = captureListPositions();
+  applyLanguage(lang);
+  restoreLists();
+  if (!position) return;
+
+  // Correct synchronously before paint, then cover late font and lazy figure
+  // layout changes. Never compete with a new navigation or a reader's gesture.
+  let alignedY;
+  const align = () => {
+    const top = position();
+    if (Math.abs(top - window.scrollY) > 0.5) window.scrollTo({ top, behavior: 'instant' });
+    alignedY = window.scrollY;
+  };
+  align();
+  if (!('ResizeObserver' in window)) return;
+  const observer = new ResizeObserver(align);
+  observer.observe(document.body);
+  const controller = new AbortController();
+  const stop = () => {
+    observer.disconnect();
+    controller.abort();
+    clearTimeout(timeout);
+  };
+  const timeout = setTimeout(stop, 1800);
+  const options = { passive: true, signal: controller.signal };
+  // Also yield to scrollbar drags, assistive navigation and scripted jumps.
+  window.addEventListener('scroll', () => {
+    if (Math.abs(window.scrollY - alignedY) > 1) stop();
+  }, options);
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'mm:langchange']) {
+    window.addEventListener(type, stop, options);
+  }
+}
+
 function updateLightboxCaption() {
   const el = lightboxTrigger;
   if (!el) return;
@@ -2948,7 +3056,7 @@ function r6ScrollTo(el, targetY, onTick) {
   window.scrollTo({ top: place(), behavior });
   if (behavior === 'auto') { if (onTick) onTick(); return; }
   let cancel = false, left = 4, seenH = -1, timer = null, polling = null;
-  const events = ['wheel', 'touchstart', 'keydown'];
+  const events = ['wheel', 'touchstart', 'keydown', 'mm:langchange'];
   const finish = () => { clearTimeout(timer); clearInterval(polling); events.forEach(t => window.removeEventListener(t, cancelNow)); window.removeEventListener('scrollend', step); };
   const cancelNow = () => { cancel = true; finish(); };
   events.forEach(t => window.addEventListener(t, cancelNow, { passive: true }));
@@ -3871,7 +3979,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Language switcher (also respects ?lang=zh URL param!)
   document.querySelectorAll('#langPill button').forEach(btn => {
-    btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    btn.addEventListener('click', () => {
+      switchLanguage(btn.dataset.lang);
+      updateScrollUI();
+    });
   });
 
   // §1 Interactive Door Stance-Envelope Diagram + Scrub Slider
@@ -4149,7 +4260,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Pick the deepest heading that has crossed the top reading offset
     let activeId = tocIds[0];
-    const threshold = y + 220;
+    const threshold = y + READING_LINE;
     for (const el of tocEls) {
       const top = el.getBoundingClientRect().top + y;
       if (top <= threshold) activeId = el.id;

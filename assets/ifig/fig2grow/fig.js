@@ -1,6 +1,7 @@
-// R12: the 21 Dec paper figure is 1507.5 × 838.8 (was 1440). buildArt checks the
-// geometry file against these numbers and keeps the static figure on a mismatch.
-const WIDTH = 1507.5, HEIGHT = 838.8, SWEEP = 5200, END = 5600;
+// R13: the 22 Dec paper figure is cropped to 1500 × 825.3855 (21 Dec: 1507.5 × 838.8;
+// 20 Dec: 1440). buildArt checks the geometry file against these numbers and keeps the
+// static figure on a mismatch.
+const WIDTH = 1500, HEIGHT = 825.3855, SWEEP = 5200, END = 5600;
 // R12 PI item 6 ("想要3个树枝都一起动"): each trunk carries its own growing tip, all
 // three locked to the same front. TIP_LAG puts the bud on the faint end of the 56-unit
 // reveal feather, so it reads as the point where that trunk is being drawn.
@@ -136,16 +137,36 @@ function buildArt(svg, data, geometry) {
   const tracks = all('.tl-track').map(path => ({ path, length: path.getTotalLength() }));
   const pulse = svgEl('g', { class: 'f2g-pulse' });
   ink.after(pulse);
-  const beads = [
+  // R13 (PI: "每个枝的亮点滑动做成3个枝一起动"): after the sweep, every trunk carries
+  // its own glint and the three travel together, start to end on one clock, instead of
+  // taking turns. Each glint is in its trunk's colour and dims with that trunk under a
+  // PAC spotlight. Tracks are sampled once so a frame never calls getPointAtLength.
+  const beadSpec = [
     { r: 5, offset: 0, opacity: .78 },
     { r: 3.2, offset: .014, opacity: .36 },
     { r: 2, offset: .026, opacity: .16 }
-  ].map(({ r, offset, opacity }) => ({
-    el: svgEl('circle', { class: 'f2g-bead', r, opacity: 0 }, pulse), offset, opacity
-  }));
+  ];
+  const trails = tracks.map(({ path, length }) => {
+    const count = 600, pts = new Float32Array(2 * (count + 1));
+    for (let i = 0; i <= count; i++) {
+      const pt = path.getPointAtLength(length * i / count);
+      pts[2*i] = pt.x; pts[2*i+1] = pt.y;
+    }
+    const g = svgEl('g', { class: 'f2g-trail', 'data-layer': path.dataset.layer }, pulse);
+    g.style.setProperty('--bud', `var(--${path.dataset.layer})`);
+    const beads = beadSpec.map(({ r, offset, opacity }) => ({
+      el: svgEl('circle', { class: 'f2g-bead', r, opacity: 0 }, g), offset, opacity
+    }));
+    return { pts, count, beads };
+  });
+  function trailAt({ pts, count }, u) {
+    const f = u * count, i = Math.min(count - 1, Math.floor(f)), k = f - i;
+    return [pts[2*i] + (pts[2*i+2] - pts[2*i]) * k, pts[2*i+1] + (pts[2*i+3] - pts[2*i+1]) * k];
+  }
   const years = all('.tl-year').map(el => ({ el, at: arrival(+el.dataset.x) }));
 
-  const line = svgEl('line', { class: 'f2g-line', y1: 18, y2: 802 });
+  // R13: the crop moved the art up by 3.3 units; the ruler keeps its place on it.
+  const line = svgEl('line', { class: 'f2g-line', y1: 14.7, y2: 798.7 });
   ink.after(line);
   // One bud per trunk. Sample each centre track once into an x-monotone table so a
   // frame costs a binary search, never getPointAtLength.
@@ -180,7 +201,7 @@ function buildArt(svg, data, geometry) {
     return [x, ys[low] + (ys[high] - ys[low]) * f];
   }
   const badge = svgEl('g', { class: 'f2g-badge' }, svg);
-  // Center the badge on y = -6. The first printed row begins at y = 4.1.
+  // Center the badge on y = -6. The first printed row begins at y = 0.8 (22 Dec crop).
   const card = svgEl('rect', { y: -9, height: 18, rx: 5 }, badge);
   const text = svgEl('text', { y: 4.5, 'text-anchor': 'middle' }, badge);
 
@@ -382,16 +403,15 @@ function buildArt(svg, data, geometry) {
     }
     if (complete) drawDecember(idle, reduced);
     const progress = (idle % 4500) / 3400;
-    const { path, length } = tracks[Math.floor(idle / 4500) % tracks.length];
-    const color = `var(--${path.dataset.layer})`;
-    if (pulse.getAttribute('fill') !== color) pulse.setAttribute('fill', color);
-    for (const {el, offset, opacity} of beads) {
-      const u = progress - offset;
-      if (u > 0 && u < 1) {
-        const pt = path.getPointAtLength(length * u);
-        el.setAttribute('transform', translate(pt.x, pt.y));
-        el.setAttribute('opacity', opacity * Math.min(1, u*14, (1-u)*14));
-      } else if (el.getAttribute('opacity') !== '0') el.setAttribute('opacity', 0);
+    for (const trail of trails) {
+      for (const {el, offset, opacity} of trail.beads) {
+        const u = progress - offset;
+        if (u > 0 && u < 1) {
+          const [px, py] = trailAt(trail, u);
+          el.setAttribute('transform', translate(px, py));
+          el.setAttribute('opacity', opacity * Math.min(1, u*14, (1-u)*14));
+        } else if (el.getAttribute('opacity') !== '0') el.setAttribute('opacity', 0);
+      }
     }
     return { x, era };
   }
@@ -662,9 +682,9 @@ export function mount(stage, opts = {}) {
 
   async function enhance() {
     const [xml, geometry, papers] = await Promise.all([
-      load(new URL('./timeline-anim.svg?v=20261221-r12', import.meta.url), 'text'),
-      load(new URL('./timeline-anim.json?v=20261221-r12', import.meta.url)),
-      load(new URL('data/timeline-nodes.json?v=20261221-r12', opts.siteRoot || document.baseURI))
+      load(new URL('./timeline-anim.svg?v=20261222-r13', import.meta.url), 'text'),
+      load(new URL('./timeline-anim.json?v=20261222-r13', import.meta.url)),
+      load(new URL('data/timeline-nodes.json?v=20261222-r13', opts.siteRoot || document.baseURI))
     ]);
     if (signal.aborted) return;
     const vector = new DOMParser().parseFromString(xml, 'image/svg+xml').documentElement;

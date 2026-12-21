@@ -1,5 +1,7 @@
-// Figure text and image bounds from Fig. 14 and the original fig14 module.
-// Only three panels are pairs. Their action crops begin beyond the arrow tip.
+// Figure text and photo bounds from Fig. 15 (paper Figs/application.pdf, 22 Dec),
+// in pixels of assets/figs/application.webp (3600 × 2182, 990 × 600 pt at 3.636 px/pt).
+// Four panels are photo pairs (no arrows); their action crop is the second photo.
+// Logistics and Construction & Field stop short of the connector dot on the photo edge.
 export const domains = [
   {
     tableApp: 'Retail & convenience',
@@ -8,8 +10,8 @@ export const domains = [
     taskEn: 'Picking items for an online order',
     taskZh: '分拣线上订单商品',
     system: 'Galaxea G0.5',
-    panel: [190, 50, 1025, 384],
-    action: [754, 73, 454, 340],
+    panel: [183, 41, 1041, 320],
+    action: [710, 47, 501, 308],
   },
   {
     tableApp: 'Food & beverage',
@@ -18,7 +20,7 @@ export const domains = [
     taskEn: 'Placing a hot snack in a basket',
     taskZh: '将热食放入餐篮',
     system: 'Genie G2',
-    panel: [1270, 50, 1062, 384],
+    panel: [1279, 41, 1042, 320],
   },
   {
     tableApp: 'Sports',
@@ -27,7 +29,7 @@ export const domains = [
     taskEn: 'Stepping into position to return a shot',
     taskZh: '移动步法到位回球',
     system: 'SMASH',
-    panel: [2386, 50, 1025, 384],
+    panel: [2376, 41, 1041, 320],
   },
   {
     tableApp: 'Household services',
@@ -36,7 +38,7 @@ export const domains = [
     taskEn: 'Loading the dishwasher',
     taskZh: '向洗碗机装载餐具',
     system: 'ACT-1',
-    panel: [46, 704, 1052, 384],
+    panel: [39, 583, 1016, 319],
   },
   {
     tableApp: 'Public-space services',
@@ -45,7 +47,7 @@ export const domains = [
     taskEn: 'Carrying a parcel to the stairs',
     taskZh: '搬运包裹行至楼梯处',
     system: 'Reflect v1.0',
-    panel: [2504, 704, 1052, 384],
+    panel: [2545, 583, 1016, 319],
   },
   {
     tableApp: 'Logistics',
@@ -54,8 +56,8 @@ export const domains = [
     taskEn: 'Lifting a load to a higher shelf',
     taskZh: '将货物举升至高层货架',
     system: 'CL-1',
-    panel: [46, 1358, 1052, 384],
-    action: [628, 1431, 458, 295],
+    panel: [39, 1123, 1014, 319],
+    action: [553, 1129, 487, 307],
   },
   {
     tableApp: 'Construction & field',
@@ -64,7 +66,7 @@ export const domains = [
     taskEn: 'Moving into place to spray a wall',
     taskZh: '移动到位执行墙面喷涂',
     system: 'Okibo',
-    panel: [2504, 1358, 1052, 384],
+    panel: [2547, 1123, 1014, 319],
   },
   {
     tableApp: 'Manufacturing',
@@ -73,7 +75,7 @@ export const domains = [
     taskEn: 'Moving parts to a sequencing rack',
     taskZh: '将工件搬运至排序料架',
     system: 'Atlas',
-    panel: [190, 2010, 1025, 384],
+    panel: [183, 1663, 1041, 320],
   },
   {
     tableApp: 'Maintenance',
@@ -82,8 +84,8 @@ export const domains = [
     taskEn: 'Replacing a server hard drive',
     taskZh: '更换服务器硬盘',
     system: 'H10-W',
-    panel: [1270, 2010, 1062, 384],
-    action: [1852, 2016, 472, 296],
+    panel: [1279, 1663, 1042, 320],
+    action: [1701, 1669, 607, 308],
   },
   {
     tableApp: 'Healthcare',
@@ -92,7 +94,8 @@ export const domains = [
     taskEn: 'Passing sterile sutures to a clinician',
     taskZh: '向临床医生递送无菌缝合线',
     system: 'AURORA',
-    panel: [2386, 2010, 1025, 384],
+    panel: [2376, 1663, 1041, 320],
+    action: [2797, 1669, 607, 308],
   },
 ];
 
@@ -135,9 +138,9 @@ export const taskZh = {
   "Multi-robot transport and stationary sorting": "多机器人运输与定点分拣",
   "Cart handling and part placement": "操作推车并放置零件",
   "Part sequencing and fixture interaction": "按顺序排列零件并操作夹具",
-  "Material handling and assembly trials": "物料搬运与装配试验",
-  "Multi-station part handling and inspection": "跨工位搬运和检查零件",
-  "Door, switch, and facility interactions": "开关门、操作开关和使用设施",
+  "Material handling and factory logistics": "物料搬运与工厂物流",
+  "Material delivery and battery-module assembly": "物料配送与电池模组装配",
+  "Autonomous door and elevator interaction": "自主开门与乘梯交互",
   "Teleoperated optical module replacement": "遥操作更换光模块",
   "Autonomous server hard-drive replacement": "自主更换服务器硬盘",
   "Hospital supplies and facility access": "运送医院物资和进出院内设施",

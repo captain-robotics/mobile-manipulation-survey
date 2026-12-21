@@ -35,7 +35,11 @@
   font-variant-numeric: tabular-nums;
   fill: var(--page);
 }
-.ifig-fig2grow .f2g-bead { stroke: var(--page); stroke-width: 1.75; }
+.ifig-fig2grow .f2g-bead { fill: var(--bud); stroke: var(--page); stroke-width: 1.75; }
+.ifig-fig2grow .f2g-art[data-f2g-pac] .f2g-trail { opacity: .22; }
+.ifig-fig2grow .f2g-art[data-f2g-pac="planning"] .f2g-trail[data-layer="planning"],
+.ifig-fig2grow .f2g-art[data-f2g-pac="acting"] .f2g-trail[data-layer="acting"],
+.ifig-fig2grow .f2g-art[data-f2g-pac="controlling"] .f2g-trail[data-layer="controlling"] { opacity: 1; }
 /* R12 PI item 6: one growing bud per trunk, in the trunk's own colour (same head as
    the idle bead). Under a PAC spotlight the other two buds dim like their trunks. */
 .ifig-fig2grow .f2g-bud-head { fill: var(--bud); stroke: var(--page); stroke-width: 1.75; }
@@ -257,7 +261,8 @@ html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
 /* R6b §D.3: below an 860 px article column the timeline keeps an 880 px stage
    and pans, instead of shrinking its labels. Phones keep the wider 960 px stage below.
    R12: the paper figure grew from 1440 to 1507.5 units wide; both minimums scale by
-   1507.5/1440 so printed labels keep their size (922 and 1005 px). */
+   1507.5/1440 so printed labels keep their size (922 and 1005 px).
+   R13: the 22 Dec figure is cropped to 1500 units (same drawing scale), so 917 and 1000 px. */
 @container article-col (max-width: 860px) {
   .ifig-fig2grow .f2g-pane {
     overflow-x: auto;
@@ -269,7 +274,7 @@ html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
   .ifig-fig2grow .f2g-pane:not(.f2g-at-end) {
     mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
   }
-  .ifig-fig2grow .timeline-stage { min-width: 922px; }
+  .ifig-fig2grow .timeline-stage { min-width: 917px; }
 }
 @media (max-width: 640px) {
   .ifig-fig2grow .f2g-pane {
@@ -283,7 +288,7 @@ html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
   .ifig-fig2grow .f2g-pane:not(.f2g-at-end) {
     mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
   }
-  .ifig-fig2grow .timeline-stage { min-width: 1005px; }
+  .ifig-fig2grow .timeline-stage { min-width: 1000px; }
   .ifig-fig2grow .timeline-toolbar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

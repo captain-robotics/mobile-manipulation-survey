@@ -68,7 +68,7 @@ const copy = {
       "short": {"en": "Reconstruction", "zh": "重建"},
       "scope": {"en": "By source", "zh": "按来源"},
       "cap": {"en": "Reconstruction recovers motion from joint states, registered sensors, or images.", "zh": "重建：从关节状态、已配准传感器或图像中恢复运动。"},
-      "paper": {"en": "For robot demonstrations, odometry supplies the base motion and forward kinematics gives the end-effector pose relative to the base. Together, these signals reveal when the arm retracts to offset base motion even as the gripper remains nearly stationary in the room. Egocentric video alone leaves this decomposition ambiguous.", "zh": "在机器人示教中，里程计提供底盘运动，正运动学给出末端执行器相对底盘的位姿。结合这两类信号，即便夹爪在房间中几乎静止，也能看出手臂何时通过回缩抵消底盘运动；而仅凭第一人称视频，这种分解仍存在歧义。"},
+      "paper": {"en": "For robot demonstrations, odometry supplies the base motion and forward kinematics gives the end-effector pose relative to the base. These signals show when the arm retracts to offset base motion while the gripper stays nearly still in the room. Egocentric video alone leaves this decomposition ambiguous.", "zh": "在机器人示教中，里程计提供底盘运动，正运动学给出末端执行器相对底盘的位姿。这些信号能显示：夹爪在房间中几乎不动时，手臂何时通过回缩来抵消底盘运动；而仅凭第一人称视频，这种分解仍存在歧义。"},
       "labels": {
         "teleop": ["Teleoperation", "遥操作"],
         "simStates": ["Sim. with states", "带状态的仿真"],
@@ -110,7 +110,7 @@ const copy = {
       "short": {"en": "Filtering", "zh": "过滤"},
       "scope": {"en": "All motion data", "zh": "全部运动数据"},
       "cap": {"en": "Filtering checks anomalies and pauses across signals.", "zh": "过滤：跨信号检查异常与停顿。"},
-      "paper": {"en": "A jump in the estimated base pose propagates to the computed end-effector path. Conversely, spinning wheels and a visually stationary chassis may indicate genuine slip. Small movements can carry useful supervision.", "zh": "底盘位姿估计一旦出现跳变，便会传导至据此算得的末端执行器路径。反之，车轮空转而视觉画面中的底盘静止，则可能意味着真实打滑。细微运动也可能蕴含有用的监督信息。"},
+      "paper": {"en": "A jump in the estimated base pose propagates to the computed end-effector path, so the two remain consistent despite the error. Disagreement need not imply a recording error. Spinning wheels on an apparently stationary chassis may indicate slip. Small movements can carry useful supervision.", "zh": "底盘位姿估计一旦出现跳变，便会传导至据此算得的末端执行器路径，因此两者即便都有误差也仍然一致。反过来，两者不一致也未必说明记录出错：车轮空转而底盘看似静止，可能意味着打滑。细微运动也可能蕴含有用的监督信息。"},
       "labels": {
         "jumps": ["Jumps & dropouts", "跳变与丢帧"],
         "jump": ["jump", "跳变"],

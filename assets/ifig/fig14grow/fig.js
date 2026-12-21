@@ -445,7 +445,7 @@ export function mount(stage, opts = {}) {
     root.classList.remove('ifig-fig14grow');
   }
 
-  fetch(new URL('./industry.svg', import.meta.url), {signal})
+  fetch(new URL('./industry.svg?v=20261222-r13', import.meta.url), {signal})
     .then(res => {
       if (!res.ok) throw Error('Industry figure unavailable');
       return res.text();

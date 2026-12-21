@@ -1,6 +1,6 @@
 // Interactive Fig. 14 — Representative real-world applications
 // Pure ES module, zero dependencies. Crops photos directly from application.webp (3601x2635)
-// and links each tile to matching Appendix Table B.1 rows from data/tables.json ("industry").
+// and links each tile to matching Appendix Table D.1 rows from data/tables.json ("industry").
 
 const IMG_W = 3601;
 const IMG_H = 2635;
@@ -184,36 +184,36 @@ const EMB_ZH = {
 
 const STRINGS = {
   en: {
-    ariaRoot: 'Interactive map of representative real-world mobile manipulation applications across Everyday Services, Professional Operations, and Dynamic Interaction, linked to Appendix Table B.1.',
+    ariaRoot: 'Interactive map of representative real-world mobile manipulation applications across Everyday Services, Professional Operations, and Dynamic Interaction, linked to Appendix Table D.1.',
     allSectors: 'All sectors',
     allStatuses: 'All statuses',
     wheelLine1: 'Mobile',
     wheelLine2: 'Manipulation',
     deployLegend: 'Deployment status',
-    inspDefaultTitle: 'Appendix Table B.1 · 41 cataloged systems',
-    inspDefaultHint: 'Hover or tap any application tile to inspect its matching Table B.1 systems.',
-    inspLink: 'Open Appendix B →',
+    inspDefaultTitle: 'Appendix Table D.1 · 41 cataloged systems',
+    inspDefaultHint: 'Hover or tap any application tile to inspect its matching Table D.1 systems.',
+    inspLink: 'Open Appendix D →',
     featuredTag: 'In figure',
-    inB1: (n) => `${n} in B.1`,
-    matchedB1: (m, total) => `${m}/${total} in B.1`,
-    rowsMeta: (n) => `${n} ${n === 1 ? 'system' : 'systems'} in Table B.1`,
-    loading: 'Loading Appendix Table B.1…',
+    inB1: (n) => `${n} in D.1`,
+    matchedB1: (m, total) => `${m}/${total} in D.1`,
+    rowsMeta: (n) => `${n} ${n === 1 ? 'system' : 'systems'} in Table D.1`,
+    loading: 'Loading Appendix Table D.1…',
   },
   zh: {
-    ariaRoot: '移动操作在日常服务、专业作业与动态交互三大领域代表性实际应用的交互图，关联附录表 B.1。',
+    ariaRoot: '移动操作在日常服务、专业作业与动态交互三大领域代表性实际应用的交互图，关联附录表 D.1。',
     allSectors: '全部领域',
     allStatuses: '全部状态',
     wheelLine1: '移动操作',
     wheelLine2: '代表性应用',
     deployLegend: '部署状态',
-    inspDefaultTitle: '附录表 B.1 · 共收录 41 项系统',
-    inspDefaultHint: '悬停或点击任意应用卡片查看附录表 B.1 对应系统。',
-    inspLink: '打开附录 B →',
+    inspDefaultTitle: '附录表 D.1 · 共收录 41 项系统',
+    inspDefaultHint: '悬停或点击任意应用卡片查看附录表 D.1 对应系统。',
+    inspLink: '打开附录 D →',
     featuredTag: '图示案例',
-    inB1: (n) => `表 B.1 · ${n}项`,
+    inB1: (n) => `表 D.1 · ${n}项`,
     matchedB1: (m, total) => `匹配 ${m}/${total}`,
-    rowsMeta: (n) => `表 B.1 共 ${n} 项系统`,
-    loading: '正在加载附录表 B.1…',
+    rowsMeta: (n) => `表 D.1 共 ${n} 项系统`,
+    loading: '正在加载附录表 D.1…',
   },
 };
 
@@ -708,7 +708,7 @@ export function mount(container, options = {}) {
     });
   }
 
-  // --- Render Appendix Table B.1 Inspector ---
+  // --- Render Appendix Table D.1 Inspector ---
   function renderInspector(focusTile) {
     const s = STRINGS[currentLang];
     inspector.innerHTML = '';

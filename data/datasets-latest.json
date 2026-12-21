@@ -6343,7 +6343,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 36,
+  "order": 35,
   "name": "HumanoidMimicGen",
   "citeKeys": [
    "tblsim260527724"
@@ -6426,7 +6426,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 38,
+  "order": 37,
   "name": "LEGS",
   "citeKeys": [
    "tblsim260601458"
@@ -6509,7 +6509,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 41,
+  "order": 40,
   "name": "NVIDIA GRAIL",
   "citeKeys": [
    "tblsim260605160"
@@ -6592,7 +6592,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 43,
+  "order": 42,
   "name": "SIMPLE (rendered)",
   "citeKeys": [
    "sec5wei2026simple"
@@ -6675,7 +6675,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 42,
+  "order": 41,
   "name": "OASIS",
   "citeKeys": [
    "tblsim260608548"
@@ -7136,7 +7136,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 40,
+  "order": 39,
   "name": "LocoManiLab",
   "citeKeys": [
    "sec5wang2026locomanilab"
@@ -7223,7 +7223,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 45,
+  "order": 44,
   "name": "Zero-HLM",
   "citeKeys": [
    "sec5yang2026zerohlm"
@@ -7295,7 +7295,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 37,
+  "order": 36,
   "name": "HuScale",
   "citeKeys": [
    "tblsim261136260"
@@ -7461,7 +7461,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 39,
+  "order": 38,
   "name": "LocoMan",
   "citeKeys": [
    "sec5zhu2026locoman"
@@ -7708,7 +7708,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 44,
+  "order": 43,
   "name": "SuperSONIC",
   "citeKeys": [
    "sec5luo2026supersonic"
@@ -7795,7 +7795,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Mixed (wheeled and bipedal)",
-  "order": 47,
+  "order": 45,
   "name": "RoboHome",
   "citeKeys": [
    "tblsim261137700"
@@ -7875,150 +7875,6 @@
     "imageUrl": "https://roboparty.github.io/RoboHome/media/img/hero_render_2000.webp",
     "kind": "teaser",
     "caption": "Hero render: a whole-home simulation scene generated from a real floor plan ('Whole homes, built for robots')"
-   }
-  ]
- },
- {
-  "source": "sim",
-  "sourceLabel": "Simulation",
-  "group": "Humanoids (including floating-base variants)",
-  "order": 35,
-  "name": "Emelia",
-  "citeKeys": [
-   "xu2026emelia"
-  ],
-  "nameMarks": [],
-  "year": "2026",
-  "fields": {
-   "tasks": "5",
-   "obs": "Robot/obj. state",
-   "actionSource": "Retargeting+RL",
-   "labels": "Task IDs, contact",
-   "traj": "7,556",
-   "hours": "–"
-  },
-  "hoursRaw": "–",
-  "hours": null,
-  "hoursFlags": {},
-  "table": "table41d-approved.tex",
-  "tableNo": "A.4",
-  "section": "4.1.4",
-  "officialUrl": "https://arxiv.org/abs/2612.16207",
-  "thumb": "assets/datasets/thumbs/sim-emelia.webp",
-  "thumbSize": [
-   232,
-   248
-  ],
-  "thumbProvenance": {
-   "pageUrl": "https://arxiv.org/html/2612.16207v1",
-   "imageUrl": "https://arxiv.org/html/2612.16207v1/figures/real_sim_seven_tasks.png",
-   "kind": "paper-figure"
-  },
-  "simFrames": [
-   {
-    "src": "assets/datasets/simfilm/sim-emelia-1.webp",
-    "size": [
-     232,
-     248
-    ],
-    "pageUrl": "https://arxiv.org/html/2612.16207v1",
-    "imageUrl": "https://arxiv.org/html/2612.16207v1/figures/real_sim_seven_tasks.png",
-    "kind": "paper-figure",
-    "caption": "MuJoCo sim-to-sim rollout: carry large box (paper Fig. 6, right)"
-   },
-   {
-    "src": "assets/datasets/simfilm/sim-emelia-2.webp",
-    "size": [
-     232,
-     248
-    ],
-    "pageUrl": "https://arxiv.org/html/2612.16207v1",
-    "imageUrl": "https://arxiv.org/html/2612.16207v1/figures/real_sim_seven_tasks.png",
-    "kind": "paper-figure",
-    "caption": "MuJoCo sim-to-sim rollout: carry crate (paper Fig. 6, right)"
-   },
-   {
-    "src": "assets/datasets/simfilm/sim-emelia-3.webp",
-    "size": [
-     232,
-     248
-    ],
-    "pageUrl": "https://arxiv.org/html/2612.16207v1",
-    "imageUrl": "https://arxiv.org/html/2612.16207v1/figures/real_sim_seven_tasks.png",
-    "kind": "paper-figure",
-    "caption": "MuJoCo sim-to-sim rollout: pull large box (paper Fig. 6, right)"
-   }
-  ]
- },
- {
-  "source": "sim",
-  "sourceLabel": "Simulation",
-  "group": "Humanoids (including floating-base variants)",
-  "order": 46,
-  "name": "HELM",
-  "citeKeys": [
-   "yang2026beyondego"
-  ],
-  "nameMarks": [],
-  "year": "2026",
-  "fields": {
-   "tasks": "5",
-   "obs": "Ego+exo RGB, prop.",
-   "actionSource": "cuRobo planning",
-   "labels": "Task text",
-   "traj": "500",
-   "hours": "–"
-  },
-  "hoursRaw": "–",
-  "hours": null,
-  "hoursFlags": {},
-  "table": "table41d-approved.tex",
-  "tableNo": "A.4",
-  "section": "4.1.4",
-  "officialUrl": "https://arxiv.org/abs/2611.27047",
-  "thumb": "assets/datasets/thumbs/sim-helm.webp",
-  "thumbSize": [
-   480,
-   270
-  ],
-  "thumbProvenance": {
-   "pageUrl": "https://arxiv.org/html/2611.27047v1",
-   "imageUrl": "https://arxiv.org/html/2611.27047v1/t1_exo.jpg",
-   "kind": "paper-figure"
-  },
-  "simFrames": [
-   {
-    "src": "assets/datasets/simfilm/sim-helm-1.webp",
-    "size": [
-     640,
-     360
-    ],
-    "pageUrl": "https://arxiv.org/html/2611.27047v1",
-    "imageUrl": "https://arxiv.org/html/2611.27047v1/t1_exo.jpg",
-    "kind": "paper-figure",
-    "caption": "Task T1, exocentric view (paper Fig. 3)"
-   },
-   {
-    "src": "assets/datasets/simfilm/sim-helm-2.webp",
-    "size": [
-     640,
-     360
-    ],
-    "pageUrl": "https://arxiv.org/html/2611.27047v1",
-    "imageUrl": "https://arxiv.org/html/2611.27047v1/t3_exo.jpg",
-    "kind": "paper-figure",
-    "caption": "Task T3, exocentric view (paper Fig. 3)"
-   },
-   {
-    "src": "assets/datasets/simfilm/sim-helm-3.webp",
-    "size": [
-     640,
-     360
-    ],
-    "pageUrl": "https://arxiv.org/html/2611.27047v1",
-    "imageUrl": "https://arxiv.org/html/2611.27047v1/t1_ego.jpg",
-    "kind": "paper-figure",
-    "caption": "Task T1, egocentric view (paper Fig. 3)"
    }
   ]
  }

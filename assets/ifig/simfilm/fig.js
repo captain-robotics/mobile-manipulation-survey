@@ -794,7 +794,7 @@ export function mount(container, opts = {}) {
   resize.observe(root);
   document.addEventListener('visibilitychange', sync, { signal });
   motion.addEventListener('change', updateMotion, { signal });
-  fetch(new URL('data/datasets-latest.json?v=20261221-r12',base), { signal })
+  fetch(new URL('data/datasets-latest.json?v=20261222-r13',base), { signal })
     .then(res => res.json()).then(data => {
       if (signal.aborted) return;
       rows = data.filter(d => d.source === 'sim').sort((a,b) => a.order - b.order)

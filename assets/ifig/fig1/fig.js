@@ -100,6 +100,7 @@ const challengeShort = ['Long-Horizon Coordination', 'Whole-Body Dynamics', 'Saf
   'Cross-Embodiment Representations', 'Data Scaling & Continual Learning', 'Diagnostic Evaluation'];
 // Radar axes clockwise from the top, values = best reported success (%) in Fig. 13 / Intro.pdf
 // (R12, 21 Dec: "Instruction Generalization" -> "Generalization", 46.2 / 44.6 per appendix Tab. C.1).
+// (R13, 22 Dec: Long-Horizon Planning agent 48.2 -> 60.8, GPT-Ada, as in the 22 Dec Intro.pdf and Tab. C.1.)
 const radar = [
   { key: ['Active Perception', '主动感知'], agent: 40.0, non: null },
   { key: ['Memory', '记忆'], agent: 24.2, non: 16.2 },
@@ -107,7 +108,7 @@ const radar = [
   { key: ['Whole-Body Coordination', '全身协同'], agent: null, non: 55.67 },
   { key: ['Human-Robot Interaction', '人机交互'], agent: null, non: 71.79 },
   { key: ['Generalization', '泛化'], agent: 46.2, non: 44.6 },
-  { key: ['Long-Horizon Planning', '长时程规划'], agent: 48.2, non: 41.2 },
+  { key: ['Long-Horizon Planning', '长时程规划'], agent: 60.8, non: 41.2 },
 ];
 
 // ---------------------------------------------------------------- steps

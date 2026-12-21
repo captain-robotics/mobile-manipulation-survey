@@ -36,6 +36,14 @@
   fill: var(--page);
 }
 .ifig-fig2grow .f2g-bead { stroke: var(--page); stroke-width: 1.75; }
+/* R12 PI item 6: one growing bud per trunk, in the trunk's own colour (same head as
+   the idle bead). Under a PAC spotlight the other two buds dim like their trunks. */
+.ifig-fig2grow .f2g-bud-head { fill: var(--bud); stroke: var(--page); stroke-width: 1.75; }
+.ifig-fig2grow .f2g-bud-halo { fill: var(--bud); opacity: .2; }
+.ifig-fig2grow .f2g-art[data-f2g-pac] .f2g-bud-body { opacity: .22; }
+.ifig-fig2grow .f2g-art[data-f2g-pac="planning"] .f2g-bud-body[data-layer="planning"],
+.ifig-fig2grow .f2g-art[data-f2g-pac="acting"] .f2g-bud-body[data-layer="acting"],
+.ifig-fig2grow .f2g-art[data-f2g-pac="controlling"] .f2g-bud-body[data-layer="controlling"] { opacity: 1; }
 .ifig-fig2grow .f2g-ring { fill: none; stroke: var(--highlight); }
 .ifig-fig2grow .f2g-star {
   fill: var(--highlight);
@@ -247,7 +255,9 @@ html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
   overflow: hidden;
 }
 /* R6b §D.3: below an 860 px article column the timeline keeps an 880 px stage
-   and pans, instead of shrinking its labels. Phones keep the wider 960 px stage below. */
+   and pans, instead of shrinking its labels. Phones keep the wider 960 px stage below.
+   R12: the paper figure grew from 1440 to 1507.5 units wide; both minimums scale by
+   1507.5/1440 so printed labels keep their size (922 and 1005 px). */
 @container article-col (max-width: 860px) {
   .ifig-fig2grow .f2g-pane {
     overflow-x: auto;
@@ -259,7 +269,7 @@ html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
   .ifig-fig2grow .f2g-pane:not(.f2g-at-end) {
     mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
   }
-  .ifig-fig2grow .timeline-stage { min-width: 880px; }
+  .ifig-fig2grow .timeline-stage { min-width: 922px; }
 }
 @media (max-width: 640px) {
   .ifig-fig2grow .f2g-pane {
@@ -273,7 +283,7 @@ html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
   .ifig-fig2grow .f2g-pane:not(.f2g-at-end) {
     mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
   }
-  .ifig-fig2grow .timeline-stage { min-width: 960px; }
+  .ifig-fig2grow .timeline-stage { min-width: 1005px; }
   .ifig-fig2grow .timeline-toolbar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

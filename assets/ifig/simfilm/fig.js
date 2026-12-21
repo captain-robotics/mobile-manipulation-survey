@@ -1,6 +1,10 @@
 // Table A.4 · one scene per entry, ordered exactly as in the appendix.
 // The Chinese field vocabulary follows DATASET_VALUES_ZH in the site.
 const ZH = {
+  'Ego+exo RGB, prop.': '第一+外部视角 RGB、本体感知',
+  'Retargeting+RL': '重定向+强化学习',
+  'cuRobo planning': 'cuRobo 规划',
+  'Task IDs, contact': '任务 ID、接触',
   'H+W RGB, prop.': '头/腕 RGB、本体感知',
   'E RGB, prop.': '第一人称 RGB、本体感知',
   'E RGB, robot state': '第一人称 RGB、机器人状态',
@@ -790,7 +794,7 @@ export function mount(container, opts = {}) {
   resize.observe(root);
   document.addEventListener('visibilitychange', sync, { signal });
   motion.addEventListener('change', updateMotion, { signal });
-  fetch(new URL('data/datasets-latest.json?v=20261221-r10',base), { signal })
+  fetch(new URL('data/datasets-latest.json?v=20261221-r12',base), { signal })
     .then(res => res.json()).then(data => {
       if (signal.aborted) return;
       rows = data.filter(d => d.source === 'sim').sort((a,b) => a.order - b.order)

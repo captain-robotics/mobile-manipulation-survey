@@ -55,7 +55,7 @@ const AXES = [
 ];
 const shapes = [
   'M-4 0a4 4 0 1 1 8 0a4 4 0 1 1 -8 0',
-  'M0 -5L5 0 0 5 -5 0Z', 'M0 -5L5 4H-5Z', 'M-3.8 -3.8h7.6v7.6h-7.6Z',
+  'M0 -5L5 0 0 5 -5 0Z', 'M-2.5 -4.33H2.5L5 0 2.5 4.33H-2.5L-5 0Z', 'M-3.8 -3.8h7.6v7.6h-7.6Z',
 ];
 const levels = 'LMH';
 const clamp = x => Math.min(1, Math.max(0, x));
@@ -192,8 +192,6 @@ export function mount(container, opts = {}) {
 
   function band(s, i) {
     const table = `${t(['Table', '表'])} ${s.table}`;
-    const section = `§${s.section}`;
-    const dest = document.getElementById(s.section) ? '#' + s.section : '#tab-sources';
     return `<div class="band" data-tier="${i}">
       <button type="button" class="pyr" aria-label="${label(i)} · ${s.count}">
         ${pyramid(i)}
@@ -206,7 +204,6 @@ export function mount(container, opts = {}) {
             <span class="clip" style="--phase:${j*900}ms">${crop(ex)}</span><span>${t(ex)}</span></button>`).join('')}
         </div>
         <div class="refs"><strong>${label(i)}</strong>
-          <a href="${dest}" data-section>${section}</a>
           <a href="#datasets" data-table>${table}</a>
         </div>
       </div>
@@ -547,7 +544,7 @@ export function mount(container, opts = {}) {
   motion.addEventListener('change', updateMotion, { signal });
   connection?.addEventListener?.('change',syncClips,{signal});
   root.setAttribute('aria-busy','true');
-  fetch(new URL('data/datasets-latest.json?v=20261221-r10', base), { signal })
+  fetch(new URL('data/datasets-latest.json?v=20261221-r12', base), { signal })
     .then(res => res.json()).then(rows => {
       if (signal.aborted) return;
       tiers = SOURCES.map(s => {

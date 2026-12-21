@@ -167,7 +167,7 @@ const copy = {
       "short": {"en": "Curation", "zh": "治理"},
       "scope": {"en": "All sources", "zh": "全部来源"},
       "cap": {"en": "Curation validates actions and transitions, retains usable observations, and flags data for repair or quarantine.", "zh": "治理：校验动作与状态转移，保留可用观测，并标记待修复或需隔离的数据。"},
-      "paper": {"en": "An accurate reconstruction of human motion may still be infeasible for the target robot. … A failed attempt can teach a policy about the consequences of an action even when the action is a poor target for imitation. … When only the action labels are unreliable, they can be repaired or set aside while the images and task annotations remain available for training.", "zh": "即便人体运动重建准确，对目标机器人而言仍可能不可行。……一次失败的尝试即便不宜作为模仿目标，也能让策略了解动作的后果。……若仅动作标签不可靠，可修复或搁置这些标签，图像与任务标注仍可用于训练。"},
+      "paper": {"en": "An accurate reconstruction of human motion may still be infeasible for the target robot. … A failed attempt can teach a policy about the consequences of an action even when the action is a poor target for imitation. … Even a successful demonstration may yield unreliable action labels when retargeted to another robot. EgoCraft uses retargeting error to decide which recordings can supervise action prediction. Recordings with larger errors may still support prediction of future images, while failed reconstructions are discarded.", "zh": "即便人体运动重建准确，对目标机器人而言仍可能不可行。……一次失败的尝试即便不宜作为模仿目标，也能让策略了解动作的后果。……即便是成功的示范，重定向到另一台机器人时也可能产生不可靠的动作标签。EgoCraft 依据重定向误差决定哪些录制可用于监督动作预测；误差较大的录制仍可用于预测未来图像，而重建失败的录制则被丢弃。"},
       "labels": {
         "validIn": ["Valid actions or transitions, including failures", "有效的动作或状态转移（含失败）"],
         "validOut": ["Action / Transition Data", "动作 / 状态转移数据"],
@@ -186,8 +186,8 @@ const records = [
 ];
 const outputs = [
   ['Recovery demo + offline-RL transitions', '恢复示教 + 离线 RL 转移'],
-  ['Images + task annotations kept', '保留图像与任务标注'],
-  ['Repair or set aside', '修复或搁置']
+  ['Future-image prediction only', '仅用于未来图像预测'],
+  ['Discard failed reconstructions', '丢弃重建失败的记录']
 ];
 const dwell = [4600,5400,4800,5000,5400,6200,4800];
 const beats = ['t₁','t₂','t₃','t₄'];

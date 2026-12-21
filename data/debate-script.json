@@ -1,142 +1,146 @@
 {
- "_source": "Section 3.3 comparison of tool-using generalists and action-native specialists. The opening statements follow Fig. 5.",
- "question": {
-  "speaker": "moderator",
-  "en": "How should a robot coordinate its base and arm? Should it use a generalist that calls tools or a specialist that predicts actions directly?",
-  "zh": "机器人怎样才能协调底盘和手臂的运动？是让通用模型调用工具，还是让专用模型直接预测动作？",
-  "cite": []
- },
- "openings": [
-  {
-   "speaker": "generalist",
-   "lead": "Generalists with tools suffice!",
-   "en": "Generalists with tools suffice! They can coordinate motion through tools and code.",
-   "leadZh": "通用模型 + 工具就够了！",
-   "zh": "通用模型 + 工具就够了！借助工具与代码可以协调运动。",
-   "from": "Fig. 5 bubble"
+  "_source": "Section 3.3 comparison of tool-using generalists and action-native specialists. The opening statements follow Fig. 5.",
+  "question": {
+    "speaker": "moderator",
+    "en": "How should a robot coordinate its base and arm? Should it use a generalist that calls tools or a specialist that predicts actions directly?",
+    "zh": "机器人怎样才能协调底盘和手臂的运动？是让通用模型调用工具，还是让专用模型直接预测动作？",
+    "cite": []
   },
-  {
-   "speaker": "specialist",
-   "lead": "Native actions are essential!",
-   "en": "Native actions are essential! Dexterous coordination demands a model that learns to act.",
-   "leadZh": "原生动作必不可少！",
-   "zh": "原生动作必不可少！灵巧协同离不开学会行动的模型。",
-   "from": "Fig. 5 bubble"
-  }
- ],
- "rounds": [
-  {
-   "id": "generalization",
-   "title": {
-    "en": "Control approach",
-    "zh": "控制方式"
-   },
-   "kicker": {
-    "en": "How does a plan become a robot command?",
-    "zh": "模型怎样把计划变成机器人指令？"
-   },
-   "turns": [
+  "openings": [
     {
-     "speaker": "generalist",
-     "en": "Frontier LLMs can reason across tasks and use tools to turn plans into robot commands.",
-     "zh": "前沿大语言模型能跨任务推理，并调用工具将计划转化为机器人指令。",
-     "lead": "use tools to turn plans into robot commands",
-     "leadZh": "调用工具将计划转化为机器人指令",
-     "cite": [
-      "cheng2026context",
-      "zhang2026astra",
-      "song2026mobilerua"
-     ],
-     "src": "Sec3-3"
+      "speaker": "generalist",
+      "lead": "Generalists with tools suffice!",
+      "en": "Generalists with tools suffice! They can coordinate motion through tools and code.",
+      "leadZh": "通用模型 + 工具就够了！",
+      "zh": "通用模型 + 工具就够了！借助工具与代码可以协调运动。",
+      "from": "Fig. 5 bubble"
     },
     {
-     "speaker": "specialist",
-     "en": "Treating actions as a native VLM modality combines open-world reasoning with direct control.",
-     "zh": "将动作作为视觉语言模型的原生模态，可以把开放世界推理与直接控制结合起来。",
-     "lead": "combines open-world reasoning with direct control",
-     "leadZh": "把开放世界推理与直接控制结合起来",
-     "cite": [
-      "xue2026ora",
-      "pi2026pi1"
-     ],
-     "src": "Sec3-3"
+      "speaker": "specialist",
+      "lead": "Native actions are essential!",
+      "en": "Native actions are essential! Dexterous coordination demands a model that learns to act.",
+      "leadZh": "原生动作必不可少！",
+      "zh": "原生动作必不可少！灵巧协同离不开学会行动的模型。",
+      "from": "Fig. 5 bubble"
     }
-   ]
-  },
-  {
-   "id": "scaling",
-   "title": {
-    "en": "Data and scaling",
-    "zh": "数据与规模化"
-   },
-   "kicker": {
-    "en": "Where can we get more training data, and how does scaling up help?",
-    "zh": "训练数据从哪里来？扩大规模能带来什么？"
-   },
-   "turns": [
+  ],
+  "rounds": [
     {
-     "speaker": "generalist",
-     "en": "Scaling laws are better established for LLMs than for robot data, making general-purpose models a promising foundation.",
-     "zh": "与机器人数据相比，大语言模型的规模化规律更明确，因此通用模型有望为机器人控制奠定基础。",
-     "lead": "Scaling laws are better established for LLMs",
-     "leadZh": "大语言模型的规模化规律更明确",
-     "cite": [],
-     "src": "Sec3-3"
+      "id": "generalization",
+      "title": {
+        "en": "Control approach",
+        "zh": "控制方式"
+      },
+      "kicker": {
+        "en": "How does a plan become a robot command?",
+        "zh": "模型怎样把计划变成机器人指令？"
+      },
+      "turns": [
+        {
+          "speaker": "generalist",
+          "en": "Frontier LLMs can reason across tasks and use tools to turn plans into robot commands.",
+          "zh": "前沿大语言模型能跨任务推理，并调用工具将计划转化为机器人指令。",
+          "lead": "use tools to turn plans into robot commands",
+          "leadZh": "调用工具将计划转化为机器人指令",
+          "cite": [
+            "cheng2026context",
+            "zhang2026astra",
+            "song2026mobilerua",
+            "ren2026atlas",
+            "liu2026agenthoi"
+          ],
+          "src": "Sec3-3"
+        },
+        {
+          "speaker": "specialist",
+          "en": "Treating actions as a native VLM modality combines open-world reasoning with direct control.",
+          "zh": "将动作作为视觉语言模型的原生模态，可以把开放世界推理与直接控制结合起来。",
+          "lead": "combines open-world reasoning with direct control",
+          "leadZh": "把开放世界推理与直接控制结合起来",
+          "cite": [
+            "xue2026ora",
+            "pi2026pi1"
+          ],
+          "src": "Sec3-3"
+        }
+      ]
     },
     {
-     "speaker": "specialist",
-     "en": "LLMs are getting better at modeling physical interactions, which could help generate more training data for action policies.",
-     "zh": "大语言模型对物理交互的建模能力不断增强，有望为动作策略生成更多训练数据。",
-     "lead": "generate more training data for action policies",
-     "leadZh": "为动作策略生成更多训练数据",
-     "cite": [],
-     "src": "Sec3-3"
-    }
-   ]
-  },
-  {
-   "id": "realtime",
-   "title": {
-    "en": "Real-time response",
-    "zh": "实时响应"
-   },
-   "kicker": {
-    "en": "How quickly can the robot adjust its movements?",
-    "zh": "机器人能多快地调整动作？"
-   },
-   "turns": [
-    {
-     "speaker": "generalist",
-     "en": "Streaming inference and post-training are reducing response latency, with some robot agents now generating tool calls in under a second.",
-     "zh": "流式推理与模型后训练正在缩短智能体的响应延迟，部分机器人智能体已能在一秒内生成工具调用指令。",
-     "lead": "Streaming inference and post-training",
-     "leadZh": "流式推理与模型后训练",
-     "cite": [
-      "openai2026skydive",
-      "guo2026fastrua"
-     ],
-     "src": "Sec3-3"
+      "id": "scaling",
+      "title": {
+        "en": "Data and scaling",
+        "zh": "数据与规模化"
+      },
+      "kicker": {
+        "en": "Where can we get more training data, and how does scaling up help?",
+        "zh": "训练数据从哪里来？扩大规模能带来什么？"
+      },
+      "turns": [
+        {
+          "speaker": "generalist",
+          "en": "Scaling laws are better established for LLMs than for robot data, making general-purpose models a promising foundation.",
+          "zh": "与机器人数据相比，大语言模型的规模化规律更明确，因此通用模型有望为机器人控制奠定基础。",
+          "lead": "Scaling laws are better established for LLMs",
+          "leadZh": "大语言模型的规模化规律更明确",
+          "cite": [],
+          "src": "Sec3-3"
+        },
+        {
+          "speaker": "specialist",
+          "en": "Foundation models are getting better at 3D scene modeling and building simulations, so scalable simulated experience can supply more training data for action-native models.",
+          "zh": "基础模型在三维场景建模与自动构建仿真方面不断增强，可扩展的仿真经验有望为原生动作模型提供更多训练数据。",
+          "lead": "supply more training data for action-native models",
+          "leadZh": "为原生动作模型提供更多训练数据",
+          "cite": [
+            "sec4cao2026narcissus"
+          ],
+          "src": "Sec3-3"
+        }
+      ]
     },
     {
-     "speaker": "specialist",
-     "en": "Fine manipulation requires rapid, continuous corrections that action policies can learn directly.",
-     "zh": "精细操作需要快速、持续地修正动作，动作策略可以直接学会这些调整。",
-     "lead": "rapid, continuous corrections",
-     "leadZh": "快速、持续地修正动作",
-     "cite": [],
-     "src": "Sec3-3"
+      "id": "realtime",
+      "title": {
+        "en": "Real-time response",
+        "zh": "实时响应"
+      },
+      "kicker": {
+        "en": "How quickly can the robot adjust its movements?",
+        "zh": "机器人能多快地调整动作？"
+      },
+      "turns": [
+        {
+          "speaker": "generalist",
+          "en": "Streaming inference and post-training are reducing response latency, with some robot agents now generating robot commands in under a second.",
+          "zh": "流式推理与模型后训练正在缩短智能体的响应延迟，部分机器人智能体已能在一秒内生成机器人指令。",
+          "lead": "Streaming inference and post-training",
+          "leadZh": "流式推理与模型后训练",
+          "cite": [
+            "openai2026skydive",
+            "guo2026fastrua"
+          ],
+          "src": "Sec3-3"
+        },
+        {
+          "speaker": "specialist",
+          "en": "Coupled base–arm adjustments, such as matching wrist angle, pulling force, and base speed as contact changes, need fast sensorimotor reflexes that action policies can learn directly.",
+          "zh": "底盘与手臂的耦合调整（例如随接触变化协调腕部角度、拉力与底盘速度）需要快速的感觉运动反射，动作策略可以直接学会。",
+          "lead": "fast sensorimotor reflexes",
+          "leadZh": "快速的感觉运动反射",
+          "cite": [],
+          "src": "Sec3-3"
+        }
+      ]
     }
-   ]
-  }
- ],
- "closing": {
-  "speaker": "moderator",
-  "lead": "remains an open question",
-  "en": "Which approach will work best for real-time, dexterous mobile manipulation remains an open question.",
-  "leadZh": "仍是一个开放问题",
-  "zh": "哪条路线更适合需要实时响应的灵巧移动操作，仍是一个开放问题。",
-  "cite": []
- },
- "caption": "Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can predict motion directly.",
- "captionZh": "调用工具的通用模型 vs. 原生输出动作的专用模型。通用模型借助工具或程序协调运动（左）；机器人专用模型则在学习语言的同时习得原生动作预测能力（右）。两种设计均支持跨层能力：专用模型可跨任务推理，通用模型也可直接预测运动。"
+  ],
+  "closing": {
+    "speaker": "moderator",
+    "lead": "remains an open question",
+    "en": "Which approach will work best for real-time, dexterous mobile manipulation remains an open question.",
+    "leadZh": "仍是一个开放问题",
+    "zh": "哪条路线更适合需要实时响应的灵巧移动操作，仍是一个开放问题。",
+    "cite": []
+  },
+  "caption": "Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can predict motion directly.",
+  "captionZh": "调用工具的通用模型 vs. 原生输出动作的专用模型。通用模型借助工具或程序协调运动（左）；机器人专用模型则在学习语言的同时习得原生动作预测能力（右）。两种设计均支持跨层能力：专用模型可跨任务推理，通用模型也可直接预测运动。"
 }

@@ -1,4 +1,10 @@
-const WIDTH = 1440, HEIGHT = 838.8, SWEEP = 5200, END = 5600;
+// R12: the 21 Dec paper figure is 1507.5 × 838.8 (was 1440). buildArt checks the
+// geometry file against these numbers and keeps the static figure on a mismatch.
+const WIDTH = 1507.5, HEIGHT = 838.8, SWEEP = 5200, END = 5600;
+// R12 PI item 6 ("想要3个树枝都一起动"): each trunk carries its own growing tip, all
+// three locked to the same front. TIP_LAG puts the bud on the faint end of the 56-unit
+// reveal feather, so it reads as the point where that trunk is being drawn.
+const TIP_LAG = 14;
 // Lit stars mark every paper from the newest month in the figure (PI R9 item 6:
 // all of December, not only the rightmost column). Months come from the `date`
 // field in timeline-anim.json (the printed figure's date column), never from links.
@@ -92,6 +98,10 @@ function svgEl(name, attrs = {}, parent) {
 
 function buildArt(svg, data, geometry) {
   const { junctions } = geometry;
+  if (geometry.viewBox?.[0] !== WIDTH || geometry.viewBox?.[1] !== HEIGHT ||
+      data.viewBox?.[0] !== WIDTH || geometry.nodes.length !== data.nodes.length) {
+    throw new Error('Timeline geometry and module width differ');
+  }
   const newest = newestMonth(geometry.nodes);
   svg.classList.add('f2g-art');
   svg.setAttribute('aria-hidden', 'true');
@@ -137,6 +147,38 @@ function buildArt(svg, data, geometry) {
 
   const line = svgEl('line', { class: 'f2g-line', y1: 18, y2: 802 });
   ink.after(line);
+  // One bud per trunk. Sample each centre track once into an x-monotone table so a
+  // frame costs a binary search, never getPointAtLength.
+  const buds = svgEl('g', { class: 'f2g-buds' });
+  line.after(buds);
+  const growTips = tracks.map(({ path, length }) => {
+    const count = 480, xs = new Float32Array(count + 1), ys = new Float32Array(count + 1);
+    let reach = -Infinity;
+    for (let i = 0; i <= count; i++) {
+      const pt = path.getPointAtLength(length * i / count);
+      xs[i] = reach = Math.max(reach, pt.x);
+      ys[i] = pt.y;
+    }
+    const el = svgEl('g', { class: 'f2g-bud', opacity: 0 }, buds);
+    const body = svgEl('g', { class: 'f2g-bud-body', 'data-layer': path.dataset.layer }, el);
+    body.style.setProperty('--bud', `var(--${path.dataset.layer})`);
+    const halo = svgEl('circle', { class: 'f2g-bud-halo', r: 12 }, body);
+    svgEl('circle', { class: 'f2g-bud-head', r: 5 }, body);
+    return { el, halo, xs, ys, count, end: reach };
+  });
+  function budAt(tip, x) {
+    const { xs, ys, count } = tip;
+    if (x <= xs[0]) return [xs[0], ys[0]];
+    if (x >= tip.end) return [tip.end, ys[count]];
+    let low = 0, high = count;
+    while (high - low > 1) {
+      const mid = (low + high) >> 1;
+      if (xs[mid] < x) low = mid;
+      else high = mid;
+    }
+    const f = (x - xs[low]) / Math.max(1e-6, xs[high] - xs[low]);
+    return [x, ys[low] + (ys[high] - ys[low]) * f];
+  }
   const badge = svgEl('g', { class: 'f2g-badge' }, svg);
   // Center the badge on y = -6. The first printed row begins at y = 4.1.
   const card = svgEl('rect', { y: -9, height: 18, rx: 5 }, badge);
@@ -285,7 +327,19 @@ function buildArt(svg, data, geometry) {
       }
       const alpha = clamp(t/180) * clamp((END-t)/400);
       line.setAttribute('transform', translate(x, 0));
-      line.setAttribute('opacity', alpha);
+      // R12: the ruler steps back so the three trunk buds carry the growth.
+      line.setAttribute('opacity', .45 * alpha);
+      const budX = Math.max(48, x-8) - TIP_LAG;
+      const swell = 1 + .14 * Math.sin(t / 150);
+      for (const tip of growTips) {
+        if (alpha <= 0 && tip.alpha === 0) continue;
+        tip.alpha = alpha;
+        tip.el.setAttribute('opacity', alpha);
+        if (alpha <= 0) continue;
+        const [bx, by] = budAt(tip, budX);
+        tip.el.setAttribute('transform', translate(bx, by));
+        tip.halo.setAttribute('transform', `scale(${swell})`);
+      }
       badge.setAttribute('opacity', alpha);
       const w = era.length > 4 ? 96 : 56;
       if (text.textContent !== era) {
@@ -608,9 +662,9 @@ export function mount(stage, opts = {}) {
 
   async function enhance() {
     const [xml, geometry, papers] = await Promise.all([
-      load(new URL('./timeline-anim.svg', import.meta.url), 'text'),
-      load(new URL('./timeline-anim.json', import.meta.url)),
-      load(new URL('data/timeline-nodes.json', opts.siteRoot || document.baseURI))
+      load(new URL('./timeline-anim.svg?v=20261221-r12', import.meta.url), 'text'),
+      load(new URL('./timeline-anim.json?v=20261221-r12', import.meta.url)),
+      load(new URL('data/timeline-nodes.json?v=20261221-r12', opts.siteRoot || document.baseURI))
     ]);
     if (signal.aborted) return;
     const vector = new DOMParser().parseFromString(xml, 'image/svg+xml').documentElement;

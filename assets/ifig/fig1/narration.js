@@ -98,8 +98,8 @@ export const chapters = [
       },
       {
         "region": "q3.benchmarks",
-        "en": "Section 6 compares agent-based and non-agent-based systems across seven capabilities, omitting line segments where results are unavailable (full results in Fig. 13);",
-        "zh": "第 6 节在七项能力上比较基于智能体与非智能体的系统，无结果处省略连线（完整结果见图 13）；"
+        "en": "Section 6 summarizes agent-based and non-agent-based systems across seven capabilities, with paired results for only three and line segments omitted where results are unavailable (full results in Fig. 13);",
+        "zh": "第 6 节汇总基于智能体与非智能体系统在七项能力上的表现，其中仅三项有成对结果，无结果处省略连线（完整结果见图 13）；"
       },
       {
         "region": "q3.applications",

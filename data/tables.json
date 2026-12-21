@@ -213,7 +213,7 @@
   {
    "source": "Robot Teleoperation",
    "group": "Wheeled mobile manipulators",
-   "name": "RoboMatchᵇ",
+   "name": "RoboMatch",
    "citeId": "liu2026robomatch",
    "year": "2026",
    "fields": {
@@ -228,7 +228,7 @@
   {
    "source": "Robot Teleoperation",
    "group": "Bipedal humanoids",
-   "name": "Humanoid Everyday",
+   "name": "Humanoid Everydayᵇ",
    "citeId": "tblhumanoideveryday2025",
    "year": "2025",
    "fields": {
@@ -1727,7 +1727,7 @@
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "MimicGen",
+   "name": "MimicGenᵇ",
    "citeId": "sec4mandlekar2023mimicgen",
    "year": "2023",
    "fields": {
@@ -1787,7 +1787,7 @@
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "MobileH2R (n0)",
+   "name": "MobileH2R",
    "citeId": "tblsim250104595",
    "year": "2025",
    "fields": {
@@ -1847,7 +1847,7 @@
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "EBench",
+   "name": "EBenchᵇ",
    "citeId": "sec5gao2026ebench",
    "year": "2026",
    "fields": {
@@ -1907,7 +1907,7 @@
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "MolmoBot-Data",
+   "name": "MolmoBot-Dataᵇ",
    "citeId": "new25arxiv260316861",
    "year": "2026",
    "fields": {
@@ -1982,7 +1982,7 @@
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "RoboCasa365",
+   "name": "RoboCasa365ᵇ",
    "citeId": "sec5nasiriany2026robocasa365",
    "year": "2026",
    "fields": {
@@ -2057,7 +2057,7 @@
   {
    "source": "Simulation Data",
    "group": "Humanoids (including floating-base variants)",
-   "name": "DexMimicGen (BiGym)",
+   "name": "DexMimicGen",
    "citeId": "tblsim241024185",
    "year": "2025",
    "fields": {
@@ -2201,6 +2201,21 @@
     "generation": "VR teleop.",
     "labels": "Task IDs/stages",
     "trajectories": "2,200†",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Humanoids (including floating-base variants)",
+   "name": "Emelia",
+   "citeId": "xu2026emelia",
+   "year": "2026",
+   "fields": {
+    "tasks": "5",
+    "observations": "Robot/obj. state",
+    "generation": "Retargeting+RL",
+    "labels": "Task IDs, contact",
+    "trajectories": "7,556",
     "hours": "—"
    }
   },
@@ -2351,6 +2366,21 @@
     "generation": "Demo adapt.+track",
     "labels": "Task stages",
     "trajectories": "4,800",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Humanoids (including floating-base variants)",
+   "name": "HELM",
+   "citeId": "yang2026beyondego",
+   "year": "2026",
+   "fields": {
+    "tasks": "5",
+    "observations": "Ego+exo RGB, prop.",
+    "generation": "cuRobo planning",
+    "labels": "Task text",
+    "trajectories": "500",
     "hours": "—"
    }
   },

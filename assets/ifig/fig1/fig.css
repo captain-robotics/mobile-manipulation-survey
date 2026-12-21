@@ -57,6 +57,9 @@
 .ifig-fig1 .f1-play .f1-i-pause, .ifig-fig1 .f1-play.is-playing .f1-i-play { display: none; }
 .ifig-fig1 .f1-play.is-playing .f1-i-pause { display: inline; }
 .ifig-fig1.is-held .f1-play { border-style: dashed; }
+/* R12: optional voice narration toggle (speaker; waves when on, cross when off). */
+.ifig-fig1 .f1-voice .f1-i-on, .ifig-fig1 .f1-voice[aria-pressed="true"] .f1-i-off { display: none; }
+.ifig-fig1 .f1-voice[aria-pressed="true"] .f1-i-on { display: inline; }
 
 /* ---------- viewport + camera stage ---------- */
 .ifig-fig1 .f1-window { position: relative; }
@@ -559,7 +562,11 @@
 }
 .ifig-fig1 .f1-script { flex: 1; min-width: 0; }
 .ifig-fig1 .f1-meta {
-  margin-bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 9px;
+  margin-bottom: 5px;
   font: 600 11px/1.4 var(--font-mono);
   color: var(--f1-text);
   text-transform: uppercase;
@@ -568,9 +575,43 @@
 .ifig-fig1 .f1-sentence {
   color: var(--ink);
   min-height: 2.84em;
-  font: 460 16px/1.42 var(--font-sans);
+  font: 520 17px/1.42 var(--font-sans);
   text-wrap: pretty;
 }
+/* R12 item 4: a small "Guided tour" kicker says what the bar is; its three bars
+   move while the tour plays (or is read aloud) and rest when it is paused. */
+.ifig-fig1 .f1-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 19px;
+  padding: 0 8px 0 7px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--f1-color) 13%, transparent);
+  color: var(--f1-text);
+  font: 650 10.5px/1 var(--font-sans);
+  letter-spacing: .02em;
+  text-transform: none;
+  white-space: nowrap;
+  transition: background-color 320ms ease, color 320ms ease;
+}
+.ifig-fig1 .f1-eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 9px; }
+.ifig-fig1 .f1-eq b {
+  width: 2px;
+  height: 9px;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: 50% 100%;
+  transform: scaleY(.45);
+  opacity: .75;
+}
+.ifig-fig1 .f1-eq b:nth-child(2) { transform: scaleY(.8); }
+.ifig-fig1 .f1-eq b:nth-child(3) { transform: scaleY(.6); }
+.ifig-fig1.is-running .f1-eq b, .ifig-fig1.is-speaking .f1-eq b { opacity: 1; animation: f1-eq 820ms ease-in-out infinite alternate; }
+.ifig-fig1.is-running .f1-eq b:nth-child(2), .ifig-fig1.is-speaking .f1-eq b:nth-child(2) { animation-delay: -560ms; }
+.ifig-fig1.is-running .f1-eq b:nth-child(3), .ifig-fig1.is-speaking .f1-eq b:nth-child(3) { animation-delay: -280ms; }
+@keyframes f1-eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .ifig-fig1 .f1-eq b { animation: none !important; } }
 .ifig-fig1 .ifig-readout-link { padding: 9px 0; align-self: center; }
 .ifig-fig1 .f1-track, .ifig-fig1 .f1-rail { display: flex; }
 .ifig-fig1 .f1-track { gap: 16px; margin-top: 8px; }
@@ -625,7 +666,7 @@
   .ifig-fig1 .f1-counter { display: none; }
   .ifig-fig1 .f1-caption { padding-inline: 2px; }
   .ifig-fig1 .f1-meta { font-size: 10.5px; }
-  .ifig-fig1 .f1-sentence { font-size: 15px; }
+  .ifig-fig1 .f1-sentence { font-size: 16px; }
 }
 @container (max-width: 735px) {
   .ifig-fig1 .ifig-bar { margin-bottom: 9px; }
@@ -693,9 +734,11 @@
   .ifig-fig1 .f1-transport .ifig-btn { flex: 1; padding: 0 5px; }
   .ifig-fig1 .f1-transport .icon-only { flex: .6; }
   .ifig-fig1 .f1-hold { order: 9; flex-basis: 100%; text-align: center; margin-top: 4px; }
+  .ifig-fig1 .f1-transport .f1-voice { flex: .6; }
+  .ifig-fig1 .f1-voice span { display: none; }
   .ifig-fig1 .f1-caption { margin-top: 6px; padding: 8px 0 0; }
   .ifig-fig1 .f1-meta { letter-spacing: .01em; }
-  .ifig-fig1 .f1-sentence { font-size: 14.5px; }
+  .ifig-fig1 .f1-sentence { font-size: 15px; }
   .ifig-fig1 .f1-rail { gap: 1.5px; }
 }
 @container (max-width: 380px) {
@@ -705,3 +748,5 @@
 }
 .ifig-fig1.is-reduced *, .ifig-fig1.is-reduced .f1-stage > [data-region] { transition: none !important; }
 .ifig-fig1.is-reduced .f1-box[data-state="focus"], .ifig-fig1.is-reduced .is-lift { transform: none !important; }
+.ifig-fig1.is-reduced .f1-eq b { animation: none !important; }
+.ifig-fig1 .f1-voice[aria-pressed="true"] svg path:first-child { fill-opacity: .24; }

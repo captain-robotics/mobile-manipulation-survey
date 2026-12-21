@@ -1,8 +1,47 @@
 // Tables A.1–A.4 → Fig. 7. The scene owns all state, including its animation clock.
-const sources = ['teleop', 'sensorized', 'human', 'sim'];
-const short = ['Teleop', 'Sensorized', 'Human', 'Simulation'];
-const chinese = ['遥操作', '传感器示教', '人类视频', '仿真'];
-const glyphs = ['○', '◇', '△', '□'];
+// Sources run clockwise from 12 o'clock in the order of the paper figure (Figs/sunburst.pdf).
+const sources = ['human', 'teleop', 'sensorized', 'sim'];
+const short = ['Human', 'Teleop', 'Sensorized', 'Simulation'];
+const chinese = ['人类视频', '遥操作', '传感器示教', '仿真'];
+// Wedge titles as printed in the paper figure.
+const wedgeNames = [['Human', 'Video'], ['Real-Robot', 'Teleoperation'], ['Sensorized Human', 'Demonstrations'], ['Simulation']];
+const wedgeZh = ['人类视频', '真机遥操作', '传感器人类示教', '仿真'];
+const glyphs = ['⬡', '○', '◇', '□'];
+// Order and printed labels of Fig. 7 (paper, 21 Dec), read from the PDF text layer.
+// The drawing follows this list; hours, links and fields still come from the table data.
+const paper = {
+  human: [
+    ['HumanNet Ego', '~200,000 h'], ['HowTo100M', '134,472 h'], ['Egocentric-100K', '100,405 h'],
+    ['Human-1M-100K', '100,000 h'], ['ZEGO Core', '39,400 h'], ['HubEgo-100K', '30,120 h'],
+    ['RekaDaily-10k', '10,200 h'], ['RoboCap-10k', '10,008 h'], ['EgoSuite-Open100K', '10,000 h'],
+    ['EgoVerse', '4,003 h'], ['Ego4D v1', '3,670 h'], ['Open-AoE', '~2,000 h'],
+    ['Gen-HumanEgo', '1,848 h'], ['EgoLive', '1,680 h'], ['Ego-Exo4D v2', '1,286 h'],
+    ['Gen-HumanWholeBody', '600 h'], ['Assembly101', '513 h'], ['EPIC-KITCHENS-100', '100 h'],
+    ['CaptainCook4D', '95 h'], ['ATTACH', '52 h'], ['HD-EPIC', '41 h'], ['IKEA ASM', '~35 h'],
+    ['ENIGMA-51', '22 h'], ['MECCANO', '~7 h'], ['IndustReal', '6 h']
+  ],
+  teleop: [
+    ['AIRoA MoMa 5K', '5,025 h'], ['AgiBot World Beta', '2,976 h'], ['RoboMIND 2.0', '1,000+ h'],
+    ['PrimeBot (robot)', '532 h'], ['Galaxea Open-World', '500+ h'], ['HIW-500', '500+ h'],
+    ['UnifoLM WBT v3', '300+ h'], ['ManipArena', '~188 h'], ['ω-HOME', '40 h'], ['MM-30', '31 h'],
+    ['OpenHLM', '~12 h'], ['PanoVLA', '~6 h'], ['RoboMatch', '3† h'], ['WB-Datasets (III)', '3 h']
+  ],
+  sensorized: [
+    ['Awaken-Human (full)', '~50,000 h'], ['HiFi-UMI (full)', '20,000+ h'], ['GenRobot RealOmin', '13,000+ h'],
+    ['HumanCOIN', '12,500 h'], ['TacVerse', '1,400+ h'], ['Crobotia iUMI', '1,307 h'], ['EgoDex', '829 h'],
+    ['HiPHI', '618ᵐ h'], ['FastUMI-100K', '600 h'], ['BONES-SEED', '~288ᵐ h'], ['RoboMoCap', '200+ h'],
+    ['HoloAssist', '166 h'], ['EgoExplorer', '100 h'], ['UMI-Live', '~40 h'], ['EgoEMG', '26 h'],
+    ['CHAIRS', '17 h'], ['TRUMANS', '15+ h'], ['HOT3D', '~14 h'], ['OMOMO', '~10 h'], ['PULSE', '~10 h'],
+    ['HIMO', '9 h'], ['ParaHome', '8 h'], ['DexCap', '4† h'], ['HUMOTO', '2 h'], ['EgoHTR', '1 h']
+  ],
+  sim: [
+    ['Genie Sim 3.0', '10,000+ h'], ['SuperSONIC', '8,828 h'], ['MolmoBot-Data', '5,704 h'],
+    ['SimAction', '2,778 h'], ['RoboCasa365', '2,227† h'], ['BEHAVIOR 2026', '1,950 h'],
+    ['RoboHome', '~750 h'], ['FetchMan (bowl)', '~650 h'], ['SimDeploy', '460 h'], ['WANDA', '~248 h'],
+    ['PAMM', '~159 h'], ['MIKASA-Robo-MMM', '~147 h'], ['EBench', '91 h'], ['LocoManiLab (sim.)', '52 h'],
+    ['LocoMan', '42 h'], ['RoboCasa-Long', '~39 h'], ['Humanoid World', '~13 h'], ['G1 Factory', '~2 h']
+  ]
+};
 const groups = {
   'Wheeled mobile manipulators': ['Wheeled', '轮式', '轮式移动操作机器人'],
   'Bipedal humanoids': ['Bipedal', '双足', '双足人形机器人'],
@@ -23,9 +62,10 @@ const fieldNames = {
   contact: ['Contact', '接触'], arm: ['Arm', '机械臂'], motion: ['Motion', '运动'],
   obs: ['Observations', '观测'], actionSource: ['Action source', '动作来源'], labels: ['Labels', '标签']
 };
+// Marker key of the paper legend.
 const flagNames = {
-  lowerBound: ['+ Lower bound', '+ 下界'], approx: ['~ Approximate', '~ 约计'],
-  sumOfParts: ['† Sum of parts', '† 分项加和']
+  lowerBound: ['+', 'Lower bound', '下界'], approx: ['~', 'Approximate value', '约计'],
+  sumOfParts: ['†', 'Sum of reported parts', '分项加和'], mirrored: ['m', 'Includes mirrored copies', '含镜像副本']
 };
 const tau = Math.PI * 2;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -42,8 +82,36 @@ function url(href, root) {
   } catch { /* Missing project or image URL. */ }
   return '';
 }
+// Paper style for an entry the figure does not list yet: whole hours, then the markers.
+function printed(d) {
+  const f = d.hoursFlags || {}, h = d.hours;
+  const n = h >= 1 ? Math.round(h).toLocaleString('en-US') : String(+h.toPrecision(1));
+  return (f.approx ? '~' : '') + n + (f.lowerBound ? '+' : '') + (f.sumOfParts ? '†' : '') + (f.mirrored ? 'ᵐ' : '') + ' h';
+}
 function normalize(rows, siteRoot) {
-  const all = rows.slice().sort((a, b) => sources.indexOf(a.source) - sources.indexOf(b.source) || a.order - b.order);
+  const byName = new Map(rows.map(d => [d.name, d]));
+  const rank = new Map();
+  for (const d of rows) {
+    // The table extractor can parse "10K+" as 10. Use Fig. 7's expanded value.
+    if (d.name === 'Genie Sim 3.0' && d.hoursRaw === '10K+') {
+      d.hours = 10000;
+      d.hoursRaw = '10,000+';
+    }
+    d.hoursFlags = {...d.hoursFlags, mirrored: /\^m/.test(d.hoursRaw || '')};
+  }
+  for (const [source, list] of Object.entries(paper)) list.forEach(([name, label], i) => {
+    // The paper prints "LocoManiLab (sim.)" for the table's "LocoManiLab".
+    const d = byName.get(name) || byName.get(name.replace(/\s*\([^)]*\)$/, ''));
+    if (!d || d.source !== source || d.hours == null || rank.has(d)) return;
+    rank.set(d, i);
+    d.chartName = name;
+    d.label = label;
+  });
+  // Within a source: the paper's order (descending duration), entries the paper
+  // does not list yet by duration, then the entries without a duration in table order.
+  const tier = d => d.hours == null ? 2 : rank.has(d) ? 0 : 1;
+  const all = rows.slice().sort((a, b) => sources.indexOf(a.source) - sources.indexOf(b.source) ||
+    tier(a) - tier(b) || (tier(a) === 0 ? rank.get(a) - rank.get(b) : tier(a) === 1 ? b.hours - a.hours : a.order - b.order));
   const timed = [], rest = [];
   const counts = sources.map(() => [0, 0]);
   for (const [id, d] of all.entries()) {
@@ -53,15 +121,20 @@ function normalize(rows, siteRoot) {
     d.credit = url(d.thumbProvenance?.pageUrl);
     d.link = url(d.officialUrl);
     d.title = d.name.replace(/^(HiFi-UMI|Awaken-Human) \(full\)$/, '$1');
-    // The table extractor can parse "10K+" as 10. Use Fig. 7's expanded value.
-    if (d.name === 'Genie Sim 3.0' && d.hoursRaw === '10K+') {
-      d.hours = 10000;
-      d.hoursRaw = '10,000+';
-    }
-    d.duration = d.hours == null ? '' : strip(d.hoursRaw) + ' h';
+    d.chartName ??= d.name;
+    d.duration = d.hours == null ? '' : d.label ?? printed(d);
     const list = d.hours == null ? rest : timed;
     d.slot = list.push(d) - 1;
     counts[d.s][Number(d.hours == null)]++;
+  }
+  // Paper layout: Simulation fills the upper-left quadrant; the other three
+  // sources share the remaining 270° at one equal width per entry.
+  const nSim = counts[3][0], nOther = timed.length - nSim;
+  let at = 0;
+  for (const d of timed) {
+    const width = !nSim || !nOther ? tau / timed.length : d.source === 'sim' ? tau / 4 / nSim : tau * 3 / 4 / nOther;
+    d.a0 = at;
+    d.a1 = at += width;
   }
   // Distribute the original rows in clockwise source bands on a Fibonacci lattice.
   const lattice = all.map((_, i) => {
@@ -71,7 +144,6 @@ function normalize(rows, siteRoot) {
     return { x, y, z: r * Math.cos(a), angle: (Math.atan2(x, -y) + tau) % tau };
   }).sort((a, b) => a.angle - b.angle);
   // Interleave imagery and type on the visible hemisphere of each band.
-  // The arrangement changes with coverage. Table order stays intact in Fig. 7.
   let begin = 0;
   for (const [yes,no] of counts) {
     const end = begin + yes + no;
@@ -85,7 +157,7 @@ function normalize(rows, siteRoot) {
     begin = end;
   }
   all.forEach(d => {
-    d.angle = d.hours == null ? d.pos.angle : (d.slot + 0.5) * tau / timed.length;
+    d.angle = d.hours == null ? d.pos.angle : (d.a0 + d.a1) / 2;
   });
   return { all, counts, timed, rest, max: Math.max(...timed.map(d => d.hours)) };
 }
@@ -102,78 +174,82 @@ function arc(inner, outer, from, to) {
   const large = Number(to - from > Math.PI);
   return `M${point(inner, from)}L${point(outer, from)}A${outer} ${outer} 0 ${large} 1 ${point(outer, to)}L${point(inner, to)}A${inner} ${inner} 0 ${large} 0 ${point(inner, from)}Z`;
 }
-let chartUid = 0;
-// Radii and bar scale measured in the original 1536-unit vector figure.
-const base = 398, radius = 751;
+// A printed duration with its † and ᵐ markers raised, as in the paper.
+function hours(el, label, size) {
+  const lift = size * .36;
+  let raised = false;
+  for (const part of label.split(/([†ᵐ])/)) {
+    if (!part) continue;
+    const mark = part === '†' || part === 'ᵐ';
+    const attrs = mark ? {'font-size': size * .6, dy: -lift} : raised ? {dy: lift} : {};
+    svg(el, 'tspan', attrs, part === 'ᵐ' ? 'm' : part);
+    raised = mark;
+  }
+  return el;
+}
+// Radii measured on the paper figure (hub 101, sources 254, entries 578 pt),
+// scaled so the entries ring keeps its 751-unit radius in the 1536-unit view box.
+const hub = 131.5, base = 330.2, radius = 751;
 const scale = (value, max) => Math.log10(1 + value) / Math.log10(1 + max);
 function makeChart(chart, model, zh, compact, describe, selected) {
   const {timed, counts, max} = model;
-  const step = tau / timed.length, lang = +zh;
-  const uid = 'dur-' + (++chartUid) + '-';
   const entries = n => zh ? n + ' 条' : n + ' entries';
   chart.replaceChildren();
-  chart.setAttribute('aria-label', (zh ? '数据集时长' : 'Dataset durations') + ' · ' + entries(timed.length));
+  chart.setAttribute('aria-label', (zh ? '移动操作数据集 · 已报告时长' : 'Mobile manipulation datasets · reported durations') + ' · ' + entries(timed.length));
   const inner = svg(chart, 'g', {class: 'dur-inner'});
   const outer = svg(chart, 'g', {class: 'dur-outer'});
   const labels = svg(chart, 'g', {class: 'dur-labels', 'aria-hidden': true});
-  svg(inner, 'circle', {r:148, fill:'var(--box)'});
-  function lines(parent, x, y, label, sub, size, gap, subSize) {
-    label.forEach((s, i) => svg(parent, 'text', {
-      x, y: y + (i - label.length / 2) * gap, 'font-size':size, 'font-weight':590
-    }, s));
-    svg(parent, 'text', {x, y:y + label.length / 2 * gap + 5, 'font-size':subSize}, sub);
+  // Centred block of lines: [text, size, weight].
+  function lines(parent, x, y, rows) {
+    const heights = rows.map(([, size]) => size * 1.18);
+    let top = y - heights.reduce((a, b) => a + b, 0) / 2;
+    rows.forEach(([text, size, weight], i) => {
+      svg(parent, 'text', {x, y: top + heights[i] / 2, 'font-size': size, 'font-weight': weight}, text);
+      top += heights[i];
+    });
   }
-  const hub = svg(inner, 'g', {fill:'var(--dur-ink)', 'aria-hidden':true});
-  lines(hub, 0, 0, zh ? ['数据集时长'] : ['Dataset', 'durations'], entries(timed.length),
-    compact ? 44 : 34, compact ? 51 : 41, compact ? 39 : 26);
   let first = 0;
+  const edges = [];
   for (const [s, [n]] of counts.entries()) {
     if (!n) continue;
-    const last = first + n;
-    const sourceName = zh ? chinese[s] : timed[first].sourceLabel;
+    const last = first + n, a = timed[first].a0, b = timed[last - 1].a1;
+    edges.push(a);
+    const name = zh ? wedgeZh[s] : wedgeNames[s].join(' ');
     const sector = svg(inner, 'g', {
       class:'dur-source', 'data-src':sources[s], role:'button', tabindex:0,
-      'aria-label':sourceName + ' · ' + entries(n), 'aria-pressed':false
+      'aria-label':name + ' · ' + entries(n), 'aria-pressed':false
     });
-    svg(sector, 'path', {d:arc(148, 337, first*step, last*step), fill:'var(--dur-sector)', 'stroke-width':5});
-    const [x, y] = point(244, (first + n / 2) * step);
-    const names = zh ? [chinese[s]] : compact ? [short[s]] : [
-      ['Robot', 'teleoperation'], ['Sensorized', 'human', 'demonstrations'], ['Human', 'videos'], ['Simulation']
-    ][s];
-    lines(sector, x, y, names, compact ? String(n) : entries(n),
-      compact ? (s === 1 || s === 3 ? 34 : 41) : (s === 1 && !zh ? 19.5 : 24),
-      compact ? 45 : 29, compact ? 40 : 22);
-    for (let i = first; i < last;) {
-      const g = timed[i].group;
-      let end = i + 1;
-      while (end < last && timed[end].group === g) end++;
-      const a = i * step, b = end * step, mid = (a + b) / 2;
-      svg(sector, 'path', {d:arc(337, base, a, b), fill:'var(--dur-pale)', 'stroke-width':3});
-      // The single-entry Mixed arc has no room for a legible label.
-      // Its full group is available on the RoboHome wedge and card.
-      if (!compact && end - i > 1) {
-        const label = (groups[g]?.[lang] ?? g) + ` (${end-i})`;
-        const flip = Math.cos(mid) < 0;
-        const id = uid + i, r = flip ? 362 : 374;
-        svg(sector, 'path', {id, stroke:'none', fill:'none',
-          d:`M${point(r, flip ? b : a)} A${r} ${r} 0 0 ${flip ? 0 : 1} ${point(r, flip ? a : b)}`});
-        const text = svg(sector, 'text', {'font-size':end-i < 7 ? 18 : 20, 'font-weight':580});
-        svg(text, 'textPath', {href:'#'+id, startOffset:'50%'}, label);
-      }
-      i = end;
-    }
+    svg(sector, 'path', {d:arc(hub, base, a, b), fill:'var(--dur-sector)'});
+    const [x, y] = point((hub + base) / 2, (a + b) / 2);
+    // The teleoperation wedge is the narrow one; the paper sets it a size smaller.
+    const narrow = b - a < tau / 5;
+    // Neon R12 M7.1/M7.2: compact labels use the short source names; Sensorized is set smaller so it clears the ring.
+    const title = compact ? [zh ? chinese[s] : short[s]] : zh ? [wedgeZh[s]] : wedgeNames[s];
+    const size = compact ? (zh ? 32 : 36) : narrow ? 27 : s === 2 ? 26.5 : 33;
+    lines(sector, x, y, [
+      ...title.map(t => [t, size, 680]),
+      [compact ? String(n) : entries(n), compact ? 30 : (narrow || s === 2) ? 25.5 : 30, 420]
+    ]);
     first = last;
   }
-  // Fit radial label pairs without changing their anchor points or the duration scale.
+  // Source boundaries: a wider gap in the source ring than across the entries.
+  for (const a of edges) {
+    svg(inner, 'path', {class:'dur-rule', d:`M${point(hub, a)}L${point(base, a)}`, 'stroke-width':6.4});
+    svg(outer, 'path', {class:'dur-rule', d:`M${point(base, a)}L${point(radius + 2, a)}`, 'stroke-width':4.6});
+  }
+  svg(inner, 'circle', {class:'dur-hub', r:hub});
+  lines(svg(inner, 'g', {fill:'var(--dur-ink)', 'aria-hidden':true}), 0, 0,
+    (zh ? ['移动操作', '数据集'] : ['Mobile', 'Manipulation', 'Datasets']).map(t => [t, compact ? (zh ? 46 : 36) : zh ? 44 : 37, 720]));
+  // Fit each radial name beside its value without changing the anchors or the duration scale.
   const meter = document.createElement('canvas').getContext('2d');
   const font = getComputedStyle(chart).getPropertyValue('--font-sans');
+  const nameSize = 26.5, valueSize = 28.7;
   for (const [i, d] of timed.entries()) {
-    const a = i * step, b = a + step;
     const group = svg(outer, 'g', {
       'data-src':d.source, 'data-id':d.id, class:'dur-wedge', role:'button',
       'aria-label':describe(d), tabindex:i === selected ? 0 : -1
     });
-    const track = arc(base, radius, a, b);
+    const track = arc(base, radius, d.a0, d.a1);
     svg(group, 'path', {fill:'var(--dur-pale)', d:track});
     d.extent = (radius - base) * scale(d.hours, max);
     d.bar = svg(group, 'path', {fill:'var(--dur-bar)'});
@@ -186,28 +262,24 @@ function makeChart(chart, model, zh, compact, describe, selected) {
     const pair = svg(labels, 'g', {transform:`rotate(${deg})`, 'data-src':d.source, 'data-id':d.id});
     const sign = flip ? -1 : 1;
     if (!compact) {
-      meter.font = '630 19.5px ' + font;
-      const room = radius - base - 44 - meter.measureText(d.duration).width;
-      const available = room - 9 - 10; // Insets at the inner and outer anchors.
-      meter.font = '480 18.5px ' + font;
-      let title = d.title;
-      if (meter.measureText(title).width > available) {
+      meter.font = `680 ${valueSize}px ${font}`;
+      const room = radius - base - 14 - 15 - 14 - meter.measureText(d.duration).width;
+      let size = nameSize, title = d.chartName;
+      const width = () => { meter.font = `430 ${size}px ${font}`; return meter.measureText(title).width; };
+      while (size > 21 && width() > room) size -= .5;
+      if (width() > room) {
         const chars = Array.from(title);
         do {
           chars.pop();
           title = chars.join('').trimEnd() + '…';
-        } while (chars.length && meter.measureText(title).width > available);
+        } while (chars.length && width() > room);
       }
-      svg(pair, 'text', {x:sign*(base+9), 'text-anchor':anchor, fill:'var(--dur-ink)',
-        'font-size':18.5, 'font-weight':480}, title);
+      svg(pair, 'text', {x:sign*(base+14), 'text-anchor':anchor, fill:'var(--dur-ink)',
+        'font-size':size, 'font-weight':430}, title);
     }
-    const hour = svg(pair, 'text', {x:sign*(radius-10), 'text-anchor':flip?'start':'end',
-      'font-size':compact?43:19.5, 'font-weight':630, fill:'var(--dur-dark)'}, d.duration);
-    if (compact && hour.textContent.length > 9) hour.setAttribute('font-size', 39);
-  }
-  for (const h of [100, 1000]) {
-    const r = base + (radius-base) * scale(h, max);
-    svg(outer, 'circle', {class:'dur-tick', r, 'stroke-dasharray':`${r*0.48} ${r*(tau-0.48)}`});
+    const size = compact ? (d.duration.length > 9 ? 39 : 43) : valueSize;
+    hours(svg(pair, 'text', {x:sign*(radius-15), 'text-anchor':flip?'start':'end',
+      'font-size':size, 'font-weight':680, fill:'var(--dur-dark)'}), d.duration, size);
   }
   return {inner, outer, labels};
 }
@@ -516,14 +588,16 @@ export function mount(container, opts = {}) {
           <button type="button" class="ifig-btn icon-only" data-dir="1">→</button>
         </div>
         <div class="dur-foot">
-          <div class="dur-scale"></div>
-          <div class="ifig-legend"></div>
+          <div class="ifig-legend dur-legend"></div>
         </div>
       </div>
       <div class="dur-tray">
-        <button type="button" class="dur-tray-head" aria-expanded="false"></button>
+        <div class="dur-tray-head">
+          <b class="dur-th-main"></b>
+          <button type="button" class="ifig-btn icon-only dur-reel-btn"></button>
+        </div>
         <div class="dur-counts"></div>
-        <div class="dur-list"></div>
+        <div class="dur-list" tabindex="0"></div>
       </div>
       <canvas class="dur-globe" tabindex="0" role="button"></canvas>
       <div class="dur-hint"></div>
@@ -535,7 +609,7 @@ export function mount(container, opts = {}) {
   const plot = $('.dur-plot'), tray = $('.dur-tray'), list = $('.dur-list');
   const btnPlay = $('.dur-play'), btnReplay = $('.dur-replay'), card = $('.dur-card');
   const key = $('.dur-key'), status = $('.dur-status'), foot = $('.dur-foot');
-  const trayHead = $('.dur-tray-head'), counts = $('.dur-counts');
+  const trayHead = $('.dur-tray-head'), counts = $('.dur-counts'), reelBtn = $('.dur-reel-btn');
   const orbBtn = $('[data-mode=orb]'), sunBtn = $('[data-mode=chart]');
   const siteRoot = opts.siteRoot || new URL('.', document.baseURI).href;
   const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)');
@@ -549,11 +623,16 @@ export function mount(container, opts = {}) {
   let frame = 0, last = 0, ms = reduced ? flightMs : 0, direction = 0;
   let wait = reduced ? 0 : dwell, yaw = -.21, pitch = .12, vx = 0, vy = 0, drag;
   let focus = null, pinned = false, trigger = null, drawer = null;
+  // Reel state: position (px), frame, whether the tray is in view, and the holds.
+  const reelSpeed = 22;
+  let reelPos = 0, reelFrame = 0, reelLast = 0, copyStart = null, reelSeen = false;
+  let reelHeld = false, reelHover = false, reelFocus = false, touchTimer = 0;
   const t = (en,cn) => zh ? cn : en;
-  const src = d => zh ? chinese[d.s] : d.sourceLabel;
+  const src = d => zh ? wedgeZh[d.s] : d.sourceLabel;
   const srcShort = i => (zh ? chinese : short)[i];
   const noHours = () => t('No reported duration','未报告时长');
-  const meaning = d => Object.entries(flagNames).filter(([id]) => d.hoursFlags?.[id]).map(([,names]) => names[+zh]).join(' · ');
+  const meaning = d => Object.entries(flagNames).filter(([id]) => d.hoursFlags?.[id])
+    .map(([,[mark,en,cn]]) => (mark === 'm' ? 'ᵐ' : mark) + ' ' + (zh ? cn : en)).join(' · ');
   const groupName = d => {
     const g = groups[d.group];
     return zh ? (g?.[2] || g?.[1] || d.group) : (d.group || g[0]);
@@ -625,9 +704,12 @@ export function mount(container, opts = {}) {
   }
   function positionCard(d) {
     const {width, cx, cy, stacked} = layout;
-    const isRow = d.hours == null && inChart();
+    // An untimed row has no wedge: its card sits beside the row. A timed row's card
+    // sits beside its wedge, which stays highlighted.
+    const isRow = inChart() && d.hours == null && !!trigger?.classList.contains('dur-row');
+    const rowBox = isRow && trigger.getBoundingClientRect(), box = stage.getBoundingClientRect();
     const x = !ms ? d.hit.px : isRow ? width : cx + .37*layout.size*Math.sin(d.angle);
-    const y = !ms ? d.hit.py : isRow ? cy : cy - .37*layout.size*Math.cos(d.angle);
+    const y = !ms ? d.hit.py : isRow ? rowBox.top - box.top + rowBox.height/2 : cy - .37*layout.size*Math.cos(d.angle);
     const mobile = width < 600;
     const cardW = card.offsetWidth, cardH = card.offsetHeight;
     const gap = ms ? 26 : 45;
@@ -654,16 +736,15 @@ export function mount(container, opts = {}) {
     applyHighlight();
     if (!ms) paint();
     syncClock();
-    if (pin && inChart() && d.hours == null) {
+    if (pin && inChart() && origin?.classList.contains('dur-row')) {
       drawer = document.createElement('div');
       drawer.className = 'dur-drawer';
       drawer.dataset.src = d.source;
       drawer.innerHTML = details(d,true);
-      const neighbor = origin.nextElementSibling;
-      const end = neighbor && neighbor.offsetTop === origin.offsetTop ? neighbor : origin;
-      end.after(drawer);
+      origin.after(drawer);
       origin.setAttribute('aria-expanded','true');
-      list.scrollTop = origin.offsetTop - 4;
+      reelPos = list.scrollTop = origin.offsetTop - 4;
+      reelSync();
       if (keyboard) drawer.querySelector('button').focus({preventScroll:true});
     } else {
       card.dataset.src = d.source;
@@ -678,8 +759,8 @@ export function mount(container, opts = {}) {
     for (const el of root.querySelectorAll('[data-src][aria-pressed]')) {
       el.setAttribute('aria-pressed',String(el.dataset.src === filter));
     }
-    for (const d of model.rest) d.row.hidden = !!filter && d.source !== filter;
-    list.scrollTop = 0;
+    for (const d of model.all) for (const row of d.rows) row.hidden = !!filter && d.source !== filter;
+    reelPos = list.scrollTop = 0;
     applyHighlight();
   }
   function toggleSource(source) {
@@ -702,13 +783,14 @@ export function mount(container, opts = {}) {
     }
     const {all,timed,rest} = model;
     orbBtn.textContent = `${t('Universe','数据集全景')} (${all.length})`;
-    sunBtn.textContent = `${t('Sunburst','时长旭日图')} (${timed.length} + ${rest.length})`;
+    sunBtn.textContent = t('Sunburst','时长旭日图');
     btnReplay.textContent = t('↻ Replay','↻ 重播');
     $('.dur-hint').textContent = t('Drag to rotate · Select a dataset for details','拖动旋转 · 选择数据集查看详情');
     canvas.setAttribute('aria-label',t('Dataset universe. Use arrow keys to explore, Enter for details.','数据集全景。按方向键浏览，回车键查看详情。'));
     for (const [i, b] of root.querySelectorAll('[data-dir]').entries()) b.setAttribute('aria-label',
       i ? t('Next dataset','下一个数据集') : t('Previous dataset','上一个数据集'));
-    trayHead.innerHTML = t(`<b class="dur-th-main">The other ${rest.length} entries <span>report no duration</span></b><small>Not in the sunburst · listed by source</small>`,`<b class="dur-th-main">其余 ${rest.length} 条<span>未报告时长</span></b><small>未纳入旭日图 · 按来源列出</small>`);
+    trayHead.firstElementChild.innerHTML = `${t('All datasets','全部数据集')} <span>${all.length}</span>`;
+    list.setAttribute('aria-label',t(`All ${all.length} datasets, by source`,`全部 ${all.length} 个数据集，按来源排列`));
     key.replaceChildren();
     counts.replaceChildren();
     for (const [s, [yes,no]] of model.counts.entries()) {
@@ -719,36 +801,87 @@ export function mount(container, opts = {}) {
         b.setAttribute('aria-pressed','false');
         b.dataset.src = sources[s];
         const name = !zh && dest === counts && s===3 ? 'Sim' : srcShort(s);
-        b.innerHTML = `${sourceDot}${name} <span>${dest===key ? yes+no : no}</span>`;
+        b.innerHTML = `${sourceDot}${name} <span>${yes+no}</span>`;
         dest.append(b);
       }
     }
-    $('.ifig-legend').innerHTML = Object.values(flagNames).map(f=>`<span>${f[+zh]}</span>`).join('');
-    $('.dur-scale').innerHTML = `<span>${t('Duration (h)','时长（小时）')}</span><div>${[1,10,100,1000,10000,100000].map(h=>
-      `<span style="left:${100*scale(h,model.max)}%">${h>=1000?h/1000+'K':h}</span>`).join('')}</div>`;
-    list.replaceChildren();
-    for (const d of rest) {
-      const row = document.createElement('button');
-      row.type = 'button';
-      row.className = 'dur-row';
-      row.dataset.id = d.id;
-      row.dataset.src = d.source;
-      row.setAttribute('aria-label',describe(d)+' · '+quantity(d));
-      row.setAttribute('aria-expanded','false');
-      row.innerHTML = `<span class="dur-row-body">
-        <span class="dur-year">${sourceDot} ${esc(d.year)}</span>
-        <span class="dur-name">${esc(d.name)}</span>
-        <span class="dur-q">${esc(quantity(d))}</span>
-        </span><span class="dur-mini" aria-hidden="true"><span>${esc(d.title)}</span><small>${esc(d.year)} ${glyphs[d.s]}</small></span>`;
-      d.row = row;
-      if (d.image) showPhoto(d);
-      list.append(row);
-    }
+    $('.dur-legend').innerHTML = `<b>${t('Duration (h)','时长（小时）')}</b>` + Object.values(flagNames).map(([mark,en,cn]) =>
+      `<span>${mark === '+' || mark === '~' ? `<em>${mark}</em>` : `<sup>${mark}</sup>`} ${zh ? cn : en}</span>`).join('');
+    buildReel();
     if (layout) rebuildChart();
     updateUI();
   }
+  // The reel: every entry, in the chart's source order, as one slow credits strip.
+  // A second, aria-hidden copy follows the list so the strip loops without a jump.
+  function reelRow(d, copy) {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'dur-row' + (copy ? ' dur-copy' : '');
+    row.dataset.id = d.id;
+    row.dataset.src = d.source;
+    if (copy) {
+      row.tabIndex = -1;
+      row.setAttribute('aria-hidden','true');
+    } else {
+      row.setAttribute('aria-label',describe(d)+(quantity(d) ? ' · '+quantity(d) : ''));
+      row.setAttribute('aria-expanded','false');
+    }
+    const mini = d.image ? `<img src="${esc(d.photo)}" alt="">` :
+      `<span>${esc(d.title)}</span><small>${esc(d.year)} ${glyphs[d.s]}</small>`;
+    row.innerHTML = `<span class="dur-mini" aria-hidden="true">${mini}</span>
+      <span class="dur-row-body"><span class="dur-name">${esc(d.chartName)}</span>
+      <span class="dur-year">${sourceDot} ${esc(srcShort(d.s))} · ${esc(d.year)}</span></span>
+      <span class="dur-h">${d.duration ? esc(d.duration) : '—'}</span>`;
+    return row;
+  }
+  function buildReel() {
+    list.replaceChildren();
+    for (const d of model.all) list.append((d.row = reelRow(d,false)));
+    for (const d of model.all) d.rows = [d.row];
+    copyStart = null;
+    if (!reduced) for (const d of model.all) {
+      const row = reelRow(d,true);
+      copyStart ??= row;
+      d.rows.push(row);
+      list.append(row);
+    }
+    list.classList.toggle('dur-static', reduced);
+    for (const d of model.all) for (const row of d.rows) row.hidden = !!filter && d.source !== filter;
+    list.scrollTop = reelPos;
+  }
+  function reelRunning() {
+    return !!model && !reduced && reelSeen && !reelHeld && !reelHover && !reelFocus && !drawer &&
+      inChart() && !document.hidden && !abort.signal.aborted;
+  }
+  function reelTick(now) {
+    reelFrame = 0;
+    if (!reelRunning()) return;
+    const dt = reelLast ? Math.min(64, now - reelLast) : 0;
+    reelLast = now;
+    // A wheel, touch or keyboard scroll moves the strip; carry on from there.
+    if (Math.abs(list.scrollTop - reelPos) > 2) reelPos = list.scrollTop;
+    const loop = copyStart ? copyStart.offsetTop - list.firstElementChild.offsetTop : 0;
+    reelPos += reelSpeed * dt / 1000;
+    if (loop > 0 && reelPos >= loop) reelPos -= loop;
+    list.scrollTop = reelPos;
+    reelFrame = requestAnimationFrame(reelTick);
+  }
+  function reelSync() {
+    const run = reelRunning();
+    if (run && !reelFrame) {
+      reelLast = 0;
+      reelFrame = requestAnimationFrame(reelTick);
+    } else if (!run && reelFrame) {
+      cancelAnimationFrame(reelFrame);
+      reelFrame = 0;
+    }
+    reelBtn.hidden = reduced;
+    reelBtn.textContent = reelHeld ? '▶' : 'Ⅱ';
+    reelBtn.setAttribute('aria-label', reelHeld ? t('Resume the scrolling list','继续滚动列表') : t('Pause the scrolling list','暂停滚动列表'));
+    tray.dataset.reel = run ? 'run' : reduced ? 'static' : 'pause';
+  }
   function showPhoto(d) {
-    if (d.row) d.row.querySelector('.dur-mini').innerHTML = `<img src="${esc(d.photo)}" alt="">`;
+    for (const row of d.rows || []) row.querySelector('.dur-mini').innerHTML = `<img src="${esc(d.photo)}" alt="">`;
     if (focus === d) {
       (drawer || card).innerHTML = details(d,!!drawer);
       if (!drawer) positionCard(d);
@@ -786,9 +919,9 @@ export function mount(container, opts = {}) {
     sunBtn.setAttribute('aria-pressed', String(sun || direction === 1));
     btnPlay.textContent = paused ? t('▶ Play','▶ 播放') : t('Ⅱ Pause','Ⅱ 暂停');
     btnPlay.disabled = btnReplay.disabled = reduced;
-    const a = model.all.length, n = model.timed.length, m = model.rest.length;
+    const a = model.all.length, n = model.timed.length;
     status.textContent = orb ? t(`${a} datasets across ${sources.length} sources`,`${sources.length} 类来源 · ${a} 个数据集`) :
-      sun ? t(`${n} timed · ${m} without reported duration`,`${n} 条已报告时长 · ${m} 条未报告`) :
+      sun ? t(`${n} entries with a reported duration`,`${n} 条报告了时长`) :
       direction > 0 ? t(`Morphing ${n} timed datasets → Fig. 7`,`${n} 个有时长的数据集 → 图 7`) :
       t(`Universe · ${a} datasets`,`数据集全景 · ${a} 个数据集`);
     syncClock();
@@ -801,10 +934,6 @@ export function mount(container, opts = {}) {
     const stacked = tray.offsetTop > 0;
     const old = layout;
     layout = {width,height,size,cx:plot.clientWidth/2,cy:size/2,stacked};
-    if (old?.stacked !== stacked) {
-      trayHead.disabled = !stacked;
-      trayHead.setAttribute('aria-expanded', String(!stacked));
-    }
     if (!layers || (old.size < 590) !== (size < 590)) rebuildChart();
     if (direction) destinations();
     sphere.resize(layout);
@@ -842,7 +971,7 @@ export function mount(container, opts = {}) {
       d.grow = grow;
       d.bar.setAttribute('d',arc(base, base+d.extent*grow, d.angle-half, d.angle+half));
     }
-    for (const d of model.rest) {
+    for (const d of model.all) {
       const f = morph((ms-1210-350*d.angle/tau)/455);
       d.row.style.setProperty('--dur-arrived',f);
     }
@@ -860,7 +989,6 @@ export function mount(container, opts = {}) {
       direction = 0;
       ms = toChart ? flightMs : 0;
     } else direction = toChart ? 1 : -1;
-    if (layout?.stacked) trayHead.setAttribute('aria-expanded','false');
     updateUI();
     if (layout && direction) destinations();
     paint();
@@ -900,6 +1028,7 @@ export function mount(container, opts = {}) {
     const host = root.closest('figure') || root;
     host.dataset.motion = reduced ? 'static' : !entered ? 'idle' : inChart() ? 'done' : frame ? 'run' : 'pause';
     host.dataset.motionT = Math.round(ms);
+    reelSync();
   }
   function pause() { paused = true; updateUI(); }
   function play() {
@@ -921,7 +1050,6 @@ export function mount(container, opts = {}) {
     pitch = .12;
     filter = '';
     selected = cursor = 0;
-    if (layout?.stacked) trayHead.setAttribute('aria-expanded','false');
     applyFilter();
     updateUI();
     paint();
@@ -934,6 +1062,7 @@ export function mount(container, opts = {}) {
       ms = flightMs;
       drag = null;
     }
+    if (model) buildReel();
     updateUI();
     paint();
   }
@@ -977,9 +1106,9 @@ export function mount(container, opts = {}) {
       opts.onNavigate({href:'#datasets',event:e});
       return;
     }
-    if (target === trayHead) {
-      clear();
-      trayHead.setAttribute('aria-expanded', String(trayHead.getAttribute('aria-expanded') !== 'true'));
+    if (target === reelBtn) {
+      reelHeld = !reelHeld;
+      reelSync();
     } else if (target.dataset.dir) step(Number(target.dataset.dir),false);
     else if (target.matches('.dur-current')) inspect(model.timed[selected],target,true,!e.detail);
     else if (target.dataset.id != null) inspect(model.all[target.dataset.id],target,true,!e.detail);
@@ -1018,7 +1147,39 @@ export function mount(container, opts = {}) {
     }
   });
   listen(stage,'pointerleave',() => { if (!pinned && !drag) clear(); });
-  listen(list,'scroll',() => { if (focus && !pinned) clear(); });
+  // The reel writes scrollTop itself; only a scroll by the reader dismisses a hover card.
+  listen(list,'scroll',() => { if (focus && !pinned && Math.abs(list.scrollTop - reelPos) > 2) clear(); });
+  listen(list,'pointerenter',e => { if (e.pointerType !== 'touch') { reelHover = true; reelSync(); } });
+  listen(list,'pointerleave',e => { if (e.pointerType !== 'touch') { reelHover = false; reelSync(); } });
+  // A touch holds the strip, then lets it resume a moment after the finger lifts.
+  listen(list,'pointerdown',e => {
+    if (e.pointerType !== 'touch') return;
+    clearTimeout(touchTimer);
+    reelHover = true;
+    reelSync();
+  });
+  for (const type of ['pointerup','pointercancel']) listen(list,type,e => {
+    if (e.pointerType !== 'touch') return;
+    clearTimeout(touchTimer);
+    touchTimer = setTimeout(() => { reelHover = false; reelSync(); },2500);
+  });
+  listen(list,'focusin',e => { reelFocus = e.target.matches(':focus-visible'); reelSync(); });
+  listen(list,'focusout',e => { reelFocus = !!e.relatedTarget && list.contains(e.relatedTarget); reelSync(); });
+  listen(list,'keydown',e => {
+    const row = e.target.closest('.dur-row');
+    if (!row || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+    e.preventDefault();
+    const rows = [...list.querySelectorAll('.dur-row:not(.dur-copy):not([hidden])')];
+    const i = rows.indexOf(row.classList.contains('dur-copy') ? model.all[row.dataset.id].row : row);
+    rows[(i + (e.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length]?.focus();
+  });
+  // Scroll gate for the reel: runs once ≥35% of the tray is in view, holds below 10%.
+  const reelGate = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .35 - 1e-3) reelSeen = true;
+    else if (entry.intersectionRatio < .1) reelSeen = false;
+    reelSync();
+  }, {threshold:[0,.1,.2,.35,.5]});
+  reelGate.observe(tray);
   listen(canvas,'pointerdown', e => {
     if (!layout || direction || !e.isPrimary || e.button !== 0) return;
     const hit = sphere.hit(e.offsetX,e.offsetY);
@@ -1081,10 +1242,13 @@ export function mount(container, opts = {}) {
     io.disconnect();
     gate.disconnect();
     cancelAnimationFrame(frame);
+    cancelAnimationFrame(reelFrame);
+    clearTimeout(touchTimer);
+    reelGate.disconnect();
     root.remove();
   }
   localize();
-  fetch(new URL('data/datasets-latest.json?v=20261221-r10',siteRoot),{signal:abort.signal}).then(r => {
+  fetch(new URL('data/datasets-latest.json?v=20261221-r12',siteRoot),{signal:abort.signal}).then(r => {
     if (!r.ok) throw new Error(String(r.status));
     return r.json();
   }).then(rows => {

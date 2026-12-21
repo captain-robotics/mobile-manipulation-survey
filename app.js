@@ -74,7 +74,7 @@ function mountInteractiveFigure(fig) {
 function mountInteractiveFigureOnce(fig) {
   const name = fig.dataset.ifig;
   const base = `assets/ifig/${name}/`;
-  const ver = IFIG_VER;
+  const ver = name === 'fig4expand' ? 'v=20261221-layers' : IFIG_VER;
   const frame = fig.querySelector('.clean-figure-frame');
   const img = frame ? frame.querySelector('img') : null;
   const cssReady = new Promise(resolve => {
@@ -452,7 +452,7 @@ const I18N = {
     tlZoom: 'Inspect full resolution',
     fig3Cap: 'Coordination mechanisms in mobile manipulation. Each row illustrates how mobility and manipulation are coordinated within a given function and compares typical architectures of representative methods. Dashed arrows between the three functions indicate possible information flow. (a) In Planning (top), explicit planners select the next subtask through search or optimization. Agent-based methods use a large language model (LLM) to select the next subtask or generate an executable program. (b) In the illustrated examples of Acting (middle), visuomotor policies map observations to action chunks, vision–language–action models (VLAs) use an action expert conditioned on vision and language, world–action models (WAMs) combine action generation with future frame prediction, and LLMs can generate action chunks directly from observations and instructions. (c) In Controlling (bottom), model-based, learned, and hybrid whole-body control (WBC) methods generate whole-body commands from the robot state and task references. The hybrid example combines model-based allocation with learned locomotion.',
     fig3Lbl: 'Fig. 3.',
-    fig4Cap: 'Functional expansion across layers in mobile manipulation. Dashed lines mark conventional layer boundaries. Each solid arrow marks a cross-layer role and its enabling mechanisms. A planning agent (↓) can predict motion via tools or code. A learned policy (↑) can reason, plan, and revise via chain-of-thought (CoT), memory, or search. A whole-body controller (↑) can predict motion via optimization, reinforcement learning (RL) policies, or motion priors.',
+    fig4Cap: 'Functional expansion across layers in mobile manipulation. Dashed lines mark conventional layer boundaries. A single module can perform functions from two adjacent layers. A planning agent (↓) can predict motion via tools or code. A learned policy (↑) can reason, plan, and revise via chain-of-thought (CoT), memory, or search. A whole-body controller (↑) can predict motion via optimization, reinforcement learning (RL) policies, or motion priors.',
     fig4Lbl: 'Fig. 4.',
     bexpAll: 'Overview',
     bexpPause: 'Pause',
@@ -894,7 +894,7 @@ const I18N = {
     tlZoom: '全屏缩放查看原图',
     fig3Cap: '移动操作中的协同机制。每行展示在单一功能内移动与操作如何协调，并对比代表性方法的典型架构；三项功能间的虚线箭头表示可能的信息流。（a）规划层（上）：显式规划器通过搜索或优化选择下一个子任务；基于智能体的方法则借助大语言模型（LLM）选择下一个子任务或生成可执行程序。（b）动作生成层示例（中）：视觉运动策略将观测映射为动作块；视觉–语言–动作模型（VLA）以视觉与语言为条件驱动动作专家；世界–动作模型（WAM）将动作生成与未来帧预测相结合；LLM 也可直接依据观测与指令生成动作块。（c）实时控制层（下）：基于模型、学习式与混合式全身控制（WBC）方法均依据机器人状态与任务参考生成全身指令，其中混合式示例结合了基于模型的分配与学习式移动控制。',
     fig3Lbl: '图 3',
-    fig4Cap: '移动操作中的跨层功能扩展。虚线标示传统层级边界，实线箭头标示各跨层角色及其实现机制。规划智能体（↓）可借助工具或代码预测运动；学习策略（↑）可借助思维链（CoT）、记忆或搜索完成推理、规划与修正；全身控制器（↑）则可借助优化、强化学习（RL）策略或运动先验预测运动。',
+    fig4Cap: '移动操作中的跨层功能扩展。虚线标示传统层级边界。一个模块可以同时承担相邻两层的任务。规划智能体（↓）可借助工具或代码预测运动；学习策略（↑）可借助思维链（CoT）、记忆或搜索完成推理、规划与修正；全身控制器（↑）则可借助优化、强化学习（RL）策略或运动先验预测运动。',
     fig4Lbl: '图 4',
     bexpAll: '总览',
     bexpPause: '暂停',

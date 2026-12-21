@@ -342,7 +342,6 @@ export function mount(container, opts = {}) {
         <button type="button" class="ifig-btn f1-play"><svg viewBox="0 0 14 14" width="12" height="12" fill="currentColor" aria-hidden="true"><path class="f1-i-pause" d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/><path class="f1-i-play" d="M2.5 1l10 6-10 6z"/></svg><span></span></button>
         <button type="button" class="ifig-btn icon-only f1-next"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
         <button type="button" class="ifig-btn f1-replay"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5A6 6 0 1 1 2 9M2.5 1v4h4"/></svg><span></span></button>
-        <button type="button" class="ifig-btn f1-voice" aria-pressed="false" hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor" fill-opacity=".14"/><path class="f1-i-off" d="M10.5 5.6a3.4 3.4 0 0 1 0 4.8" opacity=".42"/><path class="f1-i-on" d="M10.5 5.6a3.4 3.4 0 0 1 0 4.8M12.6 3.6a6.2 6.2 0 0 1 0 8.8"/></svg><span></span></button>
       </div>
     </div>
     <div class="f1-window">
@@ -710,10 +709,11 @@ export function mount(container, opts = {}) {
   // ------------------------------------------------ voice narration (R12 item 4)
   // Optional, off by default: the browser's own speechSynthesis reads each step's
   // narration.js text. No audio files, no network requests of our own.
-  const synth = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined' ? speechSynthesis : null;
+  // Voice narration removed at the PI's request (22 Dec); the tour runs on its timer only.
+  const synth = null;
   const VOICE_KEY = 'mm-fig1-narrate';
   let voiceOn = false;
-  try { voiceOn = localStorage.getItem(VOICE_KEY) === '1'; } catch { /* storage blocked */ }
+  try { localStorage.removeItem(VOICE_KEY); } catch { /* storage blocked */ }
   let speech = { i: -2, done: true };   // utterance state for step speech.i
   // Novelty / effect voices shipped with macOS; never pick them.
   const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|princess|superstar|trinoids|whisper|wobble|zarvox|grandma|grandpa|eddy|flo\b|reed|rocko|sandy|shelley|ralph|fred|kathy/i;
@@ -788,6 +788,7 @@ export function mount(container, opts = {}) {
   }
   function voiceUI() {
     const ok = !!pickVoice();
+    if (!voiceBtn) { if (!ok) stopSpeech(); return ok; }
     voiceBtn.hidden = !ok;
     voiceBtn.setAttribute('aria-pressed', String(voiceOn && ok));
     voiceBtn.setAttribute('aria-label', L(T.narrateAria));
@@ -804,7 +805,7 @@ export function mount(container, opts = {}) {
     // Turning it on reads the current step from its start (bar restarts with it).
     if (index >= 0 && (mode === 'manual' || running())) restartStep();
   }
-  voiceBtn.addEventListener('click', () => setVoice(!voiceOn));
+  voiceBtn?.addEventListener('click', () => setVoice(!voiceOn));
   const onVoices = () => { if (!destroyed) voiceUI(); };
   synth?.addEventListener?.('voiceschanged', onVoices);
 

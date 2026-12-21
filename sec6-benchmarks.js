@@ -369,7 +369,7 @@
       zh: '长程规划',
       shortEn: 'Long-Horizon\nPlanning',
       shortZh: '长程规划',
-      bench: 'BEHAVIOR-1K 2026',
+      bench: 'BEHAVIOR-1K 2026*',
       citeId: 'sec4li2023behavior1k',
       ifaceEn: 'Robot action vectors / chunks',
       ifaceZh: '动作向量 / 动作块',
@@ -377,15 +377,15 @@
       bestAgent: 60.8,
       bestNonAgent: 41.2,
       sourceNote: [
-        '* GPT-Ada (60.8%) & GPT-6.3 Astra (40.4%) sourced from OpenAI Voyager',
-        '* GPT-Ada（60.8%）与 GPT-6.3 Astra（40.4%）数据来源：OpenAI Voyager',
+        '* BEHAVIOR-1K 2026 includes GPT-Ada (60.8%) & GPT-6.3 Astra (40.4%) from OpenAI Voyager',
+        '* BEHAVIOR-1K 2026 包含来自 OpenAI Voyager 的 GPT-Ada（60.8%）与 GPT-6.3 Astra（40.4%）',
         'https://openai.com/index/voyager/#robotics',
       ],
       entries: [
-        { rank: 1, name: 'GPT-Ada*',       family: 'Agent',         group: 'agent',    sr: 60.8 },
+        { rank: 1, name: 'GPT-Ada',        family: 'Agent',         group: 'agent',    sr: 60.8 },
         { rank: 2, name: 'The North Star', family: 'Hybrid system', group: 'agent',    sr: 48.2 },
         { rank: 3, name: 'IF1001',         family: 'WAM',           group: 'nonagent', sr: 41.2 },
-        { rank: 4, name: 'GPT-6.3 Astra*', family: 'Agent',         group: 'agent',    sr: 40.4 },
+        { rank: 4, name: 'GPT-6.3 Astra',  family: 'Agent',         group: 'agent',    sr: 40.4 },
         { rank: 5, name: 'Cyber',          family: 'WAM',           group: 'nonagent', sr: 39.6 },
       ],
       insightTitle: ['Execution Bottleneck vs. Planning Errors', '失败归因：抓取与超时约为规划错误的 3 倍'],
@@ -2362,8 +2362,8 @@
     const adaCapNote = document.getElementById('sec6AdaSourceNote');
     if (adaCapNote) {
       adaCapNote.innerHTML = zh
-        ? ` * BEHAVIOR-1K 2026 中 GPT-Ada（60.8%）与 GPT-6.3 Astra（40.4%）数据来源：<a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a>。`
-        : ` * GPT-Ada (60.8%) and GPT-6.3 Astra (40.4%) on BEHAVIOR-1K 2026 sourced from <a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a>.`;
+        ? ` * BEHAVIOR-1K 2026 包含来自 <a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a> 的 GPT-Ada（60.8%）与 GPT-6.3 Astra（40.4%）。`
+        : ` * BEHAVIOR-1K 2026 includes GPT-Ada (60.8%) and GPT-6.3 Astra (40.4%) from <a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a>.`;
     }
 
     const search = document.getElementById('sec6BenchSearch');

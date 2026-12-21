@@ -2109,7 +2109,7 @@ function renderStacks() {
     state.activeStack === 'all' ? s.progress : undefined
   );
 
-  document.getElementById('toolRefs').innerHTML = renderInlineRefs(['zhang2026astra', 'song2026mobilerua', 'chu2026openrua', 'pieri2026plami']);
+  document.getElementById('toolRefs').innerHTML = renderInlineRefs(['guo2026fastrua', 'song2026mobilerua']);
   document.getElementById('policyRefs').innerHTML = renderInlineRefs(['xue2026ora', 'pi2026pi1']);
 }
 

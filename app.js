@@ -4002,7 +4002,7 @@ async function init() {
   try {
     const [pRes, tRes, tlRes] = await Promise.all([
       fetch('data/papers.json?v=20261222-r13'),
-      fetch('data/tables.json?v=20261222-r13'),
+      fetch('data/tables.json?v=20261222-r13b'),
       fetch('data/timeline-nodes.json?v=20261222-r13')
     ]);
     const pData = await pRes.json();

@@ -538,7 +538,7 @@ export function mount(container, opts = {}) {
 
   labels();
   Promise.all([
-    fetch(new URL('data/tables.json?v=20261222-r13', base), {signal}).then(res => {
+    fetch(new URL('data/tables.json?v=20261222-r13b', base), {signal}).then(res => {
       if (!res.ok) throw Error('Table D.1');
       return res.json();
     }),

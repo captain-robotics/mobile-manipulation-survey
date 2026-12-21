@@ -3373,7 +3373,7 @@
    "sector": "Everyday Services",
    "application": "Retail & convenience",
    "system": "Galaxea G0.5",
-   "citeId": "galaxeaG05fulfillment",
+   "citeId": "new25arxiv260811739",
    "embodiment": "Mobile dual-arm",
    "task": "Shelf picking, bagging, and order handoff",
    "evidence": "Demo"
@@ -3382,7 +3382,7 @@
    "sector": "Everyday Services",
    "application": "Retail & convenience",
    "system": "Galbot G1",
-   "citeId": "galbotG1",
+   "citeId": "wic2025galbotVLA",
    "embodiment": "Wheeled dual-arm",
    "task": "Order picking, packing, and dispatch",
    "evidence": "Deployed"
@@ -3427,7 +3427,7 @@
    "sector": "Professional Operations",
    "application": "Logistics",
    "system": "Stretch",
-   "citeId": "stretch2025dhl",
+   "citeId": "bostondynamicsStretchRecovery",
    "embodiment": "Wheeled single-arm",
    "task": "Trailer unloading and conveyor transfer",
    "evidence": "Deployed"
@@ -3499,7 +3499,7 @@
    "sector": "Professional Operations",
    "application": "Manufacturing",
    "system": "Atlas",
-   "citeId": "bostondynamicsAtlasSequencing",
+   "citeId": "bostondynamics2026atlasHMGMA",
    "embodiment": "Bipedal humanoid",
    "task": "Part sequencing and fixture interaction",
    "evidence": "Field trial"
@@ -3508,27 +3508,27 @@
    "sector": "Professional Operations",
    "application": "Manufacturing",
    "system": "Walker S1",
-   "citeId": "ubtech2025walker",
+   "citeId": "ubtech2024annualreport",
    "embodiment": "Bipedal humanoid",
-   "task": "Material handling and assembly trials",
+   "task": "Material handling and factory logistics",
    "evidence": "Field trial"
   },
   {
    "sector": "Professional Operations",
    "application": "Manufacturing",
    "system": "AEON",
-   "citeId": "hexagon2026aeon",
+   "citeId": "bmw2026aeonleipzig",
    "embodiment": "Wheeled humanoid",
-   "task": "Multi-station part handling and inspection",
+   "task": "Material delivery and battery-module assembly",
    "evidence": "Field trial"
   },
   {
    "sector": "Professional Operations",
    "application": "Maintenance",
    "system": "Spot Arm",
-   "citeId": "bostondynamicsSpotArm",
+   "citeId": "baird2023elevators",
    "embodiment": "Quadruped + arm",
-   "task": "Door, switch, and facility interactions",
+   "task": "Autonomous door and elevator interaction",
    "evidence": "Demo"
   },
   {
@@ -3553,7 +3553,7 @@
    "sector": "Professional Operations",
    "application": "Healthcare",
    "system": "Moxi",
-   "citeId": "diligentMoxi",
+   "citeId": "tietze2020robotics",
    "embodiment": "Wheeled single-arm",
    "task": "Hospital supplies and facility access",
    "evidence": "Deployed"
@@ -3607,7 +3607,7 @@
    "sector": "Professional Operations",
    "application": "Construction & field",
    "system": "Okibo",
-   "citeId": "okiboConstruction",
+   "citeId": "okiboRobotsLearn",
    "embodiment": "Mobile manipulator",
    "task": "Wall and ceiling surface treatment",
    "evidence": "Deployed"
@@ -3616,7 +3616,7 @@
    "sector": "Professional Operations",
    "application": "Construction & field",
    "system": "GR-100",
-   "citeId": "fourgrowersGR100",
+   "citeId": "comparetti2025fieldrobots",
    "embodiment": "Wheeled manipulator",
    "task": "Greenhouse tomato harvesting",
    "evidence": "Field trial"
@@ -3642,9 +3642,9 @@
   {
    "sector": "Dynamic Interaction",
    "application": "Sports",
-   "system": "AstraTennis",
-   "citeId": "galbot2026astratennis",
-   "embodiment": "Humanoid",
+   "system": "LATENT",
+   "citeId": "zhang2026latent",
+   "embodiment": "Bipedal humanoid",
    "task": "Court repositioning and tennis strokes",
    "evidence": "Demo"
   },

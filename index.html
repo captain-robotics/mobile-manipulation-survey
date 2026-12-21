@@ -32,6 +32,48 @@
     }
   }
   </script>
+<style>
+.prose.sim-copy strong {
+  color: var(--ink);
+  font-weight: 650;
+  background: linear-gradient(transparent 52%, color-mix(in srgb, var(--accent-text) 17%, transparent) 52%, color-mix(in srgb, var(--accent-text) 17%, transparent) 94%, transparent 94%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.sim-summary {
+  margin: 32px auto 24px;
+  border: 1px solid color-mix(in srgb, var(--accent-text) 37%, var(--stroke));
+  border-radius: 12px;
+  container-type: inline-size;
+}
+.sim-summary h4 {
+  width: fit-content;
+  margin: -12px 0 0 14px;
+  padding: 0 9px;
+  background: var(--bg);
+  color: var(--accent-text);
+  font: 650 15px/24px var(--font-sans);
+}
+.sim-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 8px 6px 6px;
+  background: var(--stroke);
+}
+.sim-benefits > div { padding: 14px 18px; background: var(--bg); }
+.sim-benefits dt { display: flex; gap: 10px; align-items: baseline; color: var(--ink); }
+.sim-benefits dt span { color: var(--accent-text); font: 550 12px/1.5 var(--font-mono); }
+.sim-benefits strong { font: 650 16px/1.45 var(--font-sans); }
+.sim-benefits dd { margin: 6px 0 0; color: var(--ink-body); font: 400 14.5px/1.72 var(--font-sans); text-wrap: pretty; }
+@container (max-width: 840px) {
+  .sim-benefits { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@container (max-width: 540px) {
+  .sim-benefits { grid-template-columns: 1fr; }
+  .sim-benefits > div { padding: 12px; }
+}
+</style>
 </head>
 <body>
 
@@ -857,8 +899,21 @@
               <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="figDurLbl">Fig. 7.</strong> <span data-i18n-html="figDurCap">Overview of mobile manipulation datasets with reported durations. Only entries with a value in the <em>Hours</em> column of Tables A.1–A.4 are included. The four colors distinguish human video, sensorized demonstrations, real-robot teleoperation, and simulation. Each outermost sector represents one dataset entry. The radial extent of the darker fill is proportional to log<sub>10</sub>(1&#8202;+&#8202;<i>h</i>), where <i>h</i> denotes the reported duration in hours.</span></span>
             </figcaption>
           </figure>
+          <h3 id="sim-story" style="scroll-margin-top:clamp(145px,25vh,300px)" data-i18n="simIntroTitle">Why does simulation matter more in the era of foundation models?</h3>
+          <p class="prose sim-copy" data-i18n-html="simIntro1">Simulation forms the broad base of the data pyramid. It can generate <strong>diverse scenes</strong>. Ask a robot to fetch a cup from the kitchen. Move the cabinets and the robot must rethink its route and where to stop. Hide the cup behind a kettle and it needs a new viewpoint. The instruction stays the same, but the challenge changes.</p>
+          <p class="prose sim-copy" data-i18n-html="simIntro2">Repeated demonstrations with a remotely controlled robot in the same kitchen often follow similar paths and use similar grasps. The cost of rearranging the space and collecting fresh demonstrations limits the <strong>diversity of both scenes and actions</strong>. Simulation can generate many layouts, vary the lighting, and introduce moving objects for the robot to interact with. The robot can try different trajectories in each setting. If the simulator captures the relevant physics and covers a wide enough range of conditions for the task, <strong>the scenes encountered in deployment could be a subset of the simulated scenes</strong>.</p>
+          <p class="prose sim-copy" data-i18n-html="simIntro3">Foundation models can learn what objects are for and how people handle them by watching videos. Once a model controls a robot, every action changes the scene it sees next. Moving the base a few centimeters changes both the camera view and what the arm can reach. The longer the task, the more likely the robot is to encounter a situation the demonstrations never covered. To handle these changes, the model needs <strong>feedback from its own actions</strong>.</p>
+          <p class="prose sim-copy" data-i18n-html="simIntro4">Replay a video as often as you like and the actions and outcomes stay the same. In simulation, the robot can start at the same instant and <strong>try different actions in parallel</strong>. Researchers can read out object positions, orientations, and contact states. If the cup slips, they can rewind to the instant before the slip and let the robot <strong>practice recovering</strong>. The resulting policy still needs <strong>testing on hardware</strong>. If the real cup consistently slips sooner, researchers can check their assumptions about friction and contact and use measurements to calibrate the simulation.</p>
+          <div class="sim-summary stage-wide" role="group" aria-labelledby="sim-summary-title"><h4 id="sim-summary-title" data-i18n="simSummary">Six advantages of simulation</h4><dl class="sim-benefits">
+<div><dt><span aria-hidden="true">01</span><strong data-i18n="simBenefit1">Generate diverse scenes</strong></dt><dd data-i18n="simExample1">Vary layouts, objects, lighting, and occlusion at scale so robots can practice in unfamiliar settings.</dd></div>
+<div><dt><span aria-hidden="true">02</span><strong data-i18n="simBenefit2">Run trials in parallel</strong></dt><dd data-i18n="simExample2">Try routes and grasps concurrently, saving time on physical resets and reducing the risk of damage.</dd></div>
+<div><dt><span aria-hidden="true">03</span><strong data-i18n="simBenefit3">Capture labels automatically</strong></dt><dd data-i18n="simExample3">A physics simulator can log object poses, joint states, and contact points without manual frame-by-frame labeling.</dd></div>
+<div><dt><span aria-hidden="true">04</span><strong data-i18n="simBenefit4">Isolate causes</strong></dt><dd data-i18n="simExample4">Hold the grasp fixed and change only the weight or friction of a cup to see what makes it slip.</dd></div>
+<div><dt><span aria-hidden="true">05</span><strong data-i18n="simBenefit5">Practice recovery</strong></dt><dd data-i18n="simExample5">Restart at the instant the cup begins to slip and practice adjusting grip force or grasping it again.</dd></div>
+<div><dt><span aria-hidden="true">06</span><strong data-i18n="simBenefit6">Compare policies fairly</strong></dt><dd data-i18n="simExample6">Retest on the same scenes to see whether a new policy improves one skill at the expense of another.</dd></div>
+</dl></div>
+          <p class="prose sim-copy" data-i18n-html="simIntro5">The reel below brings together 45 simulation datasets for mobile manipulation. As you watch, consider <strong>where the scenes and actions come from</strong>. A room might be built by hand, generated by a model, or reconstructed from a real home. The robot’s movements might come from human teleoperation, demonstrations transferred from the real world, or trial and error in simulation.</p>
           <p class="sim-film-tag" data-i18n="simFilmTag">TABLE A.4 IN MOTION · 45 SIMULATION DATASETS · 166 FRAMES</p>
-          <p class="prose sim-film-lead" data-i18n="simFilmLead">Of the four sources in Fig. 7, simulation generates trajectories under controlled conditions and records both robot states and environmental responses, such as whether a cup slides on a tray. The reel below shows frames from the 45 simulation datasets of Table A.4, in table order.</p>
           <figure class="clean-figure exhibit-stage stage-wide sim-film-figure" id="sim-film" data-ifig="simfilm">
             <figcaption id="sim-film-caption">
               <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="simFilmLbl">Film reel · Table A.4.</strong> <span data-i18n="simFilmCap">The 45 simulation datasets of Table A.4 shown with frames from each dataset’s official project page, paper, or video. Hover or tap a frame to pause and read its fields.</span></span>
@@ -1346,7 +1401,7 @@
   <div class="toast" id="toast"></div>
 
   <script src="sec6-benchmarks.js?v=20261221-s6d"></script>
-  <script src="app.js?v=20261221-s6f"></script>
+  <script src="app.js?v=20261221-sim18"></script>
   <script type="module" src="assets/js/hero/scene.js?v=20261221-r9b"></script>
   <script defer src="assets/js/reading-controls.js?v=20261221-r9b"></script>
 </body>

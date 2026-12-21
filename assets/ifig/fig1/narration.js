@@ -26,7 +26,7 @@ export const chapters = [
       },
       {
         "region": "q1.wider",
-        "en": "to open wider, the robot steps back while keeping its grasp.",
+        "en": "to open wider, the robot moves back while keeping its grasp.",
         "zh": "要开得更大，机器人在保持抓握的同时后撤。"
       }
     ]

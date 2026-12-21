@@ -9,7 +9,7 @@ const copy = {
     play: 'Play', pause: 'Pause', goal: 'Goal', hinge: 'Hinge',
     rows: [
       ['World', 'Global motion', 'Global spatial consistency'],
-      ['Base', 'Base–arm coupling', 'Base–arm decoupling'],
+      ['Base', 'Base–arm coupling', 'Base–arm motion decomposition'],
       ['TCP', 'End-effector contact', 'End-effector action alignment'],
       ['Object', 'Object motion constraints', 'Object-centric actions'],
       ['Camera', 'Visually guided reaching', 'Ego-view action alignment'],
@@ -20,7 +20,7 @@ const copy = {
     play: '播放', pause: '暂停', goal: '目标', hinge: '铰链',
     rows: [
       ['世界系', '全局运动', '全局空间一致性'],
-      ['底盘系', '底盘与机械臂耦合', '底盘与机械臂解耦'],
+      ['底盘系', '底盘与机械臂耦合', '底盘与机械臂运动分解'],
       ['TCP 系', '末端执行器接触', '末端执行器动作对齐'],
       ['物体系', '物体运动约束', '以物体为中心的动作'],
       ['相机系', '视觉引导下的伸手动作', '第一视角动作对齐'],

@@ -190,7 +190,7 @@ const STRINGS = {
     wheelLine1: 'Mobile',
     wheelLine2: 'Manipulation',
     deployLegend: 'Deployment status',
-    inspDefaultTitle: 'Appendix Table B.1 · 40 cataloged systems',
+    inspDefaultTitle: 'Appendix Table B.1 · 41 cataloged systems',
     inspDefaultHint: 'Hover or tap any application tile to inspect its matching Table B.1 systems.',
     inspLink: 'Open Appendix B →',
     featuredTag: 'In figure',
@@ -206,7 +206,7 @@ const STRINGS = {
     wheelLine1: '移动操作',
     wheelLine2: '代表性应用',
     deployLegend: '部署状态',
-    inspDefaultTitle: '附录表 B.1 · 共收录 40 项系统',
+    inspDefaultTitle: '附录表 B.1 · 共收录 41 项系统',
     inspDefaultHint: '悬停或点击任意应用卡片查看附录表 B.1 对应系统。',
     inspLink: '打开附录 B →',
     featuredTag: '图示案例',
@@ -382,7 +382,7 @@ export function mount(container, options = {}) {
     const allSec = document.createElement('button');
     allSec.type = 'button';
     allSec.className = 'ifig-chip';
-    allSec.innerHTML = `<span>${s.allSectors}</span><span class="f14-pill-count">${rows.length || 40}</span>`;
+    allSec.innerHTML = `<span>${s.allSectors}</span><span class="f14-pill-count">${rows.length || 41}</span>`;
     allSec.addEventListener('click', () => {
       activeSector = null;
       syncState();

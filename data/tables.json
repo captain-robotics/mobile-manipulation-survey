@@ -18,22 +18,7 @@
   {
    "source": "Robot Teleoperation",
    "group": "Wheeled mobile manipulators",
-   "name": "Mobile ALOHA",
-   "citeId": "fu2025mobilealoha",
-   "year": "2025",
-   "fields": {
-    "arms": "B",
-    "cameras": "Onb.+2W",
-    "depth": "✗",
-    "motion": "Joint+Base",
-    "episodes": "290†",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Robot Teleoperation",
-   "group": "Wheeled mobile manipulators",
-   "name": "BRMDataᵐ",
+   "name": "BRMDataᵇ",
    "citeId": "tblbrmdata2024",
    "year": "2024",
    "fields": {
@@ -48,7 +33,7 @@
   {
    "source": "Robot Teleoperation",
    "group": "Wheeled mobile manipulators",
-   "name": "AgiBot World Betaᵐ",
+   "name": "AgiBot World Betaᵇ",
    "citeId": "tblagibotworldbeta2025",
    "year": "2025",
    "fields": {
@@ -93,27 +78,27 @@
   {
    "source": "Robot Teleoperation",
    "group": "Wheeled mobile manipulators",
-   "name": "RoboMatchᵐ",
-   "citeId": "liu2026robomatch",
-   "year": "2026",
+   "name": "Mobile ALOHA",
+   "citeId": "fu2025mobilealoha",
+   "year": "2025",
    "fields": {
     "arms": "B",
-    "cameras": "3 Onb.",
+    "cameras": "Onb.+2W",
     "depth": "✗",
     "motion": "Joint+Base",
-    "episodes": "400†",
-    "hours": "3.6†"
+    "episodes": "290†",
+    "hours": "—"
    }
   },
   {
    "source": "Robot Teleoperation",
    "group": "Wheeled mobile manipulators",
-   "name": "RoboMIND 2.0ᵐ",
+   "name": "RoboMIND 2.0ᵇ",
    "citeId": "new25arxiv251224653",
    "year": "2025",
    "fields": {
     "arms": "B",
-    "cameras": "H+W*",
+    "cameras": "H+Wˢ",
     "depth": "✓",
     "motion": "Joint+EEF+Base",
     "episodes": "310K+",
@@ -123,30 +108,15 @@
   {
    "source": "Robot Teleoperation",
    "group": "Wheeled mobile manipulators",
-   "name": "ManipArenaᵐ",
-   "citeId": "tblmaniparena2026",
+   "name": "AgiBot World RLᵇ",
+   "citeId": "agibot2026theme3",
    "year": "2026",
    "fields": {
     "arms": "B",
-    "cameras": "F+W",
-    "depth": "✗",
-    "motion": "Joint+EEF+Base",
-    "episodes": "10,812",
-    "hours": "∼188"
-   }
-  },
-  {
-   "source": "Robot Teleoperation",
-   "group": "Wheeled mobile manipulators",
-   "name": "RoboChallenge WBC",
-   "citeId": "tblrobochallenge2026",
-   "year": "2026",
-   "fields": {
-    "arms": "B",
-    "cameras": "H+W",
-    "depth": "✓",
-    "motion": "Joint+EEF+Base",
-    "episodes": "2,800",
+    "cameras": "H+handˢ",
+    "depth": "—",
+    "motion": "Joint+Baseˢ",
+    "episodes": "11,430",
     "hours": "—"
    }
   },
@@ -163,6 +133,36 @@
     "motion": "Joint+EEF+Base",
     "episodes": "1,184,259 PA",
     "hours": "5,025.1"
+   }
+  },
+  {
+   "source": "Robot Teleoperation",
+   "group": "Wheeled mobile manipulators",
+   "name": "ManipArenaᵇ",
+   "citeId": "tblmaniparena2026",
+   "year": "2026",
+   "fields": {
+    "arms": "B",
+    "cameras": "F+W",
+    "depth": "✗",
+    "motion": "Joint+EEF+Base",
+    "episodes": "10,812",
+    "hours": "∼188"
+   }
+  },
+  {
+   "source": "Robot Teleoperation",
+   "group": "Wheeled mobile manipulators",
+   "name": "MM-30",
+   "citeId": "tblmm302026",
+   "year": "2026",
+   "fields": {
+    "arms": "B",
+    "cameras": "H+W",
+    "depth": "✗",
+    "motion": "Joint+EEF+Base",
+    "episodes": "2,443",
+    "hours": "31.33"
    }
   },
   {
@@ -198,31 +198,31 @@
   {
    "source": "Robot Teleoperation",
    "group": "Wheeled mobile manipulators",
-   "name": "AgiBot World RLᵐ",
-   "citeId": "agibot2026theme3",
+   "name": "RoboChallenge WBC",
+   "citeId": "tblrobochallenge2026",
    "year": "2026",
    "fields": {
     "arms": "B",
-    "cameras": "H+hand*",
-    "depth": "—",
-    "motion": "Joint+Base*",
-    "episodes": "11,430",
+    "cameras": "H+W",
+    "depth": "✓",
+    "motion": "Joint+EEF+Base",
+    "episodes": "2,800",
     "hours": "—"
    }
   },
   {
    "source": "Robot Teleoperation",
    "group": "Wheeled mobile manipulators",
-   "name": "MM-30",
-   "citeId": "tblmm302026",
+   "name": "RoboMatchᵇ",
+   "citeId": "liu2026robomatch",
    "year": "2026",
    "fields": {
     "arms": "B",
-    "cameras": "H+W",
+    "cameras": "3 Onb.",
     "depth": "✗",
-    "motion": "Joint+EEF+Base",
-    "episodes": "2,443",
-    "hours": "31.33"
+    "motion": "Joint+Base",
+    "episodes": "200†",
+    "hours": "3.2†"
    }
   },
   {
@@ -233,7 +233,7 @@
    "year": "2025",
    "fields": {
     "arms": "B",
-    "cameras": "Ego",
+    "cameras": "E",
     "depth": "✓",
     "motion": "Joint+Root",
     "episodes": "∼10.3K",
@@ -258,31 +258,16 @@
   {
    "source": "Robot Teleoperation",
    "group": "Bipedal humanoids",
-   "name": "UnifoLM WBT v3",
-   "citeId": "tblunifolmwbt2026",
+   "name": "ω-HOME",
+   "citeId": "sec4li2026omega0",
    "year": "2026",
    "fields": {
     "arms": "B",
-    "cameras": "H+W",
-    "depth": "✗",
+    "cameras": "E+X",
+    "depth": "✓",
     "motion": "Joint+Root",
-    "episodes": "25,760",
-    "hours": "300+"
-   }
-  },
-  {
-   "source": "Robot Teleoperation",
-   "group": "Bipedal humanoids",
-   "name": "OpenHLMᵐ",
-   "citeId": "tblopenhlm2026",
-   "year": "2026",
-   "fields": {
-    "arms": "B",
-    "cameras": "H+W",
-    "depth": "✗",
-    "motion": "Joint+Root",
-    "episodes": "1,080†",
-    "hours": "∼11.86"
+    "episodes": "4,827",
+    "hours": "40.3"
    }
   },
   {
@@ -303,16 +288,31 @@
   {
    "source": "Robot Teleoperation",
    "group": "Bipedal humanoids",
-   "name": "ω-HOME",
-   "citeId": "sec4li2026omega0",
+   "name": "OpenHLMᵇ",
+   "citeId": "tblopenhlm2026",
    "year": "2026",
    "fields": {
     "arms": "B",
-    "cameras": "Ego+Exo",
-    "depth": "✓",
+    "cameras": "H+W",
+    "depth": "✗",
     "motion": "Joint+Root",
-    "episodes": "4,827",
-    "hours": "40.3"
+    "episodes": "1,080†",
+    "hours": "∼11.86"
+   }
+  },
+  {
+   "source": "Robot Teleoperation",
+   "group": "Bipedal humanoids",
+   "name": "UnifoLM WBT v3",
+   "citeId": "tblunifolmwbt2026",
+   "year": "2026",
+   "fields": {
+    "arms": "B",
+    "cameras": "H+W",
+    "depth": "✗",
+    "motion": "Joint+Root",
+    "episodes": "25,760",
+    "hours": "300+"
    }
   },
   {
@@ -323,27 +323,11 @@
    "year": "2026",
    "fields": {
     "arms": "B",
-    "cameras": "Ego",
+    "cameras": "E",
     "depth": "—",
     "motion": "Joint+Root",
     "episodes": "1,011",
     "hours": "3.37"
-   }
-  },
-  {
-   "source": "Sensorized Demonstrations",
-   "group": "Handheld grippers",
-   "name": "Data Scaling Laws",
-   "citeId": "appALinScaling2025",
-   "year": "2025",
-   "fields": {
-    "hands": "S",
-    "cameras": "W",
-    "sensors": "IMU",
-    "body": "✗",
-    "contact": "—",
-    "sequences": "40K+",
-    "hours": "—"
    }
   },
   {
@@ -397,6 +381,54 @@
   {
    "source": "Sensorized Demonstrations",
    "group": "Handheld grippers",
+   "name": "Data Scaling Laws",
+   "citeId": "appALinScaling2025",
+   "year": "2025",
+   "fields": {
+    "hands": "S",
+    "cameras": "W",
+    "sensors": "IMU",
+    "body": "✗",
+    "contact": "—",
+    "sequences": "40K+",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Sensorized Demonstrations",
+   "group": "Handheld grippers",
+   "name": "Touch in the Wild",
+   "citeId": "tbltouchinthewild2025",
+   "year": "2025",
+   "fields": {
+    "hands": "S",
+    "cameras": "W",
+    "sensors": "—",
+    "body": "✗",
+    "contact": "Tac.",
+    "sequences": "2.7K+",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Sensorized Demonstrations",
+   "group": "Handheld grippers",
+   "name": "Crobotia iUMI",
+   "citeId": "tblcrobotiaiumi2026",
+   "year": "2026",
+   "fields": {
+    "hands": "B",
+    "cameras": "W",
+    "sensors": "IMU, audio",
+    "body": "✗",
+    "contact": "—",
+    "sequences": "104,634",
+    "hours": "1,306.8"
+   }
+  },
+  {
+   "source": "Sensorized Demonstrations",
+   "group": "Handheld grippers",
    "name": "FastUMI-100K",
    "citeId": "tblfastumi100k2025",
    "year": "2026",
@@ -424,54 +456,6 @@
     "contact": "Tac.",
     "sequences": "10K+",
     "hours": "—"
-   }
-  },
-  {
-   "source": "Sensorized Demonstrations",
-   "group": "Handheld grippers",
-   "name": "Touch in the Wild",
-   "citeId": "tbltouchinthewild2025",
-   "year": "2025",
-   "fields": {
-    "hands": "S",
-    "cameras": "W",
-    "sensors": "—",
-    "body": "✗",
-    "contact": "Tac.",
-    "sequences": "2.7K+",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Sensorized Demonstrations",
-   "group": "Handheld grippers",
-   "name": "ViTaMIn OXT",
-   "citeId": "tblvitamin2025",
-   "year": "2026",
-   "fields": {
-    "hands": "S",
-    "cameras": "W",
-    "sensors": "IMU",
-    "body": "✗",
-    "contact": "Tac.",
-    "sequences": "747",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Sensorized Demonstrations",
-   "group": "Handheld grippers",
-   "name": "Crobotia iUMI",
-   "citeId": "tblcrobotiaiumi2026",
-   "year": "2026",
-   "fields": {
-    "hands": "B",
-    "cameras": "W",
-    "sensors": "IMU, audio",
-    "body": "✗",
-    "contact": "—",
-    "sequences": "104,634",
-    "hours": "1,306.8"
    }
   },
   {
@@ -557,22 +541,6 @@
   {
    "source": "Sensorized Demonstrations",
    "group": "Handheld grippers",
-   "name": "UMI Firm/Gentle",
-   "citeId": "appAUMIFirm2026",
-   "year": "2026",
-   "fields": {
-    "hands": "S",
-    "cameras": "W+X",
-    "sensors": "—",
-    "body": "✗",
-    "contact": "Tac.",
-    "sequences": "175",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Sensorized Demonstrations",
-   "group": "Handheld grippers",
    "name": "TacVerse",
    "citeId": "tbltacverse2026",
    "year": "2026",
@@ -584,6 +552,22 @@
     "contact": "Tac.",
     "sequences": "75K+",
     "hours": "1,400+"
+   }
+  },
+  {
+   "source": "Sensorized Demonstrations",
+   "group": "Handheld grippers",
+   "name": "UMI Firm/Gentle",
+   "citeId": "appAUMIFirm2026",
+   "year": "2026",
+   "fields": {
+    "hands": "S",
+    "cameras": "W+X",
+    "sensors": "—",
+    "body": "✗",
+    "contact": "Tac.",
+    "sequences": "175",
+    "hours": "—"
    }
   },
   {
@@ -616,6 +600,22 @@
     "contact": "—",
     "sequences": "3,255",
     "hours": "∼39.7"
+   }
+  },
+  {
+   "source": "Sensorized Demonstrations",
+   "group": "Handheld grippers",
+   "name": "ViTaMIn OXT",
+   "citeId": "tblvitamin2025",
+   "year": "2026",
+   "fields": {
+    "hands": "S",
+    "cameras": "W",
+    "sensors": "IMU",
+    "body": "✗",
+    "contact": "Tac.",
+    "sequences": "747",
+    "hours": "—"
    }
   },
   {
@@ -733,22 +733,6 @@
   {
    "source": "Sensorized Demonstrations",
    "group": "Hand tracking",
-   "name": "HOT3D",
-   "citeId": "new25arxiv241119167",
-   "year": "2025",
-   "fields": {
-    "hands": "B",
-    "cameras": "E",
-    "sensors": "MoCap, Eye*",
-    "body": "✗",
-    "contact": "—",
-    "sequences": "425 rec.",
-    "hours": "∼13.9"
-   }
-  },
-  {
-   "source": "Sensorized Demonstrations",
-   "group": "Hand tracking",
    "name": "DexUMI",
    "citeId": "tbldexumi2025",
    "year": "2025",
@@ -776,6 +760,22 @@
     "contact": "—",
     "sequences": "9,290",
     "hours": "—"
+   }
+  },
+  {
+   "source": "Sensorized Demonstrations",
+   "group": "Hand tracking",
+   "name": "HOT3D",
+   "citeId": "new25arxiv241119167",
+   "year": "2025",
+   "fields": {
+    "hands": "B",
+    "cameras": "E",
+    "sensors": "MoCap, Eye*",
+    "body": "✗",
+    "contact": "—",
+    "sequences": "425 rec.",
+    "hours": "∼13.9"
    }
   },
   {
@@ -819,7 +819,7 @@
    "fields": {
     "hands": "B",
     "cameras": "H+W*",
-    "sensors": "{\\fontsize{6}{7}\\selectfont Trk., Glv., EMG, EEG, Eye*}",
+    "sensors": "Trk., Glv., EMG, EEG, Eye*",
     "body": "✗",
     "contact": "—",
     "sequences": "—",
@@ -1107,7 +1107,7 @@
    "citeId": "tblho3dv22020",
    "year": "2020",
    "fields": {
-    "view": "Exo",
+    "view": "X",
     "cameras": "S1 or S5",
     "depth": "✓",
     "gaze": "✗",
@@ -1121,29 +1121,11 @@
   {
    "source": "Human Videos",
    "group": "",
-   "name": "IKEA ASM",
-   "citeId": "tblikeaasm2021",
-   "year": "2021",
-   "fields": {
-    "view": "Exo",
-    "cameras": "S3",
-    "depth": "✓",
-    "gaze": "✗",
-    "annotation": "Sem., Geo.",
-    "hand": "✗",
-    "videos": "1,113",
-    "clips": "16,764 act.",
-    "hours": "∼35.27"
-   }
-  },
-  {
-   "source": "Human Videos",
-   "group": "",
    "name": "DexYCB",
    "citeId": "tbldexycb2021",
    "year": "2021",
    "fields": {
-    "view": "Exo",
+    "view": "X",
     "cameras": "S8",
     "depth": "✓",
     "gaze": "✗",
@@ -1157,37 +1139,19 @@
   {
    "source": "Human Videos",
    "group": "",
-   "name": "MECCANO",
-   "citeId": "tblmeccanoMultimodal2023",
-   "year": "2023",
+   "name": "IKEA ASM",
+   "citeId": "tblikeaasm2021",
+   "year": "2021",
    "fields": {
-    "view": "Ego",
-    "cameras": "H",
+    "view": "X",
+    "cameras": "S3",
     "depth": "✓",
-    "gaze": "✓",
-    "annotation": "Sem., Geo., C.",
-    "hand": "✗",
-    "videos": "20",
-    "clips": "8,857 act.",
-    "hours": "∼7"
-   }
-  },
-  {
-   "source": "Human Videos",
-   "group": "",
-   "name": "EPIC-KITCHENS-100",
-   "citeId": "sec4damen2018epickitchens",
-   "year": "2022",
-   "fields": {
-    "view": "Ego",
-    "cameras": "H",
-    "depth": "✗",
     "gaze": "✗",
-    "annotation": "Sem., Geo., C.",
+    "annotation": "Sem., Geo.",
     "hand": "✗",
-    "videos": "700",
-    "clips": "89,977 act.",
-    "hours": "100"
+    "videos": "1,113",
+    "clips": "16,764 act.",
+    "hours": "∼35.27"
    }
   },
   {
@@ -1197,7 +1161,7 @@
    "citeId": "sec4sener2022assembly101",
    "year": "2022",
    "fields": {
-    "view": "Ego+exo",
+    "view": "E+X",
     "cameras": "H4+S8",
     "depth": "✗",
     "gaze": "✗",
@@ -1211,47 +1175,11 @@
   {
    "source": "Human Videos",
    "group": "",
-   "name": "Ego4D v1",
-   "citeId": "sec4grauman2022ego4d",
-   "year": "2022",
-   "fields": {
-    "view": "Ego",
-    "cameras": "H",
-    "depth": "✗",
-    "gaze": "✓*",
-    "annotation": "Sem., Geo., C.",
-    "hand": "✗",
-    "videos": "9,645",
-    "clips": "—",
-    "hours": "3,670"
-   }
-  },
-  {
-   "source": "Human Videos",
-   "group": "",
-   "name": "HOI4D",
-   "citeId": "sec4liu2022hoi4d",
-   "year": "2022",
-   "fields": {
-    "view": "Ego",
-    "cameras": "H2",
-    "depth": "✓",
-    "gaze": "✗",
-    "annotation": "Sem., Geo.",
-    "hand": "✓",
-    "videos": "—",
-    "clips": "4,000 seq.",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Human Videos",
-   "group": "",
    "name": "BEHAVE",
    "citeId": "tblbehave2022",
    "year": "2022",
    "fields": {
-    "view": "Exo",
+    "view": "X",
     "cameras": "S4",
     "depth": "✓",
     "gaze": "✗",
@@ -1265,11 +1193,65 @@
   {
    "source": "Human Videos",
    "group": "",
+   "name": "Ego4D v1",
+   "citeId": "sec4grauman2022ego4d",
+   "year": "2022",
+   "fields": {
+    "view": "E",
+    "cameras": "H",
+    "depth": "✗",
+    "gaze": "✓*",
+    "annotation": "Sem., Geo., C.",
+    "hand": "✗",
+    "videos": "9,645",
+    "clips": "—",
+    "hours": "3,670"
+   }
+  },
+  {
+   "source": "Human Videos",
+   "group": "",
+   "name": "EPIC-KITCHENS-100",
+   "citeId": "sec4damen2018epickitchens",
+   "year": "2022",
+   "fields": {
+    "view": "E",
+    "cameras": "H",
+    "depth": "✗",
+    "gaze": "✗",
+    "annotation": "Sem., Geo., C.",
+    "hand": "✗",
+    "videos": "700",
+    "clips": "89,977 act.",
+    "hours": "100"
+   }
+  },
+  {
+   "source": "Human Videos",
+   "group": "",
+   "name": "HOI4D",
+   "citeId": "sec4liu2022hoi4d",
+   "year": "2022",
+   "fields": {
+    "view": "E",
+    "cameras": "H2",
+    "depth": "✓",
+    "gaze": "✗",
+    "annotation": "Sem., Geo.",
+    "hand": "✓",
+    "videos": "—",
+    "clips": "4,000 seq.",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Human Videos",
+   "group": "",
    "name": "InterCap",
    "citeId": "tblintercap2022",
    "year": "2022",
    "fields": {
-    "view": "Exo",
+    "view": "X",
     "cameras": "S6",
     "depth": "✓",
     "gaze": "✗",
@@ -1287,7 +1269,7 @@
    "citeId": "tblattach2023",
    "year": "2023",
    "fields": {
-    "view": "Exo",
+    "view": "X",
     "cameras": "S3",
     "depth": "✓",
     "gaze": "✗",
@@ -1305,7 +1287,7 @@
    "citeId": "tblhodome2023",
    "year": "2023",
    "fields": {
-    "view": "Exo",
+    "view": "X",
     "cameras": "S76",
     "depth": "✗",
     "gaze": "✗",
@@ -1319,37 +1301,19 @@
   {
    "source": "Human Videos",
    "group": "",
-   "name": "IndustReal",
-   "citeId": "tblindustreal2024",
-   "year": "2024",
+   "name": "MECCANO",
+   "citeId": "tblmeccanoMultimodal2023",
+   "year": "2023",
    "fields": {
-    "view": "Ego",
+    "view": "E",
     "cameras": "H",
     "depth": "✓",
     "gaze": "✓",
-    "annotation": "Sem., Geo.",
-    "hand": "✗",
-    "videos": "84",
-    "clips": "9,273 act.",
-    "hours": "5.8"
-   }
-  },
-  {
-   "source": "Human Videos",
-   "group": "",
-   "name": "ENIGMA-51",
-   "citeId": "tblenigma512024",
-   "year": "2024",
-   "fields": {
-    "view": "Ego",
-    "cameras": "H",
-    "depth": "✗",
-    "gaze": "✗",
     "annotation": "Sem., Geo., C.",
     "hand": "✗",
-    "videos": "51",
-    "clips": "14,036 int.",
-    "hours": "22"
+    "videos": "20",
+    "clips": "8,857 act.",
+    "hours": "∼7"
    }
   },
   {
@@ -1359,7 +1323,7 @@
    "citeId": "tblcaptaincook4d2024",
    "year": "2024",
    "fields": {
-    "view": "Ego",
+    "view": "E",
     "cameras": "H2",
     "depth": "✓*",
     "gaze": "✗",
@@ -1377,7 +1341,7 @@
    "citeId": "egoexo4dv2release",
    "year": "2024",
    "fields": {
-    "view": "Ego+exo",
+    "view": "E+X",
     "cameras": "H+S",
     "depth": "✗",
     "gaze": "✓*",
@@ -1385,61 +1349,43 @@
     "hand": "✓*",
     "videos": "—",
     "clips": "5,035 tk.",
-    "hours": "1,286.3"
+    "hours": "1,286.3ᵛ"
    }
   },
   {
    "source": "Human Videos",
    "group": "",
-   "name": "HO-Cap",
-   "citeId": "tblhocap2025",
-   "year": "2025",
+   "name": "ENIGMA-51",
+   "citeId": "tblenigma512024",
+   "year": "2024",
    "fields": {
-    "view": "Ego+exo",
-    "cameras": "H1+S8",
-    "depth": "✓",
-    "gaze": "✗",
-    "annotation": "Sem., Geo.",
-    "hand": "✓",
-    "videos": "64",
-    "clips": "—",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Human Videos",
-   "group": "",
-   "name": "HD-EPIC",
-   "citeId": "tblhdepic2025",
-   "year": "2025",
-   "fields": {
-    "view": "Ego",
+    "view": "E",
     "cameras": "H",
     "depth": "✗",
+    "gaze": "✗",
+    "annotation": "Sem., Geo., C.",
+    "hand": "✗",
+    "videos": "51",
+    "clips": "14,036 int.",
+    "hours": "22"
+   }
+  },
+  {
+   "source": "Human Videos",
+   "group": "",
+   "name": "IndustReal",
+   "citeId": "tblindustreal2024",
+   "year": "2024",
+   "fields": {
+    "view": "E",
+    "cameras": "H",
+    "depth": "✓",
     "gaze": "✓",
     "annotation": "Sem., Geo.",
     "hand": "✗",
-    "videos": "156",
-    "clips": "59,454 act.",
-    "hours": "41.3"
-   }
-  },
-  {
-   "source": "Human Videos",
-   "group": "",
-   "name": "TASTE-Rob",
-   "citeId": "tbltasterob2025",
-   "year": "2025",
-   "fields": {
-    "view": "Ego",
-    "cameras": "S",
-    "depth": "✗",
-    "gaze": "✗",
-    "annotation": "Sem.",
-    "hand": "✗",
-    "videos": "100,856",
-    "clips": "—",
-    "hours": "—"
+    "videos": "84",
+    "clips": "9,273 act.",
+    "hours": "5.8"
    }
   },
   {
@@ -1449,7 +1395,7 @@
    "citeId": "tblegocentric100k2025",
    "year": "2025",
    "fields": {
-    "view": "Ego",
+    "view": "E",
     "cameras": "H",
     "depth": "✗",
     "gaze": "✗",
@@ -1463,19 +1409,55 @@
   {
    "source": "Human Videos",
    "group": "",
-   "name": "EgoVerse",
-   "citeId": "tblegoverse2026",
-   "year": "2026",
+   "name": "HD-EPIC",
+   "citeId": "tblhdepic2025",
+   "year": "2025",
    "fields": {
-    "view": "Ego",
+    "view": "E",
     "cameras": "H",
-    "depth": "✓*",
+    "depth": "✗",
+    "gaze": "✓",
+    "annotation": "Sem., Geo.",
+    "hand": "✗",
+    "videos": "156",
+    "clips": "59,454 act.",
+    "hours": "41.3"
+   }
+  },
+  {
+   "source": "Human Videos",
+   "group": "",
+   "name": "HO-Cap",
+   "citeId": "tblhocap2025",
+   "year": "2025",
+   "fields": {
+    "view": "E+X",
+    "cameras": "H1+S8",
+    "depth": "✓",
     "gaze": "✗",
     "annotation": "Sem., Geo.",
     "hand": "✓",
-    "videos": "—",
-    "clips": "∼80K ep.",
-    "hours": "4,003"
+    "videos": "64",
+    "clips": "—",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Human Videos",
+   "group": "",
+   "name": "TASTE-Rob",
+   "citeId": "tbltasterob2025",
+   "year": "2025",
+   "fields": {
+    "view": "E",
+    "cameras": "S",
+    "depth": "✗",
+    "gaze": "✗",
+    "annotation": "Sem.",
+    "hand": "✗",
+    "videos": "100,856",
+    "clips": "—",
+    "hours": "—"
    }
   },
   {
@@ -1485,7 +1467,7 @@
    "citeId": "tblegolive2026",
    "year": "2026",
    "fields": {
-    "view": "Ego",
+    "view": "E",
     "cameras": "H2",
     "depth": "✓",
     "gaze": "✗",
@@ -1499,47 +1481,11 @@
   {
    "source": "Human Videos",
    "group": "",
-   "name": "Open-AoE",
-   "citeId": "new25arxiv260714183",
-   "year": "2026",
-   "fields": {
-    "view": "Ego",
-    "cameras": "Phone",
-    "depth": "✗",
-    "gaze": "✗",
-    "annotation": "Sem., Geo.",
-    "hand": "✓",
-    "videos": "—",
-    "clips": "—",
-    "hours": "∼2,000"
-   }
-  },
-  {
-   "source": "Human Videos",
-   "group": "",
-   "name": "RekaDaily-10k",
-   "citeId": "tblrekadaily10k2026",
-   "year": "2026",
-   "fields": {
-    "view": "Ego",
-    "cameras": "H/held",
-    "depth": "✗",
-    "gaze": "✗",
-    "annotation": "Sem.",
-    "hand": "✗",
-    "videos": "—",
-    "clips": "6,373,064 cl.",
-    "hours": "10,200"
-   }
-  },
-  {
-   "source": "Human Videos",
-   "group": "",
    "name": "EgoSuite-Open100K",
    "citeId": "tblegosuiteopen100k2026",
    "year": "2026",
    "fields": {
-    "view": "Ego",
+    "view": "E",
     "cameras": "H(+W)",
     "depth": "✗",
     "gaze": "✗",
@@ -1553,12 +1499,48 @@
   {
    "source": "Human Videos",
    "group": "",
+   "name": "EgoSurgHands",
+   "citeId": "tblegosurghands2026",
+   "year": "2026",
+   "fields": {
+    "view": "E",
+    "cameras": "H",
+    "depth": "✗",
+    "gaze": "✓",
+    "annotation": "Geo.",
+    "hand": "✓",
+    "videos": "68",
+    "clips": "32,646 fr.",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Human Videos",
+   "group": "",
+   "name": "EgoVerse",
+   "citeId": "tblegoverse2026",
+   "year": "2026",
+   "fields": {
+    "view": "E",
+    "cameras": "H",
+    "depth": "✓*",
+    "gaze": "✗",
+    "annotation": "Sem., Geo.",
+    "hand": "✓",
+    "videos": "—",
+    "clips": "∼80K ep.",
+    "hours": "4,003"
+   }
+  },
+  {
+   "source": "Human Videos",
+   "group": "",
    "name": "Gen-HumanEgo",
    "citeId": "tblgenhumanego2026",
    "year": "2026",
    "fields": {
-    "view": "Ego",
-    "cameras": "E6",
+    "view": "E",
+    "cameras": "Rig6",
     "depth": "✓",
     "gaze": "✗",
     "annotation": "Sem., Geo.",
@@ -1571,37 +1553,19 @@
   {
    "source": "Human Videos",
    "group": "",
-   "name": "RoboCap-10k",
-   "citeId": "tblrobocap10k2026",
+   "name": "HubEgo-100K",
+   "citeId": "tblhubego100k2026",
    "year": "2026",
    "fields": {
-    "view": "Ego",
-    "cameras": "H6",
+    "view": "E",
+    "cameras": "H",
     "depth": "✗",
     "gaze": "✗",
-    "annotation": "Sem., Geo.",
-    "hand": "✓",
+    "annotation": "Sem.",
+    "hand": "✗",
     "videos": "—",
-    "clips": "1,378,462 ep.",
-    "hours": "10,008"
-   }
-  },
-  {
-   "source": "Human Videos",
-   "group": "",
-   "name": "Gen-HumanWholeBody",
-   "citeId": "tblgenhumanwholebody2026",
-   "year": "2026",
-   "fields": {
-    "view": "Ego",
-    "cameras": "E6",
-    "depth": "✗",
-    "gaze": "✗",
-    "annotation": "Sem., Geo., C.",
-    "hand": "✓",
-    "videos": "—",
-    "clips": "15,943 ep.",
-    "hours": "600"
+    "clips": "216,372 ep.",
+    "hours": "30,120"
    }
   },
   {
@@ -1611,7 +1575,7 @@
    "citeId": "tblhuman1m100k2026",
    "year": "2026",
    "fields": {
-    "view": "Ego",
+    "view": "E",
     "cameras": "H(+W)",
     "depth": "✗",
     "gaze": "✗",
@@ -1629,7 +1593,7 @@
    "citeId": "tblhumannetego2026",
    "year": "2026",
    "fields": {
-    "view": "Ego",
+    "view": "E",
     "cameras": "Var.",
     "depth": "—",
     "gaze": "—",
@@ -1643,37 +1607,55 @@
   {
    "source": "Human Videos",
    "group": "",
-   "name": "HubEgo-100K",
-   "citeId": "tblhubego100k2026",
+   "name": "Open-AoE",
+   "citeId": "new25arxiv260714183",
    "year": "2026",
    "fields": {
-    "view": "Ego",
-    "cameras": "H",
+    "view": "E",
+    "cameras": "Phone",
     "depth": "✗",
     "gaze": "✗",
-    "annotation": "Sem.",
-    "hand": "✗",
+    "annotation": "Sem., Geo.",
+    "hand": "✓",
     "videos": "—",
-    "clips": "216,372 ep.",
-    "hours": "30,120"
+    "clips": "—",
+    "hours": "∼2,000"
    }
   },
   {
    "source": "Human Videos",
    "group": "",
-   "name": "EgoSurgHands",
-   "citeId": "tblegosurghands2026",
+   "name": "RekaDaily-10k",
+   "citeId": "tblrekadaily10k2026",
    "year": "2026",
    "fields": {
-    "view": "Ego",
-    "cameras": "H",
+    "view": "E",
+    "cameras": "H/held",
     "depth": "✗",
-    "gaze": "✓",
-    "annotation": "Geo.",
+    "gaze": "✗",
+    "annotation": "Sem.",
+    "hand": "✗",
+    "videos": "—",
+    "clips": "6,373,064 cl.",
+    "hours": "10,200"
+   }
+  },
+  {
+   "source": "Human Videos",
+   "group": "",
+   "name": "RoboCap-10k",
+   "citeId": "tblrobocap10k2026",
+   "year": "2026",
+   "fields": {
+    "view": "E",
+    "cameras": "H6",
+    "depth": "✗",
+    "gaze": "✗",
+    "annotation": "Sem., Geo.",
     "hand": "✓",
-    "videos": "68",
-    "clips": "32,646 fr.",
-    "hours": "—"
+    "videos": "—",
+    "clips": "1,378,462 ep.",
+    "hours": "10,008"
    }
   },
   {
@@ -1683,7 +1665,7 @@
    "citeId": "tblzegocore2026",
    "year": "2026",
    "fields": {
-    "view": "Ego/ovh.",
+    "view": "E/O",
     "cameras": "Var.",
     "depth": "✗",
     "gaze": "✗",
@@ -1692,6 +1674,24 @@
     "videos": "686,914",
     "clips": "5,117,314 cl.",
     "hours": "39,400.16"
+   }
+  },
+  {
+   "source": "Human Videos",
+   "group": "",
+   "name": "Gen-HumanWholeBody",
+   "citeId": "tblgenhumanwholebody2026",
+   "year": "2026",
+   "fields": {
+    "view": "E",
+    "cameras": "Rig6",
+    "depth": "✗",
+    "gaze": "✗",
+    "annotation": "Sem., Geo., C.",
+    "hand": "✓",
+    "videos": "—",
+    "clips": "15,943 ep.",
+    "hours": "600"
    }
   },
   {
@@ -1712,7 +1712,7 @@
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "ManiSkill2",
+   "name": "ManiSkill2ᵇ",
    "citeId": "tblsim230204659",
    "year": "2023",
    "fields": {
@@ -1757,21 +1757,6 @@
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "M³Bench",
-   "citeId": "sec5zhang2025m3bench",
-   "year": "2025",
-   "fields": {
-    "tasks": "2ᶠ",
-    "observations": "Img., geo., state",
-    "generation": "Traj. opt.",
-    "labels": "Language",
-    "trajectories": "30K",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Wheeled and planar-base mobile manipulators",
    "name": "LAMBDA",
    "citeId": "sec5jaafar2024lambda",
    "year": "2025",
@@ -1781,6 +1766,21 @@
     "generation": "Keyboard teleop.",
     "labels": "Task text",
     "trajectories": "521",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Wheeled and planar-base mobile manipulators",
+   "name": "M³Bench",
+   "citeId": "sec5zhang2025m3bench",
+   "year": "2025",
+   "fields": {
+    "tasks": "2ᶠ",
+    "observations": "Img., geo., state",
+    "generation": "Traj. opt.",
+    "labels": "Language",
+    "trajectories": "30K",
     "hours": "—"
    }
   },
@@ -1802,21 +1802,6 @@
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "MoMaGen",
-   "citeId": "new25arxiv251018316",
-   "year": "2026",
-   "fields": {
-    "tasks": "4",
-    "observations": "H/W RGB, prop.",
-    "generation": "Demo adapt.+plan.",
-    "labels": "Subtask goals",
-    "trajectories": "—",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Wheeled and planar-base mobile manipulators",
    "name": "RoboBenchMart",
    "citeId": "tblsim251110276",
    "year": "2025",
@@ -1827,66 +1812,6 @@
     "labels": "Task text",
     "trajectories": "2,976",
     "hours": "—"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Wheeled and planar-base mobile manipulators",
-   "name": "Genie Sim 3.0",
-   "citeId": "sec6yin2026geniesim",
-   "year": "2026",
-   "fields": {
-    "tasks": "200+",
-    "observations": "Img., sim. state",
-    "generation": "Teleop. + planning",
-    "labels": "Language",
-    "trajectories": "—",
-    "hours": "10K+"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Wheeled and planar-base mobile manipulators",
-   "name": "MobileManiDataset",
-   "citeId": "sec5wang2026mobilemanibench",
-   "year": "2026",
-   "fields": {
-    "tasks": "100+",
-    "observations": "RGB-D, sim. state",
-    "generation": "RL",
-    "labels": "Language, masks",
-    "trajectories": "300K",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Wheeled and planar-base mobile manipulators",
-   "name": "RoboCasa365",
-   "citeId": "sec5nasiriany2026robocasa365",
-   "year": "2026",
-   "fields": {
-    "tasks": "316",
-    "observations": "MV RGB, prop.",
-    "generation": "Teleop.+MimicGen",
-    "labels": "Task text",
-    "trajectories": "500K+",
-    "hours": "2,227†"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Wheeled and planar-base mobile manipulators",
-   "name": "MolmoBot-Data",
-   "citeId": "new25arxiv260316861",
-   "year": "2026",
-   "fields": {
-    "tasks": "8ᵖ",
-    "observations": "RGB, prop.",
-    "generation": "Expert planner",
-    "labels": "Visibility",
-    "trajectories": "1.7M",
-    "hours": "5,704"
    }
   },
   {
@@ -1907,21 +1832,6 @@
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "EBench",
-   "citeId": "sec5gao2026ebench",
-   "year": "2026",
-   "fields": {
-    "tasks": "26",
-    "observations": "MV RGB, prop.",
-    "generation": "Teleop. + planning",
-    "labels": "Task text",
-    "trajectories": "6,600",
-    "hours": "91.4"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Wheeled and planar-base mobile manipulators",
    "name": "BEHAVIOR 2026",
    "citeId": "tblsimbehavior2026",
    "year": "2026",
@@ -1937,46 +1847,106 @@
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "WANDA",
-   "citeId": "guo2026wanda",
+   "name": "EBench",
+   "citeId": "sec5gao2026ebench",
    "year": "2026",
    "fields": {
-    "tasks": "5",
-    "observations": "H/W RGB, prop.",
-    "generation": "Demo adapt.",
-    "labels": "Task text, goals",
-    "trajectories": "16,922",
-    "hours": "∼248"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Wheeled and planar-base mobile manipulators",
-   "name": "SimAction",
-   "citeId": "sec4baik2026simvla",
-   "year": "2026",
-   "fields": {
-    "tasks": "35",
-    "observations": "Images, state",
-    "generation": "Skill scripts+plan.",
+    "tasks": "26",
+    "observations": "MV RGB, prop.",
+    "generation": "Teleop. + planning",
     "labels": "Task text",
-    "trajectories": "∼200K",
-    "hours": "2,778"
+    "trajectories": "6,600",
+    "hours": "91.4"
    }
   },
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "SimDeploy",
-   "citeId": "sec4baik2026simvla",
+   "name": "Genie Sim 3.0",
+   "citeId": "sec6yin2026geniesim",
    "year": "2026",
    "fields": {
-    "tasks": "—",
-    "observations": "Visual obs.",
-    "generation": "Policy rollouts",
-    "labels": "Policy actions",
-    "trajectories": "22K",
-    "hours": "460"
+    "tasks": "200+",
+    "observations": "Img., sim. state",
+    "generation": "Teleop. + planning",
+    "labels": "Language",
+    "trajectories": "—",
+    "hours": "10K+"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Wheeled and planar-base mobile manipulators",
+   "name": "MIKASA-Robo-MMM",
+   "citeId": "sec5volovikov2026mikasarobommm",
+   "year": "2026",
+   "fields": {
+    "tasks": "6",
+    "observations": "H+W RGB, prop.",
+    "generation": "Motion planning",
+    "labels": "Task text",
+    "trajectories": "6,000",
+    "hours": "∼147"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Wheeled and planar-base mobile manipulators",
+   "name": "MobileManiDataset",
+   "citeId": "sec5wang2026mobilemanibench",
+   "year": "2026",
+   "fields": {
+    "tasks": "100+",
+    "observations": "RGB-D, sim. state",
+    "generation": "RL",
+    "labels": "Language, masks",
+    "trajectories": "300K",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Wheeled and planar-base mobile manipulators",
+   "name": "MolmoBot-Data",
+   "citeId": "new25arxiv260316861",
+   "year": "2026",
+   "fields": {
+    "tasks": "8ᵖ",
+    "observations": "RGB, prop.",
+    "generation": "Expert planner",
+    "labels": "Visibility",
+    "trajectories": "1.7M",
+    "hours": "5,704"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Wheeled and planar-base mobile manipulators",
+   "name": "MoMaGen",
+   "citeId": "new25arxiv251018316",
+   "year": "2026",
+   "fields": {
+    "tasks": "4",
+    "observations": "H+W RGB, prop.",
+    "generation": "Demo adapt.+plan.",
+    "labels": "Subtask goals",
+    "trajectories": "—",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Wheeled and planar-base mobile manipulators",
+   "name": "PAMM",
+   "citeId": "sec5song2026pamm",
+   "year": "2026",
+   "fields": {
+    "tasks": "1ᶠ",
+    "observations": "MV RGB, prop.",
+    "generation": "Autopilot+AI/human",
+    "labels": "Task text, preference",
+    "trajectories": "2,284",
+    "hours": "∼159.4"
    }
   },
   {
@@ -2012,31 +1982,61 @@
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "MIKASA-Robo-MMM",
-   "citeId": "sec5volovikov2026mikasarobommm",
+   "name": "RoboCasa365",
+   "citeId": "sec5nasiriany2026robocasa365",
    "year": "2026",
    "fields": {
-    "tasks": "6",
-    "observations": "H/W RGB, prop.",
-    "generation": "Motion planning",
+    "tasks": "316",
+    "observations": "MV RGB, prop.",
+    "generation": "Teleop.+MimicGen",
     "labels": "Task text",
-    "trajectories": "6,000",
-    "hours": "∼147"
+    "trajectories": "500K+",
+    "hours": "2,227†"
    }
   },
   {
    "source": "Simulation Data",
    "group": "Wheeled and planar-base mobile manipulators",
-   "name": "PAMM",
-   "citeId": "sec5song2026pamm",
+   "name": "SimAction",
+   "citeId": "sec4baik2026simvla",
    "year": "2026",
    "fields": {
-    "tasks": "1ᶠ",
-    "observations": "MV RGB, prop.",
-    "generation": "Autopilot+AI/human",
-    "labels": "Task text, preference",
-    "trajectories": "2,284",
-    "hours": "∼159.4"
+    "tasks": "35",
+    "observations": "Images, state",
+    "generation": "Skill scripts+plan.",
+    "labels": "Task text",
+    "trajectories": "∼200K",
+    "hours": "2,778"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Wheeled and planar-base mobile manipulators",
+   "name": "SimDeploy",
+   "citeId": "sec4baik2026simvla",
+   "year": "2026",
+   "fields": {
+    "tasks": "—",
+    "observations": "Visual obs.",
+    "generation": "Policy rollouts",
+    "labels": "Policy actions",
+    "trajectories": "22K",
+    "hours": "460"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Wheeled and planar-base mobile manipulators",
+   "name": "WANDA",
+   "citeId": "guo2026wanda",
+   "year": "2026",
+   "fields": {
+    "tasks": "5",
+    "observations": "H+W RGB, prop.",
+    "generation": "Demo adapt.",
+    "labels": "Task text, goals",
+    "trajectories": "16,922",
+    "hours": "∼248"
    }
   },
   {
@@ -2047,7 +2047,7 @@
    "year": "2025",
    "fields": {
     "tasks": "40",
-    "observations": "H/W RGB-D, prop.",
+    "observations": "H+W RGB-D, prop.",
     "generation": "VR teleop.",
     "labels": "Reward, task IDs",
     "trajectories": "2,000†",
@@ -2087,126 +2087,6 @@
   {
    "source": "Simulation Data",
    "group": "Humanoids (including floating-base variants)",
-   "name": "HumanoidMimicGen",
-   "citeId": "tblsim260527724",
-   "year": "2026",
-   "fields": {
-    "tasks": "9",
-    "observations": "Ego RGB, prop.",
-    "generation": "Whole-body planning",
-    "labels": "Task IDs",
-    "trajectories": "9,000†",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Humanoids (including floating-base variants)",
-   "name": "LEGS",
-   "citeId": "tblsim260601458",
-   "year": "2026",
-   "fields": {
-    "tasks": "3",
-    "observations": "Ego RGB, prop.",
-    "generation": "Motion primitives",
-    "labels": "Task text",
-    "trajectories": "600†",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Humanoids (including floating-base variants)",
-   "name": "NVIDIA GRAIL",
-   "citeId": "tblsim260605160",
-   "year": "2026",
-   "fields": {
-    "tasks": "4ᶠ",
-    "observations": "Robot/obj. motion",
-    "generation": "Video retarget+track",
-    "labels": "Inferred contact",
-    "trajectories": "20K+",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Humanoids (including floating-base variants)",
-   "name": "SIMPLE (rendered)",
-   "citeId": "sec5wei2026simple",
-   "year": "2026",
-   "fields": {
-    "tasks": "16",
-    "observations": "Ego RGB, robot state",
-    "generation": "VR teleop.+plan.",
-    "labels": "Task text",
-    "trajectories": "6,000",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Humanoids (including floating-base variants)",
-   "name": "OASIS",
-   "citeId": "tblsim260608548",
-   "year": "2026",
-   "fields": {
-    "tasks": "4",
-    "observations": "MV img., prop.",
-    "generation": "VR teleop.",
-    "labels": "Task text",
-    "trajectories": "200†",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Humanoids (including floating-base variants)",
-   "name": "HumanoidArena",
-   "citeId": "sec5wang2026humanoidarena",
-   "year": "2026",
-   "fields": {
-    "tasks": "7",
-    "observations": "Ego RGB, state",
-    "generation": "VR teleop.",
-    "labels": "Task text, IDs",
-    "trajectories": "1,400",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Humanoids (including floating-base variants)",
-   "name": "FetchMan (multi-object)",
-   "citeId": "ch3v2ref192",
-   "year": "2026",
-   "fields": {
-    "tasks": "1ᶠ",
-    "observations": "H/W RGB, prop.",
-    "generation": "Scripted controller",
-    "labels": "Object name",
-    "trajectories": "350K",
-    "hours": "—"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Humanoids (including floating-base variants)",
-   "name": "FetchMan (bowl)",
-   "citeId": "ch3v2ref192",
-   "year": "2026",
-   "fields": {
-    "tasks": "1ᶠ",
-    "observations": "H/W RGB, prop.",
-    "generation": "Scripted controller",
-    "labels": "Bowl grasp",
-    "trajectories": "150K",
-    "hours": "∼650"
-   }
-  },
-  {
-   "source": "Simulation Data",
-   "group": "Humanoids (including floating-base variants)",
    "name": "BiGym 2.0",
    "citeId": "sec5zhang2026bigym2",
    "year": "2026",
@@ -2222,12 +2102,42 @@
   {
    "source": "Simulation Data",
    "group": "Humanoids (including floating-base variants)",
+   "name": "FetchMan (bowl)",
+   "citeId": "ch3v2ref192",
+   "year": "2026",
+   "fields": {
+    "tasks": "1ᶠ",
+    "observations": "H+W RGB, prop.",
+    "generation": "Scripted controller",
+    "labels": "Bowl grasp",
+    "trajectories": "150K",
+    "hours": "∼650"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Humanoids (including floating-base variants)",
+   "name": "FetchMan (multi-object)",
+   "citeId": "ch3v2ref192",
+   "year": "2026",
+   "fields": {
+    "tasks": "1ᶠ",
+    "observations": "H+W RGB, prop.",
+    "generation": "Scripted controller",
+    "labels": "Object name",
+    "trajectories": "350K",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Humanoids (including floating-base variants)",
    "name": "G1 Factory",
    "citeId": "tblsimg1factory2026",
    "year": "2026",
    "fields": {
     "tasks": "9",
-    "observations": "Ego RGB, state",
+    "observations": "E RGB, state",
     "generation": "VR teleop.",
     "labels": "Task text",
     "trajectories": "900",
@@ -2237,30 +2147,75 @@
   {
    "source": "Simulation Data",
    "group": "Humanoids (including floating-base variants)",
-   "name": "LocoManiLab (sim.)",
-   "citeId": "sec5wang2026locomanilab",
+   "name": "HUMANO",
+   "citeId": "sec5fu2026humano",
    "year": "2026",
    "fields": {
-    "tasks": "234",
-    "observations": "Ego RGB, prop.",
-    "generation": "VR teleop.",
+    "tasks": "100",
+    "observations": "E RGB, state",
+    "generation": "VR teleop.+aug.",
     "labels": "Task text",
-    "trajectories": "14,160",
-    "hours": "51.5"
+    "trajectories": "35K",
+    "hours": "—"
    }
   },
   {
    "source": "Simulation Data",
    "group": "Humanoids (including floating-base variants)",
-   "name": "Zero-HLM",
-   "citeId": "sec5yang2026zerohlm",
+   "name": "Humanoid World",
+   "citeId": "sec5zuo2026humanoidworld",
    "year": "2026",
    "fields": {
-    "tasks": "3",
-    "observations": "Ego RGB, state",
-    "generation": "Demo adapt.+track",
-    "labels": "Task stages",
-    "trajectories": "4,800",
+    "tasks": "22",
+    "observations": "MV img., prop.",
+    "generation": "Generated prog.",
+    "labels": "Task IDs",
+    "trajectories": "2,200",
+    "hours": "∼12.9"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Humanoids (including floating-base variants)",
+   "name": "HumanoidArena",
+   "citeId": "sec5wang2026humanoidarena",
+   "year": "2026",
+   "fields": {
+    "tasks": "7",
+    "observations": "E RGB, state",
+    "generation": "VR teleop.",
+    "labels": "Task text, IDs",
+    "trajectories": "1,400",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Humanoids (including floating-base variants)",
+   "name": "HumanoidDojo",
+   "citeId": "sec5guo2026humanoiddojo",
+   "year": "2026",
+   "fields": {
+    "tasks": "44",
+    "observations": "E RGB, state",
+    "generation": "VR teleop.",
+    "labels": "Task IDs/stages",
+    "trajectories": "2,200†",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Humanoids (including floating-base variants)",
+   "name": "HumanoidMimicGen",
+   "citeId": "tblsim260527724",
+   "year": "2026",
+   "fields": {
+    "tasks": "9",
+    "observations": "E RGB, prop.",
+    "generation": "Whole-body planning",
+    "labels": "Task IDs",
+    "trajectories": "9,000†",
     "hours": "—"
    }
   },
@@ -2282,15 +2237,15 @@
   {
    "source": "Simulation Data",
    "group": "Humanoids (including floating-base variants)",
-   "name": "HUMANO",
-   "citeId": "sec5fu2026humano",
+   "name": "LEGS",
+   "citeId": "tblsim260601458",
    "year": "2026",
    "fields": {
-    "tasks": "100",
-    "observations": "Ego RGB, state",
-    "generation": "VR teleop.+aug.",
+    "tasks": "3",
+    "observations": "E RGB, prop.",
+    "generation": "Motion primitives",
     "labels": "Task text",
-    "trajectories": "35K",
+    "trajectories": "600†",
     "hours": "—"
    }
   },
@@ -2302,7 +2257,7 @@
    "year": "2026",
    "fields": {
     "tasks": "121",
-    "observations": "Ego RGB, sim. state",
+    "observations": "E RGB, sim. state",
     "generation": "MoCap+VR teleop.",
     "labels": "Task text, IDs",
     "trajectories": "14,510",
@@ -2312,30 +2267,60 @@
   {
    "source": "Simulation Data",
    "group": "Humanoids (including floating-base variants)",
-   "name": "Humanoid World",
-   "citeId": "sec5zuo2026humanoidworld",
+   "name": "LocoManiLab",
+   "citeId": "sec5wang2026locomanilab",
    "year": "2026",
    "fields": {
-    "tasks": "22",
-    "observations": "MV img., prop.",
-    "generation": "Generated prog.",
-    "labels": "Task IDs",
-    "trajectories": "2,200",
-    "hours": "∼12.9"
+    "tasks": "234",
+    "observations": "E RGB, prop.",
+    "generation": "VR teleop.",
+    "labels": "Task text",
+    "trajectories": "14,160",
+    "hours": "51.5"
    }
   },
   {
    "source": "Simulation Data",
    "group": "Humanoids (including floating-base variants)",
-   "name": "HumanoidDojo",
-   "citeId": "sec5guo2026humanoiddojo",
+   "name": "NVIDIA GRAIL",
+   "citeId": "tblsim260605160",
    "year": "2026",
    "fields": {
-    "tasks": "44",
-    "observations": "Ego RGB, state",
+    "tasks": "4ᶠ",
+    "observations": "Robot/obj. motion",
+    "generation": "Video retarget+track",
+    "labels": "Inferred contact",
+    "trajectories": "20K+",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Humanoids (including floating-base variants)",
+   "name": "OASIS",
+   "citeId": "tblsim260608548",
+   "year": "2026",
+   "fields": {
+    "tasks": "4",
+    "observations": "MV img., prop.",
     "generation": "VR teleop.",
-    "labels": "Task IDs/stages",
-    "trajectories": "∼2,200†",
+    "labels": "Task text",
+    "trajectories": "200†",
+    "hours": "—"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Humanoids (including floating-base variants)",
+   "name": "SIMPLE (rendered)",
+   "citeId": "sec5wei2026simple",
+   "year": "2026",
+   "fields": {
+    "tasks": "16",
+    "observations": "E RGB, robot state",
+    "generation": "VR teleop.+plan.",
+    "labels": "Task text",
+    "trajectories": "6,000",
     "hours": "—"
    }
   },
@@ -2347,11 +2332,26 @@
    "year": "2026",
    "fields": {
     "tasks": "3ᶠ",
-    "observations": "H/W RGB, prop.",
+    "observations": "H+W RGB, prop.",
     "generation": "Motion adapt.+plan.",
     "labels": "Task text, targets",
     "trajectories": "3,347,559",
-    "hours": "10,295†"
+    "hours": "8,827.9"
+   }
+  },
+  {
+   "source": "Simulation Data",
+   "group": "Humanoids (including floating-base variants)",
+   "name": "Zero-HLM",
+   "citeId": "sec5yang2026zerohlm",
+   "year": "2026",
+   "fields": {
+    "tasks": "3",
+    "observations": "E RGB, state",
+    "generation": "Demo adapt.+track",
+    "labels": "Task stages",
+    "trajectories": "4,800",
+    "hours": "—"
    }
   },
   {
@@ -2671,6 +2671,28 @@
     "time": "none",
     "distance": "none",
     "cost": "none",
+    "collision": "none",
+    "stability": "none",
+    "position": "none",
+    "decision": "none",
+    "generalization": "full",
+    "robustness": "none"
+   }
+  },
+  {
+   "embodiment": "Wheeled",
+   "name": "REAL-Bench",
+   "citeId": "realbench",
+   "year": "2026",
+   "setting": "S+R",
+   "tasks": "4ᶠ",
+   "scenes": "—",
+   "metrics": {
+    "success": "full",
+    "progress": "full",
+    "time": "full",
+    "distance": "full",
+    "cost": "full",
     "collision": "none",
     "stability": "none",
     "position": "none",
@@ -3228,6 +3250,28 @@
     "generalization": "full",
     "robustness": "none"
    }
+  },
+  {
+   "embodiment": "Mixed",
+   "name": "CurrentDojo",
+   "citeId": "currentdojo2026",
+   "year": "2026",
+   "setting": "R",
+   "tasks": "18",
+   "scenes": "—",
+   "metrics": {
+    "success": "full",
+    "progress": "full",
+    "time": "none",
+    "distance": "none",
+    "cost": "full",
+    "collision": "full",
+    "stability": "none",
+    "position": "none",
+    "decision": "none",
+    "generalization": "none",
+    "robustness": "none"
+   }
   }
  ],
  "industry": [
@@ -3347,6 +3391,15 @@
    "embodiment": "Wheeled dual-arm",
    "task": "Coffee preparation and hot food service",
    "evidence": "Field trial"
+  },
+  {
+   "sector": "Everyday Services",
+   "application": "Food & beverage",
+   "system": "Sharpa North",
+   "citeId": "sharpa2026dq",
+   "embodiment": "Wheeled humanoid",
+   "task": "Multi-station ice cream preparation at DQ",
+   "evidence": "Deployed"
   },
   {
    "sector": "Professional Operations",

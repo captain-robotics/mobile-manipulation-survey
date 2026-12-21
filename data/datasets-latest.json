@@ -55,7 +55,7 @@
   "nameMarks": [],
   "year": "2020",
   "fields": {
-   "view": "Exo",
+   "view": "X",
    "cameras": "S1 or S5",
    "depth": "✓",
    "gaze": "✗",
@@ -87,7 +87,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 3,
+  "order": 4,
   "name": "IKEA ASM",
   "citeKeys": [
    "tblikeaasm2021"
@@ -95,7 +95,7 @@
   "nameMarks": [],
   "year": "2021",
   "fields": {
-   "view": "Exo",
+   "view": "X",
    "cameras": "S3",
    "depth": "✓",
    "gaze": "✗",
@@ -131,7 +131,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 4,
+  "order": 3,
   "name": "DexYCB",
   "citeKeys": [
    "tbldexycb2021"
@@ -139,7 +139,7 @@
   "nameMarks": [],
   "year": "2021",
   "fields": {
-   "view": "Exo",
+   "view": "X",
    "cameras": "S8",
    "depth": "✓",
    "gaze": "✗",
@@ -171,7 +171,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 5,
+  "order": 13,
   "name": "MECCANO",
   "citeKeys": [
    "tblmeccanoMultimodal2023"
@@ -179,7 +179,7 @@
   "nameMarks": [],
   "year": "2023",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H",
    "depth": "✓",
    "gaze": "✓",
@@ -215,7 +215,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 6,
+  "order": 8,
   "name": "EPIC-KITCHENS-100",
   "citeKeys": [
    "sec4damen2018epickitchens"
@@ -223,7 +223,7 @@
   "nameMarks": [],
   "year": "2022",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H",
    "depth": "✗",
    "gaze": "✗",
@@ -259,7 +259,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 7,
+  "order": 5,
   "name": "Assembly101",
   "citeKeys": [
    "sec4sener2022assembly101"
@@ -267,7 +267,7 @@
   "nameMarks": [],
   "year": "2022",
   "fields": {
-   "view": "Ego+exo",
+   "view": "E+X",
    "cameras": "H4+S8",
    "depth": "✗",
    "gaze": "✗",
@@ -303,7 +303,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 8,
+  "order": 7,
   "name": "Ego4D v1",
   "citeKeys": [
    "sec4grauman2022ego4d"
@@ -311,7 +311,7 @@
   "nameMarks": [],
   "year": "2022",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H",
    "depth": "✗",
    "gaze": "✓*",
@@ -355,7 +355,7 @@
   "nameMarks": [],
   "year": "2022",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H2",
    "depth": "✓",
    "gaze": "✗",
@@ -387,7 +387,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 10,
+  "order": 6,
   "name": "BEHAVE",
   "citeKeys": [
    "tblbehave2022"
@@ -395,7 +395,7 @@
   "nameMarks": [],
   "year": "2022",
   "fields": {
-   "view": "Exo",
+   "view": "X",
    "cameras": "S4",
    "depth": "✓",
    "gaze": "✗",
@@ -427,7 +427,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 11,
+  "order": 10,
   "name": "InterCap",
   "citeKeys": [
    "tblintercap2022"
@@ -435,7 +435,7 @@
   "nameMarks": [],
   "year": "2022",
   "fields": {
-   "view": "Exo",
+   "view": "X",
    "cameras": "S6",
    "depth": "✓",
    "gaze": "✗",
@@ -467,7 +467,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 12,
+  "order": 11,
   "name": "ATTACH",
   "citeKeys": [
    "tblattach2023"
@@ -475,7 +475,7 @@
   "nameMarks": [],
   "year": "2023",
   "fields": {
-   "view": "Exo",
+   "view": "X",
    "cameras": "S3",
    "depth": "✓",
    "gaze": "✗",
@@ -511,7 +511,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 13,
+  "order": 12,
   "name": "HODome",
   "citeKeys": [
    "tblhodome2023"
@@ -519,7 +519,7 @@
   "nameMarks": [],
   "year": "2023",
   "fields": {
-   "view": "Exo",
+   "view": "X",
    "cameras": "S76",
    "depth": "✗",
    "gaze": "✗",
@@ -551,7 +551,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 14,
+  "order": 17,
   "name": "IndustReal",
   "citeKeys": [
    "tblindustreal2024"
@@ -559,7 +559,7 @@
   "nameMarks": [],
   "year": "2024",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H",
    "depth": "✓",
    "gaze": "✓",
@@ -595,7 +595,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 15,
+  "order": 16,
   "name": "ENIGMA-51",
   "citeKeys": [
    "tblenigma512024"
@@ -603,7 +603,7 @@
   "nameMarks": [],
   "year": "2024",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H",
    "depth": "✗",
    "gaze": "✗",
@@ -639,7 +639,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 16,
+  "order": 14,
   "name": "CaptainCook4D",
   "citeKeys": [
    "tblcaptaincook4d2024"
@@ -647,7 +647,7 @@
   "nameMarks": [],
   "year": "2024",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H2",
    "depth": "✓*",
    "gaze": "✗",
@@ -683,7 +683,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 17,
+  "order": 15,
   "name": "Ego-Exo4D v2",
   "citeKeys": [
    "egoexo4dv2release"
@@ -691,7 +691,7 @@
   "nameMarks": [],
   "year": "2024",
   "fields": {
-   "view": "Ego+exo",
+   "view": "E+X",
    "cameras": "H+S",
    "depth": "✗",
    "gaze": "✓*",
@@ -699,9 +699,9 @@
    "hand": "✓*",
    "videos": "–",
    "count": "5,035 tk.",
-   "hours": "1,286.3"
+   "hours": "1,286.3^v"
   },
-  "hoursRaw": "1,286.3",
+  "hoursRaw": "1,286.3^v",
   "hours": 1286.3,
   "hoursFlags": {
    "approx": false,
@@ -727,7 +727,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 18,
+  "order": 20,
   "name": "HO-Cap",
   "citeKeys": [
    "tblhocap2025"
@@ -735,7 +735,7 @@
   "nameMarks": [],
   "year": "2025",
   "fields": {
-   "view": "Ego+exo",
+   "view": "E+X",
    "cameras": "H1+S8",
    "depth": "✓",
    "gaze": "✗",
@@ -775,7 +775,7 @@
   "nameMarks": [],
   "year": "2025",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H",
    "depth": "✗",
    "gaze": "✓",
@@ -811,7 +811,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 20,
+  "order": 21,
   "name": "TASTE-Rob",
   "citeKeys": [
    "tbltasterob2025"
@@ -819,7 +819,7 @@
   "nameMarks": [],
   "year": "2025",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "S",
    "depth": "✗",
    "gaze": "✗",
@@ -851,7 +851,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 21,
+  "order": 18,
   "name": "Egocentric-100K",
   "citeKeys": [
    "tblegocentric100k2025"
@@ -859,7 +859,7 @@
   "nameMarks": [],
   "year": "2025",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H",
    "depth": "✗",
    "gaze": "✗",
@@ -895,7 +895,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 22,
+  "order": 25,
   "name": "EgoVerse",
   "citeKeys": [
    "tblegoverse2026"
@@ -903,7 +903,7 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H",
    "depth": "✓*",
    "gaze": "✗",
@@ -939,7 +939,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 23,
+  "order": 22,
   "name": "EgoLive",
   "citeKeys": [
    "tblegolive2026"
@@ -947,7 +947,7 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H2",
    "depth": "✓",
    "gaze": "✗",
@@ -983,7 +983,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 24,
+  "order": 30,
   "name": "Open-AoE",
   "citeKeys": [
    "new25arxiv260714183"
@@ -991,7 +991,7 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "Phone",
    "depth": "✗",
    "gaze": "✗",
@@ -1027,7 +1027,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 25,
+  "order": 31,
   "name": "RekaDaily-10k",
   "citeKeys": [
    "tblrekadaily10k2026"
@@ -1035,7 +1035,7 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H/held",
    "depth": "✗",
    "gaze": "✗",
@@ -1071,7 +1071,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 26,
+  "order": 23,
   "name": "EgoSuite-Open100K",
   "citeKeys": [
    "tblegosuiteopen100k2026"
@@ -1079,7 +1079,7 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H(+W)",
    "depth": "✗",
    "gaze": "✗",
@@ -1115,7 +1115,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 27,
+  "order": 26,
   "name": "Gen-HumanEgo",
   "citeKeys": [
    "tblgenhumanego2026"
@@ -1123,8 +1123,8 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
-   "cameras": "E6",
+   "view": "E",
+   "cameras": "Rig6",
    "depth": "✓",
    "gaze": "✗",
    "annotation": "Sem., Geo.",
@@ -1159,7 +1159,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 28,
+  "order": 32,
   "name": "RoboCap-10k",
   "citeKeys": [
    "tblrobocap10k2026"
@@ -1167,7 +1167,7 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H6",
    "depth": "✗",
    "gaze": "✗",
@@ -1203,7 +1203,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 29,
+  "order": 34,
   "name": "Gen-HumanWholeBody",
   "citeKeys": [
    "tblgenhumanwholebody2026"
@@ -1211,8 +1211,8 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
-   "cameras": "E6",
+   "view": "E",
+   "cameras": "Rig6",
    "depth": "✗",
    "gaze": "✗",
    "annotation": "Sem., Geo., C.",
@@ -1247,7 +1247,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 30,
+  "order": 28,
   "name": "Human-1M-100K",
   "citeKeys": [
    "tblhuman1m100k2026"
@@ -1255,7 +1255,7 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H(+W)",
    "depth": "✗",
    "gaze": "✗",
@@ -1291,7 +1291,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 31,
+  "order": 29,
   "name": "HumanNet Ego",
   "citeKeys": [
    "tblhumannetego2026"
@@ -1299,7 +1299,7 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "Var.",
    "depth": "–",
    "gaze": "–",
@@ -1335,7 +1335,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 32,
+  "order": 27,
   "name": "HubEgo-100K",
   "citeKeys": [
    "tblhubego100k2026"
@@ -1343,7 +1343,7 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H",
    "depth": "✗",
    "gaze": "✗",
@@ -1379,7 +1379,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 33,
+  "order": 24,
   "name": "EgoSurgHands",
   "citeKeys": [
    "tblegosurghands2026"
@@ -1387,7 +1387,7 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego",
+   "view": "E",
    "cameras": "H",
    "depth": "✗",
    "gaze": "✓",
@@ -1419,7 +1419,7 @@
   "source": "human",
   "sourceLabel": "Human videos",
   "group": "",
-  "order": 34,
+  "order": 33,
   "name": "ZEGO Core",
   "citeKeys": [
    "tblzegocore2026"
@@ -1427,7 +1427,7 @@
   "nameMarks": [],
   "year": "2026",
   "fields": {
-   "view": "Ego/ovh.",
+   "view": "E/O",
    "cameras": "Var.",
    "depth": "✗",
    "gaze": "✗",
@@ -1463,7 +1463,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 1,
+  "order": 4,
   "name": "Data Scaling Laws",
   "citeKeys": [
    "appALinScaling2025"
@@ -1501,7 +1501,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 2,
+  "order": 1,
   "name": "FastUMI",
   "citeKeys": [
    "tblfastumi2024"
@@ -1539,7 +1539,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 3,
+  "order": 2,
   "name": "ManiWAV",
   "citeKeys": [
    "tblmaniwav2024"
@@ -1577,7 +1577,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 4,
+  "order": 3,
   "name": "UMI",
   "citeKeys": [
    "sec4chi2024umi"
@@ -1615,7 +1615,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 5,
+  "order": 7,
   "name": "FastUMI-100K",
   "citeKeys": [
    "tblfastumi100k2025"
@@ -1657,7 +1657,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 6,
+  "order": 8,
   "name": "FreeTacMan",
   "citeKeys": [
    "new25arxiv250601941"
@@ -1695,7 +1695,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 7,
+  "order": 5,
   "name": "Touch in the Wild",
   "citeKeys": [
    "tbltouchinthewild2025"
@@ -1733,7 +1733,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 8,
+  "order": 18,
   "name": "ViTaMIn OXT",
   "citeKeys": [
    "tblvitamin2025"
@@ -1771,7 +1771,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 9,
+  "order": 6,
   "name": "Crobotia iUMI",
   "citeKeys": [
    "tblcrobotiaiumi2026"
@@ -1813,7 +1813,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 10,
+  "order": 9,
   "name": "GenRobot RealOmin",
   "citeKeys": [
    "tblgenrobotrealomin2026"
@@ -1855,7 +1855,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 11,
+  "order": 10,
   "name": "HandUMI",
   "citeKeys": [
    "tblhandumi2026"
@@ -1893,7 +1893,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 12,
+  "order": 11,
   "name": "HiFi-UMI (full)",
   "citeKeys": [
    "new25arxiv260725895"
@@ -1935,7 +1935,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 13,
+  "order": 12,
   "name": "HuMI",
   "citeKeys": [
    "sec4nai2026humi"
@@ -1973,7 +1973,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 14,
+  "order": 13,
   "name": "SenseXperience UMI",
   "citeKeys": [
    "tblsensexperienceumi2026"
@@ -2049,7 +2049,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 16,
+  "order": 14,
   "name": "TacVerse",
   "citeKeys": [
    "tbltacverse2026"
@@ -2091,7 +2091,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 17,
+  "order": 16,
   "name": "UMI-FT",
   "citeKeys": [
    "appAChoiUMIFT2026"
@@ -2129,7 +2129,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Handheld grippers",
-  "order": 18,
+  "order": 17,
   "name": "UMI-Live",
   "citeKeys": [
    "tblumilive2026"
@@ -2445,7 +2445,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Hand tracking",
-  "order": 26,
+  "order": 28,
   "name": "HOT3D",
   "citeKeys": [
    "new25arxiv241119167"
@@ -2487,7 +2487,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Hand tracking",
-  "order": 27,
+  "order": 26,
   "name": "DexUMI",
   "citeKeys": [
    "tbldexumi2025"
@@ -2525,7 +2525,7 @@
   "source": "sensorized",
   "sourceLabel": "Sensorized human demonstrations",
   "group": "Hand tracking",
-  "order": 28,
+  "order": 27,
   "name": "DexWild",
   "citeKeys": [
    "new25arxiv250507813"
@@ -2657,7 +2657,7 @@
   "fields": {
    "hands": "B",
    "cameras": "H+W^*",
-   "sensors": "{\\fontsize{6}{7}\\selectfont Trk., Glv., EMG, EEG, Eye^*}",
+   "sensors": "Trk., Glv., EMG, EEG, Eye^*",
    "body": "✗",
    "contact": "–",
    "recordings": "–",
@@ -3386,7 +3386,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 2,
+  "order": 6,
   "name": "Mobile ALOHA",
   "citeKeys": [
    "fu2025mobilealoha"
@@ -3423,14 +3423,14 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 3,
+  "order": 2,
   "name": "BRMData",
   "citeKeys": [
    "tblbrmdata2024",
    "brmOriginal24"
   ],
   "nameMarks": [
-   "m"
+   "b"
   ],
   "year": "2024",
   "fields": {
@@ -3463,13 +3463,13 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 4,
+  "order": 3,
   "name": "AgiBot World Beta",
   "citeKeys": [
    "tblagibotworldbeta2025"
   ],
   "nameMarks": [
-   "m"
+   "b"
   ],
   "year": "2025",
   "fields": {
@@ -3506,7 +3506,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 5,
+  "order": 4,
   "name": "BEHAVIOR Robot Suite",
   "citeKeys": [
    "ch3ref13"
@@ -3543,7 +3543,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 6,
+  "order": 5,
   "name": "Galaxea Open-World",
   "citeKeys": [
    "tblgalaxeaopenworld2025"
@@ -3584,13 +3584,13 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 7,
+  "order": 15,
   "name": "RoboMatch",
   "citeKeys": [
    "liu2026robomatch"
   ],
   "nameMarks": [
-   "m"
+   "b"
   ],
   "year": "2026",
   "fields": {
@@ -3598,11 +3598,11 @@
    "cameras": "3 Onb.",
    "depth": "✗",
    "motion": "Joint+Base",
-   "episodes": "400†",
-   "hours": "3.6†"
+   "episodes": "200†",
+   "hours": "3.2†"
   },
-  "hoursRaw": "3.6†",
-  "hours": 3.6,
+  "hoursRaw": "3.2†",
+  "hours": 3.2,
   "hoursFlags": {
    "approx": false,
    "lowerBound": false,
@@ -3616,18 +3616,18 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 8,
+  "order": 7,
   "name": "RoboMIND 2.0",
   "citeKeys": [
    "new25arxiv251224653"
   ],
   "nameMarks": [
-   "m"
+   "b"
   ],
   "year": "2025",
   "fields": {
    "arm": "B",
-   "cameras": "H+W*",
+   "cameras": "H+W^s",
    "depth": "✓",
    "motion": "Joint+EEF+Base",
    "episodes": "310K+",
@@ -3659,14 +3659,14 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 9,
+  "order": 10,
   "name": "ManipArena",
   "citeKeys": [
    "tblmaniparena2026",
    "sec5sun2026maniparena"
   ],
   "nameMarks": [
-   "m"
+   "b"
   ],
   "year": "2026",
   "fields": {
@@ -3703,7 +3703,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 10,
+  "order": 14,
   "name": "RoboChallenge WBC",
   "citeKeys": [
    "tblrobochallenge2026"
@@ -3740,7 +3740,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 11,
+  "order": 9,
   "name": "AIRoA MoMa 5K",
   "citeKeys": [
    "tblairoamoma5k2026"
@@ -3863,21 +3863,21 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 14,
+  "order": 8,
   "name": "AgiBot World RL",
   "citeKeys": [
    "agibot2026theme3",
    "agibotRlSchema26"
   ],
   "nameMarks": [
-   "m"
+   "b"
   ],
   "year": "2026",
   "fields": {
    "arm": "B",
-   "cameras": "H+hand*",
+   "cameras": "H+hand^s",
    "depth": "–",
-   "motion": "Joint+Base*",
+   "motion": "Joint+Base^s",
    "episodes": "11,430",
    "hours": "–"
   },
@@ -3903,7 +3903,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Wheeled mobile manipulators",
-  "order": 15,
+  "order": 11,
   "name": "MM-30",
   "citeKeys": [
    "tblmm302026"
@@ -3953,7 +3953,7 @@
   "year": "2025",
   "fields": {
    "arm": "B",
-   "cameras": "Ego",
+   "cameras": "E",
    "depth": "✓",
    "motion": "Joint+Root",
    "episodes": "~10.3K",
@@ -4018,7 +4018,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Bipedal humanoids",
-  "order": 18,
+  "order": 21,
   "name": "UnifoLM WBT v3",
   "citeKeys": [
    "tblunifolmwbt2026"
@@ -4059,13 +4059,13 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Bipedal humanoids",
-  "order": 19,
+  "order": 20,
   "name": "OpenHLM",
   "citeKeys": [
    "tblopenhlm2026"
   ],
   "nameMarks": [
-   "m"
+   "b"
   ],
   "year": "2026",
   "fields": {
@@ -4102,7 +4102,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Bipedal humanoids",
-  "order": 20,
+  "order": 19,
   "name": "HIW-500",
   "citeKeys": [
    "tblhiw5002026"
@@ -4143,7 +4143,7 @@
   "source": "teleop",
   "sourceLabel": "Robot teleoperation",
   "group": "Bipedal humanoids",
-  "order": 21,
+  "order": 18,
   "name": "ω-HOME",
   "citeKeys": [
    "sec4li2026omega0"
@@ -4152,7 +4152,7 @@
   "year": "2026",
   "fields": {
    "arm": "B",
-   "cameras": "Ego+Exo",
+   "cameras": "E+X",
    "depth": "✓",
    "motion": "Joint+Root",
    "episodes": "4,827",
@@ -4183,7 +4183,7 @@
   "year": "2026",
   "fields": {
    "arm": "B",
-   "cameras": "Ego",
+   "cameras": "E",
    "depth": "–",
    "motion": "Joint+Root",
    "episodes": "1,011",
@@ -4292,7 +4292,9 @@
   "citeKeys": [
    "tblsim230204659"
   ],
-  "nameMarks": [],
+  "nameMarks": [
+   "b"
+  ],
   "year": "2023",
   "fields": {
    "tasks": "20^f",
@@ -4537,7 +4539,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 5,
+  "order": 6,
   "name": "M³Bench",
   "citeKeys": [
    "sec5zhang2025m3bench"
@@ -4598,7 +4600,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 6,
+  "order": 5,
   "name": "LAMBDA",
   "citeKeys": [
    "sec5jaafar2024lambda"
@@ -4708,7 +4710,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 8,
+  "order": 16,
   "name": "MoMaGen",
   "citeKeys": [
    "new25arxiv251018316"
@@ -4717,7 +4719,7 @@
   "year": "2026",
   "fields": {
    "tasks": "4",
-   "obs": "H/W RGB, prop.",
+   "obs": "H+W RGB, prop.",
    "actionSource": "Demo adapt.+plan.",
    "labels": "Subtask goals",
    "traj": "–",
@@ -4791,7 +4793,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 9,
+  "order": 8,
   "name": "RoboBenchMart",
   "citeKeys": [
    "tblsim251110276"
@@ -4874,7 +4876,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 10,
+  "order": 12,
   "name": "Genie Sim 3.0",
   "citeKeys": [
    "sec6yin2026geniesim"
@@ -4961,7 +4963,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 11,
+  "order": 14,
   "name": "MobileManiDataset",
   "citeKeys": [
    "sec5wang2026mobilemanibench"
@@ -5044,7 +5046,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 12,
+  "order": 20,
   "name": "RoboCasa365",
   "citeKeys": [
    "sec5nasiriany2026robocasa365"
@@ -5131,7 +5133,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 13,
+  "order": 15,
   "name": "MolmoBot-Data",
   "citeKeys": [
    "new25arxiv260316861"
@@ -5218,7 +5220,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 14,
+  "order": 9,
   "name": "AutoMoMa",
   "citeKeys": [
    "tblsim260412565",
@@ -5302,7 +5304,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 15,
+  "order": 11,
   "name": "EBench",
   "citeKeys": [
    "sec5gao2026ebench"
@@ -5389,7 +5391,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 16,
+  "order": 10,
   "name": "BEHAVIOR 2026",
   "citeKeys": [
    "tblsimbehavior2026"
@@ -5476,7 +5478,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 17,
+  "order": 23,
   "name": "WANDA",
   "citeKeys": [
    "guo2026wanda",
@@ -5486,7 +5488,7 @@
   "year": "2026",
   "fields": {
    "tasks": "5",
-   "obs": "H/W RGB, prop.",
+   "obs": "H+W RGB, prop.",
    "actionSource": "Demo adapt.",
    "labels": "Task text, goals",
    "traj": "16,922",
@@ -5564,7 +5566,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 18,
+  "order": 21,
   "name": "SimAction",
   "citeKeys": [
    "sec4baik2026simvla"
@@ -5651,7 +5653,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 19,
+  "order": 22,
   "name": "SimDeploy",
   "citeKeys": [
    "sec4baik2026simvla"
@@ -5738,7 +5740,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 20,
+  "order": 18,
   "name": "RoboCasa-Long",
   "citeKeys": [
    "ch3ref19",
@@ -5826,7 +5828,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 21,
+  "order": 19,
   "name": "RoboCasa-Mem",
   "citeKeys": [
    "sec5chen2026robocasamem"
@@ -5909,7 +5911,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 22,
+  "order": 13,
   "name": "MIKASA-Robo-MMM",
   "citeKeys": [
    "sec5volovikov2026mikasarobommm"
@@ -5918,7 +5920,7 @@
   "year": "2026",
   "fields": {
    "tasks": "6",
-   "obs": "H/W RGB, prop.",
+   "obs": "H+W RGB, prop.",
    "actionSource": "Motion planning",
    "labels": "Task text",
    "traj": "6,000",
@@ -5996,7 +5998,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
-  "order": 23,
+  "order": 17,
   "name": "PAMM",
   "citeKeys": [
    "sec5song2026pamm",
@@ -6093,7 +6095,7 @@
   "year": "2025",
   "fields": {
    "tasks": "40",
-   "obs": "H/W RGB-D, prop.",
+   "obs": "H+W RGB-D, prop.",
    "actionSource": "VR teleop.",
    "labels": "Reward, task IDs",
    "traj": "2,000†",
@@ -6333,7 +6335,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 27,
+  "order": 35,
   "name": "HumanoidMimicGen",
   "citeKeys": [
    "tblsim260527724"
@@ -6342,7 +6344,7 @@
   "year": "2026",
   "fields": {
    "tasks": "9",
-   "obs": "Ego RGB, prop.",
+   "obs": "E RGB, prop.",
    "actionSource": "Whole-body planning",
    "labels": "Task IDs",
    "traj": "9,000†",
@@ -6416,7 +6418,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 28,
+  "order": 37,
   "name": "LEGS",
   "citeKeys": [
    "tblsim260601458"
@@ -6425,7 +6427,7 @@
   "year": "2026",
   "fields": {
    "tasks": "3",
-   "obs": "Ego RGB, prop.",
+   "obs": "E RGB, prop.",
    "actionSource": "Motion primitives",
    "labels": "Task text",
    "traj": "600†",
@@ -6499,7 +6501,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 29,
+  "order": 40,
   "name": "NVIDIA GRAIL",
   "citeKeys": [
    "tblsim260605160"
@@ -6582,7 +6584,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 30,
+  "order": 42,
   "name": "SIMPLE (rendered)",
   "citeKeys": [
    "sec5wei2026simple"
@@ -6591,7 +6593,7 @@
   "year": "2026",
   "fields": {
    "tasks": "16",
-   "obs": "Ego RGB, robot state",
+   "obs": "E RGB, robot state",
    "actionSource": "VR teleop.+plan.",
    "labels": "Task text",
    "traj": "6,000",
@@ -6665,7 +6667,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 31,
+  "order": 41,
   "name": "OASIS",
   "citeKeys": [
    "tblsim260608548"
@@ -6703,7 +6705,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 32,
+  "order": 33,
   "name": "HumanoidArena",
   "citeKeys": [
    "sec5wang2026humanoidarena"
@@ -6712,7 +6714,7 @@
   "year": "2026",
   "fields": {
    "tasks": "7",
-   "obs": "Ego RGB, state",
+   "obs": "E RGB, state",
    "actionSource": "VR teleop.",
    "labels": "Task text, IDs",
    "traj": "1,400",
@@ -6786,7 +6788,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 33,
+  "order": 29,
   "name": "FetchMan (multi-object)",
   "citeKeys": [
    "ch3v2ref192"
@@ -6795,7 +6797,7 @@
   "year": "2026",
   "fields": {
    "tasks": "1^f",
-   "obs": "H/W RGB, prop.",
+   "obs": "H+W RGB, prop.",
    "actionSource": "Scripted controller",
    "labels": "Object name",
    "traj": "350K",
@@ -6869,7 +6871,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 34,
+  "order": 28,
   "name": "FetchMan (bowl)",
   "citeKeys": [
    "ch3v2ref192"
@@ -6878,7 +6880,7 @@
   "year": "2026",
   "fields": {
    "tasks": "1^f",
-   "obs": "H/W RGB, prop.",
+   "obs": "H+W RGB, prop.",
    "actionSource": "Scripted controller",
    "labels": "Bowl grasp",
    "traj": "150K",
@@ -6956,7 +6958,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 35,
+  "order": 27,
   "name": "BiGym 2.0",
   "citeKeys": [
    "sec5zhang2026bigym2"
@@ -7039,7 +7041,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 36,
+  "order": 30,
   "name": "G1 Factory",
   "citeKeys": [
    "tblsimg1factory2026"
@@ -7048,7 +7050,7 @@
   "year": "2026",
   "fields": {
    "tasks": "9",
-   "obs": "Ego RGB, state",
+   "obs": "E RGB, state",
    "actionSource": "VR teleop.",
    "labels": "Task text",
    "traj": "900",
@@ -7126,8 +7128,8 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 37,
-  "name": "LocoManiLab (sim.)",
+  "order": 39,
+  "name": "LocoManiLab",
   "citeKeys": [
    "sec5wang2026locomanilab"
   ],
@@ -7135,7 +7137,7 @@
   "year": "2026",
   "fields": {
    "tasks": "234",
-   "obs": "Ego RGB, prop.",
+   "obs": "E RGB, prop.",
    "actionSource": "VR teleop.",
    "labels": "Task text",
    "traj": "14,160",
@@ -7213,7 +7215,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 38,
+  "order": 44,
   "name": "Zero-HLM",
   "citeKeys": [
    "sec5yang2026zerohlm"
@@ -7222,7 +7224,7 @@
   "year": "2026",
   "fields": {
    "tasks": "3",
-   "obs": "Ego RGB, state",
+   "obs": "E RGB, state",
    "actionSource": "Demo adapt.+track",
    "labels": "Task stages",
    "traj": "4,800",
@@ -7285,7 +7287,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 39,
+  "order": 36,
   "name": "HuScale",
   "citeKeys": [
    "tblsim261136260"
@@ -7368,7 +7370,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 40,
+  "order": 31,
   "name": "HUMANO",
   "citeKeys": [
    "sec5fu2026humano"
@@ -7377,7 +7379,7 @@
   "year": "2026",
   "fields": {
    "tasks": "100",
-   "obs": "Ego RGB, state",
+   "obs": "E RGB, state",
    "actionSource": "VR teleop.+aug.",
    "labels": "Task text",
    "traj": "35K",
@@ -7451,7 +7453,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 41,
+  "order": 38,
   "name": "LocoMan",
   "citeKeys": [
    "sec5zhu2026locoman"
@@ -7460,7 +7462,7 @@
   "year": "2026",
   "fields": {
    "tasks": "121",
-   "obs": "Ego RGB, sim. state",
+   "obs": "E RGB, sim. state",
    "actionSource": "MoCap+VR teleop.",
    "labels": "Task text, IDs",
    "traj": "14,510",
@@ -7538,7 +7540,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 42,
+  "order": 32,
   "name": "Humanoid World",
   "citeKeys": [
    "sec5zuo2026humanoidworld",
@@ -7626,7 +7628,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 43,
+  "order": 34,
   "name": "HumanoidDojo",
   "citeKeys": [
    "sec5guo2026humanoiddojo"
@@ -7635,10 +7637,10 @@
   "year": "2026",
   "fields": {
    "tasks": "44",
-   "obs": "Ego RGB, state",
+   "obs": "E RGB, state",
    "actionSource": "VR teleop.",
    "labels": "Task IDs/stages",
-   "traj": "~2,200†",
+   "traj": "2,200†",
    "hours": "–"
   },
   "hoursRaw": "–",
@@ -7698,7 +7700,7 @@
   "source": "sim",
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
-  "order": 44,
+  "order": 43,
   "name": "SuperSONIC",
   "citeKeys": [
    "sec5luo2026supersonic"
@@ -7707,18 +7709,18 @@
   "year": "2026",
   "fields": {
    "tasks": "3^f",
-   "obs": "H/W RGB, prop.",
+   "obs": "H+W RGB, prop.",
    "actionSource": "Motion adapt.+plan.",
    "labels": "Task text, targets",
    "traj": "3,347,559",
-   "hours": "10,295†"
+   "hours": "8,827.9"
   },
-  "hoursRaw": "10,295†",
-  "hours": 10295.0,
+  "hoursRaw": "8,827.9",
+  "hours": 8827.9,
   "hoursFlags": {
    "approx": false,
    "lowerBound": false,
-   "sumOfParts": true
+   "sumOfParts": false
   },
   "table": "table41d-approved.tex",
   "tableNo": "A.4",

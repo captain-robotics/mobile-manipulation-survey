@@ -1,5 +1,5 @@
 // Fig. 15 — applications in the figure, evidence in Appendix Table B.1.
-import { domains, embodimentZh, taskZh } from './labels.js';
+import { domains, embodimentZh, taskZh } from './labels.js?v=20261221-r10';
 
 const sectors = ['Everyday Services', 'Dynamic Interaction', 'Professional Operations'];
 const statuses = ['Demo', 'Field trial', 'Deployed'];
@@ -538,7 +538,7 @@ export function mount(container, opts = {}) {
 
   labels();
   Promise.all([
-    fetch(new URL('data/tables.json', base), {signal}).then(res => {
+    fetch(new URL('data/tables.json?v=20261221-r10', base), {signal}).then(res => {
       if (!res.ok) throw Error('Table B.1');
       return res.json();
     }),

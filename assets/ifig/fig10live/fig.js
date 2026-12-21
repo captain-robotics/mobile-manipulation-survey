@@ -32,8 +32,8 @@ const DIRECT_NOTES = [
 // R9 item 14 (copy by Claude): one shared note under the four target cards. The
 // paper does not tie these methods to the cards, so no per-card mapping.
 const TARGETS_NOTE = [
-  'Given only end-effector targets, the controller decides how the rest of the body moves (HoMeR, UMI-on-Legs). Targets beyond the hands prescribe more of the coordination in advance: HoMMI adds a gaze point, and Dyna-2.1 also specifies elbow, chest, and base motion. HOVER uses a mask to indicate which body parts to track, so one controller can follow sparse targets or a full human skeleton.',
-  '只给出末端执行器目标时，由控制器决定身体其余部分如何运动（HoMeR、UMI-on-Legs）。手部以外的目标会预先规定更多协同：HoMMI 增加了注视点，Dyna-2.1 还指定肘部、胸部与底盘运动。HOVER 用掩码指明要跟踪哪些身体部位，因此同一个控制器既能跟踪稀疏目标，也能跟踪完整的人体骨架。'
+  'Given only end-effector targets, the controller can choose how the base and arms contribute to the requested motion (HoMeR, UMI-on-Legs). Additional targets can constrain how other body parts move: HoMMI adds a gaze point, and Dyna-2.1 also specifies elbow, chest, and base motion. HOVER uses a mask to indicate which body parts to track, so one controller can follow sparse targets or a full human skeleton.',
+  '只给出末端执行器目标时，控制器可自行选择底盘与手臂如何分担所需运动（HoMeR、UMI-on-Legs）。额外的目标可约束其他身体部位的运动：HoMMI 增加了注视点，Dyna-2.1 还指定肘部、胸部与底盘运动。HOVER 用掩码指明要跟踪哪些身体部位，因此同一个控制器既能跟踪稀疏目标，也能跟踪完整的人体骨架。'
 ];
 const COUNTS_NOTE = ['Counts as listed in the paper’s figure.', '数字为论文原图所列。'];
 const labels = {

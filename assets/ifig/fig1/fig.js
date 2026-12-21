@@ -4,7 +4,7 @@
 // viewport (no zoom since 2026-12-21). On phones the viewport becomes a
 // horizontally pannable window with a legibility floor on the scale, and each
 // step pans the window to its region unless the reader has just panned.
-import { chapters, panels, challenges } from './narration.js';
+import { chapters, panels, challenges } from './narration.js?v=20261221-r10';
 
 // R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
 // figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
@@ -60,7 +60,7 @@ const T = {
   // Q1
   poor: ['Poor Stance', '站位不当'], reach: ['Reach Lost', '够不着'],
   planned: ['Planned Stance', '规划站位'], short: ['Short Pull', '短程拉开'],
-  wider: ['Wider Pull', '开得更大'], stepBack: ['Step Back', '后退一步'],
+  wider: ['Wider Pull', '开得更大'], stepBack: ['Move Back', '向后移动'],
   // §3
   pacTitle: ['PAC & Functional Expansion', 'PAC 与功能扩展'],
   planning: ['Planning', '规划'], planningSub: ['Task reasoning & planning', '任务推理与规划'],
@@ -78,7 +78,7 @@ const T = {
   teleop: ['Robot Teleoperation', '机器人遥操作'], sensorized: ['Sensorized Demos', '传感器示教'],
   human: ['Human Videos', '人类视频'], sim: ['Simulation Data', '仿真数据'],
   processing: ['Processing & Observation', '处理与观测'],
-  filter: ['Filter & Align', '过滤与对齐'], reconstruct: ['Reconstruct & Adapt', '重建与适配'], annotate: ['Annotate & Validate', '标注与校验'],
+  filter: ['Screen & Align', '筛选与对齐'], reconstruct: ['Reconstruct & Adapt', '重建与适配'], annotate: ['Filter, Annotate & Validate', '过滤、标注与校验'],
   head: ['Head', '头部'], waist: ['Waist', '腰部'], base: ['Base', '底盘'],
   headCam: ['Head Cam', '头部相机'], eef: ['EEF', '末端'], wristCam: ['Wrist Cam', '腕部相机'],
   reprTitle: ['Representation & Embodiments', '表示与本体'],

@@ -125,6 +125,7 @@ export const taskZh = {
   "Merchandise handling and packing": "商品搬运与包装",
   "Replenishment and store operations": "货架补货与门店作业",
   "Coffee preparation and hot food service": "制作咖啡并供应热食",
+  "Multi-station ice cream preparation at DQ": "在 DQ 门店多工位制作冰淇淋",
   "Trailer unloading and conveyor transfer": "卸载拖车货物并转移至传送带",
   "Box unloading from trailers and containers": "从拖车和集装箱中卸箱",
   "In-aisle order picking": "在货架通道内按订单拣货",

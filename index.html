@@ -818,10 +818,10 @@
           </div>
 
           <h3 id="framework-generalists" data-i18n="generalTitle">Generalist Agents or Robotics Specialists?</h3>
-          <p class="prose" data-i18n="generalLead">Section 3.2 showed that coordination can move between modules. Its sharpest form concerns the model at the top of the system. Foundation models now arrive from two directions: frontier multimodal LLMs that already know a great deal about objects, space, and language, and robot foundation models trained to output actions. When an upstream model must decide how both the base and the hand move, where should that motor expertise live—in tools and code that a generalist calls, or inside a model that learns robot actions as a native modality?</p>
+          <p class="prose" data-i18n="generalLead">When a mobile robot opens a door, its arm pulls as its base moves back. Should a generalist use tools to coordinate those motions, or should a specialist learn to predict them directly?</p>
           <aside class="editorial-insight" data-tone="acting">
-            <span class="editorial-insight-kicker" data-i18n="generalInsightKicker">What is really at stake</span>
-            <p data-i18n-html="generalInsight">The divide is not between robot-trained and general-purpose models: a robot-trained model can still emit structured text commands, and a generalist can invoke a learned policy as a tool. What differs is <strong>where action knowledge resides</strong>. Fig. 5 stages the case in three rounds—generalization and scene understanding, real-time reaction, and data and scaling—each argued with evidence from the survey.</p>
+            <span class="editorial-insight-kicker" data-i18n="generalInsightKicker">Three questions for Fig. 5</span>
+            <p data-i18n-html="generalInsight">How does the model <strong>turn a plan into action</strong>? How does it scale with training data? How quickly can it correct a movement?</p>
           </aside>
           <figure class="clean-figure exhibit-stage stage-wide" id="generalist-specialist" data-ifig="fig5debate">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/generalist-specialist.webp?v=20261220n" aria-labelledby="generalist-specialist-caption">
@@ -832,22 +832,20 @@
               <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Tool-Using Generalists vs. Action-Native Specialists. A generalist coordinates motion through tools or programs (left). A robotics specialist learns to predict actions natively alongside language (right). Both designs allow cross-layer capabilities: a specialist can reason across tasks, and a generalist can predict motion directly.</span></span>
             </figcaption>
           </figure>
-          <p class="ledger-lead" data-i18n="ledgerLead">The evidence behind each side of the debate in Fig. 5:</p>
+          <p class="ledger-lead" data-i18n="ledgerLead">Figure 5 compares control approach, data and scaling, and real-time response.</p>
           <div class="hairline-3col general-comparison evidence-ledger">
             <div class="h-col ledger-col ledger-generalist">
-              <a class="ledger-kicker" href="#generalist-specialist" data-i18n="ledgerGen">Generalist · left of Fig. 5</a>
-              <h4 data-i18n="toolHead">The case for the generalist</h4>
-              <p data-i18n="toolBody">Frontier multimodal LLMs bring broad world knowledge, spatial reasoning, and in-context adaptability without task-specific retraining. Frozen models adapt from in-context demonstrations in GPT-Policy, select motion-planned end-effector poses in RoboDojo, coordinate base velocity and torso–arm motion in MobileRUA, synthesize closed-loop feedback code in OpenRUA, and invoke learned motor policies as tools in PLAMI and the EBench harness evaluation. Robot datasets have not yet shown predictable scaling, whereas general-purpose models already scale reliably. Latency, the long-standing objection, is shrinking: Skydive streams video in and actions out with sub-second reactions, and Fast-RUA brings command generation below one second.</p>
-              <div id="toolRefs"></div>
+              <a class="ledger-kicker" href="#generalist-specialist" data-i18n="ledgerGen">A · Left of Fig. 5</a>
+              <h4 data-i18n="toolHead">Tool-using generalists</h4>
+              <p data-i18n="toolBody">Frontier LLMs can reason across tasks and use tools to turn plans into robot commands. Scaling laws are better established for LLMs than for robot data, making general-purpose models a promising foundation. Streaming inference and post-training are reducing response latency, with some robot agents now generating tool calls in under a second.</p>
             </div>
             <div class="h-col ledger-col ledger-specialist">
-              <a class="ledger-kicker" href="#generalist-specialist" data-i18n="ledgerSpec">Robotics specialist · right of Fig. 5</a>
-              <h4 data-i18n="policyHead">The case for the robotics specialist</h4>
-              <p data-i18n="policyBody">Native actions preserve open-world semantics and high-level reasoning while enabling high-frequency, coupled control: Ora interleaves language reasoning with five-token action chunks decoded at 30 Hz, and π1, which begins action prediction during multimodal pretraining, substantially outperforms tool-using frontier generalists in physical execution throughput. Coupled base–arm adjustments—wrist angle, pulling force, and base speed as contact changes—call for fast sensorimotor reflexes rather than chain-of-thought deliberation. The data bottleneck is also easing: Narcissus reconstructs physically faithful digital twins from ordinary videos, making simulated experience a practical engine for scaling action-native models.</p>
-              <div id="policyRefs"></div>
+              <a class="ledger-kicker" href="#generalist-specialist" data-i18n="ledgerSpec">B · Right of Fig. 5</a>
+              <h4 data-i18n="policyHead">Action-native specialists</h4>
+              <p data-i18n="policyBody">Treating actions as a native VLM modality combines open-world reasoning with direct control. LLMs are getting better at modeling physical interactions, which could help generate more training data for action policies. Fine manipulation requires rapid, continuous corrections that action policies can learn directly.</p>
             </div>
           </div>
-          <p class="table-note" data-i18n="generalNote">As both low-latency generalist serving and scalable embodied simulation advance, whether real-time, dexterous mobile manipulation will ultimately converge on tool-using generalists or action-native foundation models remains an open question.</p>
+          <p class="table-note" data-i18n="generalNote">Which approach will work best for real-time, dexterous mobile manipulation remains an open question.</p>
         </section>
 
         <section class="article-section" id="data">
@@ -1373,7 +1371,7 @@
   <div class="toast" id="toast"></div>
 
   <script src="sec6-benchmarks.js?v=20261221-s6d"></script>
-  <script src="app.js?v=20261221-r10"></script>
+  <script src="app.js?v=20261221-r11"></script>
   <script type="module" src="assets/js/hero/scene.js?v=20261221-r10"></script>
   <script defer src="assets/js/reading-controls.js?v=20261221-r10"></script>
 </body>

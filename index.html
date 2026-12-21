@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="assets/css/r6-chrome.css?v=20261221-r10" />
   <link rel="stylesheet" href="assets/css/theme-dark.css?v=20261221-r10" />
   <link rel="stylesheet" href="assets/css/r7-polish.css?v=20261221-r10" />
-  <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261221-r10" />
+  <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261221-r11" />
   <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261221-s6b" />
   <script type="importmap">
   {
@@ -123,6 +123,12 @@
           <span class="cover-display-sub" data-i18n="coverTitleSub">When, How, and to What End?</span>
         </h1>
 
+        <div class="cover-pac-triad">
+          <div class="cp-item cp-p"><i></i><span data-i18n="heroPacP">Planning</span></div>
+          <div class="cp-item cp-a"><i></i><span data-i18n="heroPacA">Acting</span></div>
+          <div class="cp-item cp-c"><i></i><span data-i18n="heroPacC">Controlling</span></div>
+        </div>
+
         <div class="cover-authors" id="coverAuthors">
           <h2 class="visually-hidden" data-i18n="coverAuthorsLabel">Authors and affiliations</h2>
           <ul class="ca-names">
@@ -154,12 +160,23 @@
             <span class="ca-aff"><sup>7</sup><span data-i18n="coverAff7">Tsinghua University</span></span>
           </p>
           <p class="ca-notes"><span><sup>*</sup><span data-i18n="coverEqual">Equal Contribution</span></span><span><sup>†</sup><span data-i18n="coverLead">Corresponding author and project lead.</span></span></p>
-        </div>
-
-        <div class="cover-pac-triad">
-          <div class="cp-item cp-p"><i></i><span data-i18n="heroPacP">Planning</span></div>
-          <div class="cp-item cp-a"><i></i><span data-i18n="heroPacA">Acting</span></div>
-          <div class="cp-item cp-c"><i></i><span data-i18n="heroPacC">Controlling</span></div>
+          <div class="cover-emblems-row">
+            <svg class="cover-emblems" viewBox="0 0 1481 163" role="img" aria-labelledby="emblemTitle">
+              <title id="emblemTitle" data-i18n="coverEmblems">University emblems</title>
+              <defs>
+                <clipPath id="emblemOutlines">
+                  <circle cx="78" cy="82" r="75"/>
+                  <circle cx="313.5" cy="82" r="75"/>
+                  <path d="M486 5H595V68Q595 84 588 98Q595 95 599 105L607 118Q578 153 540 153Q501 153 474 120L484 103Q487 96 494 99Q486 84 486 68Z"/>
+                  <path d="M747 5Q754 5 757 12Q763 11 765 17C816 25 802 142 751 157L747 160L743 157C692 142 678 25 729 17Q731 11 737 12Q740 5 747 5Z"/>
+                  <path d="M887 6H1007V77C1007 112 984 147 947 158C910 147 887 112 887 77Z"/>
+                  <circle cx="1168.5" cy="82" r="75"/>
+                  <circle cx="1404" cy="82" r="75"/>
+                </clipPath>
+              </defs>
+              <image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emblemOutlines)"/>
+            </svg>
+          </div>
         </div>
 
         <div class="cover-actions">
@@ -267,23 +284,6 @@
       </div>
     </div>
 
-    <div class="cover-emblems-band">
-      <svg class="cover-emblems" viewBox="0 0 1481 163" role="img" aria-labelledby="emblemTitle">
-            <title id="emblemTitle" data-i18n="coverEmblems">University emblems</title>
-            <defs>
-              <clipPath id="emblemOutlines">
-                <circle cx="78" cy="82" r="75"/>
-                <circle cx="313.5" cy="82" r="75"/>
-                <path d="M486 5H595V68Q595 84 588 98Q595 95 599 105L607 118Q578 153 540 153Q501 153 474 120L484 103Q487 96 494 99Q486 84 486 68Z"/>
-                <path d="M747 5Q754 5 757 12Q763 11 765 17C816 25 802 142 751 157L747 160L743 157C692 142 678 25 729 17Q731 11 737 12Q740 5 747 5Z"/>
-                <path d="M887 6H1007V77C1007 112 984 147 947 158C910 147 887 112 887 77Z"/>
-                <circle cx="1168.5" cy="82" r="75"/>
-                <circle cx="1404" cy="82" r="75"/>
-              </clipPath>
-            </defs>
-            <image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emblemOutlines)"/>
-          </svg>
-    </div>
   </section>
 
   <!-- ===================== EDITORIAL READING SHELL ===================== -->

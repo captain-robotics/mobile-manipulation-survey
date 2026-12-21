@@ -664,44 +664,127 @@ html[data-theme="dark"] #coverHero .ca-notes { color: #9AA8BD; }
 }
 
 /* ==========================================================================
-   §R10 Home showcase (Neon spec 2026-12-21): TL;DR and scroll cue removed,
-   the three games live inside #top under the cover, emblems close the block.
-   Placed last so it overrides §A1–§A3 and games.css rhythm.
+   §R11 Self-contained monograph home screen (Neon spec 2026-12-21):
+   emblems reunited under affiliations (E2), inline PAC signature under
+   subtitle, hairline-grounded 3-game showcase, full-viewport framing on
+   desktop so Abstract starts strictly below the fold.
    ========================================================================== */
 #top.monograph-cover {
-  min-height: 0;
-  padding: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--nav-h));
+  padding: 8px 0 12px;
+  gap: clamp(12px, 2.2vh, 24px);
   border-bottom: 0;
-  background: radial-gradient(ellipse 72% 48% at 50% 24%, color-mix(in srgb, var(--accent) 3.4%, transparent) 0%, transparent 72%);
+  background: radial-gradient(ellipse 72% 46% at 50% 22%, color-mix(in srgb, var(--accent) 3.4%, transparent) 0%, transparent 70%);
 }
 html[data-theme="dark"] #top.monograph-cover { background: transparent; }
+
 #coverHero.cover-inner.cover-inner {
   flex: none;
   max-width: 960px;
   margin: 0 auto;
-  padding: 20px var(--shell-pad, 40px) 0;
+  padding: 0 var(--shell-pad, 40px);
   justify-content: flex-start;
   gap: 0;
 }
-html[lang^="zh"] #coverHero.cover-inner.cover-inner { padding-top: 24px; }
 #coverHero .cover-core { margin: 0; }
-#coverHero .cover-meta.cover-meta { font: 500 12.5px/1.4 var(--font-sans); margin: 0 0 10px; color: var(--muted); }
-#coverHero .cover-display.cover-display { gap: 8px; }
-#coverHero .cover-display-main.cover-display-main { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -0.03em; max-width: 19ch; }
-html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main { font-size: clamp(30px, 3.1vw, 44px); font-weight: 650; line-height: 1.18; letter-spacing: -0.02em; max-width: none; }
-#coverHero .cover-display-sub.cover-display-sub { font-size: clamp(16.5px, 1.4vw, 20px); line-height: 1.35; font-weight: 450; color: var(--muted); }
-#coverHero .cover-authors.cover-authors { max-width: 900px; margin: 12px auto 0; gap: 4px; }
-#coverHero .ca-names.ca-names { gap: 1px 14px; }
-#coverHero .ca-names.ca-names li { font-size: calc(14px * var(--text-scale)); line-height: 1.42; }
-#coverHero .ca-affils.ca-affils { font-size: calc(12.5px * var(--text-scale)); line-height: 1.38; }
-#coverHero .ca-notes.ca-notes { font-size: calc(12px * var(--text-scale)); line-height: 1.35; }
-#coverHero .cover-pac-triad.cover-pac-triad { max-width: 360px; gap: 10px; margin: 12px auto 14px; }
-#coverHero .cover-pac-triad .cp-item { gap: 5px; }
-#coverHero .cover-pac-triad .cp-item span { font: 500 11.5px/1 var(--font-mono); }
-#coverHero .cover-actions.cover-actions { gap: 8px 10px; margin: 0; }
-#coverHero .cover-actions.cover-actions .action-btn { min-height: 38px; padding: 0 16px; border-radius: 8px; font-size: 13.5px; }
+#coverHero .cover-meta.cover-meta {
+  font: 500 12px/1.35 var(--font-sans);
+  letter-spacing: 0.008em;
+  margin: 0 0 6px;
+  color: var(--muted);
+}
+#coverHero .cover-display.cover-display { gap: 6px; }
+#coverHero .cover-display-main.cover-display-main {
+  font-size: clamp(34px, 3.1vw, 44px);
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  max-width: 19ch;
+}
+html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main {
+  font-size: clamp(32px, 3.1vw, 44px);
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  max-width: none;
+}
+#coverHero .cover-display-sub.cover-display-sub {
+  font-size: clamp(16.5px, 1.35vw, 19px);
+  line-height: 1.3;
+  font-weight: 450;
+  color: var(--muted);
+}
 
-/* Games: no separate section, slim eyebrow bar */
+/* Inline PAC signature directly beneath subtitle (eliminates 3-bar-over-3-button clash) */
+#coverHero .cover-pac-triad.cover-pac-triad {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: none;
+  gap: 6px 18px;
+  margin: 8px auto 0;
+}
+#coverHero .cover-pac-triad .cp-item {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+#coverHero .cover-pac-triad .cp-item i {
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  flex: none;
+}
+#coverHero .cover-pac-triad .cp-item span {
+  font: 500 11.5px/1.2 var(--font-mono);
+  color: var(--muted);
+}
+
+/* Authorship + E2 unified institutional crest strip */
+#coverHero .cover-authors.cover-authors {
+  max-width: 900px;
+  margin: 12px auto 0;
+  gap: 3px;
+}
+#coverHero .ca-names.ca-names { gap: 1px 14px; }
+#coverHero .ca-names.ca-names li { font-size: calc(13.5px * var(--text-scale)); line-height: 1.4; }
+#coverHero .ca-affils.ca-affils { font-size: calc(12.5px * var(--text-scale)); line-height: 1.35; }
+#coverHero .ca-notes.ca-notes { font-size: calc(11.5px * var(--text-scale)); line-height: 1.3; }
+#coverHero .cover-emblems-row {
+  display: flex;
+  justify-content: center;
+  margin: 7px auto 0;
+}
+#coverHero .cover-emblems-row .cover-emblems {
+  width: min(100%, 256px);
+  height: auto;
+  margin: 0;
+  opacity: 0.90;
+  transition: opacity 160ms ease;
+}
+#coverHero .cover-emblems-row .cover-emblems:hover { opacity: 1; }
+html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(240, 245, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  filter: brightness(0.95);
+}
+
+/* Primary actions */
+#coverHero .cover-actions.cover-actions { gap: 8px 10px; margin: 12px 0 0; }
+#coverHero .cover-actions.cover-actions .action-btn {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+
+/* Zone 2: Hairline-grounded 3-game showcase */
 .games-home.playground-inner {
   max-width: calc(var(--shell-max, 1308px) + 2 * var(--shell-pad, 40px));
   padding-inline: var(--shell-pad, 40px);
@@ -713,100 +796,137 @@ html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main { font-size
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 16px;
-  margin: 18px 0 10px;
+  margin: 0 0 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
 }
 .games-home .games-eyebrow-title {
   margin: 0;
-  font: 600 13px/1.3 var(--font-sans);
+  font: 600 12.5px/1.3 var(--font-sans);
   letter-spacing: 0;
   color: var(--muted);
 }
 .games-home .playground-legend { font: 500 11.5px/1 var(--font-mono); color: var(--muted); gap: 14px; }
 .games-home .playground-grid { gap: 16px; }
-.games-home .game-card-head { padding: 10px 12px 9px; gap: 8px; }
+.games-home .game-card-head { padding: 9px 12px 8px; gap: 8px; }
 .games-home .game-card-title-row { margin-bottom: 3px; }
 .games-home .game-card-title { font: 600 14px/1.25 var(--font-sans); }
 .games-home .game-card-desc { font-size: 12px; line-height: 1.38; }
 .games-home .game-reset-btn { min-height: 26px; padding: 0 8px; font-size: 11px; }
-.games-home .game-card-foot { padding: 7px 12px; gap: 8px; }
+.games-home .game-card-foot { padding: 6px 12px; gap: 8px; }
 .games-home .game-cta-btn { min-height: 30px; padding: 0 10px; font-size: 12px; }
 .games-home .game-angle { height: 30px; }
 @media (pointer: coarse) { .games-home .game-angle { height: 42px; } }
 @media (min-width: 1024px) { .games-home .game-viewport { aspect-ratio: 16 / 11; } }
 
-/* Emblems close the home showcase */
-.cover-emblems-band {
-  display: flex;
-  justify-content: center;
-  margin: 22px auto 0;
-  padding-inline: var(--shell-pad, 40px);
-}
-.cover-emblems-band .cover-emblems { width: min(100%, 400px); height: auto; margin: 0; opacity: 0.92; }
-.cover-emblems-band .cover-emblems:hover { opacity: 1; }
+/* L2: Clean chapter start for Abstract below the reading-shell top rule */
+.reading-shell { padding-top: 24px; }
 
-/* 1024–1279 */
+/* Tall desktops (1920x1080, 2560x1440): generous gallery cadence */
+@media (min-width: 1440px) and (min-height: 960px) {
+  #top.monograph-cover { padding: 16px 0 36px; gap: clamp(24px, 3.2vh, 42px); }
+  #coverHero .cover-meta.cover-meta { font-size: 12.5px; margin-bottom: 8px; }
+  #coverHero .cover-display.cover-display { gap: 8px; }
+  #coverHero .cover-display-main.cover-display-main { font-size: 48px; }
+  html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main { font-size: 46px; }
+  #coverHero .cover-display-sub.cover-display-sub { font-size: 20px; }
+  #coverHero .cover-pac-triad.cover-pac-triad { margin-top: 10px; gap: 6px 20px; }
+  #coverHero .cover-authors.cover-authors { margin-top: 20px; gap: 5px; }
+  #coverHero .ca-names.ca-names li { font-size: calc(14px * var(--text-scale)); line-height: 1.44; }
+  #coverHero .ca-notes.ca-notes { font-size: calc(12px * var(--text-scale)); }
+  #coverHero .cover-emblems-row { margin-top: 10px; }
+  #coverHero .cover-emblems-row .cover-emblems { width: min(100%, 300px); }
+  html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 5px 14px; }
+  #coverHero .cover-actions.cover-actions { margin-top: 20px; }
+  #coverHero .cover-actions.cover-actions .action-btn { min-height: 38px; padding: 0 18px; }
+  .games-home .games-eyebrow-bar.playground-head { padding-top: 14px; margin-bottom: 10px; }
+  .games-home .games-eyebrow-title { font-size: 13px; }
+  .reading-shell { padding-top: 28px; }
+}
+@media (min-width: 1440px) and (min-height: 1200px) {
+  #top.monograph-cover { padding: 20px 0 56px; }
+}
+
+/* 1024–1279 (1024x768 class) */
 @media (min-width: 1024px) and (max-width: 1279.98px) {
-  #coverHero.cover-inner.cover-inner { padding-top: 14px; }
-  html[lang^="zh"] #coverHero.cover-inner.cover-inner { padding-top: 18px; }
-  #coverHero .cover-display-sub.cover-display-sub { font-size: 17px; }
-  #coverHero .cover-authors.cover-authors { margin-top: 8px; }
-  #coverHero .ca-names.ca-names li { font-size: calc(13.5px * var(--text-scale)); }
-  #coverHero .cover-pac-triad.cover-pac-triad { max-width: 320px; margin: 10px auto 12px; }
-  #coverHero .cover-actions.cover-actions .action-btn { min-height: 36px; padding: 0 14px; }
-  .games-home .games-eyebrow-bar.playground-head { margin: 12px 0 8px; }
-  .games-home .games-eyebrow-title { font-size: 12.5px; }
+  #top.monograph-cover { padding: 6px 0 10px; gap: 10px; }
+  #coverHero .cover-meta.cover-meta { font-size: 11.5px; margin-bottom: 4px; }
+  #coverHero .cover-display.cover-display { gap: 4px; }
+  #coverHero .cover-display-main.cover-display-main { font-size: 34px; }
+  html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main { font-size: 36px; }
+  #coverHero .cover-display-sub.cover-display-sub { font-size: 16.5px; }
+  #coverHero .cover-pac-triad.cover-pac-triad { margin-top: 6px; gap: 4px 14px; }
+  #coverHero .cover-pac-triad .cp-item span { font-size: 11px; }
+  #coverHero .cover-authors.cover-authors { margin-top: 10px; gap: 2px; }
+  #coverHero .ca-names.ca-names li { font-size: calc(13px * var(--text-scale)); line-height: 1.36; }
+  #coverHero .ca-affils.ca-affils { font-size: calc(12px * var(--text-scale)); line-height: 1.32; }
+  #coverHero .cover-emblems-row { margin-top: 5px; }
+  #coverHero .cover-emblems-row .cover-emblems { width: min(100%, 216px); }
+  html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 3px 10px; }
+  #coverHero .cover-actions.cover-actions { margin-top: 10px; }
+  #coverHero .cover-actions.cover-actions .action-btn { min-height: 34px; padding: 0 14px; font-size: 13px; }
+  .games-home .games-eyebrow-bar.playground-head { padding-top: 8px; margin-bottom: 6px; }
+  .games-home .games-eyebrow-title { font-size: 12px; }
   .games-home .playground-grid { gap: 12px; }
-  .cover-emblems-band { margin-top: 18px; }
-  .cover-emblems-band .cover-emblems { width: min(100%, 360px); }
-  #top.monograph-cover { min-height: 0; padding-bottom: 24px; }
+  .games-home .game-card-head { padding: 8px 12px 7px; }
 }
 @media (min-width: 1100px) and (max-width: 1279.98px) { .games-home .playground-grid { gap: 14px; } }
+
 /* Short desktops (1280x800 class) */
 @media (min-width: 1280px) and (max-height: 840px) {
-  #coverHero.cover-inner.cover-inner { padding-top: 14px; }
-  html[lang^="zh"] #coverHero.cover-inner.cover-inner { padding-top: 18px; }
-  #coverHero .cover-display-main.cover-display-main { font-size: 41px; }
-  html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main { font-size: 40px; }
-  #coverHero .cover-display-sub.cover-display-sub { font-size: 18px; }
-  #coverHero .cover-authors.cover-authors { margin-top: 8px; }
-  #coverHero .ca-names.ca-names li { font-size: calc(13.5px * var(--text-scale)); }
-  #coverHero .cover-pac-triad.cover-pac-triad { max-width: 340px; margin: 10px auto 12px; }
-  #coverHero .cover-actions.cover-actions .action-btn { min-height: 36px; padding: 0 15px; }
-  .games-home .games-eyebrow-bar.playground-head { margin: 12px 0 8px; }
-  .games-home .games-eyebrow-title { font-size: 12.5px; }
+  #top.monograph-cover { padding: 6px 0 10px; gap: 10px; }
+  #coverHero .cover-meta.cover-meta { font-size: 11.5px; margin-bottom: 4px; }
+  #coverHero .cover-display.cover-display { gap: 4px; }
+  #coverHero .cover-display-main.cover-display-main { font-size: 36px; line-height: 1.06; }
+  html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main { font-size: 38px; }
+  #coverHero .cover-display-sub.cover-display-sub { font-size: 16.5px; line-height: 1.28; }
+  #coverHero .cover-pac-triad.cover-pac-triad { margin-top: 6px; gap: 4px 14px; }
+  #coverHero .cover-pac-triad .cp-item span { font-size: 11px; }
+  #coverHero .cover-authors.cover-authors { margin-top: 10px; gap: 2px; }
+  #coverHero .ca-names.ca-names li { font-size: calc(13px * var(--text-scale)); line-height: 1.36; }
+  #coverHero .ca-affils.ca-affils { font-size: calc(12px * var(--text-scale)); line-height: 1.32; }
+  #coverHero .ca-notes.ca-notes { font-size: calc(11.5px * var(--text-scale)); line-height: 1.25; }
+  #coverHero .cover-emblems-row { margin-top: 5px; }
+  #coverHero .cover-emblems-row .cover-emblems { width: min(100%, 216px); }
+  html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 3px 10px; }
+  #coverHero .cover-actions.cover-actions { margin-top: 10px; }
+  #coverHero .cover-actions.cover-actions .action-btn { min-height: 34px; padding: 0 14px; font-size: 13px; }
+  .games-home .games-eyebrow-bar.playground-head { padding-top: 8px; margin-bottom: 6px; }
+  .games-home .games-eyebrow-title { font-size: 12px; }
   .games-home .playground-grid { gap: 14px; }
-  .cover-emblems-band { margin-top: 18px; }
-  .cover-emblems-band .cover-emblems { width: min(100%, 380px); }
-  #top.monograph-cover { min-height: 0; padding-bottom: 24px; }
+  .games-home .game-card-head { padding: 8px 12px 7px; }
+  .games-home .game-viewport { aspect-ratio: 32 / 21; }
+  .reading-shell { padding-top: 20px; }
 }
-/* Phones */
+
+/* Tablet (680–1023px): natural vertical flow with 2+1 cards */
+@media (max-width: 1023.98px) {
+  #top.monograph-cover { display: block; min-height: 0; padding: 20px 0 36px; }
+  .games-home.playground-inner { margin-top: 24px; }
+  .games-home .games-eyebrow-bar.playground-head { padding-top: 14px; margin-bottom: 10px; }
+  .reading-shell { padding-top: 20px; }
+}
+
+/* Phones (<= 767.98px): cover, games, clear separation before Abstract (H4) */
 @media (max-width: 767.98px) {
-  #coverHero.cover-inner.cover-inner { padding: 18px 16px 0; }
+  #top.monograph-cover { padding: 18px 0 36px; }
+  #coverHero.cover-inner.cover-inner { padding: 0 16px; }
+  #coverHero .cover-meta.cover-meta { margin-bottom: 8px; }
   #coverHero .cover-display-main.cover-display-main { font-size: 27.5px; }
   html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main { font-size: 29px; }
   #coverHero .cover-display-sub.cover-display-sub { font-size: 15.5px; }
-  #coverHero .cover-pac-triad.cover-pac-triad { max-width: 300px; margin: 14px auto 16px; }
-  #coverHero .cover-actions.cover-actions { width: auto; max-width: none; gap: 8px; margin-bottom: 0; }
+  #coverHero .cover-pac-triad.cover-pac-triad { margin-top: 10px; gap: 6px 14px; }
+  #coverHero .cover-authors.cover-authors { margin-top: 16px; gap: 5px; }
+  #coverHero .cover-emblems-row { margin-top: 10px; }
+  #coverHero .cover-emblems-row .cover-emblems { width: min(100%, 268px); }
+  html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 5px 14px; }
+  #coverHero .cover-actions.cover-actions { width: auto; max-width: none; gap: 8px; margin: 16px 0 0; }
   #coverHero .cover-actions.cover-actions .action-btn { flex: 0 1 auto; min-height: 38px; padding: 0 13px; font-size: 13px; }
-  .games-home .games-eyebrow-bar.playground-head { margin: 18px 0 10px; }
-  .cover-emblems-band { margin-top: 20px; }
-  .cover-emblems-band .cover-emblems { width: min(100%, 310px); }
-  #top.monograph-cover { min-height: 0; padding-bottom: 24px; }
+  .games-home.playground-inner { margin-top: 22px; }
+  .reading-shell { padding-top: 16px; }
 }
 @media (max-width: 679.98px) {
   .games-home.playground-inner { padding-inline: 16px; }
   .games-home .playground-grid { gap: 14px; }
   .games-home .game-reset-btn, .games-home .game-cta-btn { min-height: 40px; }
-}
-@media (min-width: 1280px) and (max-height: 840px) {
-  #coverHero.cover-inner.cover-inner { padding-top: 10px; }
-  html[lang^="zh"] #coverHero.cover-inner.cover-inner { padding-top: 14px; }
-  #coverHero .cover-meta.cover-meta { margin-bottom: 6px; }
-  #coverHero .cover-display.cover-display { gap: 5px; }
-  #coverHero .cover-display-main.cover-display-main { font-size: 38px; }
-  html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main { font-size: 38px; }
-  #coverHero .cover-display-sub.cover-display-sub { font-size: 17px; }
-  #coverHero .cover-pac-triad.cover-pac-triad { max-width: 340px; margin: 8px auto 10px; }
-  .games-home .games-eyebrow-bar.playground-head { margin: 10px 0 6px; }
-  .games-home .game-viewport { aspect-ratio: 32 / 21; }
 }

@@ -60,7 +60,7 @@
   align-items: center;
   transition: opacity var(--duration) ease;
 }
-.ifig-fig6live .band.dim { opacity: .56; }
+.ifig-fig6live .band.dim { opacity: .64; } /* R7 M1: was .56 */
 .ifig-fig6live :is(.photo, .pyr) { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
 .ifig-fig6live .pyr {
   position: relative;
@@ -116,8 +116,7 @@
   padding: 7px 0 7px 10px;
   min-height: 94px;
   background: color-mix(in srgb, var(--hue) 4%, var(--box));
-  border: 1px solid color-mix(in srgb, var(--hue) 32%, var(--rail));
-  border-left: 3px solid var(--hue);
+  border: 1px solid color-mix(in srgb, var(--hue) 32%, var(--rail)); /* R8: no 3px side stripe (R7 rule); the leader-line marker marks the row */
   border-radius: 6px;
   cursor: pointer;
 }
@@ -239,8 +238,8 @@
   .ifig-fig6live .strip { min-height: 90px; }
   .ifig-fig6live .examples, .ifig-fig6live .chart { padding: 11px; }
   .ifig-fig6live .refs { margin-left: 5px; }
-  .ifig-fig6live .heads, .ifig-fig6live .refs a { font-size: 10px; }
-  .ifig-fig6live .legend button { font-size: 10.5px; }
+  .ifig-fig6live .heads, .ifig-fig6live .refs a { font-size: 11px; } /* R7: 11px floor (was 10px) */
+  .ifig-fig6live .legend button { font-size: 11px; } /* R7 M2: was 10.5px */
 }
 @container (max-width: 980px) {
   .ifig-fig6live .comparison { grid-template-columns: minmax(0, 2.02fr) minmax(304px, 1fr); }

@@ -15,10 +15,11 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/geist-mono-latin-wght-normal.woff2" />
 
   <meta name="theme-color" content="#ffffff" />
-  <script src="assets/js/theme.js?v=20261221-r6"></script>
-  <link rel="stylesheet" href="styles.css?v=20261221-r6" />
-  <link rel="stylesheet" href="assets/css/r6-chrome.css?v=20261221-r6" />
-  <link rel="stylesheet" href="assets/css/theme-dark.css?v=20261221-r6" />
+  <script src="assets/js/theme.js?v=20261221-r8"></script>
+  <link rel="stylesheet" href="styles.css?v=20261221-r8" />
+  <link rel="stylesheet" href="assets/css/r6-chrome.css?v=20261221-r8" />
+  <link rel="stylesheet" href="assets/css/theme-dark.css?v=20261221-r8" />
+  <link rel="stylesheet" href="assets/css/r7-polish.css?v=20261221-r8" />
   <script type="importmap">
   {
     "imports": {
@@ -90,8 +91,8 @@
 
   <!-- ===================== RESEARCH COVER & GAMES ===================== -->
   <section class="monograph-cover" id="top">
-    <link rel="stylesheet" href="assets/js/hero/games.css?v=20261221-r6" />
-    <link rel="stylesheet" href="assets/js/hero/hero-hint.css?v=20261221-r6" />
+    <link rel="stylesheet" href="assets/js/hero/games.css?v=20261221-r8" />
+    <link rel="stylesheet" href="assets/js/hero/hero-hint.css?v=20261221-r8" />
     <div class="cover-inner" id="coverHero">
       <header class="cover-core">
         <p class="cover-meta" id="coverMeta" data-i18n="coverIndex">Survey · 19 Dec 2026</p>
@@ -140,7 +141,7 @@
       </header>
 
       <a href="#playground" class="cover-scroll-cue">
-        <span class="csc-label" data-game-text="scroll"></span>
+        <span class="csc-label" data-game-text="scroll" data-keep-groups></span>
         <span class="csc-arrow" aria-hidden="true">↓</span>
       </a>
     </div>
@@ -150,7 +151,6 @@
     <div class="playground-inner">
       <header class="playground-head">
         <div>
-          <span class="playground-kicker" data-game-text="kicker"></span>
           <h2 id="gamesHeading" data-game-text="heading"></h2>
         </div>
         <div class="playground-legend">
@@ -163,7 +163,6 @@
           <header class="game-card-head">
             <div>
               <div class="game-card-title-row">
-                <span class="game-card-idx" aria-hidden="true">01</span>
                 <h3 class="game-card-title" id="pickTitle" data-game-text="pick"></h3>
               </div>
               <p class="game-card-desc" id="pickDesc" data-game-text="pickDesc"></p>
@@ -190,7 +189,6 @@
           <header class="game-card-head">
             <div>
               <div class="game-card-title-row">
-                <span class="game-card-idx" aria-hidden="true">02</span>
                 <h3 class="game-card-title" id="fridgeTitle" data-game-text="fridge"></h3>
               </div>
               <p class="game-card-desc" id="fridgeDesc" data-game-text="fridgeDesc"></p>
@@ -215,7 +213,6 @@
           <header class="game-card-head">
             <div>
               <div class="game-card-title-row">
-                <span class="game-card-idx" aria-hidden="true">03</span>
                 <h3 class="game-card-title" id="wipeTitle" data-game-text="wipe"></h3>
               </div>
               <p class="game-card-desc" id="wipeDesc" data-game-text="wipeDesc"></p>
@@ -472,7 +469,6 @@
 
           <!-- The survey's three guiding questions (design: Neon, "Monograph Triptych") -->
           <div class="questions-lead-head">
-            <span class="ql-kicker" data-i18n="qBlockKicker">The survey’s arc · three questions</span>
             <p class="ql-lead" data-i18n-html="introBridge"></p>
           </div>
           <nav class="q-triptych stage-wide" aria-label="Three guiding questions of the survey">
@@ -487,7 +483,7 @@
                 <span class="q-triptych-id" data-i18n="qTag1" aria-hidden="true">Q1</span>
                 <span class="q-triptych-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
               </div>
-              <h4 class="q-triptych-head q-head" data-i18n="q1Head">Q1 · When is whole-body coordination essential?</h4>
+              <h3 class="q-triptych-head q-head" data-i18n="q1Head">Q1 · When is whole-body coordination essential?</h3>
               <div class="q-triptych-rule" aria-hidden="true"></div>
               <p class="q-triptych-body" data-i18n="q1Body">When does choosing a single stance before contact suffice, and when must the body and hand adjust together throughout interaction?</p>
               <span class="q-triptych-go"><span data-i18n="qGo1">Door demo · Fig. 1 left</span><span class="q-triptych-arrow" aria-hidden="true">↑</span></span>
@@ -499,7 +495,7 @@
                 <span class="q-triptych-id" data-i18n="qTag2" aria-hidden="true">Q2</span>
                 <span class="q-triptych-bars" aria-hidden="true"><i></i><i class="on"></i><i></i></span>
               </div>
-              <h4 class="q-triptych-head q-head" data-i18n="q2Head">Q2 · How should whole-body coordination be achieved?</h4>
+              <h3 class="q-triptych-head q-head" data-i18n="q2Head">Q2 · How should whole-body coordination be achieved?</h3>
               <div class="q-triptych-rule" aria-hidden="true"></div>
               <p class="q-triptych-body" data-i18n="q2Body">How are coordination responsibilities shared across planning, acting, and controlling, and how do data and representations shape what must be learned?</p>
               <span class="q-triptych-go"><span data-i18n="qGo2">Sections 3–5</span><span class="q-triptych-arrow" aria-hidden="true">↓</span></span>
@@ -511,7 +507,7 @@
                 <span class="q-triptych-id" data-i18n="qTag3" aria-hidden="true">Q3</span>
                 <span class="q-triptych-bars" aria-hidden="true"><i></i><i></i><i class="on"></i></span>
               </div>
-              <h4 class="q-triptych-head q-head" data-i18n="q3Head">Q3 · What benefits does whole-body coordination bring to real-world robotic systems?</h4>
+              <h3 class="q-triptych-head q-head" data-i18n="q3Head">Q3 · What benefits does whole-body coordination bring to real-world robotic systems?</h3>
               <div class="q-triptych-rule" aria-hidden="true"></div>
               <p class="q-triptych-body" data-i18n="q3Body">If task success alone cannot isolate what coordination contributes, how can evaluation reveal benefits such as disturbance recovery and sustained operation?</p>
               <span class="q-triptych-go"><span data-i18n="qGo3">Sections 6–8</span><span class="q-triptych-arrow" aria-hidden="true">↓</span></span>
@@ -1197,7 +1193,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261221-r6"></script>
-  <script type="module" src="assets/js/hero/scene.js?v=20261221-r6"></script>
+  <script src="app.js?v=20261221-r8"></script>
+  <script type="module" src="assets/js/hero/scene.js?v=20261221-r8"></script>
 </body>
 </html>

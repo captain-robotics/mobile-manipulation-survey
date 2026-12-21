@@ -7,10 +7,10 @@
 .ifig-fig13bars [hidden] { display: none; }
 .ifig-fig13bars :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; }
 .ifig-fig13bars .bm-g0 { --tone: var(--plum); }
-.ifig-fig13bars .bm-g1 { --tone: var(--acting); }
+.ifig-fig13bars .bm-g1 { --tone: var(--acting); --tone-ink: var(--acting-text, #0A6C7F); } /* R7 M1: teal words darker in light */
 .ifig-fig13bars .ifig-legend { font: 500 12px/1.3 var(--font-sans); gap: 18px; }
 .ifig-fig13bars .ifig-legend span { display: flex; align-items: center; gap: 6px; }
-.ifig-fig13bars .ifig-legend span[class] { color: var(--tone); }
+.ifig-fig13bars .ifig-legend span[class] { color: var(--tone-ink, var(--tone)); }
 .ifig-fig13bars .ifig-legend span[class]::before {
   content: ''; width: 17px; height: 7px; border-radius: 2px; background: var(--tone);
 }
@@ -49,7 +49,7 @@
   display: grid; width: 100%; grid-template-columns: 62px minmax(0,1fr) 49px; align-items: center;
   gap: 7px; font-size: 11.5px; color: var(--muted);
 }
-.ifig-fig13bars .bm-trackrow strong { font: 570 12px/1.2 var(--font-mono); text-align: right; color: var(--tone); }
+.ifig-fig13bars .bm-trackrow strong { font: 570 12px/1.2 var(--font-mono); text-align: right; color: var(--tone-ink, var(--tone)); }
 .ifig-fig13bars .bm-nr + strong { color: var(--muted); font-weight: 450; }
 .ifig-fig13bars .bm-track { height: 8px; display: block; position: relative; border-radius: 4px; }
 .ifig-fig13bars .bm-track:not(.bm-nr) { background: var(--rail); }
@@ -86,7 +86,7 @@
 }
 .ifig-fig13bars .bm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: 11.5px; }
 .ifig-fig13bars .bm-family {
-  font: 550 10.5px/1.35 var(--font-mono); padding: 1px 6px;
+  font: 550 11px/1.35 var(--font-mono); padding: 1px 6px; /* R7 M2: was 10.5px */
   color: color-mix(in srgb,var(--tone) 75%,var(--ink));
   background: color-mix(in srgb,var(--tone) 8%,var(--white));
   border: 1px solid color-mix(in srgb,var(--tone) 36%,var(--white)); border-radius: 9px;
@@ -117,7 +117,7 @@
   width: 100%; display: grid; grid-template-columns: 20px 1fr 56px 56px; font: inherit; text-align: left; color: var(--ink);
 }
 .ifig-fig13bars .bm-key button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent-text); }
-.ifig-fig13bars .bm-key strong { color: var(--tone); font: 500 12px var(--font-mono); text-align: right; }
+.ifig-fig13bars .bm-key strong { color: var(--tone-ink, var(--tone)); font: 500 12px var(--font-mono); text-align: right; }
 .ifig-fig13bars .bm-families {
   display: flex; justify-content: center; flex-wrap: wrap; gap: 5px 11px;
   color: var(--muted); font-size: 11px; padding: 0 0 10px;
@@ -126,6 +126,9 @@
   content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
   background: var(--tone); margin-right: 4px;
 }
+/* R7: dark mode keeps its original acting tone for words. */
+html[data-theme="dark"] .ifig-fig13bars .bm-g1 { --tone-ink: var(--acting); }
+
 @media (hover:hover) and (pointer:fine) {
   .ifig-fig13bars .bm-method a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
@@ -173,4 +176,9 @@
   .ifig-fig13bars .bm-meta { gap: 3px 6px; }
   .ifig-fig13bars .bm-result { padding: 9px 0; }
   .ifig-fig13bars .bm-scope { font-size: 12.5px; }
+}
+
+/* R8 (Neon): on narrow cards the group label after the family pill jumped ±24px between rows. */
+@container (max-width: 780px) {
+  .ifig-fig13bars .bm-family { min-width: 74px; text-align: center; justify-content: center; }
 }

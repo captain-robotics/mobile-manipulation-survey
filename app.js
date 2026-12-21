@@ -63,7 +63,7 @@ function ifigGo(href, event) {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
-const IFIG_VER = 'v=20261221-r6';
+const IFIG_VER = 'v=20261221-r8';
 function mountInteractiveFigure(fig) {
   // One mount per figure: the lazy observer and jump links (e.g. the evaluation
   // overview selecting a Fig. 13 band) may both ask for it.
@@ -1156,15 +1156,18 @@ function updateCoverMeta() {
   const el = document.getElementById('coverMeta');
   if (!el) return;
   const dict = I18N[CURRENT_LANG];
-  if (SURVEY_COUNTS.papers > 0 && typeof dict.coverMetaCounts === 'function') {
-    el.textContent = dict.coverMetaCounts(
-      SURVEY_COUNTS.papers,
-      SURVEY_COUNTS.benchmarks,
-      SURVEY_COUNTS.datasets
-    );
-  } else {
-    el.textContent = dict.coverIndex;
-  }
+  const text = (SURVEY_COUNTS.papers > 0 && typeof dict.coverMetaCounts === 'function')
+    ? dict.coverMetaCounts(SURVEY_COUNTS.papers, SURVEY_COUNTS.benchmarks, SURVEY_COUNTS.datasets)
+    : dict.coverIndex;
+  // Wrap only at the " · " separators so "466 篇文献" never splits on phones (R7 polish).
+  el.replaceChildren();
+  text.split(' · ').forEach((part, i) => {
+    if (i) el.append(' · ');
+    const span = document.createElement('span');
+    span.className = 'keep-group';
+    span.textContent = part;
+    el.append(span);
+  });
 }
 
 /* ---------- §1 Interactive Door-Opening Coordination Demo ---------- */
@@ -3263,7 +3266,7 @@ function renderEvalOverview() {
         <span class="edc-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>
         <span class="edc-q">${esc(d[`${dim.copy}Q`])}</span>
         <span class="edc-cats">${cats}</span>
-        <span class="edc-go" aria-hidden="true">${esc(L.toTable)} →</span>
+        <span class="edc-go" aria-hidden="true">${esc(L.toTable)} <i>→</i></span>
       </button>`;
   }).join('');
 

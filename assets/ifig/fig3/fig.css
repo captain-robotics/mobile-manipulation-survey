@@ -8,6 +8,7 @@
   --f3-a: var(--acting);
   --f3-c: var(--controlling);
   --f3-c-ink: var(--controlling-text);
+  --f3-a-ink: var(--acting-text, #0A6C7F); /* R7 M1: acting words ≥4.5:1 (fills keep --f3-a) */
 
   --f3-p-bg: color-mix(in srgb, var(--pastel-planning) 22%, var(--box));
   --f3-p-head: color-mix(in srgb, var(--pastel-planning) 46%, var(--box));
@@ -37,10 +38,13 @@
   box-sizing: border-box;
 }
 
+/* R7: dark mode keeps its original (already ≥7:1) acting ink. */
+html[data-theme="dark"] .ifig-fig3 { --f3-a-ink: var(--f3-a); }
+
 /* Functional walkthrough, replaced only by the reader's own selections. */
 .ifig-fig3 [hidden] { display: none; }
 .ifig-fig3 [data-layer="planning"] { --layer: var(--f3-p); --layer-ink: var(--f3-p); }
-.ifig-fig3 [data-layer="acting"] { --layer: var(--f3-a); --layer-ink: var(--f3-a); }
+.ifig-fig3 [data-layer="acting"] { --layer: var(--f3-a); --layer-ink: var(--f3-a-ink); }
 .ifig-fig3 [data-layer="controlling"] { --layer: var(--f3-c); --layer-ink: var(--f3-c-ink); }
 .ifig-fig3 .f3-summary {
   display: grid;
@@ -291,7 +295,7 @@
 }
 
 .ifig-fig3 .f3-band[data-layer="planning"] .f3-layer-head { background: var(--f3-p-head); color: var(--f3-p); }
-.ifig-fig3 .f3-band[data-layer="acting"] .f3-layer-head { background: var(--f3-a-head); color: var(--f3-a); }
+.ifig-fig3 .f3-band[data-layer="acting"] .f3-layer-head { background: var(--f3-a-head); color: var(--f3-a-ink); }
 .ifig-fig3 .f3-band[data-layer="controlling"] .f3-layer-head { background: var(--f3-c-head); color: var(--f3-c-ink); }
 
 .ifig-fig3 .f3-layer-sub {
@@ -461,7 +465,7 @@
 
 .ifig-fig3 .f3-band[data-layer="planning"] .f3-fam-head { background: var(--f3-p-head); color: var(--f3-p); }
 .ifig-fig3 .f3-family.is-sub .f3-fam-head { background: color-mix(in srgb, var(--f3-p-head) 48%, var(--box)); font-size: 11.5px; }
-.ifig-fig3 .f3-band[data-layer="acting"] .f3-fam-head { background: var(--f3-a-head); color: var(--f3-a); }
+.ifig-fig3 .f3-band[data-layer="acting"] .f3-fam-head { background: var(--f3-a-head); color: var(--f3-a-ink); }
 .ifig-fig3 .f3-band[data-layer="controlling"] .f3-fam-head { background: var(--f3-c-head); color: var(--f3-c-ink); }
 
 .ifig-fig3 .f3-fam-pip {
@@ -525,17 +529,17 @@
   font-family: var(--font-sans);
   fill: var(--ink);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600; /* R7 M1: 500 → 600 so 10–11px SVG labels keep ≥4.5:1 pixel contrast */
   text-anchor: middle;
   dominant-baseline: central;
 }
 
-.ifig-fig3 .f3-svg-txt-sm { font-size: 10px; }
+.ifig-fig3 .f3-svg-txt-sm { font-size: 10.5px; } /* R7 M1: 10 → 10.5px so small card labels clear 4.5:1 pixel contrast */
 .ifig-fig3 .f3-svg-txt-muted { fill: var(--muted); font-style: italic; font-size: 10px; }
 .ifig-fig3 .f3-svg-txt-model { font-weight: 600; font-size: 11.5px; }
 
 .ifig-fig3 .f3-band[data-layer="planning"] .f3-svg-txt-model { fill: var(--f3-p); }
-.ifig-fig3 .f3-band[data-layer="acting"] .f3-svg-txt-model { fill: var(--f3-a); }
+.ifig-fig3 .f3-band[data-layer="acting"] .f3-svg-txt-model { fill: var(--f3-a-ink); }
 .ifig-fig3 .f3-band[data-layer="controlling"] .f3-svg-txt-model { fill: var(--f3-c-ink); }
 
 .ifig-fig3 .f3-wire {
@@ -615,7 +619,7 @@
 }
 
 .ifig-fig3 .f3-readout-kicker[data-layer="planning"] { color: var(--f3-p); }
-.ifig-fig3 .f3-readout-kicker[data-layer="acting"] { color: var(--f3-a); }
+.ifig-fig3 .f3-readout-kicker[data-layer="acting"] { color: var(--f3-a-ink); }
 .ifig-fig3 .f3-readout-kicker[data-layer="controlling"] { color: var(--f3-c-ink); }
 
 .ifig-fig3 .f3-readout-hint {

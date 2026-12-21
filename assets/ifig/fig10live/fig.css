@@ -91,7 +91,7 @@
 }
 .ifig-fig10live .ac-label button { font-size: 11px; padding: 0 8px; }
 .ifig-fig10live .ac-group {
-  color: var(--muted); font: 500 10.5px/1.35 var(--font-mono); letter-spacing: .06em;
+  color: var(--muted); font: 500 11px/1.35 var(--font-mono); letter-spacing: .06em; /* R7 M2: was 10.5px */
   text-transform: uppercase; display: flex; align-items: center; gap: 10px; margin: 6px 0 4px;
 }
 .ifig-fig10live .ac-group::after { content: ''; flex: 1; height: 1px; background: var(--rail); }
@@ -116,7 +116,7 @@
   display: flex; align-items: center; gap: 9px; border: 1px solid var(--stroke); background: var(--box); border-radius: 8px; padding: 9px;
 }
 .ifig-fig10live .ac-mini { position: relative; flex: none; width: 29%; max-width: 82px; mix-blend-mode: multiply; }
-.ifig-fig10live .ac-mini img { width: 100%; }
+.ifig-fig10live .ac-mini img { width: 100%; display: block; } /* R8: no inline baseline gap */
 .ifig-fig10live .ac-mini i {
   position: absolute; transform: translate(-50%,-50%); opacity: var(--pulse,0);
   background: var(--plum); width: 13%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in srgb,var(--plum) 22%,transparent);
@@ -127,7 +127,8 @@
   padding: 0; border: 1px solid var(--stroke); color: var(--muted); border-radius: 5px; background: var(--white);
   font: 500 12px var(--font-mono); width: 29px; height: 26px;
 }
-.ifig-fig10live .ac-counts button[aria-pressed=true] { background: var(--acting); border-color: var(--acting); color: var(--card); }
+.ifig-fig10live .ac-counts button[aria-pressed=true] { background: var(--acting-text, #0A6C7F); border-color: var(--acting-text, #0A6C7F); color: var(--card); } /* R7 M1: was --acting (3.8:1) */
+html[data-theme="dark"] .ifig-fig10live .ac-counts button[aria-pressed=true] { background: var(--acting); border-color: var(--acting); } /* dark unchanged */
 @media (hover:hover) and (pointer:fine) {
   .ifig-fig10live .ac-counts button:hover { border-color: var(--acting); }
   .ifig-fig10live .ac-stack span:hover::after {
@@ -212,3 +213,11 @@
 /* Cool-slate backing keeps robot silhouettes crisp in both themes. */
 .ifig-fig10live .ac-portrait { background: var(--ac-portrait-bg); }
 html[data-theme="dark"] .ifig-fig10live { --ac-portrait-bg: #233046; }
+
+/* R8 (Neon): the white-ground mini robots used multiply and vanished on the night card.
+   Give them the light figure mat instead (no padding, so the % joint dots stay registered). */
+html[data-theme="dark"] .ifig-fig10live .ac-mini {
+  mix-blend-mode: normal;
+  background: var(--fig-mat, #EFF3F8);
+  border-radius: 6px;
+}

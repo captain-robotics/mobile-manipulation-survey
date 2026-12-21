@@ -737,7 +737,6 @@ export function mount(container, opts={}) {
       <div class="f9-scene"></div>
     </div>
     <div class="f9-footer">
-      <div class="f9-thread">${['approach','loss','reposition','lift'].map((key,i)=>`<span>${beats[i]} ${['','✕ ','','✓ '][i]}${l(key,6)}</span>`).join('')}</div>
       <div class="f9-paper"><b>§4.2</b> <span></span></div>
     </div>`;
     const rail = get('.f9-bypass svg');
@@ -798,12 +797,9 @@ export function mount(container, opts={}) {
       return ms=>{modes.style.clipPath=`inset(0 ${100*(1-ramp(ms,1550,2400))}% 0 0)`;};
     };
     const draw=[screenMotion,alignMotion,reconstructMotion,adaptMotion,filterMotion,annotationMotion,curationMotion][stage-1]();
-    const thread=all('.f9-thread span');
-    const active=[[0,1,2,3],[0,3],[0,2],[2,3],[0,1],[],[1,3]][stage-1];
     paintScene=ms=>{
       draw(ms);
       effects.forEach(fn=>fn(ms));
-      thread.forEach((el,i)=>el.classList.toggle('f9-lit',stage===6?i===beatAt(posAt(ms)):active.includes(i)));
     };
     transport();
     paint();

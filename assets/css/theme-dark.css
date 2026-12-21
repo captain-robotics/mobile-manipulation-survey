@@ -69,8 +69,21 @@ html[data-theme="dark"] .clean-figure-frame:has(> picture) {
   border: 1px solid var(--fig-mat-border);
   border-radius: 10px;
 }
+/* R7 N1: one frosted plate under the crests instead of a raw drop shadow. */
 html[data-theme="dark"] .cover-emblems {
-  filter: brightness(0.96) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(240, 245, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  filter: brightness(0.95);
+}
+/* R7 M10: the Fig. 2 / Fig. 14 timeline plates sit on the softened --fig-mat and
+   are toned down a touch so they do not glare inside the night stage. The debate
+   stage keeps its own white (fig5debate). */
+html[data-theme="dark"] :is(#timeline, #industry-timeline) .timeline-stage {
+  background: var(--fig-mat);
+  filter: brightness(0.94) contrast(1.02);
+  border-radius: 8px;
 }
 
 /* ---------- Focus rings ---------- */
@@ -79,7 +92,11 @@ html[data-theme="dark"] :where(a, button, summary, input, select, textarea, [tab
 }
 
 /* ---------- Scrollbars & form controls follow color-scheme ---------- */
+html[data-theme="dark"] { scrollbar-color: var(--stroke) var(--page); }
 html[data-theme="dark"] input[type="range"] { accent-color: var(--accent); }
 
 /* Neon R6 review: calm the light sub-illustration inside Fig. 1 on dark. */
 html[data-theme="dark"] .ifig-fig1 .f1-obs-art { filter: brightness(0.90) contrast(1.04); }
+
+/* R8 (Neon): the act rule was a near-white line in night mode and washed out the blue notch. */
+html[data-theme="dark"] .act-marker { border-top-color: color-mix(in srgb, var(--ink) 28%, var(--stroke)); }

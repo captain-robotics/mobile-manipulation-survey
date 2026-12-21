@@ -9,8 +9,8 @@
   overflow-wrap: anywhere;
 }
 .ifig-frontiers6.f6-running { --f6-play: running; }
-.ifig-frontiers6 [data-num="01"] { --f6-tone: var(--planning); }
-.ifig-frontiers6 [data-num="02"] { --f6-tone: var(--acting); }
+.ifig-frontiers6 [data-num="01"] { --f6-tone: var(--planning); --f6-text: var(--planning-text); }
+.ifig-frontiers6 [data-num="02"] { --f6-tone: var(--acting); --f6-text: var(--acting-text); } /* R7: text-safe teal */
 .ifig-frontiers6 [data-num="03"] { --f6-tone: var(--src-human); --f6-text: var(--src-human-ink); }
 .ifig-frontiers6 [data-num="04"] { --f6-tone: var(--f6-plum); }
 .ifig-frontiers6 [data-num="05"] { --f6-tone: var(--controlling); --f6-text: var(--controlling-text); }

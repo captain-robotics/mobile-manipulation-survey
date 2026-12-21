@@ -37,13 +37,12 @@ html[data-theme="dark"] .monograph-cover {
   text-wrap: balance;
   display: inline-flex;
   align-items: center;
-  margin: 0 0 26px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--box) 86%, transparent);
-  font: 500 12px/1.3 var(--font-mono);
-  letter-spacing: 0.01em;
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: 500 13px/1.4 var(--font-sans);
+  letter-spacing: 0;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -144,7 +143,7 @@ html[data-theme="dark"] .action-btn.accent-soft {
   padding: 6px 14px;
   text-decoration: none;
   color: var(--muted);
-  font: 500 12px/1.3 var(--font-mono);
+  font: 500 12.5px/1.45 var(--font-sans);
   transition: color 160ms ease;
 }
 .cover-scroll-cue:hover { color: var(--accent-text); text-decoration: none; }
@@ -169,7 +168,7 @@ html[data-theme="dark"] .action-btn.accent-soft {
 @media (max-width: 767.98px) {
   .monograph-cover { min-height: calc(100svh - var(--nav-h)); }
   .cover-inner { padding: 28px 16px 18px; gap: 18px; }
-  .cover-meta { font-size: 11px; padding: 4px 10px; margin-bottom: 18px; }
+  .cover-meta { font-size: 12.5px; margin-bottom: 18px; }
   .cover-display-main { font-size: 32px; }
   html[lang="zh-CN"] .cover-display-main { font-size: 30px; }
   .cover-inner .cover-display-sub { font-size: 16.5px; }
@@ -177,7 +176,7 @@ html[data-theme="dark"] .action-btn.accent-soft {
   .cover-actions { width: 100%; max-width: 340px; margin-bottom: 24px; }
   .cover-actions .action-btn { flex: 1 1 calc(50% - 6px); padding: 0 12px; min-height: 42px; font-size: 13.5px; }
   .cover-emblems { width: min(100%, 310px); }
-  .csc-label { font-size: 11px; }
+  .csc-label { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .csc-arrow { animation: none !important; }
@@ -206,15 +205,6 @@ html[data-theme="dark"] .playground-section {
   gap: 12px 24px;
   margin-bottom: 22px;
 }
-.playground-kicker {
-  display: block;
-  margin-bottom: 6px;
-  font: 600 11px/1 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
-html[lang^="zh"] .playground-kicker { text-transform: none; letter-spacing: 0.04em; }
 .playground-head h2 {
   margin: 0;
   font: 600 clamp(21px, 2.2vw, 27px)/1.25 var(--font-display);
@@ -252,6 +242,7 @@ html[lang^="zh"] .playground-kicker { text-transform: none; letter-spacing: 0.04
   .playground-section { padding: 30px 0 38px; }
   .playground-grid { grid-template-columns: 1fr; gap: 16px; }
   .playground-grid .game-card:nth-child(3) { max-width: none; }
+  .game-reset-btn, .game-cta-btn { min-height: 40px; }
 }
 
 .game-card {
@@ -280,13 +271,6 @@ html[lang^="zh"] .playground-kicker { text-transform: none; letter-spacing: 0.04
   border-bottom: 1px solid var(--line);
 }
 .game-card-title-row { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
-.game-card-idx {
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font: 600 11px/1.1 var(--font-mono);
-}
 .game-card-title { margin: 0; font: 600 15px/1.25 var(--font-sans); color: var(--ink); }
 .game-card-desc { text-wrap: pretty; margin: 0; font-size: 12.5px; line-height: 1.42; color: var(--muted); }
 
@@ -327,11 +311,19 @@ html[lang^="zh"] .playground-kicker { text-transform: none; letter-spacing: 0.04
   gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--stroke));
-  background: color-mix(in srgb, var(--card) 92%, transparent);
-  color: var(--accent-text);
-  font: 550 11px/1.2 var(--font-mono);
+  border: 1px solid color-mix(in srgb, var(--stroke) 85%, transparent);
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--muted);
+  font: 500 11.5px/1.2 var(--font-sans);
   pointer-events: none;
+}
+/* R7 M9: calm at rest; accent only while a run is under way, green on success. */
+.game-status:not(.is-idle):not(.is-success),
+.game-card.is-active .game-status:not(.is-success) {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--stroke));
+  color: var(--accent-text);
 }
 .game-status.is-success {
   border-color: var(--controlling);
@@ -354,7 +346,7 @@ html[lang^="zh"] .playground-kicker { text-transform: none; letter-spacing: 0.04
   border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--stroke));
   background: color-mix(in srgb, var(--card) 94%, transparent);
   color: var(--ink);
-  font: 550 11.5px/1.2 var(--font-sans);
+  font: 550 12px/1.2 var(--font-sans);
   width: max-content;
   text-align: center;
   box-shadow: 0 4px 12px -4px var(--shadow-float);

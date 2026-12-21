@@ -20,14 +20,14 @@ html[data-theme="dark"] .ifig-samepose {
 
 .ifig-samepose .sp-head { margin-bottom: 12px; }
 .ifig-samepose .sp-kicker {
+  /* R7 M5/A3: kept; sentence-case sans like the eval kickers (was uppercase mono 11px) */
   display: inline-block;
   margin-bottom: 4px;
-  font: 600 11px/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 600 12px/1.2 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent-text);
 }
-html[lang^="zh"] .ifig-samepose .sp-kicker { text-transform: none; letter-spacing: 0.03em; }
 .ifig-samepose .sp-title { margin: 0 0 6px; font: 600 18px/1.3 var(--font-display); color: var(--ink); }
 .ifig-samepose .sp-lead { margin: 0; font-size: 14px; line-height: 1.62; color: var(--muted); }
 
@@ -51,7 +51,7 @@ html[lang^="zh"] .ifig-samepose .sp-kicker { text-transform: none; letter-spacin
 .ifig-samepose .sp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ifig-samepose .sp-panel {
   display: flex; flex-direction: column; min-width: 0;
-  border: 1px solid var(--stroke); border-top: 2.5px solid var(--sp-tone);
+  border: 1px solid var(--stroke); /* R7 M4: top stripe removed; .sp-letter carries the tone */
   border-radius: var(--radius-sm); background: var(--card); overflow: hidden;
 }
 .ifig-samepose .sp-panel-head {
@@ -67,7 +67,7 @@ html[lang^="zh"] .ifig-samepose .sp-kicker { text-transform: none; letter-spacin
 .ifig-samepose .sp-name { font: 600 13px/1.2 var(--font-sans); color: var(--ink); }
 .ifig-samepose .sp-metrics {
   display: flex; flex-wrap: wrap; gap: 3px 10px;
-  font: 500 10.5px/1.25 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted);
+  font: 500 11px/1.25 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted); /* R7 M2: was 10.5px */
 }
 .ifig-samepose .sp-metrics b { font-weight: 650; color: var(--ink); }
 .ifig-samepose .sp-metrics .is-key b { color: var(--sp-tone-text); }
@@ -87,7 +87,7 @@ html[lang^="zh"] .ifig-samepose .sp-kicker { text-transform: none; letter-spacin
 }
 .ifig-samepose .sp-ov-chip {
   display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; text-align: left;
-  border: 1px solid var(--stroke); border-left: 3px solid var(--sp-tone); border-radius: 6px;
+  border: 1px solid var(--stroke); border-radius: 6px; /* R7 M4: left stripe removed */
   background: var(--card); cursor: pointer;
 }
 .ifig-samepose .sp-ov-chip.is-dim { opacity: 0.45; }
@@ -108,7 +108,7 @@ html[lang^="zh"] .ifig-samepose .sp-kicker { text-transform: none; letter-spacin
 @container (max-width: 840px) {
   .ifig-samepose .sp-grid { gap: 8px; }
   .ifig-samepose .sp-panel-head { padding: 6px 8px; }
-  .ifig-samepose .sp-metrics { gap: 2px 7px; font-size: 10px; }
+  .ifig-samepose .sp-metrics { gap: 2px 7px; font-size: 10.5px; } /* R7 M2: was 10px */
   .ifig-samepose .sp-overlay-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @container (max-width: 640px) {
@@ -117,7 +117,7 @@ html[lang^="zh"] .ifig-samepose .sp-kicker { text-transform: none; letter-spacin
   }
   .ifig-samepose .sp-mob-tab {
     display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px;
-    border: 1px solid var(--stroke); border-top: 2.5px solid var(--sp-tone); border-radius: 7px;
+    border: 1px solid var(--stroke); border-radius: 7px; /* R7 M4: top stripe removed */
     background: var(--card); font: 600 11px/1.1 var(--font-mono); color: var(--muted);
   }
   .ifig-samepose .sp-mob-tab[aria-pressed="true"] { background: var(--sp-tone-soft); color: var(--sp-tone-text); border-color: var(--sp-tone); }
@@ -151,7 +151,7 @@ html[lang^="zh"] .ifig-samepose .sp-kicker { text-transform: none; letter-spacin
 }
 .ifig-samepose .sp-hint.is-done { opacity: 0; }
 .ifig-samepose .sp-metrics span, .ifig-samepose .sp-err { white-space: nowrap; }
-.ifig-samepose .sp-err { margin-left: auto; font: 500 10.5px/1.2 var(--font-mono); color: var(--muted); }
+.ifig-samepose .sp-err { margin-left: auto; font: 500 11px/1.2 var(--font-mono); color: var(--muted); } /* R7 M2: was 10.5px */
 .ifig-samepose .sp-err.is-locked { color: var(--controlling-text); }
 .ifig-samepose .sp-err.is-lost { color: var(--signal-fail-text); }
 .ifig-samepose .sp-panel-top { flex-wrap: wrap; }
@@ -168,12 +168,12 @@ html[lang^="zh"] .ifig-samepose .sp-kicker { text-transform: none; letter-spacin
 @container (max-width: 890px) {
   .ifig-samepose .sp-controls .sp-label { display: none; }
   .ifig-samepose .sp-controls button { width: 34px; padding: 0; }
-  .ifig-samepose .sp-ov-chip .sp-metrics { font-size: 10px; }
+  .ifig-samepose .sp-ov-chip .sp-metrics { font-size: 10.5px; } /* R7 M2: was 10px */
 }
 @container (max-width: 760px) {
   .ifig-samepose .sp-phase { display: none; }
   .ifig-samepose .sp-metrics { display: grid; grid-template-columns: 1fr 1fr; }
-  .ifig-samepose .sp-err { font-size: 10px; }
+  .ifig-samepose .sp-err { font-size: 10.5px; } /* R7 M2: was 10px */
 }
 @container (max-width: 640px) {
   .ifig-samepose[data-mode="grid"] .sp-hint { position: relative; bottom: auto; left: auto; transform: none;

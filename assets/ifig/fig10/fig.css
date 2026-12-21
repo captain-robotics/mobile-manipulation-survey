@@ -37,9 +37,11 @@
   display: block;
   margin-bottom: 3px;
   font: 450 11.5px/15px var(--font-mono);
-  color: var(--planning);
+  color: var(--planning-text, #1F54B0); /* R7 M1: was --planning */
 }
-.ifig-fig10 .ifig-readout > div:last-child span { color: var(--acting); }
+.ifig-fig10 .ifig-readout > div:last-child span { color: var(--acting-text, #0A6C7F); } /* R7 M1: was --acting */
+html[data-theme="dark"] .ifig-fig10 .ifig-readout span { color: var(--planning); } /* dark unchanged */
+html[data-theme="dark"] .ifig-fig10 .ifig-readout > div:last-child span { color: var(--acting); }
 .ifig-fig10 .ifig-readout strong {
   display: block;
   font: 500 16.5px/20px var(--font-sans);

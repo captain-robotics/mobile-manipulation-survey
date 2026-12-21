@@ -126,10 +126,10 @@
   justify-content: center;
   gap: 8px;
   padding: 0 10px;
-  border: 1px solid var(--stroke);
-  border-top: 3px solid var(--f1-tone);
+  /* R7 M4: full tinted border + pill label (was a 3px top stripe) */
+  border: 1px solid color-mix(in srgb, var(--f1-tone) 34%, var(--stroke));
   border-radius: 8px;
-  background: var(--f1-card);
+  background: color-mix(in srgb, var(--f1-tone) 5%, var(--f1-card));
   color: var(--ink);
   font: 650 15.5px/1.1 var(--font-sans);
   letter-spacing: -.005em;
@@ -139,12 +139,14 @@
   font: 600 11px/1 var(--font-mono);
   color: var(--f1-tone);
   letter-spacing: .04em;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--f1-tone) 14%, transparent);
 }
 .ifig-fig1 .f1-head.is-lift {
   transform: translateY(-2px) scale(1.035);
   background: color-mix(in srgb, var(--f1-tone) 12%, var(--f1-card));
   border-color: color-mix(in srgb, var(--f1-tone) 55%, var(--stroke));
-  border-top-color: var(--f1-tone);
   box-shadow: 0 8px 20px -10px var(--shadow-float);
 }
 .ifig-fig1 .f1-chev {

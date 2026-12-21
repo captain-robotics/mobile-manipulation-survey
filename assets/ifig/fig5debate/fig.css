@@ -50,6 +50,7 @@ html[data-theme="dark"] .ifig-fig5debate .db-stage { background: #FFFFFF; }
 .ifig-fig5debate .ifig-bar { width: 100%; background: var(--panel); }
 .ifig-fig5debate .db-head { gap: 12px 32px; padding: 0 4px 2px; }
 .ifig-fig5debate .db-question { flex: 1; }
+.ifig-fig5debate .db-question .db-kicker { color: var(--muted); } /* R7 M1 */
 .ifig-fig5debate .db-kicker {
   font: 500 11px/1.35 var(--font-mono);
   letter-spacing: .07em;
@@ -464,7 +465,7 @@ html[data-theme="dark"] .ifig-fig5debate .db-stage { background: #FFFFFF; }
   flex: none;
   font: 500 10.5px/1 var(--font-mono);
   letter-spacing: .04em;
-  color: var(--faint);
+  color: var(--faint-text, #617085); /* R7 M1: was --faint (2.8:1) */
 }
 .ifig-fig5debate .db-seg-head b::before { content: "0"; }
 .ifig-fig5debate .db-seg-head span { min-width: 0; text-wrap: balance; }

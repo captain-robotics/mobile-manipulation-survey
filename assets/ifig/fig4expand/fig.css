@@ -16,8 +16,11 @@
   --fx-accent: var(--acting);
   --fx-tint: color-mix(in srgb, var(--pastel-acting) 23%, var(--box));
   --fx-lobe: color-mix(in srgb, var(--pastel-acting) 44%, var(--box));
-  --fx-ink: color-mix(in srgb, var(--acting) 84%, var(--ink));
+  --fx-ink: var(--acting-text, #0A6C7F); /* R7 M1: was acting 84% + ink (4.3:1) */
   --fx-depth: 96px;
+}
+html[data-theme="dark"] .ifig-fig4expand [data-step="1"] {
+  --fx-ink: color-mix(in srgb, var(--acting) 84%, var(--ink)); /* dark unchanged */
 }
 .ifig-fig4expand [data-step="2"] {
   --fx-accent: var(--controlling);
@@ -252,14 +255,12 @@
   border-radius: var(--radius-md);
   background: var(--box);
 }
-.ifig-fig4expand .fx-summary::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--fx-accent);
-  transform: scaleX(var(--fx-progress));
-  transform-origin: left;
+.ifig-fig4expand .fx-summary {
+  /* R7 M4: the 3px top progress stripe is now the card's own full border,
+     tinting in with the same beat progress (1.5px ring when complete). */
+  border-color: color-mix(in srgb, var(--fx-accent) calc(var(--fx-progress, 0) * 100%), var(--stroke));
+  box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--fx-accent) calc(var(--fx-progress, 0) * 100%), transparent);
+  transition: border-color 160ms linear, box-shadow 160ms linear;
 }
 .ifig-fig4expand .fx-head {
   display: block;
@@ -290,7 +291,7 @@
   .ifig-fig4expand .ifig-chip { padding: 0 8px; gap: 4px; font-size: 12px; }
   .ifig-fig4expand .fx-role { margin-inline: 18% 8%; }
   .ifig-fig4expand .fx-role b { padding-inline: .23em; }
-  .ifig-fig4expand .fx-head { font-size: 10.5px; }
+  .ifig-fig4expand .fx-head { font-size: 11px; } /* R7 M2: was 10.5px */
   .ifig-fig4expand .fx-summary { padding-inline: 10px; }
   .ifig-fig4expand .fx-description { font-size: 13px; }
 }

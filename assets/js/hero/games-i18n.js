@@ -65,10 +65,24 @@ export function gamePhase(state) {
   return state.phase === 'wipe' ? t.wiping : t[state.phase];
 }
 
+// Wrap only at the " · " separators so short phrases never split across lines (R7 polish).
+function setKeptGroups(el, text) {
+  el.replaceChildren();
+  String(text || '').split(' · ').forEach((part, i) => {
+    if (i) el.append(' · ');
+    const span = document.createElement('span');
+    span.className = 'keep-group';
+    span.textContent = part;
+    el.append(span);
+  });
+}
+
 export function localizeGames() {
   const t = gameCopy();
   for (const el of document.querySelectorAll('[data-game-text]')) {
-    el.textContent = t[el.dataset.gameText];
+    const text = t[el.dataset.gameText];
+    if (el.hasAttribute('data-keep-groups')) setKeptGroups(el, text);
+    else el.textContent = text;
   }
   for (const card of document.querySelectorAll('.game-card')) {
     const mode = card.dataset.game;

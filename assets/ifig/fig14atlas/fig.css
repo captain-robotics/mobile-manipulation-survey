@@ -13,7 +13,8 @@
 .ifig-fig14atlas [data-band="1"] { --band: var(--src-human); }
 .ifig-fig14atlas [data-band="2"] { --band: var(--acting); }
 .ifig-fig14atlas [data-level="0"] { --level: var(--src-human); --tone: var(--src-human-ink); }
-.ifig-fig14atlas [data-level="1"] { --level: var(--highlight); --tone: color-mix(in srgb, var(--level) 74%, var(--ink)); }
+.ifig-fig14atlas [data-level="1"] { --level: var(--highlight); --tone: var(--highlight-text, #85520A); } /* R7 M1: was highlight 74% + ink (4.2:1) */
+html[data-theme="dark"] .ifig-fig14atlas [data-level="1"] { --tone: color-mix(in srgb, var(--level) 74%, var(--ink)); } /* dark unchanged */
 .ifig-fig14atlas [data-level="2"] { --level: var(--controlling); --tone: var(--controlling-text); }
 
 .ifig-fig14atlas .ifig-bar {

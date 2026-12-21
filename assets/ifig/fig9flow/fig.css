@@ -19,7 +19,7 @@
 .ifig-fig9flow.f9-skipping:is([data-stage="1"],[data-stage="6"]) { --active:var(--f9-alert); }
 .ifig-fig9flow {
   & [hidden] { display:none; }
-  & :focus-visible { outline:2px solid var(--f9-alert); outline-offset:2px; z-index:3; }
+  & :focus-visible { outline:2px solid var(--accent); outline-offset:2px; z-index:3; } /* R7 M6: was --f9-alert */
   & button { cursor:pointer; }
   & b, & strong { font-weight:610; }
   & svg { display:block; max-width:100%; }
@@ -56,7 +56,7 @@
     top:50%; transform:translateY(-50%); color:var(--faint); width:8px; text-align:center;
   }
   & .f9-rail button > span { display:flex; align-items:center; justify-content:space-between; width:100%; font:var(--mono-xs); color:var(--muted); }
-  & .f9-rail small { font:450 9.6px/1.2 var(--font-mono); }
+  & .f9-rail small { font:450 11px/1.2 var(--font-mono); } /* R7 M2: was 9.6px */
   & .f9-rail i {
     position:absolute; height:3px; inset:0 3px auto; transform-origin:0 50%; border-radius:2px;
     background:var(--active); display:none;
@@ -107,16 +107,8 @@
   & .f9-scene { display:grid; flex:1; align-content:center; }
   & .f9-footer {
     background:var(--panel); border:1px solid var(--rail); padding:12px 16px; margin-top:12px;
-    border-radius:8px; display:grid; align-items:center; grid-template-columns:270px minmax(0,1fr); gap:16px;
+    border-radius:8px; display:grid; align-items:center; grid-template-columns:minmax(0,1fr); gap:16px; /* R8: t1–t4 thread removed (Louie) */
   }
-  & .f9-thread { display:grid; gap:6px; grid-template-columns:auto 1fr; font:var(--mono-xs); }
-  & .f9-thread span {
-    --beat:var(--planning); padding:4px 6px; border:1px solid var(--stroke); background:var(--box);
-    color:var(--muted); border-radius:5px; white-space:nowrap; text-align:center;
-  }
-  & .f9-thread span:nth-child(2) { --beat:var(--f9-alert-text); }
-  & .f9-thread span:last-child { --beat:var(--controlling-text); }
-  & .f9-thread .f9-lit { color:var(--beat); border-color:var(--beat); background:color-mix(in srgb,var(--beat) 7%,var(--box)); }
   & .f9-paper { color:var(--ink-body); font:450 13.5px/1.55 var(--font-sans); text-wrap:pretty; }
   & .f9-paper b { border:1px solid var(--stroke); border-radius:4px; background:var(--box); padding:1px 5px; margin-right:5px; font:var(--mono-xs); color:var(--muted); }
   & .f9-grid, & .f9-screen { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
@@ -286,7 +278,7 @@
 @container f9 (max-width:1090px) {
   .ifig-fig9flow {
     & .f9-key { width:100%; justify-content:center; }
-    & .f9-rail small { font-size:9px; }
+    & .f9-rail small { font-size:11px; } /* R7 M2: was 9px (fits: ≤112px of 114px at 1280) */
     & .f9-rail button { padding:9px 6px; }
     & .f9-done b::before { content:""; }
     & .f9-timeline { --label:104px; font-size:12px; }
@@ -333,7 +325,7 @@
     & .f9-heading strong { font-size:16px; }
     & .f9-sample strong { font-size:10px; padding:2px 4px; }
     & .f9-rail { grid-template-columns:repeat(12,minmax(0,1fr)); gap:5px; }
-    & .f9-rail button { grid-column:span 3; padding:5px 2px; min-height:43px; height:auto; align-items:center; justify-content:center; text-align:center; gap:2px; }
+    & .f9-rail button { grid-column:span 3; padding:5px 2px; min-height:44px; height:auto; /* R7 M6: was 43px */ align-items:center; justify-content:center; text-align:center; gap:2px; }
     & .f9-rail button:nth-child(n+5) { grid-column:span 4; }
     & .f9-rail button:not(:last-child)::after { display:none; }
     & .f9-rail button > span { justify-content:center; }
@@ -342,14 +334,12 @@
     & .f9-bar .f9-switch, & .f9-key, & .f9-bypass svg, & .f9-bypass span { display:none; }
     & .f9-episode { margin:0; padding:0; font-size:11px; border:none; }
     & .f9-bypass { margin:7px 0 9px; height:auto; }
-    & .f9-bypass .f9-switch { display:flex; width:100%; min-height:32px; }
+    & .f9-bypass .f9-switch { display:flex; width:100%; min-height:44px; } /* R7 M6: was 32px */
     & .f9-scope { font-size:10px; padding:3px 6px; }
     & .f9-timeline { --label:78px; }
     & .f9-cursor::before { top:calc(100% - 183px); }
     & .f9-event { font-size:9px; }
     & .f9-axis { font-size:10.5px; }
-    & .f9-thread { font-size:10px; }
-    & .f9-thread:lang(zh) { grid-template-columns:repeat(2,1fr); }
   }
 }
 @container f9 (max-width:600px) {
@@ -361,7 +351,7 @@
     & .f9-heading .f9-cap { order:2; font-size:12.5px; }
     & .f9-index { font-size:10px; margin-right:auto; }
     & .f9-chart-key span::before { width:13px; }
-    & .f9-heading .ifig-btn { height:31px; width:31px; }
+    & .f9-heading .ifig-btn { height:40px; width:40px; } /* R7 M6: was 31px */
     & .f9-screen { grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
     & .f9-sample { grid-column:span 2; }
     & .f9-sample:last-of-type { grid-column:2/span 2; }
@@ -434,5 +424,27 @@
   .ifig-fig9flow {
     & .f9-event { transform:translate(-3px,-50%); }
     & .f9-event b { white-space:nowrap; }
+  }
+}
+
+/* R8 (Louie): stage 04 was ~220px taller than the other stages, and its robot column
+   stretched into empty space. Above 760px the robot data becomes a slim strip
+   (label | align frames | unify action space) and the two human-data pairs sit
+   side by side, so stage 04 is about as tall as stage 06. Below 760px nothing changes. */
+@container f9 (min-width:761px) {
+  .ifig-fig9flow {
+    & .f9-adapt { grid-template-columns:minmax(0,1fr); gap:12px; }
+    & .f9-adapt .f9-card:first-child {
+      grid-template-rows:auto; grid-template-columns:auto repeat(2,minmax(0,1fr)); align-items:stretch;
+      background:linear-gradient(90deg,var(--tone) 50%,var(--planning) 50%) top / 100% 3px no-repeat,var(--box);
+    }
+    & .f9-adapt .f9-card:first-child .f9-source {
+      grid-column:auto; padding:10px 20px; border-top:3px solid transparent; border-right:1px solid var(--rail);
+      background:color-mix(in srgb,var(--tone) 5%,var(--box)) padding-box;
+    }
+    & .f9-adapt .f9-rule { padding:9px 16px 8px; border-top:3px solid transparent; }
+    & .f9-adapt .f9-rule+.f9-rule { border-left:1px solid var(--rail); }
+    & .f9-adapt .f9-pairs { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:start; column-gap:14px; }
+    & .f9-adapt .f9-pairs > span { align-self:center; }
   }
 }

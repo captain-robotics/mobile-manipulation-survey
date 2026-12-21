@@ -1,0 +1,97 @@
+/* ==========================================================================
+   R7 polish — taste-skill + impeccable detail pass (Claude + Neon).
+   Refinement only: no layout, palette or content changes. Loaded last.
+   ========================================================================== */
+
+/* ---------- Wrapping: never split a short phrase; no one-word last lines ---------- */
+.keep-group { white-space: nowrap; }
+/* R7 M5/M8: the cover meta and scroll cue moved to sans, whose word space is
+   narrow; give the " · " separators a little air without touching the spaces
+   inside a group (A2). */
+:is(#coverMeta, .csc-label) .keep-group:not(:first-child) { margin-left: 0.22em; }
+:is(#coverMeta, .csc-label) .keep-group:not(:last-child) { margin-right: 0.22em; }
+
+.prose,
+.article-section p,
+.article-section li,
+figcaption,
+.fig-cap-body,
+.q-triptych-body,
+.hairline-3col p,
+.eval-takeaway-body,
+.editorial-insight p,
+.ecap-note { text-wrap: pretty; }
+
+h1, h2, h3, h4, h5,
+.hairline-3col h4,
+.act-marker-theme,
+.part-opener-title { text-wrap: balance; }
+
+/* ---------- R7 M3: EN prose measure at >= 1280 px (~128 ch -> ~115 ch) ----------
+   ZH keeps 16px / 1.92 (about 60 characters a line). */
+@media (min-width: 1280px) {
+  html:not([lang^="zh"]) .prose {
+    font-size: 17.5px;
+    line-height: 1.82;
+    margin-bottom: 20px;
+  }
+}
+
+/* ---------- CJK punctuation ----------
+   Mona Sans has no CJK glyphs, so in Chinese mode the em dash pair "——" and the
+   ellipsis "……" fell back to Mona Sans' Latin forms (the dash pair showed a gap).
+   Route only those two code points to the CJK face. */
+@font-face {
+  font-family: 'CJK Punct';
+  src: local('PingFang SC'), local('PingFangSC-Regular'), local('Hiragino Sans GB'),
+       local('Noto Sans CJK SC'), local('Source Han Sans SC'), local('Microsoft YaHei');
+  font-weight: 100 549;
+  unicode-range: U+2014, U+2026;
+}
+@font-face {
+  font-family: 'CJK Punct';
+  src: local('PingFangSC-Semibold'), local('PingFang SC Semibold'), local('Noto Sans CJK SC Bold'),
+       local('Source Han Sans SC Bold'), local('Microsoft YaHei Bold'), local('PingFang SC');
+  font-weight: 550 900;
+  unicode-range: U+2014, U+2026;
+}
+:root[lang="zh-CN"] {
+  --font-display: 'CJK Punct', 'Mona Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-sans: 'CJK Punct', 'Mona Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+}
+
+/* ---------- Browser surfaces ---------- */
+:root { caret-color: var(--accent); }
+
+/* Cover meta pill: block flow (not inline-flex) so it wraps at the " · " groups. */
+/* (ID selector: games.css loads later inside <body> and would win on order.) */
+#coverMeta { display: inline-block; max-width: 100%; text-align: center; }
+
+/* Figure labels in sans: a Mona Sans space next to a CJK glyph reads as "图14"; open it slightly. */
+.fig-lbl, .clean-figure figcaption .fig-lbl { word-spacing: 0.12em; }
+
+/* ==========================================================================
+   R8 — layout & colour micro-tuning (Neon R8_LAYOUT_COLOUR.md)
+   ========================================================================== */
+
+/* L3: the part bar already shows 01/02 on the tabs and dash ticks on the right; drop the "1 / 2" text. */
+html[data-bar="b"] .pb-count-text { display: none; }
+html[data-bar="b"] .pb-ticks { margin-left: 0; }
+
+/* L4: EN cover title in two balanced lines on phones ("Whole-Body Coordination / in Mobile Manipulation"). */
+@media (max-width: 767.98px) {
+  html:not([lang^="zh"]) .cover-display-main { font-size: clamp(22px, 7.05vw, 32px); max-width: none; } /* 27.5px @390, 22.6px @320 */
+}
+
+/* L5: optical alignment. */
+.inline-refs .ref-link { padding: 0 4px 0 0; }                 /* first ref sits on the paragraph's left edge */
+@media (max-width: 640px) { .brand a.brand-mark { margin-left: -4.5px; } } /* prism vertex on the content edge */
+
+/* C3: primary cover CTA reads text-only. */
+.cover-actions .action-btn.solid .btn-dot { display: none; }
+
+/* C4: the active sub-item pill floats beside the TOC's vertical rail instead of touching it. */
+.toc-sublist a { margin-left: 5px; border-radius: 5px; }
+
+/* L2: a section ending in a wrapper (e.g. #panel-bench) still ends flush, so every act break is 76px. */
+.article-section > div:last-child > :last-child { margin-bottom: 0; }

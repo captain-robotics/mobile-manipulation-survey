@@ -52,7 +52,8 @@
   --ink: #17233C;
   --ink-body: #2B3952;
   --muted: #59677B;
-  --faint: #8A97AB;
+  --faint: #8A97AB;            /* strokes, rules, icons only */
+  --faint-text: #617085;       /* R7: faint words, 5.0:1 on #fff, 4.7:1 on #f5f7fb */
   --grid: #D7DFEB;
   --rail: #E5EAF1;
   --stroke: #DFE5ED;
@@ -60,9 +61,10 @@
   /* PAC Layer Colours (distinct from Royal Blue UI accent) */
   --planning: #2563C9;
   --acting: #0E8FA6;
-  --acting-text: #0B7387;
+  --acting-text: #0A6C7F;      /* R7: 6.1:1 on #fff; also white-on-fill */
   --controlling: #1D8A67;
-  --controlling-text: #156E52;
+  --controlling-text: #136B4F; /* R7: 6.5:1 on #fff */
+  --planning-text: #1F54B0;    /* R7 */
   --pastel-planning: #D9E8FC;
   --pastel-acting: #D5F0F5;
   --pastel-controlling: #D6F2E6;
@@ -76,6 +78,7 @@
   --accent-fill-ink: #FFFFFF;
   --accent-soft: rgba(66, 99, 235, 0.09); /* translucent: also used as an overlay on images (e.g. Fig. 10 robot rings) */
   --highlight: #C18024;
+  --highlight-text: #85520A;   /* R7: 5.6:1 on #f6ecdf */
   --signal-good: #25856D;
   --signal-fail: #D14D3A;
   --signal-fail-text: #B33A2A;
@@ -83,18 +86,18 @@
   --trace-hand: #D96838;
 
   /* Data Sources (Figs. 1, 6, 7) */
-  --src-teleop: #1D8A67;
+  --src-teleop: #239072;      /* R8: mint nudge, distinct from --controlling #1D8A67 */
   --src-teleop-pastel: #DCF4EA;
-  --src-teleop-ink: #13664C;
+  --src-teleop-ink: #13664F;
   --src-sensorized: #6C5CE0;
   --src-sensorized-pastel: #ECE8FE;
   --src-sensorized-ink: #4E3EC2;
   --src-human: #D46234;
   --src-human-pastel: #FCE8DF;
   --src-human-ink: #A6451E;
-  --src-sim: #2E64DC;
+  --src-sim: #2573D6;         /* R8: cooler cobalt, away from UI accent #4263EB */
   --src-sim-pastel: #E1EBFE;
-  --src-sim-ink: #214AB3;
+  --src-sim-ink: #1B56A8;
 
   /* Twinkling Stars (Figs. 2, 14 — R6_SPECS §B.2) */
   --star-fill: #E09612;
@@ -288,6 +291,7 @@ html[data-theme="dark"] {
   --ink-body: #C6D2E5;
   --muted: #A6B4C9;
   --faint: #6F7E96;
+  --faint-text: #90A0B8;       /* R7: 6.8:1 on #101722 */
   --grid: #2A364A;
   --rail: #303B4D;
   --stroke: #3B485E;
@@ -297,6 +301,7 @@ html[data-theme="dark"] {
   --acting-text: #5AD0E0;
   --controlling: #5ED0A5;
   --controlling-text: #74DBB5;
+  --planning-text: #68A8FA;
   --pastel-planning: #1D3559;
   --pastel-acting: #153A45;
   --pastel-controlling: #163D33;
@@ -308,6 +313,7 @@ html[data-theme="dark"] {
   --accent-fill-border: #718AFF;
   --accent-soft: rgba(66, 99, 235, 0.20);
   --highlight: #E4B364;
+  --highlight-text: #E4B364;
   --signal-good: #6AC6A9;
   --signal-fail: #F08A78;
   --signal-fail-text: #F5A394;
@@ -323,7 +329,7 @@ html[data-theme="dark"] {
   --src-human: #F09266;
   --src-human-pastel: #3E231B;
   --src-human-ink: #F9C1A6;
-  --src-sim: #7BA6FF;
+  --src-sim: #6DAEF7;
   --src-sim-pastel: #1B2F55;
   --src-sim-ink: #B5CEFF;
 
@@ -354,7 +360,7 @@ html[data-theme="dark"] {
   --bexp-hover: color-mix(in srgb, var(--card) 55%, transparent);
   --tl-scrim: rgba(16, 23, 34, 0.80);
   --tooltip-bg: rgba(25, 35, 52, 0.96);
-  --fig-mat: #FAFBFD;
+  --fig-mat: #EFF3F8;          /* R7 M10: softened plate (was #FAFBFD) */
   --fig-mat-border: #303B4D;
   --photo-scrim: #0B1019;
 
@@ -414,6 +420,7 @@ html[data-theme="dark"] {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 28px);
+  scrollbar-color: color-mix(in srgb, var(--muted) 35%, transparent) transparent;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -441,7 +448,7 @@ html[lang="zh-CN"] body {
   cursor: pointer;
 }
 
-:where(a, button, summary, input, [tabindex]):focus-visible {
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -1221,14 +1228,14 @@ html[lang="zh-CN"] .cover-display-sub {
   grid-column: 1;
   grid-row: 1;
   position: sticky;
-  top: calc(var(--nav-h) + 20px);
+  top: calc(var(--nav-h) + 14px);
   width: var(--toc-w);
-  max-height: calc(100vh - var(--nav-h) - 40px);
-  max-height: calc(100dvh - var(--nav-h) - 40px);
-  margin-top: 48px;
+  max-height: calc(100vh - var(--nav-h) - 24px);
+  max-height: calc(100dvh - var(--nav-h) - 24px);
+  margin-top: 28px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 2px 0 16px;
+  padding: 2px 0 0;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
@@ -1241,32 +1248,32 @@ html[lang="zh-CN"] .cover-display-sub {
   margin: 0;
   padding: 0;
 }
-.toc-list { display: flex; flex-direction: column; gap: 1px; }
+.toc-list { display: flex; flex-direction: column; gap: 1px; padding-bottom: 12px; }
 
 .toc-list > li.toc-group-label {
   display: block;
-  margin: 14px 0 3px;
+  margin: 11px 0 2px;
   padding-left: 12px;
-  font: 600 10px/1.25 var(--font-mono);
+  font: 600 11px/1.25 var(--font-mono);
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--faint);
+  color: var(--faint-text);
   transition: color 150ms ease;
 }
-html[lang^="zh"] .toc-list > li.toc-group-label { text-transform: none; letter-spacing: 0.03em; font-size: 10.5px; }
+html[lang^="zh"] .toc-list > li.toc-group-label { text-transform: none; letter-spacing: 0.03em; font-size: 11px; }
 .toc-list > li.toc-group-label.is-act-active { color: var(--accent-text); }
 
 .toc-list li.toc-divider {
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 9px;
+  padding-top: 8px;
   border-top: 1px solid var(--line);
 }
 
 .toc-list a {
   display: block;
-  padding: 5px 10px 5px 12px;
-  border-left: 2px solid transparent;
-  border-radius: 0 6px 6px 0;
+  padding: 4.5px 10px 4.5px 12px;
+  border-left: 0;
+  border-radius: 6px;
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--muted);
@@ -1282,15 +1289,15 @@ html[lang^="zh"] .toc-list > li.toc-group-label { text-transform: none; letter-s
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.65;
-  color: var(--faint);
+  color: var(--faint-text);
   font-variant-numeric: tabular-nums;
 }
 .toc-list a:hover { background: var(--panel); color: var(--ink); }
 .toc-list a.active {
   color: var(--accent-text);
   font-weight: 600;
-  border-left-color: var(--accent);
   background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent);
 }
 .toc-list a.active::before { color: var(--accent-text); }
 
@@ -1313,29 +1320,32 @@ html[lang^="zh"] .toc-list > li.toc-group-label { text-transform: none; letter-s
 }
 .toc-sublist a::before {
   content: attr(data-sub);
-  font: 500 10.5px/1.55 var(--font-mono);
-  color: var(--faint);
+  font: 500 11px/1.5 var(--font-mono);
+  color: var(--faint-text);
   font-variant-numeric: tabular-nums;
 }
 .toc-sublist a.active {
   color: var(--accent-text);
   font-weight: 600;
-  background: transparent;
-  box-shadow: inset 2px 0 0 var(--accent);
+  background: var(--accent-soft);
+  border-radius: 5px;
+  box-shadow: none;
 }
 .toc-sublist a.active::before { color: var(--accent-text); }
 
 /* Reading progress hairline under the list */
 .toc-progress {
   position: sticky;
-  bottom: -16px;
+  bottom: 0;
   z-index: 1;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 12px 0 0;
-  padding: 8px 2px 10px 12px;
+  margin: 4px 0 0;
+  padding: 8px 2px 10px 10px;
+  border-top: 1px solid var(--line);
   background: var(--page);
+  box-shadow: 0 -10px 14px -6px var(--page);
 }
 .toc-progress-track {
   position: relative;
@@ -1356,17 +1366,32 @@ html[lang^="zh"] .toc-list > li.toc-group-label { text-transform: none; letter-s
 .toc-progress-pct {
   flex: none;
   min-width: 3ch;
-  font: 500 10.5px/1 var(--font-mono);
-  color: var(--faint);
+  font: 500 11px/1 var(--font-mono);
+  color: var(--faint-text);
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+/* R7 M7: short laptop screens (e.g. 1280 x 800) — tighten the rail so the whole
+   list, Appendix B included, fits above the progress footer with an act open. */
+@media (min-width: 960px) and (max-height: 860px) {
+  .toc-aside { top: calc(var(--nav-h) + 8px); margin-top: 20px; max-height: calc(100vh - var(--nav-h) - 8px); max-height: calc(100dvh - var(--nav-h) - 8px); }
+  .toc-list { padding-bottom: 4px; }
+  .toc-list a { padding-top: 3px; padding-bottom: 3px; line-height: 1.36; }
+  .toc-list > li.toc-group-label { margin: 7px 0 1px; }
+  .toc-list li.toc-divider { margin-top: 7px; padding-top: 6px; }
+  .toc-sublist { margin-top: 1px; margin-bottom: 4px; }
+  .toc-sublist a { padding-top: 2px; padding-bottom: 2px; }
+  .toc-progress { padding-top: 6px; padding-bottom: 8px; }
 }
 
 /* ---------- Article sections: one column, flush left ---------- */
 .article-section {
-  padding: 52px 0;
+  padding: 48px 0 44px; /* R8: with the act rule's 32px top, every act break is 76px */
   position: relative;
 }
+.article-section > :last-child,
+.article-section > .tab-panel:last-child > :last-child { margin-bottom: 0; }
+.article-section > h2 + h3 { margin-top: 22px; } /* R8: same h2→h3 step everywhere */
 
 .article-section + .article-section {
   border-top: 1px solid var(--line);
@@ -1457,7 +1482,7 @@ html[lang="zh-CN"] .prose {
 
 /* ---------- Static & Interactive Figures ---------- */
 .clean-figure {
-  margin: 34px auto;
+  margin: 32px auto; /* R8: 4px scale (was 34px) */
 }
 
 .clean-figure.exhibit-stage {
@@ -1519,6 +1544,14 @@ html[lang="zh-CN"] .prose {
   color: var(--ink);
   margin-right: 4px;
 }
+/* R7 N3: the figure number reads as a sans label, a touch above the caption. */
+.fig-lbl,
+.clean-figure figcaption .fig-lbl {
+  font: 600 13px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+/* R7 M1: italic terms in captions were --muted on the tinted plate (4.3:1). */
+.fig-cap-body em { color: var(--accent-text); }
 
 .fig-inspect-btn {
   flex: none;
@@ -2315,7 +2348,7 @@ html[lang="zh-CN"] .h-col h4 {
   align-items: flex-start;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.2;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -2654,6 +2687,11 @@ html[lang="zh-CN"] .h-col h4 {
 .boundary-mini-card[data-live="true"] .boundary-mini-kicker,
 .boundary-mini-card:hover .boundary-mini-kicker {
   color: var(--card-tone);
+}
+
+.boundary-mini-card[data-st="policy"][data-live="true"] .boundary-mini-kicker,
+.boundary-mini-card[data-st="policy"]:hover .boundary-mini-kicker {
+  color: var(--acting-text);
 }
 
 .boundary-mini-card[data-st="controller"][data-live="true"] .boundary-mini-kicker,
@@ -3126,10 +3164,10 @@ html[lang="zh-CN"] .h-col h4 {
   font-weight: 500;
   white-space: nowrap;
 }
-.r-dep { color: var(--pac-c); }
+.r-dep { color: var(--controlling-text); }
 .r-tri { color: var(--pac-p); }
 .r-dem { color: var(--muted); }
-.r-pro { color: var(--signal-warn); }
+.r-pro { color: var(--highlight-text); }
 
 .application-filters {
   display: flex;
@@ -3307,7 +3345,7 @@ html[lang="zh-CN"] .h-col h4 {
   flex-wrap: wrap;
   gap: 2px 8px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.4;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -4190,8 +4228,8 @@ figure#boundary-squeeze.ifig-ready .boundary-detail { margin-top: 14px; }
 .evidence-ledger .ledger-specialist { border-top-color: var(--acting); }
 .ledger-kicker { display: inline-block; margin-bottom: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
 html[lang^="zh"] .ledger-kicker { text-transform: none; letter-spacing: 0.03em; }
-.ledger-generalist .ledger-kicker { color: var(--planning); }
-.ledger-specialist .ledger-kicker { color: var(--acting); }
+.ledger-generalist .ledger-kicker { color: var(--planning-text); }
+.ledger-specialist .ledger-kicker { color: var(--acting-text); }
 .ledger-kicker:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Act part bar (Acts III and IV): editorial chapter index on the prose column,
@@ -4220,7 +4258,7 @@ body.has-stuck-partbar .masthead::after {
 .pb-idx { flex: none; font: 500 11px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
 .pb-title { font: 550 13.5px/1 var(--font-sans); }
 .pb-short { display: none; }
-.pb-fig { flex: none; font: 500 10px/1 var(--font-mono); white-space: nowrap; }
+.pb-fig { flex: none; font: 500 11px/1 var(--font-mono); white-space: nowrap; }
 html[lang="en"] .pb-fig, html[lang="en"] .pb-act { text-transform: uppercase; }
 .pb-act { display: none; }
 .partbar-count { display: none; font: 500 11px/1 var(--font-mono); color: var(--faint); font-variant-numeric: tabular-nums; }
@@ -4242,7 +4280,7 @@ html[data-bar="b"] .partbar-tab {
 html[data-bar="b"] .pb-idx { grid-area: idx; font: 600 17px/1 var(--font-mono); letter-spacing: -.02em; color: var(--muted); }
 html[data-bar="b"] .pb-fig {
   grid-area: fig; padding: 2px 6px; border: 1px solid var(--stroke); border-radius: 4px;
-  background: var(--panel); color: var(--muted); font: 500 10px/1.1 var(--font-mono);
+  background: var(--panel); color: var(--muted); font: 500 11px/1.1 var(--font-mono);
 }
 html[data-bar="b"] .pb-title { grid-area: title; font: 600 14.5px/1.2 var(--font-sans); color: color-mix(in srgb, var(--ink) 80%, var(--muted)); }
 html[data-bar="b"] .partbar-tab.is-active {

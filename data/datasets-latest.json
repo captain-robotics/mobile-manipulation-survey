@@ -5600,60 +5600,60 @@
   "tableNo": "A.4",
   "section": "4.1.4",
   "officialUrl": "https://kyounginbaik.github.io/simvla/",
-  "thumb": "assets/datasets/thumbs/sim-simaction.webp",
+  "thumb": "assets/datasets/thumbs/sim-simaction.webp?v=20261222-r26",
   "thumbSize": [
-   258,
-   320
+   379,
+   212
   ],
   "thumbProvenance": {
    "pageUrl": "https://kyounginbaik.github.io/simvla/",
-   "imageUrl": "https://kyounginbaik.github.io/simvla/static/images/paper/fig_simdeploy.jpg",
-   "kind": "project-teaser"
+   "imageUrl": "https://kyounginbaik.github.io/simvla/static/videos/simaction.mp4",
+   "kind": "video-frame"
   },
   "simFrames": [
    {
-    "src": "assets/datasets/simfilm/sim-simaction-1.webp",
+    "src": "assets/datasets/simfilm/sim-simaction-1.webp?v=20261222-r26",
     "size": [
-     320,
-     240
+     379,
+     212
     ],
     "pageUrl": "https://kyounginbaik.github.io/simvla/",
-    "imageUrl": "https://kyounginbaik.github.io/simvla/static/videos/robocasa.mp4",
+    "imageUrl": "https://kyounginbaik.github.io/simvla/static/videos/simaction.mp4",
     "kind": "video-frame",
-    "caption": "SimDeploy: successful policy rollout in RoboCasa (Nasiriany et al. 2024), robot camera, 320x240 (t=55 s)"
+    "caption": "SimAction synthetic demonstration (tile of the official SimAction clip, t=15.6 s): white robot reaching over a kitchen island"
    },
    {
-    "src": "assets/datasets/simfilm/sim-simaction-2.webp",
+    "src": "assets/datasets/simfilm/sim-simaction-2.webp?v=20261222-r26",
     "size": [
-     320,
-     240
+     380,
+     212
     ],
     "pageUrl": "https://kyounginbaik.github.io/simvla/",
-    "imageUrl": "https://kyounginbaik.github.io/simvla/static/videos/molmospaces.mp4",
+    "imageUrl": "https://kyounginbaik.github.io/simvla/static/videos/simaction.mp4",
     "kind": "video-frame",
-    "caption": "SimDeploy: successful policy rollout in MolmoSpaces (Kim et al. 2026), 320x240 (t=10 s)"
+    "caption": "SimAction synthetic demonstration (tile of the official SimAction clip, t=15.6 s): dark robot holding a cup beside an open lower cabinet"
    },
    {
-    "src": "assets/datasets/simfilm/sim-simaction-3.webp",
+    "src": "assets/datasets/simfilm/sim-simaction-3.webp?v=20261222-r26",
     "size": [
-     320,
-     240
+     379,
+     212
     ],
     "pageUrl": "https://kyounginbaik.github.io/simvla/",
-    "imageUrl": "https://kyounginbaik.github.io/simvla/static/videos/scenesmith.mp4",
+    "imageUrl": "https://kyounginbaik.github.io/simvla/static/videos/simaction.mp4",
     "kind": "video-frame",
-    "caption": "SimDeploy: successful policy rollout in SceneSmith (Pfaff et al. 2026), 320x240 (t=15 s)"
+    "caption": "SimAction synthetic demonstration (tile of the official SimAction clip, t=15.6 s): top-down view of a robot reaching over an open drawer"
    },
    {
-    "src": "assets/datasets/simfilm/sim-simaction-4.webp",
+    "src": "assets/datasets/simfilm/sim-simaction-4.webp?v=20261222-r26",
     "size": [
-     320,
-     240
+     380,
+     212
     ],
     "pageUrl": "https://kyounginbaik.github.io/simvla/",
-    "imageUrl": "https://kyounginbaik.github.io/simvla/static/videos/sim/simdeploy_scenesmith.mp4",
+    "imageUrl": "https://kyounginbaik.github.io/simvla/static/videos/simaction.mp4",
     "kind": "video-frame",
-    "caption": "\"Retry behavior during SimDeploy - SceneSmith\", 320x240 (t=5 s)"
+    "caption": "SimAction synthetic demonstration (tile of the official SimAction clip, t=15.6 s): wide view of a generated kitchen"
    }
   ]
  },
@@ -6211,6 +6211,28 @@
   },
   "simFrames": [
    {
+    "src": "assets/datasets/simfilm/sim-dexmimicgen-bigym-4.webp",
+    "size": [
+     600,
+     600
+    ],
+    "pageUrl": "https://dexmimicgen.github.io/",
+    "imageUrl": "https://dexmimicgen.github.io/resources/bigym/PutCups_accelerated.mp4",
+    "kind": "video-frame",
+    "caption": "DexMimicGen-generated BiGym demo \"Put Cups\", later in the episode (front view)"
+   },
+   {
+    "src": "assets/datasets/simfilm/sim-dexmimicgen-bigym-3.webp",
+    "size": [
+     600,
+     600
+    ],
+    "pageUrl": "https://dexmimicgen.github.io/",
+    "imageUrl": "https://dexmimicgen.github.io/resources/bigym/DishwasherLoadPlates_accelerated.mp4",
+    "kind": "video-frame",
+    "caption": "DexMimicGen-generated BiGym demo \"Dishwasher Load Plates\": H1 beside the open dishwasher (different view/time from the thumbnail)"
+   },
+   {
     "src": "assets/datasets/simfilm/sim-dexmimicgen-bigym-1.webp",
     "size": [
      600,
@@ -6231,28 +6253,6 @@
     "imageUrl": "https://dexmimicgen.github.io/resources/bigym/PutCups_accelerated.mp4",
     "kind": "video-frame",
     "caption": "DexMimicGen-generated BiGym demo \"Put Cups\": H1 placing cups into a wall cabinet"
-   },
-   {
-    "src": "assets/datasets/simfilm/sim-dexmimicgen-bigym-3.webp",
-    "size": [
-     600,
-     600
-    ],
-    "pageUrl": "https://dexmimicgen.github.io/",
-    "imageUrl": "https://dexmimicgen.github.io/resources/bigym/DishwasherLoadPlates_accelerated.mp4",
-    "kind": "video-frame",
-    "caption": "DexMimicGen-generated BiGym demo \"Dishwasher Load Plates\": H1 beside the open dishwasher (different view/time from the thumbnail)"
-   },
-   {
-    "src": "assets/datasets/simfilm/sim-dexmimicgen-bigym-4.webp",
-    "size": [
-     600,
-     600
-    ],
-    "pageUrl": "https://dexmimicgen.github.io/",
-    "imageUrl": "https://dexmimicgen.github.io/resources/bigym/PutCups_accelerated.mp4",
-    "kind": "video-frame",
-    "caption": "DexMimicGen-generated BiGym demo \"Put Cups\", later in the episode (front view)"
    }
   ]
  },
@@ -6818,60 +6818,60 @@
   "tableNo": "A.4",
   "section": "4.1.4",
   "officialUrl": "https://orayyan.com/fetchman",
-  "thumb": "assets/datasets/thumbs/sim-fetchman-multi-object.webp",
+  "thumb": "assets/datasets/thumbs/sim-fetchman-multi-object.webp?v=20261222-r26",
   "thumbSize": [
-   440,
-   220
+   426,
+   320
   ],
   "thumbProvenance": {
    "pageUrl": "https://orayyan.com/fetchman",
-   "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_01_val_1343_pick-up-the-bowl.jpg",
-   "kind": "og-image"
+   "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_02_val_866_pick-up-the-candle.mp4",
+   "kind": "video-frame"
   },
   "simFrames": [
    {
-    "src": "assets/datasets/simfilm/sim-fetchman-multi-object-1.webp",
+    "src": "assets/datasets/simfilm/sim-fetchman-multi-object-1.webp?v=20261222-r26",
     "size": [
-     960,
-     350
-    ],
-    "pageUrl": "https://orayyan.com/fetchman",
-    "imageUrl": "https://orayyan.com/fetchman/assets/real/sim_grid.mp4",
-    "kind": "video-frame",
-    "caption": "'Trained in simulation': grid of simulated G1 head-camera episodes across randomized MolmoSpaces houses (project hero video, frame at 3 s)"
-   },
-   {
-    "src": "assets/datasets/simfilm/sim-fetchman-multi-object-2.webp",
-    "size": [
-     960,
+     799,
      600
     ],
     "pageUrl": "https://orayyan.com/fetchman",
-    "imageUrl": "https://orayyan.com/fetchman/assets/dr/appearance_01.mp4",
+    "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_02_val_866_pick-up-the-candle.mp4",
     "kind": "video-frame",
-    "caption": "Data generation step 4, appearance randomization (lighting and textures): simulated G1 in a randomized bedroom scene (frame at 5 s)"
+    "caption": "Scripted rollout \"pick up the candle\" in simulation: third-person view of the simulated G1 (t=7.7 s)"
    },
    {
-    "src": "assets/datasets/simfilm/sim-fetchman-multi-object-3.webp",
+    "src": "assets/datasets/simfilm/sim-fetchman-multi-object-2.webp?v=20261222-r26",
     "size": [
-     960,
+     799,
      600
     ],
     "pageUrl": "https://orayyan.com/fetchman",
-    "imageUrl": "https://orayyan.com/fetchman/assets/dr/appearance_02.mp4",
+    "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_03_val_141_pick-up-the-musicbox.mp4",
     "kind": "video-frame",
-    "caption": "Data generation step 4, appearance randomization: simulated G1 at a table with re-rolled wall/floor textures (frame at 9 s)"
+    "caption": "Scripted rollout \"pick up the musicbox\" in simulation: third-person view of the simulated G1 (t=11.9 s)"
    },
    {
-    "src": "assets/datasets/simfilm/sim-fetchman-multi-object-4.webp",
+    "src": "assets/datasets/simfilm/sim-fetchman-multi-object-3.webp?v=20261222-r26",
     "size": [
-     600,
+     799,
      600
     ],
     "pageUrl": "https://orayyan.com/fetchman",
-    "imageUrl": "https://orayyan.com/fetchman/assets/paths/path_01_train_40954.mp4",
+    "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_04_FloorPlan412_physics_pick-up-the-plunger.mp4",
     "kind": "video-frame",
-    "caption": "Data generation step 3: top-down view of a sampled house with collision-free start pose ('spawn') and A* path to the grasp standoff (frame at 2 s)"
+    "caption": "Scripted rollout \"pick up the plunger\" in simulation: third-person view of the simulated G1 (t=8.2 s)"
+   },
+   {
+    "src": "assets/datasets/simfilm/sim-fetchman-multi-object-4.webp?v=20261222-r26",
+    "size": [
+     799,
+     600
+    ],
+    "pageUrl": "https://orayyan.com/fetchman",
+    "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_05_val_24_pick-up-the-plunger.mp4",
+    "kind": "video-frame",
+    "caption": "Scripted rollout \"pick up the plunger\" in simulation: third-person view in a second house (t=8 s)"
    }
   ]
  },
@@ -6905,60 +6905,60 @@
   "tableNo": "A.4",
   "section": "4.1.4",
   "officialUrl": "https://orayyan.com/fetchman",
-  "thumb": "assets/datasets/thumbs/sim-fetchman-bowl.webp",
+  "thumb": "assets/datasets/thumbs/sim-fetchman-bowl.webp?v=20261222-r26",
   "thumbSize": [
-   440,
-   220
+   426,
+   320
   ],
   "thumbProvenance": {
    "pageUrl": "https://orayyan.com/fetchman",
-   "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_01_val_1343_pick-up-the-bowl.jpg",
-   "kind": "og-image"
+   "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_01_val_1343_pick-up-the-bowl.mp4",
+   "kind": "video-frame"
   },
   "simFrames": [
    {
-    "src": "assets/datasets/simfilm/sim-fetchman-bowl-1.webp",
+    "src": "assets/datasets/simfilm/sim-fetchman-bowl-1.webp?v=20261222-r26",
     "size": [
-     960,
-     350
-    ],
-    "pageUrl": "https://orayyan.com/fetchman",
-    "imageUrl": "https://orayyan.com/fetchman/assets/real/sim_grid.mp4",
-    "kind": "video-frame",
-    "caption": "'Trained in simulation': grid of simulated G1 head-camera episodes across randomized MolmoSpaces houses (project hero video, frame at 3 s)"
-   },
-   {
-    "src": "assets/datasets/simfilm/sim-fetchman-bowl-2.webp",
-    "size": [
-     960,
+     799,
      600
     ],
     "pageUrl": "https://orayyan.com/fetchman",
-    "imageUrl": "https://orayyan.com/fetchman/assets/dr/appearance_01.mp4",
+    "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_01_val_1343_pick-up-the-bowl.mp4",
     "kind": "video-frame",
-    "caption": "Data generation step 4, appearance randomization (lighting and textures): simulated G1 in a randomized bedroom scene (frame at 5 s)"
+    "caption": "Scripted rollout \"pick up the bowl\" in simulation: third-person view of the simulated G1 (t=15 s)"
    },
    {
-    "src": "assets/datasets/simfilm/sim-fetchman-bowl-3.webp",
+    "src": "assets/datasets/simfilm/sim-fetchman-bowl-2.webp?v=20261222-r26",
     "size": [
-     960,
+     530,
+     310
+    ],
+    "pageUrl": "https://orayyan.com/fetchman",
+    "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_01_val_1343_pick-up-the-bowl.mp4",
+    "kind": "video-frame",
+    "caption": "Scripted rollout \"pick up the bowl\" in simulation: fisheye head camera (t=5 s)"
+   },
+   {
+    "src": "assets/datasets/simfilm/sim-fetchman-bowl-3.webp?v=20261222-r26",
+    "size": [
+     799,
      600
     ],
     "pageUrl": "https://orayyan.com/fetchman",
-    "imageUrl": "https://orayyan.com/fetchman/assets/dr/appearance_02.mp4",
+    "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_01_val_1343_pick-up-the-bowl.mp4",
     "kind": "video-frame",
-    "caption": "Data generation step 4, appearance randomization: simulated G1 at a table with re-rolled wall/floor textures (frame at 9 s)"
+    "caption": "Scripted rollout \"pick up the bowl\" in simulation: third-person view while approaching (t=1.7 s)"
    },
    {
-    "src": "assets/datasets/simfilm/sim-fetchman-bowl-4.webp",
+    "src": "assets/datasets/simfilm/sim-fetchman-bowl-4.webp?v=20261222-r26",
     "size": [
-     600,
-     600
+     530,
+     310
     ],
     "pageUrl": "https://orayyan.com/fetchman",
-    "imageUrl": "https://orayyan.com/fetchman/assets/paths/path_01_train_40954.mp4",
+    "imageUrl": "https://orayyan.com/fetchman/assets/rollouts/rollout_01_val_1343_pick-up-the-bowl.mp4",
     "kind": "video-frame",
-    "caption": "Data generation step 3: top-down view of a sampled house with collision-free start pose ('spawn') and A* path to the grasp standoff (frame at 2 s)"
+    "caption": "Scripted rollout \"pick up the bowl\" in simulation: wrist camera (t=5 s)"
    }
   ]
  },

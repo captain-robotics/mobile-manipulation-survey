@@ -652,7 +652,7 @@ const I18N = {
     // R6 same-pose copy (Claude)
     samePoseKicker: "Interactive · same gripper pose, different bodies",
     samePoseTitle: "One gripper pose, four whole-body postures",
-    samePoseLead: "A robot can stand in different ways while moving its gripper to the same position. It can move the base forward or backward, raise or lower the torso, and adjust its waist and arms. A task-space action gives the gripper target. The whole-body controller decides how the robot should stand and how its joints should move together. A joint-space action directly gives the target for each joint, which also determines the robot’s posture.",
+    samePoseLead: "Put the gripper on the same handle, in exactly the same pose, and the robot still has more than one way to stand. The four whole-body postures below all reach the same grasp: the base stops in a different place, the lift rises to a different height, the waist leans forward by a different amount, and the arm bends differently. <strong>A task-space action only says where the gripper must end up</strong>, so which of the four to use is left to the whole-body controller. <strong>A joint-space action sets every joint angle itself</strong>, so the policy has already picked one of them.",
     samePoseCap: "Same gripper pose, different whole-body postures (illustrative simulation). Four inverse-kinematics solutions of the page’s mobile manipulator reach an identical gripper pose on the same object; readouts are computed from each solution. A task-space target leaves this redundancy to the whole-body controller, whereas joint-space actions specify one configuration directly (this section).",
   },
   zh: {
@@ -1110,7 +1110,7 @@ const I18N = {
     // R6 same-pose copy (Claude)
     samePoseKicker: '交互演示 · 同一夹爪位姿，不同身体构型',
     samePoseTitle: '同一夹爪位姿，四种全身姿态',
-    samePoseLead: '让夹爪到同一个位置，机器人可以有不同站法。底盘可以前后挪，躯干可以升降，腰和手臂也可以换姿势。任务空间动作只给出夹爪目标，机器人怎么站、各关节怎么配合，由全身控制器来决定。关节空间动作直接给出各关节的目标，身体姿态也随之确定。',
+    samePoseLead: '让机器人把夹爪放到同一个把手上、摆成完全相同的姿态，它的站法也不止一种。下面四种全身姿态抓的都是同一处：底盘停的位置不同，升降柱抬到不同高度，腰部前倾的幅度不同，手臂弯曲的方式也不同。<strong>任务空间动作只规定夹爪最终要到哪里</strong>，四种站法选哪一种，交给全身控制器去定；<strong>关节空间动作则直接给出每个关节的角度</strong>，等于策略自己已经选定了其中一种。',
     samePoseCap: '同一夹爪位姿下的不同全身姿态（示意仿真）。针对本页移动操作机器人求得的四个逆运动学解，均在同一物体上达到完全相同的夹爪位姿，各项读数均由对应解计算得出。任务空间目标将这一冗余交由全身控制器处理，而关节空间动作则直接指定其中一种构型（见本节）。',
   }
 };

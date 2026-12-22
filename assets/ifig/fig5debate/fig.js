@@ -36,7 +36,7 @@ const COPY = {
     motion: 'Arm and Base Motion', unavailable: 'The debate transcript could not be loaded.'
   },
   zh: {
-    question: '开放议题 · 译文', opening: '开场', closing: '结语 · 仍是开放问题',
+    question: '开放议题', opening: '开场', closing: '结语 · 仍是开放问题',
     transcript: '完整实录', play: '播放', pause: '暂停', replay: '重播',
     previous: '上一条发言', next: '下一条发言', rail: '辩论回合', vs: 'VS',
     roundOf: (n, total) => `第 ${n} 轮 · 共 ${total} 轮`, roundShort: n => `第 ${n} 轮`,

@@ -5,7 +5,7 @@ const short = ['Human', 'Teleop', 'Sensorized', 'Simulation'];
 const chinese = ['人类视频', '遥操作', '传感器示教', '仿真'];
 // Wedge titles as printed in the paper figure.
 const wedgeNames = [['Human', 'Video'], ['Real-Robot', 'Teleoperation'], ['Sensorized Human', 'Demonstrations'], ['Simulation']];
-const wedgeZh = ['人类视频', '真机遥操作', '传感器人类示教', '仿真'];
+const wedgeZh = ['人类视频', '真机遥操作', '传感器示教', '仿真'];
 const glyphs = ['⬡', '○', '◇', '□'];
 // Order and printed labels of Fig. 7 (paper, 21 Dec), read from the PDF text layer.
 // The drawing follows this list; hours, links and fields still come from the table data.

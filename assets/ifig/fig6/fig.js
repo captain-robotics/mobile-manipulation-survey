@@ -7,7 +7,7 @@ const IMG_H = 1269;
 const AXES = [
   { id: 'scalability', en: ['Scalability'], zh: ['可扩展性'] },
   { id: 'fidelity', en: ['Physical', 'fidelity'], zh: ['物理', '保真度'] },
-  { id: 'alignment', en: ['Robot', 'alignment'], zh: ['本体', '对齐度'] },
+  { id: 'alignment', en: ['Robot', 'alignment'], zh: ['机器人', '对齐度'] },
   { id: 'reusability', en: ['Reusability'], zh: ['可复用性'] },
   { id: 'diversity', en: ['Diversity'], zh: ['多样性'] },
 ];
@@ -47,9 +47,9 @@ const TIERS = [
     tableZh: '表 A.2',
     href: '#datasets',
     labelEn: 'Sensorized demos',
-    labelZh: '传感器示范',
+    labelZh: '传感器示教',
     pyrEn: ['Sensorized', 'demos'],
-    pyrZh: ['传感器', '示范'],
+    pyrZh: ['传感器', '示教'],
     ratings: { scalability: 'M', fidelity: 'H', alignment: 'M', reusability: 'H', diversity: 'M' },
     examples: [
       { en: 'Handheld tool', zh: '手持工具', crop: [776, 423, 255, 168] },

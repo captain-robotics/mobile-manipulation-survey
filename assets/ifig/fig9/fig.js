@@ -162,7 +162,7 @@ const STRINGS = {
     directFlowEnd: '各执行器',
     wbcFlowMid: '任务空间运动目标',
     wbcFlowCtrl: '全身控制器',
-    wbcFlowEnd: '全身协调运动',
+    wbcFlowEnd: '全身协同运动',
     targetsUnit: '个目标',
     jointsUnit: '个关节',
     parts: {

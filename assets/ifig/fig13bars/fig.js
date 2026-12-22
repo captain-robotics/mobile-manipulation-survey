@@ -9,10 +9,10 @@ const family = {
 };
 const namesZh = {
   a: ['长程规划','100 项任务，每项任务 20 个隐藏实例','完整任务成功率'],
-  b: ['主动感知','30 项复合场景 × 3 回合，无鸟瞰图','任务成功率（代理）'],
+  b: ['主动感知','30 项复合场景 × 3 回合，无鸟瞰图','任务成功率（代理指标）'],
   c: ['记忆','9 项任务 × 50 个保留随机种子','平均任务成功率'],
   d: ['精细操作','S01–S04，每项任务 20 回合，无触觉反馈','平均任务成功率'],
-  e: ['全身协调','任务 71–85，每项任务 20 组配置','平均任务成功率'],
+  e: ['全身协同','任务 71–85，每项任务 20 组配置','平均任务成功率'],
   f: ['人机交互','10 位仿真伙伴，3 组训练种子','团队成功率'],
   g: ['泛化','9 个参评系统，26 项任务（19 项移动，7 项桌面）× 5 回合','Mix 成功率']
 };
@@ -22,7 +22,7 @@ const interfaceZh = {
   '13-D actions at 20 Hz':'20 Hz 的 13 维动作',
   'SONIC and Wuji hand actions':'SONIC 与 Wuji 灵巧手动作',
   'SONIC tokens and hand-closure commands':'SONIC 词元与手部闭合指令',
-  'Oracle skills':'预言机技能', 'Policy actions':'策略动作',
+  'Oracle skills':'理想技能', 'Policy actions':'策略动作',
   'EEF and base waypoints':'末端与底盘路径点'
 };
 function safe(value) {

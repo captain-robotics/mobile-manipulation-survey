@@ -328,7 +328,7 @@ export function mount(container, opts = {}) {
   if (opts.items) init(opts);
   else {
     const siteRoot = new URL(opts.siteRoot || './', document.baseURI);
-    const url = new URL(opts.dataUrl || 'data/frontiers.json?v=20261221-r12', siteRoot);
+    const url = new URL(opts.dataUrl || 'data/frontiers.json?v=20261222-r24', siteRoot);
     fetch(url, { signal, mode: 'same-origin' })
       .then(response => response.ok ? response.json() : null)
       .then(init)

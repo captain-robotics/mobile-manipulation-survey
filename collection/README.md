@@ -27,8 +27,8 @@
 <table align="center">
   <tr>
     <td align="center" valign="top" width="300"><strong><a href="#s1" title="§1 Introduction and §2 Background">🔄<br>Mobility–Manipulation Coordination</a></strong></td>
-    <td align="center" valign="top" width="300"><strong><a href="#s3-1" title="§3.1 Coordination Mechanisms at Each Functional Layer">🧠<br>Coordination within Layers</a></strong></td>
-    <td align="center" valign="top" width="300"><strong><a href="#s3-2" title="§3.2 One Module Can Span Multiple Functional Layers">⚙️<br>Cross-Layer Allocation</a></strong></td>
+    <td align="center" valign="top" width="300"><strong><a href="#s3-1" title="§3.1 Coordination Mechanisms at Each Functional Layer">🧩<br>Coordination within Layers</a></strong></td>
+    <td align="center" valign="top" width="300"><strong><a href="#s3-2" title="§3.2 One Module Can Span Multiple Functional Layers">🔗<br>Cross-Layer Allocation</a></strong></td>
   </tr>
   <tr>
     <td align="center" width="300"><strong><a href="#s4-1">🗂️<br>Datasets</a></strong></td>

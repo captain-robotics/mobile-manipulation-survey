@@ -63,7 +63,7 @@ function ifigGo(href, event) {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
-const IFIG_VER = 'v=20261222-r21';
+const IFIG_VER = 'v=20261222-r23';
 function mountInteractiveFigure(fig) {
   // One mount per figure: the lazy observer and jump links (e.g. the evaluation
   // overview selecting a Fig. 13 band) may both ask for it.
@@ -4045,9 +4045,9 @@ function renderTimelineOverlay(svgId, nodes, opts = {}) {
 async function init() {
   try {
     const [pRes, tRes, tlRes] = await Promise.all([
-      fetch('data/papers.json?v=20261222-r19'),
+      fetch('data/papers.json?v=20261222-r23'),
       fetch('data/tables.json?v=20261222-r19'),
-      fetch('data/timeline-nodes.json?v=20261222-r13')
+      fetch('data/timeline-nodes.json?v=20261222-r23')
     ]);
     const pData = await pRes.json();
     TABLES = await tRes.json();
@@ -4283,14 +4283,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const isZh = CURRENT_LANG === 'zh';
     const bibs = Array.from(state.savedIds).map(id => PAPERS_BY_ID[id]?.bibtex).filter(Boolean).join('\n\n');
     if (!bibs) return showToast(isZh ? '阅读清单为空' : 'Reading list is empty');
-    copyText(bibs, isZh ? `已复制 ${state.savedIds.size} 条 BibTeX` : `Copied ${state.savedIds.size} BibTeX entries`);
+    copyText(bibs, isZh ? `已复制 ${Array.from(state.savedIds).filter(id => PAPERS_BY_ID[id]).length} 条 BibTeX` : `Copied ${Array.from(state.savedIds).filter(id => PAPERS_BY_ID[id]).length} BibTeX entries`);
   });
   document.getElementById('btnDownloadSavedBib').addEventListener('click', () => {
     const isZh = CURRENT_LANG === 'zh';
     const bibs = Array.from(state.savedIds).map(id => PAPERS_BY_ID[id]?.bibtex).filter(Boolean).join('\n\n');
     if (!bibs) return showToast(isZh ? '阅读清单为空' : 'Reading list is empty');
-    downloadFile(`reading_list_${state.savedIds.size}.bib`, bibs);
-    showToast(isZh ? `已下载 ${state.savedIds.size} 条 BibTeX` : `Downloaded ${state.savedIds.size} entries`);
+    downloadFile(`reading_list_${Array.from(state.savedIds).filter(id => PAPERS_BY_ID[id]).length}.bib`, bibs);
+    showToast(isZh ? `已下载 ${Array.from(state.savedIds).filter(id => PAPERS_BY_ID[id]).length} 条 BibTeX` : `Downloaded ${Array.from(state.savedIds).filter(id => PAPERS_BY_ID[id]).length} entries`);
   });
   document.getElementById('btnClearSaved').addEventListener('click', () => {
     state.savedIds.clear();

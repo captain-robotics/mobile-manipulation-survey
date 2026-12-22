@@ -3650,6 +3650,39 @@
     "Fig. 2 (PAC Timeline)"
    ],
    "bibtex": "@misc{tl_nvlabs_supersonic,\n  title={{SuperSONIC: Scaling and Unifying Perceptive Skills for Humanoid Loco-manipulation}},\n  howpublished={NVIDIA Research project page},\n  url={https://nvlabs.github.io/SuperSONIC/}\n}"
+  },
+  "pi2024pi0": {
+   "id": "pi2024pi0",
+   "short": "π0",
+   "title": "π0: Our first generalist policy",
+   "authors": "Physical Intelligence",
+   "year": 2024,
+   "venue": "Industry / Report",
+   "url": "https://www.pi.website/blog/pi0",
+   "layers": [
+    "Acting",
+    "Application"
+   ],
+   "embodiments": [
+    "Wheeled"
+   ],
+   "bibtex": "@misc{pi2024pi0,\n  title={{$\\pi_0$: Our first generalist policy}},\n  author={{Physical Intelligence}},\n  year={2024},\n  howpublished={\\url{https://www.pi.website/blog/pi0}}\n}",
+   "sections": []
+  },
+  "galbotAstraBrain": {
+   "id": "galbotAstraBrain",
+   "short": "AstraBrain",
+   "title": "AstraBrain: Embodied foundation model",
+   "authors": "Galbot",
+   "year": null,
+   "venue": "Industry / Report",
+   "url": "https://www.galbot.com/about/",
+   "layers": [],
+   "embodiments": [
+    "General / Multi"
+   ],
+   "bibtex": "@misc{galbotAstraBrain,\n  title={{AstraBrain: Embodied foundation model}},\n  author={{Galbot}},\n  howpublished={\\url{https://www.galbot.com/about/}},\n  note={Accessed 21 December 2026}\n}",
+   "sections": []
   }
  }
 }

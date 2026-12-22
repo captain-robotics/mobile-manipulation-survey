@@ -688,7 +688,7 @@ export function mount(stage, opts = {}) {
     const [xml, geometry, papers] = await Promise.all([
       load(new URL('./timeline-anim.svg?v=20261222-r13', import.meta.url), 'text'),
       load(new URL('./timeline-anim.json?v=20261222-r13', import.meta.url)),
-      load(new URL('data/timeline-nodes.json?v=20261222-r13', opts.siteRoot || document.baseURI))
+      load(new URL('data/timeline-nodes.json?v=20261222-r23', opts.siteRoot || document.baseURI))
     ]);
     if (signal.aborted) return;
     const vector = new DOMParser().parseFromString(xml, 'image/svg+xml').documentElement;

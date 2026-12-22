@@ -1,5 +1,5 @@
 // Fig. 15 — applications in the figure, evidence in Appendix Table D.1.
-import { domains, embodimentZh, taskZh } from './labels.js?v=20261222-r13';
+import { domains, embodimentZh, taskZh } from './labels.js?v=20261222-r19';
 
 const sectors = ['Everyday Services', 'Dynamic Interaction', 'Professional Operations'];
 const statuses = ['Demo', 'Field trial', 'Deployed'];
@@ -75,7 +75,7 @@ function viewGate(el, on) {
 
 export function mount(container, opts = {}) {
   const base = new URL(opts.siteRoot || './', document.baseURI);
-  const src = new URL(opts.imageSrc || 'assets/figs/application.webp', base).href;
+  const src = new URL(opts.imageSrc || 'assets/figs/application.webp?v=20261222-r19', base).href;
   const life = new AbortController();
   const { signal } = life;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -538,7 +538,7 @@ export function mount(container, opts = {}) {
 
   labels();
   Promise.all([
-    fetch(new URL('data/tables.json?v=20261222-r13b', base), {signal}).then(res => {
+    fetch(new URL('data/tables.json?v=20261222-r19', base), {signal}).then(res => {
       if (!res.ok) throw Error('Table D.1');
       return res.json();
     }),

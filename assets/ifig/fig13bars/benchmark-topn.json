@@ -1,16 +1,26 @@
 {
- "source": "/tmp/ol-latest2/Sections/appendix.tex tab:benchmark-results (Overleaf 2026-12-20 night)",
+ "source": "/tmp/ol-latest12/Sections/appendix.tex tab:benchmark-results (Overleaf 2026-12-22)",
  "note": "Leaderboard results reflect the standings on 17 December 2026.",
  "bands": [
   {
    "id": "a",
    "capability": "Long-Horizon Planning",
    "benchmark": "BEHAVIOR-1K 2026",
-   "protocol": "100 tasks, 20 hidden instances per task",
+   "protocol": "100 tasks",
    "metric": "Full-task SR",
    "rows": [
     {
      "rank": 1,
+     "method": "GPT-Ada",
+     "family": "Agent",
+     "group": "Agent-based",
+     "sr": 60.8,
+     "srText": "60.8",
+     "scoreUrl": "https://openai.com/index/voyager/#robotics",
+     "controlInterface": "Robot action vectors or action chunks"
+    },
+    {
+     "rank": 2,
      "method": "The North Star",
      "family": "Hybrid system",
      "group": "Agent-based",
@@ -20,7 +30,7 @@
      "controlInterface": "Robot action vectors or action chunks"
     },
     {
-     "rank": 2,
+     "rank": 3,
      "method": "IF1001",
      "family": "WAM",
      "group": "Non-agent-based",
@@ -30,7 +40,17 @@
      "controlInterface": "Robot action vectors or action chunks"
     },
     {
-     "rank": 3,
+     "rank": 4,
+     "method": "GPT-6.3 Astra",
+     "family": "Agent",
+     "group": "Agent-based",
+     "sr": 40.4,
+     "srText": "40.4",
+     "scoreUrl": "https://openai.com/index/voyager/#robotics",
+     "controlInterface": "Robot action vectors or action chunks"
+    },
+    {
+     "rank": 5,
      "method": "Cyber",
      "family": "WAM",
      "group": "Non-agent-based",
@@ -38,28 +58,9 @@
      "srText": "39.6",
      "scoreUrl": "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard",
      "controlInterface": "Robot action vectors or action chunks"
-    },
-    {
-     "rank": 4,
-     "method": "Anyverse",
-     "family": "Hybrid system",
-     "group": "Agent-based",
-     "sr": 32.0,
-     "srText": "32.0",
-     "scoreUrl": "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard",
-     "controlInterface": "Robot action vectors or action chunks"
-    },
-    {
-     "rank": 5,
-     "method": "Autolab",
-     "family": "WAM",
-     "group": "Non-agent-based",
-     "sr": 30.9,
-     "srText": "30.9",
-     "scoreUrl": "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard",
-     "controlInterface": "Robot action vectors or action chunks"
     }
-   ]
+   ],
+   "footnote": "BEHAVIOR-1K 2026 includes GPT-Ada (60.8%) and GPT-6.3 Astra (40.4%) from OpenAI Voyager."
   },
   {
    "id": "b",

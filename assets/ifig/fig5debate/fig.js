@@ -693,7 +693,7 @@ export function mount(container, opts = {}) {
 
   // Show paper short names instead of raw BibTeX keys in the transcript.
   const shortNames = {};
-  const namesReady = fetch(new URL('data/papers.json?v=20261222-r13', site), { signal: signal.signal })
+  const namesReady = fetch(new URL('data/papers.json?v=20261222-r19', site), { signal: signal.signal })
     .then(r => r.ok ? r.json() : null)
     .then(d => { for (const q of d?.papers || []) shortNames[q.id] = q.short; })
     .catch(() => {});

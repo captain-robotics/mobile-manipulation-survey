@@ -3309,10 +3309,10 @@
   {
    "sector": "Everyday Services",
    "application": "Household services",
-   "system": "ACT-1",
-   "citeId": "sunday2025act1",
+   "system": "ACT-2",
+   "citeId": "sunday2026act2",
    "embodiment": "Wheeled dual-arm",
-   "task": "Table clearing and dishwasher loading",
+   "task": "Laundry folding and home cleaning",
    "evidence": "Demo"
   },
   {
@@ -3471,6 +3471,15 @@
   {
    "sector": "Professional Operations",
    "application": "Logistics",
+   "system": "Reflex Robot",
+   "citeId": "gxo2024reflex",
+   "embodiment": "Wheeled humanoid",
+   "task": "Tote transfer and product picking",
+   "evidence": "Field trial"
+  },
+  {
+   "sector": "Professional Operations",
+   "application": "Logistics",
    "system": "CL-1",
    "citeId": "limx2024cl1",
    "embodiment": "Bipedal humanoid",
@@ -3519,7 +3528,7 @@
    "system": "AEON",
    "citeId": "bmw2026aeonleipzig",
    "embodiment": "Wheeled humanoid",
-   "task": "Material delivery and battery-module assembly",
+   "task": "Material delivery, battery-module assembly",
    "evidence": "Field trial"
   },
   {

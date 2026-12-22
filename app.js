@@ -63,7 +63,7 @@ function ifigGo(href, event) {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
-const IFIG_VER = 'v=20261222-r17';
+const IFIG_VER = 'v=20261222-r19';
 function mountInteractiveFigure(fig) {
   // One mount per figure: the lazy observer and jump links (e.g. the evaluation
   // overview selecting a Fig. 13 band) may both ask for it.
@@ -93,7 +93,7 @@ function mountInteractiveFigureOnce(fig) {
       lang: CURRENT_LANG,
       imageSrc,
       src: imageSrc,
-      tablesUrl: 'data/tables.json',
+      tablesUrl: 'data/tables.json?v=20261222-r19',
       onTableLink: () => ifigGo('#datasets'),
       onApplicationsLink: detail => ifigGo('#applications', detail && detail.event),
       onNavigate: detail => ifigGo(detail && detail.href, detail && detail.event),
@@ -397,7 +397,6 @@ const I18N = {
     benchOverviewP2: 'In simulation, ManipulaTHOR, the TDW Transport Challenge, and the Home Assistant Benchmark of Habitat 2.0 chain navigation with grasping, carrying, and placing. BEHAVIOR-1K (1,000 everyday activities in 50 scenes) and HomeRobot OVMM test long-horizon execution; M³Bench and ManiSkill-HAB probe motion feasibility and contact; RoboCasa365, MobileManiBench, and EBench vary tasks, objects, or scenes to test generalization. Embodiment also changes the constraints on a solution: RoboColiseum includes a whole-body track, SIMPLE and HumanoidDojo test balance and object interaction in the same rollout, and in QLM-Bench a quadruped manipulates with a front leg that also serves as a support.',
     benchOverviewP3: 'Real-world evaluation adds sensor noise, uncertain object contacts, and execution delays. HomeRobot OVMM, ManipArena, CurrentDojo, and HumanoidDojo-Real run their tasks on physical robots, but their protocols and units of success differ: some score at the goal level and count retries, others evaluate skill executions and end-to-end episodes separately. Meaningful comparisons therefore require explicit reporting of robot embodiments, action interfaces, initial conditions, success criteria, retry and reset procedures, and human intervention.',
     performanceTitle: "Benchmark Performance Analysis",
-    performanceBody: 'The survey compares task success in one simulated setting for each of seven capabilities: long-horizon planning, active perception, memory, whole-body coordination, fine manipulation, instruction generalization, and human–robot interaction. Only three settings report both agent-based and non-agent-based systems: agents lead on BEHAVIOR-1K 2026 (48.2% vs. 41.2%) and RoboCasa-Mem (24.2% vs. 16.2%) but trail on EBench paraphrased instructions (44.6% vs. 60.0%), and differences in data and control interfaces prevent attributing these gaps to agents alone.',
     coverageTitle: "Evaluation Metrics",
     coverageBody: 'Two robots may place a mug on the same shelf while one takes a longer route or knocks over a nearby glass. Of the 42 benchmarks, 40 cover task success and 23 partial progress, but only 7 assess collisions and 4 stability. Select a metric category to inspect individual metrics, and filter by embodiment to compare coverage.',
     legExplicit: 'Covered',
@@ -417,7 +416,7 @@ const I18N = {
     metricGroup: 'Metric category',
     benchNote: 'Table 1 covers 11 metric categories across five dimensions. A metric is marked when the benchmark defines or reports it; in the overview, a dimension is marked when at least one of its metrics is. S = simulation · R = physical trials · S+R = both · ᶠ = task or scene families · — = count not reported.',
     industryTitle: 'Representative Applications',
-    industryBody: 'Industry has moved quickly into mobile manipulation, and most of the releases we collected appeared in 2026. The kind of whole-body coordination an application needs depends on what moving the body does for the work: sometimes the robot only needs to travel between work sites; often it must also choose where to stand so that its hands can finish the task; and when the hands stay in contact with an object or a person, or must meet a moving ball, the body has to keep moving with them. We group ten application areas into everyday services, professional operations, and dynamic interaction, and focus on the coordination demands that can be inferred from each task and the observed behavior. <a href="#applications">Appendix D</a> catalogs 41 representative systems (23 controlled demonstrations, 10 field trials, and 8 operational deployments).',
+    industryBody: 'Industry has moved quickly into mobile manipulation, and most of the releases we collected appeared in 2026. The kind of whole-body coordination an application needs depends on what moving the body does for the work: sometimes the robot only needs to travel between work sites; often it must also choose where to stand so that its hands can finish the task; and when the hands stay in contact with an object or a person, or must meet a moving ball, the body has to keep moving with them. We group ten application areas into everyday services, professional operations, and dynamic interaction, and focus on the coordination demands that can be inferred from each task and the observed behavior. <a href="#applications">Appendix D</a> catalogs 42 representative systems (23 controlled demonstrations, 11 field trials, and 8 operational deployments).',
     thDomain: 'Application',
     thSystem: 'Robot / System',
     thDemoTask: 'Demonstrated Task',
@@ -855,7 +854,6 @@ const I18N = {
     benchOverviewP2: '在仿真中，ManipulaTHOR、TDW Transport Challenge 和 Habitat 2.0 的 Home Assistant Benchmark 把导航与抓取、搬运、放置串联成任务。BEHAVIOR-1K（50 个场景中的 1,000 项日常活动）与 HomeRobot OVMM 考察长时程执行；M³Bench 与 ManiSkill-HAB 关注运动可行性与接触；RoboCasa365、MobileManiBench 与 EBench 通过改变任务、物体或场景来测试泛化。本体也会改变求解约束：RoboColiseum 设有全身赛道，SIMPLE 与 HumanoidDojo 在同一次执行中同时考察平衡与物体交互；在 QLM-Bench 中，四足机器人用一条前腿操作，而这条腿同时也承担支撑。',
     benchOverviewP3: '真实环境评测还要面对传感器噪声、不确定的物体接触和执行延迟。HomeRobot OVMM、ManipArena、CurrentDojo 与 HumanoidDojo-Real 都在实体机器人上运行任务，但评测协议与成功的计量单位各不相同：有的在目标层面计分并计入重试，有的把技能执行与端到端回合分开评测。因此，有意义的比较需要明确报告机器人本体、动作接口、初始条件、成功标准、重试与重置流程，以及人工干预情况。',
     performanceTitle: "基准性能分析",
-    performanceBody: '针对长程规划、主动感知、记忆、全身协同、精细操作、泛化与人机交互七项能力，本文各选取一项仿真评测设置以对比任务成功率。其中，仅有三项设置同时报告了基于智能体与非智能体系统的成绩：智能体方法在 BEHAVIOR-1K 2026（48.2% vs. 41.2%）与 RoboCasa-Mem（24.2% vs. 16.2%）上领先，但在 EBench 改述指令测试中落后（44.6% vs. 60.0%）。由于各方法的数据与控制接口存在差异，这些性能差距不能仅归因于智能体本身。',
     coverageTitle: "评测指标",
     coverageBody: '两台机器人可能都将杯子放上了同一层货架，但其中一台绕了远路，或碰倒了旁边的玻璃杯。在 42 个基准中，40 个涵盖任务成功率、23 个涵盖阶段性进度，而评估碰撞与稳定性的分别仅有 7 个和 4 个。选择指标类别可查看具体指标，也可按本体类型筛选以对比覆盖情况。',
     legExplicit: '已覆盖',
@@ -875,7 +873,7 @@ const I18N = {
     metricGroup: '指标类别',
     benchNote: '表 1 涵盖五个维度、共 11 类指标。只要基准定义或报告了某项指标，即标记为覆盖；在总览视图下，某维度只要涵盖其中至少一项指标，即标记为覆盖。S = 仿真 · R = 实机试验 · S+R = 二者兼有 · ᶠ = 任务或场景族 · — = 数量未报告。',
     industryTitle: '代表性应用',
-    industryBody: '产业界正快速进入移动操作领域，我们收集到的发布大多出现在 2026 年。一项应用需要怎样的全身协同，取决于移动身体在作业中起什么作用：有时机器人只需在各作业地点之间移动；更常见的是，它还必须选择站位，让双手能够完成任务；当双手需要持续接触物体或人，或必须迎击运动中的球时，身体也必须随之持续移动。我们将十个应用领域归入日常服务、专业作业与动态交互三类，重点考察能够从各项任务与观察到的行为中推断出的协同需求。<a href="#applications">附录 D</a> 收录了 41 个代表性系统（23 项受控演示、10 项现场试验、8 项实际部署）。',
+    industryBody: '产业界正快速进入移动操作领域，我们收集到的发布大多出现在 2026 年。一项应用需要怎样的全身协同，取决于移动身体在作业中起什么作用：有时机器人只需在各作业地点之间移动；更常见的是，它还必须选择站位，让双手能够完成任务；当双手需要持续接触物体或人，或必须迎击运动中的球时，身体也必须随之持续移动。我们将十个应用领域归入日常服务、专业作业与动态交互三类，重点考察能够从各项任务与观察到的行为中推断出的协同需求。<a href="#applications">附录 D</a> 收录了 42 个代表性系统（23 项受控演示、11 项现场试验、8 项实际部署）。',
     thDomain: '应用场景',
     thSystem: '机器人 / 系统',
     thDemoTask: '演示任务',
@@ -2370,7 +2368,7 @@ const LABELS_ZH = {
   'Mobile dual-arm': '移动双臂', 'Bipedal humanoid': '双足人形', 'Mobile manipulators': '移动操作机器人',
   'Mobile manipulator': '移动操作机器人', 'Quadruped + arm': '四足与机械臂',
   'Kitchen cleanup and dish handling': '清理厨房和收拾餐具',
-  'Table clearing and dishwasher loading': '收拾餐桌并把餐具放入洗碗机',
+  'Laundry folding and home cleaning': '叠衣与居家清洁',
   'Household tasks in unseen homes': '在陌生家庭环境中完成家务',
   'Tidying, folding, and bed-making': '收纳、叠衣和铺床',
   'Multi-station laundry workflow': '在多个工位间完成洗衣流程',
@@ -2386,12 +2384,13 @@ const LABELS_ZH = {
   'In-aisle order picking': '在货架通道内按订单拣货',
   'Tote transfer between equipment': '在设备间转运周转箱',
   'Tote transfer from stacks to conveyor': '从堆垛搬运周转箱至传送带',
+  'Tote transfer and product picking': '周转箱转运与商品拣选',
   'Load carrying and navigation': '负载搬运与导航',
   'Mobile transport and stationary sorting': '移动运输和定点分拣',
   'Cart handling and part placement': '操作推车并放置零件',
   'Part sequencing and fixture interaction': '按顺序排列零件并操作夹具',
   'Material handling and factory logistics': '物料搬运与工厂物流',
-  'Material delivery and battery-module assembly': '物料配送与电池模组装配',
+  'Material delivery, battery-module assembly': '物料配送与电池模组装配',
   'Autonomous door and elevator interaction': '自主开门与乘梯交互',
   'Teleoperated optical module replacement': '遥操作更换光模块',
   'Server hard-drive replacement': '更换服务器硬盘',
@@ -3511,7 +3510,7 @@ const EVAL_CAP_CLUSTERS = [
   { key: 'capGroup2', tone: 'controlling', bands: ['d', 'e'] },
   { key: 'capGroup3', tone: 'acting', bands: ['f', 'g'] },
 ];
-const EVAL_FIG13_URL = 'assets/ifig/fig13bars/benchmark-topn.json?v=20261221-r12';
+const EVAL_FIG13_URL = 'assets/ifig/fig13bars/benchmark-topn.json?v=20261222-r19';
 let EVAL_FIG13 = null;
 let EVAL_FIG13_PROMISE = null;
 function loadEvalFig13() {
@@ -4046,8 +4045,8 @@ function renderTimelineOverlay(svgId, nodes, opts = {}) {
 async function init() {
   try {
     const [pRes, tRes, tlRes] = await Promise.all([
-      fetch('data/papers.json?v=20261222-r13'),
-      fetch('data/tables.json?v=20261222-r13b'),
+      fetch('data/papers.json?v=20261222-r19'),
+      fetch('data/tables.json?v=20261222-r19'),
       fetch('data/timeline-nodes.json?v=20261222-r13')
     ]);
     const pData = await pRes.json();

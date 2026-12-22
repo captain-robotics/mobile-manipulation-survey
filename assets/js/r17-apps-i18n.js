@@ -28,7 +28,7 @@
       reflexTag: 'Industrial logistics',
       reflexTitle: 'Reflex · Warehouse picking',
       reflexDesc: 'Picks items from racking at a GXO fulfillment center and places them into AMR totes.',
-      reflexMeta: 'Humanoid torso · Pilot · 2024',
+      reflexMeta: 'Wheeled humanoid · Field trial · 2024',
       reflexAlt: 'Reflex wheeled robot with a two-armed humanoid torso picking an item from racking beside an AMR tote at a GXO fulfillment center',
       reflexAria: 'Source: GXO press release on Reflex Robotics (opens in a new tab)'
     },
@@ -55,7 +55,7 @@
       reflexTag: '工业物流',
       reflexTitle: 'Reflex · 仓储拣选',
       reflexDesc: '在 GXO 物流中心的拣选区移动，从货架拣取商品放入 AMR 料箱，用于出库履约。',
-      reflexMeta: '轮式双臂人形 · 试点 · 2024',
+      reflexMeta: '轮式人形 · 现场试验 · 2024',
       reflexAlt: 'Reflex 轮式双臂人形机器人在 GXO 物流中心从货架拣取商品，旁边是 AMR 料箱',
       reflexAria: '来源：GXO 关于 Reflex Robotics 合作的新闻稿（在新标签页打开）'
     }

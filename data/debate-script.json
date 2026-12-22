@@ -73,7 +73,7 @@
       },
       "kicker": {
         "en": "Where can we get more training data, and how does scaling up help?",
-        "zh": "训练数据从哪里来？扩大规模能带来什么？"
+        "zh": "训练数据从哪里来，扩大数据规模能带来什么？"
       },
       "turns": [
         {
@@ -105,8 +105,8 @@
         "zh": "实时响应"
       },
       "kicker": {
-        "en": "How quickly can the robot adjust its movements?",
-        "zh": "机器人能多快地调整动作？"
+        "en": "How long is the delay between sensor feedback and the start of the robot’s action?",
+        "zh": "从收到传感器反馈到开始执行相应动作，延迟有多长？"
       },
       "turns": [
         {

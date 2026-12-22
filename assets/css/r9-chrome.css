@@ -947,3 +947,28 @@ html[data-theme="dark"] .games-home .games-eyebrow-title::before {
   .games-home .playground-grid { gap: 14px; }
   .games-home .game-reset-btn, .games-home .game-cta-btn { min-height: 40px; }
 }
+
+/* R12: Appendix A cards show their table number (cross-reference audit) */
+.dataset-card-tab {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--stroke);
+  background: var(--box);
+  color: var(--muted);
+  font: 600 11px/1.5 var(--font-mono);
+  vertical-align: 1px;
+}
+.s6-table-caption {
+  max-width: var(--measure, 72ch);
+  margin: 20px 0 10px;
+  color: var(--ink-body);
+  font-size: calc(14px * var(--text-scale));
+  line-height: calc(1.55 + var(--leading-add));
+}
+.s6-table-caption .fig-lbl { color: var(--ink); }
+.survey-compare .visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}

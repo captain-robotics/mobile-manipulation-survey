@@ -213,14 +213,14 @@
    "en": {
     "title": "Evaluating mobility–manipulation coordination",
     "question": "Does task success actually require coordination—and which decision caused a failure, delay, or collision?",
-    "approach": "Of the 39 benchmarks, 15 include time metrics, 3 measure travel distance, 6 assess collisions, and 4 assess stability; OVMM’s stage scores show where a sequence broke down.",
+    "approach": "Of the 42 benchmarks, 16 include time metrics, 4 measure travel distance, 7 assess collisions, and 4 assess stability; OVMM’s stage scores show where a sequence broke down.",
     "difficulty": "When almost any nearby stance permits a grasp, success says little about approach planning; a failed pick may trace back to an earlier approach pose; and if the final drawer opening defines success, repositioning delays and base collisions go unpenalized.",
     "direction": "Vary how tightly mobility and manipulation constrain each other, such as the required drawer opening versus the available floor space, while logging synchronized base, arm, object, and contact-force trajectories and changing one decision at a time."
    },
    "zh": {
     "title": "移动–操作协同的评测",
     "question": "任务成功是否真正依赖协同？失败、延迟或碰撞又源于哪一步决策？",
-    "approach": "在 39 个评测基准中，15 个包含时间类指标，3 个衡量行驶距离，6 个评估碰撞，4 个评估稳定性；OVMM 的分阶段得分能显示任务在哪一环中断。",
+    "approach": "在 42 个评测基准中，16 个包含时间类指标，4 个衡量行驶距离，7 个评估碰撞，4 个评估稳定性；OVMM 的分阶段得分能显示任务在哪一环中断。",
     "difficulty": "当附近几乎任意站位都能完成抓取时，成功率便难以反映接近规划的优劣；一次拾取失败可能源自早先选定的接近位姿；而若仅以抽屉最终开度判定成功，调整站位带来的延迟与底盘碰撞便不会受到惩罚。",
     "direction": "调节移动与操作相互约束的松紧程度（如抽屉所需开度与可用地面空间的对比），同步记录底盘、手臂、物体轨迹与接触力，并每次仅变动一项决策。"
    }

@@ -16,8 +16,8 @@ const controls = [
 // R9 item 15 (copy by Claude): why these four policies, and one line per policy
 // behind an (i) disclosure so the column stays level with the target grid.
 const DIRECT_LEAD = [
-  'These are the four policies discussed in Sec. 5.2. The two single-embodiment policies couple base and arm commands differently; the two cross-embodiment policies must also select the commands that apply to each robot.',
-  '这四个策略即第 5.2 节讨论的例子：两个单一本体策略以不同方式组合底盘与手臂指令；两个跨本体策略还需为每台机器人选出适用的指令。'
+  'These are the four policies discussed in this section. The two single-embodiment policies couple base and arm commands differently; the two cross-embodiment policies must also select the commands that apply to each robot.',
+  '这四个策略即本节讨论的例子：两个单一本体策略以不同方式组合底盘与手臂指令；两个跨本体策略还需为每台机器人选出适用的指令。'
 ];
 const DIRECT_NOTES = [
   ['Jointly predicts forward speed and yaw rate for the base and targets for both arms and grippers.',

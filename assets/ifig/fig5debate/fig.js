@@ -431,12 +431,13 @@ export function mount(container, opts = {}) {
       item.dataset.side = line.speaker;
       const body = element('div', 'db-body');
       body.append(sentence(line, lang));
-      const refs = [...(line.from ? [c.figure] : []), ...sections(line.src)];
+      const refs = line.from ? [c.figure] : [];
       if (refs.length || line.cite?.length) {
         const meta = element('div', 'db-cite');
         if (refs.length) meta.append(element('span', '', refs.join(' · ')));
         if (line.cite?.length) {
-          const keys = element('span', 'db-keys', `[${line.cite.join(', ')}]`);
+          const names = line.cite.map(k => shortNames[k]).filter(Boolean);
+          const keys = element('span', 'db-keys', names.length ? names.join(' · ') : '');
           meta.append(keys);
         }
         item.dataset.cite = (line.cite || []).join(' ');
@@ -690,7 +691,14 @@ export function mount(container, opts = {}) {
     render();
   }
 
-  fetch(new URL('data/debate-script.json', site), { signal: signal.signal })
+  // Show paper short names instead of raw BibTeX keys in the transcript.
+  const shortNames = {};
+  const namesReady = fetch(new URL('data/papers.json?v=20261222-r13', site), { signal: signal.signal })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { for (const q of d?.papers || []) shortNames[q.id] = q.short; })
+    .catch(() => {});
+  fetch(new URL('data/debate-script.json?v=20261221-r12', site), { signal: signal.signal })
+    .then(response => namesReady.then(() => response))
     .then(response => {
       if (!response.ok) throw new Error(String(response.status));
       return response.json();

@@ -1,4 +1,11 @@
-const WIDTH = 1440, HEIGHT = 838.8, SWEEP = 5200, END = 5600;
+// R13: the 22 Dec paper figure is cropped to 1500 × 825.3855 (21 Dec: 1507.5 × 838.8;
+// 20 Dec: 1440). buildArt checks the geometry file against these numbers and keeps the
+// static figure on a mismatch.
+const WIDTH = 1500, HEIGHT = 825.3855, SWEEP = 5200, END = 5600;
+// R12 PI item 6 ("想要3个树枝都一起动"): each trunk carries its own growing tip, all
+// three locked to the same front. TIP_LAG puts the bud on the faint end of the 56-unit
+// reveal feather, so it reads as the point where that trunk is being drawn.
+const TIP_LAG = 14;
 // Lit stars mark every paper from the newest month in the figure (PI R9 item 6:
 // all of December, not only the rightmost column). Months come from the `date`
 // field in timeline-anim.json (the printed figure's date column), never from links.
@@ -92,6 +99,10 @@ function svgEl(name, attrs = {}, parent) {
 
 function buildArt(svg, data, geometry) {
   const { junctions } = geometry;
+  if (geometry.viewBox?.[0] !== WIDTH || geometry.viewBox?.[1] !== HEIGHT ||
+      data.viewBox?.[0] !== WIDTH || geometry.nodes.length !== data.nodes.length) {
+    throw new Error('Timeline geometry and module width differ');
+  }
   const newest = newestMonth(geometry.nodes);
   svg.classList.add('f2g-art');
   svg.setAttribute('aria-hidden', 'true');
@@ -126,19 +137,71 @@ function buildArt(svg, data, geometry) {
   const tracks = all('.tl-track').map(path => ({ path, length: path.getTotalLength() }));
   const pulse = svgEl('g', { class: 'f2g-pulse' });
   ink.after(pulse);
-  const beads = [
+  // R13 (PI: "每个枝的亮点滑动做成3个枝一起动"): after the sweep, every trunk carries
+  // its own glint and the three travel together, start to end on one clock, instead of
+  // taking turns. Each glint is in its trunk's colour and dims with that trunk under a
+  // PAC spotlight. Tracks are sampled once so a frame never calls getPointAtLength.
+  const beadSpec = [
     { r: 5, offset: 0, opacity: .78 },
     { r: 3.2, offset: .014, opacity: .36 },
     { r: 2, offset: .026, opacity: .16 }
-  ].map(({ r, offset, opacity }) => ({
-    el: svgEl('circle', { class: 'f2g-bead', r, opacity: 0 }, pulse), offset, opacity
-  }));
+  ];
+  const trails = tracks.map(({ path, length }) => {
+    const count = 600, pts = new Float32Array(2 * (count + 1));
+    for (let i = 0; i <= count; i++) {
+      const pt = path.getPointAtLength(length * i / count);
+      pts[2*i] = pt.x; pts[2*i+1] = pt.y;
+    }
+    const g = svgEl('g', { class: 'f2g-trail', 'data-layer': path.dataset.layer }, pulse);
+    g.style.setProperty('--bud', `var(--${path.dataset.layer})`);
+    const beads = beadSpec.map(({ r, offset, opacity }) => ({
+      el: svgEl('circle', { class: 'f2g-bead', r, opacity: 0 }, g), offset, opacity
+    }));
+    return { pts, count, beads };
+  });
+  function trailAt({ pts, count }, u) {
+    const f = u * count, i = Math.min(count - 1, Math.floor(f)), k = f - i;
+    return [pts[2*i] + (pts[2*i+2] - pts[2*i]) * k, pts[2*i+1] + (pts[2*i+3] - pts[2*i+1]) * k];
+  }
   const years = all('.tl-year').map(el => ({ el, at: arrival(+el.dataset.x) }));
 
-  const line = svgEl('line', { class: 'f2g-line', y1: 18, y2: 802 });
+  // R13: the crop moved the art up by 3.3 units; the ruler keeps its place on it.
+  const line = svgEl('line', { class: 'f2g-line', y1: 14.7, y2: 798.7 });
   ink.after(line);
+  // One bud per trunk. Sample each centre track once into an x-monotone table so a
+  // frame costs a binary search, never getPointAtLength.
+  const buds = svgEl('g', { class: 'f2g-buds' });
+  line.after(buds);
+  const growTips = tracks.map(({ path, length }) => {
+    const count = 480, xs = new Float32Array(count + 1), ys = new Float32Array(count + 1);
+    let reach = -Infinity;
+    for (let i = 0; i <= count; i++) {
+      const pt = path.getPointAtLength(length * i / count);
+      xs[i] = reach = Math.max(reach, pt.x);
+      ys[i] = pt.y;
+    }
+    const el = svgEl('g', { class: 'f2g-bud', opacity: 0 }, buds);
+    const body = svgEl('g', { class: 'f2g-bud-body', 'data-layer': path.dataset.layer }, el);
+    body.style.setProperty('--bud', `var(--${path.dataset.layer})`);
+    const halo = svgEl('circle', { class: 'f2g-bud-halo', r: 12 }, body);
+    svgEl('circle', { class: 'f2g-bud-head', r: 5 }, body);
+    return { el, halo, xs, ys, count, end: reach };
+  });
+  function budAt(tip, x) {
+    const { xs, ys, count } = tip;
+    if (x <= xs[0]) return [xs[0], ys[0]];
+    if (x >= tip.end) return [tip.end, ys[count]];
+    let low = 0, high = count;
+    while (high - low > 1) {
+      const mid = (low + high) >> 1;
+      if (xs[mid] < x) low = mid;
+      else high = mid;
+    }
+    const f = (x - xs[low]) / Math.max(1e-6, xs[high] - xs[low]);
+    return [x, ys[low] + (ys[high] - ys[low]) * f];
+  }
   const badge = svgEl('g', { class: 'f2g-badge' }, svg);
-  // Center the badge on y = -6. The first printed row begins at y = 4.1.
+  // Center the badge on y = -6. The first printed row begins at y = 0.8 (22 Dec crop).
   const card = svgEl('rect', { y: -9, height: 18, rx: 5 }, badge);
   const text = svgEl('text', { y: 4.5, 'text-anchor': 'middle' }, badge);
 
@@ -285,7 +348,19 @@ function buildArt(svg, data, geometry) {
       }
       const alpha = clamp(t/180) * clamp((END-t)/400);
       line.setAttribute('transform', translate(x, 0));
-      line.setAttribute('opacity', alpha);
+      // R12: the ruler steps back so the three trunk buds carry the growth.
+      line.setAttribute('opacity', .45 * alpha);
+      const budX = Math.max(48, x-8) - TIP_LAG;
+      const swell = 1 + .14 * Math.sin(t / 150);
+      for (const tip of growTips) {
+        if (alpha <= 0 && tip.alpha === 0) continue;
+        tip.alpha = alpha;
+        tip.el.setAttribute('opacity', alpha);
+        if (alpha <= 0) continue;
+        const [bx, by] = budAt(tip, budX);
+        tip.el.setAttribute('transform', translate(bx, by));
+        tip.halo.setAttribute('transform', `scale(${swell})`);
+      }
       badge.setAttribute('opacity', alpha);
       const w = era.length > 4 ? 96 : 56;
       if (text.textContent !== era) {
@@ -328,16 +403,15 @@ function buildArt(svg, data, geometry) {
     }
     if (complete) drawDecember(idle, reduced);
     const progress = (idle % 4500) / 3400;
-    const { path, length } = tracks[Math.floor(idle / 4500) % tracks.length];
-    const color = `var(--${path.dataset.layer})`;
-    if (pulse.getAttribute('fill') !== color) pulse.setAttribute('fill', color);
-    for (const {el, offset, opacity} of beads) {
-      const u = progress - offset;
-      if (u > 0 && u < 1) {
-        const pt = path.getPointAtLength(length * u);
-        el.setAttribute('transform', translate(pt.x, pt.y));
-        el.setAttribute('opacity', opacity * Math.min(1, u*14, (1-u)*14));
-      } else if (el.getAttribute('opacity') !== '0') el.setAttribute('opacity', 0);
+    for (const trail of trails) {
+      for (const {el, offset, opacity} of trail.beads) {
+        const u = progress - offset;
+        if (u > 0 && u < 1) {
+          const [px, py] = trailAt(trail, u);
+          el.setAttribute('transform', translate(px, py));
+          el.setAttribute('opacity', opacity * Math.min(1, u*14, (1-u)*14));
+        } else if (el.getAttribute('opacity') !== '0') el.setAttribute('opacity', 0);
+      }
     }
     return { x, era };
   }
@@ -608,9 +682,9 @@ export function mount(stage, opts = {}) {
 
   async function enhance() {
     const [xml, geometry, papers] = await Promise.all([
-      load(new URL('./timeline-anim.svg', import.meta.url), 'text'),
-      load(new URL('./timeline-anim.json', import.meta.url)),
-      load(new URL('data/timeline-nodes.json', opts.siteRoot || document.baseURI))
+      load(new URL('./timeline-anim.svg?v=20261222-r13', import.meta.url), 'text'),
+      load(new URL('./timeline-anim.json?v=20261222-r13', import.meta.url)),
+      load(new URL('data/timeline-nodes.json?v=20261222-r13', opts.siteRoot || document.baseURI))
     ]);
     if (signal.aborted) return;
     const vector = new DOMParser().parseFromString(xml, 'image/svg+xml').documentElement;

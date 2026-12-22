@@ -41,7 +41,7 @@ export const copy = {
       "drag": "Drag the object to move the target—all four bodies re-solve",
       "replay": "Replay"
     },
-    "caption": "Same gripper pose, different whole-body postures (illustrative simulation). Four inverse-kinematics solutions of the page’s mobile manipulator reach an identical gripper pose on the same object; readouts are computed from each solution. A task-space target leaves this redundancy to the whole-body controller, whereas joint-space actions specify one configuration directly (Sec. 5.2).",
+    "caption": "Same gripper pose, different whole-body postures (illustrative simulation). Four inverse-kinematics solutions of the page’s mobile manipulator reach an identical gripper pose on the same object; readouts are computed from each solution. A task-space target leaves this redundancy to the whole-body controller, whereas joint-space actions specify one configuration directly (this section).",
     "short": [
       "Base",
       "Lift",
@@ -98,7 +98,7 @@ export const copy = {
       "drag": "拖动物体改变目标——四种姿态随之重新求解",
       "replay": "重播"
     },
-    "caption": "同一夹爪位姿下的不同全身姿态（示意仿真）。针对本页移动操作机器人求得的四个逆运动学解，均在同一物体上达到完全相同的夹爪位姿，各项读数均由对应解计算得出。任务空间目标将这一冗余交由全身控制器处理，而关节空间动作则直接指定其中一种构型（第 5.2 节）。",
+    "caption": "同一夹爪位姿下的不同全身姿态（示意仿真）。针对本页移动操作机器人求得的四个逆运动学解，均在同一物体上达到完全相同的夹爪位姿，各项读数均由对应解计算得出。任务空间目标将这一冗余交由全身控制器处理，而关节空间动作则直接指定其中一种构型（见本节）。",
     "short": [
       "距离",
       "升降",

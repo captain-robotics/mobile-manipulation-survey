@@ -3589,9 +3589,7 @@
   "citeKeys": [
    "liu2026robomatch"
   ],
-  "nameMarks": [
-   "b"
-  ],
+  "nameMarks": [],
   "year": "2026",
   "fields": {
    "arm": "B",
@@ -3949,7 +3947,9 @@
   "citeKeys": [
    "tblhumanoideveryday2025"
   ],
-  "nameMarks": [],
+  "nameMarks": [
+   "b"
+  ],
   "year": "2025",
   "fields": {
    "arm": "B",
@@ -4377,7 +4377,9 @@
   "citeKeys": [
    "sec4mandlekar2023mimicgen"
   ],
-  "nameMarks": [],
+  "nameMarks": [
+   "b"
+  ],
   "year": "2023",
   "fields": {
    "tasks": "16",
@@ -4639,7 +4641,7 @@
   "sourceLabel": "Simulation",
   "group": "Wheeled and planar-base mobile manipulators",
   "order": 7,
-  "name": "MobileH2R (n0)",
+  "name": "MobileH2R",
   "citeKeys": [
    "tblsim250104595"
   ],
@@ -5051,7 +5053,9 @@
   "citeKeys": [
    "sec5nasiriany2026robocasa365"
   ],
-  "nameMarks": [],
+  "nameMarks": [
+   "b"
+  ],
   "year": "2026",
   "fields": {
    "tasks": "316",
@@ -5138,7 +5142,9 @@
   "citeKeys": [
    "new25arxiv260316861"
   ],
-  "nameMarks": [],
+  "nameMarks": [
+   "b"
+  ],
   "year": "2026",
   "fields": {
    "tasks": "8^p",
@@ -5309,7 +5315,9 @@
   "citeKeys": [
    "sec5gao2026ebench"
   ],
-  "nameMarks": [],
+  "nameMarks": [
+   "b"
+  ],
   "year": "2026",
   "fields": {
    "tasks": "26",
@@ -6170,7 +6178,7 @@
   "sourceLabel": "Simulation",
   "group": "Humanoids (including floating-base variants)",
   "order": 25,
-  "name": "DexMimicGen (BiGym)",
+  "name": "DexMimicGen",
   "citeKeys": [
    "tblsim241024185"
   ],

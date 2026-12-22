@@ -1,42 +1,69 @@
-// Fig. 4 · fig_32_boundaries.pdf. The animation uses the three crossings of
-// two conventional layer boundaries. No scene assets or data requests.
+// Fig. 4 · The tasks stay put. A boundary moves as one module takes on
+// a neighbour's function. Indices follow the paper from top to bottom.
 const COPY = {
-  en: {
-    title: 'Functional expansion across layers in mobile manipulation',
-    all: 'All 3', play: 'Play', pause: 'Pause', replay: 'Replay', beat: 'Beat',
-    layers: ['Planning', 'Acting', 'Controlling'],
-    names: ['Planning agent', 'Learned policy', 'Whole-body controller'],
-    base: ['Reason, plan, and revise', 'Predict motion', 'Track motion targets', 'Maintain balance'],
-    // Keep punctuation and conjunctions outside the mechanism chips.
-    roles: [
-      '<strong>Predict motion</strong> <span>via <b>tools</b> or <b>code</b></span>',
-      '<strong>Reason, plan, and revise</strong> <span>via <i><b>CoT</b>,</i> <i><b>memory</b>,</i> or <b>search</b></span>',
-      '<strong>Predict motion</strong> <span>via <i><b>optimization</b>,</i> <i><b>RL</b>,</i> or <b>motion priors</b></span>',
-    ],
-  },
   zh: {
     title: '移动操作中的跨层功能扩展',
-    all: '全部', play: '播放', pause: '暂停', replay: '重播', beat: '步骤',
-    layers: ['规划', '动作生成', '实时控制'],
+    hint: '点击任一模块或拖动分界线，合并相邻两层。',
+    undo: '反向拖动或再次点击，拆开两层。',
+    snap: ['松手合并，规划智能体也能生成动作。', '松手合并，学习策略也能规划。', '松手合并，全身控制器也能生成动作。'],
+    split: '松手还原三层。',
+    reset: '还原三层',
+    play: '播放', pause: '暂停', replay: '重播',
+    steps: ['规划智能体', '学习策略', '全身控制器'],
+    tour: '演示：依次点击三个模块，各点两次',
     names: ['规划智能体', '学习策略', '全身控制器'],
-    base: ['推理、规划与修正', '预测运动', '跟踪运动目标', '保持平衡'],
-    roles: [
-      '<span>通过<b>工具</b>或<b>代码</b></span><strong>预测运动</strong>',
-      '<span>通过<i><b>思维链（CoT）</b>、</i><b>记忆</b>或<b>搜索</b></span><strong>进行推理、规划与修正</strong>',
-      '<span>通过<i><b>优化</b>、</i><b>强化学习（RL）策略</b>或<b>运动先验</b></span><strong>预测运动</strong>',
+    layers: ['规划', '动作生成', '实时控制'],
+    tasks: ['推理、规划与修正', '预测运动', '跟踪运动目标、保持平衡'],
+    methods: [
+      '通过工具或代码',
+      '通过思维链（CoT）、记忆或搜索',
+      '通过优化、强化学习（RL）策略或运动先验',
+    ],
+    actions: ['向下扩展到动作生成', '向上扩展到规划', '向上扩展到动作生成'],
+    initial: '规划、动作生成和实时控制分别由三个模块承担。',
+    result: [
+      '规划智能体同时负责规划和动作生成，通过工具或代码预测运动。',
+      '学习策略同时负责规划和动作生成，通过思维链（CoT）、记忆或搜索进行推理、规划与修正。',
+      '全身控制器同时负责动作生成和实时控制，通过优化、强化学习（RL）策略或运动先验预测运动。',
+    ],
+  },
+  en: {
+    title: 'Functional expansion across layers in mobile manipulation',
+    hint: 'Tap any module or drag a boundary to merge layers.',
+    undo: 'Drag back or tap again to separate the layers.',
+    snap: ['Release to let the planner predict motion.', 'Release to let the learned policy plan.', 'Release to let the controller predict motion.'],
+    split: 'Release to restore all three layers.',
+    reset: 'Reset layers',
+    play: 'Play', pause: 'Pause', replay: 'Replay',
+    steps: ['Planning agent', 'Learned policy', 'Whole-body controller'],
+    tour: 'Demo: tapping each module twice, top to bottom',
+    names: ['Planning agent', 'Learned policy', 'Whole-body controller'],
+    layers: ['Planning', 'Acting', 'Controlling'],
+    tasks: ['Reason, plan, and revise', 'Predict motion', 'Track motion targets and maintain balance'],
+    methods: [
+      'via tools or code',
+      'via chain-of-thought (CoT), memory, or search',
+      'via optimization, reinforcement learning (RL) policies, or motion priors',
+    ],
+    actions: ['Expand down into Acting', 'Expand up into Planning', 'Expand up into Acting'],
+    initial: 'Three separate modules handle planning, acting, and controlling.',
+    result: [
+      'The planning agent also handles acting. It predicts motion via tools or code.',
+      'The learned policy also handles planning. It reasons, plans, and revises via chain-of-thought (CoT), memory, or search.',
+      'The whole-body controller also handles acting. It predicts motion via optimization, reinforcement learning (RL) policies, or motion priors.',
     ],
   },
 };
+
 
 // Compact SVG primitives traced from the vector figure (drawings 15–64).
 const icons = [
   '<rect x="11" y="2" width="10" height="8" rx="2"/><path d="M16 10v7M6 22v-5h20v5"/><rect x="2" y="22" width="8" height="8" rx="1.5"/><rect x="22" y="22" width="8" height="8" rx="1.5"/>',
   '<path d="M5 7l11 9-11 8M5 7l11-3 11 7-11 5 11 6-11 6-11-4M16 4v24"/><g fill="currentColor"><circle cx="5" cy="7" r="2.2"/><circle cx="5" cy="24" r="2.2"/><circle cx="16" cy="4" r="2.2"/><circle cx="16" cy="16" r="2.2"/><circle cx="16" cy="28" r="2.2"/><circle cx="27" cy="11" r="2.2"/><circle cx="27" cy="22" r="2.2"/></g>',
   '<path d="M3 14a13 13 0 0 1 22-9l4 5m0-8v8h-8M29 18a13 13 0 0 1-22 9l-4-5m0 8v-8h8"/><circle cx="16" cy="16" r="4"/>',
-  '<path d="M5 16h22"/><g fill="var(--box)"><rect x="1" y="12" width="8" height="8" rx="1.5"/><rect x="12" y="12" width="8" height="8" rx="1.5"/><rect x="23" y="12" width="8" height="8" rx="1.5"/></g>',
-  `<g fill="var(--box)">
+  `<g fill="var(--card)">
     <path d="M686 159.3l2-15.5h7l2 15.5zM687.4 151.6h8.6"/>
-    <g fill="var(--fx-lobe)">
+    <g fill="var(--wash)">
       <path d="M671.6 170.6c0-8.5 7.7-11.3 19.7-11.3s19.8 2.8 19.8 11.3z"/>
       <path d="M683.6 127.6c0-5 4.2-7.1 8.8-7.1s8.4 2.9 8.4 7.8l-1.4 16.2h-14.1z"/>
       <path d="M689.6 116.7v4h5.9v-4z"/>
@@ -48,158 +75,118 @@ const icons = [
       <circle cx="679.4" cy="175.9" r="1.4"/><circle cx="703.3" cy="175.9" r="1.4"/></g>
     <g stroke="none"><circle cx="695.5" cy="108.7" r="1.1"/><circle cx="699.2" cy="108.7" r="1.1"/></g>
     <path d="M692.4 128.7l14.1 10.9 16.9-7.1" fill="none" stroke-width="5.9"/>
-    <path d="M692.4 128.7l14.1 10.9 16.9-7.1" fill="none" stroke="var(--box)" stroke-width="2.5"/>
-    <circle cx="692.4" cy="128.7" r="3.8" fill="var(--fx-lobe)"/><circle cx="706.5" cy="139.6" r="3.1"/><circle cx="723.4" cy="132.5" r="2.5"/>
+    <path d="M692.4 128.7l14.1 10.9 16.9-7.1" fill="none" stroke="var(--card)" stroke-width="2.5"/>
+    <circle cx="692.4" cy="128.7" r="3.8" fill="var(--wash)"/><circle cx="706.5" cy="139.6" r="3.1"/><circle cx="723.4" cy="132.5" r="2.5"/>
     <path d="M725.9 131.7l4.9-2 4.2-3.9 3.9 1.5m-8.1 2.4 4.9 2.7 3.9-1.4" fill="none"/>
-    <g stroke="var(--acting)" fill="none">
+    <g stroke="currentColor" fill="none">
       <path d="M717.5 172h46m-21-42.2q20 1.1 27 17.8" stroke-dasharray="4 3"/>
       <path d="M758.3 168.1l6.3 3.9-6.3 3.9M765.2 144l5 5 2.2-6.2"/>
-      <circle cx="771" cy="156.2" r="5.1"/><circle cx="771" cy="156.2" r="1.6" fill="var(--acting)" stroke="none"/>
+      <circle cx="771" cy="156.2" r="5.1"/><circle cx="771" cy="156.2" r="1.6" fill="currentColor" stroke="none"/>
     </g>
   </g>`,
-  '<circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/><path d="M16 2v7M16 23v7M2 16h7M23 16h7"/>',
-  '<path d="M6 28h20M16 3v25M4 8h24M5.5 8l-4 9h8zM26.5 8l-4 9h8z"/>',
 ];
 
 function icon(i) {
-  return `<svg class="fx-icon" aria-hidden="true" viewBox="${i === 4 ? '666 98 114 85' : '0 0 32 32'}"
-    fill="none" stroke="currentColor" stroke-width="${i === 4 ? 1.7 : 2.2}"
+  return `<svg class="fx-icon" aria-hidden="true" viewBox="${i === 3 ? '666 98 114 85' : '0 0 32 32'}"
+    fill="none" stroke="currentColor" stroke-width="${i === 3 ? 1.7 : 2.2}"
     stroke-linecap="round" stroke-linejoin="round">${icons[i]}</svg>`;
 }
 
-const STEPS = [0, 1, 2];
+
+// The paper's mobile manipulator with two companion line drawings.
+const plan = `<svg viewBox="0 0 140 88">
+  <g stroke-dasharray="3 4" opacity=".58">
+    <path d="M16 49H31C52 49 43 72 65 72H94Q111 72 112 53"/>
+    <path d="M85 19C73 1 39 4 27 24"/>
+  </g>
+  <path d="M26 16l-1 10 10-2"/>
+  <path d="M15 49H31C51 49 43 26 64 26H82C102 26 94 49 114 49H124"/>
+  <g fill="var(--card)">
+    <circle cx="14" cy="49" r="6"/><rect x="56" y="18" width="16" height="16" rx="4"/>
+    <rect x="56" y="64" width="16" height="16" rx="4" opacity=".6"/>
+    <path d="M121 48V15q6-4 16 0v13q-9-4-16 0" fill="var(--wash)"/>
+  </g>
+  <path d="M61 26h6M117 49h9"/><circle cx="14" cy="49" r="2" fill="currentColor"/>
+</svg>`;
+const control = `<svg viewBox="0 0 140 88">
+  <circle cx="31" cy="42" r="27" stroke-dasharray="2 5" opacity=".5"/>
+  <circle cx="31" cy="42" r="18" fill="var(--card)"/>
+  <path d="M31 16v16m0 20v16M5 42h16m20 0h16"/>
+  <circle cx="31" cy="42" r="4" fill="currentColor"/>
+  <path d="M80 70h43M101.5 18v51m-30-42h60m-49 0-10 23h20l-10-23m39 0-10 23h20l-10-23"/>
+  <path d="M71 50a11 10 0 0 0 22 0zm39 0a11 10 0 0 0 22 0z" fill="var(--wash)"/>
+  <circle cx="101.5" cy="27" r="4" fill="var(--card)"/>
+</svg>`;
+const art = [plan, icon(3), control];
+const TARGET = [1, 0, 1];
+const DIR = [1, -1, -1];
+const clamp = x => Math.max(0, Math.min(1, x));
+const arrow = `<svg class="fx-arrow" viewBox="0 0 16 16"><path d="M8 2v12M3 9l5 5 5-5"/></svg>`;
+
+// R14 (PI: "上中下各点两次"): a guided tour taps the top, middle and bottom
+// modules twice each (merge, then split). Neon spec: travelling touch-dot + ripple,
+// numbered step chips with a progress bar, a readout strip under the scene.
 const ARROWS = ['↓', '↑', '↑'];
-// R9 §B7: one clean pass that settles. A 160 ms lead-in, then three 1650 ms beats:
-// the pocket opens (0–380 ms), the fixed arrow glides in (40–340 ms), the role card
-// enters as one unit (120–360 ms), and the rest of the beat is a calm reading dwell.
-// At END every pocket eases to full emphasis over 280 ms (All 3) and the clock stops.
-const LEAD = 160, BEAT = 1650, REVEAL = 380, END = LEAD + 3 * BEAT, SETTLE = 280, REWIND = 200;
-const REST = .78; // emphasis of pockets already revealed while another step is active
-const start = i => LEAD + i * BEAT;
-
-function nativeRole(i) {
-  return `<span class="fx-base">${icon(i + 3)}<span data-base="${i}"></span></span>`;
-}
-
-function row(i) {
-  return `<button type="button" class="fx-row" data-step="${i}">
-    <span class="fx-native">
-      <span class="fx-key">${icon(i)}<span><strong></strong><em></em></span></span>
-      ${nativeRole(i)}${i === 2 ? nativeRole(3) : ''}
-    </span>
-    <span class="fx-zone">
-      <span class="fx-target" aria-hidden="true"></span>
-      <svg aria-hidden="true" class="fx-seam" width="100%" height="4">
-        <line x1="0" x2="100%" y1="2" y2="2" stroke-dasharray="8 6"/>
-      </svg>
-      <span class="fx-lobe">
-        <svg class="fx-membrane" aria-hidden="true" viewBox="0 0 400 100" preserveAspectRatio="none">
-          <path vector-effect="non-scaling-stroke"/>
-        </svg>
-        <svg class="fx-arrow" aria-hidden="true" viewBox="-26 -44 52 88">
-          <path fill="currentColor" stroke="var(--box)" stroke-width="1.8" stroke-linejoin="round"
-            d="M-8 -36H8V11H20L0 35L-20 11H-8Z"/>
-        </svg>
-        <span class="fx-role"></span>
-      </span>
-    </span>
-  </button>`;
-}
-
 function markup() {
-  return `<div class="ifig-bar">
-    <div class="ifig-group fx-steps" role="group">
-      <button type="button" class="ifig-chip" data-step="3"></button>
-      ${STEPS.map(i => `<button type="button" class="ifig-chip" data-step="${i}">
-        <span class="ifig-dot"></span><span class="fx-name"></span><span class="fx-number">${i + 1}</span>${ARROWS[i]}
+  return `<div class="fx-toolbar">
+    <div class="fx-steps" role="group">
+      ${TARGET.map((_, i) => `<button type="button" class="fx-chip" data-tone="${i}" aria-pressed="false">
+        <span class="fx-chip-no">0${i + 1}</span><span class="fx-chip-name"></span><span class="fx-chip-arrow" aria-hidden="true">${ARROWS[i]}</span>
+        <span class="fx-chip-bar" aria-hidden="true"></span>
       </button>`).join('')}
     </div>
-    <div class="ifig-group fx-transport">
-      <span class="fx-counter"></span>
-      <button type="button" class="ifig-btn fx-play">
-        <svg viewBox="0 0 14 14" width="12" height="12" fill="currentColor" aria-hidden="true">
-          <path class="fx-stop" d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/><path class="fx-start" d="M2 1l11 6-11 6z"/>
+    <div class="fx-transport">
+      <button type="button" class="ifig-btn fx-toggle">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor" stroke="none">
+          <path class="fx-ico-pause" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="fx-ico-play" d="M4 2l10 6-10 6z"/>
         </svg><span></span>
       </button>
       <button type="button" class="ifig-btn fx-replay">
-        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2.5 4.5A6 6 0 1 1 2 9M2.5 1v4h4"/>
-        </svg><span></span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor"
+          stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6a5.7 5.7 0 1 1 0 4M2.5 1.8V6h4.2"/></svg><span></span>
       </button>
     </div>
   </div>
-  <div class="fx-board">${STEPS.map(row).join('')}</div>
-  <div class="fx-rail">
-    ${STEPS.map(i => `<button type="button" data-step="${i}" class="fx-summary">
-      <span class="fx-head">0${i + 1} · <span></span> ${ARROWS[i]}</span>
-      <span class="fx-description"></span>
+  <div class="fx-scene">
+    <svg class="fx-field" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="1000" height="300" data-tone="1"/>
+      <path data-tone="0"/><path data-tone="2"/>
+      <path class="fx-guide" d="M0 100H1000"/><path class="fx-guide" d="M0 200H1000"/>
+      <path class="fx-edge"/><path class="fx-edge"/>
+    </svg>
+    <svg class="fx-links" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+      ${TARGET.map((_, i) => `<path data-tone="${i}"/>`).join('')}
+      <path class="fx-transfer"/>
+    </svg>
+    ${art.map((image, i) => `<div class="fx-task" data-tone="${i}" aria-hidden="true">
+      <div class="fx-description"><strong></strong><span class="fx-method"></span></div>
+      <div class="fx-drawing">${image}</div>
+    </div>`).join('')}
+    ${TARGET.map((_, i) => `<button type="button" class="fx-layer" data-tone="${i}">
+      <span class="fx-name">${icon(i)}<span><strong></strong><span class="fx-duty"></span></span></span>
     </button>`).join('')}
-  </div>`;
+    ${[0, 1].map(i => `<div class="fx-seam" data-seam="${i}" aria-hidden="true">
+      <span class="fx-grip">${arrow}<svg viewBox="0 0 20 12"><path d="M4 3h.1m6 0h.1m6 0h.1M4 9h.1m6 0h.1m6 0h.1" stroke-width="3"/></svg>${arrow}</span>
+    </div>`).join('')}
+    <span class="fx-tap" aria-hidden="true"></span>
+  </div>
+  <p class="fx-readout" aria-hidden="true"></p>
+  <span class="fx-status" role="status" aria-atomic="true"></span>`;
 }
 
-const clamp = n => Math.max(0, Math.min(1, n));
-// Invert the time coordinate of cubic-bezier(.22,1,.36,1).
-function ease(t) {
-  if (t <= 0 || t >= 1) return clamp(t);
-  let x = t;
-  for (let j = 0; j < 4; j++) {
-    x -= (((.58 * x - .24) * x + .66) * x - t) / ((1.74 * x - .48) * x + .66);
-  }
-  return 1 - (1 - x) ** 3;
+// A smooth join at the pointer and horizontal tangents at both edges.
+// All coordinates are in viewBox units, with 100 units per function.
+function boundary(x, y, end) {
+  return `M0 ${end}C${x * .55} ${end} ${x * .62} ${y} ${x} ${y}
+    C${x + (1000 - x) * .38} ${y} ${x + (1000 - x) * .45} ${end} 1000 ${end}`;
 }
 
-// R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
-// figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
-// The 56 px masthead and the bottom 8% of the viewport don't count as visible.
-function viewGate(el, on) {
-  let timer = 0, inView = false;
-  const shown = () => {
-    const r = el.getBoundingClientRect();
-    return Math.max(0, Math.min(innerHeight * .92, r.bottom) - Math.max(56, r.top)) / Math.max(1, r.height);
-  };
-  const io = new IntersectionObserver(([e]) => {
-    const h = e.boundingClientRect.height, vh = innerHeight;
-    const need = h > .85 * vh ? Math.min(.35, .45 * vh / h) : .35;
-    if (e.intersectionRatio >= need - 1e-3) {
-      // Re-measure when the debounce ends: a late callback during a layout shift must
-      // not start a figure that has already moved away.
-      if (!inView && !timer) timer = setTimeout(() => {
-        timer = 0;
-        if (shown() < need - 1e-3) return;
-        inView = true;
-        on(true);
-      }, 120);
-      return;
-    }
-    clearTimeout(timer);
-    timer = 0;
-    if (inView && e.intersectionRatio < .05) { inView = false; on(false); }
-  }, { rootMargin: '-56px 0px -8% 0px', threshold: [0, .05, .1, .15, .2, .25, .3, .35, .5] });
-  io.observe(el);
-  return { disconnect() { clearTimeout(timer); io.disconnect(); } };
-}
-
-const easeOut = t => 1 - (1 - clamp(t)) ** 3;
-
-// amount: pocket depth (0–1); arrow, card: entrance progress (0–1); emphasis: lobe opacity.
-function drawCrossing(parts, amount, arrow, card, emphasis) {
-  const key = `${amount}|${arrow}|${card}|${emphasis}`;
-  if (parts.key === key) return; // skip DOM writes through the dwell and final hold
-  parts.key = key;
-  parts.amount = amount;
-  const { lobe, role, membrane, target, glide } = parts;
-  // Only the pocket opens; the dashed seam stays put and the arrow keeps its full shape.
-  const h = (100 * amount).toFixed(2);
-  membrane.setAttribute('d', `M0 0C24 0 28 ${h} 64 ${h}H336C372 ${h} 376 0 400 0`);
-  // Glide along the arrow's own direction (local units; ↑ arrows are mirrored in CSS).
-  parts.arrow.setAttribute('transform', `translate(0 ${(-(1 - arrow) * glide).toFixed(2)})`);
-  parts.arrow.style.opacity = arrow;
-  target.style.opacity = 1 - amount;
-  lobe.style.opacity = Math.min(1, amount * 3);
-  lobe.style.pointerEvents = amount > .9 ? 'auto' : 'none';
-  lobe.style.setProperty('--fx-emphasis', emphasis);
-  role.style.opacity = card;
-  role.style.transform = card < 1 ? `translateY(${((1 - card) * 6).toFixed(2)}px)` : '';
+// Connect the centre of a moving module to a fixed task. Cross-fading two
+// paths keeps both ends attached throughout a handover.
+function connect(path, from, task, opacity) {
+  const to = 100 * task + 50;
+  path.setAttribute('d', `M1 ${from}C60 ${from} 40 ${to} 99 ${to}`);
+  path.style.opacity = opacity;
 }
 
 export function mount(container, opts = {}) {
@@ -207,229 +194,455 @@ export function mount(container, opts = {}) {
   root.className = 'ifig-fig4expand';
   root.setAttribute('role', 'group');
   root.innerHTML = markup();
-  container.append(root);
-  const find = s => root.querySelector(s);
-  const media = matchMedia('(prefers-reduced-motion: reduce)');
-  const hover = matchMedia('(hover: hover) and (pointer: fine)');
-  const toggle = find('.fx-play');
-  const pills = [...root.querySelectorAll('.ifig-chip')];
-  const rows = [...root.querySelectorAll('.fx-row')].map(el => ({
-    el,
-    target: el.querySelector('.fx-target'),
-    lobe: el.querySelector('.fx-lobe'), role: el.querySelector('.fx-role'),
-    arrow: el.querySelector('.fx-arrow path'), membrane: el.querySelector('.fx-membrane path'),
-    // 12 px on screen ≈ 12 viewBox units at the arrow's ~52 px width.
-    glide: 12 * 52 / 46,
-  }));
-  const selection = [...root.querySelectorAll('[data-step]')];
-  const summary = [...root.querySelectorAll('.fx-summary')];
+  container.appendChild(root);
 
-  let reduced = media.matches || !!opts.reducedMotion;
-  let running = !reduced && opts.autoplay !== false;
-  let elapsed = running ? 0 : END + SETTLE;
-  let entered = false, visible = false, held = false, rewindFrom = null;
-  let frame = 0, previous = null, selected = -1, pinned = running ? null : 3, copy;
-  const settled = () => pinned === null && elapsed >= END + SETTLE;
+  const all = selector => [...root.querySelectorAll(selector)];
+  const scene = root.querySelector('.fx-scene');
+  const layers = all('.fx-layer');
+  const tasks = all('.fx-task');
+  const seams = all('.fx-seam');
+  const fills = all('.fx-field > path[data-tone]');
+  const edges = all('.fx-edge');
+  const guides = all('.fx-guide');
+  const links = all('.fx-links path[data-tone]');
+  const branch = root.querySelector('.fx-transfer');
+  const status = root.querySelector('.fx-status');
+  const readout = root.querySelector('.fx-readout');
+  const chips = all('.fx-chip');
+  const toggle = root.querySelector('.fx-toggle');
+  const replay = root.querySelector('.fx-replay');
+  const dot = root.querySelector('.fx-tap');
+  const icons = layers.map(el => el.querySelector('.fx-name svg'));
+  const duties = all('.fx-duty');
+  const methods = all('.fx-method');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let copy, drag, raf, lastTime, intro;
+  let selected = -1, owner = 0, x = 500;
+  let point = 0, edge = 0, speed = 0, edgeSpeed = 0;
 
-  function updateControls() {
-    toggle.setAttribute('aria-pressed', String(running));
-    toggle.querySelector('span').textContent = running ? copy.pause : copy.play;
-    find('.fx-counter').textContent = selected === 3 ? '' : `${copy.beat} ${selected + 1} / 3`;
-    root.classList.toggle('fx-static', reduced);
-    root.classList.toggle('fx-pinned', pinned !== null);
-    // Exposed for the R9 in-view check: idle = frame 0, never started.
-    const host = root.closest('figure') || root;
-    host.dataset.motion = reduced ? 'static' : pinned !== null ? 'pinned' : settled() ? 'done'
-      : !entered && elapsed <= 0 ? 'idle' : frame ? 'run' : 'pause';
-    host.dataset.motionT = Math.round(Math.max(0, Math.min(elapsed, END + SETTLE)));
+  const escapeHtml = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  // The readout strip: a muted prompt at rest, the drag cue while dragging, and the
+  // result sentence (method clause emphasised) while a module is merged.
+  function showHint() {
+    const ready = drag?.moved && drag.destination !== selected;
+    let html, tone = '';
+    if (ready) {
+      html = escapeHtml(copy.snap[drag.destination] || copy.split);
+      tone = String(owner);
+    } else if (selected >= 0) {
+      const method = copy.methods[selected];
+      html = escapeHtml(copy.result[selected]).replace(escapeHtml(method), `<em>${escapeHtml(method)}</em>`);
+      tone = String(selected);
+    } else html = escapeHtml(tour && !tour.done ? copy.tour : copy.hint);
+    if (readout.dataset.html !== html) {
+      readout.dataset.html = html;
+      readout.innerHTML = `<span>${html}</span>`;
+      readout.classList.toggle('is-rest', !tone);
+    }
+    readout.dataset.tone = tone;
   }
 
-  function paint() {
-    const e = elapsed;
-    const step = pinned ?? (e >= END ? 3 : Math.max(0, Math.min(2, Math.floor((e - LEAD) / BEAT))));
-    if (step !== selected) {
-      selected = step;
-      for (const button of selection) {
-        button.setAttribute('aria-pressed', String(Number(button.dataset.step) === step));
-      }
-      updateControls();
-    }
-    rows.forEach((parts, i) => {
-      let amount, arrow, card, emphasis, progress;
-      if (pinned !== null) {
-        // A pinned step shows the full diagram with that step in focus (CSS eases 220 ms).
-        amount = arrow = card = 1;
-        emphasis = pinned === 3 || pinned === i ? 1 : REST;
-        progress = Number(pinned === 3 || pinned === i);
-      } else if (e < 0) {
-        // Replay: fold whatever is open back to the seams over 200 ms.
-        const k = 1 - easeOut((e + REWIND) / REWIND);
-        amount = arrow = card = (rewindFrom?.[i] ?? 0) * k;
-        emphasis = 1;
-        progress = 0;
-      } else {
-        const age = e - start(i);
-        amount = ease(age / REVEAL);
-        arrow = ease((age - 40) / 300);
-        card = ease((age - 120) / 240);
-        progress = clamp((age - REVEAL) / (BEAT - REVEAL));
-        // Earlier steps step back to REST once the next one begins (220 ms), then
-        // everything returns to full emphasis as the tour settles into All 3.
-        const after = e - start(i + 1);
-        emphasis = i < 2 && after > 0 ? 1 - (1 - REST) * easeOut(after / 220) : 1;
-        if (e > END) emphasis += (1 - emphasis) * easeOut((e - END) / SETTLE);
-      }
-      drawCrossing(parts, amount, arrow, card, emphasis);
-      summary[i].style.setProperty('--fx-progress', progress);
+  function describe() {
+    showHint();
+    chips.forEach((el, i) => el.setAttribute('aria-pressed', String(selected === i)));
+    status.textContent = copy.result[selected] || copy.initial;
+    layers.forEach((el, i) => {
+      const active = selected === i;
+      el.disabled = i === TARGET[selected];
+      el.setAttribute('aria-hidden', el.disabled);
+      el.setAttribute('aria-pressed', active);
+      el.setAttribute('aria-label', active
+        ? copy.result[i] + ' ' + copy.reset
+        : [copy.names[i], copy.tasks[i], copy.actions[i]].join(copy === COPY.zh ? '，' : '. '));
     });
-  }
-
-  function tick(now) {
-    if (previous !== null) elapsed += now - previous;
-    previous = now;
-    if (elapsed >= END + SETTLE) {
-      elapsed = END + SETTLE;
-      running = false; // one pass, then rest in All 3
-    }
-    paint();
-    if (running) frame = requestAnimationFrame(tick);
-    else {
-      frame = 0;
-      previous = null;
-      updateControls();
-    }
-  }
-
-  function sync() {
-    const active = running && entered && visible && !held && !document.hidden;
-    if (active && !frame) {
-      previous = null; // first frame after a (re)start advances by 0 ms
-      frame = requestAnimationFrame(tick);
-    }
-    if (!active && frame) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      previous = null;
-    }
-    updateControls();
-  }
-
-  function pause() {
-    running = false;
-    sync();
-  }
-
-  function play() {
-    if (reduced) return;
-    // From a pinned step or the settled All 3 view, Play starts the tour again.
-    if (pinned !== null || settled()) return replay();
-    entered = running = true;
-    held = false;
-    sync();
-  }
-
-  function focusStep(index) {
-    pinned = index;
-    pause();
-    paint();
-  }
-
-  function replay() {
-    if (reduced) return focusStep(3);
-    rewindFrom = pinned !== null ? rows.map(() => 1) : rows.map(p => p.amount ?? 0);
-    elapsed = rewindFrom.some(v => v > 0) ? -REWIND : 0;
-    pinned = previous = null;
-    entered = running = true;
-    held = false;
-    paint();
-    sync();
   }
 
   function setLang(lang) {
-    const zh = lang === 'zh' || lang === 'zh-CN';
-    copy = zh ? COPY.zh : COPY.en;
-    root.lang = zh ? 'zh-CN' : 'en';
+    copy = lang === 'zh' ? COPY.zh : COPY.en;
     root.setAttribute('aria-label', copy.title);
-    find('.fx-steps').setAttribute('aria-label', copy.title);
-    pills[0].textContent = copy.all;
-    find('.fx-replay span').textContent = copy.replay;
-    for (const node of root.querySelectorAll('[data-base]')) node.textContent = copy.base[node.dataset.base];
-    rows.forEach((parts, i) => {
-      const { el, role } = parts;
-      const name = copy.names[i];
-      pills[i + 1].querySelector('.fx-name').textContent = name;
-      pills[i + 1].setAttribute('aria-label', `${name} ${ARROWS[i]}`);
-      el.querySelector('.fx-key strong').textContent = name;
-      el.querySelector('.fx-key em').textContent = copy.layers[i];
-      parts.target.textContent = copy.layers[i === 1 ? 0 : 1];
-      parts.key = null;
-      role.innerHTML = copy.roles[i];
-      const base = i === 2 ? copy.base.slice(2).join(' · ') : copy.base[i];
-      el.setAttribute('aria-label', `${name} · ${copy.layers[i]} · ${base} ${ARROWS[i]} ${parts.target.textContent} · ${role.textContent}`);
-      parts.title = role.querySelector('strong');
-      parts.methods = role.querySelector('span');
-      summary[i].querySelector('.fx-head span').textContent = name;
-      summary[i].querySelector('.fx-description').textContent = role.textContent;
+    chips.forEach((el, i) => {
+      el.querySelector('.fx-chip-name').textContent = copy.steps[i];
+      el.setAttribute('aria-label', [copy.names[i], copy.actions[i]].join(copy === COPY.zh ? '，' : '. '));
     });
-    paint();
-    updateControls();
+    root.querySelector('.fx-steps').setAttribute('aria-label', copy.tour);
+    updateTransport();
+    layers.forEach((el, i) => {
+      el.querySelector('strong').textContent = copy.names[i];
+      tasks[i].querySelector('strong').textContent = copy.tasks[i];
+    });
+    describe();
+    draw();
   }
 
-  function motionChange() {
-    reduced = media.matches || !!opts.reducedMotion;
-    if (reduced) focusStep(3);
-    else updateControls();
+  function draw() {
+    const seam = owner === 2 ? 1 : 0;
+    const target = TARGET[owner];
+    const dir = DIR[owner];
+    const p = clamp(point * .42 + edge * .58);
+    const handover = clamp((p - .22) / .44);
+    const bounds = [0, 1, 2, 3];
+    bounds[seam + 1] += dir * p;
+    const gripY = (seam + 1 + dir * point) * 100;
+    scene.style.setProperty('--grab-x', x / 10 + '%');
+    scene.classList.toggle('is-moving', point > .29 && point < .82);
+
+    seams.forEach((el, i) => {
+      const moving = seam === i;
+      const y = (i + 1) * 100;
+      const line = moving ? boundary(x, gripY, y + dir * edge * 100) : `M0 ${y}H1000`;
+      fills[i].setAttribute('d', line + (i ? 'V300H0Z' : 'V0H0Z'));
+      edges[i].setAttribute('d', line);
+      edges[i].style.opacity = moving ? 1 : 1 - p;
+      edges[i].dataset.tone = moving && point > .001 ? owner : '';
+      guides[i].setAttribute('d', `M${moving ? 415 * handover : 0} ${y}H1000`);
+      el.style.top = `max(18px, ${(moving ? gripY : y) / 3}%)`;
+      el.style.opacity = moving ? 1 : clamp(1 - p * 2.5);
+      el.style.pointerEvents = !moving && p > .3 ? 'none' : '';
+      el.dataset.direction = moving && selected === owner ? (dir > 0 ? 'up' : 'down') : (i ? 'up' : 'both');
+      el.dataset.tone = moving && (selected === owner || point > 0) ? owner : '';
+    });
+
+    // Neon R14 (e3): the row that takes no part in the merge steps back.
+    const quietRow = 3 - owner - target;
+    const quiet = 1 - .48 * clamp((p - .3) / .5);
+    layers.forEach((el, i) => {
+      const y = (bounds[i] + bounds[i + 1]) * 50;
+      const isTarget = i === target;
+      const alpha = isTarget ? clamp(1 - p * 1.9) : 1;
+      const dim = i === quietRow ? quiet : 1;
+      el.firstElementChild.style.opacity = dim;
+      tasks[i].style.opacity = dim;
+      el.style.top = bounds[i] * 100 / 3 + '%';
+      el.style.height = (bounds[i + 1] - bounds[i]) * 100 / 3 + '%';
+      el.style.opacity = alpha;
+      el.style.pointerEvents = alpha ? '' : 'none';
+      const duty = i === owner && p > .5
+        ? copy.layers.slice(Math.min(owner, target), Math.max(owner, target) + 1).join(' + ')
+        : copy.layers[i];
+      if (duties[i].textContent !== duty) duties[i].textContent = duty;
+      duties[i].classList.toggle('is-dual', i === owner && p > .5);
+      const transfer = isTarget ? handover : 0;
+      connect(links[i], y, i, alpha * dim);
+      if (i === owner) {
+        branch.dataset.tone = owner;
+        connect(branch, y, target, handover);
+      }
+
+      const task = tasks[i];
+      task.style.setProperty('--transfer', transfer);
+      task.style.setProperty('--to', `var(--tone-${owner})`);
+      task.style.setProperty('--to-ink', `var(--ink-${owner})`);
+      const text = isTarget ? copy.methods[owner] : '';
+      if (methods[i].textContent !== text) methods[i].textContent = text;
+    });
   }
 
-  root.addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    if (button === toggle) running ? pause() : play();
-    else if (button.matches('.fx-replay')) replay();
-    else focusStep(Number(button.dataset.step));
-  });
-  find('.fx-steps').addEventListener('keydown', event => {
-    const index = pills.indexOf(event.target);
-    const next = { ArrowRight: (index + 1) % 4, ArrowLeft: (index + 3) % 4, Home: 0, End: 3 }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    pills[next].focus();
-    pills[next].click();
-  });
-  // Only deliberate mouse movement over the diagram holds the loop. Scrolling
-  // past with a stationary cursor must not strand the first frame.
-  const board = find('.fx-board');
-  board.addEventListener('pointermove', event => {
-    if (event.pointerType === 'mouse' && hover.matches && running && !held) {
-      held = true;
-      sync();
+  // Keep tension under a stationary finger. On release, the ends catch up.
+  function edgeGoal() {
+    if (!drag?.moved && !intro) return point;
+    const pull = owner === selected ? -1 : 1;
+    return point - pull * .23 * Math.sin(Math.PI * point);
+  }
+
+  // Drive the grabbed point and the ends of the membrane separately. Integrate
+  // in small steps so a slow frame won't fling a boundary past its neighbour.
+  function tick(now) {
+    raf = 0;
+    const held = drag?.moved;
+    const goal = intro ? .27 : selected === owner ? 1 : 0;
+    let dt = Math.min(.048, (now - lastTime) / 1000);
+    lastTime = now;
+    while (dt > 0) {
+      const step = Math.min(dt, 1 / 120);
+      if (!held) {
+        speed += ((goal - point) * 340 - speed * 29) * step;
+        point += speed * step;
+      }
+      edgeSpeed += ((edgeGoal() - edge) * 245 - edgeSpeed * 25) * step;
+      edge += edgeSpeed * step;
+      dt -= step;
     }
-  });
-  board.addEventListener('pointerleave', () => {
-    held = false;
-    sync();
+    const settled = (held || Math.abs(point - goal) + Math.abs(speed) < .004)
+      && Math.abs(edge - edgeGoal()) + Math.abs(edgeSpeed) < .004;
+    if (settled) {
+      if (!held) point = goal;
+      edge = edgeGoal();
+      edgeSpeed = speed = 0;
+      if (!held && !goal && selected !== -1) {
+        owner = selected; // return through the three-layer view when switching modules
+        animate();
+      }
+    } else raf = requestAnimationFrame(tick);
+    draw();
+  }
+
+  function animate() {
+    if (reduce.matches) {
+      cancelAnimationFrame(raf);
+      raf = speed = edgeSpeed = 0;
+      if (drag?.moved) edge = point;
+      else {
+        if (selected !== -1) owner = selected;
+        point = edge = selected < 0 ? 0 : 1;
+      }
+      draw();
+    } else if (!raf) {
+      lastTime = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+  }
+
+  function choose(i) {
+    selected = i;
+    if (point === 0 && i !== -1) owner = i;
+    describe();
+    animate();
+  }
+
+  // The upper seam moves in both directions. Only the controller can take
+  // over the acting layer across the lower seam. A merged seam pulls back.
+  let suppressClick = false;
+  scene.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || drag) return;
+    const handle = e.target.closest('.fx-seam, .fx-layer');
+    if (!handle) return;
+    const box = scene.getBoundingClientRect();
+    suppressClick = false;
+    drag = {
+      id: e.pointerId, startY: e.clientY, height: box.height / 3,
+      layer: layers.indexOf(handle), seam: seams.indexOf(handle),
+      x: clamp((e.clientX - box.left) / box.width) * 1000,
+    };
+    handle.setPointerCapture(e.pointerId);
   });
 
-  setLang(opts.lang);
-  media.addEventListener('change', motionChange);
-  document.addEventListener('visibilitychange', sync);
-  // §C: wait at frame 0 (seams drawn, pockets closed) until the reader arrives;
-  // pause below 5% visible and resume where it stopped.
-  const observer = viewGate(root, inView => {
-    visible = inView;
-    if (inView) entered = true;
-    else held = false;
-    sync();
+  scene.addEventListener('pointermove', e => {
+    if (e.pointerId !== drag?.id) return;
+    const dy = e.clientY - drag.startY;
+    if (!drag.moved && Math.abs(dy) < 4) return;
+    drag.moved = suppressClick = true;
+    scene.classList.add('is-dragging');
+    x = drag.x;
+    const reverse = selected >= 0 && (drag.layer === selected || drag.seam >= 0);
+    const next = reverse ? selected : drag.layer >= 0 ? drag.layer : drag.seam ? 2 : dy > 0 ? 0 : 1;
+    const distance = clamp(dy * DIR[next] * (reverse ? -1 : 1) / drag.height);
+    // A short magnetic finish. Preserve the option to pull back before release.
+    const magnet = clamp((distance - .42) / .42);
+    const travel = distance + (1 - distance) * magnet * magnet * (3 - 2 * magnet);
+    drag.destination = distance >= .44 ? (reverse ? -1 : next) : selected;
+    if (selected >= 0 && !reverse && travel < .5) {
+      owner = selected;
+      point = 1 - 2 * travel;
+    } else {
+      if (owner !== next) edge = edgeSpeed = 0;
+      owner = next;
+      point = reverse ? 1 - travel : selected < 0 ? travel : 2 * travel - 1;
+    }
+    speed = 0;
+    showHint();
+    animate();
   });
+
+  function release(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { moved, destination } = drag;
+    drag = null;
+    scene.classList.remove('is-dragging');
+    if (moved) choose(e.type === 'pointerup' ? destination : selected);
+  }
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) scene.addEventListener(event, release);
+
+  scene.addEventListener('click', e => {
+    if (e.detail && suppressClick) return;
+    const layer = layers.indexOf(e.target.closest('.fx-layer'));
+    const seam = seams.indexOf(e.target.closest('.fx-seam'));
+    if (layer < 0 && seam < 0) return;
+    x = 500;
+    if (layer >= 0) choose(selected === layer ? -1 : layer);
+    else if (selected >= 0) choose(-1);
+    else choose(seam ? 2 : e.clientX < scene.getBoundingClientRect().left + scene.clientWidth / 2 ? 1 : 0);
+  });
+  root.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      stopTour();
+      drag = null;
+      scene.classList.remove('is-dragging');
+      choose(-1);
+    }
+    const layer = layers.indexOf(e.target);
+    if (layer < 0 || !['ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    e.preventDefault();
+    if ((e.key === 'ArrowUp' ? -1 : 1) === DIR[layer]) choose(layer);
+    else if (selected === layer) choose(-1);
+  });
+
+  // ---------------------------------------------------------------- guided tour
+  // Per step: glide 360 ms → tap (merge at +160 ms) → hold → tap (split at +150 ms)
+  // → 650 ms breath. Holds follow the length of each method line (Neon R14 b).
+  const HOLD = [2300, 2600, 2900];
+  const GLIDE = 360, PRESS = 280, PRESS2 = 260, BREATH = 650, FADE = 300;
+  const stepLength = i => GLIDE + PRESS + HOLD[i] + PRESS2 + (i === 2 ? FADE : BREATH);
+  let tour = null, tourRaf = 0, startTimer = 0, inView = false, started = false;
+  const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+
+  function dotTarget(i) {
+    const box = scene.getBoundingClientRect(), r = icons[i].getBoundingClientRect();
+    return [r.right - box.left - 4, r.top - box.top + r.height / 2 + 8];
+  }
+  function placeDot(x, y) { dot.style.translate = `${x}px ${y}px`; }
+  function press(i, dip) {
+    if (reduce.matches) return;
+    dot.animate([{ scale: 1 }, { scale: .8, offset: .5 }, { scale: 1 }], { duration: dip, easing: 'ease-out' });
+    const ring = document.createElement('span');
+    ring.className = 'fx-ripple';
+    ring.dataset.tone = i;
+    ring.style.translate = dot.style.translate;
+    scene.append(ring);
+    const start = parseFloat(getComputedStyle(root).getPropertyValue('--ripple-op')) || .55;
+    ring.animate([{ width: '16px', height: '16px', opacity: start }, { width: '48px', height: '48px', opacity: 0 }],
+      { duration: 440, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => ring.remove();
+    layers[i].firstElementChild.animate([{ scale: 1 }, { scale: .975 }, { scale: 1 }],
+      { duration: dip, easing: 'ease-out' });
+  }
+
+  function updateTransport() {
+    if (!copy) return;
+    const running = !!tour && !tour.done && !tour.paused;
+    toggle.hidden = replay.hidden = reduce.matches;
+    toggle.setAttribute('aria-pressed', String(running));
+    toggle.classList.toggle('is-playing', running);
+    toggle.querySelector('span').textContent = running ? copy.pause : copy.play;
+    replay.querySelector('span').textContent = copy.replay;
+    chips.forEach((el, i) => {
+      const live = !!tour && !tour.done && tour.step === i;
+      el.classList.toggle('is-touring', live);
+    });
+  }
+
+  function startTour() {
+    if (reduce.matches) return;
+    stopTour(true);
+    started = true;
+    const lead = selected >= 0 ? 700 : 0;
+    if (selected >= 0) choose(-1);
+    tour = { t: -lead, step: 0, phase: -1, paused: false, done: false, from: null, last: performance.now() };
+    dot.dataset.tone = 0;
+    root.classList.add('is-touring');
+    showHint();
+    updateTransport();
+    tourRaf = requestAnimationFrame(tourTick);
+  }
+
+  function stopTour(silent) {
+    cancelAnimationFrame(tourRaf);
+    tourRaf = 0;
+    if (tour && !silent) dot.animate([{ opacity: getComputedStyle(dot).opacity }, { opacity: 0 }], { duration: 200 });
+    dot.style.opacity = 0;
+    if (tour) tour.done = true;
+    root.classList.remove('is-touring');
+    chips.forEach(el => el.style.setProperty('--p', 0));
+    if (copy) { showHint(); updateTransport(); }
+  }
+
+  function tourTick(now) {
+    tourRaf = 0;
+    if (!tour || tour.done) return;
+    const dt = Math.min(50, now - tour.last);
+    tour.last = now;
+    if (!tour.paused) tour.t += dt;
+    let t = tour.t, i = 0;
+    while (i < 2 && t >= stepLength(i)) t -= stepLength(i++);
+    if (tour.t >= 0 && i !== tour.step) { tour.step = i; tour.phase = -1; tour.from = null; updateTransport(); }
+    const marks = [0, GLIDE, GLIDE + 160, GLIDE + PRESS + HOLD[i], GLIDE + PRESS + HOLD[i] + 150, stepLength(i)];
+    // Fire each beat once, in order.
+    while (tour.t >= 0 && tour.phase < 5 && t >= marks[tour.phase + 1]) {
+      tour.phase++;
+      if (tour.phase === 0) { tour.from = tour.from || null; dot.dataset.tone = i; }
+      if (tour.phase === 1) press(i, PRESS);
+      if (tour.phase === 2) choose(i);
+      if (tour.phase === 3) press(i, PRESS2);
+      if (tour.phase === 4) choose(-1);
+      if (tour.phase === 5 && i === 2) {
+        tour.done = true;
+        root.classList.remove('is-touring');
+        chips.forEach(el => el.style.setProperty('--p', 0));
+        showHint();
+        updateTransport();
+      }
+    }
+    // The touch-dot glides to the module, then rides with its icon as the layer moves.
+    if (tour.t >= 0) {
+      const [tx, ty] = dotTarget(i);
+      let x = tx, y = ty, op = 1;
+      if (t < GLIDE) {
+        if (!tour.from) tour.from = i === 0 ? [tx, ty] : dotTarget(i - 1);
+        const k = ease(t / GLIDE);
+        x = tour.from[0] + (tx - tour.from[0]) * k;
+        y = tour.from[1] + (ty - tour.from[1]) * k;
+        if (i === 0) op = Math.min(1, t / 220);
+      }
+      if (i === 2 && t > stepLength(2) - FADE) op = Math.max(0, (stepLength(2) - t) / FADE);
+      placeDot(x, y);
+      dot.style.opacity = tour.done ? 0 : op * (t >= GLIDE && t < GLIDE + PRESS ? 1 : .9);
+      chips.forEach((el, k) => el.style.setProperty('--p', k === i ? Math.min(1, t / stepLength(i)) : 0));
+    }
+    if (!tour.done) tourRaf = requestAnimationFrame(tourTick);
+  }
+
+  // Reader input inside the figure hands control over at once.
+  // Input before the autostart cancels it, so the tour never undoes a reader's tap.
+  for (const event of ['pointerdown', 'keydown', 'focusin']) {
+    for (const el of [scene, root.querySelector('.fx-steps')]) el.addEventListener(event, e => {
+      if (event === 'focusin' && !e.target.matches(':focus-visible')) return;
+      started = true;
+      clearTimeout(startTimer);
+      if (tour && !tour.done) stopTour();
+    }, { capture: true });
+  }
+  chips.forEach((el, i) => el.addEventListener('click', () => {
+    if (tour && !tour.done) stopTour();
+    x = 500;
+    choose(selected === i ? -1 : i);
+  }));
+  toggle.addEventListener('click', () => {
+    if (!tour || tour.done) return startTour();
+    tour.paused = tour.userPaused = !tour.paused;
+    tour.hidden = false;
+    tour.last = performance.now();
+    updateTransport();
+  });
+  replay.addEventListener('click', startTour);
+
+  // Start once ≥55% visible (500 ms settle); pause while scrolled away.
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .55;
+    if (inView && !started && !reduce.matches) {
+      clearTimeout(startTimer);
+      startTimer = setTimeout(() => { if (inView && !started) startTour(); }, 500);
+    }
+    if (tour && !tour.done && !tour.userPaused) {
+      if (entry.intersectionRatio < .05) tour.hidden = tour.paused = true;
+      else if (tour.hidden && inView) { tour.hidden = tour.paused = false; tour.last = performance.now(); }
+      updateTransport();
+    }
+  }, { threshold: [0, .05, .55] });
+  function onMotionChange() {
+    if (reduce.matches) stopTour();
+    updateTransport();
+    animate();
+  }
+  reduce.addEventListener('change', onMotionChange);
+  setLang(opts.lang);
+  if (opts.autoplay !== false) observer.observe(scene);
 
   return {
-    setLang, play, pause, replay,
+    setLang,
     destroy() {
+      stopTour(true);
       observer.disconnect();
-      document.removeEventListener('visibilitychange', sync);
-      media.removeEventListener('change', motionChange);
-      visible = running = false;
-      sync();
+      clearTimeout(startTimer);
+      cancelAnimationFrame(raf);
+      reduce.removeEventListener('change', onMotionChange);
       root.remove();
     },
   };

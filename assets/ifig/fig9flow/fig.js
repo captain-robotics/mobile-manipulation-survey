@@ -68,7 +68,7 @@ const copy = {
       "short": {"en": "Reconstruction", "zh": "重建"},
       "scope": {"en": "By source", "zh": "按来源"},
       "cap": {"en": "Reconstruction recovers motion from joint states, registered sensors, or images.", "zh": "重建：从关节状态、已配准传感器或图像中恢复运动。"},
-      "paper": {"en": "For robot demonstrations, odometry supplies the base motion and forward kinematics gives the end-effector pose relative to the base. Together, these signals reveal when the arm retracts to offset base motion even as the gripper remains nearly stationary in the room. Egocentric video alone leaves this decomposition ambiguous.", "zh": "在机器人示教中，里程计提供底盘运动，正运动学给出末端执行器相对底盘的位姿。结合这两类信号，即便夹爪在房间中几乎静止，也能看出手臂何时通过回缩抵消底盘运动；而仅凭第一人称视频，这种分解仍存在歧义。"},
+      "paper": {"en": "For robot demonstrations, odometry supplies the base motion and forward kinematics gives the end-effector pose relative to the base. These signals show when the arm retracts to offset base motion while the gripper stays nearly still in the room. Egocentric video alone leaves this decomposition ambiguous.", "zh": "在机器人示教中，里程计提供底盘运动，正运动学给出末端执行器相对底盘的位姿。这些信号能显示：夹爪在房间中几乎不动时，手臂何时通过回缩来抵消底盘运动；而仅凭第一人称视频，这种分解仍存在歧义。"},
       "labels": {
         "teleop": ["Teleoperation", "遥操作"],
         "simStates": ["Sim. with states", "带状态的仿真"],
@@ -110,7 +110,7 @@ const copy = {
       "short": {"en": "Filtering", "zh": "过滤"},
       "scope": {"en": "All motion data", "zh": "全部运动数据"},
       "cap": {"en": "Filtering checks anomalies and pauses across signals.", "zh": "过滤：跨信号检查异常与停顿。"},
-      "paper": {"en": "A jump in the estimated base pose propagates to the computed end-effector path. Conversely, spinning wheels and a visually stationary chassis may indicate genuine slip. Small movements can carry useful supervision.", "zh": "底盘位姿估计一旦出现跳变，便会传导至据此算得的末端执行器路径。反之，车轮空转而视觉画面中的底盘静止，则可能意味着真实打滑。细微运动也可能蕴含有用的监督信息。"},
+      "paper": {"en": "A jump in the estimated base pose propagates to the computed end-effector path, so the two remain consistent despite the error. Disagreement need not imply a recording error. Spinning wheels on an apparently stationary chassis may indicate slip. Small movements can carry useful supervision.", "zh": "底盘位姿估计一旦出现跳变，便会传导至据此算得的末端执行器路径，因此两者即便都有误差也仍然一致。反过来，两者不一致也未必说明记录出错：车轮空转而底盘看似静止，可能意味着打滑。细微运动也可能蕴含有用的监督信息。"},
       "labels": {
         "jumps": ["Jumps & dropouts", "跳变与丢帧"],
         "jump": ["jump", "跳变"],
@@ -167,7 +167,7 @@ const copy = {
       "short": {"en": "Curation", "zh": "治理"},
       "scope": {"en": "All sources", "zh": "全部来源"},
       "cap": {"en": "Curation validates actions and transitions, retains usable observations, and flags data for repair or quarantine.", "zh": "治理：校验动作与状态转移，保留可用观测，并标记待修复或需隔离的数据。"},
-      "paper": {"en": "An accurate reconstruction of human motion may still be infeasible for the target robot. … A failed attempt can teach a policy about the consequences of an action even when the action is a poor target for imitation. … When only the action labels are unreliable, they can be repaired or set aside while the images and task annotations remain available for training.", "zh": "即便人体运动重建准确，对目标机器人而言仍可能不可行。……一次失败的尝试即便不宜作为模仿目标，也能让策略了解动作的后果。……若仅动作标签不可靠，可修复或搁置这些标签，图像与任务标注仍可用于训练。"},
+      "paper": {"en": "An accurate reconstruction of human motion may still be infeasible for the target robot. … A failed attempt can teach a policy about the consequences of an action even when the action is a poor target for imitation. … Even a successful demonstration may yield unreliable action labels when retargeted to another robot. EgoCraft uses retargeting error to decide which recordings can supervise action prediction. Recordings with larger errors may still support prediction of future images, while failed reconstructions are discarded.", "zh": "即便人体运动重建准确，对目标机器人而言仍可能不可行。……一次失败的尝试即便不宜作为模仿目标，也能让策略了解动作的后果。……即便是成功的示范，重定向到另一台机器人时也可能产生不可靠的动作标签。EgoCraft 依据重定向误差决定哪些录制可用于监督动作预测；误差较大的录制仍可用于预测未来图像，而重建失败的录制则被丢弃。"},
       "labels": {
         "validIn": ["Valid actions or transitions, including failures", "有效的动作或状态转移（含失败）"],
         "validOut": ["Action / Transition Data", "动作 / 状态转移数据"],
@@ -186,8 +186,8 @@ const records = [
 ];
 const outputs = [
   ['Recovery demo + offline-RL transitions', '恢复示教 + 离线 RL 转移'],
-  ['Images + task annotations kept', '保留图像与任务标注'],
-  ['Repair or set aside', '修复或搁置']
+  ['Future-image prediction only', '仅用于未来图像预测'],
+  ['Discard failed reconstructions', '丢弃重建失败的记录']
 ];
 const dwell = [4600,5400,4800,5000,5400,6200,4800];
 const beats = ['t₁','t₂','t₃','t₄'];

@@ -4,7 +4,7 @@
 // viewport (no zoom since 2026-12-21). On phones the viewport becomes a
 // horizontally pannable window with a legibility floor on the scale, and each
 // step pans the window to its region unless the reader has just panned.
-import { chapters, panels, challenges } from './narration.js?v=20261221-r10';
+import { chapters, panels, challenges } from './narration.js?v=20261221-r12';
 
 // R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
 // figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.
@@ -53,6 +53,10 @@ const T = {
   pause: ['Pause', '暂停'],
   replay: ['Replay', '重播'],
   hold: ['Hover pause', '悬停暂停'],
+  // R12 item 4: caption-bar kicker + optional voice narration.
+  kicker: ['Guided tour', '导览'],
+  narrate: ['Narrate', '语音讲解'],
+  narrateAria: ['Read the tour aloud', '朗读导览'],
   global: ['Section view', '全局'],
   chipQ1: ['Q1 · When', 'Q1 · 何时'],
   chipQ2: ['Q2 · How', 'Q2 · 如何'],
@@ -94,15 +98,17 @@ const T = {
 // Sec. 8 card labels as printed in the paper figure; ZH and tooltips follow the narration file.
 const challengeShort = ['Long-Horizon Coordination', 'Whole-Body Dynamics', 'Safety under Uncertainty',
   'Cross-Embodiment Representations', 'Data Scaling & Continual Learning', 'Diagnostic Evaluation'];
-// Radar axes clockwise from the top, values = best reported success (%) in Fig. 13 / Intro.pdf.
+// Radar axes clockwise from the top, values = best reported success (%) in Fig. 13 / Intro.pdf
+// (R12, 21 Dec: "Instruction Generalization" -> "Generalization", 46.2 / 44.6 per appendix Tab. C.1).
+// (R13, 22 Dec: Long-Horizon Planning agent 48.2 -> 60.8, GPT-Ada, as in the 22 Dec Intro.pdf and Tab. C.1.)
 const radar = [
   { key: ['Active Perception', '主动感知'], agent: 40.0, non: null },
   { key: ['Memory', '记忆'], agent: 24.2, non: 16.2 },
   { key: ['Fine Manipulation', '精细操作'], agent: null, non: 31.3 },
   { key: ['Whole-Body Coordination', '全身协同'], agent: null, non: 55.67 },
   { key: ['Human-Robot Interaction', '人机交互'], agent: null, non: 71.79 },
-  { key: ['Instruction Generalization', '指令泛化'], agent: 44.6, non: 60.0 },
-  { key: ['Long-Horizon Planning', '长时程规划'], agent: 48.2, non: 41.2 },
+  { key: ['Generalization', '泛化'], agent: 46.2, non: 44.6 },
+  { key: ['Long-Horizon Planning', '长时程规划'], agent: 60.8, non: 41.2 },
 ];
 
 // ---------------------------------------------------------------- steps
@@ -348,7 +354,7 @@ export function mount(container, opts = {}) {
     <div class="ifig-readout f1-caption">
       <div class="f1-line">
         <div class="f1-script" aria-live="polite" aria-atomic="true">
-          <div class="f1-meta"></div>
+          <div class="f1-meta"><span class="f1-kicker"><i class="f1-eq" aria-hidden="true"><b></b><b></b><b></b></i><span class="f1-kicker-l"></span></span><span class="f1-meta-t"></span></div>
           <div class="f1-sentence"></div>
         </div>
         <a class="ifig-readout-link"></a>
@@ -362,6 +368,7 @@ export function mount(container, opts = {}) {
   const sizer = find('.f1-sizer');
   const pane = find('.f1-window');
   const toggle = find('.f1-play'), prev = find('.f1-prev'), next = find('.f1-next'), restart = find('.f1-replay');
+  const voiceBtn = find('.f1-voice');
   const jump = find('.ifig-readout-link');
   const holdTag = find('.f1-hold');
   const pills = find('.f1-chapters');
@@ -466,7 +473,8 @@ export function mount(container, opts = {}) {
     if (pan && W * c.s + 2 * PAN_GUTTER > vw) x = PAN_GUTTER;
     stage.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${c.s.toFixed(4)})`;
   }
-  function aim(step, instant) {
+  // quick: Replay (R12) caps the flight at 320 ms so the tour restarts at once.
+  function aim(step, instant, quick = false) {
     const to = cameraFor(step);
     if (!cam || instant || reduced || !visible()) {
       flight = null;
@@ -479,7 +487,7 @@ export function mount(container, opts = {}) {
     // Moving between distant local boxes: ease out a little mid-flight.
     const dist = Math.hypot(to.cx - from.cx, to.cy - from.cy) * Math.min(from.s, to.s) / Math.max(vw, vh);
     const bump = clamp(dist * .5, 0, .28) * (Math.min(from.s, to.s) > fitScale() * 1.2 ? 1 : .3);
-    const ms = 620 + 260 * clamp(Math.abs(Math.log(to.s / from.s)) + dist);
+    const ms = Math.min(quick ? 320 : Infinity, 620 + 260 * clamp(Math.abs(Math.log(to.s / from.s)) + dist));
     flight = { from, to, t: 0, ms, bump };
     stage.classList.add('is-flying');
     schedule();
@@ -524,7 +532,7 @@ export function mount(container, opts = {}) {
     const mid = PAN_GUTTER + (r[0] + r[2]) / 2 * s;
     return clamp(mid - viewport.clientWidth / 2, 0, maxLeft());
   }
-  function panTo(step, { instant = false, force = false } = {}) {
+  function panTo(step, { instant = false, force = false, quick = false } = {}) {
     if (!pan) return;
     if (!force && performance.now() - manualAt < MANUAL_MS) return;
     const to = Math.round(panTarget(step));
@@ -532,7 +540,7 @@ export function mount(container, opts = {}) {
     stopPan();
     if (Math.abs(to - from) < 1) return;
     if (instant || reduced || !visible()) { writeLeft(to); edges(); return; }
-    panAnim = { from, to, t0: null, ms: 380 + 260 * clamp(Math.abs(to - from) / Math.max(1, viewport.clientWidth)) };
+    panAnim = { from, to, t0: null, ms: Math.min(quick ? 320 : Infinity, 380 + 260 * clamp(Math.abs(to - from) / Math.max(1, viewport.clientWidth))) };
     const tick = now => {
       panRaf = 0;
       if (!panAnim) return;
@@ -566,7 +574,9 @@ export function mount(container, opts = {}) {
   let hover = false;         // transient pause while a fine pointer moves over the figure
   let inView = false, toured = false, destroyed = false, raf = 0, prevTime = null;
   let holdTimer = 0, resumeTimer = 0;
-  const OVERVIEW_MS = 1800;
+  let elapsed = 0;           // ms into the current step (voice mode timing)
+  // R12 item 3: the first autoplay holds the overview only briefly (was 1800 ms).
+  const OVERVIEW_MS = 600;
 
   function visible() { return !destroyed && inView && !document.hidden; }
   function running() { return mode === 'auto' && !hover && visible() && !reduced; }
@@ -611,6 +621,7 @@ export function mount(container, opts = {}) {
     toggle.setAttribute('aria-label', label);
     toggle.lastChild.textContent = label;
     toggle.hidden = reduced;
+    root.classList.toggle('is-running', running());
     holdTag.textContent = auto && hover ? L(T.hold) : '';
     root.classList.toggle('is-held', auto && hover);
     // Exposed for the R9 in-view check: idle = overview frame, tour not started.
@@ -633,7 +644,9 @@ export function mount(container, opts = {}) {
     progress();
     const count = `${two(index + 1)} / ${two(steps.length)}`;
     find('.f1-counter').textContent = step ? count : L(T.tour);
-    find('.f1-meta').textContent = step
+    find('.f1-kicker').hidden = !step;
+    find('.f1-kicker-l').textContent = L(T.kicker);
+    find('.f1-meta-t').textContent = step
       ? `${count} · ${step.chapter.toUpperCase()} ${step.title[lang]} · §${step.section} ${step.label[lang]}${step.global ? ` · ${L(T.global)}` : ''}`
       : L(T.name);
     find('.f1-sentence').textContent = step ? step[lang] : L(T.intro);
@@ -645,13 +658,18 @@ export function mount(container, opts = {}) {
     transport();
   }
 
-  function seek(i, { instant = false, force = false } = {}) {
+  function seek(i, { instant = false, force = false, quick = false } = {}) {
     index = clamp(i, -1, last);
     fraction = 0;
+    elapsed = 0;
     prevTime = null;
     render();
-    aim(steps[index], instant);
-    panTo(steps[index], { instant, force });
+    aim(steps[index], instant, quick);
+    panTo(steps[index], { instant, force, quick });
+    // Voice: each new step cancels the old utterance; it is read aloud while the tour
+    // runs, or once after an explicit step change (prev/next, chips, track, clicks).
+    stopSpeech();
+    if (voiceOn && index >= 0 && (mode === 'manual' || running())) speak(index);
     schedule();
   }
   // Step controls outside the figure (chips, track, arrows, keys) always bring the
@@ -675,11 +693,122 @@ export function mount(container, opts = {}) {
     toured = false;
     if (index === last && fraction >= 1) seek(0);
     else if (index === -1 && fraction >= 1) seek(0);
+    else if (voiceOn && index >= 0) restartStep();
     transport();
     schedule();
   }
-  function pause() { mode = 'manual'; transport(); schedule(); }
-  function replay() { mode = reduced ? 'manual' : 'auto'; hover = false; toured = false; seek(-1, { force: true }); transport(); }
+  function pause() { mode = 'manual'; stopSpeech(); transport(); schedule(); }
+  // R12 item 3: Replay goes straight to step 1 with a short flight (was: overview,
+  // 1800 ms hold, then step 1), so the progress bar moves on the next frame.
+  function replay() {
+    mode = reduced ? 'manual' : 'auto'; hover = false; toured = false;
+    clearTimeout(holdTimer); clearTimeout(resumeTimer);
+    seek(0, { force: true, quick: true });
+    transport();
+  }
+
+  // ------------------------------------------------ voice narration (R12 item 4)
+  // Optional, off by default: the browser's own speechSynthesis reads each step's
+  // narration.js text. No audio files, no network requests of our own.
+  // Voice narration removed at the PI's request (22 Dec); the tour runs on its timer only.
+  const synth = null;
+  const VOICE_KEY = 'mm-fig1-narrate';
+  let voiceOn = false;
+  try { localStorage.removeItem(VOICE_KEY); } catch { /* storage blocked */ }
+  let speech = { i: -2, done: true };   // utterance state for step speech.i
+  // Novelty / effect voices shipped with macOS; never pick them.
+  const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|princess|superstar|trinoids|whisper|wobble|zarvox|grandma|grandpa|eddy|flo\b|reed|rocko|sandy|shelley|ralph|fred|kathy/i;
+  const PREFERRED = { en: /samantha|ava|allison|susan|zoe|alex|daniel|serena|kate|aria|jenny|guy|libby|sonia|google (us|uk) english/i, zh: /婷婷|美嘉|ting-?ting|lili|yu-?shu|xiaoxiao|yunxi|huihui|google\s*(普通话|mandarin)/i };
+  function pickVoice(l = lang) {
+    if (!synth) return null;
+    const norm = v => (v.lang || '').replace('_', '-').toLowerCase();
+    const want = l === 'zh' ? ['zh-cn', 'cmn-hans-cn', 'cmn-cn'] : ['en-us', 'en-gb'];
+    const score = v => (PREFERRED[l].test(v.name) ? 4 : 0) + (v.localService ? 2 : 0) + (v.default ? 1 : 0)
+      - want.indexOf(norm(v)) * .5 - (NOVELTY.test(v.name) ? 20 : 0);
+    const list = synth.getVoices().filter(v => want.includes(norm(v)));
+    list.sort((a, b) => score(b) - score(a));
+    return list[0] && score(list[0]) > -10 ? list[0] : null;
+  }
+  // Rough spoken length at rate 1, used only to pace the bar while a step is read.
+  const speechEstimate = i => steps[i][lang].length * (lang === 'zh' ? 225 : 60) + 300;
+  function stopSpeech() {
+    const had = speech.u;
+    clearTimeout(speech.guard);
+    speech = { i: -2, done: true };
+    root.classList.remove('is-speaking');
+    if (had && synth) synth.cancel();
+  }
+  function speak(i) {
+    const voice = pickVoice();
+    if (!voice) return;
+    stopSpeech();
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(steps[i][lang]);
+    u.voice = voice; u.lang = voice.lang; u.rate = 1;
+    const est = speechEstimate(i);
+    const s = speech = { i, u, done: false, est, doneAt: 0 };
+    const finish = () => {
+      if (speech !== s || s.done) return;
+      s.done = true; s.doneAt = elapsed;
+      clearTimeout(s.guard);
+      root.classList.remove('is-speaking');
+      schedule();
+    };
+    u.onend = finish;
+    u.onerror = e => {
+      // Our own cancel() reports interrupted/canceled; anything else (e.g. autoplay
+      // policy "not-allowed") falls back to the timed tour for this step.
+      if (e.error === 'not-allowed') armGesture();
+      if (e.error !== 'interrupted' && e.error !== 'canceled') finish();
+    };
+    // Some engines drop onend; never let the tour stall on a lost event.
+    s.guard = setTimeout(finish, est * 2 + 4000);
+    root.classList.add('is-speaking');
+    synth.speak(u);
+  }
+  // Restart the current step (bar and speech) in sync, e.g. after Play or a language switch.
+  function restartStep() {
+    fraction = 0; elapsed = 0; prevTime = null;
+    progress();
+    stopSpeech();
+    if (voiceOn && index >= 0 && (mode === 'manual' || running())) speak(index);
+    schedule();
+  }
+  // Chrome may refuse speech before the first user gesture (voice remembered from a
+  // previous visit, autoplay on scroll). Retry on the next tap/key anywhere.
+  let gestureArmed = false;
+  function armGesture() {
+    if (gestureArmed) return;
+    gestureArmed = true;
+    const retry = () => {
+      gestureArmed = false;
+      removeEventListener('pointerdown', retry, true); removeEventListener('keydown', retry, true);
+      if (!destroyed && voiceOn && running() && index >= 0) setTimeout(() => { if (speech.i !== index || speech.done) restartStep(); }, 0);
+    };
+    addEventListener('pointerdown', retry, true); addEventListener('keydown', retry, true);
+  }
+  function voiceUI() {
+    const ok = !!pickVoice();
+    if (!voiceBtn) { if (!ok) stopSpeech(); return ok; }
+    voiceBtn.hidden = !ok;
+    voiceBtn.setAttribute('aria-pressed', String(voiceOn && ok));
+    voiceBtn.setAttribute('aria-label', L(T.narrateAria));
+    voiceBtn.title = L(T.narrateAria);
+    voiceBtn.lastChild.textContent = L(T.narrate);
+    if (!ok) stopSpeech();
+    return ok;
+  }
+  function setVoice(on) {
+    voiceOn = on;
+    try { localStorage.setItem(VOICE_KEY, on ? '1' : '0'); } catch { /* storage blocked */ }
+    voiceUI();
+    if (!on) { stopSpeech(); schedule(); return; }
+    // Turning it on reads the current step from its start (bar restarts with it).
+    if (index >= 0 && (mode === 'manual' || running())) restartStep();
+  }
+  voiceBtn?.addEventListener('click', () => setVoice(!voiceOn));
+  const onVoices = () => { if (!destroyed) voiceUI(); };
+  synth?.addEventListener?.('voiceschanged', onVoices);
 
   function schedule() {
     const need = visible() && (running() || flight);
@@ -693,7 +822,18 @@ export function mount(container, opts = {}) {
     prevTime = now;
     if (flight) fly(dt);
     if (running()) {
-      fraction = clamp(fraction + dt / duration(index));
+      const min = duration(index);
+      if (voiceOn && index >= 0 && speech.i === index) {
+        // Voice mode: the step ends when its utterance ends, but never before its
+        // usual duration. Until then the bar fills against a speech estimate and
+        // stops short of the end; afterwards it fills the remaining time evenly.
+        elapsed += dt;
+        if (!speech.done) fraction = Math.min(.97, Math.max(fraction, elapsed / Math.max(min, speech.est)));
+        else {
+          const rem = Math.max(min, speech.doneAt + 250) - elapsed;
+          fraction = rem <= 0 ? 1 : fraction + (1 - fraction) * Math.min(1, dt / rem);
+        }
+      } else fraction = clamp(fraction + dt / min);
       progress();
       if (fraction >= 1) {
         if (index < last) seek(index + 1);
@@ -712,6 +852,8 @@ export function mount(container, opts = {}) {
   }
   viewport.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || !fine.matches || mode !== 'auto') return;
+    // While the tour is read aloud, hovering the figure must not cut the speech.
+    if (voiceOn && speech.i >= 0) return;
     // Scrolling under a parked cursor yields zero-movement events: ignore them.
     if (!e.movementX && !e.movementY) return;
     clearTimeout(resumeTimer);
@@ -802,6 +944,9 @@ export function mount(container, opts = {}) {
     restart.setAttribute('aria-label', L(T.replay));
     root.classList.toggle('is-zh', lang === 'zh');
     render();
+    // Voice: cancel the old language and carry on with the same step in the new one.
+    const speaking = speech.i >= 0 && (!speech.done || running());
+    if (voiceUI() && voiceOn && speaking) restartStep();
   }
 
   // ------------------------------------------------ lifecycle
@@ -833,6 +978,10 @@ export function mount(container, opts = {}) {
       mode = 'auto';
       seek(-1, { instant: true });
     }
+    // Voice follows the visibility gate: stop when the figure leaves the viewport or
+    // the tab is hidden; on return the running tour re-reads the current step.
+    if (!visible()) stopSpeech();
+    else if (voiceOn && running() && index >= 0 && speech.i !== index) restartStep();
     prevTime = null;
     schedule();
     transport();
@@ -872,6 +1021,8 @@ export function mount(container, opts = {}) {
     destroy() {
       destroyed = true;
       stopPan();
+      stopSpeech();
+      synth?.removeEventListener?.('voiceschanged', onVoices);
       io.disconnect(); ro.disconnect();
       clearTimeout(holdTimer); clearTimeout(resumeTimer);
       document.removeEventListener('visibilitychange', wake);
@@ -880,7 +1031,7 @@ export function mount(container, opts = {}) {
       root.remove();
     },
     // Test hooks (not used by the page).
-    _state: () => ({ index, mode, hover, fraction, region: steps[index]?.region || 'all', cam: cam && { ...cam }, uid,
+    _state: () => ({ index, mode, hover, fraction, voiceOn, speech: { i: speech.i, done: speech.done, est: speech.est, doneAt: speech.doneAt }, elapsed, region: steps[index]?.region || 'all', cam: cam && { ...cam }, uid,
       pan, scrollLeft: viewport.scrollLeft, maxLeft: maxLeft(), manualAgo: performance.now() - manualAt }),
   };
 }

@@ -1,5 +1,5 @@
-// Fig. 15 — applications in the figure, evidence in Appendix Table B.1.
-import { domains, embodimentZh, taskZh } from './labels.js?v=20261221-r10';
+// Fig. 15 — applications in the figure, evidence in Appendix Table D.1.
+import { domains, embodimentZh, taskZh } from './labels.js?v=20261222-r13';
 
 const sectors = ['Everyday Services', 'Dynamic Interaction', 'Professional Operations'];
 const statuses = ['Demo', 'Field trial', 'Deployed'];
@@ -35,8 +35,8 @@ function photo(src, domain, full = false) {
     ? 'YMin' : 'YMid';
   svg.setAttribute('preserveAspectRatio', align + vertical + ' slice');
   svg.setAttribute('aria-hidden', 'true');
-  image.setAttribute('width', 3601);
-  image.setAttribute('height', 2635);
+  image.setAttribute('width', 3600);
+  image.setAttribute('height', 2182);
   image.setAttribute('href', src);
   svg.append(image);
   return svg;
@@ -202,16 +202,16 @@ export function mount(container, opts = {}) {
   function labels() {
     root.lang = t('en', 'zh-CN');
     root.setAttribute('aria-label', t('Real-world applications', '实际应用'));
-    $('.atlas-kicker').textContent = t('Field dossier · Appendix Table B.1', '应用档案 · 附录表 B.1');
+    $('.atlas-kicker').textContent = t('Field dossier · Appendix Table D.1', '应用档案 · 附录表 D.1');
     $('.atlas-sectors').setAttribute('aria-label', t('Sector', '领域'));
     $('.atlas-statuses').setAttribute('aria-label', t('Deployment status', '部署状态'));
     grid.setAttribute('aria-label', t('Application domains', '应用类别'));
-    list.setAttribute('aria-label', t('Systems in Table B.1', '表 B.1 中的系统'));
+    list.setAttribute('aria-label', t('Systems in Table D.1', '表 D.1 中的系统'));
     $('[data-action="reset"]').textContent = t('Reset', '重置');
-    link.textContent = t('Open Appendix B →', '打开附录 B →');
+    link.textContent = t('Open Appendix D →', '打开附录 D →');
     transport();
     if (!ready) {
-      heading.firstElementChild.textContent = t('Loading Table B.1…', '正在加载表 B.1…');
+      heading.firstElementChild.textContent = t('Loading Table D.1…', '正在加载表 D.1…');
       return;
     }
     root.querySelectorAll('.ifig-chip').forEach(el => {
@@ -538,8 +538,8 @@ export function mount(container, opts = {}) {
 
   labels();
   Promise.all([
-    fetch(new URL('data/tables.json?v=20261221-r10', base), {signal}).then(res => {
-      if (!res.ok) throw Error('Table B.1');
+    fetch(new URL('data/tables.json?v=20261222-r13b', base), {signal}).then(res => {
+      if (!res.ok) throw Error('Table D.1');
       return res.json();
     }),
     hero.decode().catch(() => root.classList.add('no-image')),
@@ -556,7 +556,7 @@ export function mount(container, opts = {}) {
   }).catch(err => {
     if (signal.aborted) return;
     root.setAttribute('aria-busy', 'false');
-    heading.firstElementChild.textContent = t('Table B.1 unavailable', '无法加载表 B.1');
+    heading.firstElementChild.textContent = t('Table D.1 unavailable', '无法加载表 D.1');
     console.warn('[fig14atlas]', err);
   });
 

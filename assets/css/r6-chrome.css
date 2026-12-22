@@ -759,7 +759,7 @@ html[lang="zh-CN"] .clean-figure figcaption { font-size: 13px; line-height: 1.72
 .ql-lead em { font-style: normal; color: var(--ink); font-weight: 600; }
 .questions-lead-head + .q-triptych { margin-top: 18px; }
 
-/* ---------- §J.2 Background comparison of survey lenses ---------- */
+/* ---------- §J.2 Background comparison of survey lenses (R12 ✓/✗ grid) ---------- */
 .survey-compare {
   max-width: var(--prose-w);
   margin: 22px auto 28px;
@@ -767,6 +767,8 @@ html[lang="zh-CN"] .clean-figure figcaption { font-size: 13px; line-height: 1.72
   border-radius: var(--radius-md);
   background: var(--card);
   overflow: hidden;
+  container-type: inline-size;
+  container-name: survey-compare;
 }
 .sc-head {
   display: flex;
@@ -780,41 +782,188 @@ html[lang="zh-CN"] .clean-figure figcaption { font-size: 13px; line-height: 1.72
 }
 .sc-title { font: 650 14px/1.35 var(--font-sans); color: var(--ink); }
 .sc-tag { font: 500 11px/1 var(--font-mono); color: var(--muted); white-space: nowrap; }
+
 .sc-row {
   display: grid;
-  grid-template-columns: 148px minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
-  padding: 11px 16px;
+  grid-template-columns: minmax(152px, 1.02fr) minmax(230px, 1.98fr) 128px 176px;
+  gap: 0 16px;
+  align-items: center;
+  padding: 13px 16px;
   border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.sc-row:last-child { border-bottom: 0; }
-.sc-row > span:first-child { color: var(--ink); font-weight: 600; }
-.sc-row.sc-cols {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  font: 600 11px/1.2 var(--font-mono);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--faint-text);
-}
-.sc-row.sc-cols > span:first-child { color: var(--faint-text); font-weight: 600; }
-html[lang^="zh"] .sc-row.sc-cols { text-transform: none; letter-spacing: 0.04em; font-size: 11px; }
-.sc-row.is-ours {
-  padding-left: 16px;
-  background: color-mix(in srgb, var(--accent) 7%, var(--card));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--accent) 26%, transparent);
   color: var(--ink-body);
 }
-.sc-row.is-ours > span:first-child { color: var(--accent-text); font-weight: 650; }
-@media (max-width: 639.98px) {
-  .sc-row { grid-template-columns: 1fr; gap: 3px; }
-  .sc-row.sc-cols { display: none; }
-  .sc-row > span:nth-child(3)::before { content: "→ "; color: var(--accent-text); }
-  .sc-row > span:nth-child(3) { color: var(--ink-body); }
+.sc-body .sc-row:last-child { border-bottom: 0; }
+.sc-marks { display: contents; }
+
+.sc-row.sc-cols {
+  align-items: end;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--panel) 62%, var(--card));
+  border-bottom: 1px solid var(--stroke);
+  font: 600 11.5px/1.35 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--muted);
 }
+html[data-theme="dark"] .sc-row.sc-cols {
+  background: color-mix(in srgb, var(--panel) 82%, var(--card));
+}
+.sc-row.sc-cols .sc-col-c { text-align: center; text-wrap: balance; }
+
+.sc-lens {
+  font: 600 13.5px/1.4 var(--font-sans);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.sc-focus-cell { min-width: 0; }
+.sc-focus {
+  font: 480 13.5px/1.45 var(--font-sans);
+  color: var(--ink-body);
+  text-wrap: pretty;
+}
+.sc-note {
+  margin-top: 3px;
+  font: 400 12px/1.46 var(--font-sans);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.sc-mark-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.sc-mark-lbl { display: none; }
+.sc-mark-val {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.sc-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.sc-mark.is-yes { color: var(--ink); opacity: 0.82; }
+.sc-mark.is-no { color: color-mix(in srgb, var(--muted) 52%, transparent); }
+html[data-theme="dark"] .sc-mark.is-yes { color: #DCE5F4; opacity: 0.88; }
+html[data-theme="dark"] .sc-mark.is-no { color: color-mix(in srgb, var(--muted) 56%, transparent); }
+
+/* Sole accent mark: This survey (PAC) · Col 4 */
+.sc-mark.is-yes.is-accent {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFFFF;
+  opacity: 1;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+html[data-theme="dark"] .sc-mark.is-yes.is-accent {
+  background: var(--accent-fill, #4263EB);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(91, 134, 247, 0.24);
+}
+.sc-mark-qual {
+  max-width: 120px;
+  font: 450 11px/1.3 var(--font-sans);
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* Row 5: This survey (PAC) */
+.sc-row.is-ours {
+  border-left: 3px solid var(--accent);
+  padding-left: 13px;
+  background: color-mix(in srgb, var(--accent) 5.5%, var(--card));
+  box-shadow: inset 0 1.5px 0 color-mix(in srgb, var(--accent) 28%, transparent);
+}
+html[data-theme="dark"] .sc-row.is-ours {
+  background: color-mix(in srgb, var(--accent) 11%, var(--card));
+  box-shadow: inset 0 1.5px 0 rgba(91, 134, 247, 0.34);
+}
+.sc-row.is-ours .sc-lens { color: var(--accent-text); font-weight: 650; }
+.sc-row.is-ours .sc-focus { color: var(--ink); font-weight: 520; }
+.sc-row.is-ours .sc-note { color: var(--ink-body); }
+
+/* Intermediate desktop (1024px) */
+@container survey-compare (max-width: 780px) {
+  .sc-row {
+    grid-template-columns: minmax(128px, 1fr) minmax(180px, 1.7fr) 110px 148px;
+    gap: 0 12px;
+    padding: 12px 14px;
+  }
+  .sc-row.is-ours { padding-left: 11px; }
+  .sc-row.sc-cols { font-size: 11px; padding: 9px 14px; }
+}
+
+/* Mobile (390px): one card per row with two labelled marks */
+@container survey-compare (max-width: 600px) {
+  .sc-row.sc-cols { display: none; }
+  .sc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    background: var(--panel);
+  }
+  .sc-body .sc-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 13px;
+    border: 1px solid var(--stroke);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  .sc-body .sc-row.is-ours {
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--stroke));
+    border-left: 3px solid var(--accent);
+    padding-left: 11px;
+    background: color-mix(in srgb, var(--accent) 5.5%, var(--card));
+    box-shadow: none;
+  }
+  html[data-theme="dark"] .sc-body .sc-row.is-ours {
+    background: color-mix(in srgb, var(--accent) 11%, var(--card));
+  }
+  .sc-lens { font-size: 14px; font-weight: 650; }
+  .sc-focus { margin-top: 4px; font-size: 13px; }
+  .sc-note { margin-top: 3px; font-size: 12px; }
+  .sc-marks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+  }
+  .sc-mark-cell {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+  }
+  .sc-mark-lbl {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    font: 480 12px/1.38 var(--font-sans);
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .sc-mark-val {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+  }
+  .sc-mark-qual { max-width: 112px; text-align: right; font-size: 11px; }
+}
+
 
 /* ---------- §J.3 Editorial insight asides ---------- */
 .editorial-insight {

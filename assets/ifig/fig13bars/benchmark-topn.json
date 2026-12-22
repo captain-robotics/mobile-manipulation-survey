@@ -358,18 +358,28 @@
   },
   {
    "id": "g",
-   "capability": "Instruction Generalization",
-   "benchmark": "EBench Instruction",
-   "protocol": "26 tasks (19 mobile, 7 tabletop) × 5 episodes",
-   "metric": "Instruction SR",
+   "capability": "Generalization",
+   "benchmark": "EBench Mix",
+   "protocol": "9 ranked systems, 26 tasks (19 mobile, 7 tabletop) × 5 episodes",
+   "metric": "Mix SR",
    "rows": [
     {
      "rank": 1,
+     "method": "GPT-6-Astra (direct)",
+     "family": "Agent",
+     "group": "Agent-based",
+     "sr": 46.2,
+     "srText": "46.2",
+     "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
+     "controlInterface": "EEF and base waypoints"
+    },
+    {
+     "rank": 2,
      "method": "OpenWAM-α",
      "family": "WAM",
      "group": "Non-agent-based",
-     "sr": 60.0,
-     "srText": "60.0",
+     "sr": 44.6,
+     "srText": "44.6",
      "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
      "controlInterface": "Policy actions"
     },
@@ -378,18 +388,8 @@
      "method": "InternW0-Δ",
      "family": "WAM",
      "group": "Non-agent-based",
-     "sr": 52.3,
-     "srText": "52.3",
-     "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
-     "controlInterface": "Policy actions"
-    },
-    {
-     "rank": 3,
-     "method": "Qwen-RobotManip",
-     "family": "VLA",
-     "group": "Non-agent-based",
-     "sr": 51.5,
-     "srText": "51.5",
+     "sr": 44.6,
+     "srText": "44.6",
      "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
      "controlInterface": "Policy actions"
     },
@@ -398,20 +398,20 @@
      "method": "π0.5",
      "family": "VLA",
      "group": "Non-agent-based",
-     "sr": 46.2,
-     "srText": "46.2",
+     "sr": 34.6,
+     "srText": "34.6",
      "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
      "controlInterface": "Policy actions"
     },
     {
      "rank": 5,
-     "method": "GPT-6-Astra (direct)",
-     "family": "Agent",
-     "group": "Agent-based",
-     "sr": 44.6,
-     "srText": "44.6",
+     "method": "Qwen-RobotManip",
+     "family": "VLA",
+     "group": "Non-agent-based",
+     "sr": 33.8,
+     "srText": "33.8",
      "scoreUrl": "https://arxiv.org/html/2610.35832v1#A2.T4",
-     "controlInterface": "EEF and base waypoints"
+     "controlInterface": "Policy actions"
     }
    ]
   }

@@ -97,7 +97,7 @@
 
 /* Focus / dim states (opacity only: no veil, no filter) */
 .ifig-fig1 .f1-stage > [data-region] {
-  transition: opacity 320ms ease, border-color 280ms ease, box-shadow 280ms ease,
+  transition: opacity 220ms ease, border-color 200ms ease, box-shadow 200ms ease,
     background-color 280ms ease, color 280ms ease, transform 320ms cubic-bezier(.2, .7, .2, 1);
 }
 .ifig-fig1[data-mode="global"] .f1-stage > [data-state="dim"] { opacity: .55; }

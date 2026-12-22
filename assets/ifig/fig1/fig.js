@@ -478,9 +478,9 @@ export function mount(container, opts = {}) {
     if (pan && W * c.s + 2 * PAN_GUTTER > vw) x = PAN_GUTTER;
     stage.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${c.s.toFixed(4)})`;
   }
-  // quick: Replay (R12) caps the flight at 320 ms so the tour restarts at once;
+  // quick: Replay (R12) caps the flight at 260 ms so the tour restarts at once;
   // other flights and step pans are capped at FLIGHT_MS (R17: was 620 ms and up).
-  const FLIGHT_MS = 450;
+  const FLIGHT_MS = 340;   // R27: was 450
   function aim(step, instant, quick = false) {
     const to = cameraFor(step);
     if (!cam || instant || reduced || !visible()) {
@@ -494,7 +494,7 @@ export function mount(container, opts = {}) {
     // Moving between distant local boxes: ease out a little mid-flight.
     const dist = Math.hypot(to.cx - from.cx, to.cy - from.cy) * Math.min(from.s, to.s) / Math.max(vw, vh);
     const bump = clamp(dist * .5, 0, .28) * (Math.min(from.s, to.s) > fitScale() * 1.2 ? 1 : .3);
-    const ms = Math.min(quick ? 320 : FLIGHT_MS, 300 + 220 * clamp(Math.abs(Math.log(to.s / from.s)) + dist));
+    const ms = Math.min(quick ? 260 : FLIGHT_MS, 220 + 170 * clamp(Math.abs(Math.log(to.s / from.s)) + dist));
     flight = { from, to, t: 0, ms, bump };
     stage.classList.add('is-flying');
     schedule();
@@ -583,13 +583,15 @@ export function mount(container, opts = {}) {
   let holdTimer = 0, resumeTimer = 0;
   let elapsed = 0;           // ms into the current step (voice mode timing)
   // R12 item 3: the first autoplay holds the overview only briefly (was 1800 ms;
-  // R17: 600 -> 400 ms).
-  const OVERVIEW_MS = 400;
+  // R17: 600 -> 400 ms; R27: 250 ms).
+  const OVERVIEW_MS = 250;
   // R17 (PI, 22 Dec: "too slow"): each step holds just long enough for a fast reader
   // to take in its line (35 ms/char EN, 80 ms/char ZH), never under 1.7 s. Was
   // max(2200 global / 3400 local, 56 or 125 ms/char): tour 86.6 -> ~53 s EN,
   // 66.9 -> ~40 s ZH. Hover/focus still pauses, and Prev/Next skip at any time.
-  const READ_MS = { en: 35, zh: 80 }, MIN_STEP_MS = 1700;
+  // R27 (PI: still a little slow): 35/80 -> 22/50 ms per char, floor 1.7 -> 1.1 s;
+  // tour ~53 -> ~33 s EN, ~40 -> ~25 s ZH.
+  const READ_MS = { en: 22, zh: 50 }, MIN_STEP_MS = 1100;
 
   function visible() { return !destroyed && inView && !document.hidden; }
   function running() { return mode === 'auto' && !hover && visible() && !reduced; }

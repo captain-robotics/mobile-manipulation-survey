@@ -1263,6 +1263,7 @@ html[lang="zh-CN"] .cover-display-sub {
 html[lang^="zh"] .toc-list > li.toc-group-label { text-transform: none; letter-spacing: 0.03em; font-size: 11px; }
 .toc-list > li.toc-group-label.is-act-active { color: var(--accent-text); }
 
+.toc-list li.toc-closing-sep,
 .toc-list li.toc-divider {
   margin-top: 9px;
   padding-top: 8px;

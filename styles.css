@@ -1885,35 +1885,21 @@ html[lang="zh-CN"] .q-triptych-eyebrow {
 .q-triptych-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
+  justify-content: center;
+  margin-bottom: 14px;
 }
 
 .q-triptych-id {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--accent-text);
   transition: color 160ms ease;
 }
 .q-triptych-col:hover .q-triptych-id,
 .q-triptych-col:focus-visible .q-triptych-id {
-  color: var(--accent-text);
-}
-
-/* R17 (Neon §3): quiet "01 / 03" position index (non-interactive; replaces the
-   three dashes, which read as a carousel stepper). */
-.q-triptych-index {
-  font: 500 11.5px/1 var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  color: var(--faint-text);
-  white-space: nowrap;
-}
-.q-triptych-index b {
-  font-weight: 650;
   color: var(--accent-text);
 }
 
@@ -1932,6 +1918,8 @@ html[lang="zh-CN"] .q-triptych-eyebrow {
 html[lang="zh-CN"] .q-triptych-head {
   min-height: 0;
 }
+
+.q-triptych .q-triptych-col .q-triptych-head.q-head { margin-block: 0; }
 
 .q-triptych-rule {
   width: 24px;

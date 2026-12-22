@@ -12,7 +12,7 @@ export const chapters = [
         "kind": "global",
         "region": "q1",
         "en": "Q1 · When is whole-body coordination essential? The left column answers with door opening.",
-        "zh": "问题一 · 何时需要全身协同？左栏以开门为例作答。"
+        "zh": "Q1 · 何时需要全身协同？左栏以开门为例作答。"
       },
       {
         "region": "q1.poor",
@@ -42,7 +42,7 @@ export const chapters = [
         "kind": "global",
         "region": "q2",
         "en": "Q2 · How should it be achieved? First a question of system design (Sec. 3), then of how coordination is learned (Secs. 4–5).",
-        "zh": "问题二 · 如何实现？先讨论系统设计（第 3 节），再探讨协同如何习得（第 4–5 节）。"
+        "zh": "Q2 · 如何实现？先讨论系统设计（第 3 节），再探讨协同如何习得（第 4–5 节）。"
       },
       {
         "kind": "global",
@@ -94,7 +94,7 @@ export const chapters = [
         "kind": "global",
         "region": "q3",
         "en": "Q3 · What benefits does it bring? Task success alone cannot isolate what coordination contributes.",
-        "zh": "问题三 · 带来什么收益？仅凭任务成功率，无法剥离协同的独立贡献。"
+        "zh": "Q3 · 带来什么收益？仅凭任务成功率，无法剥离协同的独立贡献。"
       },
       {
         "region": "q3.benchmarks",

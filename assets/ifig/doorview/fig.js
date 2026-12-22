@@ -1,4 +1,4 @@
-import { createScene } from './scene.js';
+import { createScene } from './scene.js?v=20261222-r20';
 import { limits, pose } from './pose.js';
 
 const text = {

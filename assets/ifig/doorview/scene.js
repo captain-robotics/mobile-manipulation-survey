@@ -148,18 +148,19 @@ export function createScene(canvas, css) {
   scene.add(robot.root);
   const {door,trail,ghost} = buildRoom(scene,css);
   const camera = new THREE.PerspectiveCamera(34,1,.05,12);
+  const FOCUS = vec(.125,.695,.475), VIEW_DIR = vec(-1.85,1.42,2.7).normalize();
   function resize(w,h) {
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     renderer.setSize(w,h,false);
     camera.aspect = w/h;
+    // One fixed viewpoint for all three stances, framed to hold the whole
+    // step-back. It depends on the panel size only, never on mode or angle.
+    camera.position.copy(FOCUS).addScaledVector(VIEW_DIR,Math.max(4.35,4.75/camera.aspect));
+    camera.lookAt(FOCUS);
     camera.updateProjectionMatrix();
   }
   function draw(p, mode) {
     const {a, handle, angle, state} = p;
-    const follow = mode === 'wider' ? (angle / 84) ** 2 : 0;
-    const focus = vec(.35-.45*follow,.695,.44+.07*follow);
-    camera.position.copy(focus).addScaledVector(vec(-1.85,1.42,2.7).normalize(),Math.max(3.96,4.28/camera.aspect));
-    camera.lookAt(focus);
     door.rotation.y = -a;
     robot.root.scale.z = mode === 'planned' ? -robot.root.scale.x : robot.root.scale.x;
     robot.applyState(state,camera.position);

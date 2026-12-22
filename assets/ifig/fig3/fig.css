@@ -354,7 +354,7 @@ html[data-theme="dark"] .ifig-fig3 { --f3-a-ink: var(--f3-a); }
 
 .ifig-fig3 .f3-grid-planning {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.04fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* three equal columns, as in the paper */
   gap: 10px;
   flex: 1;
 }
@@ -364,7 +364,9 @@ html[data-theme="dark"] .ifig-fig3 { --f3-a-ink: var(--f3-a); }
   display: flex;
   flex-direction: column;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--f3-p-head) 26%, var(--box));
+  /* Paper Fig. 3: one bordered panel, same outer edges as Explicit planning */
+  border: 1px solid var(--stroke);
+  background: var(--f3-card-bg);
   padding: 0;
   overflow: hidden;
   min-width: 0;
@@ -373,6 +375,7 @@ html[data-theme="dark"] .ifig-fig3 { --f3-a-ink: var(--f3-a); }
 .ifig-fig3 .f3-agent-group-head {
   padding: 4px 10px;
   background: var(--f3-p-head);
+  border-bottom: 1px solid var(--rail);
   color: var(--f3-p);
   font-size: 12px;
   font-weight: 600;
@@ -382,9 +385,19 @@ html[data-theme="dark"] .ifig-fig3 { --f3-a-ink: var(--f3-a); }
 .ifig-fig3 .f3-agent-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  padding: 6px;
+  gap: 0;
+  padding: 0;
   flex: 1;
+}
+
+/* Sub-panels sit inside the group panel, split by a hairline as in the paper;
+   their border only shows on hover / selection. */
+.ifig-fig3 .f3-family.is-sub {
+  border-color: transparent;
+  border-radius: 0;
+}
+.ifig-fig3 .f3-family.is-sub + .f3-family.is-sub {
+  border-left-color: var(--rail);
 }
 
 .ifig-fig3 .f3-grid-acting {
@@ -396,7 +409,7 @@ html[data-theme="dark"] .ifig-fig3 { --f3-a-ink: var(--f3-a); }
 
 .ifig-fig3 .f3-grid-controlling {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* paper Fig. 3: three equal WBC panels */
   gap: 8px;
   flex: 1;
 }
@@ -734,6 +747,13 @@ html[data-theme="dark"] .ifig-fig3 { --f3-a-ink: var(--f3-a); }
 
   .ifig-fig3 .f3-agent-group {
     background: transparent;
+    border: 0;
+  }
+
+  .ifig-fig3 .f3-family.is-sub:not(.is-selected),
+  .ifig-fig3 .f3-family.is-sub + .f3-family.is-sub:not(.is-selected) {
+    border-color: var(--stroke);
+    border-radius: 6px;
   }
 
   .ifig-fig3 .f3-agent-group-head {

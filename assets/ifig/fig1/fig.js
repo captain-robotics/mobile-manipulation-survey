@@ -4,7 +4,7 @@
 // viewport (no zoom since 2026-12-21). On phones the viewport becomes a
 // horizontally pannable window with a legibility floor on the scale, and each
 // step pans the window to its region unless the reader has just panned.
-import { chapters, panels, challenges } from './narration.js?v=20261221-r12';
+import { chapters, panels, challenges } from './narration.js?v=20261222-r20';
 
 // R9 §C viewport-start gate. on(true) once the figure has held ≥35% visible (tall
 // figures: ≥45% of the viewport) for 120 ms; on(false) when it drops below 5%.

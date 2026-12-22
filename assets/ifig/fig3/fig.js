@@ -676,6 +676,7 @@ export function mount(container, { lang = 'en', imageSrc, siteRoot, autoplay = t
   let cmdIoEl;
   let legendTextEl;
   let agentGroupHeadEl;
+  let planningRow = null;
 
   function selectFamily(layerId, familyId) {
     state.selected[layerId] = familyId;
@@ -834,7 +835,8 @@ export function mount(container, { lang = 'en', imageSrc, siteRoot, autoplay = t
     if (layerId === 'planning') {
       const grid = document.createElement('div');
       grid.className = 'f3-grid-planning';
-      grid.appendChild(createFamilyCard('planning', 'explicit'));
+      const explicitCard = createFamilyCard('planning', 'explicit');
+      grid.appendChild(explicitCard);
 
       const agentGroup = document.createElement('div');
       agentGroup.className = 'f3-agent-group';
@@ -848,6 +850,7 @@ export function mount(container, { lang = 'en', imageSrc, siteRoot, autoplay = t
       );
       agentGroup.append(agentGroupHeadEl, agentCols);
       grid.appendChild(agentGroup);
+      planningRow = { grid, explicitCard, agentHead: agentGroupHeadEl, subCard: agentCols.firstChild };
       methodsWrap.appendChild(grid);
     } else if (layerId === 'acting') {
       const grid = document.createElement('div');
@@ -1138,8 +1141,34 @@ export function mount(container, { lang = 'en', imageSrc, siteRoot, autoplay = t
   // below 5% and resume where the loop stopped.
   let observer = null;
 
+  // Paper Fig. 3: Explicit planning, LLM as Planner and Code as Policy share one
+  // row grid. Match the explicit card's header to "Agent-based methods", its diagram
+  // width to a sub-card, and its diagram top to theirs, so the three
+  // Task goal / model / output rows line up.
+  let alignRaf = 0;
+  function alignPlanningRow() {
+    alignRaf = 0;
+    if (!planningRow || destroyed) return;
+    const { grid, explicitCard, agentHead, subCard } = planningRow;
+    const head = explicitCard.querySelector('.f3-fam-head');
+    const body = explicitCard.querySelector('.f3-fam-body');
+    const svg = body.querySelector('svg');
+    const subSvg = subCard && subCard.querySelector('svg');
+    head.style.minHeight = ''; body.style.paddingTop = ''; body.style.alignItems = ''; svg.style.width = '';
+    if (!subSvg || getComputedStyle(grid).display !== 'grid' || !agentHead.offsetHeight) return;
+    head.style.minHeight = agentHead.getBoundingClientRect().height + 'px';
+    svg.style.width = subSvg.getBoundingClientRect().width + 'px';
+    body.style.alignItems = 'flex-start';
+    const dy = subSvg.getBoundingClientRect().top - svg.getBoundingClientRect().top;
+    body.style.paddingTop = Math.max(0, parseFloat(getComputedStyle(body).paddingTop) + dy) + 'px';
+  }
+  const scheduleAlign = () => { if (!alignRaf) alignRaf = requestAnimationFrame(alignPlanningRow); };
+  const alignRo = typeof ResizeObserver === 'function' && planningRow ? new ResizeObserver(scheduleAlign) : null;
+  if (alignRo) { alignRo.observe(planningRow.grid); alignRo.observe(planningRow.agentHead); alignRo.observe(planningRow.subCard); }
+
   applyTexts();
   resetPulse();
+  scheduleAlign();
   observer = viewGate(root, inView => {
     state.visible = inView;
     if (inView && !state.started && !state.paused) {
@@ -1155,11 +1184,14 @@ export function mount(container, { lang = 'en', imageSrc, siteRoot, autoplay = t
     setLang(nextLang) {
       state.lang = nextLang === 'zh' ? 'zh' : 'en';
       applyTexts();
+      scheduleAlign();
     },
     play, pause, replay,
     destroy() {
       destroyed = true;
       observer?.disconnect();
+      alignRo?.disconnect();
+      cancelAnimationFrame(alignRaf);
       document.removeEventListener('visibilitychange', sync);
       reducedMotionMq.removeEventListener('change', motionChanged);
       cancelAnimationFrame(raf);

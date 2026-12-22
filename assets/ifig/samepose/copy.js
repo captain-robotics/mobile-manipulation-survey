@@ -4,7 +4,7 @@ export const copy = {
   "en": {
     "kicker": "Interactive · same gripper pose, different bodies",
     "title": "One gripper pose, four whole-body postures",
-    "lead": "A task-space action fixes only where the gripper should be. Here the same grasp on the same object is reached from four whole-body configurations—different base stances, lift heights, waist pitches, and arm postures. A policy that outputs this gripper pose leaves the choice among them to the whole-body controller; a joint-space policy has to commit to one of them itself.",
+    "lead": "Put the gripper on the same handle, in exactly the same pose, and the robot still has more than one way to stand. The four whole-body postures below all reach the same grasp: the base stops in a different place, the lift rises to a different height, the waist leans forward by a different amount, and the arm bends differently. <strong>A task-space action only says where the gripper must end up</strong>, so which of the four to use is left to the whole-body controller. <strong>A joint-space action sets every joint angle itself</strong>, so the policy has already picked one of them.",
     "postures": [
       {
         "id": "A",
@@ -61,7 +61,7 @@ export const copy = {
   "zh": {
     "kicker": "交互演示 · 同一夹爪位姿，不同身体构型",
     "title": "同一夹爪位姿，四种全身姿态",
-    "lead": "任务空间动作仅规定夹爪的目标位姿。此处，针对同一物体上的同一抓取位姿，机器人可通过四种全身构型实现——各自的底盘站位、升降高度、腰部前倾与手臂姿态均不相同。输出该夹爪位姿的策略，便将构型取舍交由全身控制器完成；而关节空间策略则必须自行选定其中一种。",
+    "lead": "让机器人把夹爪放到同一个把手上、摆成完全相同的姿态，它的站法也不止一种。下面四种全身姿态抓的都是同一处：底盘停的位置不同，升降柱抬到不同高度，腰部前倾的幅度不同，手臂弯曲的方式也不同。<strong>任务空间动作只规定夹爪最终要到哪里</strong>，四种站法选哪一种，交给全身控制器去定；<strong>关节空间动作则直接给出每个关节的角度</strong>，等于策略自己已经选定了其中一种。",
     "postures": [
       {
         "id": "A",

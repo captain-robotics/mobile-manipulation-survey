@@ -1367,6 +1367,8 @@ html[data-theme="dark"] .s6-bench-table td.s6-mcell.is-hit {
 
 .s6-radar-lbl { cursor: pointer; }
 .s6-radar-lbl:focus-visible text { text-decoration: underline; }
+/* R17 #18: invisible per-capability hover/tap slice under the dots and labels */
+.s6-radar-hit { cursor: pointer; pointer-events: all; }
 
 .s6-radar-pulse {
   transform-box: fill-box;

@@ -48,7 +48,9 @@
 .ifig-fig2grow .f2g-art[data-f2g-pac="planning"] .f2g-bud-body[data-layer="planning"],
 .ifig-fig2grow .f2g-art[data-f2g-pac="acting"] .f2g-bud-body[data-layer="acting"],
 .ifig-fig2grow .f2g-art[data-f2g-pac="controlling"] .f2g-bud-body[data-layer="controlling"] { opacity: 1; }
-.ifig-fig2grow .f2g-ring { fill: none; stroke: var(--highlight); }
+/* R17 (Neon §4): the growth ring and 2-layer flash use the UI accent, so gold now
+   belongs only to the Dec 2026 lit stars. */
+.ifig-fig2grow .f2g-ring { fill: none; stroke: var(--accent); }
 .ifig-fig2grow .f2g-star {
   fill: var(--highlight);
   stroke: var(--page);
@@ -56,8 +58,13 @@
   stroke-linejoin: round;
   paint-order: stroke;
 }
-.ifig-fig2grow .f2g-art:not(.is-settled) :is(.f2g-dec-star, .f2g-dec-outline),
-.ifig-fig2grow .f2g-art.is-settled .f2g-pin-dec > .f2g-star {
+.ifig-fig2grow .f2g-flash { fill: var(--accent); }
+/* "All 3 layers" PAC triad: in-figure pins and the toolbar key share one glyph. */
+.ifig-fig2grow .f2g-triad-back { fill: var(--page); stroke: var(--stroke); stroke-width: 1; }
+.ifig-fig2grow .f2g-triad-p { fill: var(--pac-p); }
+.ifig-fig2grow .f2g-triad-a { fill: var(--pac-a); }
+.ifig-fig2grow .f2g-triad-c { fill: var(--pac-c); }
+.ifig-fig2grow .f2g-art:not(.is-settled) :is(.f2g-dec-star, .f2g-dec-outline) {
   display: none;
 }
 .ifig-fig2grow .f2g-dec-outline {
@@ -137,6 +144,7 @@ html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
   --page: var(--fig-mat);
   --box: var(--fig-mat);
   --accent: #4263EB;
+  --stroke: #DFE5ED;
   --highlight: #C18024;
   --grid: #D7DFEB;
   --muted: #59677B;
@@ -237,7 +245,6 @@ html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
   color: var(--muted);
   white-space: nowrap;
 }
-.ifig-fig2grow .f2g-key svg { color: var(--highlight); }
 .ifig-fig2grow .f2g-dec-key[hidden] { display: inline-flex; visibility: hidden; }
 .ifig-fig2grow .f2g-dec-key svg { overflow: visible; filter: var(--star-glow-shadow); }
 .ifig-fig2grow .f2g-dec-key .star-rays { fill: var(--star-fill); stroke: var(--star-stroke); stroke-width: .85; paint-order: stroke; }
@@ -297,8 +304,9 @@ html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
   .ifig-fig2grow .timeline-pac-pills { gap: 2px; max-width: 290px; grid-column: 1 / -1; }
   .ifig-fig2grow .timeline-pac-pills .sel-btn { padding: 4px 6px; gap: 4px; min-height: 36px; font-size: 12px; }
   .ifig-fig2grow .sel-btn .cnt { margin-left: 1px; }
-  .ifig-fig2grow .timeline-filter-meta { grid-row: 3; grid-column: 2; }
-  .ifig-fig2grow .f2g-key { font-size: 10.5px; gap: 3px; }
+  /* R17: both keys side by side on one full-width row; the swipe hint moves below. */
+  .ifig-fig2grow .timeline-filter-meta { grid-row: 3; grid-column: 1 / -1; flex-flow: row wrap; justify-content: flex-start; align-items: center; column-gap: 10px; }
+  .ifig-fig2grow .f2g-key { font-size: 11px; gap: 4px; }
   .ifig-fig2grow .f2g-summary {
     position: absolute;
     width: 1px;
@@ -313,8 +321,8 @@ html[data-theme="dark"] .ifig-fig2grow .f2g-pane {
   .ifig-fig2grow .f2g-transport .ifig-btn { padding-inline: 7px; gap: 4px; min-width: 68px; }
   .ifig-fig2grow .f2g-swipe {
     display: block;
-    grid-column: 1;
-    grid-row: 3;
+    grid-column: 1 / -1;
+    grid-row: 4;
     font: 400 11px/1.5 var(--font-mono);
     color: var(--muted);
   }

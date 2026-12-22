@@ -114,6 +114,14 @@
     return m ? Number(m[1]) : null;
   }
 
+  // R17 #17: sort key for Table 1 "Tasks ↓". Leading number of the tasks field
+  // ('1,000' → 1000, '2ᶠ' → 2); '>100' ranks just above an exact 100; '—' → null (sorted last).
+  function taskSortKey(t) {
+    const n = parseTaskCount(t);
+    if (n == null) return null;
+    return /^\s*>/.test(String(t)) ? n + 0.5 : n;
+  }
+
   function radiusForTasks(n) {
     if (n == null) return 4.0;
     return 4.6 + Math.pow(Math.log10(Math.max(1, n)), 1.10) * 4.0;
@@ -670,7 +678,7 @@
     pickedBenchNames: new Set(),
     pickedOnly: false,
     searchQuery: '',
-    sortBy: 'year_asc',
+    sortBy: 'year_desc',
     expandedGroups: new Set(['comp', 'eff', 'safe', 'acc', 'adapt']),
     guideTab: 'dims',
     hoveredBenchIdx: -1,
@@ -681,6 +689,10 @@
     radarFilter: 'all',
     autoTour: true,
     autoTourTimer: 0,
+    radarHoverHold: false,
+    radarFocusHold: false,
+    radarHoverTimer: 0,
+    radarHoverPending: -1,
     rafId: 0,
     lastFrameMs: 0,
     visible: false,
@@ -1589,6 +1601,16 @@
       rows = [...rows].sort((a, b) => benchDateStr(a).localeCompare(benchDateStr(b)) || benchMetricCount(b) - benchMetricCount(a));
     } else if (s6.sortBy === 'coverage') {
       rows = [...rows].sort((a, b) => benchMetricCount(b) - benchMetricCount(a) || benchDateStr(b).localeCompare(benchDateStr(a)));
+    } else if (s6.sortBy === 'tasks_desc') {
+      // R17 #17: tasks ↓, ties → newest first, then most metrics; unreported ('—') last.
+      rows = [...rows].sort((a, b) => {
+        const ta = taskSortKey(a.tasks), tb = taskSortKey(b.tasks);
+        if (ta == null || tb == null) {
+          if (ta != null) return -1;
+          if (tb != null) return 1;
+        } else if (tb !== ta) return tb - ta;
+        return benchDateStr(b).localeCompare(benchDateStr(a)) || benchMetricCount(b) - benchMetricCount(a);
+      });
     }
 
     const dims = [
@@ -1641,6 +1663,9 @@
     const yearIcon = s6.sortBy === 'year_desc' ? '↓' : (s6.sortBy === 'year_asc' ? '↑' : '↕');
     const yearActive = s6.sortBy === 'year_desc' || s6.sortBy === 'year_asc';
     const yearThBtn = `<button type="button" class="s6-th-btn s6-th-sort${yearActive ? ' is-active' : ''}" id="sec6YearSortBtn" title="${zh ? '点击切换年份正序/倒序' : 'Toggle year ascending / descending'}">${zh ? '年份' : 'Year'} <i class="s6-th-caret">${yearIcon}</i></button>`;
+    const tasksActive = s6.sortBy === 'tasks_desc';
+    const tasksThBtn = `<button type="button" class="s6-th-btn s6-th-sort${tasksActive ? ' is-active' : ''}" id="sec6TasksSortBtn" aria-pressed="${tasksActive}" title="${zh ? '按任务数从多到少排序（同数按年份从新到旧；未报告者置后）' : 'Sort by number of tasks, most first (ties: newest first; unreported last)'}">${zh ? '任务' : 'Tasks'} <i class="s6-th-caret">${tasksActive ? '↓' : '↕'}</i></button>`;
+    const sortAttr = { year: yearActive ? ` aria-sort="${s6.sortBy === 'year_desc' ? 'descending' : 'ascending'}"` : '', tasks: tasksActive ? ' aria-sort="descending"' : '' };
 
     const thead = document.getElementById('sec6BenchThead');
     if (thead) {
@@ -1663,10 +1688,10 @@
           <tr class="s6-th-groups">
             <th rowspan="2" class="td-c" style="width:28px;"><input type="checkbox" class="s6-row-chk" id="sec6ChkAll" ${allRowsPicked ? 'checked' : ''} aria-label="${zh ? '全选' : 'Select visible rows'}" /></th>
             <th rowspan="2">${zh ? `评测基准 (${s6.benchmarks.length})` : `Benchmark (${s6.benchmarks.length})`}</th>
-            <th rowspan="2" class="td-c">${yearThBtn}</th>
+            <th rowspan="2" class="td-c"${sortAttr.year}>${yearThBtn}</th>
             <th rowspan="2" class="td-c">${zh ? '本体' : 'Emb.'}</th>
             <th rowspan="2" class="td-c">${zh ? '环境' : 'Set'}</th>
-            <th rowspan="2" class="td-c">${zh ? '任务' : 'Tasks'}</th>
+            <th rowspan="2" class="td-c"${sortAttr.tasks}>${tasksThBtn}</th>
             ${gCells}
           </tr>
           <tr class="s6-th-sub">${subCells}</tr>
@@ -1680,10 +1705,10 @@
           <tr>
             <th class="td-c" style="width:28px;"><input type="checkbox" class="s6-row-chk" id="sec6ChkAll" ${allRowsPicked ? 'checked' : ''} aria-label="${zh ? '全选' : 'Select visible rows'}" /></th>
             <th>${zh ? `评测基准 (${s6.benchmarks.length})` : `Benchmark (${s6.benchmarks.length})`}</th>
-            <th class="td-c">${yearThBtn}</th>
+            <th class="td-c"${sortAttr.year}>${yearThBtn}</th>
             <th class="td-c">${zh ? '本体' : 'Emb.'}</th>
             <th class="td-c">${zh ? '环境' : 'Set'}</th>
-            <th class="td-c">${zh ? '任务' : 'Tasks'}</th>
+            <th class="td-c"${sortAttr.tasks}>${tasksThBtn}</th>
             ${gCells}
           </tr>
         `;
@@ -1697,6 +1722,13 @@
       });
       thead.querySelector('#sec6YearSortBtn')?.addEventListener('click', () => {
         s6.sortBy = s6.sortBy === 'year_desc' ? 'year_asc' : (s6.sortBy === 'year_asc' ? 'default' : 'year_desc');
+        const sortSel = document.getElementById('sec6BenchSort');
+        if (sortSel) sortSel.value = s6.sortBy;
+        renderEnhancedBenchmarksTable();
+      });
+      thead.querySelector('#sec6TasksSortBtn')?.addEventListener('click', () => {
+        // R17 #17: toggle tasks ↓ on/off; off returns to the default (year ↓, newest first).
+        s6.sortBy = s6.sortBy === 'tasks_desc' ? 'year_desc' : 'tasks_desc';
         const sortSel = document.getElementById('sec6BenchSort');
         if (sortSel) sortSel.value = s6.sortBy;
         renderEnhancedBenchmarksTable();
@@ -2120,6 +2152,16 @@
     if (showNonAgentEnv) drawInterrupted('nonagent', nonStroke, '');
     if (showAgentEnv) drawInterrupted('agent', agentStroke, '6 4');
 
+    // R17 #18: one invisible hover/tap sector per capability (drawn under dots and labels), so resting the
+    // pointer anywhere on an axis's slice of the radar switches the inspector to that capability.
+    const hitR = maxR + 10;
+    RADAR_AXES.forEach((_, i) => {
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / RADAR_AXES.length;
+      const b1 = ang - halfStep, b2 = ang + halfStep;
+      const q = (rr, a) => `${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`;
+      html += `<path class="s6-radar-hit" data-ax-hit="${i}" aria-hidden="true" fill="transparent" d="M ${q(r0, b1)} L ${q(hitR, b1)} A ${hitR} ${hitR} 0 0 1 ${q(hitR, b2)} L ${q(r0, b2)} A ${r0} ${r0} 0 0 0 ${q(r0, b1)} Z"/>`;
+    });
+
     // Plot all 35 Table C.1 entries strictly along TRUE heptagon equal-SR contours (zero radial distortion!)
     RADAR_AXES.forEach((ax, i) => {
       const offsets = computeContourOffsets(ax.entries, ax);
@@ -2183,12 +2225,7 @@
     svg.innerHTML = html;
 
     svg.querySelectorAll('[data-ax-select]').forEach(g => {
-      const pick = () => {
-        s6.activeAxis = Number(g.dataset.axSelect);
-        s6.autoTour = false;
-        syncRadarTourBtn();
-        renderRadarStudio();
-      };
+      const pick = () => selectRadarAxis(Number(g.dataset.axSelect), { pin: true });
       g.addEventListener('click', pick);
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     });
@@ -2213,12 +2250,10 @@
         tip.classList.add('is-show');
       });
       dot.addEventListener('mouseleave', () => tip?.classList.remove('is-show'));
-      dot.addEventListener('click', () => {
-        s6.activeAxis = Number(dot.dataset.ax);
-        s6.autoTour = false;
-        syncRadarTourBtn();
-        renderRadarStudio();
-      });
+      dot.addEventListener('click', () => selectRadarAxis(Number(dot.dataset.ax), { pin: true }));
+    });
+    svg.querySelectorAll('[data-ax-hit]').forEach(h => {
+      h.addEventListener('click', () => selectRadarAxis(Number(h.dataset.axHit), { pin: true }));
     });
   }
 
@@ -2313,12 +2348,101 @@
     }).join('');
 
     deck.querySelectorAll('.s6-ax-card').forEach(btn => {
-      btn.addEventListener('click', () => {
-        s6.activeAxis = Number(btn.dataset.ax);
-        s6.autoTour = false;
-        syncRadarTourBtn();
-        renderRadarStudio();
-      });
+      btn.addEventListener('click', () => selectRadarAxis(Number(btn.dataset.ax), { pin: true }));
+    });
+  }
+
+  /* R17 #18: one entry point for switching the Fig. 13 capability.
+     pin = explicit click/tap/Enter → also stops the auto-tour (as before).
+     Hover / keyboard focus call it without pin: the tour is only paused while the pointer or focus is inside.
+     The radar SVG and the axis deck are re-rendered with innerHTML, so keyboard focus is restored to the
+     equivalent new element afterwards (otherwise Tab order would reset to <body>). */
+  const RADAR_HOVER_INTENT_MS = 120;
+  function selectRadarAxis(i, { pin = false } = {}) {
+    if (!Number.isInteger(i) || i < 0 || i >= RADAR_AXES.length) return;
+    clearTimeout(s6.radarHoverTimer);
+    s6.radarHoverPending = -1;
+    if (pin && s6.autoTour) {
+      s6.autoTour = false;
+      syncRadarTourBtn();
+    }
+    if (i === s6.activeAxis && !pin) return;
+    const ae = document.activeElement;
+    let refocusSel = '';
+    if (ae && ae.matches?.('#sec6RadarSvg [data-ax-select]')) refocusSel = `#sec6RadarSvg [data-ax-select="${ae.dataset.axSelect}"]`;
+    else if (ae && ae.matches?.('#sec6AxisDeck .s6-ax-card')) refocusSel = `#sec6AxisDeck .s6-ax-card[data-ax="${ae.dataset.ax}"]`;
+    s6.activeAxis = i;
+    s6.autoTourTimer = 0;
+    renderRadarStudio();
+    if (refocusSel) document.querySelector(refocusSel)?.focus({ preventScroll: true });
+  }
+
+  function radarAxisFromTarget(t) {
+    const el = t && t.closest ? t.closest('[data-ax-select], [data-ax-hit], .s6-radar-dot[data-ax], .s6-ax-card[data-ax]') : null;
+    if (!el) return -1;
+    const v = el.dataset.axSelect ?? el.dataset.axHit ?? el.dataset.ax;
+    const n = Number(v);
+    return Number.isInteger(n) ? n : -1;
+  }
+
+  function bindRadarHover() {
+    const grid = document.querySelector('#benchmark-results .s6-radar-grid');
+    if (!grid || grid.dataset.hoverBound) return;
+    grid.dataset.hoverBound = '1';
+    const tip = document.getElementById('sec6RadarTip');
+    const cancelPending = () => { clearTimeout(s6.radarHoverTimer); s6.radarHoverPending = -1; };
+    const isTouch = e => e.pointerType === 'touch';
+
+    // Pause the auto-tour while a mouse/pen is anywhere over the radar, deck or inspector.
+    grid.addEventListener('pointerenter', e => {
+      if (isTouch(e)) return;
+      s6.radarHoverHold = true;
+    });
+    grid.addEventListener('pointerleave', e => {
+      if (isTouch(e)) return;
+      cancelPending();
+      s6.radarHoverHold = false;
+      s6.autoTourTimer = 0; // resume with a full dwell on the capability the user left on
+      tip?.classList.remove('is-show');
+    });
+
+    // Hover intent: switch after the pointer rests ~120 ms on a capability (label, dot, slice or card).
+    grid.addEventListener('pointerover', e => {
+      if (isTouch(e)) return;
+      const i = radarAxisFromTarget(e.target);
+      if (i < 0) { cancelPending(); return; }
+      if (i === s6.radarHoverPending) return;
+      cancelPending();
+      if (i === s6.activeAxis) return;
+      s6.radarHoverPending = i;
+      s6.radarHoverTimer = setTimeout(() => selectRadarAxis(i), RADAR_HOVER_INTENT_MS);
+    });
+
+    // The SVG is rebuilt on every switch, so a dot can be replaced under the pointer without a mouseleave;
+    // hide the dot tooltip whenever the pointer is not over a dot.
+    grid.addEventListener('pointermove', e => {
+      if (tip && !isTouch(e) && !(e.target.closest && e.target.closest('.s6-radar-dot'))) tip.classList.remove('is-show');
+    }, { passive: true });
+
+    // Keyboard focus behaves like hover: focusing a label or card shows it at once and pauses the tour.
+    // Mouse/touch focus (not :focus-visible) is left to the click handler, which also pins the choice.
+    grid.addEventListener('focusin', e => {
+      let kb = true;
+      try { kb = e.target.matches(':focus-visible'); } catch (_) { /* old browsers: treat as keyboard */ }
+      if (!kb) return;
+      s6.radarFocusHold = true;
+      const i = radarAxisFromTarget(e.target);
+      if (i >= 0 && i !== s6.activeAxis) selectRadarAxis(i);
+    });
+    grid.addEventListener('focusout', e => {
+      if (e.relatedTarget && grid.contains(e.relatedTarget)) return;
+      // The focused node may just be getting replaced by a re-render; check again after it settles.
+      setTimeout(() => {
+        if (!grid.contains(document.activeElement)) {
+          s6.radarFocusHold = false;
+          s6.autoTourTimer = 0;
+        }
+      }, 0);
     });
   }
 
@@ -2351,7 +2475,7 @@
       syncVideoUI();
       paintAtlasCanvas();
 
-      if (s6.autoTour && !reducedMotion()) {
+      if (s6.autoTour && !s6.radarHoverHold && !s6.radarFocusHold && !reducedMotion()) {
         s6.autoTourTimer += dt;
         if (s6.autoTourTimer >= 5.5) {
           s6.autoTourTimer = 0;
@@ -2526,10 +2650,21 @@
 
     const sortSel = document.getElementById('sec6BenchSort');
     if (sortSel) {
-      sortSel.options[0].textContent = zh ? '年份 ↑（最早）' : 'Year ↑ (Oldest)';
-      sortSel.options[1].textContent = zh ? '年份 ↓（最新）' : 'Year ↓ (Newest)';
-      sortSel.options[2].textContent = zh ? '按本体分组' : 'By Embodiment';
-      sortSel.options[3].textContent = zh ? '指标覆盖 ↓' : 'Most Metrics ↓';
+      // R17 #17: newest first is the default, so list it first; add "Tasks ↓" next to the year sorts.
+      const sortLabels = [
+        ['year_desc', 'Year ↓ (Newest)', '年份 ↓（最新）'],
+        ['year_asc', 'Year ↑ (Oldest)', '年份 ↑（最早）'],
+        ['tasks_desc', 'Tasks ↓ (Most)', '任务数 ↓（最多）'],
+        ['default', 'By Embodiment', '按本体分组'],
+        ['coverage', 'Most Metrics ↓', '指标覆盖 ↓'],
+      ];
+      sortLabels.forEach(([val, en, zhLbl]) => {
+        let opt = Array.from(sortSel.options).find(o => o.value === val);
+        if (!opt) { opt = document.createElement('option'); opt.value = val; }
+        opt.textContent = zh ? zhLbl : en;
+        opt.defaultSelected = val === 'year_desc';
+        sortSel.appendChild(opt);
+      });
       sortSel.value = s6.sortBy;
     }
 
@@ -2767,10 +2902,7 @@
       s6.autoTourTimer = 0;
       syncRadarTourBtn();
     });
-    const radarStage = document.getElementById('sec6RadarStage');
-    if (radarStage) {
-      radarStage.addEventListener('mouseenter', () => { s6.autoTourTimer = 0; });
-    }
+    bindRadarHover();
 
     const tableWrap = document.querySelector('#panel-bench .s6-full-table-wrap');
     if (tableWrap) {

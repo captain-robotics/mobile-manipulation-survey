@@ -54,7 +54,7 @@
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 .ifig-fig4expand .fx-steps,
 .ifig-fig4expand .fx-transport { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -68,8 +68,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 32px;
-  padding: 0 10px;
+  height: 34px;
+  padding: 0 11px;
   border: 1px solid var(--stroke);
   border-radius: 8px;
   background: var(--card);
@@ -84,14 +84,16 @@
   color: var(--dark); /* R16 #1 (Neon): AA on the resting chip */
   opacity: 1;
 }
-.ifig-fig4expand .fx-chip-arrow { color: var(--dark); opacity: .88; }
+.ifig-fig4expand .fx-chip-src { font-weight: 620; }
+.ifig-fig4expand .fx-chip-arrow { color: var(--dark); opacity: .72; }
+.ifig-fig4expand .fx-chip-dst { font-weight: 500; opacity: .9; }
 .ifig-fig4expand .fx-chip:is([aria-pressed="true"], .is-touring) {
   color: var(--dark);
   font-weight: 620;
   border-color: color-mix(in srgb, var(--tone) 55%, var(--stroke));
   background: color-mix(in srgb, var(--tone) 9%, var(--card));
 }
-.ifig-fig4expand .fx-chip:is([aria-pressed="true"], .is-touring) :is(.fx-chip-no, .fx-chip-arrow) { opacity: 1; }
+.ifig-fig4expand .fx-chip:is([aria-pressed="true"], .is-touring) :is(.fx-chip-no, .fx-chip-arrow, .fx-chip-dst) { opacity: 1; }
 .ifig-fig4expand .fx-chip-bar {
   position: absolute;
   left: 0;
@@ -105,21 +107,57 @@
 }
 .ifig-fig4expand.is-touring .fx-chip.is-touring .fx-chip-bar { opacity: .85; }
 
-/* Readout strip under the scene: prompt at rest, result sentence while merged. */
+/* R17 (Neon §6A): tone-tinted readout bar between the toolbar and the scene —
+   prompt at rest, result sentence (with a leading step tag) while merged. */
 .ifig-fig4expand .fx-readout {
   box-sizing: border-box;
-  min-height: 2.9em;
-  margin: 8px 0 0;
-  padding: 4px 12px;
-  border-left: 3px solid var(--tone, var(--stroke));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--tone, var(--stroke)) 36%, var(--stroke));
+  background: color-mix(in srgb, var(--tone, var(--panel)) 8%, var(--card));
   color: var(--ink);
-  font: 500 13.5px/1.45 var(--font-sans);
+  font: 500 15px/1.45 var(--font-sans);
   text-wrap: pretty;
-  transition: border-color .18s ease;
+  transition: background-color .18s ease, border-color .18s ease;
 }
-.ifig-fig4expand .fx-readout.is-rest { color: var(--muted); }
-.ifig-fig4expand .fx-readout > span { display: block; animation: fx-read .18s ease both; }
-.ifig-fig4expand .fx-readout em { font-style: normal; font-weight: 620; color: var(--dark); }
+html[lang^="zh"] .ifig-fig4expand .fx-readout { font-size: 15.5px; line-height: 1.5; }
+.ifig-fig4expand .fx-readout.is-rest {
+  border-color: var(--stroke);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 14px;
+}
+.ifig-fig4expand .fx-readout-text { display: block; min-width: 0; animation: fx-read .18s ease both; }
+.ifig-fig4expand .fx-readout em { font-style: normal; font-weight: 660; color: var(--dark); }
+.ifig-fig4expand .fx-readout-tag {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tone) 16%, var(--card));
+  color: var(--dark);
+  font: 650 11.5px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+/* At rest the tag shrinks to a subtle dot. */
+.ifig-fig4expand .fx-readout.is-rest .fx-readout-tag {
+  min-width: 0;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: .45;
+}
 @keyframes fx-read { from { opacity: 0; } to { opacity: 1; } }
 
 /* Touch-dot and ripple of the guided tour. */
@@ -292,17 +330,17 @@
   display: block;
   width: fit-content;
   box-sizing: border-box;
-  font-size: clamp(13px, 1.45cqi, 15px);
-  font-weight: 560;
+  font-size: clamp(13.5px, 1.5cqi, 15.5px);
+  font-weight: 620;
   color: var(--to-ink);
   opacity: var(--transfer);
   margin-top: calc(var(--transfer) * 7px);
   max-height: calc(8em * var(--transfer));
   overflow: hidden;
-  padding: 2px 9px;
-  border-radius: 6px;
+  padding: 4px 10px;
+  border-radius: 7px;
   background: color-mix(in srgb, var(--current) 13%, var(--card));
-  border: 1px solid color-mix(in srgb, var(--current) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--current) 34%, transparent);
   transform: translateY(calc((1 - var(--transfer)) * 4px));
 }
 .ifig-fig4expand .fx-method:empty { display: none; }
@@ -378,9 +416,19 @@
   }
   .ifig-fig4expand .fx-layer:enabled:hover .fx-name svg { transform: scale(1.08); }
 }
+/* R17 (Neon §6B): one toolbar row above 860 px; between 611 and 860 px the chips
+   keep row 1 and the transport right-aligns on row 2. */
+@container fig4 (min-width: 861px) {
+  .ifig-fig4expand .fx-toolbar { flex-wrap: nowrap; gap: 8px; }
+  .ifig-fig4expand .fx-steps { flex-wrap: nowrap; gap: 8px; }
+}
+@container fig4 (min-width: 611px) and (max-width: 860px) {
+  .ifig-fig4expand .fx-toolbar { flex-wrap: wrap; gap: 8px; }
+  .ifig-fig4expand .fx-steps { flex-wrap: nowrap; gap: 8px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .ifig-fig4expand :is(.fx-grip, .fx-name svg, .fx-layer, .fx-name, .fx-task, .fx-chip) { transition: none; }
-  .ifig-fig4expand .fx-readout > span { animation: none; }
+  .ifig-fig4expand .fx-readout-text { animation: none; }
 }
 @container fig4 (max-width: 780px) {
   .ifig-fig4expand .fx-scene { --split: 33%; --link: 8%; }
@@ -412,14 +460,17 @@
   .ifig-fig4expand .fx-name svg { width: 26px; }
   .ifig-fig4expand .fx-duty { margin-top: 4px; }
   .ifig-fig4expand .fx-toolbar { margin-bottom: 9px; }
-  .ifig-fig4expand .fx-steps { width: 100%; flex-wrap: nowrap; }
-  .ifig-fig4expand .fx-chip { flex: 1 1 0; min-width: 0; height: 36px; padding: 0 8px; justify-content: center; }
-  .ifig-fig4expand .fx-chip-name { overflow: hidden; text-overflow: ellipsis; }
-  .ifig-fig4expand .fx-transport { margin-left: 0; }
-  .ifig-fig4expand .fx-readout { font-size: 13px; min-height: 4.4em; }
-}
-@container fig4 (max-width: 440px) {
-  .ifig-fig4expand .fx-chip-no { display: none; }
+  /* R17 (Neon §6B): stacked full-width chip rows, never truncated. */
+  .ifig-fig4expand .fx-steps { display: grid; grid-template-columns: 1fr; gap: 6px; width: 100%; }
+  .ifig-fig4expand .fx-chip {
+    width: 100%; height: 36px; padding: 0 11px;
+    justify-content: flex-start; font-size: 12.5px; white-space: nowrap;
+  }
+  .ifig-fig4expand .fx-transport { width: 100%; margin-left: 0; justify-content: flex-end; }
+  .ifig-fig4expand .fx-readout,
+  html[lang^="zh"] .ifig-fig4expand .fx-readout { font-size: 14px; padding: 9px 12px; min-height: 60px; align-items: flex-start; }
+  .ifig-fig4expand .fx-readout-tag { margin-top: 2px; }
+  .ifig-fig4expand .fx-readout.is-rest .fx-readout-tag { margin-top: 7px; }
 }
 @container fig4 (max-width: 360px) {
   .ifig-fig4expand .fx-name strong, .ifig-fig4expand .fx-description { font-size: 14px; }
@@ -429,7 +480,7 @@
 }
 @container fig4 (max-width: 310px) {
   .ifig-fig4expand .fx-drawing { display: none; }
-  .ifig-fig4expand .fx-chip { padding: 0 5px; font-size: 11.5px; }
+  .ifig-fig4expand .fx-chip { padding: 0 8px; font-size: 11.5px; }
 }
 
 /* R14 · Neon dark-theme notes. */
@@ -444,6 +495,14 @@ html[data-theme="dark"] .ifig-fig4expand .fx-chip:is([aria-pressed="true"], .is-
   background: color-mix(in srgb, var(--tone) 16%, var(--card));
 }
 html[data-theme="dark"] .ifig-fig4expand.is-touring .fx-chip.is-touring .fx-chip-bar { opacity: .95; }
+html[data-theme="dark"] .ifig-fig4expand .fx-readout {
+  background: color-mix(in srgb, var(--tone) 15%, var(--card));
+  border-color: color-mix(in srgb, var(--tone) 44%, var(--stroke));
+}
+html[data-theme="dark"] .ifig-fig4expand .fx-readout.is-rest {
+  background: var(--panel);
+  border-color: var(--stroke);
+}
 html[data-theme="dark"] .ifig-fig4expand .fx-method {
   background: color-mix(in srgb, var(--current) 20%, var(--card));
   border-color: color-mix(in srgb, var(--current) 34%, transparent);

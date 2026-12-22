@@ -1,0 +1,171 @@
+/* R17-W5 · Applications: supplemental web examples beyond Fig. 15 (Neon R17 spec §8).
+   Sits on plain page background below Fig. 15 — no exhibit mat, no Fig. label, no Inspect button —
+   so readers do not mistake it for part of the paper figure. Strings: assets/js/r17-apps-i18n.js. */
+
+.app-extras {
+  container: app-extras / inline-size;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Header row: kicker + h3 on the left, provenance note on the right ---------- */
+.app-extras-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+.app-extras .app-extras-kicker {
+  margin: 0;
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+html[lang^="zh"] .app-extras .app-extras-kicker { font-family: var(--font-sans); letter-spacing: 0.02em; }
+.app-extras .app-extras-title {
+  margin: 4px 0 0;
+  font: 650 calc(18px * var(--text-scale, 1))/1.3 var(--font-display);
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.app-extras .app-extras-note {
+  margin: 0;
+  font: 450 12px/1.4 var(--font-sans);
+  color: var(--muted);
+}
+
+/* ---------- Grid ---------- */
+.app-extras-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+/* Neon §8 sets 3 columns from 720 px viewport, but the article column is only 680–950 px wide
+   between 720 and 1279 px, which squeezes cards to 216–300 px and breaks the 2-line caption.
+   Below a 900 px block width the cards therefore stack (no 2+1 orphan); from 560 px they lie
+   flat with the photo on the left. Phones keep the media-top card. */
+@container app-extras (max-width: 899px) {
+  .app-extras-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+
+/* ---------- Card: media on top, editorial caption below ---------- */
+.app-extra-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.app-extra-card:hover,
+.app-extra-card:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--stroke));
+  box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.app-extra-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.app-extra-media :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html[data-theme="dark"] .app-extra-media :is(img, video) { filter: brightness(0.94) contrast(1.02); }
+
+.app-extra-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(16, 23, 34, 0.76);
+  color: #F8FAFC;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font: 600 11px/1.2 var(--font-sans);
+}
+
+.app-extra-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+}
+.app-extras .app-extra-title {
+  margin: 0;
+  font: 620 calc(14.5px * var(--text-scale, 1))/1.3 var(--font-sans);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-extras .app-extra-desc {
+  margin: 0;
+  font: 420 calc(12.5px * var(--text-scale, 1))/1.5 var(--font-sans);
+  color: var(--muted);
+  /* Copy is written to fit two lines; the clamp is only a guard at narrow 3-column widths. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+/* Larger reading sizes: let the caption grow rather than cut words. */
+html[data-text-scale] .app-extras .app-extra-desc { -webkit-line-clamp: unset; line-clamp: none; display: block; }
+
+.app-extra-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.app-extra-meta {
+  min-width: 0;
+  font: 500 11.5px/1.2 var(--font-mono);
+  color: var(--faint-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[lang^="zh"] .app-extra-meta { font-family: var(--font-sans); }
+.app-extras .app-extra-link {
+  flex: none;
+  font: 560 12px/1.2 var(--font-sans);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.app-extras .app-extra-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.app-extras .app-extra-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-extra-card { transition: none; }
+}
+
+/* Mid-width row layout (see note above the grid); placed last so it overrides the card defaults. */
+@container app-extras (min-width: 560px) and (max-width: 899px) {
+  .app-extra-card { flex-direction: row; }
+  .app-extra-media {
+    flex: 0 0 38%;
+    width: 38%;
+    align-self: flex-start;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .app-extra-body { padding: 14px 16px 14px; }
+}

@@ -1,4 +1,4 @@
-import { copy } from './copy.js';
+import { copy } from './copy.js?v=20261222-r17';
 import { duration, solve, stops, targetAt, timeline } from './solve.js';
 import { studio } from './studio.js';
 
@@ -138,7 +138,9 @@ export function mount(container,{lang,autoplay=true}={}) {
   }
   function setLang(next) {
     text = copy[language(next || document.documentElement.lang)];
-    for (const field of ['kicker','title','lead']) set(find('.sp-'+field),text[field]);
+    for (const field of ['kicker','title']) set(find('.sp-'+field),text[field]);
+    // R17: the lead carries <strong> highlights (same style as the simulation intro).
+    const lead = find('.sp-lead'); if (lead.innerHTML !== text.lead) lead.innerHTML = text.lead;
     set(mode[0],text.controls.grid);
     set(mode[1],text.controls.overlay);
     set(hint,text.controls.drag);

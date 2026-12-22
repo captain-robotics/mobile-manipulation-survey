@@ -18,12 +18,13 @@
   <script src="assets/js/theme.js?v=20261221-r10"></script>
   <!-- R9 reading controls: apply the saved text size and line spacing before first paint. -->
   <script>(function(){try{var d=document.documentElement,s=localStorage.getItem('mm-text-scale'),r=localStorage.getItem('mm-line-relax');if(s==='1.12'||s==='1.25'||s==='1.4')d.setAttribute('data-text-scale',s);if(r==='1')d.setAttribute('data-line-relax','1');}catch(e){}})();</script>
-  <link rel="stylesheet" href="styles.css?v=20261222-r16" />
-  <link rel="stylesheet" href="assets/css/r6-chrome.css?v=20261222-r16b" />
+  <link rel="stylesheet" href="styles.css?v=20261222-r17" />
+  <link rel="stylesheet" href="assets/css/r6-chrome.css?v=20261222-r17" />
   <link rel="stylesheet" href="assets/css/theme-dark.css?v=20261221-r10" />
   <link rel="stylesheet" href="assets/css/r7-polish.css?v=20261221-r10" />
-  <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261222-r16b" />
-  <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261222-r16" />
+  <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261222-r17" />
+  <link rel="stylesheet" href="assets/css/r17-apps.css?v=20261222-r17" />
+  <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261222-r17" />
   <script type="importmap">
   {
     "imports": {
@@ -197,20 +198,25 @@
           </p>
           <p class="ca-notes"><span><sup>*</sup><span data-i18n="coverEqual">Equal Contribution</span></span><span><sup>†</sup><span data-i18n="coverLead">Corresponding author and project lead.</span></span></p>
           <div class="cover-emblems-row">
-            <svg class="cover-emblems" viewBox="0 0 1481 163" role="img" aria-labelledby="emblemTitle">
+            <svg class="cover-emblems" viewBox="-10 -10 1501 184" role="img" aria-labelledby="emblemTitle">
               <title id="emblemTitle" data-i18n="coverEmblems">University emblems</title>
+              <!-- R17 (Neon §1): one clip per crest + per-crest optical scale so the round seals (Wuhan most) read as large as the shields. -->
               <defs>
-                <clipPath id="emblemOutlines">
-                  <circle cx="78" cy="82" r="75"/>
-                  <circle cx="313.5" cy="82" r="75"/>
-                  <path d="M486 5H595V68Q595 84 588 98Q595 95 599 105L607 118Q578 153 540 153Q501 153 474 120L484 103Q487 96 494 99Q486 84 486 68Z"/>
-                  <path d="M747 5Q754 5 757 12Q763 11 765 17C816 25 802 142 751 157L747 160L743 157C692 142 678 25 729 17Q731 11 737 12Q740 5 747 5Z"/>
-                  <path d="M887 6H1007V77C1007 112 984 147 947 158C910 147 887 112 887 77Z"/>
-                  <circle cx="1168.5" cy="82" r="75"/>
-                  <circle cx="1404" cy="82" r="75"/>
-                </clipPath>
+                <clipPath id="emb1"><circle cx="78" cy="82" r="75"/></clipPath>
+                <clipPath id="emb2"><circle cx="313.5" cy="82" r="75"/></clipPath>
+                <clipPath id="emb3"><path d="M486 5H595V68Q595 84 588 98Q595 95 599 105L607 118Q578 153 540 153Q501 153 474 120L484 103Q487 96 494 99Q486 84 486 68Z"/></clipPath>
+                <clipPath id="emb4"><path d="M747 5Q754 5 757 12Q763 11 765 17C816 25 802 142 751 157L747 160L743 157C692 142 678 25 729 17Q731 11 737 12Q740 5 747 5Z"/></clipPath>
+                <clipPath id="emb5"><path d="M887 6H1007V77C1007 112 984 147 947 158C910 147 887 112 887 77Z"/></clipPath>
+                <clipPath id="emb6"><circle cx="1168.5" cy="82" r="75"/></clipPath>
+                <clipPath id="emb7"><circle cx="1404" cy="82" r="75"/></clipPath>
               </defs>
-              <image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emblemOutlines)"/>
+              <g transform="translate(78 82) scale(1.13) translate(-78 -82)"><image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emb1)"/></g>
+              <g transform="translate(313.5 82) scale(1.05) translate(-313.5 -82)"><image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emb2)"/></g>
+              <g transform="translate(540.5 79) scale(0.98) translate(-540.5 -79)"><image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emb3)"/></g>
+              <g transform="translate(747 82.5) scale(1.01) translate(-747 -82.5)"><image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emb4)"/></g>
+              <g transform="translate(947 82) scale(0.97) translate(-947 -82)"><image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emb5)"/></g>
+              <g transform="translate(1168.5 82) scale(1.05) translate(-1168.5 -82)"><image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emb6)"/></g>
+              <g transform="translate(1404 82) scale(1.05) translate(-1404 -82)"><image href="assets/figs/university-emblems.webp" width="1481" height="163" clip-path="url(#emb7)"/></g>
             </svg>
           </div>
         </div>
@@ -400,7 +406,7 @@
             </button>
             <figcaption id="fig-overview-caption">
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/intro-latest.webp?v=20261222-r13" data-caption-id="fig-overview-caption" data-i18n="btnInspect">Inspect</button>
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig1Lbl">Fig. 1.</strong> <span data-i18n="fig1Cap">Mobile manipulation from a coordination perspective. Left — When Is It Essential? In door opening, a poor stance loses reach, a planned stance enables a short pull, and coordinated body repositioning enables a wider pull. Center — How Should It Be Achieved? Section 3 organizes coordination into Planning, Acting, and Controlling (PAC), highlighting evolving functional boundaries and contrasting generalist agent and robotics specialist perspectives. Sections 4 and 5 examine data sources, processing, and representations across embodiments. Right — What Benefits Does It Bring? Section 6 summarizes agent-based and non-agent-based performance across seven capabilities, with paired results available for only three and line segments omitted where results are unavailable (see Fig. 13 for full results). These comparisons reflect setting-specific performance rather than isolated coordination gains.</span></span>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig1Lbl">Fig. 1.</strong> <span data-i18n-html="fig1Cap">Mobile manipulation from a coordination perspective. <strong>Left — When Is It Essential?</strong> In door opening, a poor stance loses reach, a planned stance enables a short pull, and coordinated body repositioning enables a wider pull. <strong>Center — How Should It Be Achieved?</strong> Section 3 organizes coordination into <em>Planning</em>, <em>Acting</em>, and <em>Controlling</em> (PAC), highlighting evolving functional boundaries and contrasting generalist agent and robotics specialist perspectives. Sections 4 and 5 examine data sources, processing, and representations across embodiments. <strong>Right — What Benefits Does It Bring?</strong> Section 6 summarizes agent-based and non-agent-based performance across seven capabilities, with paired results available for only three and line segments omitted where results are unavailable (see Fig. 13 for full results). These comparisons reflect setting-specific performance rather than isolated coordination gains.</span></span>
             </figcaption>
           </figure>
         </section>
@@ -442,7 +448,11 @@
                     <text x="492" y="28" fill="var(--muted)" font-family="var(--font-mono)" font-size="10" data-i18n="simDoorway">Doorway</text>
 
                     <!-- Active Stage Envelope (filled region + solid outline) -->
-                    <circle id="simWorkspace" cx="479" cy="134" r="131" fill="var(--sim-ws-fail)" stroke="var(--accent)" stroke-width="1.5"/>
+                    <circle id="simWorkspace" cx="479" cy="134" r="131" fill="var(--sim-ws-fail)" stroke="var(--accent)" stroke-width="1.6"/>
+                    <!-- Rim label for the active reach circle (text set per language in paintSim) -->
+                    <g id="simReachLabel" pointer-events="none">
+                      <text x="479" y="251" text-anchor="middle" fill="var(--acting-text)" font-family="var(--font-mono)" font-size="11" font-weight="560" letter-spacing="0.01em" paint-order="stroke" stroke="var(--surface)" stroke-width="3.5" stroke-linejoin="round">Arm reach</text>
+                    </g>
 
                     <!-- Swept Sector, Door Arc & 20° / 42° / 84° Arc Labels Only -->
                     <path id="simSweepSector" d="" fill="var(--sim-sector-good)" stroke="none"/>
@@ -582,7 +592,7 @@
             <a class="q-triptych-col" href="#door-demo" data-dir="up" data-q="1">
               <div class="q-triptych-top">
                 <span class="q-triptych-id" data-i18n="qTag1" aria-hidden="true">Q1</span>
-                <span class="q-triptych-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+                <span class="q-triptych-index" aria-hidden="true"><b>01</b> / 03</span>
               </div>
               <h3 class="q-triptych-head q-head" data-i18n="q1Head">Q1 · When is whole-body coordination essential?</h3>
               <div class="q-triptych-rule" aria-hidden="true"></div>
@@ -594,7 +604,7 @@
             <a class="q-triptych-col" href="#framework" data-dir="down" data-q="2">
               <div class="q-triptych-top">
                 <span class="q-triptych-id" data-i18n="qTag2" aria-hidden="true">Q2</span>
-                <span class="q-triptych-bars" aria-hidden="true"><i></i><i class="on"></i><i></i></span>
+                <span class="q-triptych-index" aria-hidden="true"><b>02</b> / 03</span>
               </div>
               <h3 class="q-triptych-head q-head" data-i18n="q2Head">Q2 · How should whole-body coordination be achieved?</h3>
               <div class="q-triptych-rule" aria-hidden="true"></div>
@@ -606,7 +616,7 @@
             <a class="q-triptych-col" href="#evaluation" data-dir="down" data-q="3">
               <div class="q-triptych-top">
                 <span class="q-triptych-id" data-i18n="qTag3" aria-hidden="true">Q3</span>
-                <span class="q-triptych-bars" aria-hidden="true"><i></i><i></i><i class="on"></i></span>
+                <span class="q-triptych-index" aria-hidden="true"><b>03</b> / 03</span>
               </div>
               <h3 class="q-triptych-head q-head" data-i18n="q3Head">Q3 · What benefits does whole-body coordination bring to real-world robotic systems?</h3>
               <div class="q-triptych-rule" aria-hidden="true"></div>
@@ -657,37 +667,39 @@
               <div class="sc-row sc-cols" role="row">
                 <span role="columnheader" data-i18n="scColLens">Lens</span>
                 <span role="columnheader" data-i18n="scColFocus">Organizes the field by</span>
-                <span role="columnheader" class="sc-col-c" data-i18n="scColMain">Mobile manipulation is the main subject</span>
-                <span role="columnheader" class="sc-col-c" data-i18n="scColSplit">Compares how coordination is split across agents, policies, and controllers</span>
+                <span role="columnheader" class="sc-col-c" data-i18n="scColWB" data-i18n-title="scColWBTip" title="Hands, torso, and legs or base moving together">Whole-body coordination</span>
+                <span role="columnheader" class="sc-col-c" data-i18n="scColMM" data-i18n-title="scColMMTip" title="Choosing where to stand and how to move for the manipulation">Mobility–manipulation</span>
+                <span role="columnheader" class="sc-col-c" data-i18n="scColSys" data-i18n-title="scColSysTip" title="How coordination is divided among Planning, Acting, and Controlling">Cross-function (PAC)</span>
               </div>
               <div class="sc-body" role="rowgroup">
               <div class="sc-row" role="row">
                 <div class="sc-lens" role="rowheader" data-i18n="sc1Lens">Motion planning · wheeled mobile manipulation</div>
                 <div class="sc-focus-cell" role="cell"><div class="sc-focus" data-i18n="sc1Focus">Motion feasibility and decision-making</div><div class="sc-note" data-i18n="sc1Gap">Where to stand and how to move, studied for particular platforms</div></div>
-                <div class="sc-marks"><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColMain">Mobile manipulation is the main subject</span><span class="sc-mark is-yes"><svg class="sc-ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColSplit">Compares how coordination is split across agents, policies, and controllers</span><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span></div></div>
+                <div class="sc-marks"><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColWB">Whole-body coordination</span><span class="sc-mark is-yes"><svg class="sc-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColMM">Mobility–manipulation</span><span class="sc-mark is-yes"><svg class="sc-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColSys">Cross-function (PAC)</span><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span></div></div>
               </div>
               <div class="sc-row" role="row">
                 <div class="sc-lens" role="rowheader" data-i18n="sc2Lens">Legged and humanoid robots</div>
                 <div class="sc-focus-cell" role="cell"><div class="sc-focus" data-i18n="sc2Focus">Physical constraints of each embodiment</div><div class="sc-note" data-i18n="sc2Gap">Similar coordination mechanisms can recur across different embodiments (e.g., HoMeR and UMI-on-Legs)</div></div>
-                <div class="sc-marks"><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColMain">Mobile manipulation is the main subject</span><span class="sc-mark is-yes"><svg class="sc-ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColSplit">Compares how coordination is split across agents, policies, and controllers</span><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span></div></div>
+                <div class="sc-marks"><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColWB">Whole-body coordination</span><span class="sc-mark is-yes"><svg class="sc-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColMM">Mobility–manipulation</span><span class="sc-mark is-yes"><svg class="sc-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColSys">Cross-function (PAC)</span><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span></div></div>
               </div>
               <div class="sc-row" role="row">
                 <div class="sc-lens" role="rowheader" data-i18n="sc3Lens">Knowledge representations</div>
                 <div class="sc-focus-cell" role="cell"><div class="sc-focus" data-i18n="sc3Focus">The knowledge a method represents and uses</div><div class="sc-note" data-i18n="sc3Gap">What a system knows, rather than which component coordinates</div></div>
-                <div class="sc-marks"><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColMain">Mobile manipulation is the main subject</span><span class="sc-mark is-yes"><svg class="sc-ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColSplit">Compares how coordination is split across agents, policies, and controllers</span><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span></div></div>
+                <div class="sc-marks"><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColWB">Whole-body coordination</span><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColMM">Mobility–manipulation</span><span class="sc-mark is-partial"><svg class="sc-ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2A6 6 0 0 0 8 14Z" fill="currentColor"/></svg><span class="visually-hidden" data-i18n="scPartial">Partial</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColSys">Cross-function (PAC)</span><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span></div></div>
               </div>
               <div class="sc-row" role="row">
                 <div class="sc-lens" role="rowheader" data-i18n="sc4Lens">Manipulation and foundation models</div>
                 <div class="sc-focus-cell" role="cell"><div class="sc-focus" data-i18n="sc4Focus">How robots acquire skills and generalize to new tasks</div><div class="sc-note" data-i18n="sc4Gap">Similar learning approaches may allocate coordination responsibilities differently (e.g., Mobile ALOHA vs. UMI-on-Legs)</div></div>
-                <div class="sc-marks"><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColMain">Mobile manipulation is the main subject</span><span class="sc-mark-val"><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span><span class="sc-mark-qual" data-i18n="sc4MainQual">one application among many</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColSplit">Compares how coordination is split across agents, policies, and controllers</span><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span></div></div>
+                <div class="sc-marks"><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColWB">Whole-body coordination</span><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColMM">Mobility–manipulation</span><span class="sc-mark-val"><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span><span class="sc-mark-qual" data-i18n="sc4MainQual">one application among many</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColSys">Cross-function (PAC)</span><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span></div></div>
               </div>
               <div class="sc-row is-ours" role="row">
                 <div class="sc-lens" role="rowheader" data-i18n="sc5Lens">This survey</div>
                 <div class="sc-focus-cell" role="cell"><div class="sc-focus" data-i18n="sc5Focus">Coordination functions: Planning, Acting, and Controlling (PAC)</div><div class="sc-note" data-i18n="sc5Gap">How systems meet the same coordination requirement, and how responsibility is split among agents, policies, and controllers</div></div>
-                <div class="sc-marks"><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColMain">Mobile manipulation is the main subject</span><span class="sc-mark is-yes"><svg class="sc-ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColSplit">Compares how coordination is split across agents, policies, and controllers</span><span class="sc-mark is-yes is-accent"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div></div>
+                <div class="sc-marks"><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColWB">Whole-body coordination</span><span class="sc-mark is-yes"><svg class="sc-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColMM">Mobility–manipulation</span><span class="sc-mark is-yes"><svg class="sc-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColSys">Cross-function (PAC)</span><span class="sc-mark is-yes is-accent"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg><span class="visually-hidden" data-i18n="scYes">Yes</span></span></div></div>
               </div>
               </div>
             </div>
+            <div class="sc-legend" aria-hidden="true"><span class="sc-leg-item"><span class="sc-mark is-yes"><svg class="sc-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2 6.4 11.5 13 4.5"/></svg></span><span data-i18n="scLegYes">Primary focus</span></span><span class="sc-leg-item"><span class="sc-mark is-partial"><svg class="sc-ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2A6 6 0 0 0 8 14Z" fill="currentColor"/></svg></span><span data-i18n="scLegPartial">Partial</span></span><span class="sc-leg-item"><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg></span><span data-i18n="scLegNo">Not central</span></span></div>
           </div>
           <aside class="editorial-insight" data-tone="accent">
             <span class="editorial-insight-kicker" data-i18n="bgWhyKicker">Why now</span>
@@ -956,7 +968,7 @@
             </button>
             <figcaption id="dataset-durations-caption">
               <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/dataset-durations.webp?v=20261221-r12" data-i18n="btnInspect">Inspect</button>
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="figDurLbl">Fig. 7.</strong> <span data-i18n-html="figDurCap">Duration of mobile manipulation datasets. The chart includes entries with reported hours in Tabs. A.1–A.4. Colors distinguish the data sources. Each outer sector represents a dataset entry. The darker fill shows duration on a logarithmic scale.</span></span>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="figDurLbl">Fig. 7.</strong> <span data-i18n-html="figDurCap">Duration of mobile manipulation datasets. The chart includes entries with reported hours in Tabs. A.1–A.4 (the appendix dataset catalogs for robot teleoperation, sensorized human demonstrations, human videos, and simulation data; see <a href="#datasets">Appendix A</a>). Colors distinguish the data sources. Each outer sector represents a dataset entry. The darker fill shows duration on a logarithmic scale.</span></span>
             </figcaption>
           </figure>
           <h3 id="sim-story" style="scroll-margin-top:clamp(145px,25vh,300px)" data-i18n="simIntroTitle">Why does simulation matter more in the era of foundation models?</h3>
@@ -973,10 +985,9 @@
 <div><dt><span aria-hidden="true">06</span><strong data-i18n="simBenefit6">Compare policies fairly</strong></dt><dd data-i18n="simExample6">Retest on the same scenes to see whether a new policy improves one skill at the expense of another.</dd></div>
 </dl></div>
           <p class="prose sim-copy" data-i18n-html="simIntro5">The reel below brings together 45 simulation datasets for mobile manipulation. As you watch, consider <strong>where the scenes and actions come from</strong>. A room might be built by hand, generated by a model, or reconstructed from a real home. The robot’s movements might come from human teleoperation, demonstrations transferred from the real world, or trial and error in simulation.</p>
-          <p class="sim-film-tag" data-i18n="simFilmTag">TABLE A.4 IN MOTION · 45 SIMULATION DATASETS · 166 FRAMES</p>
           <figure class="clean-figure exhibit-stage stage-wide sim-film-figure" id="sim-film" data-ifig="simfilm">
             <figcaption id="sim-film-caption">
-              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="simFilmLbl">Film reel · Table A.4.</strong> <span data-i18n="simFilmCap">The 45 simulation datasets of Table A.4 shown with frames from each dataset’s official project page, paper, or video. Hover or tap a frame to pause and read its fields.</span></span>
+              <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="simFilmLbl">Film reel · Simulation datasets.</strong> <span data-i18n="simFilmCap">The 45 simulation datasets listed in Table A.4 of the paper’s appendix (the simulation-data catalog in Appendix A), each shown with frames from its official project page, paper, or video. Hover or tap a frame to pause and read its fields.</span></span>
             </figcaption>
           </figure>
           <p class="prose fig-lead" data-i18n="sensorDemoLead">Simulators can directly record the motion of robots and objects. In human demonstrations, the sensor setup determines what can be measured. Fig. 8 shows how different sensors capture hand movements, whole-body motion, and contact as a person turns while carrying a tray.</p>
@@ -1038,7 +1049,7 @@
           </div>
           <div class="tab-panel act-part active" id="tab-frames" data-part="2">
             <div class="part-opener"><div class="part-opener-meta"><span class="part-opener-num">02 / 03</span><span class="part-opener-fig" data-part-fig="tab-frames"></span></div><h3 class="part-opener-title" data-i18n="tabFrames">Reference Frames</h3></div>
-            <p class="prose" data-i18n="frameBody">The motion a trajectory describes depends on the choice of frame and on whether that frame moves during execution; a suitable frame removes motion incidental to the task: a world frame relates different starts to a shared goal, a base frame exposes arm compensation for uphill pitch, a TCP frame cancels motion shared by both hands during pouring, a hinge frame aligns handle paths across cabinet positions, and a camera frame gives human and robot reaches a common visual reference.</p>
+            <p class="prose" data-i18n-html="frameBody">Why do frames matter? A trajectory is just a list of positions, and a position only means something relative to a reference. Take a robot carrying a tray up a slope: in the room the tray stays level, yet measured from the tilting base the arms are rotating it by the opposite of the slope angle <strong>to cancel the base’s pitch</strong>. The same motion can look complicated in one frame and simple in another, and if the frame itself moves during the task—a base, a gripper—the same numbers describe yet another motion. <strong>A suitable frame removes motion that is incidental to the task and keeps the geometric relations control needs.</strong> Each frame below does this for a different situation: a world frame relates different starts to a shared goal, a base frame exposes the arms’ compensation for uphill pitch, a TCP frame cancels motion shared by both hands while pouring, a hinge frame makes handle paths coincide when the cabinet sits in different places, and a camera frame gives human and robot reaches a common visual reference.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="reference-frames" data-ifig="fig10">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/reference-frames-latest.webp?v=20261221-r10" aria-labelledby="reference-frames-caption">
               <img src="assets/figs/reference-frames-latest.webp?v=20261221-r10" alt="Reference frames for mobile manipulation. Each row identifies a reference frame (left), illustrates a task characteristic (middle), and shows what the selected frame reveals (right). (a) World. A fixed world frame relates different mug starting positions to a shared goal. (b) Base. Aligning the base poses isolates the tray’s rotation relative to the base. As the base pitches uphill by θ, the arms compensate with a relative rotation of −θ to keep the tray level in the world frame. (c) TCP. Using the moving tool center point (TCP) of the mug-holding gripper as the reference removes motion shared by both hands, retaining the pitcher’s relative motion. (d) Object. The two trials (1, solid; 2, dashed) differ by a cabinet translation Δx. Their circular handle paths coincide in the hinge frame. (e) Camera. Human and robot reaches approach from opposite sides but point toward the handle in their respective initial camera images. Red, green, and blue denote the x-, y-, and z-axes, respectively. Purple dashed lines connect frame origins to the points being described; arrows indicate schematic motion." data-alt="fig10Cap" width="2600" height="2007" loading="lazy" decoding="async" />
@@ -1051,7 +1062,7 @@
           </div>
           <div class="tab-panel act-part active" id="tab-encoding" data-part="3">
             <div class="part-opener"><div class="part-opener-meta"><span class="part-opener-num">03 / 03</span><span class="part-opener-fig" data-part-fig="tab-encoding"></span></div><h3 class="part-opener-title" data-i18n="tabEncoding">Action Encoding</h3></div>
-            <p class="prose" data-i18n="encodingBody">Action encoding determines how a policy represents the motion it predicts. Targets in a chunk may be absolute, relative to the last measured state in the observation window (chunk-relative), or stepwise increments (delta); the choice shapes how errors propagate, and both UMI and Feng et al. found an advantage for a common starting state. Actions may be continuous values, discrete tokens, or latent actions learned from video or motion data.</p>
+            <p class="prose" data-i18n-html="encodingBody">Knowing what to command and in which frame still leaves the question of how to write the numbers down. A policy usually predicts a short chunk of future targets, and each target can be given directly (absolute), as an offset from the last measured state (chunk-relative), or as the change from the previous step (delta). <strong>That choice decides how errors spread.</strong> With deltas, the increments add up, so an early mistake shifts every later target; with chunk-relative targets, a mismeasured starting state shifts the whole chunk. Both UMI and Feng et al. found an advantage for referencing a common starting state. The values themselves can stay continuous, be quantized into discrete tokens, or be replaced by <strong>latent actions</strong> learned from video or motion data, which lets a model learn motion even where no robot commands were recorded.</p>
           <figure class="clean-figure exhibit-stage stage-wide" id="action-encoding" data-ifig="fig11">
             <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/action-encoding-latest.webp?v=20261220n" aria-labelledby="action-encoding-caption">
               <img src="assets/figs/action-encoding-latest.webp?v=20261220n" alt="Action encoding for mobile manipulation. (a) For targets p₁, p₂, …, the chunk-relative and delta encodings use the last observed position p₀ = p₀ᵒᵇˢ as their initial reference; absolute targets are expressed in the chosen frame. (b) Continuous values and discrete tokens are alternative encodings of an action chunk. Tokenization operates on raw controls, trajectory coefficients, or learned features, and tokens may be grouped across time and action dimensions, by body part, or by level of detail. (c) Latents learned from visual transitions or motion data support pretraining, action decoding, joint latent–action prediction, or latent-conditioned control." data-alt="fig11Cap" width="2600" height="1688" loading="lazy" decoding="async" />
@@ -1145,7 +1156,7 @@
             <div class="part-opener"><div class="part-opener-meta"><span class="part-opener-num">02 / 03</span><span class="part-opener-fig" data-part-fig="tab-eval-atlas"></span></div><h3 class="part-opener-title" data-i18n="tabEvalAtlas">Benchmark Overview</h3></div>
           <!-- ===== MODULE 2: 42-BENCHMARK ATLAS + 11-METRIC SPECTRUM + FULL TABLE ===== -->
           <div id="panel-bench">
-            <p class="prose" data-i18n="s6AtlasLead">We survey 42 simulation and real-world benchmarks across wheeled, bipedal, quadrupedal, and mixed platforms, each requiring both mobility and physical interaction, and map their metrics onto 11 categories across the five dimensions. The interactive atlas and Table 1 show a sharp release surge in 2026 alongside a persistent evaluation imbalance: 40 of the 42 benchmarks measure task success and 23 track stage progress, whereas only 7 assess collisions and 4 measure stability—leaving 29 of the 40 success-scoring suites with neither safety metric.</p>
+            <p class="prose" data-i18n-html="s6AtlasLead">How can we tell whether a mobile manipulator really coordinates its body well? We collected 42 benchmarks, in simulation and on real robots, across wheeled, bipedal, quadrupedal, and mixed platforms. Each one requires the robot both to move and to interact physically, and we sorted their metrics into 11 categories across five dimensions. Two things stand out. New benchmarks are arriving fast, with a sharp surge in 2026. Yet <strong>evaluation coverage remains clearly unbalanced</strong>: almost every benchmark asks whether the task succeeded (40 of 42), and 23 record stage progress, but few ask how the robot got there—only 7 check collisions and only 4 check stability. Of the 40 benchmarks that score success, <strong>29 measure neither safety metric</strong>. If only the final opening distance counts, a robot that opens a drawer while letting it hit its own base is still scored as a success.</p>
 
             <div class="stage-wide s6-shell s6-atlas-shell">
               <div class="s6-rail">
@@ -1312,6 +1323,63 @@
                 <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig14Lbl">Fig. 15.</strong> <span data-i18n="fig14Cap">Representative real-world applications of mobile manipulation. Applications are categorized into everyday services (household, retail, and food and beverage), professional operations (logistics, manufacturing, maintenance, healthcare, and construction and field work), and dynamic interaction (sports and public spaces). Each example is marked as a demonstration, a field trial, or an operational deployment.</span></span>
               </figcaption>
             </figure>
+            <!-- R17-W5: supplemental web examples beyond Fig. 15 (not counted in Fig. 15 / Table D.1). Strings: assets/js/r17-apps-i18n.js -->
+            <section class="app-extras" id="app-extras" aria-labelledby="app-extras-title">
+              <div class="app-extras-head">
+                <div class="app-extras-headings">
+                  <p class="app-extras-kicker" data-r17="kicker">Additional examples · Beyond Fig. 15</p>
+                  <h3 class="app-extras-title" id="app-extras-title" data-r17="title">Selected application scenarios</h3>
+                </div>
+                <p class="app-extras-note" data-r17="note">3 web examples, not counted in Fig. 15 or Table D.1</p>
+              </div>
+              <div class="app-extras-grid">
+                <!-- Image: frame from https://www.dyna.co/dyna-2.1 (page OG image), cropped 16:10, burned-in caption removed. Facts: same page. -->
+                <article class="app-extra-card">
+                  <div class="app-extra-media">
+                    <img src="assets/figs/app-extras/dyna21-hotel-laundry.webp" width="880" height="550" loading="lazy" decoding="async" data-r17-alt="dynaAlt" alt="Dyna-2.1 wheeled dual-arm robot loading a front-load washer in a hotel laundry room" />
+                    <span class="app-extra-tag" data-r17="dynaTag">Hospitality</span>
+                  </div>
+                  <div class="app-extra-body">
+                    <h4 class="app-extra-title" data-r17="dynaTitle">Dyna-2.1 · Hotel laundry</h4>
+                    <p class="app-extra-desc" data-r17="dynaDesc">Washer to dryer, buttons and dials, then folding and shelving towels; an uncut one-hour run.</p>
+                    <div class="app-extra-foot">
+                      <span class="app-extra-meta" data-r17="dynaMeta">Wheeled dual-arm · Demo · 2026</span>
+                      <a class="app-extra-link" href="https://www.dyna.co/dyna-2.1" target="_blank" rel="noopener noreferrer" data-r17="source" data-r17-aria="dynaAria" aria-label="Source: Dyna Robotics, Dyna-2.1 (opens in a new tab)">Source ↗</a>
+                    </div>
+                  </div>
+                </article>
+                <!-- Image: press photo via 证券时报 https://www.stcn.com/article/detail/3519142.html (2025-12-01), cropped 16:10. Product page: https://www.youibot.com/cn/embodied-intelligence-system/embodied-intelligent-robot/ -->
+                <article class="app-extra-card">
+                  <div class="app-extra-media">
+                    <img src="assets/figs/app-extras/youibot-junyi-substation.webp" width="960" height="600" loading="lazy" decoding="async" data-r17-alt="youiAlt" alt="Youibot EVOLVES-Sigma dual-arm robot on an omnidirectional wheeled base in a substation switchgear room" />
+                    <span class="app-extra-tag" data-r17="youiTag">Inspection</span>
+                  </div>
+                  <div class="app-extra-body">
+                    <h4 class="app-extra-title" data-r17="youiTitle">EVOLVES-Sigma · Substation</h4>
+                    <p class="app-extra-desc" data-r17="youiDesc">Inspects switchgear, presses buttons and switches handles in a 220 kV substation.</p>
+                    <div class="app-extra-foot">
+                      <span class="app-extra-meta" data-r17="youiMeta">Omni-wheel · Trial run · 2025</span>
+                      <a class="app-extra-link" href="https://www.stcn.com/article/detail/3519142.html" target="_blank" rel="noopener noreferrer" data-r17="source" data-r17-aria="youiAria" aria-label="Source: Securities Times report on Youibot EVOLVES-Sigma (opens in a new tab)">Source ↗</a>
+                    </div>
+                  </div>
+                </article>
+                <!-- Image: GXO press release photo https://gxo.com/news_article/gxo-partners-with-reflex-robotics-to-deploy-new-warehouse-automation/ (2024-09-18), cropped 16:10. Robot: https://www.reflexrobotics.com/ -->
+                <article class="app-extra-card">
+                  <div class="app-extra-media">
+                    <img src="assets/figs/app-extras/reflex-gxo-warehouse.webp" width="960" height="600" loading="lazy" decoding="async" data-r17-alt="reflexAlt" alt="Reflex wheeled robot with a two-armed humanoid torso picking an item from racking beside an AMR tote at a GXO fulfillment center" />
+                    <span class="app-extra-tag" data-r17="reflexTag">Industrial logistics</span>
+                  </div>
+                  <div class="app-extra-body">
+                    <h4 class="app-extra-title" data-r17="reflexTitle">Reflex · Warehouse picking</h4>
+                    <p class="app-extra-desc" data-r17="reflexDesc">Picks items from racking at a GXO fulfillment center and places them into AMR totes.</p>
+                    <div class="app-extra-foot">
+                      <span class="app-extra-meta" data-r17="reflexMeta">Humanoid torso · Pilot · 2024</span>
+                      <a class="app-extra-link" href="https://gxo.com/news_article/gxo-partners-with-reflex-robotics-to-deploy-new-warehouse-automation/" target="_blank" rel="noopener noreferrer" data-r17="source" data-r17-aria="reflexAria" aria-label="Source: GXO press release on Reflex Robotics (opens in a new tab)">Source ↗</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
             <h3 data-i18n="applicationRequirementsTitle">Emerging Application Requirements</h3>
             <div class="hairline-3col">
               <div class="h-col"><h4 data-i18n="requirementWorkflowTitle">Coordination across task stages</h4><p data-i18n="requirementWorkflowBody">In several deployments reviewed above, the workflow defines a handoff point, such as the conveyor in trailer unloading, so the robot can plan its approach and arm motion around this known endpoint. When a robot takes on successive stages of a job, it must also decide how to finish each stage so that it can begin the next: planning each stage in isolation can leave the robot with too little room to turn or extend its arm, even after a successful operation. When selecting a stance, grasp, or placement, Planning must therefore consider what the arm will need to reach later and how much space the body will need to move.</p></div>
@@ -1495,8 +1563,9 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="sec6-benchmarks.js?v=20261222-r16"></script>
-  <script src="app.js?v=20261222-r16c"></script>
+  <script src="sec6-benchmarks.js?v=20261222-r17"></script>
+  <script src="app.js?v=20261222-r17"></script>
+  <script defer src="assets/js/r17-apps-i18n.js?v=20261222-r17"></script>
   <script type="module" src="assets/js/hero/scene.js?v=20261221-r11b"></script>
   <script defer src="assets/js/reading-controls.js?v=20261221-r10"></script>
 </body>

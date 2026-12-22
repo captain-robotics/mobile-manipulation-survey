@@ -355,28 +355,8 @@ html[data-theme="dark"] .boundary-tabs .sel-btn[data-st].active { color: var(--i
 #data .tab-panel,
 #representations .tab-panel { display: block; opacity: 1; transform: none; }
 .act-handoff { display: none !important; }
+/* R17: part-bar look lives in styles.css (Neon §7 segmented rail); the active tile stays clickable to re-jump. */
 html[data-bar="b"] .partbar-tab.is-active { cursor: pointer; }
-html[data-bar="b"] .partbar-tab.is-active {
-  border-bottom-color: var(--accent);
-  background: linear-gradient(to top, color-mix(in srgb, var(--accent) 8%, transparent), transparent 76%);
-}
-html[data-bar="b"] .partbar-tab.is-active .pb-idx { color: var(--accent-text); }
-html[data-bar="b"] .act-partbar.is-stuck .partbar-inner {
-  background: color-mix(in srgb, var(--panel) 94%, transparent);
-  border: 1px solid var(--stroke);
-  border-radius: 10px;
-}
-html[data-bar="b"] .act-partbar.is-stuck .partbar-tab.is-active {
-  background: #FFFFFF;
-  border-color: color-mix(in srgb, var(--accent) 34%, var(--stroke));
-  box-shadow: inset 0 -2.5px 0 var(--accent), 0 1px 2px var(--shadow-float);
-}
-html[data-theme="dark"][data-bar="b"] .act-partbar.is-stuck .partbar-tab.is-active {
-  background: var(--card);
-  border-color: color-mix(in srgb, var(--accent) 44%, var(--stroke));
-  box-shadow: inset 0 -2.5px 0 var(--accent);
-}
-html[data-bar="b"] .act-partbar.is-stuck .partbar-tab:not(.is-active):hover { background: var(--card); }
 .act-partbar .folio-fallback .sel-btn { text-decoration: none; }
 
 /* §E.3 Part openers between continuous parts */
@@ -786,8 +766,9 @@ html[lang="zh-CN"] .clean-figure figcaption { font-size: 13px; line-height: 1.72
 
 .sc-row {
   display: grid;
-  grid-template-columns: minmax(152px, 1.02fr) minmax(230px, 1.98fr) 128px 176px;
-  gap: 0 16px;
+  /* R17 (Neon §5): Lens · Organizes-by · three coordination columns */
+  grid-template-columns: minmax(144px, 1.05fr) minmax(220px, 2.05fr) 126px 132px 138px;
+  gap: 0 14px;
   align-items: center;
   padding: 13px 16px;
   border-bottom: 1px solid var(--line);
@@ -847,12 +828,16 @@ html[data-theme="dark"] .sc-row.sc-cols {
   place-items: center;
   flex: none;
 }
-.sc-mark.is-yes { color: var(--ink); opacity: 0.82; }
+.sc-mark.is-yes { color: var(--ink); opacity: 0.85; }
+.sc-mark.is-partial { color: #4A6085; }
 .sc-mark.is-no { color: color-mix(in srgb, var(--muted) 52%, transparent); }
-html[data-theme="dark"] .sc-mark.is-yes { color: #DCE5F4; opacity: 0.88; }
+html[data-theme="dark"] .sc-mark.is-yes { color: #DCE5F4; opacity: 0.90; }
+html[data-theme="dark"] .sc-mark.is-partial { color: #93A7C4; }
 html[data-theme="dark"] .sc-mark.is-no { color: color-mix(in srgb, var(--muted) 56%, transparent); }
 
-/* Sole accent mark: This survey (PAC) · Col 4 */
+/* Sole accent mark: This survey · Cross-function (PAC) column; its other two
+   checks stay plain, in accent ink (Neon R17 §5). */
+.sc-row.is-ours .sc-mark.is-yes:not(.is-accent) { color: var(--accent-text); opacity: 1; }
 .sc-mark.is-yes.is-accent {
   width: 26px;
   height: 26px;
@@ -887,18 +872,34 @@ html[data-theme="dark"] .sc-row.is-ours {
 .sc-row.is-ours .sc-focus { color: var(--ink); font-weight: 520; }
 .sc-row.is-ours .sc-note { color: var(--ink-body); }
 
+/* Legend strip under the grid */
+.sc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 50%, var(--card));
+  font: 480 12px/1.4 var(--font-sans);
+  color: var(--muted);
+}
+.sc-leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.sc-legend .sc-mark { width: 16px; height: 16px; }
+
 /* Intermediate desktop (1024px) */
-@container survey-compare (max-width: 780px) {
+@container survey-compare (max-width: 820px) {
   .sc-row {
-    grid-template-columns: minmax(128px, 1fr) minmax(180px, 1.7fr) 110px 148px;
-    gap: 0 12px;
+    grid-template-columns: minmax(118px, 0.95fr) minmax(170px, 1.65fr) 98px 104px 110px;
+    gap: 0 10px;
     padding: 12px 14px;
   }
   .sc-row.sc-cols { font-size: 12px; padding: 9px 14px; }
+  .sc-legend { padding: 9px 14px; }
 }
 
-/* Mobile (390px): one card per row with two labelled marks */
-@container survey-compare (max-width: 600px) {
+/* Mobile (390px): one card per row with three labelled marks */
+@container survey-compare (max-width: 640px) {
   .sc-row.sc-cols { display: none; }
   .sc-body {
     display: flex;
@@ -931,7 +932,7 @@ html[data-theme="dark"] .sc-row.is-ours {
   .sc-marks {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
     margin-top: 10px;
     padding-top: 9px;
     border-top: 1px solid var(--line);

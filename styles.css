@@ -1903,23 +1903,18 @@ html[lang="zh-CN"] .q-triptych-eyebrow {
   color: var(--accent-text);
 }
 
-/* Tiny 3-part schematic locator tying Q1/Q2/Q3 to the 3 survey arcs / Fig. 1 L/C/R */
-.q-triptych-bars {
-  display: inline-flex;
-  gap: 3px;
-  align-items: center;
+/* R17 (Neon §3): quiet "01 / 03" position index (non-interactive; replaces the
+   three dashes, which read as a carousel stepper). */
+.q-triptych-index {
+  font: 500 11.5px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--faint-text);
+  white-space: nowrap;
 }
-.q-triptych-bars i {
-  display: block;
-  width: 12px;
-  height: 3px;
-  border-radius: 1px;
-  background: var(--stroke);
-  transition: background-color 160ms ease, width 180ms ease;
-}
-.q-triptych-bars i.on {
-  background: var(--accent);
-  width: 16px;
+.q-triptych-index b {
+  font-weight: 650;
+  color: var(--accent-text);
 }
 
 .q-triptych-head {
@@ -2031,7 +2026,6 @@ html[lang="zh-CN"] .q-triptych-head {
   .q-triptych-col,
   .q-triptych-col::before,
   .q-triptych-id,
-  .q-triptych-bars i,
   .q-triptych-rule,
   .q-triptych-body,
   .q-triptych-go,
@@ -4268,75 +4262,75 @@ html[lang="en"] .pb-fig, html[lang="en"] .pb-act { text-transform: uppercase; }
 .pb-ticks { display: none; }
 .partbar-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* B · Editorial chapter index on the prose column; a slim pill once stuck (Neon A2-B polish) */
-html[data-bar="b"] .act-partbar.stage-wide { width: 100%; max-width: var(--prose-w); margin: 22px auto 18px; min-height: 56px; pointer-events: none; }
+/* B · R17 (Neon §7) "segmented rail": one recessed track with equal-width tiles; the
+   active tile is lifted onto the card colour. Resting and stuck share this grammar;
+   the stuck form is the same track, compacted into a centred capsule. */
+html[data-bar="b"] .act-partbar.stage-wide { width: 100%; max-width: var(--prose-w); margin: 22px auto 18px; min-height: 68px; pointer-events: none; }
 html[data-bar="b"] .partbar-inner {
-  display: flex; align-items: flex-end; gap: 18px; width: 100%; pointer-events: auto;
-  border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 16%, var(--stroke));
+  display: flex; align-items: stretch; width: 100%; padding: 4px; pointer-events: auto;
+  border: 1px solid var(--stroke); border-radius: 12px; background: var(--panel);
 }
-html[data-bar="b"] .partbar-tabs { gap: 18px; align-items: flex-end; }
+html[data-theme="dark"][data-bar="b"] .partbar-inner { background: #141D2B; }
+html[data-bar="b"] .partbar-tabs {
+  display: grid; grid-template-columns: repeat(var(--parts, 3), minmax(0, 1fr)); gap: 4px; width: 100%;
+}
+html[data-bar="b"] .partbar-count { display: none; }
 html[data-bar="b"] .partbar-tab {
-  display: grid; grid-template-columns: max-content max-content 1fr; grid-template-areas: "idx fig ." "title title title";
-  justify-content: start; align-items: center; gap: 5px 7px;
-  padding: 7px 10px 10px; margin-bottom: -1.5px; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; text-align: left;
+  display: grid; grid-template-columns: auto 1fr; grid-template-areas: "idx fig" "title title";
+  align-items: center; gap: 5px 8px; min-width: 0; padding: 10px 14px; margin: 0;
+  border: 1px solid transparent; border-radius: 8px; background: transparent; text-align: left;
 }
-html[data-bar="b"] .pb-idx { grid-area: idx; font: 600 17px/1 var(--font-mono); letter-spacing: -.02em; color: var(--muted); }
+html[data-bar="b"] .pb-idx { grid-area: idx; font: 600 11.5px/1 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
 html[data-bar="b"] .pb-fig {
-  grid-area: fig; padding: 2px 6px; border: 1px solid var(--stroke); border-radius: 4px;
-  background: var(--panel); color: var(--muted); font: 500 11px/1.1 var(--font-mono);
+  grid-area: fig; justify-self: end; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  padding: 0; border: 0; background: transparent; font: 500 11.5px/1 var(--font-mono); color: var(--faint-text);
 }
-html[data-bar="b"] .pb-title { grid-area: title; font: 600 14.5px/1.2 var(--font-sans); color: color-mix(in srgb, var(--ink) 80%, var(--muted)); }
+html[lang^="zh"][data-bar="b"] .pb-fig { font-family: var(--font-sans); letter-spacing: 0; }
+html[data-bar="b"] .pb-title {
+  grid-area: title; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  font: 580 14.5px/1.25 var(--font-sans); color: var(--muted);
+}
 html[data-bar="b"] .partbar-tab.is-active {
-  border-bottom-color: var(--accent); cursor: default;
-  background: linear-gradient(to top, color-mix(in srgb, var(--accent) 10%, transparent), transparent 76%);
+  background: var(--card); border-color: color-mix(in srgb, var(--accent) 42%, var(--stroke));
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 8%, transparent);
 }
-html[data-bar="b"] .partbar-tab.is-active .pb-idx { color: var(--accent); }
-html[data-bar="b"] .partbar-tab.is-active .pb-fig {
-  border-color: color-mix(in srgb, var(--accent) 34%, var(--stroke));
-  background: color-mix(in srgb, var(--accent) 9%, var(--box)); color: var(--accent-text);
+html[data-theme="dark"][data-bar="b"] .partbar-tab.is-active {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--stroke));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
-html[data-bar="b"] .partbar-tab.is-active .pb-title { color: var(--ink); font-weight: 650; }
-html[data-bar="b"] .partbar-count { display: inline-flex; align-items: center; margin-left: auto; align-self: center; color: var(--muted); }
-html[data-bar="b"] .pb-ticks { display: inline-flex; align-items: center; gap: 3px; margin-left: 7px; }
-html[data-bar="b"] .pb-ticks i { width: 10px; height: 2.5px; border-radius: 2px; background: var(--stroke); }
-html[data-bar="b"] .pb-ticks i.on { background: var(--accent); }
+html[data-bar="b"] .partbar-tab.is-active .pb-idx { color: var(--accent-text); }
+html[data-bar="b"] .partbar-tab.is-active .pb-fig { color: var(--accent-text); opacity: .9; }
+html[data-bar="b"] .partbar-tab.is-active :is(.pb-title, .pb-short) { color: var(--ink); font-weight: 650; }
 html[data-bar="b"] { --partbar-top: calc(var(--nav-h) + 6px); } /* R16 Neon #10: was +8px */
+/* Stuck: the same track as a compact centred capsule (no bottom stripe). */
 html[data-bar="b"] .act-partbar.is-stuck .partbar-inner {
-  width: fit-content; margin: 0 auto; gap: 3px; padding: 3px; align-items: center; /* R16: was 4px */
-  border: 1px solid color-mix(in srgb, var(--ink) 20%, var(--stroke)); border-radius: 10px;
-  background: color-mix(in srgb, var(--panel) 95%, transparent);
+  width: fit-content; margin: 0 auto; padding: 4px; border-radius: 11px;
+  border-color: color-mix(in srgb, var(--ink) 14%, var(--stroke));
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   box-shadow: 0 10px 26px -8px color-mix(in srgb, var(--ink) 20%, transparent), 0 2px 6px -1px color-mix(in srgb, var(--ink) 8%, transparent);
 }
-html[data-bar="b"] .act-partbar.is-stuck .partbar-tabs { gap: 3px; align-items: center; }
+html[data-theme="dark"][data-bar="b"] .act-partbar.is-stuck .partbar-inner {
+  background: color-mix(in srgb, #141D2B 94%, transparent);
+  border-color: var(--stroke);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+}
+html[data-bar="b"] .act-partbar.is-stuck .partbar-tabs { display: flex; width: auto; gap: 4px; }
 html[data-bar="b"] .act-partbar.is-stuck .partbar-tab {
-  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; margin-bottom: 0;
-  border: 1px solid transparent; border-radius: 7px; background: none;
+  display: inline-flex; flex-direction: row; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 7px;
 }
-html[data-bar="b"] .act-partbar.is-stuck .partbar-tab:not(.is-active) :is(.pb-title, .pb-short) { color: var(--muted); }
-html[data-bar="b"] .act-partbar.is-stuck .pb-idx { font-size: 11.5px; }
-html[data-bar="b"] .act-partbar.is-stuck .pb-title { font-size: 13.5px; }
-html[data-bar="b"] .act-partbar.is-stuck .pb-fig, html[data-bar="b"] .act-partbar.is-stuck .partbar-count { display: none; }
-html[data-bar="b"] .act-partbar.is-stuck .partbar-tab.is-active {
-  background: var(--box); border-color: color-mix(in srgb, var(--ink) 14%, var(--stroke));
-  box-shadow: inset 0 -2.5px 0 var(--accent), 0 1px 2px color-mix(in srgb, var(--ink) 7%, transparent);
-}
-html[data-bar="b"] .act-partbar.is-stuck .partbar-tab.is-active .pb-idx { color: var(--accent); }
-html[data-bar="b"] .act-partbar.is-stuck .partbar-tab.is-active :is(.pb-title, .pb-short) { color: var(--ink); font-weight: 640; }
+html[data-bar="b"] .act-partbar.is-stuck .pb-title { font-size: 13.5px; line-height: 1; overflow: visible; }
+html[data-bar="b"] .act-partbar.is-stuck .pb-fig { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
-  html[data-bar="b"] .partbar-tab:not(.is-active):hover {
-    background: color-mix(in srgb, var(--panel) 82%, transparent);
-    border-bottom-color: color-mix(in srgb, var(--accent) 45%, var(--stroke));
-  }
-  html[data-bar="b"] .partbar-tab:not(.is-active):hover :is(.pb-idx, .pb-title) { color: var(--ink); }
-  html[data-bar="b"] .partbar-tab:not(.is-active):hover .pb-fig { border-color: color-mix(in srgb, var(--accent) 35%, var(--stroke)); color: var(--accent-text); }
+  html[data-bar="b"] .partbar-tab:not(.is-active):hover { background: color-mix(in srgb, var(--card) 65%, transparent); }
+  html[data-bar="b"] .partbar-tab:not(.is-active):hover :is(.pb-idx, .pb-title, .pb-short) { color: var(--ink); }
 }
 
 /* One-time cue across the inactive parts. */
 @keyframes partbarGlint {
-  0%, 100% { border-bottom-color: transparent; background: transparent; }
-  45% { border-bottom-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  0%, 100% { border-color: transparent; background: transparent; }
+  45% { border-color: color-mix(in srgb, var(--accent) 30%, transparent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
 }
 .act-partbar.folio-sweep .partbar-tab:not(.is-active) { animation: partbarGlint 680ms ease-in-out both; }
 .act-partbar.folio-sweep .partbar-tab:nth-child(3) { animation-delay: 110ms; }
@@ -4388,17 +4382,14 @@ html[lang="en"] .handoff-cue { text-transform: uppercase; }
   html[data-bar] .pb-short { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 550 12px/1 var(--font-sans); }
   html[lang^="zh"][data-bar] .pb-short { font-size: 12.5px; }
   html[data-bar] .partbar-tab.is-active .pb-short { font-weight: 650; }
-  html[data-bar="b"] .act-partbar.stage-wide { max-width: 100%; min-height: 52px; }
-  html[data-bar="b"] .partbar-tabs { display: grid; grid-template-columns: repeat(var(--parts), minmax(0, 1fr)); gap: 0; width: 100%; }
-  html[data-bar="b"] .partbar-tab { grid-template-columns: 1fr; grid-template-areas: "idx" "short"; justify-items: center; padding: 6px 4px 8px; border-bottom-width: 2.5px; }
-  html[data-bar="b"] .pb-idx { font-size: 12.5px; }
-  html[data-bar="b"] .pb-short { grid-area: short; color: color-mix(in srgb, var(--ink) 80%, var(--muted)); }
-  html[data-bar="b"] .pb-idx { color: var(--muted); }
-  html[data-bar="b"] { --partbar-top: calc(var(--nav-h) + 6px); }
-  html[data-bar="b"] .partbar-tab.is-active .pb-short { color: var(--ink); }
-  html[data-bar="b"] .act-partbar.is-stuck .partbar-inner { width: calc(100% - 20px); }
-  html[data-bar="b"] .act-partbar.is-stuck .partbar-tabs { width: 100%; }
-  html[data-bar="b"] .act-partbar.is-stuck .partbar-tab { justify-content: center; }
+  /* R17 rail on phones: same track, tighter; short labels under the index (titles
+     would collide at ~110 px per tile). */
+  html[data-bar="b"] .act-partbar.stage-wide { max-width: 100%; min-height: 0; }
+  html[data-bar="b"] .partbar-inner { padding: 3px; border-radius: 10px; }
+  html[data-bar="b"] .partbar-tabs { gap: 3px; }
+  html[data-bar="b"] .partbar-tab { grid-template-columns: 1fr; grid-template-areas: "idx" "short"; justify-items: center; gap: 4px; padding: 8px 8px; text-align: center; }
+  html[data-bar="b"] .pb-idx { font-size: 11.5px; }
+  html[data-bar="b"] .pb-short { grid-area: short; max-width: 100%; color: var(--muted); }
   .act-handoff { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; }
   .handoff-btn, .handoff-next-act { width: 100%; min-height: 40px; white-space: normal; text-align: center; line-height: 1.25; }
 }

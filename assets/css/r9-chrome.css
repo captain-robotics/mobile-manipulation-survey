@@ -767,29 +767,36 @@ html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main {
 #coverHero .ca-names.ca-names li { font-size: calc(13.5px * var(--text-scale)); line-height: 1.4; }
 #coverHero .ca-affils.ca-affils { font-size: calc(12.5px * var(--text-scale)); line-height: 1.35; }
 #coverHero .ca-notes.ca-notes { font-size: calc(12px * var(--text-scale)); line-height: 1.3; }
+/* R17 (Neon §1): sized by crest height, not strip width, so the optical crest size is
+   predictable per breakpoint; per-crest optical scales live in the SVG (index.html).
+   Dark keeps the same crest height and grows the glass plate around it (content-box). */
 #coverHero .cover-emblems-row {
   display: flex;
   justify-content: center;
-  margin: 7px auto 0;
+  margin: 5px auto 0;
 }
 #coverHero .cover-emblems-row .cover-emblems {
-  width: min(100%, 256px);
-  height: auto;
+  --emb-h: 36px;
+  height: var(--emb-h);
+  width: auto;
+  aspect-ratio: 1501 / 184;
+  max-width: 100%;
   margin: 0;
-  opacity: 0.90;
+  opacity: 0.94;
   transition: opacity 160ms ease;
 }
 #coverHero .cover-emblems-row .cover-emblems:hover { opacity: 1; }
 html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems {
-  padding: 3px 12px;
+  box-sizing: content-box;
+  padding: 4px 14px;
   border-radius: 999px;
-  background: rgba(240, 245, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  filter: brightness(0.95);
+  background: rgba(240, 245, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  filter: brightness(0.98);
 }
 
 /* Primary actions */
-#coverHero .cover-actions.cover-actions { gap: 8px 10px; margin: 12px 0 0; }
+#coverHero .cover-actions.cover-actions { gap: 8px 10px; margin: 9px 0 0; }
 #coverHero .cover-actions.cover-actions .action-btn {
   min-height: 36px;
   padding: 0 16px;
@@ -865,8 +872,8 @@ html[data-theme="dark"] .games-home .games-eyebrow-title::before {
   #coverHero .ca-names.ca-names li { font-size: calc(14px * var(--text-scale)); line-height: 1.44; }
   #coverHero .ca-notes.ca-notes { font-size: calc(12px * var(--text-scale)); }
   #coverHero .cover-emblems-row { margin-top: 10px; }
-  #coverHero .cover-emblems-row .cover-emblems { width: min(100%, 300px); }
-  html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 5px 14px; }
+  #coverHero .cover-emblems-row .cover-emblems { --emb-h: 42px; }
+  html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 5px 16px; }
   #coverHero .cover-actions.cover-actions { margin-top: 20px; }
   #coverHero .cover-actions.cover-actions .action-btn { min-height: 38px; padding: 0 18px; }
   .games-home .games-eyebrow-bar.playground-head { padding-top: 14px; margin-bottom: 10px; }
@@ -890,10 +897,10 @@ html[data-theme="dark"] .games-home .games-eyebrow-title::before {
   #coverHero .cover-authors.cover-authors { margin-top: 10px; gap: 2px; }
   #coverHero .ca-names.ca-names li { font-size: calc(13px * var(--text-scale)); line-height: 1.36; }
   #coverHero .ca-affils.ca-affils { font-size: calc(12px * var(--text-scale)); line-height: 1.32; }
-  #coverHero .cover-emblems-row { margin-top: 5px; }
-  #coverHero .cover-emblems-row .cover-emblems { width: min(100%, 216px); }
-  html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 3px 10px; }
-  #coverHero .cover-actions.cover-actions { margin-top: 10px; }
+  #coverHero .cover-emblems-row { margin-top: 4px; }
+  #coverHero .cover-emblems-row .cover-emblems { --emb-h: 30px; }
+  html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 3px 12px; }
+  #coverHero .cover-actions.cover-actions { margin-top: 8px; }
   #coverHero .cover-actions.cover-actions .action-btn { min-height: 34px; padding: 0 14px; font-size: 13px; }
   .games-home .games-eyebrow-bar.playground-head { padding-top: 8px; margin-bottom: 6px; }
   .games-home .games-eyebrow-title { font-size: 12px; }
@@ -916,10 +923,10 @@ html[data-theme="dark"] .games-home .games-eyebrow-title::before {
   #coverHero .ca-names.ca-names li { font-size: calc(13px * var(--text-scale)); line-height: 1.36; }
   #coverHero .ca-affils.ca-affils { font-size: calc(12px * var(--text-scale)); line-height: 1.32; }
   #coverHero .ca-notes.ca-notes { font-size: calc(12px * var(--text-scale)); line-height: 1.25; }
-  #coverHero .cover-emblems-row { margin-top: 5px; }
-  #coverHero .cover-emblems-row .cover-emblems { width: min(100%, 216px); }
-  html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 3px 10px; }
-  #coverHero .cover-actions.cover-actions { margin-top: 10px; }
+  #coverHero .cover-emblems-row { margin-top: 4px; }
+  #coverHero .cover-emblems-row .cover-emblems { --emb-h: 30px; }
+  html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 3px 12px; }
+  #coverHero .cover-actions.cover-actions { margin-top: 8px; }
   #coverHero .cover-actions.cover-actions .action-btn { min-height: 34px; padding: 0 14px; font-size: 13px; }
   .games-home .games-eyebrow-bar.playground-head { padding-top: 8px; margin-bottom: 6px; }
   .games-home .games-eyebrow-title { font-size: 12px; }
@@ -948,7 +955,7 @@ html[data-theme="dark"] .games-home .games-eyebrow-title::before {
   #coverHero .cover-pac-triad.cover-pac-triad { margin-top: 10px; gap: 6px 14px; }
   #coverHero .cover-authors.cover-authors { margin-top: 16px; gap: 5px; }
   #coverHero .cover-emblems-row { margin-top: 10px; }
-  #coverHero .cover-emblems-row .cover-emblems { width: min(100%, 268px); }
+  #coverHero .cover-emblems-row .cover-emblems { --emb-h: 38px; }
   html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 5px 14px; }
   #coverHero .cover-actions.cover-actions { width: auto; max-width: none; gap: 8px; margin: 16px 0 0; }
   #coverHero .cover-actions.cover-actions .action-btn { flex: 0 1 auto; min-height: 38px; padding: 0 13px; font-size: 13px; }

@@ -97,8 +97,8 @@
 
 /* Focus / dim states (opacity only: no veil, no filter) */
 .ifig-fig1 .f1-stage > [data-region] {
-  transition: opacity 420ms ease, border-color 320ms ease, box-shadow 320ms ease,
-    background-color 320ms ease, color 320ms ease, transform 420ms cubic-bezier(.2, .7, .2, 1);
+  transition: opacity 320ms ease, border-color 280ms ease, box-shadow 280ms ease,
+    background-color 280ms ease, color 280ms ease, transform 320ms cubic-bezier(.2, .7, .2, 1);
 }
 .ifig-fig1[data-mode="global"] .f1-stage > [data-state="dim"] { opacity: .55; }
 .ifig-fig1[data-mode="local"] .f1-stage > [data-state="dim"] { opacity: .5; }
@@ -655,6 +655,20 @@
 .ifig-fig1 .f1-tick[aria-current]::before { background: color-mix(in srgb, var(--f1-color) 30%, var(--panel)); }
 .ifig-fig1 .f1-tick i { background: var(--f1-color); transform-origin: left; opacity: .57; transform: scaleX(0); }
 .ifig-fig1 .f1-tick[aria-current] i { opacity: 1; }
+/* R17: key for the two tick weights (thick = section view, thin = detail step).
+   Swatches copy the tick geometry: 8 px vs 4 px tall, unfilled colour. */
+.ifig-fig1 .f1-stepkey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  margin-top: 4px;
+  font: 450 11px/1.4 var(--font-sans);
+  color: var(--muted);
+}
+.ifig-fig1 .f1-key { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.ifig-fig1 .f1-key i { width: 14px; height: 4px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 45%, var(--stroke)); }
+.ifig-fig1 .f1-key.is-global i { width: 20px; height: 8px; }
 .ifig-fig1 .f1-title:focus-visible, .ifig-fig1 .f1-tick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .ifig-fig1 .f1-title:hover { color: var(--f1-text); }

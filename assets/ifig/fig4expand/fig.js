@@ -10,6 +10,7 @@ const COPY = {
     reset: '还原三层',
     play: '播放', pause: '暂停', replay: '重播',
     steps: ['规划智能体', '学习策略', '全身控制器'],
+    stepsTo: ['兼做动作生成', '兼做规划', '兼做动作生成'],
     tour: '演示：依次点击三个模块，各点两次',
     names: ['规划智能体', '学习策略', '全身控制器'],
     layers: ['规划', '动作生成', '实时控制'],
@@ -36,6 +37,7 @@ const COPY = {
     reset: 'Reset layers',
     play: 'Play', pause: 'Pause', replay: 'Replay',
     steps: ['Planning agent', 'Learned policy', 'Whole-body controller'],
+    stepsTo: ['Acting', 'Planning', 'Acting'],
     tour: 'Demo: tapping each module twice, top to bottom',
     names: ['Planning agent', 'Learned policy', 'Whole-body controller'],
     layers: ['Planning', 'Acting', 'Controlling'],
@@ -126,12 +128,13 @@ const arrow = `<svg class="fx-arrow" viewBox="0 0 16 16"><path d="M8 2v12M3 9l5 
 // R14 (PI: "上中下各点两次"): a guided tour taps the top, middle and bottom
 // modules twice each (merge, then split). Neon spec: travelling touch-dot + ripple,
 // numbered step chips with a progress bar, a readout strip under the scene.
-const ARROWS = ['↓', '↑', '↑'];
+// R17 (Neon §6): chips read "01 Planning agent → Acting"; the readout is a tinted
+// bar between the toolbar and the scene with a leading step tag.
 function markup() {
   return `<div class="fx-toolbar">
     <div class="fx-steps" role="group">
       ${TARGET.map((_, i) => `<button type="button" class="fx-chip" data-tone="${i}" aria-pressed="false">
-        <span class="fx-chip-no">0${i + 1}</span><span class="fx-chip-name"></span><span class="fx-chip-arrow" aria-hidden="true">${ARROWS[i]}</span>
+        <span class="fx-chip-no">0${i + 1}</span><span class="fx-chip-src"></span><span class="fx-chip-arrow" aria-hidden="true">→</span><span class="fx-chip-dst"></span>
         <span class="fx-chip-bar" aria-hidden="true"></span>
       </button>`).join('')}
     </div>
@@ -147,6 +150,7 @@ function markup() {
       </button>
     </div>
   </div>
+  <p class="fx-readout" aria-hidden="true"><span class="fx-readout-tag"></span><span class="fx-readout-text"></span></p>
   <div class="fx-scene">
     <svg class="fx-field" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
       <rect width="1000" height="300" data-tone="1"/>
@@ -170,7 +174,6 @@ function markup() {
     </div>`).join('')}
     <span class="fx-tap" aria-hidden="true"></span>
   </div>
-  <p class="fx-readout" aria-hidden="true"></p>
   <span class="fx-status" role="status" aria-atomic="true"></span>`;
 }
 
@@ -208,6 +211,8 @@ export function mount(container, opts = {}) {
   const branch = root.querySelector('.fx-transfer');
   const status = root.querySelector('.fx-status');
   const readout = root.querySelector('.fx-readout');
+  const readoutTag = readout.querySelector('.fx-readout-tag');
+  let readoutText = readout.querySelector('.fx-readout-text');
   const chips = all('.fx-chip');
   const toggle = root.querySelector('.fx-toggle');
   const replay = root.querySelector('.fx-replay');
@@ -236,9 +241,14 @@ export function mount(container, opts = {}) {
     } else html = escapeHtml(tour && !tour.done ? copy.tour : copy.hint);
     if (readout.dataset.html !== html) {
       readout.dataset.html = html;
-      readout.innerHTML = `<span>${html}</span>`;
+      // Re-create the text span so its fade-in replays on every new message.
+      const span = readoutText.cloneNode(false);
+      span.innerHTML = html;
+      readoutText.replaceWith(span);
+      readoutText = span;
       readout.classList.toggle('is-rest', !tone);
     }
+    readoutTag.textContent = tone ? `0${+tone + 1}` : '';
     readout.dataset.tone = tone;
   }
 
@@ -261,7 +271,8 @@ export function mount(container, opts = {}) {
     copy = lang === 'zh' ? COPY.zh : COPY.en;
     root.setAttribute('aria-label', copy.title);
     chips.forEach((el, i) => {
-      el.querySelector('.fx-chip-name').textContent = copy.steps[i];
+      el.querySelector('.fx-chip-src').textContent = copy.steps[i];
+      el.querySelector('.fx-chip-dst').textContent = copy.stepsTo[i];
       el.setAttribute('aria-label', [copy.names[i], copy.actions[i]].join(copy === COPY.zh ? '，' : '. '));
     });
     root.querySelector('.fx-steps').setAttribute('aria-label', copy.tour);

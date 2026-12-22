@@ -63,7 +63,7 @@ function ifigGo(href, event) {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
-const IFIG_VER = 'v=20261222-r16b';
+const IFIG_VER = 'v=20261222-r17';
 function mountInteractiveFigure(fig) {
   // One mount per figure: the lazy observer and jump links (e.g. the evaluation
   // overview selecting a Fig. 13 band) may both ask for it.
@@ -74,7 +74,7 @@ function mountInteractiveFigure(fig) {
 function mountInteractiveFigureOnce(fig) {
   const name = fig.dataset.ifig;
   const base = `assets/ifig/${name}/`;
-  const ver = name === 'fig4expand' ? 'v=20261222-r16' : IFIG_VER;
+  const ver = name === 'fig4expand' ? 'v=20261222-r17' : IFIG_VER;
   const frame = fig.querySelector('.clean-figure-frame');
   const img = frame ? frame.querySelector('img') : null;
   const cssReady = new Promise(resolve => {
@@ -377,8 +377,8 @@ const I18N = {
     tabFrames: 'Reference Frames',
     tabEncoding: 'Action Encoding',
     actionBody: 'Action parameterization determines what the policy commands for each body part and how it delegates coordination to a controller. For each body part, a policy specifies joint motion or a task-space target: to raise a peg to a hole, it can set lift height and arm joint angles or give only a gripper pose. For the whole robot, it commands body parts directly, supplies motion targets that a whole-body controller coordinates, or invokes skills and programs that coordinate both.',
-    frameBody: 'The motion a trajectory describes depends on the choice of frame and on whether that frame moves during execution; a suitable frame removes motion incidental to the task: a world frame relates different starts to a shared goal, a base frame exposes arm compensation for uphill pitch, a TCP frame cancels motion shared by both hands during pouring, a hinge frame aligns handle paths across cabinet positions, and a camera frame gives human and robot reaches a common visual reference.',
-    encodingBody: 'Action encoding determines how a policy represents the motion it predicts. Targets in a chunk may be absolute, relative to the last measured state in the observation window (chunk-relative), or stepwise increments (delta); the choice shapes how errors propagate, and both UMI and Feng et al. found an advantage for a common starting state. Actions may be continuous values, discrete tokens, or latent actions learned from video or motion data.',
+    frameBody: "Why do frames matter? A trajectory is just a list of positions, and a position only means something relative to a reference. Take a robot carrying a tray up a slope: in the room the tray stays level, yet measured from the tilting base the arms are rotating it by the opposite of the slope angle <strong>to cancel the base’s pitch</strong>. The same motion can look complicated in one frame and simple in another, and if the frame itself moves during the task—a base, a gripper—the same numbers describe yet another motion. <strong>A suitable frame removes motion that is incidental to the task and keeps the geometric relations control needs.</strong> Each frame below does this for a different situation: a world frame relates different starts to a shared goal, a base frame exposes the arms’ compensation for uphill pitch, a TCP frame cancels motion shared by both hands while pouring, a hinge frame makes handle paths coincide when the cabinet sits in different places, and a camera frame gives human and robot reaches a common visual reference.",
+    encodingBody: "Knowing what to command and in which frame still leaves the question of how to write the numbers down. A policy usually predicts a short chunk of future targets, and each target can be given directly (absolute), as an offset from the last measured state (chunk-relative), or as the change from the previous step (delta). <strong>That choice decides how errors spread.</strong> With deltas, the increments add up, so an early mistake shifts every later target; with chunk-relative targets, a mismeasured starting state shifts the whole chunk. Both UMI and Feng et al. found an advantage for referencing a common starting state. The values themselves can stay continuous, be quantized into discrete tokens, or be replaced by <strong>latent actions</strong> learned from video or motion data, which lets a model learn motion even where no robot commands were recorded.",
     s4Title: "Benchmarks and Evaluation",
     tabEvalDiag: 'Evaluation Dimensions',
     tabEvalAtlas: 'Benchmark Overview',
@@ -387,7 +387,7 @@ const I18N = {
     s4LeadHtml: 'Two robots can both carry a tray to a table or open a door and pass through it: one stops, pivots, or clips the door frame along the way, while the other adjusts its base and arm together to keep the load steady. A binary success score treats both trials alike, hiding what coordination (Act II), data (Act III), and representations (Act IV) actually contribute in physical execution. Evaluating mobile manipulation therefore requires looking beyond whether a task finished to how it was executed across suites, embodiments, and capabilities. Part 01 contrasts binary success with five diagnostic dimensions across five side-by-side cases; Part 02 surveys 42 benchmarks and their metric coverage (Table 1); and Part 03 analyzes leading performance across seven core capabilities (Fig. 13).',
     s6DiagBody: 'Five dimensions capture what binary task success leaves out: completion tracks both final outcomes and intermediate stage progress; efficiency measures time, path length, and computational cost; safety monitors collisions and whole-body stability; accuracy separates decision errors from spatial pose errors; and adaptability tests generalization across scenes and robustness to disturbances. The five side-by-side cases below contrast baseline and coordinated executions under a binary lens versus a five-dimensional diagnostic view.',
     hS6Metrics: 'Metric Coverage Across 42 Benchmarks',
-    s6AtlasLead: 'We survey 42 simulation and real-world benchmarks across wheeled, bipedal, quadrupedal, and mixed platforms, each requiring both mobility and physical interaction, and map their metrics onto 11 categories across the five dimensions. The interactive atlas and Table 1 show a sharp release surge in 2026 alongside a persistent evaluation imbalance: 40 of the 42 benchmarks measure task success and 23 track stage progress, whereas only 7 assess collisions and 4 measure stability—leaving 29 of the 40 success-scoring suites with neither safety metric.',
+    s6AtlasLead: "How can we tell whether a mobile manipulator really coordinates its body well? We collected 42 benchmarks, in simulation and on real robots, across wheeled, bipedal, quadrupedal, and mixed platforms. Each one requires the robot both to move and to interact physically, and we sorted their metrics into 11 categories across five dimensions. Two things stand out. New benchmarks are arriving fast, with a sharp surge in 2026. Yet <strong>evaluation coverage remains clearly unbalanced</strong>: almost every benchmark asks whether the task succeeded (40 of 42), and 23 record stage progress, but few ask how the robot got there—only 7 check collisions and only 4 check stability. Of the 40 benchmarks that score success, <strong>29 measure neither safety metric</strong>. If only the final opening distance counts, a robot that opens a drawer while letting it hit its own base is still scored as a success.",
     hS6Perf: 'Capability Profile Across Seven Axes',
     performanceBodyHtml: 'Because the 42 benchmarks differ in task suites, embodiments, and control interfaces, reported scores cannot be ranked directly across suites. Fig. 13 therefore organizes the analysis around seven recurring capabilities, comparing the five leading systems in a representative simulated setting per axis alongside stage breakdowns and controlled ablations. Across six of the seven axes, leading task success stays at or below 60.8%—dropping to 24.2% in memory and 31.3% in fine manipulation—while the sole higher score (71.8% in Habitat 3.0) relies on oracle skills and falls to 21.4% once those skills are learned, pointing to low-level physical execution and whole-body coordination as the main bottlenecks.',
     s6PaperFig13: 'Paper Fig. 13',
@@ -444,7 +444,7 @@ const I18N = {
     coverAff6: 'Tongji University', coverAff7: 'Tsinghua University',
     coverEqual: 'Equal Contribution', coverLead: 'Corresponding author and project lead.',
     fig1Lbl: 'Fig. 1.',
-    fig1Cap: 'Mobile manipulation from a coordination perspective. Left — When Is It Essential? In door opening, a poor stance loses reach, a planned stance enables a short pull, and coordinated body repositioning enables a wider pull. Center — How Should It Be Achieved? Section 3 organizes coordination into Planning, Acting, and Controlling (PAC), highlighting evolving functional boundaries and contrasting generalist agent and robotics specialist perspectives. Sections 4 and 5 examine data sources, processing, and representations across embodiments. Right — What Benefits Does It Bring? Section 6 summarizes agent-based and non-agent-based performance across seven capabilities, with paired results available for only three and line segments omitted where results are unavailable (see Fig. 13 for full results). These comparisons reflect setting-specific performance rather than isolated coordination gains.',
+    fig1Cap: "Mobile manipulation from a coordination perspective. <strong>Left — When Is It Essential?</strong> In door opening, a poor stance loses reach, a planned stance enables a short pull, and coordinated body repositioning enables a wider pull. <strong>Center — How Should It Be Achieved?</strong> Section 3 organizes coordination into <em>Planning</em>, <em>Acting</em>, and <em>Controlling</em> (PAC), highlighting evolving functional boundaries and contrasting generalist agent and robotics specialist perspectives. Sections 4 and 5 examine data sources, processing, and representations across embodiments. <strong>Right — What Benefits Does It Bring?</strong> Section 6 summarizes agent-based and non-agent-based performance across seven capabilities, with paired results available for only three and line segments omitted where results are unavailable (see Fig. 13 for full results). These comparisons reflect setting-specific performance rather than isolated coordination gains.",
     fig2Cap: 'Temporal evolution of coordination in mobile manipulation. We include representative methods that address mobile manipulation in simulation or on physical robots, along with general-purpose whole-body controllers that support these tasks. The three trunks represent the complementary PAC functions. Planning (P) determines what to do and where to act through task decomposition, skill selection, and base placement. Acting (A) translates task goals and observations into motion targets, trajectories, or action sequences. Controlling (C) uses real-time feedback to track motion or force references, redistribute motion and effort across the body, maintain balance, and regulate contact forces. We assign a method to multiple functions only when it explicitly couples them during training or execution: shaded dual-function nodes (P+A, A+C) connect to both corresponding trunks, whereas dot-coded nodes (P+C, P+A+C) attach to the trunk of their primary contribution (see legend, top left). Time progresses from left to right; each branch covers the indicated period, with methods ordered chronologically from trunk to tip.',
     fig2Lbl: 'Fig. 2.',
     timelineOverlayAria: 'Interactive paper nodes on the PAC evolution timeline',
@@ -497,11 +497,11 @@ const I18N = {
     simBenefit6: "Compare policies fairly",
     simExample6: "Retest on the same scenes to see whether a new policy improves one skill at the expense of another.",
     simSummary: "Six advantages of simulation",
-    simFilmLbl: 'Film reel · Table A.4.',
-    simFilmCap: 'The 45 simulation datasets of Table A.4 shown with frames from each dataset’s official project page, paper, or video. Hover or tap a frame to pause and read its fields.',
+    simFilmLbl: "Film reel · Simulation datasets.",
+    simFilmCap: "The 45 simulation datasets listed in Table A.4 of the paper’s appendix (the simulation-data catalog in Appendix A), each shown with frames from its official project page, paper, or video. Hover or tap a frame to pause and read its fields.",
     sensorDemoLead: 'Simulators can directly record the motion of robots and objects. In human demonstrations, the sensor setup determines what can be measured. Fig. 8 shows how different sensors capture hand movements, whole-body motion, and contact as a person turns while carrying a tray.',
     figDurLbl: 'Fig. 7.',
-    figDurCap: 'Duration of mobile manipulation datasets. The chart includes entries with reported hours in Tabs. A.1–A.4. Colors distinguish the data sources. Each outer sector represents a dataset entry. The darker fill shows duration on a logarithmic scale.',
+    figDurCap: 'Duration of mobile manipulation datasets. The chart includes entries with reported hours in Tabs. A.1–A.4 (the appendix dataset catalogs for robot teleoperation, sensorized human demonstrations, human videos, and simulation data; see <a href="#datasets">Appendix A</a>). Colors distinguish the data sources. Each outer sector represents a dataset entry. The darker fill shows duration on a logarithmic scale.',
     figDurAlt: 'Duration of mobile manipulation datasets: a sunburst of the 82 entries with reported hours in Tables A.1–A.4, one wedge per data source, with the darker fill showing duration on a logarithmic scale.',
     fig7Lbl: 'Fig. 8.',
     fig8Cap: 'End-to-end data processing and curation pipeline for heterogeneous mobile manipulation datasets. (1) Screening checks images, fields, units, and frames. (2) Alignment synchronizes streams while preserving response delays. (3) Reconstruction recovers motion from joint states, registered sensors, or images. (4) Adaptation retargets actions and adjusts viewpoints. (5) Filtering checks anomalies and pauses across signals. (6) Annotation links concurrent motions to events and outcomes. Here the cup is initially out of reach. Videos used only for semantics skip (2)–(5). (7) Curation validates actions and transitions, retains usable observations, and flags data for repair or quarantine.',
@@ -563,6 +563,17 @@ const I18N = {
     sc4MainQual: "one application among many",
     scYes: "Yes",
     scNo: "No",
+    // R17 item 8: three coordination dimensions as mark columns.
+    scColWB: "Whole-body coordination",
+    scColMM: "Mobility–manipulation",
+    scColSys: "Cross-function (PAC)",
+    scColWBTip: "Hands, torso, and legs or base moving together",
+    scColMMTip: "Choosing where to stand and how to move for the manipulation",
+    scColSysTip: "How coordination is divided among Planning, Acting, and Controlling",
+    scPartial: "Partial",
+    scLegYes: "Primary focus",
+    scLegPartial: "Partial",
+    scLegNo: "Not central",
     sc1Lens: "Motion planning · wheeled mobile manipulation",
     sc1Focus: "Motion feasibility and decision-making",
     sc1Gap: "Where to stand and how to move, studied for particular platforms",
@@ -640,7 +651,7 @@ const I18N = {
     // R6 same-pose copy (Claude)
     samePoseKicker: "Interactive · same gripper pose, different bodies",
     samePoseTitle: "One gripper pose, four whole-body postures",
-    samePoseLead: "A task-space action fixes only where the gripper should be. Here the same grasp on the same object is reached from four whole-body configurations—different base stances, lift heights, waist pitches, and arm postures. A policy that outputs this gripper pose leaves the choice among them to the whole-body controller; a joint-space policy has to commit to one of them itself.",
+    samePoseLead: "Put the gripper on the same handle, in exactly the same pose, and the robot still has more than one way to stand. The four whole-body postures below all reach the same grasp: the base stops in a different place, the lift rises to a different height, the waist leans forward by a different amount, and the arm bends differently. <strong>A task-space action only says where the gripper must end up</strong>, so which of the four to use is left to the whole-body controller. <strong>A joint-space action sets every joint angle itself</strong>, so the policy has already picked one of them.",
     samePoseCap: "Same gripper pose, different whole-body postures (illustrative simulation). Four inverse-kinematics solutions of the page’s mobile manipulator reach an identical gripper pose on the same object; readouts are computed from each solution. A task-space target leaves this redundancy to the whole-body controller, whereas joint-space actions specify one configuration directly (this section).",
   },
   zh: {
@@ -824,8 +835,8 @@ const I18N = {
     tabFrames: '参考系',
     tabEncoding: '动作编码',
     actionBody: '动作参数化决定策略向各个身体部位下达什么指令，以及如何将协同交由控制器完成。就单个部位而言，策略可指定关节运动或任务空间目标：要把销钉抬到孔的高度，既可设定升降高度与手臂关节角，也可只给出夹爪位姿。就整台机器人而言，策略可直接控制各部位，可提供运动目标、由全身控制器负责协调，也可调用同时协调二者的技能与程序。',
-    frameBody: '轨迹所刻画的运动，取决于参考系的选择及其在执行过程中是否移动；合适的参考系能滤除与任务无关的伴随运动：世界系将不同起点关联至同一目标；底盘系揭示手臂对上坡俯仰的补偿；TCP 系在倒水过程中抵消双手的共同运动；铰链系使柜体位于不同位置时的把手轨迹彼此重合；相机系则为人手与机器人的伸手动作提供统一的视觉参照。',
-    encodingBody: '动作编码决定策略如何表示所预测的运动。动作块中的目标可以是绝对值、相对观测窗口内最后一次实测状态的偏移（块内相对），或逐步增量（增量）；这一选择影响误差传播方式，UMI 与 Feng 等人都发现以共同起始状态为参照更具优势。动作可编码为连续值、离散词元，或从视频或运动数据中学到的潜在动作。',
+    frameBody: "为什么要讲究参考系？轨迹本质上是一串位置，而位置只有相对某个参照才有意义。比如机器人端着托盘上坡：在房间里看，托盘始终是水平的；可从随坡倾斜的底盘上看，双臂正以与坡度相反的角度转动托盘，<strong>抵消底盘的俯仰</strong>。同一个动作，换个参考系，看起来可能很复杂，也可能很简单；如果参考系本身还在运动（比如底盘或夹爪），同一组数字描述的又是另一种运动。<strong>选对参考系，就能滤掉与任务无关的伴随运动，留下控制真正需要的几何关系。</strong>下面五种参考系各自对应一种情形：世界系把不同起点关联到同一个目标；底盘系揭示手臂如何补偿上坡时的俯仰；TCP（工具中心点）系在倒水时抵消双手的共同运动；铰链系让柜子摆在不同位置时的把手轨迹彼此重合；相机系则让人手与机器人的伸手动作有了共同的视觉参照。",
+    encodingBody: "知道了该下达什么指令、用哪个参考系，还要决定这些数字怎么写。策略通常一次预测未来一小段目标（动作块），每个目标可以直接给出（绝对值），也可以写成相对最后一次实测状态的偏移（块内相对），或写成相对上一步的变化量（增量）。<strong>这个选择决定了误差如何传播。</strong>用增量时，各步变化会层层累加，前面一步预测错了，后面的目标都会跟着偏；用块内相对时，起始状态一旦测不准，整个动作块都会整体偏移。UMI 与 Feng 等人都发现，以共同的起始状态为参照更有优势。至于数值本身，可以保持连续，也可以量化成离散词元，还可以换成从视频或运动数据中学到的<strong>潜在动作</strong>，这样即使没有记录机器人指令，模型也能学习运动。",
     s4Title: "基准与评测",
     tabEvalDiag: '评测维度',
     tabEvalAtlas: '基准概览',
@@ -834,7 +845,7 @@ const I18N = {
     s4LeadHtml: '两台机器人都能端着托盘走到餐桌旁，或推开门并穿过门洞：一台途中频频停顿、转弯时让杯子滑落，甚至擦碰门框，另一台则同步调节底盘与手臂以保持负载平稳。单一的二值“任务成功率”给这两种执行打出相同分数，掩盖了协同机制（第二幕）、数据（第三幕）与表示（第四幕）在真实物理执行中的实际贡献。因此，评测移动操作不能只看任务最终是否完成，更需考察其在不同基准、本体与能力上的执行过程。第 01 部分通过五个双轨案例对照二值成功率与五个诊断维度；第 02 部分梳理 42 个基准的构成与指标覆盖（表 1）；第 03 部分围绕七项核心能力剖析现有方法的性能表现（图 13）。',
     s6DiagBody: '五个评测维度补齐了二值成功率所遗漏的过程信息：完成度同时记录最终成败与阶段进度；效率衡量耗时、移动距离与计算开销；安全性监测碰撞与全身稳定；准确性区分目标决策误差与空间位姿误差；适应性则考察跨场景泛化与抗扰恢复能力。下方五个双轨案例在二值成功率视角与五维诊断视角下，对照呈现基线与协同执行之间的差异。',
     hS6Metrics: '42 个基准的指标覆盖图谱',
-    s6AtlasLead: '我们梳理了涵盖轮式、双足、四足与多本体混合平台的 42 个仿真与实机基准（均要求同时涉及移动与物理交互），并将其评测指标归入五维 11 类。交互图谱与表 1 显示，相关基准在 2026 年迎来爆发式增长，但评测覆盖仍明显失衡：42 个基准中有 40 个衡量任务成功率、23 个记录阶段进度，而评估碰撞与全身稳定性的分别仅有 7 个和 4 个——在衡量成功率的 40 个基准中，多达 29 个未涉及任何安全指标。',
+    s6AtlasLead: "怎么判断一台移动操作机器人的全身协同到底好不好？我们梳理了 42 个基准，涵盖仿真与实机，以及轮式、双足、四足与多本体混合平台，它们都要求机器人既要移动、又要与环境发生物理交互；再把各自的评测指标归入五个维度、共 11 类。结果有两点很明显：一是新基准增长很快，2026 年迎来爆发；二是<strong>评测覆盖仍明显失衡</strong>。几乎所有基准都在问任务成没成功（42 个中有 40 个），23 个记录了阶段进度，却很少关心机器人是怎么完成的：评估碰撞的只有 7 个，评估稳定性的只有 4 个。在衡量成功率的 40 个基准里，<strong>多达 29 个两项安全指标都没有</strong>。如果只看抽屉最终拉开的距离，机器人哪怕让抽屉撞上了自己的底盘，也依然算作成功。",
     hS6Perf: '七维能力对比雷达',
     performanceBodyHtml: '由于 42 个基准在任务集合、本体构型与控制接口上差异显著，各项成绩无法直接跨基准横向排名。为此，图 13 围绕七项反复出现的核心能力组织分析，在每项能力的代表性仿真设置中对比前五名系统，并结合阶段拆解与对照消融定位瓶颈。七项能力中有六项的最高成功率不超过 60.8%（记忆为 24.2%、精细操作为 31.3%），唯一更高的 Habitat 3.0（71.8%）依赖理想底层技能，一旦替换为学习技能即降至 21.4%，表明底层物理执行与全身协同仍是当前的主要制约。',
     s6PaperFig13: '原论文图 13',
@@ -891,7 +902,7 @@ const I18N = {
     coverAff6: '同济大学', coverAff7: '清华大学',
     coverEqual: '同等贡献', coverLead: '通讯作者、项目负责人。',
     fig1Lbl: '图 1',
-    fig1Cap: '协同视角下的移动操作。左——何时需要？以开门为例，站位不当会导致超出臂展，预先规划站位可完成短程拉门，协同调整机身位置则能把门拉得更开。中——如何实现？第 3 节将协同划分为规划、动作生成与实时控制（PAC），突出不断演变的功能边界，并对比通用智能体与机器人专用模型两种视角；第 4、5 节考察跨本体的数据来源、处理流程与表示方式。右——带来什么收益？第 6 节汇总基于智能体与非智能体方法在七项能力上的性能，其中仅三项有成对结果，无可用结果处省略相应连线（完整结果见图 13）。这些比较反映的是特定评测设置下的性能，而非协同带来的独立增益。',
+    fig1Cap: "协同视角下的移动操作。<strong>左——何时需要？</strong>以开门为例，站位不当会导致超出臂展，预先规划站位可完成短程拉门，协同调整机身位置则能把门拉得更开。<strong>中——如何实现？</strong>第 3 节将协同划分为<em>规划</em>、<em>动作生成</em>与<em>实时控制</em>（PAC），突出不断演变的功能边界，并对比通用智能体与机器人专用模型两种视角；第 4、5 节考察跨本体的数据来源、处理流程与表示方式。<strong>右——带来什么收益？</strong>第 6 节汇总基于智能体与非智能体方法在七项能力上的性能，其中仅三项有成对结果，无可用结果处省略相应连线（完整结果见图 13）。这些比较反映的是特定评测设置下的性能，而非协同带来的独立增益。",
     fig2Cap: '移动操作协同的时间演进。图中收录在仿真或实体机器人上处理移动操作的代表性方法，以及支撑此类任务的通用全身控制器。三条主干代表互补的 PAC 功能。规划（P）通过任务分解、技能选择与底盘落位，决定“做什么”以及“在何处操作”；动作生成（A）将任务目标与观测转化为运动目标、轨迹或动作序列；实时控制（C）利用实时反馈跟踪运动或力参考，在全身范围内重新分配运动与出力，维持平衡并调节接触力。仅当某方法在训练或执行中显式耦合多项功能时，才将其归入多项功能：带底色的双功能节点（P+A、A+C）同时连向两条对应主干，圆点标记的节点（P+C、P+A+C）则挂接于其主要贡献所在的主干（见左上角图例）。时间自左向右推进；每个分支覆盖所标示的时段，分支内方法由主干向末梢按时间排序。',
     fig2Lbl: '图 2',
     timelineOverlayAria: 'PAC 演进时间线上的交互论文节点',
@@ -944,11 +955,11 @@ const I18N = {
     simBenefit6: "重复评测，验证改进",
     simExample6: "用同一批场景比较新旧策略，检查新能力是否以牺牲原有表现为代价。",
     simSummary: "仿真的六项优势",
-    simFilmLbl: '胶片 · 表 A.4',
-    simFilmCap: '表 A.4 收录的 45 个仿真数据集，画面均取自各自官方项目页、论文或视频。悬停或轻点任意一帧即可暂停并查看各项字段。',
+    simFilmLbl: "胶片 · 仿真数据集",
+    simFilmCap: "论文附录 A 中的表 A.4（仿真数据集目录）收录了 45 个仿真数据集，这里逐一放映，画面均取自各自的官方项目页、论文或视频。悬停或轻点任意一帧即可暂停，查看各项字段。",
     sensorDemoLead: '仿真器可以直接记录机器人与物体的运动状态，而人类示教所能提供的信息则取决于传感器的配置。图 8 以端托盘转身为例，展示了不同传感设备如何记录手部动作、全身运动及接触信息。',
     figDurLbl: '图 7',
-    figDurCap: '移动操作数据集的时长。图中纳入表 A.1–A.4 中报告了时长的条目，颜色区分数据来源，每个外圈扇区对应一个数据集条目，深色填充以对数刻度表示时长。',
+    figDurCap: '移动操作数据集的时长。图中纳入表 A.1–A.4（附录 A 的四张数据集目录，依次为机器人遥操作、传感器化人类示教、人类视频与仿真数据，见<a href="#datasets">附录 A</a>）中报告了时长的条目，颜色区分数据来源，每个外圈扇区对应一个数据集条目，深色填充以对数刻度表示时长。',
     figDurAlt: '移动操作数据集时长旭日图：汇总表 A.1–A.4 中 82 个报告了时长的条目，每类数据来源一个扇区，深色填充以对数刻度表示时长。',
     fig7Lbl: '图 8',
     fig8Cap: '异构移动操作数据集的端到端处理与治理流程。（1）筛选：核查图像、字段、单位与坐标系。（2）对齐：同步各数据流，同时保留响应延迟。（3）重建：从关节状态、配准传感器或图像中恢复运动。（4）适配：重定向动作并调整视角。（5）过滤：跨信号检测异常与停顿。（6）标注：将并发运动与事件及结果关联；图示中杯子起初位于可达范围之外。仅用于语义的视频跳过（2）–（5）。（7）治理：校验动作与状态转移，保留可用观测，并标记待修复或需隔离的数据。',
@@ -1010,6 +1021,16 @@ const I18N = {
     sc4MainQual: "众多应用之一",
     scYes: "是",
     scNo: "否",
+    scColWB: "全身协同",
+    scColMM: "移动–操作协同",
+    scColSys: "跨功能层协同（PAC）",
+    scColWBTip: "手、躯干与腿或底盘之间的协同",
+    scColMMTip: "为完成操作而选择站位、规划移动",
+    scColSysTip: "协同职责如何在规划、动作生成与实时控制之间分配",
+    scPartial: "部分",
+    scLegYes: "重点覆盖",
+    scLegPartial: "部分涉及",
+    scLegNo: "未作主线",
     sc1Lens: "运动规划 · 轮式移动操作",
     sc1Focus: "运动可行性与决策",
     sc1Gap: '针对特定平台研究站位选择与运动方式',
@@ -1087,7 +1108,7 @@ const I18N = {
     // R6 same-pose copy (Claude)
     samePoseKicker: '交互演示 · 同一夹爪位姿，不同身体构型',
     samePoseTitle: '同一夹爪位姿，四种全身姿态',
-    samePoseLead: '任务空间动作仅规定夹爪的目标位姿。此处，针对同一物体上的同一抓取位姿，机器人可通过四种全身构型实现——各自的底盘站位、升降高度、腰部前倾与手臂姿态均不相同。输出该夹爪位姿的策略，便将构型取舍交由全身控制器完成；而关节空间策略则必须自行选定其中一种。',
+    samePoseLead: "让机器人把夹爪放到同一个把手上、摆成完全相同的姿态，它的站法也不止一种。下面四种全身姿态抓的都是同一处：底盘停的位置不同，升降柱抬到不同高度，腰部前倾的幅度不同，手臂弯曲的方式也不同。<strong>任务空间动作只规定夹爪最终要到哪里</strong>，四种站法选哪一种，交给全身控制器去定；<strong>关节空间动作则直接给出每个关节的角度</strong>，等于策略自己已经选定了其中一种。",
     samePoseCap: '同一夹爪位姿下的不同全身姿态（示意仿真）。针对本页移动操作机器人求得的四个逆运动学解，均在同一物体上达到完全相同的夹爪位姿，各项读数均由对应解计算得出。任务空间目标将这一冗余交由全身控制器处理，而关节空间动作则直接指定其中一种构型（见本节）。',
   }
 };
@@ -1439,6 +1460,12 @@ function renderDoorAtAngle(rawAngle) {
   paintSim({ bx: pose.bx, by: pose.by, bAngle: pose.bAngle, doorAngle: requested, requested, ghostAngle: null, pulledArcAngle: requested, ik, trail, prevGhost, alertCfg, statusText, statusState });
 }
 
+// Door-sim local labels (R17): rim label on the active reach circle.
+const DOOR_SIM_COPY = {
+  en: { simReachLabel: 'Arm reach' },
+  zh: { simReachLabel: '手臂可达范围' },
+};
+
 function paintSim({ bx, by, bAngle, doorAngle, requested = doorAngle, ghostAngle = null, pulledArcAngle, ik, trail, prevGhost, alertCfg, statusText, statusState }) {
   const doorEl = document.getElementById('simDoorGroup');
   if (!doorEl) return;
@@ -1466,8 +1493,20 @@ function paintSim({ bx, by, bAngle, doorAngle, requested = doorAngle, ghostAngle
   const ws = document.getElementById('simWorkspace');
   ws.setAttribute('cx', bx.toFixed(1));
   ws.setAttribute('cy', by.toFixed(1));
-  ws.setAttribute('stroke', palette.stroke);
-  ws.setAttribute('fill', palette.wsFill);
+  // R17: the reach circle belongs to the arm, so it wears the arm's teal (dashed)
+  // in every stage and turns solid fail-red only once the handle is out of reach.
+  const isDarkSim = document.documentElement.dataset.theme === 'dark';
+  ws.style.stroke = clampedFail ? 'var(--signal-fail)' : 'var(--acting)';
+  ws.style.strokeWidth = '1.6';
+  ws.style.strokeDasharray = clampedFail ? 'none' : '6 4';
+  ws.style.fill = clampedFail ? 'var(--sim-ws-fail)' : `color-mix(in srgb, var(--acting) ${isDarkSim ? 10 : 6}%, transparent)`;
+  const reachLabel = document.querySelector('#simReachLabel text');
+  if (reachLabel) {
+    reachLabel.setAttribute('x', bx.toFixed(1));
+    reachLabel.setAttribute('y', Math.min(by + 117, 304).toFixed(1));
+    reachLabel.style.fill = clampedFail ? 'var(--signal-fail-text)' : 'var(--acting-text)';
+    reachLabel.textContent = (DOOR_SIM_COPY[CURRENT_LANG] || DOOR_SIM_COPY.en).simReachLabel;
+  }
 
   // Active envelope is drawn by #simWorkspace; the other two remain 1 px faint solid outlines
   const envMap = [
@@ -3099,6 +3138,7 @@ function applyLanguage(lang) {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
   });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { const v = dict[el.dataset.i18nTitle]; if (v) el.title = v; });
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml];
   });

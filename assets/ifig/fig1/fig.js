@@ -58,6 +58,10 @@ const T = {
   narrate: ['Narrate', '语音讲解'],
   narrateAria: ['Read the tour aloud', '朗读导览'],
   global: ['Section view', '全局'],
+  // R17 (PI: what do the thick and thin progress marks mean?): key under the track.
+  legendSteps: ['Steps:', '步骤：'],
+  legendGlobal: ['section view', '全局'],
+  legendLocal: ['detail', '细节'],
   chipQ1: ['Q1 · When', 'Q1 · 何时'],
   chipQ2: ['Q2 · How', 'Q2 · 如何'],
   chipQ3: ['Q3 · Benefits', 'Q3 · 收益'],
@@ -360,6 +364,7 @@ export function mount(container, opts = {}) {
         <a class="ifig-readout-link"></a>
       </div>
       <div class="f1-track"></div>
+      <div class="f1-stepkey" aria-hidden="true"><span class="f1-stepkey-t"></span><span class="f1-key is-global"><i></i><span></span></span><span class="f1-key"><i></i><span></span></span></div>
     </div>`;
   container.replaceChildren(root);
   const find = s => root.querySelector(s);
@@ -473,7 +478,9 @@ export function mount(container, opts = {}) {
     if (pan && W * c.s + 2 * PAN_GUTTER > vw) x = PAN_GUTTER;
     stage.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${c.s.toFixed(4)})`;
   }
-  // quick: Replay (R12) caps the flight at 320 ms so the tour restarts at once.
+  // quick: Replay (R12) caps the flight at 320 ms so the tour restarts at once;
+  // other flights and step pans are capped at FLIGHT_MS (R17: was 620 ms and up).
+  const FLIGHT_MS = 450;
   function aim(step, instant, quick = false) {
     const to = cameraFor(step);
     if (!cam || instant || reduced || !visible()) {
@@ -487,7 +494,7 @@ export function mount(container, opts = {}) {
     // Moving between distant local boxes: ease out a little mid-flight.
     const dist = Math.hypot(to.cx - from.cx, to.cy - from.cy) * Math.min(from.s, to.s) / Math.max(vw, vh);
     const bump = clamp(dist * .5, 0, .28) * (Math.min(from.s, to.s) > fitScale() * 1.2 ? 1 : .3);
-    const ms = Math.min(quick ? 320 : Infinity, 620 + 260 * clamp(Math.abs(Math.log(to.s / from.s)) + dist));
+    const ms = Math.min(quick ? 320 : FLIGHT_MS, 300 + 220 * clamp(Math.abs(Math.log(to.s / from.s)) + dist));
     flight = { from, to, t: 0, ms, bump };
     stage.classList.add('is-flying');
     schedule();
@@ -540,7 +547,7 @@ export function mount(container, opts = {}) {
     stopPan();
     if (Math.abs(to - from) < 1) return;
     if (instant || reduced || !visible()) { writeLeft(to); edges(); return; }
-    panAnim = { from, to, t0: null, ms: Math.min(quick ? 320 : Infinity, 380 + 260 * clamp(Math.abs(to - from) / Math.max(1, viewport.clientWidth))) };
+    panAnim = { from, to, t0: null, ms: Math.min(quick ? 320 : FLIGHT_MS, 280 + 200 * clamp(Math.abs(to - from) / Math.max(1, viewport.clientWidth))) };
     const tick = now => {
       panRaf = 0;
       if (!panAnim) return;
@@ -575,16 +582,20 @@ export function mount(container, opts = {}) {
   let inView = false, toured = false, destroyed = false, raf = 0, prevTime = null;
   let holdTimer = 0, resumeTimer = 0;
   let elapsed = 0;           // ms into the current step (voice mode timing)
-  // R12 item 3: the first autoplay holds the overview only briefly (was 1800 ms).
-  const OVERVIEW_MS = 600;
+  // R12 item 3: the first autoplay holds the overview only briefly (was 1800 ms;
+  // R17: 600 -> 400 ms).
+  const OVERVIEW_MS = 400;
+  // R17 (PI, 22 Dec: "too slow"): each step holds just long enough for a fast reader
+  // to take in its line (35 ms/char EN, 80 ms/char ZH), never under 1.7 s. Was
+  // max(2200 global / 3400 local, 56 or 125 ms/char): tour 86.6 -> ~53 s EN,
+  // 66.9 -> ~40 s ZH. Hover/focus still pauses, and Prev/Next skip at any time.
+  const READ_MS = { en: 35, zh: 80 }, MIN_STEP_MS = 1700;
 
   function visible() { return !destroyed && inView && !document.hidden; }
   function running() { return mode === 'auto' && !hover && visible() && !reduced; }
   function duration(i) {
     if (i < 0) return OVERVIEW_MS;
-    const s = steps[i];
-    const read = s[lang].length * (lang === 'zh' ? 125 : 56);
-    return Math.max(s.global ? 2200 : 3400, read + (s.global ? 400 : 0));
+    return Math.max(MIN_STEP_MS, steps[i][lang].length * READ_MS[lang]);
   }
 
   function classify() {
@@ -938,6 +949,10 @@ export function mount(container, opts = {}) {
       tick.title = label;
       tick.setAttribute('aria-label', label);
     });
+    const [legendT, legendG, legendL] = root.querySelectorAll('.f1-stepkey > span');
+    legendT.textContent = L(T.legendSteps);
+    legendG.lastChild.textContent = L(T.legendGlobal);
+    legendL.lastChild.textContent = L(T.legendLocal);
     prev.setAttribute('aria-label', L(T.previous));
     next.setAttribute('aria-label', L(T.next));
     restart.lastChild.textContent = L(T.replay);

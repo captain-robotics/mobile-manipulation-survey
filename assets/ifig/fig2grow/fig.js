@@ -55,6 +55,13 @@ const spark = 'M0 -8 Q1.3 -1.3 8 0 Q1.3 1.3 0 8 Q-1.3 1.3 -8 0 Q-1.3 -1.3 0 -8Z'
 // rays and a white pinpoint core. fig.css drives every layer from one --lit value.
 const rays = 'M0 -11 Q.95 -.95 11 0 Q.95 .95 0 11 Q-.95 .95 -11 0 Q-.95 -.95 0 -11Z';
 const subRays = 'M0 -7 Q.7 -.7 7 0 Q.7 .7 0 7 Q-.7 .7 -7 0 Q-.7 -.7 0 -7Z';
+// R17 (Neon §4): "All 3 layers" is a PAC triad (planning / acting / controlling dots on
+// a page-coloured disc), so gold stays exclusive to the Dec 2026 lit stars.
+const triad = '<circle class="f2g-triad-back" r="7.8"/>' +
+  '<circle class="f2g-triad-p" cy="-3.2" r="2.55"/>' +
+  '<circle class="f2g-triad-a" cx="2.9" cy="2.1" r="2.55"/>' +
+  '<circle class="f2g-triad-c" cx="-2.9" cy="2.1" r="2.55"/>';
+const TRIAD_SCALE = .92;
 const litStar = '<circle class="star-halo" r="15" fill="url(#f2g-star-halo)"/>' +
   `<path class="star-rays-sub" d="${subRays}"/><path class="star-rays" d="${rays}"/>` +
   '<circle class="star-core" r="2.2"/>';
@@ -215,10 +222,15 @@ function buildArt(svg, data, geometry) {
     if (id !== n.paperId || +x !== n.x) throw new Error('Timeline geometry and paper index differ');
     const node = { el, at: arrival(+x), cx: +cx, cy: +cy, hit: null };
     const corner = { 'data-id': id, transform: translate(n.x + n.w + 2, n.y - 2) };
+    // A node that is both 3-layer and Dec 2026 shows both marks side by side.
+    const decX = Math.min(WIDTH - 6, n.x + n.w + 6);
     if (n.layers.length >= 3) {
+      const dual = newest.has(id);
       const marker = svgEl('g', { class: 'f2g-pin', ...corner }, pins);
+      if (dual) marker.setAttribute('transform', translate(decX - 12, n.y - 2));
       const ring = svgEl('circle', { class: 'f2g-ring' }, marker);
-      const star = svgEl('path', { class: 'f2g-star', d: spark }, marker);
+      const star = svgEl('g', { class: 'f2g-triad' }, marker);
+      star.innerHTML = triad;
       node.pin = { marker, ring, star, phase: i * 1.3 };
     } else if (n.layers.length === 2) {
       node.glint = svgEl('g', { class: 'f2g-glint', display: 'none', ...corner }, pins);
@@ -232,15 +244,12 @@ function buildArt(svg, data, geometry) {
       const outline = svgEl('path', {
         class: 'f2g-dec-outline', d: el.querySelector('path[stroke]').getAttribute('d')
       }, el);
-      // A convergence pin that is also a Dec work swaps its flat star for the lit one once settled.
-      const host = node.pin?.marker ||
-        svgEl('g', { transform: translate(Math.min(WIDTH - 6, n.x + n.w + 1), n.y - 1) }, el);
-      const star = svgEl('g', { class: 'lit-star f2g-dec-star', transform: `scale(${node.pin ? .8 : .72})` }, host);
+      // A 3-layer node that is also a Dec work keeps its triad; the lit star sits beside it.
+      const host = svgEl('g', {
+        transform: node.pin ? translate(decX, n.y - 2) : translate(Math.min(WIDTH - 6, n.x + n.w + 1), n.y - 1)
+      }, el);
+      const star = svgEl('g', { class: 'lit-star f2g-dec-star', transform: 'scale(.72)' }, host);
       star.innerHTML = litStar;
-      if (node.pin) {
-        node.pin.dec = true;
-        host.classList.add('f2g-pin-dec');
-      }
       tips.push({ star, outline, phase: (index * GOLDEN) % 1 * PERIOD });
     }
     return node;
@@ -281,13 +290,8 @@ function buildArt(svg, data, geometry) {
         ring.setAttribute('opacity', 0);
         star.setAttribute('opacity', 1);
       }
-      if (pin.dec && complete) {
-        pin.breath = null;
-        pin.settled = true;
-        return;
-      }
       const breath = 1 + .04 * Math.sin(idle * Math.PI / 2200 + phase) * clamp(idle/400);
-      if (pin.breath !== breath) star.setAttribute('transform', `scale(${.78 * breath})`);
+      if (pin.breath !== breath) star.setAttribute('transform', `scale(${TRIAD_SCALE * breath})`);
       pin.breath = breath;
       pin.settled = true;
       return;
@@ -295,8 +299,9 @@ function buildArt(svg, data, geometry) {
     pin.settled = false;
     pin.breath = null;
     const a = glint(age / 240), b = clamp((age - 240) / 400);
-    const size = .2 + 1.05*a - .47*pop(b);
-    star.setAttribute('transform', `rotate(${18*a*(1-b)}) scale(${size})`);
+    // Same pop as before (settles at .78), rescaled so the triad lands on TRIAD_SCALE.
+    const size = (.2 + 1.05*a - .47*pop(b)) * TRIAD_SCALE / .78;
+    star.setAttribute('transform', `scale(${size})`);
     star.setAttribute('opacity', a);
     ring.setAttribute('r', 4 + 10 * pop(b));
     ring.setAttribute('opacity', .45 * a * (1-b));
@@ -325,7 +330,7 @@ function buildArt(svg, data, geometry) {
     }
     if (!visible) return;
     const rise = glint(age / 100), fade = clamp((age - 1000) / 200);
-    g.star.setAttribute('opacity', .85 * rise * (1 - fade));
+    g.star.setAttribute('opacity', .72 * rise * (1 - fade));
     g.star.setAttribute('transform', `scale(${.35 + .7 * rise - .4 * fade})`);
   }
 
@@ -425,8 +430,7 @@ function controls(toolbar) {
   const key = document.createElement('span');
   key.className = 'f2g-key';
   key.setAttribute('role', 'img');
-  key.innerHTML = `<svg viewBox="-9 -9 18 18" width="14" height="14" aria-hidden="true">
-    <path d="${spark}" fill="currentColor"/></svg><span></span>`;
+  key.innerHTML = `<svg viewBox="-9 -9 18 18" width="14" height="14" aria-hidden="true">${triad}</svg><span></span>`;
   const summary = document.createElement('span');
   summary.className = 'f2g-summary';
   const dec = key.cloneNode(true);

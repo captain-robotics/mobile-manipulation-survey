@@ -40,7 +40,7 @@
 
       dynaTag: '酒店服务',
       dynaTitle: 'Dyna-2.1 · 酒店洗衣房',
-      dynaDesc: '装洗衣机、湿毛巾转烘干、按按钮拧旋钮，再折叠上架；未剪辑的一小时自主运行。',
+      dynaDesc: '机器人把毛巾装进洗衣机，洗好后转入烘干机，按下按钮、转动旋钮，最后把毛巾叠好放上架。这段一小时的演示从头到尾没有剪辑。',
       dynaMeta: '轮式双臂 · 研究演示 · 2026',
       dynaAlt: 'Dyna-2.1 轮式双臂机器人在酒店洗衣房向滚筒洗衣机装取衣物',
       dynaAria: '来源：Dyna Robotics，Dyna-2.1（在新标签页打开）',
@@ -54,7 +54,7 @@
 
       reflexTag: '工业物流',
       reflexTitle: 'Reflex · 仓储拣选',
-      reflexDesc: '在 GXO 物流中心的拣选区移动，从货架拣取商品放入 AMR 料箱，用于出库履约。',
+      reflexDesc: '在 GXO 物流中心，机器人沿货架拣货，把商品放进自主移动机器人（AMR）的料箱，准备出库。',
       reflexMeta: '轮式人形 · 现场试验 · 2024',
       reflexAlt: 'Reflex 轮式双臂人形机器人在 GXO 物流中心从货架拣取商品，旁边是 AMR 料箱',
       reflexAria: '来源：GXO 关于 Reflex Robotics 合作的新闻稿（在新标签页打开）'

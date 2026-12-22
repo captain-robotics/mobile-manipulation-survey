@@ -911,9 +911,9 @@
           <aside class="editorial-insight" data-tone="acting">
             <span class="editorial-insight-kicker" data-i18n="generalInsightKicker">Three questions for Fig. 5</span>
             <p class="fig5-questions" data-i18n-html="generalInsight">
-              <strong>Control approach</strong><span>How does a plan become a robot command?</span>
-              <strong>Data and scaling</strong><span>Where can we get more training data, and how does scaling up help?</span>
-              <strong>Real-time response</strong><span>How long is the delay between sensor feedback and the start of the robot’s action?</span>
+              <strong>Control approach</strong><span>How does the model turn a plan into action?</span>
+              <strong>Data and scaling</strong><span>Where does training data come from, and what do we gain by scaling it up?</span>
+              <strong>Real-time response</strong><span>Is model inference fast enough for real-time closed-loop control?</span>
             </p>
           </aside>
           <figure class="clean-figure exhibit-stage stage-wide" id="generalist-specialist" data-ifig="fig5debate">
@@ -930,7 +930,7 @@
             <div class="h-col ledger-col ledger-generalist">
               <a class="ledger-kicker" href="#generalist-specialist" data-i18n="ledgerGen">A · Left of Fig. 5</a>
               <h4 data-i18n="toolHead">Tool-using generalists</h4>
-              <p data-i18n="toolBody">Frontier LLMs can reason across tasks and use tools to turn plans into robot commands. Scaling laws are better established for LLMs than for robot data, making general-purpose models a promising foundation. Streaming inference and post-training are reducing response latency, with some robot agents now generating robot commands in under a second.</p>
+              <p data-i18n="toolBody">Frontier LLMs can reason across tasks and use tools to turn plans into robot commands. Scaling laws are better established for LLMs than for robot data, making general-purpose models a promising foundation. Faster inference and post-training reduce decision latency. Some robot agents can generate a complete tool call in under a second after receiving an observation.</p>
             </div>
             <div class="h-col ledger-col ledger-specialist">
               <a class="ledger-kicker" href="#generalist-specialist" data-i18n="ledgerSpec">B · Right of Fig. 5</a>
@@ -1565,7 +1565,7 @@
   <div class="toast" id="toast"></div>
 
   <script src="sec6-benchmarks.js?v=20261222-r17"></script>
-  <script src="app.js?v=20261222-r23-fig5"></script>
+  <script src="app.js?v=20261222-r23-inference"></script>
   <script defer src="assets/js/r17-apps-i18n.js?v=20261222-r19"></script>
   <script type="module" src="assets/js/hero/scene.js?v=20261221-r11b"></script>
   <script defer src="assets/js/reading-controls.js?v=20261221-r10"></script>

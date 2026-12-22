@@ -697,7 +697,7 @@ export function mount(container, opts = {}) {
     .then(r => r.ok ? r.json() : null)
     .then(d => { for (const q of d?.papers || []) shortNames[q.id] = q.short; })
     .catch(() => {});
-  fetch(new URL('data/debate-script.json?v=20261221-r12', site), { signal: signal.signal })
+  fetch(new URL('data/debate-script.json?v=20261222-r23-inference', site), { signal: signal.signal })
     .then(response => namesReady.then(() => response))
     .then(response => {
       if (!response.ok) throw new Error(String(response.status));

@@ -32,8 +32,8 @@
         "zh": "控制方式"
       },
       "kicker": {
-        "en": "How does a plan become a robot command?",
-        "zh": "模型怎样把计划变成机器人指令？"
+        "en": "How does the model turn a plan into action?",
+        "zh": "模型如何将计划转化为动作？"
       },
       "turns": [
         {
@@ -72,7 +72,7 @@
         "zh": "数据与规模化"
       },
       "kicker": {
-        "en": "Where can we get more training data, and how does scaling up help?",
+        "en": "Where does training data come from, and what do we gain by scaling it up?",
         "zh": "训练数据从哪里来，扩大数据规模能带来什么？"
       },
       "turns": [
@@ -105,16 +105,16 @@
         "zh": "实时响应"
       },
       "kicker": {
-        "en": "How long is the delay between sensor feedback and the start of the robot’s action?",
-        "zh": "从收到传感器反馈到开始执行相应动作，延迟有多长？"
+        "en": "Is model inference fast enough for real-time closed-loop control?",
+        "zh": "模型的推理延迟能否满足实时闭环控制的要求？"
       },
       "turns": [
         {
           "speaker": "generalist",
-          "en": "Streaming inference and post-training are reducing response latency, with some robot agents now generating robot commands in under a second.",
-          "zh": "流式推理与模型后训练正在缩短智能体的响应延迟，部分机器人智能体已能在一秒内生成机器人指令。",
-          "lead": "Streaming inference and post-training",
-          "leadZh": "流式推理与模型后训练",
+          "en": "Faster inference and post-training reduce decision latency. Some robot agents can generate a complete tool call in under a second after receiving an observation.",
+          "zh": "推理加速与后训练可以缩短模型的决策时间。部分机器人智能体从接收观测到生成完整的工具调用指令，用时已不到一秒。",
+          "lead": "Faster inference and post-training",
+          "leadZh": "推理加速与后训练",
           "cite": [
             "openai2026skydive",
             "guo2026fastrua"
@@ -123,10 +123,10 @@
         },
         {
           "speaker": "specialist",
-          "en": "Coupled base–arm adjustments, such as matching wrist angle, pulling force, and base speed as contact changes, need fast sensorimotor reflexes that action policies can learn directly.",
-          "zh": "底盘与手臂的耦合调整（例如随接触变化协调腕部角度、拉力与底盘速度）需要快速的感觉运动反射，动作策略可以直接学会。",
-          "lead": "fast sensorimotor reflexes",
-          "leadZh": "快速的感觉运动反射",
+          "en": "Opening a door requires continual adjustments to wrist angle, pulling force, and base speed as contact changes. Direct action prediction supports high-frequency feedback control.",
+          "zh": "开门时，机器人要根据接触反馈不断调整腕部角度、拉力和底盘速度。直接预测动作有利于高频闭环控制。",
+          "lead": "high-frequency feedback control",
+          "leadZh": "高频闭环控制",
           "cite": [],
           "src": "Sec3-3"
         }

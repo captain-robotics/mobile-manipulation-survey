@@ -63,7 +63,7 @@ function ifigGo(href, event) {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
-const IFIG_VER = 'v=20261222-r28';
+const IFIG_VER = 'v=20261222-r29';
 function mountInteractiveFigure(fig) {
   // One mount per figure: the lazy observer and jump links (e.g. the evaluation
   // overview selecting a Fig. 13 band) may both ask for it.
@@ -198,7 +198,7 @@ else { formatQuestionHeads(); initActs(); initInteractiveFigures(); initDoorView
 const I18N = {
   en: {
     pageTitle: 'Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?',
-    act1: 'Act I · When', act2: 'Act II · Mechanisms', act3: 'Act III · Data', act4: 'Act IV · Representations', act5: 'Act V · Evaluation', act6: 'Act VI · Applications & Outlook',
+    act1: 'Secs. 1–2 · When', act2: 'Sec. 3 · Mechanisms', act3: 'Sec. 4 · Data', act4: 'Sec. 5 · Representations', act5: 'Sec. 6 · Evaluation', act6: 'Secs. 7–8 · Applications & Outlook',
     tocQ1: 'Q1 · When', tocQ2: 'Q2 · How', tocQ3: 'Q3 · To What End',
     metaDesc: 'Explore whole-body coordination in mobile manipulation through Planning, Acting, and Controlling (PAC), training data, representations, benchmarks, real-world applications, and open challenges.',
     brandTitle: 'Mobile Manipulation Survey',
@@ -354,7 +354,7 @@ const I18N = {
     policyBody: "Treating actions as a native VLM modality combines open-world reasoning with direct control. Foundation models are getting better at 3D scene modeling and building simulations, so scalable simulated experience can supply more training data for action-native models. Opening a door requires continual adjustments to wrist angle, pulling force, and base speed as contact changes. Direct action prediction supports high-frequency feedback control.",
     generalNote: "Which approach will work best for real-time, dexterous mobile manipulation remains an open question.",
     dataTitle: 'Data Acquisition and Processing',
-    dataLead: "Learning mobility–manipulation coordination requires data that reveal not only whether a task succeeded, but how body and hand motion produced the outcome. A robot can reach the same object by moving its base, extending its arm, or both; when it carries a tray around a corner, similar tray paths can still leave a cup sliding. A trajectory alone may therefore hide both how motion was allocated across the body and what happened to the load. How a system divides responsibility between policy and controller (Act II) also determines which decisions need supervision. Collection must establish who generated the motion and which body, hand, contact, and object signals were measured rather than inferred; processing must align these signals in time and space while preserving their physical dependencies and their relation to success or failure. Part 01 compares four sources of supervision—robot teleoperation, sensorized human demonstrations, human videos, and simulation (Fig. 6); Part 02 follows one record through screening, alignment, reconstruction, adaptation, filtering, annotation, and curation (Fig. 9).",
+    dataLead: "Learning mobility–manipulation coordination requires data that reveal not only whether a task succeeded, but how body and hand motion produced the outcome. A robot can reach the same object by moving its base, extending its arm, or both; when it carries a tray around a corner, similar tray paths can still leave a cup sliding. A trajectory alone may therefore hide both how motion was allocated across the body and what happened to the load. How a system divides responsibility between policy and controller (Sec. 3) also determines which decisions need supervision. Collection must establish who generated the motion and which body, hand, contact, and object signals were measured rather than inferred; processing must align these signals in time and space while preserving their physical dependencies and their relation to success or failure. Part 01 compares four sources of supervision—robot teleoperation, sensorized human demonstrations, human videos, and simulation (Fig. 6); Part 02 follows one record through screening, alignment, reconstruction, adaptation, filtering, annotation, and curation (Fig. 9).",
     tabSources: 'Data Sources',
     tabPipeline: "Data Processing",
     sourcesBody: "Four sources supply supervision, and one method may combine several. Robot teleoperation ties the target robot’s motion to its physical consequences but costs operator time and hardware; sensorized human demonstrations record body or tool motion—and sometimes contact—without a robot on site; human videos cover diverse tasks at low cost but not forces; and simulation lets demonstration volume and scene diversity vary independently. Drawing on the data pyramid for embodied manipulation, Fig. 6 compares them along five dimensions.",
@@ -385,7 +385,7 @@ const I18N = {
     tabEvalAtlas: 'Benchmark Overview',
     tabEvalPerf: 'Performance Analysis',
     applicationsSectionTitle: 'Real-World Applications',
-    s4LeadHtml: 'Two robots can both carry a tray to a table or open a door and pass through it: one stops, pivots, or clips the door frame along the way, while the other adjusts its base and arm together to keep the load steady. A binary success score treats both trials alike, hiding what coordination (Act II), data (Act III), and representations (Act IV) actually contribute in physical execution. Evaluating mobile manipulation therefore requires looking beyond whether a task finished to how it was executed across suites, embodiments, and capabilities. Part 01 contrasts binary success with five diagnostic dimensions across five side-by-side cases; Part 02 surveys 42 benchmarks and their metric coverage (Table 1); and Part 03 analyzes leading performance across seven core capabilities (Fig. 13).',
+    s4LeadHtml: 'Two robots can both carry a tray to a table or open a door and pass through it: one stops, pivots, or clips the door frame along the way, while the other adjusts its base and arm together to keep the load steady. A binary success score treats both trials alike, hiding what coordination (Sec. 3), data (Sec. 4), and representations (Sec. 5) actually contribute in physical execution. Evaluating mobile manipulation therefore requires looking beyond whether a task finished to how it was executed across suites, embodiments, and capabilities. Part 01 contrasts binary success with five diagnostic dimensions across five side-by-side cases; Part 02 surveys 42 benchmarks and their metric coverage (Table 1); and Part 03 analyzes leading performance across seven core capabilities (Fig. 13).',
     s6DiagBody: 'Five dimensions capture what binary task success leaves out: completion tracks both final outcomes and intermediate stage progress; efficiency measures time, path length, and computational cost; safety monitors collisions and whole-body stability; accuracy separates decision errors from spatial pose errors; and adaptability tests generalization across scenes and robustness to disturbances. The five side-by-side cases below contrast baseline and coordinated executions under a binary lens versus a five-dimensional diagnostic view.',
     hS6Metrics: 'Metric Coverage Across 42 Benchmarks',
     s6AtlasLead: "How can we tell whether a mobile manipulator really coordinates its body well? We collected 42 benchmarks, in simulation and on real robots, across wheeled, bipedal, quadrupedal, and mixed platforms. Each one requires the robot both to move and to interact physically, and we sorted their metrics into 11 categories across five dimensions. Two things stand out. New benchmarks are arriving fast, with a sharp surge in 2026. Yet <strong>evaluation coverage remains clearly unbalanced</strong>: almost every benchmark asks whether the task succeeded (40 of 42), and 23 record stage progress, but few ask how the robot got there—only 7 check collisions and only 4 check stability. Of the 40 benchmarks that score success, <strong>29 measure neither safety metric</strong>. If only the final opening distance counts, a robot that opens a drawer while letting it hit its own base is still scored as a success.",
@@ -603,7 +603,6 @@ const I18N = {
     stacksIns3B: "The less an upstream policy prescribes about body motion, the more coordination decisions shift downstream: UMI-on-Legs anticipates stepping from future hand trajectories, Whole-Body UMI expands hand-only trajectories into full-body references, and SuperSONIC decodes compact intention tokens into whole-body motion.",
     generalInsightKicker: "Three questions for Fig. 5",
     generalInsight: "<strong>Control approach</strong><span>How does the model turn a plan into action?</span><strong>Data and scaling</strong><span>Where does training data come from, and what do we gain by scaling it up?</span><strong>Real-time response</strong><span>Is model inference fast enough for real-time closed-loop control?</span>",
-    evalArc: "This act answers three questions in turn: how performance is scored (five dimensions), which capabilities are tested (seven), and what the current evidence says.",
     coverTldr: 'Where a robot stands shapes what its hands can do, and what its hands must do often decides where and how its body should move. This survey calls this two-way dependency <strong>whole-body coordination</strong> and asks, across wheeled, legged, and hybrid robots, when it is essential, how it should be achieved, and what benefits it brings. Because the boundaries between planner, policy, and controller have blurred, we treat Planning, Acting, and Controlling as functions that different components can take on, rather than as fixed modules. How coordination is achieved also depends on how it is learned, so we compare the coordination information that different data sources provide and examine how representations shape what a policy must learn and what it can leave to the controller. Reviewing 42 benchmarks and real-world applications, we find that task success alone often hides what coordination contributes, and we identify six open challenges.',
     evalDimsKicker: "Part 1 · How we score",
     evalDimsTitle: "Five evaluation dimensions",
@@ -656,8 +655,8 @@ const I18N = {
   },
   zh: {
     pageTitle: '移动操作中的全身协同：何时需要、如何实现、带来什么？',
-    act1: '第一幕 · 何时需要', act2: '第二幕 · 协同机制', act3: '第三幕 · 数据', act4: '第四幕 · 表示', act5: '第五幕 · 评测', act6: '第六幕 · 应用与展望',
-    tocQ1: '问题一 · 何时需要', tocQ2: '问题二 · 如何实现', tocQ3: '问题三 · 带来什么',
+    act1: '第 1–2 节 · 何时需要', act2: '第 3 节 · 协同机制', act3: '第 4 节 · 数据', act4: '第 5 节 · 表示', act5: '第 6 节 · 评测', act6: '第 7–8 节 · 应用与展望',
+    tocQ1: 'Q1 · 何时需要', tocQ2: 'Q2 · 如何实现', tocQ3: 'Q3 · 带来什么',
     metaDesc: '围绕规划、动作生成与实时控制（PAC）功能框架，系统梳理移动操作中的全身协同机制、训练数据与表示、评测基准、实际应用及开放挑战。',
     brandTitle: '移动操作综述',
     greetMorphi: '点击切换墨奇的表情。',
@@ -812,7 +811,7 @@ const I18N = {
     policyBody: "另一条路线是让视觉语言模型直接预测动作。模型既要理解陌生场景，也要根据眼前的变化控制机器人。借助基础模型重建三维场景、搭建仿真环境，研究者可以让机器人在更多场景中练习。拉门时，把手传回的力不断变化，机器人得随时调整手腕角度、拉力和底盘速度。模型可以直接给出调整动作。能否及时响应，还要看模型推理有多快、底层控制器怎样利用反馈。",
     generalNote: "哪条路线更适合需要实时响应的灵巧移动操作，仍是一个开放问题。",
     dataTitle: '数据采集与处理',
-    dataLead: '去拿远处的杯子，机器人可以伸长手臂，也可以把底盘开近一些，还可以边走边伸手。只看夹爪的轨迹，很难分清底盘挪了多远、手臂伸了多长。再看机器人端着托盘转弯。即使托盘两次走过的路线几乎一样，转弯速度和托盘倾角也可能不同。一次杯子稳稳地留在原处，另一次却滑到了盘边。要让机器人学会协同，得把机身和手臂的动作、接触情况、物体的变化与任务结果联系起来。第二幕讨论的分工也影响训练时该记录什么。比如，策略只负责指定手部目标，就得把它发出的指令和手实际走过的轨迹分开记录。第 01 部分比较四类数据来源（图 6），第 02 部分跟踪一条记录从筛选、对齐、重建、适配到过滤、标注与治理的过程（图 9）。',
+    dataLead: '去拿远处的杯子，机器人可以伸长手臂，也可以把底盘开近一些，还可以边走边伸手。只看夹爪的轨迹，很难分清底盘挪了多远、手臂伸了多长。再看机器人端着托盘转弯。即使托盘两次走过的路线几乎一样，转弯速度和托盘倾角也可能不同。一次杯子稳稳地留在原处，另一次却滑到了盘边。要让机器人学会协同，得把机身和手臂的动作、接触情况、物体的变化与任务结果联系起来。第 3 节讨论的分工也影响训练时该记录什么。比如，策略只负责指定手部目标，就得把它发出的指令和手实际走过的轨迹分开记录。第 01 部分比较四类数据来源（图 6），第 02 部分跟踪一条记录从筛选、对齐、重建、适配到过滤、标注与治理的过程（图 9）。',
     tabSources: '数据来源',
     tabPipeline: "数据处理",
     sourcesBody: '理解一种数据的用处，可以从它能教会机器人什么谈起。真机遥操作能把发出的指令和实际后果直接配对，每次示范都要占用人和设备。让人佩戴传感器或使用带传感器的工具，无需真机也能记录运动，有时还能测量接触力。普通视频能展示更多任务和环境，画面里却没有直接的受力读数。在仿真中，研究者可以分别控制场景有多少种、每种场景练多少次。图 6 把四类来源放在同一座数据金字塔中，从五个维度比较它们各自的长处和局限。',
@@ -843,7 +842,7 @@ const I18N = {
     tabEvalAtlas: '基准概览',
     tabEvalPerf: '性能分析',
     applicationsSectionTitle: '实际应用',
-    s4LeadHtml: '两台机器人都能端着托盘走到餐桌旁，或推开门穿过门洞：一台一路走走停停、原地打转，甚至擦碰门框，另一台却能同步调节底盘与手臂，全程稳稳托住负载。但单一的二元“任务成功率”会给这两种表现打出一模一样的分数，把协同机制（第二幕）、数据（第三幕）与表示（第四幕）在物理执行中的真实贡献全遮住了。因此，评测移动操作不能只看结果成不成，还得看清不同基准、本体与能力下的执行过程。第 01 部分用五个双轨案例对比二元成功率与五维诊断视角；第 02 部分梳理 42 个基准的构成与指标覆盖（表 1）；第 03 部分围绕七项核心能力剖析现有方法的表现（图 13）。',
+    s4LeadHtml: '两台机器人都能端着托盘走到餐桌旁，或推开门穿过门洞：一台一路走走停停、原地打转，甚至擦碰门框，另一台却能同步调节底盘与手臂，全程稳稳托住负载。但单一的二元“任务成功率”会给这两种表现打出一模一样的分数，把协同机制（第 3 节）、数据（第 4 节）与表示（第 5 节）在物理执行中的真实贡献全遮住了。因此，评测移动操作不能只看结果成不成，还得看清不同基准、本体与能力下的执行过程。第 01 部分用五个双轨案例对比二元成功率与五维诊断视角；第 02 部分梳理 42 个基准的构成与指标覆盖（表 1）；第 03 部分围绕七项核心能力剖析现有方法的表现（图 13）。',
     s6DiagBody: '五个评测维度补齐了二元成功率漏掉的过程信息：完成度同时看最终成败与阶段进度；效率衡量耗时、移动距离与计算开销；安全性监测碰撞与全身稳定；准确性区分目标决策误差与空间位姿误差；适应性则考察跨场景泛化与抗扰恢复能力。下面五个双轨案例分别在二元成功率与五维诊断视角下，对比基线与协同执行的差异。',
     hS6Metrics: '42 个基准的指标覆盖图谱',
     s6AtlasLead: "怎么判断一台移动操作机器人的全身协同到底好不好？我们梳理了 42 个基准，覆盖仿真与实机，涵盖轮式、双足、四足与多本体混合平台。这些基准都要求机器人既要移动、又要与环境发生物理交互；我们将各自的评测指标归入五个维度、共 11 类。梳理下来，有两个现象非常突出：一是新基准增长极快，2026 年迎来爆发；二是<strong>评测指标的覆盖严重失衡</strong>。几乎所有基准都在问任务成没成功（42 个中有 40 个），23 个记录了阶段进度，却很少关心过程怎么样——评估碰撞的只有 7 个，评估稳定性的只有 4 个。在考核成功率的 40 个基准里，<strong>多达 29 个既不测碰撞，也不测稳定性</strong>。如果只看抽屉最终拉开的距离，哪怕抽屉撞上了机器人自己的底盘，也照样算作成功。",
@@ -1060,7 +1059,6 @@ const I18N = {
     stacksIns3B: '策略没有指定的全身动作，控制器怎样补上？UMI-on-Legs 根据手接下来的轨迹预判何时迈步。Whole-Body UMI 从手部轨迹生成全身参考轨迹。SuperSONIC 接收的则是表示动作意图的词元（token），再把它们解码成全身运动。',
     generalInsightKicker: "图 5 的三个问题",
     generalInsight: "<strong>控制方式</strong><span>模型如何将计划转化为动作？</span><strong>数据与规模化</strong><span>训练数据从哪里来，扩大数据规模能带来什么？</span><strong>实时响应</strong><span>模型的推理延迟能否满足实时闭环控制的要求？</span>",
-    evalArc: "本幕依次回答三个问题：如何评分（五个维度）、测哪些能力（七项），以及现有证据说明了什么。",
     coverTldr: '机器人站在哪里，决定了双手能做什么；而双手要做的事，又常常决定身体该移到哪里、怎样移动。本综述把这种双向依赖称为<strong>全身协同</strong>，并围绕轮式、足式与混合构型机器人追问三个问题：何时需要全身协同，如何实现，又能带来哪些收益。如今，规划器、策略与控制器之间的分工边界已经模糊，因此我们不再把规划、动作生成与实时控制绑定在固定模块上，而是把它们看作不同组件都能承担的功能。要实现全身协同，同样离不开背后的数据与学习方式——我们比较不同数据来源能提供哪些协同信息，并分析不同的表示方式如何划定界限：哪些得靠策略自己学，哪些可以放心交给控制器。梳理 42 个基准与真实应用后，我们发现仅凭任务成功率往往看不出协同的贡献，并归纳出六项开放挑战。',
     evalDimsKicker: "第一部分 · 如何评分",
     evalDimsTitle: "五个评测维度",
@@ -3171,14 +3169,14 @@ window.MM_I18N_GET = () => ({ lang: CURRENT_LANG, dict: I18N[CURRENT_LANG] });
    under the masthead for the whole act, so the switch always sits right above the figure. */
 const ACT_FOLIOS = {
   data: {
-    act: ['Act III', '第三幕'], next: '#representations', nextLabel: ['Continue to Act IV · Representations', '继续阅读第四幕 · 表示'],
+    act: ['Sec. 4', '第 4 节'],
     parts: [
       { tab: 'tab-sources', fig: ['Figs. 6–8 + film', '图 6–8 + 影片'], title: 'tabSources', short: ['Sources', '数据来源'] },
       { tab: 'tab-pipeline', fig: ['Fig. 9', '图 9'], title: 'tabPipeline', short: ['Processing', '数据处理'] },
     ],
   },
   repr: {
-    act: ['Act IV', '第四幕'], next: '#evaluation', nextLabel: ['Continue to Act V · Evaluation', '继续阅读第五幕 · 评测'],
+    act: ['Sec. 5', '第 5 节'],
     parts: [
       { tab: 'tab-repr', fig: ['Fig. 10', '图 10'], title: 'tabRepr', short: ['Param.', '参数化'] },
       { tab: 'tab-frames', fig: ['Fig. 11', '图 11'], title: 'tabFrames', short: ['Frames', '参考系'] },
@@ -3186,7 +3184,7 @@ const ACT_FOLIOS = {
     ],
   },
   eval: {
-    act: ['Act V', '第五幕'], next: '#industry', nextLabel: ['Continue to Act VI · Applications & Outlook', '继续阅读第六幕 · 应用与展望'],
+    act: ['Sec. 6', '第 6 节'],
     parts: [
       { tab: 'tab-eval-diag', fig: ['5-Case 3DGS', '5 案例 3DGS'], title: 'tabEvalDiag', short: ['Dimensions', '评测维度'] },
       { tab: 'tab-eval-atlas', fig: ['Table 1 · 42 Suites', '表 1 · 42 基准'], title: 'tabEvalAtlas', short: ['Overview', '基准概览'] },
@@ -3384,8 +3382,8 @@ function activateFolio(st, i) {
    follows the scroll and every pill jumps to its act opener. */
 const R6_LOCAL = {
   en: {
-    actsTour: 'Acts',
-    actRailAria: 'Survey acts',
+    actsTour: 'Sections',
+    actRailAria: 'Survey sections',
     benchMeta: (n, m) => `${n} benchmarks · ${m} metric categories`,
     toTable: 'Table 1',
     toFig: 'Fig. 13',
@@ -3399,8 +3397,8 @@ const R6_LOCAL = {
     capNames: null,
   },
   zh: {
-    actsTour: '导览',
-    actRailAria: '综述六幕',
+    actsTour: '章节',
+    actRailAria: '综述章节',
     benchMeta: (n, m) => `${n} 个基准 · ${m} 类指标`,
     toTable: '表 1',
     toFig: '图 13',
@@ -3432,8 +3430,8 @@ function initActRail() {
     const dict = I18N[CURRENT_LANG];
     const num = btn.querySelector('.mab-num');
     const lbl = btn.querySelector('.mab-lbl');
-    if (current < 0) { num.textContent = '01–06'; lbl.textContent = r6t().actsTour; }
-    else { num.textContent = `${folioIdx(current)}/06`; lbl.textContent = dict[`actShort${current + 1}`]; }
+    if (current < 0) { num.textContent = 'Q1–Q3'; lbl.textContent = r6t().actsTour; }
+    else { num.textContent = pills[current].querySelector('.an-num').textContent; lbl.textContent = dict[`actShort${current + 1}`]; }
     document.getElementById('mastheadActs').setAttribute('aria-label', r6t().actRailAria);
     btn.setAttribute('aria-label', `${r6t().actRailAria}: ${current < 0 ? r6t().actsTour : dict[`act${current + 1}`]}`);
   };

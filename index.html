@@ -18,11 +18,11 @@
   <script src="assets/js/theme.js?v=20261221-r10"></script>
   <!-- R9 reading controls: apply the saved text size and line spacing before first paint. -->
   <script>(function(){try{var d=document.documentElement,s=localStorage.getItem('mm-text-scale'),r=localStorage.getItem('mm-line-relax');if(s==='1.12'||s==='1.25'||s==='1.4')d.setAttribute('data-text-scale',s);if(r==='1')d.setAttribute('data-line-relax','1');}catch(e){}})();</script>
-  <link rel="stylesheet" href="styles.css?v=20261222-r22" />
-  <link rel="stylesheet" href="assets/css/r6-chrome.css?v=20261222-r18-fig5" />
+  <link rel="stylesheet" href="styles.css?v=20261222-r29" />
+  <link rel="stylesheet" href="assets/css/r6-chrome.css?v=20261222-r29" />
   <link rel="stylesheet" href="assets/css/theme-dark.css?v=20261221-r10" />
   <link rel="stylesheet" href="assets/css/r7-polish.css?v=20261221-r10" />
-  <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261222-r24" />
+  <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261222-r29" />
   <link rel="stylesheet" href="assets/css/r17-apps.css?v=20261222-r17" />
   <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261222-r17" />
   <script type="importmap">
@@ -88,23 +88,29 @@
       </div>
 
       <div class="masthead-center" id="mastheadCenter">
-        <nav class="masthead-acts" id="mastheadActs" aria-label="Survey acts">
-          <a class="act-nav-pill" href="#perspective" data-act="1"><span class="an-num">01</span><span class="an-lbl" data-i18n="actShort1">When</span></a>
-          <a class="act-nav-pill" href="#framework" data-act="2"><span class="an-num">02</span><span class="an-lbl" data-i18n="actShort2">Mech.</span></a>
-          <a class="act-nav-pill" href="#data" data-act="3"><span class="an-num">03</span><span class="an-lbl" data-i18n="actShort3">Data</span></a>
-          <a class="act-nav-pill" href="#representations" data-act="4"><span class="an-num">04</span><span class="an-lbl" data-i18n="actShort4">Repr.</span></a>
-          <a class="act-nav-pill" href="#evaluation" data-act="5"><span class="an-num">05</span><span class="an-lbl" data-i18n="actShort5">Eval.</span></a>
-          <a class="act-nav-pill" href="#industry" data-act="6"><span class="an-num">06</span><span class="an-lbl" data-i18n="actShort6">Apps</span></a>
+        <nav class="masthead-acts" id="mastheadActs" aria-label="Survey sections">
+          <span class="an-q" aria-hidden="true">Q1</span>
+          <a class="act-nav-pill" href="#perspective" data-act="1"><span class="an-num">1–2</span><span class="an-lbl" data-i18n="actShort1">When</span></a>
+          <span class="an-q" aria-hidden="true">Q2</span>
+          <a class="act-nav-pill" href="#framework" data-act="2"><span class="an-num">3</span><span class="an-lbl" data-i18n="actShort2">Mech.</span></a>
+          <a class="act-nav-pill" href="#data" data-act="3"><span class="an-num">4</span><span class="an-lbl" data-i18n="actShort3">Data</span></a>
+          <a class="act-nav-pill" href="#representations" data-act="4"><span class="an-num">5</span><span class="an-lbl" data-i18n="actShort4">Repr.</span></a>
+          <span class="an-q" aria-hidden="true">Q3</span>
+          <a class="act-nav-pill" href="#evaluation" data-act="5"><span class="an-num">6</span><span class="an-lbl" data-i18n="actShort5">Eval.</span></a>
+          <a class="act-nav-pill" href="#industry" data-act="6"><span class="an-num">7–8</span><span class="an-lbl" data-i18n="actShort6">Apps</span></a>
         </nav>
         <div class="masthead-act-drop">
-          <button type="button" class="masthead-act-btn" id="mastheadActBtn" aria-expanded="false" aria-controls="mastheadActMenu"><span class="mab-num">01–06</span><span class="mab-lbl"></span><span class="mab-caret" aria-hidden="true">▾</span></button>
+          <button type="button" class="masthead-act-btn" id="mastheadActBtn" aria-expanded="false" aria-controls="mastheadActMenu"><span class="mab-num">Q1–Q3</span><span class="mab-lbl"></span><span class="mab-caret" aria-hidden="true">▾</span></button>
           <ol class="masthead-act-menu" id="mastheadActMenu" hidden>
-            <li><a class="act-menu-item" href="#perspective" data-act="1"><span class="am-num">01</span><span class="am-txt"><span class="am-act" data-i18n="act1">Act I · When</span><span class="am-theme" data-i18n="actTheme1">When coordination is essential</span></span></a></li>
-            <li><a class="act-menu-item" href="#framework" data-act="2"><span class="am-num">02</span><span class="am-txt"><span class="am-act" data-i18n="act2">Act II · Mechanisms</span><span class="am-theme" data-i18n="actTheme2">Who in the system coordinates</span></span></a></li>
-            <li><a class="act-menu-item" href="#data" data-act="3"><span class="am-num">03</span><span class="am-txt"><span class="am-act" data-i18n="act3">Act III · Data</span><span class="am-theme" data-i18n="actTheme3">Where coordination is learned from</span></span></a></li>
-            <li><a class="act-menu-item" href="#representations" data-act="4"><span class="am-num">04</span><span class="am-txt"><span class="am-act" data-i18n="act4">Act IV · Representations</span><span class="am-theme" data-i18n="actTheme4">What a policy sees and outputs</span></span></a></li>
-            <li><a class="act-menu-item" href="#evaluation" data-act="5"><span class="am-num">05</span><span class="am-txt"><span class="am-act" data-i18n="act5">Act V · Evaluation</span><span class="am-theme" data-i18n="actTheme5">How the benefits are measured</span></span></a></li>
-            <li><a class="act-menu-item" href="#industry" data-act="6"><span class="am-num">06</span><span class="am-txt"><span class="am-act" data-i18n="act6">Act VI · Applications &amp; Outlook</span><span class="am-theme" data-i18n="actTheme6">What it brings in practice</span></span></a></li>
+            <li class="am-group" data-i18n="tocQ1">Q1 · When</li>
+            <li><a class="act-menu-item" href="#perspective" data-act="1"><span class="am-num">1–2</span><span class="am-txt"><span class="am-act" data-i18n="act1">Secs. 1–2 · When</span><span class="am-theme" data-i18n="actTheme1">When coordination is essential</span></span></a></li>
+            <li class="am-group" data-i18n="tocQ2">Q2 · How</li>
+            <li><a class="act-menu-item" href="#framework" data-act="2"><span class="am-num">3</span><span class="am-txt"><span class="am-act" data-i18n="act2">Sec. 3 · Mechanisms</span><span class="am-theme" data-i18n="actTheme2">Who in the system coordinates</span></span></a></li>
+            <li><a class="act-menu-item" href="#data" data-act="3"><span class="am-num">4</span><span class="am-txt"><span class="am-act" data-i18n="act3">Sec. 4 · Data</span><span class="am-theme" data-i18n="actTheme3">Where coordination is learned from</span></span></a></li>
+            <li><a class="act-menu-item" href="#representations" data-act="4"><span class="am-num">5</span><span class="am-txt"><span class="am-act" data-i18n="act4">Sec. 5 · Representations</span><span class="am-theme" data-i18n="actTheme4">What a policy sees and outputs</span></span></a></li>
+            <li class="am-group" data-i18n="tocQ3">Q3 · To What End</li>
+            <li><a class="act-menu-item" href="#evaluation" data-act="5"><span class="am-num">6</span><span class="am-txt"><span class="am-act" data-i18n="act5">Sec. 6 · Evaluation</span><span class="am-theme" data-i18n="actTheme5">How the benefits are measured</span></span></a></li>
+            <li><a class="act-menu-item" href="#industry" data-act="6"><span class="am-num">7–8</span><span class="am-txt"><span class="am-act" data-i18n="act6">Secs. 7–8 · Applications &amp; Outlook</span><span class="am-theme" data-i18n="actTheme6">What it brings in practice</span></span></a></li>
           </ol>
         </div>
       </div>
@@ -410,7 +416,7 @@
 
         <!-- ===== §1 INTRODUCTION ===== -->
         <section class="article-section" id="perspective">
-          <div class="act-marker" data-act="1"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">01</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ1">Q1</span><span class="act-marker-name" data-i18n="act1">Act I · When</span></span><span class="act-marker-theme" data-i18n="actTheme1">When coordination is essential</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">01 / 06</span><span class="act-marker-pips"><i class="is-current"></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+          <div class="act-marker" data-act="1"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">1–2</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ1">Q1</span><span class="act-marker-name" data-i18n="act1">Secs. 1–2 · When</span></span><span class="act-marker-theme" data-i18n="actTheme1">When coordination is essential</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-pips"><i class="is-current"></i><i></i><i></i></span></div></div>
           <h2 data-i18n="s1Title">Introduction</h2>
           <p class="prose" data-i18n="s1P1">Mobile manipulation extends robotic capabilities beyond fixed workspaces by integrating mobility with physical interaction across spatially distributed environments. Consider door opening (Fig. 1, left—try it below). As a hinged door swings open, its handle traces an arc that the robot can follow through different combinations of mobility and manipulation. From a poorly chosen stance, the robot grasps the handle but soon reaches the limit of its arm’s workspace; a better stance lets it pull the door partway open without moving its base; to open the door wider, it must move back while keeping its grasp, adjusting its arm as the door moves.</p>
 
@@ -703,7 +709,7 @@
 
         <!-- ===== §3 COORDINATION MECHANISMS ===== -->
         <section class="article-section" id="framework">
-          <div class="act-marker" data-act="2"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">02</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ2">Q2</span><span class="act-marker-name" data-i18n="act2">Act II · Mechanisms</span></span><span class="act-marker-theme" data-i18n="actTheme2">Who in the system coordinates</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">02 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-current"></i><i></i><i></i><i></i><i></i></span></div></div>
+          <div class="act-marker" data-act="2"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">3</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ2">Q2</span><span class="act-marker-name" data-i18n="act2">Sec. 3 · Mechanisms</span></span><span class="act-marker-theme" data-i18n="actTheme2">Who in the system coordinates</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-pips"><i class="is-past"></i><i class="is-current"></i><i></i></span></div></div>
           <h2 data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</h2>
           <p class="prose" data-i18n-html="s2Lead">Coordination arises when where and when the body moves changes what the hand can do, while the manipulation goal in turn constrains body motion and contact. We analyze this coupling by function rather than by module name: <strong>Planning</strong> selects tasks, skills, and where to act; <strong>Acting</strong> generates coordinated body and hand movements; and <strong>Controlling</strong> regulates them through state and contact feedback. Systems distribute these functions differently, and a single component may perform more than one. Fig. 3 compares how each function handles the coupling, Fig. 4 shows how responsibilities shift among agents, policies, and controllers, and Fig. 5 asks which kind of foundation model should hold them.</p>
           <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms at Each Functional Layer</h3>
@@ -939,9 +945,9 @@
         </section>
 
         <section class="article-section" id="data">
-          <div class="act-marker" data-act="3"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">03</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ2">Q2</span><span class="act-marker-name" data-i18n="act3">Act III · Data</span></span><span class="act-marker-theme" data-i18n="actTheme3">Where coordination is learned from</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">03 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i><i></i><i></i><i></i></span></div></div>
+          <div class="act-marker" data-act="3"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">4</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ2">Q2</span><span class="act-marker-name" data-i18n="act3">Sec. 4 · Data</span></span><span class="act-marker-theme" data-i18n="actTheme3">Where coordination is learned from</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-pips"><i class="is-past"></i><i class="is-current"></i><i></i></span></div></div>
           <h2 data-i18n="dataTitle">Data Acquisition and Processing</h2>
-          <p class="prose" data-i18n="dataLead">Learning mobility–manipulation coordination requires data that reveal not only whether a task succeeded, but how body and hand motion produced the outcome. A robot can reach the same object by moving its base, extending its arm, or both; when it carries a tray around a corner, similar tray paths can still leave a cup sliding. A trajectory alone may therefore hide both how motion was allocated across the body and what happened to the load. How a system divides responsibility between policy and controller (Act II) also determines which decisions need supervision. Collection must establish who generated the motion and which body, hand, contact, and object signals were measured rather than inferred; processing must align these signals in time and space while preserving their physical dependencies and their relation to success or failure. Part 01 compares four sources of supervision—robot teleoperation, sensorized human demonstrations, human videos, and simulation (Fig. 6); Part 02 follows one record through screening, alignment, reconstruction, adaptation, filtering, annotation, and curation (Fig. 9).</p>
+          <p class="prose" data-i18n="dataLead">Learning mobility–manipulation coordination requires data that reveal not only whether a task succeeded, but how body and hand motion produced the outcome. A robot can reach the same object by moving its base, extending its arm, or both; when it carries a tray around a corner, similar tray paths can still leave a cup sliding. A trajectory alone may therefore hide both how motion was allocated across the body and what happened to the load. How a system divides responsibility between policy and controller (Sec. 3) also determines which decisions need supervision. Collection must establish who generated the motion and which body, hand, contact, and object signals were measured rather than inferred; processing must align these signals in time and space while preserving their physical dependencies and their relation to success or failure. Part 01 compares four sources of supervision—robot teleoperation, sensorized human demonstrations, human videos, and simulation (Fig. 6); Part 02 follows one record through screening, alignment, reconstruction, adaptation, filtering, annotation, and curation (Fig. 9).</p>
           <div class="act-partbar stage-wide" id="dataTabs" data-folio="data">
             <div class="pill-selector folio-fallback" role="group">
               <a class="sel-btn" href="#tab-sources" data-i18n="tabSources">Data Sources</a>
@@ -1015,7 +1021,7 @@
         </section>
 
         <section class="article-section" id="representations">
-          <div class="act-marker" data-act="4"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">04</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ2">Q2</span><span class="act-marker-name" data-i18n="act4">Act IV · Representations</span></span><span class="act-marker-theme" data-i18n="actTheme4">What a policy sees and outputs</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">04 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i><i></i><i></i></span></div></div>
+          <div class="act-marker" data-act="4"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">5</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ2">Q2</span><span class="act-marker-name" data-i18n="act4">Sec. 5 · Representations</span></span><span class="act-marker-theme" data-i18n="actTheme4">What a policy sees and outputs</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-pips"><i class="is-past"></i><i class="is-current"></i><i></i></span></div></div>
           <h2 data-i18n="s3Title">Observation and Action Representations</h2>
           <p class="prose" data-i18n="s3Lead">As a mobile manipulator approaches a workbench, a hole may come within reach just as the gripper obscures it. A head camera covers the approach, a wrist camera and force sensing resolve contact, reachability masks signal when to reposition, and memory recalls what the robot saw and what it already tried.</p>
           <div class="act-partbar stage-wide" id="reprTabs" data-folio="repr">
@@ -1074,9 +1080,9 @@
         </section>
 
         <section class="article-section" id="evaluation">
-          <div class="act-marker" data-act="5"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">05</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ3">Q3</span><span class="act-marker-name" data-i18n="act5">Act V · Evaluation</span></span><span class="act-marker-theme" data-i18n="actTheme5">How the benefits are measured</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">05 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i><i></i></span></div></div>
+          <div class="act-marker" data-act="5"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">6</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ3">Q3</span><span class="act-marker-name" data-i18n="act5">Sec. 6 · Evaluation</span></span><span class="act-marker-theme" data-i18n="actTheme5">How the benefits are measured</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i></span></div></div>
           <h2 data-i18n="s4Title">Benchmarks and Evaluation</h2>
-          <p class="prose" data-i18n-html="s4LeadHtml">Two robots can both carry a tray to a table or open a door and pass through it: one stops, pivots, or clips the door frame along the way, while the other adjusts its base and arm together to keep the load steady. A binary success score treats both trials alike, hiding what coordination (Act II), data (Act III), and representations (Act IV) actually contribute in physical execution. Evaluating mobile manipulation therefore requires looking beyond whether a task finished to how it was executed across suites, embodiments, and capabilities. Part 01 contrasts binary success with five diagnostic dimensions across five side-by-side cases; Part 02 surveys 42 benchmarks and their metric coverage (Table 1); and Part 03 analyzes leading performance across seven core capabilities (Fig. 13).</p>
+          <p class="prose" data-i18n-html="s4LeadHtml">Two robots can both carry a tray to a table or open a door and pass through it: one stops, pivots, or clips the door frame along the way, while the other adjusts its base and arm together to keep the load steady. A binary success score treats both trials alike, hiding what coordination (Sec. 3), data (Sec. 4), and representations (Sec. 5) actually contribute in physical execution. Evaluating mobile manipulation therefore requires looking beyond whether a task finished to how it was executed across suites, embodiments, and capabilities. Part 01 contrasts binary success with five diagnostic dimensions across five side-by-side cases; Part 02 surveys 42 benchmarks and their metric coverage (Table 1); and Part 03 analyzes leading performance across seven core capabilities (Fig. 13).</p>
           <div class="act-partbar stage-wide" id="evalTabs" data-folio="eval">
             <div class="pill-selector folio-fallback" role="group">
               <a class="sel-btn" href="#tab-eval-diag" data-i18n="tabEvalDiag">Evaluation Dimensions</a>
@@ -1284,7 +1290,7 @@
         </section>
 
         <section class="article-section" id="industry">
-          <div class="act-marker" data-act="6"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">06</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ3">Q3</span><span class="act-marker-name" data-i18n="act6">Act VI · Applications &amp; Outlook</span></span><span class="act-marker-theme" data-i18n="actTheme6">What it brings in practice</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">06 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i></span></div></div>
+          <div class="act-marker" data-act="6"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">7–8</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ3">Q3</span><span class="act-marker-name" data-i18n="act6">Secs. 7–8 · Applications &amp; Outlook</span></span><span class="act-marker-theme" data-i18n="actTheme6">What it brings in practice</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i></span></div></div>
           <h2 data-i18n="applicationsSectionTitle">Real-World Applications</h2>
           <div id="panel-industry">
             <h3 data-i18n="industryTitle">Representative Applications</h3>
@@ -1562,7 +1568,7 @@
   <div class="toast" id="toast"></div>
 
   <script src="sec6-benchmarks.js?v=20261222-r28"></script>
-  <script src="app.js?v=20261222-r28"></script>
+  <script src="app.js?v=20261222-r29"></script>
   <script defer src="assets/js/r17-apps-i18n.js?v=20261222-r28"></script>
   <script type="module" src="assets/js/hero/scene.js?v=20261221-r11b"></script>
   <script defer src="assets/js/reading-controls.js?v=20261221-r10"></script>

@@ -564,6 +564,92 @@
     },
   };
 
+  // R16 #2: Chinese strings for the §6.1 diagnostic theater (order mirrors SCENARIOS; numbers unchanged)
+  const SCENARIO_ZH = {
+    tray: {
+      tab: '1 · 完成度',
+      left: '锁定手腕端托',
+      right: '协同搬运与放置',
+      diag: '任务完成度与阶段进度——腕部锁定的基线在转弯途中（3.5s）使杯子滑落，未能完成放置；协同搬运则完整送达。',
+      bin: '二元任务成功率只判定成败，既不反映阶段进度，也无法定位搬运途中在哪一步失败。',
+      events: ['接近餐桌', '进入转弯', '基线杯子滑落', '抵达餐桌并下放', '放置完成 · 收回双臂'],
+      aTitle: '左 · 腕部锁定基线',
+      bTitle: '右 · 协同搬运与放置',
+      metricsA: [['终点到达', '托盘到达'], ['负载稳定', '3.5s 滑落'], ['转弯协同', '腕部锁定'], ['桌面释放', '负载掉落']],
+      metricsB: [['终点到达', '9.0s 完成'], ['负载稳定', '转弯保持水平'], ['转弯协同', '主动横滚补偿'], ['桌面释放', '完好收回']],
+    },
+    cart: {
+      tab: '2 · 效率',
+      left: '分段推行与转向',
+      right: '推行转向同步',
+      diag: '效率开销——两者均顺利停靠，但协同转弯用时 7.8s，分段执行需 11.8s（−34%）。',
+      bin: '两者成功率均为 100%——二元成功率把 11.8s 的停顿转向与 7.8s 的连贯送达视为等同。',
+      events: ['驶出走廊', '分段：停车再转向', '协同停靠（7.8s）', '分段到达（11.8s）', '双方停妥（成功率 100%）'],
+      aTitle: '左 · 先推行后转向',
+      bTitle: '右 · 边推行边转向',
+      metricsA: [['任务成功率', '100% ✓'], ['到达时间', '11.8s (+51%)'], ['运动连贯性', '停-转-推'], ['转角通过', '2 次完全停顿']],
+      metricsB: [['任务成功率', '100% ✓'], ['到达时间', '7.8s (−34%)'], ['运动连贯性', '连续弧线'], ['转角通过', '无启停']],
+    },
+    dishwasher: {
+      tab: '3 · 安全性',
+      left: '固定初始站位',
+      right: '安全侧移与俯仰调节',
+      diag: '安全违规——固定站位在 1.72s 撞上旋开的门板；协同侧移则完整避开门板扫掠范围（42 个基准中仅 7 个评测碰撞）。',
+      bin: '缺少碰撞监测时，强行打开铰接门会掩盖实际发生的安全违规。',
+      events: ['握住把手', '开始开门', '底盘撞上门板', '侧移 · 完全打开', '松开并收回'],
+      aTitle: '左 · 固定站位基线',
+      bTitle: '右 · 协同安全侧移',
+      metricsA: [['开门程度', '1.72s 中止'], ['安全裕度', '越过安全线！'], ['全身逆运动学', '工作空间受阻'], ['收回阶段', '姿态不安全']],
+      metricsB: [['开门程度', '4.67s 完全打开'], ['安全裕度', '保持安全间距'], ['全身逆运动学', '俯仰重新求解'], ['收回阶段', '5.44s 平稳收回']],
+    },
+    grasp: {
+      tab: '4 · 准确性',
+      left: '粗略停位 · 卡边',
+      right: '全身同轴对准',
+      diag: '空间精度——底盘 46 mm 的偏移使销钉卡在孔座边缘；全身微调将误差控制在 1.5 mm 内并顺利插入（42 个基准中仅 8 个评测空间精度）。',
+      bin: '粗粒度的接近判定会掩盖紧配合插入中亚厘米级的同轴对准误差。',
+      events: ['接近工装', '底盘停稳', '销钉卡在孔座边缘', '协同插入到位', '松开并收回'],
+      aTitle: '左 · 底盘粗略停位（卡边）',
+      bTitle: '右 · 全身精细对准',
+      metricsA: [['销钉插入', '卡在孔外'], ['径向误差', '偏移 46 mm！'], ['轴线偏斜 Δθ', '倾斜 8.0°'], ['接触力', '边缘碰撞']],
+      metricsB: [['销钉插入', '完全插入 ✓'], ['径向误差', '误差 < 1.5 mm'], ['轴线偏斜 Δθ', '同轴 0.2°'], ['接触力', '平顺滑入']],
+    },
+    adapt: {
+      tab: '5 · 适应性',
+      left: '源场景 · 厨房岛台',
+      right: '未见餐厅 · 偏移 +42 cm',
+      diag: '跨场景适应性——从 0.90 m 高的厨房岛台零样本迁移到 0.78 m 高的餐桌，且杯子位置偏移 +42 cm。',
+      bin: '仅在分布内的厨房场景中测试，无法验证跨房间、跨桌高与物体位移的迁移能力。',
+      events: ['厨房 vs. 餐厅', '适应桌高与 +42 cm 偏移', '夹爪同轴锁定', '对称闭合抓取', '两处均竖直提起'],
+      aTitle: '左 · 源环境（厨房）',
+      bTitle: '右 · 未见餐厅（偏移 +42 cm）',
+      metricsA: [['任务成功率', '厨房 100%'], ['抓取居中', '居中误差 < 2 mm'], ['桌面高度', '标称 0.90 m'], ['提起质量', '竖直 +25 cm']],
+      metricsB: [['任务成功率', '未见场景 100% ✓'], ['抓取居中', '重新锁定 < 2 mm'], ['环境与物体变化', '−12 cm / +42 cm'], ['提起质量', '竖直 +25 cm']],
+    },
+  };
+
+  function scenarioEventLabel(key, idx) {
+    const sc = SCENARIOS[key];
+    const z = isZh() ? SCENARIO_ZH[key] : null;
+    return (z && z.events[idx]) || sc.events[idx].en;
+  }
+
+  // R16 #1: coloured TEXT reads ink tokens (assets/css/sec6-benchmarks.css), never the graphic hexes
+  const FAMILY_INK = { 'Agent': 'agent', 'Hybrid system': 'hybrid', 'WAM': 'wam', 'VLA': 'vla', 'Other learned policy': 'visuomotor', 'RL policy': 'others' };
+  const mInk = key => `var(--s6-ink-m-${key})`;
+  const eInk = emb => (EMB_META[emb] ? `var(--s6-ink-e-${emb.toLowerCase()})` : 'var(--muted)');
+  const fInk = fam => (FAMILY_INK[fam] ? `var(--s6-ink-f-${FAMILY_INK[fam]})` : 'var(--ink)');
+  const inkCache = { theme: '', vals: {} };
+  function inkHex(varExpr, fallback) {
+    const theme = isDark() ? 'dark' : 'light';
+    if (inkCache.theme !== theme) { inkCache.theme = theme; inkCache.vals = {}; }
+    if (!(varExpr in inkCache.vals)) {
+      const name = varExpr.slice(4, -1);
+      inkCache.vals[varExpr] = getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+    }
+    return inkCache.vals[varExpr];
+  }
+
   const s6 = {
     benchmarks: [],
     papersById: {},
@@ -608,39 +694,43 @@
     const sc = SCENARIOS[s6.scenario];
     if (!sc) return;
     const binary = s6.lens === 'binary';
+    const zh = isZh();
+    const z = zh ? SCENARIO_ZH[s6.scenario] : null;
 
     const leftHud = document.getElementById('sec6VhudLeft');
     const rightHud = document.getElementById('sec6VhudRight');
     const leftIsGood = Boolean(sc.leftGood);
     if (leftHud) {
-      leftHud.textContent = `LEFT · ${sc.leftEn}`;
+      leftHud.textContent = z ? `左 · ${z.left}` : `LEFT · ${sc.leftEn}`;
+      leftHud.title = leftHud.textContent;
       leftHud.classList.toggle('is-warn', !binary && !leftIsGood);
       leftHud.classList.toggle('is-right', !binary && leftIsGood);
     }
     if (rightHud) {
-      rightHud.textContent = `RIGHT · ${sc.rightEn}`;
+      rightHud.textContent = z ? `右 · ${z.right}` : `RIGHT · ${sc.rightEn}`;
+      rightHud.title = rightHud.textContent;
     }
 
     const strip = document.getElementById('sec6BinaryBanner');
     if (strip) {
       strip.classList.toggle('is-binary', binary);
       strip.innerHTML = binary
-        ? `<span class="s6-diag-badge is-warn">BINARY SR</span><span>${escHtml(sc.headlineBin)}</span>`
-        : `<span class="s6-diag-badge is-good">5-DIM</span><span>${escHtml(sc.headlineDiag)}</span>`;
+        ? `<span class="s6-diag-badge is-warn">${zh ? '二元成功率' : 'BINARY SR'}</span><span>${escHtml(z ? z.bin : sc.headlineBin)}</span>`
+        : `<span class="s6-diag-badge is-good">${zh ? '五维诊断' : '5-DIM'}</span><span>${escHtml(z ? z.diag : sc.headlineDiag)}</span>`;
     }
 
-    const renderList = (elId, title, items, isRunA) => {
+    const renderList = (elId, title, items, isRunA, itemsZh) => {
       const box = document.getElementById(elId);
       if (!box) return;
       const badge = binary
         ? (isRunA && !sc.aBinaryOk
-          ? `<span class="s6-verdict fail">FAIL</span>`
+          ? `<span class="s6-verdict fail">${zh ? '失败' : 'FAIL'}</span>`
           : `<span class="s6-verdict good">✓ SR 100%</span>`)
         : (isRunA && !leftIsGood
-          ? `<span class="s6-verdict fail">✕ ISSUE</span>`
+          ? `<span class="s6-verdict fail">${zh ? '✕ 存在问题' : '✕ ISSUE'}</span>`
           : (isRunA && leftIsGood
-            ? `<span class="s6-verdict good">✓ SOURCE</span>`
-            : `<span class="s6-verdict good">✓ COORDINATED</span>`));
+            ? `<span class="s6-verdict good">${zh ? '✓ 源场景' : '✓ SOURCE'}</span>`
+            : `<span class="s6-verdict good">${zh ? '✓ 协同完成' : '✓ COORDINATED'}</span>`));
       box.innerHTML = `
         <div class="s6-tm-head">
           <span class="s6-tm-title">${escHtml(title)}</span>
@@ -649,12 +739,13 @@
         <div class="s6-tm-bars">
           ${items.map((m, idx) => {
             const masked = binary && idx > 0;
-            const valText = masked ? '—' : m.text;
+            const mz = itemsZh ? itemsZh[idx] : null;
+            const valText = masked ? '—' : (mz ? mz[1] : m.text);
             const barW = masked ? 0 : m.v;
             const tone = masked ? 'masked' : m.tone;
             return `
               <div class="s6-tm-row ${masked ? 'is-masked' : ''}">
-                <span class="s6-tm-lbl">${escHtml(m.en)}</span>
+                <span class="s6-tm-lbl">${escHtml(mz ? mz[0] : m.en)}</span>
                 <span class="s6-tm-track"><span class="s6-tm-fill tone-${tone}" style="width:${barW}%"></span></span>
                 <span class="s6-tm-val tone-${tone}">${escHtml(valText)}</span>
               </div>
@@ -663,15 +754,15 @@
         </div>
       `;
     };
-    renderList('sec6TelemetryA', sc.aTitle, sc.metricsA, true);
-    renderList('sec6TelemetryB', sc.bTitle, sc.metricsB, false);
+    renderList('sec6TelemetryA', z ? z.aTitle : sc.aTitle, sc.metricsA, true, z ? z.metricsA : null);
+    renderList('sec6TelemetryB', z ? z.bTitle : sc.bTitle, sc.metricsB, false, z ? z.metricsB : null);
 
     const rail = document.getElementById('sec6EventRail');
     if (rail) {
       rail.innerHTML = sc.events.map((ev, idx) => `
         <button type="button" class="s6-ev-btn${ev.alert ? ' is-alert' : ''}" data-ev-idx="${idx}" data-ev-t="${ev.t}">
           <small>${ev.t.toFixed(1)}s</small>
-          <span>${escHtml(ev.en)}</span>
+          <span>${escHtml(scenarioEventLabel(s6.scenario, idx))}</span>
         </button>
       `).join('');
       rail.querySelectorAll('.s6-ev-btn').forEach(btn => {
@@ -730,7 +821,7 @@
       const ev = sc.events[activeIdx];
       const evHud = document.getElementById('sec6VhudEvent');
       if (evHud && ev) {
-        evHud.textContent = `${ev.t.toFixed(1)}s · ${ev.en}`;
+        evHud.textContent = `${ev.t.toFixed(1)}s · ${scenarioEventLabel(s6.scenario, activeIdx)}`;
         evHud.classList.toggle('is-alert', Boolean(ev.alert) && s6.lens !== 'binary');
       }
       document.querySelectorAll('#sec6EventRail .s6-ev-btn').forEach((btn, idx) => {
@@ -824,7 +915,7 @@
               const dim = anyMetricSel && !active;
               return `
                 <button type="button" class="s6-ms-ring-btn${active ? ' is-active' : ''}${dim ? ' is-dim' : ''}"
-                  data-mkey="${m.key}" aria-pressed="${active}" style="--mc:${m.color}"
+                  data-mkey="${m.key}" aria-pressed="${active}" style="--mc:${m.color};--mc-ink:${mInk(m.key)}"
                   title="${escHtml(`${zh ? m.zh : m.en}: ${showCnt}/${pool.length} (${pct}%)`)}">
                   <span class="s6-ring-svg-wrap" aria-hidden="true">
                     <svg class="s6-ring-svg" viewBox="0 0 60 60">
@@ -910,7 +1001,7 @@
       const items = s6.benchmarks.map((b, i) => ({ b, i })).filter(x => x.b.embodiment === emb);
       return `
         <div class="s6-picker-group">
-          <div class="s6-picker-glabel" style="--gc:${meta.color}">${escHtml(zh ? meta.zh : meta.en)} (${items.length})</div>
+          <div class="s6-picker-glabel" style="--gc:${meta.color};--gc-ink:${eInk(emb)}">${escHtml(zh ? meta.zh : meta.en)} (${items.length})</div>
           <div class="s6-picker-chips">
             ${items.map(({ b, i }) => {
               const sel = s6.pickedBenchNames.has(b.name);
@@ -918,7 +1009,7 @@
               const cov = benchMetricCount(b);
               return `
                 <button type="button" class="s6-pick-chip${sel ? ' is-selected' : ''}${!match && !sel ? ' is-dim' : ''}"
-                  data-bname="${escHtml(b.name)}" data-bidx="${i}" aria-pressed="${sel}" style="--gc:${meta.color}"
+                  data-bname="${escHtml(b.name)}" data-bidx="${i}" aria-pressed="${sel}" style="--gc:${meta.color};--gc-ink:${eInk(emb)}"
                   title="${escHtml(`${b.name} (${b.year}, ${b.setting}) · ${cov}/11`)}">
                   <span class="s6-emb-dot" style="background:${meta.color};margin-right:0;"></span>
                   <span>${escHtml(b.name)}</span>
@@ -1022,7 +1113,7 @@
         ctx.fillRect(g.padL + ci * g.cellW, g.padT - 18, g.cellW, H - g.padT + 10);
       }
       ctx.font = isColHot ? '700 10px "Mona Sans", "PingFang SC", sans-serif' : '600 9.4px "Mona Sans", "PingFang SC", sans-serif';
-      ctx.fillStyle = isColHot ? m.color : muted;
+      ctx.fillStyle = isColHot ? inkHex(mInk(m.key), m.color) : muted;
       ctx.textAlign = 'center';
       const lbl = zh ? m.zh : m.en.replace('Compute ', '').replace(' Acc.', '').replace('Generalization', 'Gen.').replace('Robustness', 'Robust.');
       ctx.fillText(lbl, cx, g.padT - 8);
@@ -1097,7 +1188,7 @@
     METRIC_DEFS.forEach((m, ci) => {
       const cnt = s6.benchmarks.filter(b => b.metrics?.[m.key] === 'full').length;
       const cx = g.padL + ci * g.cellW + g.cellW / 2;
-      ctx.fillStyle = m.alert ? m.color : ink;
+      ctx.fillStyle = m.alert ? inkHex(mInk(m.key), m.color) : ink;
       ctx.textAlign = 'center';
       ctx.fillText(String(cnt), cx, footY + 15);
     });
@@ -1202,7 +1293,13 @@
       { d: '2026-11-01', lbl: '26.11.01', hi: true, fine: true },
       { d: '2026-12-01', lbl: '26.12.01', hi: true, fine: true },
     ];
-    xTicks.forEach(tk => {
+    // R16 #3: narrow canvases (< 520 px) keep five evenly spread ticks so labels never collide
+    const narrowTicks = W < 520;
+    const tickSet = narrowTicks
+      ? xTicks.filter(tk => ['2021', '2024', '26.01', '26.07', '26.12.01'].includes(tk.lbl))
+        .map(tk => (tk.lbl === '26.12.01' ? { ...tk, lbl: '26.12' } : tk))
+      : xTicks;
+    tickSet.forEach(tk => {
       const x = padL + timeToXFrac(tk.d) * plotW;
       ctx.strokeStyle = tk.fine ? (dark ? 'rgba(157,178,255,0.24)' : 'rgba(66,99,235,0.20)') : lineCol;
       ctx.lineWidth = tk.fine ? 1.1 : 1;
@@ -1215,7 +1312,7 @@
 
       ctx.font = tk.fine ? '700 10.4px "Geist Mono", monospace' : (tk.hi ? '600 10px "Geist Mono", monospace' : '500 10px "Geist Mono", monospace');
       ctx.fillStyle = tk.hi ? (dark ? '#9DB2FF' : '#294CC8') : muted;
-      ctx.textAlign = 'center';
+      ctx.textAlign = narrowTicks && x + 18 > W ? 'right' : 'center';
       ctx.fillText(tk.lbl, x, padT + plotH + 16);
     });
 
@@ -1296,6 +1393,7 @@
       return (s6.atlasNodes[ib]?.r || 0) - (s6.atlasNodes[ia]?.r || 0);
     });
 
+    const placedLabels = []; // R16 #3: drop ambient standout labels that would overlap another label
     drawOrder.forEach(i => {
       const b = s6.benchmarks[i];
       const node = s6.atlasNodes[i];
@@ -1376,9 +1474,27 @@
       if (hovered || picked || standout || (active && hasFilter && matchedIdx.length <= 8)) {
         ctx.globalAlpha = 1.0;
         ctx.font = hovered ? '700 11px "Mona Sans", sans-serif' : '600 9.6px "Mona Sans", sans-serif';
-        ctx.fillStyle = ink;
-        ctx.textAlign = 'center';
-        ctx.fillText(b.name, node.x, node.y - rad - 5);
+        const tw = ctx.measureText(b.name).width;
+        let lx = node.x;
+        let ly = node.y - rad - 5;
+        const box = (cx, cy) => ({ l: cx - tw / 2 - 2, r: cx + tw / 2 + 2, t: cy - 10, b: cy + 2 });
+        const hits = bx => placedLabels.some(p => bx.l < p.r && bx.r > p.l && bx.t < p.b && bx.b > p.t);
+        let bx = box(lx, ly);
+        let draw = true;
+        if (standout && !hovered && !picked && hits(bx)) {
+          ly = node.y + rad + 13; // try below the bubble
+          bx = box(lx, ly);
+          if (hits(bx) || ly > padT + plotH - 2) draw = false;
+        }
+        if (draw) {
+          // keep labels inside the canvas on narrow screens
+          if (bx.l < 2) lx += 2 - bx.l;
+          if (bx.r > W - 2) lx -= bx.r - (W - 2);
+          placedLabels.push(box(lx, ly));
+          ctx.fillStyle = ink;
+          ctx.textAlign = 'center';
+          ctx.fillText(b.name, lx, ly);
+        }
       }
 
       ctx.restore();
@@ -1398,14 +1514,14 @@
     const cov = benchMetricCount(b);
     const meta = EMB_META[b.embodiment] || { color: '#64748b', en: b.embodiment, zh: b.embodiment };
     const badges = METRIC_DEFS.filter(m => b.metrics?.[m.key] === 'full')
-      .map(m => `<span class="s6-tip-chip" style="--mc:${m.color}">${escHtml(zh ? m.zh : m.en)}</span>`).join('');
+      .map(m => `<span class="s6-tip-chip" style="--mc:${m.color};--mc-ink:${mInk(m.key)}">${escHtml(zh ? m.zh : m.en)}</span>`).join('');
     tip.innerHTML = `
       <div class="s6-tip-head">
         <strong>${escHtml(b.name)}</strong>
         <span class="s6-tip-yr">${escHtml(benchYearMonth(b))} · ${escHtml(b.setting)}</span>
       </div>
       <div class="s6-tip-meta">
-        <span style="color:${meta.color};font-weight:600">${escHtml(zh ? meta.zh : meta.en)}</span>
+        <span style="color:${eInk(b.embodiment)};font-weight:600">${escHtml(zh ? meta.zh : meta.en)}</span>
         <span>${zh ? '任务' : 'Tasks'}: ${escHtml(b.tasks)}</span>
         <span>${cov}/11</span>
       </div>
@@ -1541,7 +1657,7 @@
         const subCells = activeCols.filter(c => c.isSub).map(c => {
           const sep = c.isGroupStart ? ' s6-grp-sep' : '';
           const act = s6.selectedMetrics.has(c.key);
-          return `<th class="td-c${sep}"><button type="button" class="s6-th-btn${act ? ' is-active' : ''}" data-th-mkey="${c.key}" style="${act ? '' : `color:${c.color}`}" title="${escHtml(zh ? c.fullZh : c.fullEn)}">${escHtml(zh ? c.zh : c.en)}</button></th>`;
+          return `<th class="td-c${sep}"><button type="button" class="s6-th-btn${act ? ' is-active' : ''}" data-th-mkey="${c.key}" style="${act ? '' : `color:${mInk(c.key)}`}" title="${escHtml(zh ? c.fullZh : c.fullEn)}">${escHtml(zh ? c.zh : c.en)}</button></th>`;
         }).join('');
         thead.innerHTML = `
           <tr class="s6-th-groups">
@@ -1675,6 +1791,15 @@
         ${sumCells}
       </tr>`;
     }
+    syncTableScrollFade();
+  }
+
+  // R16 #3: right-edge fade on Table 1 while more metric columns sit off-screen
+  function syncTableScrollFade() {
+    const wrap = document.querySelector('#panel-bench .s6-full-table-wrap');
+    if (!wrap) return;
+    const more = wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft > 4;
+    wrap.classList.toggle('is-scroll-more', more);
   }
 
   function renderAtlasSpotlight() {
@@ -1705,7 +1830,7 @@
           <span class="s6-spot-name">${escHtml(b.name)}</span>
           <span class="s6-spot-meta-pill">${escHtml(zh ? meta.zh : meta.en)} · ${escHtml(b.year)} · ${escHtml(b.setting)}</span>
           <span class="s6-spot-meta-pill">${zh ? '任务' : 'Tasks'} ${escHtml(b.tasks)} · ${zh ? '场景' : 'Scenes'} ${escHtml(b.scenes)}</span>
-          <span class="s6-spot-meta-pill" style="color:${meta.color};font-weight:700">${cov}/11</span>
+          <span class="s6-spot-meta-pill" style="color:${eInk(b.embodiment)};font-weight:700">${cov}/11</span>
         </div>
         <div class="s6-spot-right">
           <div class="s6-spot-barcode" aria-label="11-metric coverage barcode">${barcode}</div>
@@ -2123,7 +2248,7 @@
             <div class="s6-lb-top">
               <span class="s6-lb-name">${escHtml(entry.name)}</span>
               <span class="s6-lb-tags">
-                <span class="s6-fam-chip" style="--fc:${fam.color}" title="${escHtml(zh ? (fam.tipZh || fam.zh) : (fam.tipEn || fam.en))}">${escHtml(zh ? fam.zh : fam.en)}</span>
+                <span class="s6-fam-chip" style="--fc:${fam.color};--fc-ink:${fInk(entry.family)}" title="${escHtml(zh ? (fam.tipZh || fam.zh) : (fam.tipEn || fam.en))}">${escHtml(zh ? fam.zh : fam.en)}</span>
               </span>
             </div>
             <div class="s6-lb-track">
@@ -2241,10 +2366,10 @@
   function syncStaticLabels() {
     const zh = isZh();
 
-    // Module 1 controls stay pure English-only
+    // Module 1 controls (R16 #2: bilingual)
     document.querySelectorAll('#sec6ScenarioPills .sel-btn').forEach(btn => {
       const sc = SCENARIOS[btn.dataset.scenario];
-      if (sc) btn.textContent = sc.en;
+      if (sc) btn.textContent = zh ? SCENARIO_ZH[btn.dataset.scenario].tab : sc.en;
       const act = btn.dataset.scenario === s6.scenario;
       btn.classList.toggle('active', act);
       btn.setAttribute('aria-pressed', String(act));
@@ -2252,25 +2377,30 @@
     const lBin = document.getElementById('sec6LensBinary');
     const lDiag = document.getElementById('sec6LensDiag');
     if (lBin) {
-      lBin.textContent = 'Binary SR';
+      lBin.textContent = zh ? '二元成功率' : 'Binary SR';
       lBin.classList.toggle('active', s6.lens === 'binary');
       lBin.setAttribute('aria-pressed', String(s6.lens === 'binary'));
     }
     if (lDiag) {
-      lDiag.textContent = '5-Dim';
+      lDiag.textContent = zh ? '五维诊断' : '5-Dim';
       lDiag.classList.toggle('active', s6.lens === 'diagnostic');
       lDiag.setAttribute('aria-pressed', String(s6.lens === 'diagnostic'));
     }
     const playBtn = document.getElementById('sec6DiagPlay');
     if (playBtn) {
-      playBtn.textContent = s6.playing ? '❚❚ Pause' : '▶ Play';
+      playBtn.textContent = s6.playing ? (zh ? '❚❚ 暂停' : '❚❚ Pause') : (zh ? '▶ 播放' : '▶ Play');
       playBtn.setAttribute('aria-pressed', String(s6.playing));
     }
     const cycleBtn = document.getElementById('sec6DiagCycle');
     if (cycleBtn) {
-      cycleBtn.textContent = '↻ Auto';
+      cycleBtn.textContent = zh ? '↻ 自动轮播' : '↻ Auto';
       cycleBtn.setAttribute('aria-pressed', String(s6.autoCycle));
     }
+    const setAria = (sel, en, zhTxt) => { const el = document.querySelector(sel); if (el) el.setAttribute('aria-label', zh ? zhTxt : en); };
+    setAria('#sec6ScenarioPills', 'Five diagnostic evaluation dimensions', '五个评测维度的诊断案例');
+    setAria('#sec6DiagVideo', 'Dual-track 3DGS mobile manipulation diagnostic comparison', '双轨 3DGS 移动操作诊断对比视频');
+    setAria('#sec6DiagScrub', 'Scrub dual-track timeline', '拖动双轨时间轴');
+    setAria('#sec6EventRail', 'Jump to trajectory events', '跳转到轨迹事件');
 
     const nTot = s6.benchmarks.length || 42;
     const atlasTitle = document.getElementById('sec6AtlasRailTitle');
@@ -2640,6 +2770,12 @@
     const radarStage = document.getElementById('sec6RadarStage');
     if (radarStage) {
       radarStage.addEventListener('mouseenter', () => { s6.autoTourTimer = 0; });
+    }
+
+    const tableWrap = document.querySelector('#panel-bench .s6-full-table-wrap');
+    if (tableWrap) {
+      tableWrap.addEventListener('scroll', syncTableScrollFade, { passive: true });
+      window.addEventListener('resize', syncTableScrollFade, { passive: true });
     }
 
     // Native redesign-1220 theme & language events

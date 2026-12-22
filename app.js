@@ -63,7 +63,7 @@ function ifigGo(href, event) {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (history.replaceState) history.replaceState(null, '', href);
 }
-const IFIG_VER = 'v=20261222-r13d';
+const IFIG_VER = 'v=20261222-r16b';
 function mountInteractiveFigure(fig) {
   // One mount per figure: the lazy observer and jump links (e.g. the evaluation
   // overview selecting a Fig. 13 band) may both ask for it.
@@ -74,7 +74,7 @@ function mountInteractiveFigure(fig) {
 function mountInteractiveFigureOnce(fig) {
   const name = fig.dataset.ifig;
   const base = `assets/ifig/${name}/`;
-  const ver = name === 'fig4expand' ? 'v=20261222-r14' : IFIG_VER;
+  const ver = name === 'fig4expand' ? 'v=20261222-r16' : IFIG_VER;
   const frame = fig.querySelector('.clean-figure-frame');
   const img = frame ? frame.querySelector('img') : null;
   const cssReady = new Promise(resolve => {
@@ -572,7 +572,7 @@ const I18N = {
     sc3Focus: "The knowledge a method represents and uses",
     sc3Gap: "What a system knows, rather than which component coordinates",
     sc4Lens: "Manipulation and foundation models",
-    sc4Focus: "Skill acquisition and generalization; mobile manipulation is one application among many",
+    sc4Focus: "How robots acquire skills and generalize to new tasks",
     sc4Gap: "Similar learning approaches may allocate coordination responsibilities differently (e.g., Mobile ALOHA vs. UMI-on-Legs)",
     sc5Lens: "This survey",
     sc5Focus: "Coordination functions: Planning, Acting, and Controlling (PAC)",
@@ -1018,7 +1018,7 @@ const I18N = {
     sc3Focus: '方法表征与运用的知识',
     sc3Gap: '关注系统掌握何种知识，而非由哪个组件负责协同',
     sc4Lens: "操作与基础模型",
-    sc4Focus: "技能获取与泛化；移动操作只是众多应用之一",
+    sc4Focus: "机器人如何习得技能并泛化到新任务",
     sc4Gap: "学习方法相近的系统可能以不同方式分配协同职责（如 Mobile ALOHA 与 UMI-on-Legs）",
     sc5Lens: "本综述",
     sc5Focus: "协同功能：规划、动作生成与实时控制（PAC）",
@@ -3288,6 +3288,8 @@ function partbarTop(st) {
   return parseFloat(getComputedStyle(st.host).top) || 66;
 }
 function partbarOffset(st) {
+  // R16: below 768px the bar is static (styles.css), so only the masthead sits above the part.
+  if (getComputedStyle(st.host).position !== 'sticky') return (parseFloat(cssVar('--nav-h')) || 56) + 16;
   // Measured against the stuck capsule, which is what sits above the part after the jump.
   const h = parseFloat(cssVar('--partbar-h')) || st.host.querySelector('.partbar-inner').offsetHeight;
   return partbarTop(st) + h + 18;
@@ -3295,6 +3297,7 @@ function partbarOffset(st) {
 // The sentinel sits in flow just above the bar, so a bar that changes shape
 // when it sticks cannot flip its own state back and forth.
 function isPartbarStuck(st) {
+  if (getComputedStyle(st.host).position !== 'sticky') return false; // R16: static on phones
   const sentinel = st.host.previousElementSibling;
   const top = sentinel ? sentinel.getBoundingClientRect().bottom : st.host.getBoundingClientRect().top;
   const sec = st.section.getBoundingClientRect();

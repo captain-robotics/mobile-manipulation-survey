@@ -237,11 +237,12 @@ html[data-theme="dark"] .act-nav-pill.is-current :is(.an-num, .an-lbl) { color: 
   font-weight: 600;
   box-shadow: none;
 }
+/* R16 (Neon a): dark selected state uses the same calm accent-soft grammar as light. */
 html[data-theme="dark"] .sel-btn.active,
 html[data-theme="dark"] .sel-btn[aria-pressed="true"] {
-  background: var(--accent-fill);
-  border-color: var(--accent-fill-border);
-  color: #FFFFFF;
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 58%, var(--stroke));
+  color: var(--accent-text);
 }
 .sel-btn .cnt {
   display: inline-flex;
@@ -800,7 +801,7 @@ html[lang="zh-CN"] .clean-figure figcaption { font-size: 13px; line-height: 1.72
   padding: 10px 16px;
   background: color-mix(in srgb, var(--panel) 62%, var(--card));
   border-bottom: 1px solid var(--stroke);
-  font: 600 11.5px/1.35 var(--font-sans);
+  font: 600 12px/1.35 var(--font-sans);
   letter-spacing: 0;
   color: var(--muted);
 }
@@ -867,16 +868,14 @@ html[data-theme="dark"] .sc-mark.is-yes.is-accent {
   box-shadow: 0 0 0 3px rgba(91, 134, 247, 0.24);
 }
 .sc-mark-qual {
-  max-width: 120px;
-  font: 450 11px/1.3 var(--font-sans);
+  max-width: 136px;
+  font: 450 12px/1.3 var(--font-sans);
   color: var(--muted);
   text-wrap: balance;
 }
 
 /* Row 5: This survey (PAC) */
 .sc-row.is-ours {
-  border-left: 3px solid var(--accent);
-  padding-left: 13px;
   background: color-mix(in srgb, var(--accent) 5.5%, var(--card));
   box-shadow: inset 0 1.5px 0 color-mix(in srgb, var(--accent) 28%, transparent);
 }
@@ -895,8 +894,7 @@ html[data-theme="dark"] .sc-row.is-ours {
     gap: 0 12px;
     padding: 12px 14px;
   }
-  .sc-row.is-ours { padding-left: 11px; }
-  .sc-row.sc-cols { font-size: 11px; padding: 9px 14px; }
+  .sc-row.sc-cols { font-size: 12px; padding: 9px 14px; }
 }
 
 /* Mobile (390px): one card per row with two labelled marks */
@@ -921,8 +919,6 @@ html[data-theme="dark"] .sc-row.is-ours {
   }
   .sc-body .sc-row.is-ours {
     border-color: color-mix(in srgb, var(--accent) 42%, var(--stroke));
-    border-left: 3px solid var(--accent);
-    padding-left: 11px;
     background: color-mix(in srgb, var(--accent) 5.5%, var(--card));
     box-shadow: none;
   }
@@ -961,7 +957,7 @@ html[data-theme="dark"] .sc-row.is-ours {
     gap: 7px;
     flex: none;
   }
-  .sc-mark-qual { max-width: 112px; text-align: right; font-size: 11px; }
+  .sc-mark-qual { max-width: 136px; text-align: right; font-size: 12px; }
 }
 
 

@@ -36,6 +36,9 @@
   user-select: none;
   -webkit-user-select: none;
 }
+/* R16 #6 (Neon): the white paper raster fills the plate, so dim it to the
+   Fig. 2 / Fig. 14 --fig-mat luminance instead of glaring on the night page. */
+html[data-theme="dark"] .ifig-fig7 .f7-canvas { filter: brightness(.93) contrast(1.02); }
 
 .ifig-fig7 .f7-base-img {
   position: absolute;

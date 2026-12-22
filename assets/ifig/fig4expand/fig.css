@@ -81,10 +81,10 @@
 .ifig-fig4expand .fx-chip-no {
   font: 600 11px/1 var(--font-mono);
   font-variant-numeric: tabular-nums;
-  color: var(--tone);
-  opacity: .75;
+  color: var(--dark); /* R16 #1 (Neon): AA on the resting chip */
+  opacity: 1;
 }
-.ifig-fig4expand .fx-chip-arrow { color: var(--tone); opacity: .75; }
+.ifig-fig4expand .fx-chip-arrow { color: var(--dark); opacity: .88; }
 .ifig-fig4expand .fx-chip:is([aria-pressed="true"], .is-touring) {
   color: var(--dark);
   font-weight: 620;

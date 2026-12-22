@@ -267,13 +267,26 @@ html[lang^="zh"] .toc-list a { line-height: 1.42; }
 .toc-list li.toc-divider a.active,
 .toc-list li.toc-divider ~ li a.active { color: var(--accent-text); }
 .toc-progress-pct { font-size: 12px; }
-/* Neon: <= 860px tall; widened to 920px so 1440x900 fits with Act IV open (EN). */
-@media (min-width: 960px) and (max-height: 920px) {
+/* Neon: <= 860px tall; widened to 920px so 1440x900 fits with Act IV open (EN).
+   R16 (Neon #5): widened to 940px, plus a tighter tier for 1440x800-class screens,
+   so every entry down to Appendix D shows with any act expanded (EN and ZH). */
+@media (min-width: 960px) and (max-height: 940px) {
   .toc-list a,
   .toc-list li.toc-divider a,
   .toc-list li.toc-divider ~ li a { padding-top: 3px; padding-bottom: 3px; }
   .toc-list .toc-sublist a { padding-top: 2px; padding-bottom: 2px; }
   .toc-list > li.toc-group-label { margin: 7px 0 1px; }
+}
+@media (min-width: 960px) and (max-height: 840px) {
+  .toc-aside { top: calc(var(--nav-h) + 4px); max-height: calc(100vh - var(--nav-h) - 4px); max-height: calc(100dvh - var(--nav-h) - 4px); }
+  .toc-list a,
+  .toc-list li.toc-divider a,
+  .toc-list li.toc-divider ~ li a { padding-top: 2px; padding-bottom: 2px; line-height: 1.30; }
+  .toc-list .toc-sublist a { padding-top: 1px; padding-bottom: 1px; line-height: 1.30; }
+  .toc-list > li.toc-group-label { margin: 4px 0 1px; }
+  .toc-list { padding-bottom: 0; }
+  .toc-list li.toc-divider { margin-top: 5px; padding-top: 4px; }
+  .toc-progress { padding-top: 5px; padding-bottom: 6px; }
 }
 /* Phone / tablet TOC sheet follows the same dampened scale. */
 html[data-text-scale] .mobile-toc-list a { font-size: calc(14.5px * var(--toc-scale)); }
@@ -753,7 +766,7 @@ html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main {
 #coverHero .ca-names.ca-names { gap: 1px 14px; }
 #coverHero .ca-names.ca-names li { font-size: calc(13.5px * var(--text-scale)); line-height: 1.4; }
 #coverHero .ca-affils.ca-affils { font-size: calc(12.5px * var(--text-scale)); line-height: 1.35; }
-#coverHero .ca-notes.ca-notes { font-size: calc(11.5px * var(--text-scale)); line-height: 1.3; }
+#coverHero .ca-notes.ca-notes { font-size: calc(12px * var(--text-scale)); line-height: 1.3; }
 #coverHero .cover-emblems-row {
   display: flex;
   justify-content: center;
@@ -902,7 +915,7 @@ html[data-theme="dark"] .games-home .games-eyebrow-title::before {
   #coverHero .cover-authors.cover-authors { margin-top: 10px; gap: 2px; }
   #coverHero .ca-names.ca-names li { font-size: calc(13px * var(--text-scale)); line-height: 1.36; }
   #coverHero .ca-affils.ca-affils { font-size: calc(12px * var(--text-scale)); line-height: 1.32; }
-  #coverHero .ca-notes.ca-notes { font-size: calc(11.5px * var(--text-scale)); line-height: 1.25; }
+  #coverHero .ca-notes.ca-notes { font-size: calc(12px * var(--text-scale)); line-height: 1.25; }
   #coverHero .cover-emblems-row { margin-top: 5px; }
   #coverHero .cover-emblems-row .cover-emblems { width: min(100%, 216px); }
   html[data-theme="dark"] #coverHero .cover-emblems-row .cover-emblems { padding: 3px 10px; }
@@ -972,3 +985,12 @@ html[data-theme="dark"] .games-home .games-eyebrow-title::before {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
+
+/* ==========================================================================
+   R16 (Neon #7): door demo (§1) toolbar joins the 8px .ifig-btn/.ifig-seg control
+   grammar. The door module's own CSS (assets/ifig/doorview/fig.css) sets 999px
+   pills; the #door-demo scope outranks it without editing that file. Stance
+   colours on the active button are unchanged.
+   ========================================================================== */
+#door-demo .door-dual .door-steps .mode-pill,
+#door-demo .door-dual .dv-transport button { border-radius: 8px; }

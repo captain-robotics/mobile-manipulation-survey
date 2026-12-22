@@ -18,12 +18,12 @@
   <script src="assets/js/theme.js?v=20261221-r10"></script>
   <!-- R9 reading controls: apply the saved text size and line spacing before first paint. -->
   <script>(function(){try{var d=document.documentElement,s=localStorage.getItem('mm-text-scale'),r=localStorage.getItem('mm-line-relax');if(s==='1.12'||s==='1.25'||s==='1.4')d.setAttribute('data-text-scale',s);if(r==='1')d.setAttribute('data-line-relax','1');}catch(e){}})();</script>
-  <link rel="stylesheet" href="styles.css?v=20261221-r10" />
-  <link rel="stylesheet" href="assets/css/r6-chrome.css?v=20261221-r12" />
+  <link rel="stylesheet" href="styles.css?v=20261222-r16" />
+  <link rel="stylesheet" href="assets/css/r6-chrome.css?v=20261222-r16b" />
   <link rel="stylesheet" href="assets/css/theme-dark.css?v=20261221-r10" />
   <link rel="stylesheet" href="assets/css/r7-polish.css?v=20261221-r10" />
-  <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261221-r12" />
-  <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261221-s6ada" />
+  <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261222-r16b" />
+  <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261222-r16" />
   <script type="importmap">
   {
     "imports": {
@@ -33,13 +33,7 @@
   }
   </script>
 <style>
-.prose.sim-copy strong {
-  color: var(--ink);
-  font-weight: 650;
-  background: linear-gradient(transparent 52%, color-mix(in srgb, var(--accent-text) 17%, transparent) 52%, color-mix(in srgb, var(--accent-text) 17%, transparent) 94%, transparent 94%);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
+/* R16 Neon #9: .sim-copy strong now uses the shared .prose strong style (the highlighter band read as a link). */
 .sim-summary {
   margin: 32px auto 24px;
   border: 1px solid color-mix(in srgb, var(--accent-text) 37%, var(--stroke));
@@ -684,7 +678,7 @@
               </div>
               <div class="sc-row" role="row">
                 <div class="sc-lens" role="rowheader" data-i18n="sc4Lens">Manipulation and foundation models</div>
-                <div class="sc-focus-cell" role="cell"><div class="sc-focus" data-i18n="sc4Focus">Skill acquisition and generalization; mobile manipulation is one application among many</div><div class="sc-note" data-i18n="sc4Gap">Similar learning approaches may allocate coordination responsibilities differently (e.g., Mobile ALOHA vs. UMI-on-Legs)</div></div>
+                <div class="sc-focus-cell" role="cell"><div class="sc-focus" data-i18n="sc4Focus">How robots acquire skills and generalize to new tasks</div><div class="sc-note" data-i18n="sc4Gap">Similar learning approaches may allocate coordination responsibilities differently (e.g., Mobile ALOHA vs. UMI-on-Legs)</div></div>
                 <div class="sc-marks"><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColMain">Mobile manipulation is the main subject</span><span class="sc-mark-val"><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span><span class="sc-mark-qual" data-i18n="sc4MainQual">one application among many</span></span></div><div class="sc-mark-cell" role="cell"><span class="sc-mark-lbl" aria-hidden="true" data-i18n="scColSplit">Compares how coordination is split across agents, policies, and controllers</span><span class="sc-mark is-no"><svg class="sc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8"/></svg><span class="visually-hidden" data-i18n="scNo">No</span></span></div></div>
               </div>
               <div class="sc-row is-ours" role="row">
@@ -1500,8 +1494,8 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="sec6-benchmarks.js?v=20261222-r13b"></script>
-  <script src="app.js?v=20261222-r13d"></script>
+  <script src="sec6-benchmarks.js?v=20261222-r16"></script>
+  <script src="app.js?v=20261222-r16b"></script>
   <script type="module" src="assets/js/hero/scene.js?v=20261221-r11b"></script>
   <script defer src="assets/js/reading-controls.js?v=20261221-r10"></script>
 </body>

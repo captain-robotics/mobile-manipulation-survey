@@ -48,9 +48,9 @@ html[data-theme="dark"] .s6-shell {
 .s6-lens-switch {
   display: inline-flex;
   padding: 2px;
-  border-radius: 999px;
+  border-radius: 8px; /* R16 #7: site .ifig-seg grammar */
   border: 1px solid var(--stroke);
-  background: var(--card);
+  background: var(--panel);
   gap: 2px;
 }
 
@@ -62,14 +62,17 @@ html[data-theme="dark"] .s6-shell {
   font-size: 12px;
   font-weight: 600;
   padding: 4px 11px;
-  border-radius: 999px;
+  border: 1px solid transparent;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background var(--hover-duration) var(--hover-ease), color var(--hover-duration) var(--hover-ease);
+  transition: background var(--hover-duration) var(--hover-ease), color var(--hover-duration) var(--hover-ease), border-color var(--hover-duration) var(--hover-ease);
 }
 
+/* R16 #7: soft accent active state (no saturated filled pill) */
 .s6-lens-btn.active {
-  background: var(--accent-fill);
-  color: #ffffff;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
 
 .s6-util-btn {
@@ -83,24 +86,24 @@ html[data-theme="dark"] .s6-shell {
   font-size: 11.5px;
   font-weight: 500;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: 8px;
   cursor: pointer;
   transition: border-color var(--hover-duration) var(--hover-ease), color var(--hover-duration) var(--hover-ease), background var(--hover-duration) var(--hover-ease);
 }
 
 .s6-util-btn.active {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--stroke));
+  border-color: var(--accent);
   color: var(--accent-text);
   background: var(--accent-soft);
 }
 
 /* ---------- Module 1: 5-Case 3DGS Diagnostic Theater ---------- */
+/* R16 #7: flush panel — the video canvas, strip and telemetry cards carry their own hairlines */
 .s6-diag-panel {
   margin: 16px 0 32px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--panel);
+  padding: 0;
+  border: 0;
+  background: transparent;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -185,7 +188,7 @@ html[data-theme="dark"] .s6-shell {
 
 .s6-vhud-pill {
   font-family: var(--font-mono);
-  font-size: 10.6px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
   padding: 4px 10px;
@@ -195,6 +198,10 @@ html[data-theme="dark"] .s6-shell {
   color: #f1f5f9;
   border: 1px solid rgba(255, 255, 255, 0.18);
   white-space: nowrap;
+  min-width: 0;
+  max-width: calc(50% - 6px); /* R16 #3: never clip off the video frame */
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .s6-vhud-pill.is-left.is-warn {
@@ -278,7 +285,7 @@ html[data-theme="dark"] .s6-shell {
   align-items: center;
   gap: 5px;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--ink-body);
@@ -291,7 +298,7 @@ html[data-theme="dark"] .s6-shell {
 
 .s6-ev-btn small {
   font-family: var(--font-mono);
-  font-size: 10.2px;
+  font-size: 11px;
   color: var(--faint-text);
 }
 
@@ -337,7 +344,7 @@ html[data-theme="dark"] .s6-shell {
 
 .s6-diag-badge {
   font-family: var(--font-mono);
-  font-size: 10.2px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 2px 8px;
@@ -384,10 +391,12 @@ html[data-theme="dark"] .s6-shell {
 
 .s6-verdict {
   font-family: var(--font-mono);
-  font-size: 10.4px;
+  font-size: 11px;
   font-weight: 650;
   padding: 2px 8px;
   border-radius: 999px;
+  white-space: nowrap; /* R16 #3 */
+  flex-shrink: 0;
 }
 .s6-verdict.good { background: var(--good-bg); color: var(--good); }
 .s6-verdict.fail { background: var(--fail-bg); color: var(--fail); }
@@ -579,21 +588,23 @@ html[data-theme="dark"] .s6-shell {
 .s6-metric-spectrum {
   display: grid;
   grid-template-columns: 2fr 3fr 2fr 2fr 2fr;
-  gap: 8px;
+  gap: 0;
   padding: 10px 14px 12px;
   border-bottom: 1px solid var(--line);
 }
 
+/* R16 #7: no boxed card per group — hairline separators only */
 .s6-ms-group {
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-width: 0;
-  padding: 8px 8px 10px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--card);
+  padding: 4px 8px 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
+.s6-ms-group + .s6-ms-group { border-left: 1px solid var(--line); }
 
 .s6-ms-ghead-btn {
   display: flex;
@@ -605,7 +616,7 @@ html[data-theme="dark"] .s6-shell {
   padding: 2px 5px;
   border-radius: 6px;
   font-family: var(--font-mono);
-  font-size: 10.2px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -656,7 +667,7 @@ html[data-theme="dark"] .s6-shell {
 }
 
 .s6-ms-ring-btn.is-active .s6-ring-name {
-  color: var(--mc);
+  color: var(--mc-ink, var(--ink));
   font-weight: 700;
 }
 
@@ -715,22 +726,21 @@ html[data-theme="dark"] .s6-shell {
 
 .s6-ring-frac {
   font-family: var(--font-mono);
-  font-size: 8.6px;
+  font-size: 10px;
   color: var(--faint-text);
   margin-top: 1px;
   font-variant-numeric: tabular-nums;
 }
 
 .s6-ring-name {
-  font-size: 10.6px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ink-body);
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
+  overflow: visible; /* R16 #3: print "Generalization" unbroken */
+  letter-spacing: -0.01em;
 }
 
 .s6-atlas-wrap {
@@ -780,7 +790,7 @@ html[data-theme="dark"] .s6-shell {
   margin-bottom: 4px;
 }
 .s6-tip-head strong { font-size: 13px; color: var(--ink); }
-.s6-tip-yr { font-family: var(--font-mono); font-size: 10.6px; color: var(--muted); }
+.s6-tip-yr { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
 
 .s6-tip-meta {
   display: flex;
@@ -793,11 +803,11 @@ html[data-theme="dark"] .s6-shell {
 
 .s6-tip-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .s6-tip-chip {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   padding: 1px 6px;
   border-radius: 999px;
-  color: var(--mc);
+  color: var(--mc-ink, var(--ink));
   background: color-mix(in srgb, var(--mc) 13%, transparent);
   border: 1px solid color-mix(in srgb, var(--mc) 30%, transparent);
 }
@@ -832,7 +842,7 @@ html[data-theme="dark"] .s6-shell {
 
 .s6-spot-meta-pill {
   font-family: var(--font-mono);
-  font-size: 10.8px;
+  font-size: 11px;
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--panel);
@@ -966,7 +976,7 @@ html[data-theme="dark"] .s6-shell {
   align-items: center;
   gap: 5px;
   font-family: var(--font-mono);
-  font-size: 10.6px;
+  font-size: 11px;
   color: var(--muted);
 }
 .s6-leg-size-dot {
@@ -1012,7 +1022,7 @@ html[data-theme="dark"] .s6-shell {
 
 .s6-picker-badge {
   font-family: var(--font-mono);
-  font-size: 10.8px;
+  font-size: 11px;
   font-weight: 650;
   padding: 1px 7px;
   border-radius: 999px;
@@ -1044,9 +1054,9 @@ html[data-theme="dark"] .s6-shell {
   flex: 0 0 92px;
   padding-top: 4px;
   font-family: var(--font-mono);
-  font-size: 10.8px;
+  font-size: 11.5px;
   font-weight: 700;
-  color: var(--gc, var(--muted));
+  color: var(--gc-ink, var(--muted));
   white-space: nowrap;
 }
 
@@ -1062,7 +1072,7 @@ html[data-theme="dark"] .s6-shell {
   align-items: center;
   gap: 5px;
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--ink-body);
@@ -1085,12 +1095,12 @@ html[data-theme="dark"] .s6-shell {
 
 .s6-pick-chip small {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--faint-text);
 }
 
 .s6-pick-chip.is-selected small {
-  color: var(--gc, var(--accent-text));
+  color: var(--gc-ink, var(--accent-text));
   font-weight: 700;
 }
 
@@ -1115,7 +1125,7 @@ html[data-theme="dark"] .s6-shell {
   flex: 1 1 260px;
   height: 34px;
   padding: 0 13px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--stroke);
   background: var(--card);
   color: var(--ink);
@@ -1126,7 +1136,7 @@ html[data-theme="dark"] .s6-shell {
 .s6-sort-select {
   height: 34px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--stroke);
   background: var(--card);
   color: var(--ink-body);
@@ -1158,7 +1168,7 @@ html[data-theme="dark"] .s6-shell {
 
 .s6-set-pill {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   padding: 1px 6px;
   border-radius: 999px;
@@ -1199,7 +1209,7 @@ html[data-theme="dark"] .s6-shell {
 .s6-bench-table thead tr.s6-th-groups th {
   padding: 8px 6px 5px;
   font-family: var(--font-mono);
-  font-size: 10.6px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   border-bottom: 1px solid var(--line);
@@ -1207,7 +1217,7 @@ html[data-theme="dark"] .s6-shell {
 
 .s6-bench-table thead tr.s6-th-sub th {
   padding: 6px 4px;
-  font-size: 10.6px;
+  font-size: 11px;
   border-top: 0;
 }
 
@@ -1236,7 +1246,7 @@ html[data-theme="dark"] .s6-shell {
 .s6-th-expand .s6-th-caret,
 .s6-th-sort .s6-th-caret {
   font-style: normal;
-  font-size: 10px;
+  font-size: 11px;
   opacity: 0.68;
 }
 .s6-th-expand.is-expanded {
@@ -1323,7 +1333,7 @@ html[data-theme="dark"] .s6-bench-table td.s6-mcell.is-hit {
 
 .s6-radar-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.44fr) 150px minmax(0, 0.88fr);
+  grid-template-columns: minmax(0, 1.44fr) 166px minmax(0, 0.88fr);
   align-items: stretch;
 }
 
@@ -1388,7 +1398,7 @@ html[data-theme="dark"] .s6-env-solid { border-top-color: #5ed0a5; }
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   color: inherit;
@@ -1426,7 +1436,7 @@ html[data-theme="dark"] .s6-env-solid { border-top-color: #5ed0a5; }
 
 .s6-h2h-badge {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
@@ -1453,7 +1463,7 @@ html[data-theme="dark"] .s6-env-solid { border-top-color: #5ed0a5; }
   color: var(--muted);
 }
 .s6-lb-src {
-  font-size: 10.8px;
+  font-size: 11.5px;
   line-height: 1.4;
   color: var(--muted);
   margin-top: -6px;
@@ -1466,7 +1476,7 @@ html[data-theme="dark"] .s6-env-solid { border-top-color: #5ed0a5; }
 }
 .s6-top5-pill {
   font-family: var(--font-mono);
-  font-size: 10.2px;
+  font-size: 11px;
   font-weight: 700;
   padding: 1px 7px;
   border-radius: 999px;
@@ -1524,17 +1534,17 @@ html[data-theme="dark"] .s6-env-solid { border-top-color: #5ed0a5; }
 .s6-lb-tags { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
 .s6-fam-chip {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   padding: 1px 6px;
   border-radius: 999px;
-  color: var(--fc);
+  color: var(--fc-ink, var(--ink));
   background: color-mix(in srgb, var(--fc) 14%, transparent);
 }
 
 .s6-grp-chip {
   font-family: var(--font-mono);
-  font-size: 9.8px;
+  font-size: 11px;
   font-weight: 600;
   padding: 1px 5px;
   border-radius: 4px;
@@ -1567,12 +1577,14 @@ html[data-theme="dark"] .s6-env-solid { border-top-color: #5ed0a5; }
 }
 
 /* Counterfactual Visual Bars (no fine-print body clutter) */
+/* R16 #7: top-hairline subsection instead of a nested card */
 .s6-cf-card {
   margin-top: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--panel);
-  padding: 12px 13px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 12px 0 0;
 }
 
 .s6-cf-head { margin-bottom: 9px; }
@@ -1626,7 +1638,6 @@ html[data-theme="dark"] .s6-env-solid { border-top-color: #5ed0a5; }
   padding: 7px 9px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
-  border-left: 3px solid transparent;
   background: var(--card);
   cursor: pointer;
   transition: transform var(--hover-duration) var(--hover-ease), border-color var(--hover-duration) var(--hover-ease), box-shadow var(--hover-duration) var(--hover-ease), background 140ms ease;
@@ -1634,7 +1645,6 @@ html[data-theme="dark"] .s6-env-solid { border-top-color: #5ed0a5; }
 
 .s6-ax-card.is-active {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-  border-left-color: var(--accent);
   background: var(--accent-soft);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent);
 }
@@ -1642,7 +1652,7 @@ html[data-theme="dark"] .s6-env-solid { border-top-color: #5ed0a5; }
 .s6-ax-top { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
 .s6-ax-title { font-size: 11.4px; font-weight: 700; color: var(--ink); line-height: 1.25; }
 
-.s6-ax-bench { font-family: var(--font-mono); font-size: 9.8px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s6-ax-bench { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Focus & Hover */
 :is(.s6-lens-btn, .s6-util-btn, .s6-ms-ring-btn, .s6-ax-card, .s6-search-input, .s6-sort-select, .s6-pick-chip, .s6-ev-btn):focus-visible {
@@ -1692,8 +1702,11 @@ html[data-theme="dark"] .s6-env-solid { border-top-color: #5ed0a5; }
   .s6-radar-stage { border-right: 0; border-bottom: 1px solid var(--line); }
 }
 
-@media (max-width: 960px) {
+/* R16 #3: 3-column spectrum from 1180 px down so unclipped EN ring names never touch */
+@media (max-width: 1179.98px) {
   .s6-metric-spectrum { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .s6-ms-group:nth-child(3n + 1) { border-left: 0; }
+  .s6-ms-group:nth-child(n + 4) { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 6px; }
 }
 
 @media (max-width: 760px) {
@@ -1721,9 +1734,120 @@ html[data-theme="dark"] .s6-env-solid { border-top-color: #5ed0a5; }
 @media (max-width: 680px) {
   .s6-telemetry-grid { grid-template-columns: minmax(0, 1fr); }
   .s6-metric-spectrum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* R16 #3: the 3-ring Efficiency group gets its own full-width row (reading order kept:
+     Completion and Adaptability also span, Safety | Accuracy share a row) */
+  .s6-ms-group:is(:nth-child(1), :nth-child(2), :nth-child(5)) { grid-column: 1 / -1; }
+  .s6-ms-group + .s6-ms-group { border-left: 0; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 6px; }
+  .s6-ms-group:nth-child(4) { border-left: 1px solid var(--line); }
+  .s6-ms-group:is(:nth-child(1), :nth-child(2), :nth-child(5)) .s6-ms-rings { justify-content: center; gap: 14px; }
+  .s6-ms-group:is(:nth-child(1), :nth-child(2), :nth-child(5)) .s6-ms-ring-btn { flex: 0 0 92px; }
   .s6-axis-deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .s6-atlas-wrap { height: 260px; }
   .s6-atlas-wrap.is-matrix { height: 500px; }
   .s6-vhud-event { display: none; }
-  .s6-vhud-pill { font-size: 9.5px; padding: 3px 7px; }
+  .s6-vhud-pill { font-size: 11px; padding: 3px 7px; }
 }
+
+/* ==========================================================================
+   R16 (Neon impeccable review) — §6 presentation layer
+   ========================================================================== */
+
+/* #1 Text inks, split from the graphic colours in sec6-benchmarks.js.
+   Graphic hexes (rings, bubbles, dots, bars) stay unchanged; any coloured
+   TEXT reads one of these tokens. All >= 4.5:1 on the surfaces they sit on
+   (card / panel / tooltip / 13-14% tints), light and dark. Neon's values,
+   except Stability, Quadrupedal and Mixed light inks, darkened so they also
+   pass on their 13-14% tinted chips. */
+:root {
+  --s6-ink-m-success: #1D4ED8;
+  --s6-ink-m-progress: #1D4ED8;
+  --s6-ink-m-time: #0F766E;
+  --s6-ink-m-distance: #0F766E;
+  --s6-ink-m-cost: #0E7490;
+  --s6-ink-m-collision: #B91C1C;
+  --s6-ink-m-stability: #9A3412;
+  --s6-ink-m-position: #6D28D9;
+  --s6-ink-m-decision: #7E22CE;
+  --s6-ink-m-generalization: #047857;
+  --s6-ink-m-robustness: #047857;
+  --s6-ink-e-wheeled: #294CC8;
+  --s6-ink-e-bipedal: #5B3FC4;
+  --s6-ink-e-quadrupedal: #115E59;
+  --s6-ink-e-mixed: #92400E;
+  --s6-ink-f-agent: #4338CA;
+  --s6-ink-f-hybrid: #047857;
+  --s6-ink-f-wam: #9A3412;
+  --s6-ink-f-vla: #1D4ED8;
+  --s6-ink-f-visuomotor: #854D0E;
+  --s6-ink-f-others: #BE185D;
+}
+html[data-theme="dark"] {
+  --s6-ink-m-success: #93C5FD;
+  --s6-ink-m-progress: #93C5FD;
+  --s6-ink-m-time: #5EEAD4;
+  --s6-ink-m-distance: #5EEAD4;
+  --s6-ink-m-cost: #67E8F9;
+  --s6-ink-m-collision: #FCA5A5;
+  --s6-ink-m-stability: #FDBA74;
+  --s6-ink-m-position: #C4B5FD;
+  --s6-ink-m-decision: #D8B4FE;
+  --s6-ink-m-generalization: #6EE7B7;
+  --s6-ink-m-robustness: #6EE7B7;
+  --s6-ink-e-wheeled: #9DB2FF;
+  --s6-ink-e-bipedal: #C4B5FD;
+  --s6-ink-e-quadrupedal: #5ED0A5;
+  --s6-ink-e-mixed: #FBBF24;
+  --s6-ink-f-agent: #A5B4FC;
+  --s6-ink-f-hybrid: #6EE7B7;
+  --s6-ink-f-wam: #FDBA74;
+  --s6-ink-f-vla: #93C5FD;
+  --s6-ink-f-visuomotor: #FDE047;
+  --s6-ink-f-others: #F9A8D4;
+}
+
+/* #3 Table 1: names never split mid-word; right-edge fade while more columns
+   remain off-screen (class toggled by sec6-benchmarks.js on scroll/resize). */
+#panel-bench .s6-bench-table :is(th, td):nth-child(2) {
+  min-width: 136px;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+#panel-bench .s6-bench-table td:nth-child(2) .ref-link {
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+#panel-bench .s6-full-table-wrap.is-scroll-more {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
+}
+@media (max-width: 760px) {
+  #panel-bench .clean-table.s6-bench-table tbody tr td:nth-child(2) {
+    white-space: normal !important;
+    overflow-wrap: normal;
+  }
+}
+
+/* #10 Reading-size popover (Aa): §6 body, guide and caption text follow
+   --text-scale; figure readouts follow the capped --fig-text-scale (same
+   split as r9-chrome.css §A6). Toolbars, chips and canvases never scale. */
+html[data-text-scale] .s6-guide-why { font-size: calc(13.2px * var(--text-scale)); }
+html[data-text-scale] .s6-guide-main strong { font-size: calc(14px * var(--text-scale)); }
+html[data-text-scale] .s6-guide-sub { font-size: calc(12px * var(--text-scale)); }
+html[data-text-scale] .s6-guide-q { font-size: calc(13.5px * var(--text-scale)); }
+html[data-text-scale] .s6-diag-strip { font-size: calc(13.5px * var(--text-scale)); }
+html[data-text-scale] .s6-atlas-cap { font-size: calc(12.2px * var(--text-scale)); }
+html[data-text-scale] .clean-figure figcaption.s6-radar-cap { font-size: calc(12.6px * var(--text-scale)); }
+html[data-text-scale] .s6-lb-iface { font-size: calc(11.2px * var(--fig-text-scale)); }
+html[data-text-scale] .s6-lb-src { font-size: calc(11.5px * var(--fig-text-scale)); }
+html[data-text-scale] .s6-cf-head strong { font-size: calc(12.8px * var(--fig-text-scale)); }
+html[data-text-scale] .s6-cf-row { font-size: calc(11.4px * var(--fig-text-scale)); }
+html[data-text-scale] .s6-tm-title { font-size: calc(13px * var(--fig-text-scale)); }
+html[data-text-scale] .s6-tm-row { font-size: calc(12px * var(--fig-text-scale)); }
+@media (max-width: 680px) {
+  html[data-text-scale] .s6-guide-q { font-size: calc(12.6px * var(--text-scale)); }
+}
+html[data-line-relax] :is(.s6-atlas-cap, .s6-radar-cap) { line-height: calc(1.58 + var(--leading-add)); }
+html[data-line-relax] .s6-guide-q { line-height: calc(1.4 + var(--leading-add)); }
+/* R16 #2: CJK HUD text reads better in the sans face (mono spaces the "·" widely) */
+html[lang^="zh"] :is(.s6-vhud-pill, .s6-verdict, .s6-diag-badge) { font-family: var(--font-sans); letter-spacing: 0; }

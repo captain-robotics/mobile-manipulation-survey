@@ -45,8 +45,13 @@ html[data-theme="dark"] .ifig-fig5debate .db-stage > * {
   color: var(--ink);
   color-scheme: light;
 }
-/* The portrait rasters are pure white; a #FAFBFD plate would outline them. */
-html[data-theme="dark"] .ifig-fig5debate .db-stage { background: #FFFFFF; }
+/* The portrait rasters are pure white; a #FAFBFD plate would outline them.
+   R16 #6 (Neon): dim the whole plate instead, so plate and portraits land together
+   on ~#EFEFEF, the luminance of the Fig. 2 / Fig. 14 --fig-mat plates (#EFF3F8). */
+html[data-theme="dark"] .ifig-fig5debate .db-stage {
+  background: #FFFFFF;
+  filter: brightness(.93) contrast(1.02);
+}
 .ifig-fig5debate .ifig-bar { width: 100%; background: var(--panel); }
 .ifig-fig5debate .db-head { gap: 12px 32px; padding: 0 4px 2px; }
 .ifig-fig5debate .db-question { flex: 1; }
@@ -336,7 +341,7 @@ html[data-theme="dark"] .ifig-fig5debate .db-stage { background: #FFFFFF; }
   display: grid;
   align-items: center;
   height: clamp(30px, 3.5cqw, 40px);
-  color: color-mix(in srgb, var(--camp) 90%, var(--ink));
+  color: color-mix(in srgb, var(--camp) 76%, var(--ink)); /* R16 #1: AA (was 90%) */
   font: italic 450 clamp(12px, 1.25cqw, 14px)/1.2 var(--font-sans);
 }
 .ifig-fig5debate:lang(zh) .db-path { font-style: normal; }
@@ -412,7 +417,9 @@ html[data-theme="dark"] .ifig-fig5debate .db-stage { background: #FFFFFF; }
   box-shadow: 0 0 0 .6px var(--rim), 0 4px 10px color-mix(in srgb, var(--camp) 14%, transparent);
 }
 .ifig-fig5debate [data-active="generalist"] .db-podium[data-side="specialist"],
-.ifig-fig5debate [data-active="specialist"] .db-podium[data-side="generalist"] { opacity: .88; border-color: var(--stroke); }
+/* R16 #1: the idle side no longer fades (opacity .88 put its path label and subtitles
+   under 4.5:1); the grey rim plus the active side's camp glow carry the turn. */
+.ifig-fig5debate [data-active="specialist"] .db-podium[data-side="generalist"] { border-color: var(--stroke); }
 .ifig-fig5debate.db-animated [data-active="generalist"] [data-side="generalist"] .db-path i::before,
 .ifig-fig5debate.db-animated [data-active="specialist"] [data-side="specialist"] .db-path i::before {
   content: "";

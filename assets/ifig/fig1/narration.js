@@ -58,7 +58,7 @@ export const chapters = [
       {
         "region": "q2.routes",
         "en": "two routes compete: tool-using generalists and action-native robotics specialists.",
-        "zh": "两条路线展开竞争：调用工具的通用模型与原生输出动作的机器人专用模型。"
+        "zh": "图中对比两条路线，一条让通用模型调用工具，另一条让机器人专用模型直接输出动作。"
       },
       {
         "kind": "global",
@@ -74,12 +74,12 @@ export const chapters = [
       {
         "region": "q2.processing",
         "en": "processing that preserves the dependencies they capture, and what observations expose;",
-        "zh": "保留数据所捕获依赖关系的处理流程，以及观测为策略呈现的信息；"
+        "zh": "怎样处理数据才能保留机身与手部运动的关联？策略又能从观测中获得哪些信息？"
       },
       {
         "region": "q2.representation",
         "en": "and action representations — parameterization, frames, encoding — across wheeled, legged, humanoid, and hybrid bodies.",
-        "zh": "以及动作表示——参数化、参考系与编码——覆盖轮式、足式、人形与混合本体。"
+        "zh": "再看轮式、足式、人形与混合构型机器人如何表示动作，包括如何参数化、选择参考系和编码。"
       }
     ]
   },

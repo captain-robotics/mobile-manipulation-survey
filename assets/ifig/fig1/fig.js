@@ -36,7 +36,7 @@ function viewGate(el, on) {
   io.observe(el);
   return { disconnect() { clearTimeout(timer); io.disconnect(); } };
 }
-import { doorMarks, challengeIcons, reprIcons } from './art.js';
+import { doorMarks, challengeIcons, reprIcons } from './art.js?v=20261222-r25';
 
 const W = 1200, H = 690;
 
@@ -198,7 +198,7 @@ const doorArt = key => `<svg class="f1-marks" viewBox="0 0 111 111" aria-hidden=
 const card = (region, key, img, y, badgeHtml) => `
   <div class="f1-box f1-card" data-region="${region}" style="${at(12, y, 198, 204)}">
     <span class="f1-card-title">${t(key)}</span>
-    <span class="f1-door"><img src="IMG/door-${img}.webp" alt="" decoding="async" draggable="false">${doorArt(img)}</span>
+    <span class="f1-door"><img src="IMG/door-${img}.webp?v=20261222-r25" alt="" decoding="async" draggable="false">${doorArt(img)}</span>
     ${badgeHtml}
   </div>`;
 

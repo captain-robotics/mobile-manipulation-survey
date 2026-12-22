@@ -74,7 +74,7 @@ function mountInteractiveFigure(fig) {
 function mountInteractiveFigureOnce(fig) {
   const name = fig.dataset.ifig;
   const base = `assets/ifig/${name}/`;
-  const ver = name === 'fig4expand' ? 'v=20261222-r17' : IFIG_VER;
+  const ver = { fig4expand: 'v=20261222-r17', fig5debate: 'v=20261222-r23-inference' }[name] || IFIG_VER;
   const frame = fig.querySelector('.clean-figure-frame');
   const img = frame ? frame.querySelector('img') : null;
   const cssReady = new Promise(resolve => {
@@ -348,9 +348,9 @@ const I18N = {
     ledgerGen: "A · Left of Fig. 5",
     ledgerSpec: "B · Right of Fig. 5",
     toolHead: "Tool-using generalists",
-    toolBody: "Frontier LLMs can reason across tasks and use tools to turn plans into robot commands. Scaling laws are better established for LLMs than for robot data, making general-purpose models a promising foundation. Streaming inference and post-training are reducing response latency, with some robot agents now generating robot commands in under a second.",
+    toolBody: "Frontier LLMs can reason across tasks and use tools to turn plans into robot commands. Scaling laws are better established for LLMs than for robot data, making general-purpose models a promising foundation. Faster inference and post-training reduce decision latency. Some robot agents can generate a complete tool call in under a second after receiving an observation.",
     policyHead: "Action-native specialists",
-    policyBody: "Treating actions as a native VLM modality combines open-world reasoning with direct control. Foundation models are getting better at 3D scene modeling and building simulations, so scalable simulated experience can supply more training data for action-native models. Coupled base–arm adjustments, such as matching wrist angle, pulling force, and base speed as contact changes, need fast sensorimotor reflexes that action policies can learn directly.",
+    policyBody: "Treating actions as a native VLM modality combines open-world reasoning with direct control. Foundation models are getting better at 3D scene modeling and building simulations, so scalable simulated experience can supply more training data for action-native models. Opening a door requires continual adjustments to wrist angle, pulling force, and base speed as contact changes. Direct action prediction supports high-frequency feedback control.",
     generalNote: "Which approach will work best for real-time, dexterous mobile manipulation remains an open question.",
     dataTitle: 'Data Acquisition and Processing',
     dataLead: "Learning mobility–manipulation coordination requires data that reveal not only whether a task succeeded, but how body and hand motion produced the outcome. A robot can reach the same object by moving its base, extending its arm, or both; when it carries a tray around a corner, similar tray paths can still leave a cup sliding. A trajectory alone may therefore hide both how motion was allocated across the body and what happened to the load. How a system divides responsibility between policy and controller (Act II) also determines which decisions need supervision. Collection must establish who generated the motion and which body, hand, contact, and object signals were measured rather than inferred; processing must align these signals in time and space while preserving their physical dependencies and their relation to success or failure. Part 01 compares four sources of supervision—robot teleoperation, sensorized human demonstrations, human videos, and simulation (Fig. 6); Part 02 follows one record through screening, alignment, reconstruction, adaptation, filtering, annotation, and curation (Fig. 9).",
@@ -601,7 +601,7 @@ const I18N = {
     stacksIns3H: "Whole-body controller ↑ into Acting",
     stacksIns3B: "The less an upstream policy prescribes about body motion, the more coordination decisions shift downstream: UMI-on-Legs anticipates stepping from future hand trajectories, Whole-Body UMI expands hand-only trajectories into full-body references, and SuperSONIC decodes compact intention tokens into whole-body motion.",
     generalInsightKicker: "Three questions for Fig. 5",
-    generalInsight: "How does the model <strong>turn a plan into action</strong>? How does it scale with training data? How quickly can it correct a movement?",
+    generalInsight: "<strong>Control approach</strong><span>How does the model turn a plan into action?</span><strong>Data and scaling</strong><span>Where does training data come from, and what do we gain by scaling it up?</span><strong>Real-time response</strong><span>Is model inference fast enough for real-time closed-loop control?</span>",
     evalArc: "This act answers three questions in turn: how performance is scored (five dimensions), which capabilities are tested (seven), and what the current evidence says.",
     coverTldr: 'Where a robot stands shapes what its hands can do, and what its hands must do often decides where and how its body should move. This survey calls this two-way dependency <strong>whole-body coordination</strong> and asks, across wheeled, legged, and hybrid robots, when it is essential, how it should be achieved, and what benefits it brings. Because the boundaries between planner, policy, and controller have blurred, we treat Planning, Acting, and Controlling as functions that different components can take on, rather than as fixed modules. How coordination is achieved also depends on how it is learned, so we compare the coordination information that different data sources provide and examine how representations shape what a policy must learn and what it can leave to the controller. Reviewing 42 benchmarks and real-world applications, we find that task success alone often hides what coordination contributes, and we identify six open challenges.',
     evalDimsKicker: "Part 1 · How we score",
@@ -805,9 +805,9 @@ const I18N = {
     ledgerGen: "A · 图 5 左侧",
     ledgerSpec: "B · 图 5 右侧",
     toolHead: "调用工具的通用模型",
-    toolBody: "前沿大语言模型能跨任务推理，并调用工具将计划转化为机器人指令。与机器人数据相比，大语言模型的规模化规律更明确，因此通用模型有望为机器人控制奠定基础。流式推理与模型后训练正在缩短智能体的响应延迟，部分机器人智能体已能在一秒内生成机器人指令。",
+    toolBody: "前沿大语言模型能跨任务推理，并调用工具将计划转化为机器人指令。与机器人数据相比，大语言模型的规模化规律更明确，因此通用模型有望为机器人控制奠定基础。推理加速与后训练可以缩短模型的决策时间。部分机器人智能体从接收观测到生成完整的工具调用指令，用时已不到一秒。",
     policyHead: "原生输出动作的专用模型",
-    policyBody: "将动作作为视觉语言模型的原生模态，可以把开放世界推理与直接控制结合起来。基础模型在三维场景建模与自动构建仿真方面不断增强，可扩展的仿真经验有望为原生动作模型提供更多训练数据。底盘与手臂的耦合调整（例如随接触变化协调腕部角度、拉力与底盘速度）需要快速的感觉运动反射，动作策略可以直接学会。",
+    policyBody: "将动作作为视觉语言模型的原生模态，可以把开放世界推理与直接控制结合起来。基础模型在三维场景建模与自动构建仿真方面不断增强，可扩展的仿真经验有望为原生动作模型提供更多训练数据。开门时，机器人要根据接触反馈不断调整腕部角度、拉力和底盘速度。直接预测动作有利于高频闭环控制。",
     generalNote: "哪条路线更适合需要实时响应的灵巧移动操作，仍是一个开放问题。",
     dataTitle: '数据采集与处理',
     dataLead: '要学习移动与操作的协同，数据不仅需记录任务是否成功，更要揭示机身与手部运动如何共同促成这一结果。机器人既可移动底盘、也可伸展手臂，或二者配合来触及同一物体；端托盘转弯时，即便托盘轨迹相近，杯子仍可能发生滑动。因此，单靠一条轨迹可能既看不出运动在全身各部位的分配方式，也反映不出负载的状态变化。此外，系统在策略与控制器之间如何划分职责（第二幕），也决定了哪些决策需要监督信号。数据采集必须明确运动由谁产生，以及机身、手部、接触和物体的哪些信号来自直接测量而非推断；数据处理则需在时空上对齐这些信号，同时保留其间的物理依赖及与任务成败的关联。第 01 部分对比四类监督来源——机器人遥操作、传感器化人类示教、人类视频与仿真（图 6）；第 02 部分以一条数据记录为线索，依次呈现筛选、对齐、重建、适配、过滤、标注与治理全流程（图 9）。',
@@ -1057,7 +1057,7 @@ const I18N = {
     stacksIns3H: '全身控制器 ↑ 上探动作生成',
     stacksIns3B: '上游策略对身体运动规定得越少，协同决策就越向下游转移：UMI-on-Legs 依据未来的手部轨迹预判迈步，Whole-Body UMI 将纯手部轨迹扩展为全身参考轨迹，SuperSONIC 则将紧凑的意图 token 解码为全身运动。',
     generalInsightKicker: "图 5 的三个问题",
-    generalInsight: "模型如何<strong>把计划转化为动作</strong>？增加训练数据能带来什么？机器人能否及时修正动作？",
+    generalInsight: "<strong>控制方式</strong><span>模型如何将计划转化为动作？</span><strong>数据与规模化</strong><span>训练数据从哪里来，扩大数据规模能带来什么？</span><strong>实时响应</strong><span>模型的推理延迟能否满足实时闭环控制的要求？</span>",
     evalArc: "本幕依次回答三个问题：如何评分（五个维度）、测哪些能力（七项），以及现有证据说明了什么。",
     coverTldr: '机器人站在哪里，决定了双手能做什么；而双手要做的事，又常常决定身体该移到哪里、怎样移动。本综述把这种双向依赖称为<strong>全身协同</strong>，并围绕轮式、足式与混合构型机器人追问三个问题：何时需要全身协同，如何实现，又能带来哪些收益。如今，规划器、策略与控制器之间的分工边界已经模糊，因此我们不再把规划、动作生成与实时控制绑定在固定模块上，而是把它们看作不同组件都能承担的功能。全身协同如何实现，也取决于它如何被学会。因此我们比较不同数据来源能提供哪些协同信息，并分析表示方式如何影响策略需要自己学会什么、又能把什么交给控制器。梳理 42 个基准与真实应用后，我们发现仅凭任务成功率往往看不出协同的贡献，并归纳出六项开放挑战。',
     evalDimsKicker: "第一部分 · 如何评分",

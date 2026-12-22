@@ -1003,6 +1003,18 @@ html[lang^="zh"] .editorial-insight-kicker { letter-spacing: 0.02em; }
 .editorial-insight p + p { margin-top: 8px; }
 .editorial-insight strong { color: var(--ink); font-weight: 600; }
 
+.fig5-questions {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 1.4em;
+}
+.fig5-questions span { text-align: start; text-wrap: balance; }
+.fig5-questions span:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .fig5-questions { grid-template-columns: 1fr; row-gap: 0; }
+  .fig5-questions span + strong { margin-top: 8px; }
+}
+
 /* Fig. 4 take-aways: three insight notes that read like .editorial-insight. */
 .hairline-3col.stacks-takeaways {
   gap: 14px;

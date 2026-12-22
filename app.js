@@ -633,7 +633,7 @@ const I18N = {
     evalTake2H: "Far from reliable",
     evalTake2B: "In Fig. 13, the leading success rate is at most 60% in six of the seven settings—24.2% for memory and 31.3% for fine manipulation.",
     evalTake3H: "Gains are hard to attribute",
-    evalTake3B: "Agents lead on BEHAVIOR-1K (48.2% vs. 41.2%), RoboCasa-Mem (24.2% vs. 16.2%), and EBench Mix (46.2% vs. 44.6%). Rankings apply only within a setting, and entries differ in task sets, control interfaces, and data sources.",
+    evalTake3B: "Agents lead on BEHAVIOR-1K (60.8% vs. 41.2%), RoboCasa-Mem (24.2% vs. 16.2%), and EBench Mix (46.2% vs. 44.6%). Rankings apply only within a setting, and entries differ in task sets, control interfaces, and data sources.",
     evalTake4H: "What would help",
     evalTake4B: "Evaluate base stability and manipulation accuracy throughout execution, together with recovery rates under perturbations of increasing magnitude—a more direct assessment of whole-body coordination.",
     // R6 same-pose copy (Claude)
@@ -1079,7 +1079,7 @@ const I18N = {
     evalTake2H: '离可靠尚远',
     evalTake2B: '如图 13 所示，七项评测设置中有六项的最高成功率不超过 60%——其中记忆仅为 24.2%，精细操作仅为 31.3%。',
     evalTake3H: "收益难以归因",
-    evalTake3B: '智能体方法在 BEHAVIOR-1K（48.2% vs. 41.2%）、RoboCasa-Mem（24.2% vs. 16.2%）与 EBench Mix（46.2% vs. 44.6%）上均领先。排名只在同一评测设置内有效，且各条目在任务集、控制接口与数据来源上各不相同。',
+    evalTake3B: '智能体方法在 BEHAVIOR-1K（60.8% vs. 41.2%）、RoboCasa-Mem（24.2% vs. 16.2%）与 EBench Mix（46.2% vs. 44.6%）上均领先。排名只在同一评测设置内有效，且各条目在任务集、控制接口与数据来源上各不相同。',
     evalTake4H: "下一步",
     evalTake4B: '在执行全程评测底盘稳定性与操作精度，并测定逐级增强扰动下的恢复率——这样能更直接地衡量全身协同。',
     // R6 same-pose copy (Claude)

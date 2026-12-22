@@ -198,7 +198,8 @@ else { formatQuestionHeads(); initActs(); initInteractiveFigures(); initDoorView
 const I18N = {
   en: {
     pageTitle: 'Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?',
-    act1: 'Act I · When', act2: 'Act II · How', act3: 'Act III · Data', act4: 'Act IV · Representations', act5: 'Act V · Evaluation', act6: 'Act VI · To What End',
+    act1: 'Act I · When', act2: 'Act II · Mechanisms', act3: 'Act III · Data', act4: 'Act IV · Representations', act5: 'Act V · Evaluation', act6: 'Act VI · Applications & Outlook',
+    tocQ1: 'Q1 · When', tocQ2: 'Q2 · How', tocQ3: 'Q3 · To What End',
     metaDesc: 'Explore whole-body coordination in mobile manipulation through Planning, Acting, and Controlling (PAC), training data, representations, benchmarks, real-world applications, and open challenges.',
     brandTitle: 'Mobile Manipulation Survey',
     greetMorphi: 'Click to change Morphi’s expression.',
@@ -535,11 +536,11 @@ const I18N = {
     actTheme5: "How the benefits are measured",
     actTheme6: "What it brings in practice",
     actShort1: "When",
-    actShort2: "How",
+    actShort2: "Mech.",
     actShort3: "Data",
     actShort4: "Repr.",
     actShort5: "Eval.",
-    actShort6: "Impact",
+    actShort6: "Apps",
     actQ1: "Q1",
     actQ2: "Q2",
     actQ3: "Q3",
@@ -655,7 +656,8 @@ const I18N = {
   },
   zh: {
     pageTitle: '移动操作中的全身协同：何时需要、如何实现、带来什么？',
-    act1: '第一幕 · 何时需要', act2: '第二幕 · 如何实现', act3: '第三幕 · 数据', act4: '第四幕 · 表示', act5: '第五幕 · 评测', act6: '第六幕 · 带来什么',
+    act1: '第一幕 · 何时需要', act2: '第二幕 · 协同机制', act3: '第三幕 · 数据', act4: '第四幕 · 表示', act5: '第五幕 · 评测', act6: '第六幕 · 应用与展望',
+    tocQ1: '问题一 · 何时需要', tocQ2: '问题二 · 如何实现', tocQ3: '问题三 · 带来什么',
     metaDesc: '围绕规划、动作生成与实时控制（PAC）功能框架，系统梳理移动操作中的全身协同机制、训练数据与表示、评测基准、实际应用及开放挑战。',
     brandTitle: '移动操作综述',
     greetMorphi: '点击切换墨奇的表情。',
@@ -3184,7 +3186,7 @@ const ACT_FOLIOS = {
     ],
   },
   eval: {
-    act: ['Act V', '第五幕'], next: '#industry', nextLabel: ['Continue to Act VI · Applications', '继续阅读第六幕 · 实际应用'],
+    act: ['Act V', '第五幕'], next: '#industry', nextLabel: ['Continue to Act VI · Applications & Outlook', '继续阅读第六幕 · 应用与展望'],
     parts: [
       { tab: 'tab-eval-diag', fig: ['5-Case 3DGS', '5 案例 3DGS'], title: 'tabEvalDiag', short: ['Dimensions', '评测维度'] },
       { tab: 'tab-eval-atlas', fig: ['Table 1 · 42 Suites', '表 1 · 42 基准'], title: 'tabEvalAtlas', short: ['Overview', '基准概览'] },
@@ -4346,7 +4348,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const src = srcLi.querySelector(':scope > a');
       if (!src) return;
-      if (srcLi.classList.contains('toc-divider')) li.className = 'mobile-toc-divider';
+      if (srcLi.classList.contains('toc-divider') || srcLi.classList.contains('toc-closing-sep')) li.className = 'mobile-toc-divider';
       const a = document.createElement('a');
       a.href = src.getAttribute('href');
       if (src.dataset.section) a.dataset.section = src.dataset.section;

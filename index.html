@@ -90,21 +90,21 @@
       <div class="masthead-center" id="mastheadCenter">
         <nav class="masthead-acts" id="mastheadActs" aria-label="Survey acts">
           <a class="act-nav-pill" href="#perspective" data-act="1"><span class="an-num">01</span><span class="an-lbl" data-i18n="actShort1">When</span></a>
-          <a class="act-nav-pill" href="#framework" data-act="2"><span class="an-num">02</span><span class="an-lbl" data-i18n="actShort2">How</span></a>
+          <a class="act-nav-pill" href="#framework" data-act="2"><span class="an-num">02</span><span class="an-lbl" data-i18n="actShort2">Mech.</span></a>
           <a class="act-nav-pill" href="#data" data-act="3"><span class="an-num">03</span><span class="an-lbl" data-i18n="actShort3">Data</span></a>
           <a class="act-nav-pill" href="#representations" data-act="4"><span class="an-num">04</span><span class="an-lbl" data-i18n="actShort4">Repr.</span></a>
           <a class="act-nav-pill" href="#evaluation" data-act="5"><span class="an-num">05</span><span class="an-lbl" data-i18n="actShort5">Eval.</span></a>
-          <a class="act-nav-pill" href="#industry" data-act="6"><span class="an-num">06</span><span class="an-lbl" data-i18n="actShort6">Impact</span></a>
+          <a class="act-nav-pill" href="#industry" data-act="6"><span class="an-num">06</span><span class="an-lbl" data-i18n="actShort6">Apps</span></a>
         </nav>
         <div class="masthead-act-drop">
           <button type="button" class="masthead-act-btn" id="mastheadActBtn" aria-expanded="false" aria-controls="mastheadActMenu"><span class="mab-num">01–06</span><span class="mab-lbl"></span><span class="mab-caret" aria-hidden="true">▾</span></button>
           <ol class="masthead-act-menu" id="mastheadActMenu" hidden>
             <li><a class="act-menu-item" href="#perspective" data-act="1"><span class="am-num">01</span><span class="am-txt"><span class="am-act" data-i18n="act1">Act I · When</span><span class="am-theme" data-i18n="actTheme1">When coordination is essential</span></span></a></li>
-            <li><a class="act-menu-item" href="#framework" data-act="2"><span class="am-num">02</span><span class="am-txt"><span class="am-act" data-i18n="act2">Act II · How</span><span class="am-theme" data-i18n="actTheme2">Who in the system coordinates</span></span></a></li>
+            <li><a class="act-menu-item" href="#framework" data-act="2"><span class="am-num">02</span><span class="am-txt"><span class="am-act" data-i18n="act2">Act II · Mechanisms</span><span class="am-theme" data-i18n="actTheme2">Who in the system coordinates</span></span></a></li>
             <li><a class="act-menu-item" href="#data" data-act="3"><span class="am-num">03</span><span class="am-txt"><span class="am-act" data-i18n="act3">Act III · Data</span><span class="am-theme" data-i18n="actTheme3">Where coordination is learned from</span></span></a></li>
             <li><a class="act-menu-item" href="#representations" data-act="4"><span class="am-num">04</span><span class="am-txt"><span class="am-act" data-i18n="act4">Act IV · Representations</span><span class="am-theme" data-i18n="actTheme4">What a policy sees and outputs</span></span></a></li>
             <li><a class="act-menu-item" href="#evaluation" data-act="5"><span class="am-num">05</span><span class="am-txt"><span class="am-act" data-i18n="act5">Act V · Evaluation</span><span class="am-theme" data-i18n="actTheme5">How the benefits are measured</span></span></a></li>
-            <li><a class="act-menu-item" href="#industry" data-act="6"><span class="am-num">06</span><span class="am-txt"><span class="am-act" data-i18n="act6">Act VI · To What End</span><span class="am-theme" data-i18n="actTheme6">What it brings in practice</span></span></a></li>
+            <li><a class="act-menu-item" href="#industry" data-act="6"><span class="am-num">06</span><span class="am-txt"><span class="am-act" data-i18n="act6">Act VI · Applications &amp; Outlook</span><span class="am-theme" data-i18n="actTheme6">What it brings in practice</span></span></a></li>
           </ol>
         </div>
       </div>
@@ -332,55 +332,52 @@
   <div class="reading-shell">
     <div class="reading-layout">
 
-      <!-- Always-visible left TOC (≥ 960 px), grouped under the six acts; a drawer below 960 px -->
+      <!-- Always-visible left TOC (≥ 960 px), grouped under the three guiding questions (Q1–Q3); a drawer below 960 px -->
       <aside class="toc-aside" id="tocAside" aria-label="Table of contents">
         <nav class="toc-rail">
           <ul class="toc-list" id="tocList">
             <li><a href="#abstract" class="active" aria-current="location" data-i18n="btnAbstract">Abstract</a></li>
-            <li class="toc-group-label" data-act="1" data-i18n="act1">Act I · When</li>
-            <li><a href="#perspective" data-section="1" data-act="1" data-i18n="s1Title">Introduction</a></li>
-            <li class="has-sub"><a href="#background" data-section="2" data-act="1" data-i18n="backgroundTitle">Background</a>
+            <li class="toc-group-label" data-act="q1" data-i18n="tocQ1">Q1 · When</li>
+            <li><a href="#perspective" data-section="1" data-act="q1" data-i18n="s1Title">Introduction</a></li>
+            <li class="has-sub"><a href="#background" data-section="2" data-act="q1" data-i18n="backgroundTitle">Background</a>
               <ul class="toc-sublist">
                 <li><a href="#background-foundations" data-sub="2.1" data-i18n="bgFoundTitle">Foundations of Mobile Manipulation</a></li>
                 <li><a href="#framework-timeline" data-sub="2.2" data-i18n="s2TimelineTitle">Evolution of Mobile Manipulation</a></li>
                 <li><a href="#background-why" data-sub="2.3" data-i18n="bgWhyTitle">Related Surveys</a></li>
               </ul>
             </li>
-            <li class="toc-group-label" data-act="2" data-i18n="act2">Act II · How</li>
-            <li class="has-sub"><a href="#framework" data-section="3" data-act="2" data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</a>
+            <li class="toc-group-label" data-act="q2" data-i18n="tocQ2">Q2 · How</li>
+            <li class="has-sub"><a href="#framework" data-section="3" data-act="q2" data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</a>
               <ul class="toc-sublist">
                 <li><a href="#framework-mechanisms" data-sub="3.1" data-i18n="s2Mechanisms">Coordination Mechanisms at Each Functional Layer</a></li>
                 <li><a href="#framework-stacks" data-sub="3.2" data-i18n="s2StacksTitle">One Module Can Span Multiple Functional Layers</a></li>
                 <li><a href="#framework-generalists" data-sub="3.3" data-i18n="generalTitle">Generalist Agents or Robotics Specialists?</a></li>
               </ul>
             </li>
-            <li class="toc-group-label" data-act="3" data-i18n="act3">Act III · Data</li>
-            <li class="has-sub"><a href="#data" data-section="4" data-act="3" data-i18n="dataTitle">Data Acquisition and Processing</a>
+            <li class="has-sub"><a href="#data" data-section="4" data-act="q2" data-i18n="dataTitle">Data Acquisition and Processing</a>
               <ul class="toc-sublist">
                 <li><a href="#tab-sources" data-sub="4.1" data-i18n="tabSources">Data Sources</a></li>
                 <li><a href="#tab-pipeline" data-sub="4.2" data-i18n="tabPipeline">Data Processing</a></li>
               </ul>
             </li>
-            <li class="toc-group-label" data-act="4" data-i18n="act4">Act IV · Representations</li>
-            <li class="has-sub"><a href="#representations" data-section="5" data-act="4" data-i18n="s3Title">Observation and Action Representations</a>
+            <li class="has-sub"><a href="#representations" data-section="5" data-act="q2" data-i18n="s3Title">Observation and Action Representations</a>
               <ul class="toc-sublist">
                 <li><a href="#tab-repr" data-sub="5.1" data-i18n="tabRepr">Action Parameterization</a></li>
                 <li><a href="#tab-frames" data-sub="5.2" data-i18n="tabFrames">Reference Frames</a></li>
                 <li><a href="#tab-encoding" data-sub="5.3" data-i18n="tabEncoding">Action Encoding</a></li>
               </ul>
             </li>
-            <li class="toc-group-label" data-act="5" data-i18n="act5">Act V · Evaluation</li>
-            <li class="has-sub"><a href="#evaluation" data-section="6" data-act="5" data-i18n="s4Title">Benchmarks and Evaluation</a>
+            <li class="toc-group-label" data-act="q3" data-i18n="tocQ3">Q3 · To What End</li>
+            <li class="has-sub"><a href="#evaluation" data-section="6" data-act="q3" data-i18n="s4Title">Benchmarks and Evaluation</a>
               <ul class="toc-sublist">
                 <li><a href="#tab-eval-diag" data-sub="6.1" data-i18n="tabEvalDiag">Evaluation Dimensions</a></li>
                 <li><a href="#tab-eval-atlas" data-sub="6.2" data-i18n="tabEvalAtlas">Benchmark Overview</a></li>
                 <li><a href="#tab-eval-perf" data-sub="6.3" data-i18n="tabEvalPerf">Performance Analysis</a></li>
               </ul>
             </li>
-            <li class="toc-group-label" data-act="6" data-i18n="act6">Act VI · To What End</li>
-            <li><a href="#industry" data-section="7" data-act="6" data-i18n="applicationsSectionTitle">Real-World Applications</a></li>
-            <li><a href="#frontiers" data-section="8" data-act="6" data-i18n="s5Title">Open Challenges and the Road Ahead</a></li>
-            <li><a href="#conclusion" data-section="9" data-act="6" data-i18n="conclusionTitle">Conclusion</a></li>
+            <li><a href="#industry" data-section="7" data-act="q3" data-i18n="applicationsSectionTitle">Real-World Applications</a></li>
+            <li><a href="#frontiers" data-section="8" data-act="q3" data-i18n="s5Title">Open Challenges and the Road Ahead</a></li>
+            <li class="toc-closing-sep"><a href="#conclusion" data-section="9" data-i18n="conclusionTitle">Conclusion</a></li>
             <li class="toc-divider"><a href="#cite" data-i18n="citeTitle">Citation</a></li>
             <li><a href="#datasets" data-i18n="datasetsTitle">Appendix A · Supplementary Dataset Catalog</a></li>
             <li><a href="#applications" data-i18n="applicationsTitle">Appendix D · Supplementary Application Catalog</a></li>
@@ -706,7 +703,7 @@
 
         <!-- ===== §3 COORDINATION MECHANISMS ===== -->
         <section class="article-section" id="framework">
-          <div class="act-marker" data-act="2"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">02</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ2">Q2</span><span class="act-marker-name" data-i18n="act2">Act II · How</span></span><span class="act-marker-theme" data-i18n="actTheme2">Who in the system coordinates</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">02 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-current"></i><i></i><i></i><i></i><i></i></span></div></div>
+          <div class="act-marker" data-act="2"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">02</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ2">Q2</span><span class="act-marker-name" data-i18n="act2">Act II · Mechanisms</span></span><span class="act-marker-theme" data-i18n="actTheme2">Who in the system coordinates</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">02 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-current"></i><i></i><i></i><i></i><i></i></span></div></div>
           <h2 data-i18n="s2Title">Mechanisms of Coordination between Mobility and Manipulation</h2>
           <p class="prose" data-i18n-html="s2Lead">Coordination arises when where and when the body moves changes what the hand can do, while the manipulation goal in turn constrains body motion and contact. We analyze this coupling by function rather than by module name: <strong>Planning</strong> selects tasks, skills, and where to act; <strong>Acting</strong> generates coordinated body and hand movements; and <strong>Controlling</strong> regulates them through state and contact feedback. Systems distribute these functions differently, and a single component may perform more than one. Fig. 3 compares how each function handles the coupling, Fig. 4 shows how responsibilities shift among agents, policies, and controllers, and Fig. 5 asks which kind of foundation model should hold them.</p>
           <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms at Each Functional Layer</h3>
@@ -1287,7 +1284,7 @@
         </section>
 
         <section class="article-section" id="industry">
-          <div class="act-marker" data-act="6"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">06</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ3">Q3</span><span class="act-marker-name" data-i18n="act6">Act VI · To What End</span></span><span class="act-marker-theme" data-i18n="actTheme6">What it brings in practice</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">06 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i></span></div></div>
+          <div class="act-marker" data-act="6"><div class="act-marker-left"><span class="act-marker-num" aria-hidden="true">06</span><div class="act-marker-titles"><span class="act-marker-kicker"><span class="act-marker-q" data-i18n="actQ3">Q3</span><span class="act-marker-name" data-i18n="act6">Act VI · Applications &amp; Outlook</span></span><span class="act-marker-theme" data-i18n="actTheme6">What it brings in practice</span></div></div><div class="act-marker-right" aria-hidden="true"><span class="act-marker-count">06 / 06</span><span class="act-marker-pips"><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-current"></i></span></div></div>
           <h2 data-i18n="applicationsSectionTitle">Real-World Applications</h2>
           <div id="panel-industry">
             <h3 data-i18n="industryTitle">Representative Applications</h3>

@@ -285,6 +285,7 @@ html[lang^="zh"] .toc-list a { line-height: 1.42; }
   .toc-list .toc-sublist a { padding-top: 1px; padding-bottom: 1px; line-height: 1.30; }
   .toc-list > li.toc-group-label { margin: 4px 0 1px; }
   .toc-list { padding-bottom: 0; }
+  .toc-list li.toc-closing-sep,
   .toc-list li.toc-divider { margin-top: 5px; padding-top: 4px; }
   .toc-progress { padding-top: 5px; padding-bottom: 6px; }
 }

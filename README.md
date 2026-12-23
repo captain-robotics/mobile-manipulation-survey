@@ -35,7 +35,7 @@
 
 ## Mobile manipulation from a coordination perspective
 
-> **TL;DR** &nbsp; We focus on **whole-body coordination, a central problem in mobile manipulation**. Body motion shapes what the hands can reach and exert, while physical interaction constrains how the body can move. For example, a good position for reaching a door handle may leave little room to pull it open, so the robot must start off to one side or move back as it pulls. Prior surveys largely study mobile manipulation by embodiment, planning method, or learning paradigm in isolation rather than comparing how systems coordinate. Reviewing wheeled, legged, and hybrid robots, we ask how coordination responsibilities should be distributed across a system, distinguishing the functions of Planning, Acting, and Controlling (PAC) from the modules performing them. We also examine how robots learn coordination across embodiments from real and simulated data sources, and compare how observation representations and action spaces capture body-hand and mobility-manipulation coupling. We hope this survey encourages researchers across robotics to recognize shared whole-body coordination problems.
+> <p align="justify"><strong>TL;DR</strong> &nbsp; We focus on <strong>whole-body coordination, a central problem in mobile manipulation</strong>. Body motion shapes what the hands can reach and exert, while physical interaction constrains how the body can move. For example, a good position for reaching a door handle may leave little room to pull it open, so the robot must start off to one side or move back as it pulls. Prior surveys largely study mobile manipulation by embodiment, planning method, or learning paradigm in isolation rather than comparing how systems coordinate. Reviewing wheeled, legged, and hybrid robots, we ask how coordination responsibilities should be distributed across a system, distinguishing the functions of Planning, Acting, and Controlling (PAC) from the modules performing them. We also examine how robots learn coordination across embodiments from real and simulated data sources, and compare how observation representations and action spaces capture body-hand and mobility-manipulation coupling. We hope this survey encourages researchers across robotics to recognize shared whole-body coordination problems.</p>
 
 <br>
 
@@ -43,21 +43,21 @@
 
 <p align="center"><sub><a href="https://captain-robotics.github.io/mobile-manipulation-survey/#fig-overview">Fig. 1 · Survey overview</a> &nbsp;·&nbsp; When does coordination matter, how do robots achieve it, and what does it make possible?</sub></p>
 
-A robot grasps a refrigerator handle and starts to pull. The handle traces an arc, and the arm soon reaches its limit. [Shift the starting position to one side](https://captain-robotics.github.io/mobile-manipulation-survey/#door-demo) and the robot can open the door partway without moving its base. To open it wider, the robot can roll back as it pulls.
+<p align="justify">A robot grasps a refrigerator handle and starts to pull. The handle traces an arc, and the arm soon reaches its limit. <a href="https://captain-robotics.github.io/mobile-manipulation-survey/#door-demo">Shift the starting position to one side</a> and the robot can open the door partway without moving its base. To open it wider, the robot can roll back as it pulls.</p>
 
-The survey compares how wheeled, legged, and hybrid robots coordinate these movements. We distinguish three functions, **Planning, Acting, and Controlling (PAC)**.
+<p align="justify">The survey compares how wheeled, legged, and hybrid robots coordinate these movements. We distinguish three functions, <strong>Planning, Acting, and Controlling (PAC)</strong>.</p>
 
 - **Planning** selects a starting position that keeps the handle within reach for more of the swing.
 - **Acting** generates the gripper’s path and determines when and how far the base rolls back.
 - **Controlling** uses feedback to adjust the pulling force and base speed as the door moves.
 
-A policy can predict both base and arm motions, or it can specify just the gripper’s path and let a whole-body controller work out how to move the rest of the robot. That choice changes what the policy has to learn from demonstrations.
+<p align="justify">A policy can predict both base and arm motions, or it can specify just the gripper’s path and let a whole-body controller work out how to move the rest of the robot. That choice changes what the policy has to learn from demonstrations.</p>
 
 <br>
 
 ## Evolution of Mobile Manipulation
 
-Early controllers moved the base to keep the arm away from its limits. Later systems planned where to stop before reaching and adjusted both base and arm as contact forces changed. Today, “Open the top drawer” can be the entire instruction. The robot still has to decide where to stand and when to back away. Figure 2 traces how researchers have tackled these problems across Planning, Acting, and Controlling from 1994 to 2026.
+<p align="justify">Early controllers moved the base to keep the arm away from its limits. Later systems planned where to stop before reaching and adjusted both base and arm as contact forces changed. Today, “Open the top drawer” can be the entire instruction. The robot still has to decide where to stand and when to back away. Figure 2 traces how researchers have tackled these problems across Planning, Acting, and Controlling from 1994 to 2026.</p>
 
 [![Research timeline with branches for Planning, Acting, and Controlling. Some methods connect multiple branches.](assets/figs/timeline.webp)](https://captain-robotics.github.io/mobile-manipulation-survey/#timeline)
 
@@ -65,7 +65,7 @@ Early controllers moved the base to keep the arm away from its limits. Later sys
 
 ## Explore the survey
 
-Read the interactive survey at [captain-robotics.github.io/mobile-manipulation-survey](https://captain-robotics.github.io/mobile-manipulation-survey/). Use **EN** or **中文** in the site header to switch languages as you read.
+<p align="justify">Read the interactive survey at <a href="https://captain-robotics.github.io/mobile-manipulation-survey/">captain-robotics.github.io/mobile-manipulation-survey</a>. Use <strong>EN</strong> or <strong>中文</strong> in the site header to switch languages as you read.</p>
 
 ### Table of contents
 
@@ -124,27 +124,29 @@ Read the interactive survey at [captain-robotics.github.io/mobile-manipulation-s
 
 ### Q & A
 
-#### Q1. Where does the training data come from?
+#### ***Q1. Where does the training data come from?***
 
-The [148 dataset entries](https://captain-robotics.github.io/mobile-manipulation-survey/#datasets) cover robot teleoperation, sensorized human demonstrations, human videos, and simulation. [Watch the reel](https://captain-robotics.github.io/mobile-manipulation-survey/#sim-film) to see what robots practice in 45 simulation datasets.
+<p align="justify">The <a href="https://captain-robotics.github.io/mobile-manipulation-survey/#datasets">148 dataset entries</a> cover robot teleoperation, sensorized human demonstrations, human videos, and simulation. <a href="https://captain-robotics.github.io/mobile-manipulation-survey/#sim-film">Watch the reel</a> to see what robots practice in 45 simulation datasets.</p>
 
-#### Q2. Can a robot change its posture while keeping the same grasp?
+#### ***Q2. Can a robot change its posture while keeping the same grasp?***
 
-Yes. In [this simulation](https://captain-robotics.github.io/mobile-manipulation-survey/#same-pose), four different combinations of base and arm positions bring the gripper to the same point with the same orientation.
+<p align="justify">Yes. In <a href="https://captain-robotics.github.io/mobile-manipulation-survey/#same-pose">this simulation</a>, four different combinations of base and arm positions bring the gripper to the same point with the same orientation.</p>
 
-#### Q3. How does the choice of reference frame change a trajectory?
+#### ***Q3. How does the choice of reference frame change a trajectory?***
 
-As a robot carries a tray uphill, the tray stays level relative to the room. Relative to the base, it rotates by an equal and opposite angle to cancel the base’s pitch. [Switch between five reference frames](https://captain-robotics.github.io/mobile-manipulation-survey/#reference-frames) to see which motions each one reveals.
+<p align="justify">As a robot carries a tray uphill, the tray stays level relative to the room. Relative to the base, it rotates by an equal and opposite angle to cancel the base’s pitch. <a href="https://captain-robotics.github.io/mobile-manipulation-survey/#reference-frames">Switch between five reference frames</a> to see which motions each one reveals.</p>
 
-#### Q4. Which benchmarks check for collisions or loss of balance?
+#### ***Q4. Which benchmarks check for collisions or loss of balance?***
 
-Of the [42 benchmarks we surveyed](https://captain-robotics.github.io/mobile-manipulation-survey/#tab-eval-atlas), seven track collisions, including Habitat 3.0, and four measure stability, including BiGym 2.0.
+<p align="justify">Of the <a href="https://captain-robotics.github.io/mobile-manipulation-survey/#tab-eval-atlas">42 benchmarks we surveyed</a>, seven track collisions, including Habitat 3.0, and four measure stability, including BiGym 2.0.</p>
 
-#### Q5. How has industry approached whole-body coordination?
+#### ***Q5. How has industry approached whole-body coordination?***
 
-Some robots only need to move between workstations. Picking from a shelf also requires a good stance. Hitting a moving ball calls for footwork timed to the swing. [Explore 63 industry releases](https://captain-robotics.github.io/mobile-manipulation-survey/#industry-timeline) to see how different systems handle these demands.
+<p align="justify">Some robots only need to move between workstations. Picking from a shelf also requires a good stance. Hitting a moving ball calls for footwork timed to the swing. <a href="https://captain-robotics.github.io/mobile-manipulation-survey/#industry-timeline">Explore 63 industry releases</a> to see how different systems handle these demands.</p>
 
-### Industry timeline
+## Industry timeline
+
+<p align="justify">Two kitchen demonstrations, four years apart, show how coordination works at different levels. In 2022, <a href="https://say-can.github.io/">SayCan</a> showed how a robot could turn a request into a sequence of skills it could perform. In 2026, a robot running <a href="https://www.figure.ai/news/helix-02">Helix 02</a> took dishes from a dishwasher and put them away in a cabinet, coordinating its steps and arm movements to stay balanced as it walked and reached.</p>
 
 [![Fig. 14. Timeline of 63 industry releases in mobile manipulation from 2022 to 2026.](https://captain-robotics.github.io/mobile-manipulation-survey/assets/figs/industry-timeline.webp)](https://captain-robotics.github.io/mobile-manipulation-survey/#industry-timeline)
 

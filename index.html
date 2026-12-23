@@ -24,8 +24,8 @@
   <link rel="stylesheet" href="assets/css/r7-polish.css?v=20261221-r10" />
   <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261222-r29" />
   <link rel="stylesheet" href="assets/css/r17-apps.css?v=20261222-r17" />
-  <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261223-v4" />
-  <link rel="stylesheet" href="assets/css/appendices-bc.css?v=20261223-3" />
+  <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261223-r30" />
+  <link rel="stylesheet" href="assets/css/appendices-bc.css?v=20261223-r31" />
   <script type="importmap">
   {
     "imports": {
@@ -1275,21 +1275,27 @@
                 </div>
 
                 <div class="s6-radar-grid">
-                  <div class="s6-radar-stage" id="sec6RadarStage">
-                    <svg id="sec6RadarSvg" viewBox="0 0 536 410" role="img" aria-label="Interactive 7-axis capability radar"></svg>
-                    <div class="s6-radar-tip" id="sec6RadarTip" role="tooltip"></div>
-                    <div class="s6-radar-legend" id="sec6RadarLegend"></div>
+                  <svg class="s6-radar-conn" id="sec6RadarConn" aria-hidden="true"></svg>
+                  <div class="s6-cap-col" id="sec6CapLeft"></div>
+                  <div class="s6-cap-mid">
+                    <div class="s6-cap-top" id="sec6CapTop"></div>
+                    <div class="s6-radar-stage" id="sec6RadarStage">
+                      <svg id="sec6RadarSvg" role="group" aria-label="Interactive 7-axis capability radar"></svg>
+                      <div class="s6-radar-tip" id="sec6RadarTip" role="tooltip"></div>
+                    </div>
                   </div>
-                  <div class="s6-axis-deck" id="sec6AxisDeck" role="tablist" aria-label="Select capability axis"></div>
+                  <div class="s6-cap-col" id="sec6CapRight"></div>
+                  <div class="s6-axis-deck" id="sec6AxisDeck" role="group" aria-label="Select capability axis"></div>
                   <div class="s6-leader-panel" id="sec6LeaderPanel" aria-live="polite"></div>
                 </div>
+                <div class="s6-radar-legend" id="sec6RadarLegend"></div>
 
                 <figcaption id="benchmark-results-caption" class="s6-radar-cap">
                   <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig12Lbl">Fig. 13.</strong> <span data-i18n="fig12Cap">Multi-benchmark performance across seven capabilities in mobile manipulation (29/42 Table 1 benchmarks, 32 settings). Dashed purple and solid teal envelopes connect the highest reported agent-based and non-agent-based benchmark score per capability (not a single system); shaded spoke bands indicate cross-benchmark score spans, and gaps mark unreported paradigms. Select any capability axis or card to inspect all benchmarks sorted descending by top score.</span><span class="s6-cap-src" id="sec6AdaSourceNote"> *Real-world (Setting R). †0–100 composite/budget score (others: SR%). ‡EBench Mix: joint object/scene/instruction shift (19 mobile + 7 tabletop). 29/42 Table 1 benchmarks (32 settings).</span></span>
                 </figcaption>
               </div>
             </figure>
-            <p class="table-note appendix-crossref"><a href="#benchmark-sources" data-i18n="benchmarkSourcesJump">See representative top-5 rankings and original sources in Appendix C · Table C.1 →</a></p>
+            <p class="table-note appendix-crossref"><a href="#benchmark-sources" data-i18n="benchmarkSourcesJump">See the method and original source behind each score in Appendix C · Table C.1 →</a></p>
           </div>
         </section>
 
@@ -1446,8 +1452,10 @@
           <p class="prose" data-i18n="actionCatalogIntro">Complementing Section 5, Table B.1 breaks down representative mobile manipulation action interfaces by body part. Each row describes one configuration; systems with multiple interfaces may appear in more than one group.</p>
           <div class="stage-wide table-stage">
             <p class="appendix-caption" id="actionCatalogCaption" data-i18n="actionCatalogCaption">Table B.1 · Action interfaces for mobile manipulation</p>
-            <div class="pill-selector left appendix-filter" id="actionCatalogFilters" role="group" aria-label="Action interface groups"></div>
-            <div class="appendix-action-legend" id="actionCatalogLegend" aria-label="Action representation colors"></div>
+            <div class="ab-toolbar">
+              <div class="pill-selector left appendix-filter" id="actionCatalogFilters" role="group" aria-label="Action interface groups"></div>
+              <div class="appendix-action-legend" id="actionCatalogLegend" aria-label="Action representation colors"></div>
+            </div>
             <div id="actionCatalogBody"></div>
             <p class="table-note" data-i18n="actionCatalogNote">B = base, L = legs, G = gripper, H = hand, R = right hand, EEF = end effector. ×2 denotes bilateral actions. d counts robot commands, schema slots, or policy outputs before decoding; D is the full vector width when reported. Bar length is comparable only within the same body part and representation. Select a system to open its citation.</p>
             <p class="table-note" data-i18n="actionCatalogPlatformNote">Platforms: BSP and Holo-M use G1; π₀.₅ uses the 1-DoF lift configuration; π₀ uses Fibocom; MobileRUA uses R1 Pro v2; HAF-VLA uses TG2; Ψ₀ uses G1/AMO. Xiaomi-Robotics-1 and RLDX-1.1 use RC365, and GR00T N1.7 uses G1 simulation v0.2.</p>
@@ -1459,12 +1467,12 @@
             <span data-i18n="benchmarkSourcesTitle">Appendix C · Benchmark Results and Sources</span>
             <span id="benchmarkSourcesCount" class="dataset-count" aria-live="polite"></span>
           </h2>
-          <p class="prose" data-i18n="benchmarkSourcesIntro">Table C.1 identifies the method or team behind each point in Fig. 13. For each of seven settings, it lists the five leading entries by task success rate (SR). Bold scores mark the highest reported SR in each group. Only (a), (c), and (g) include both agent-based and non-agent-based results.</p>
+          <p class="prose" data-i18n="benchmarkSourcesIntro">Table C.1 lists the evaluation setting, the best-scoring method, and the original source behind each score in Fig. 13. It covers the same 32 settings, grouped by capability and sorted by highest score. Bold marks the best agent-based and non-agent-based score for each capability; a dash means that the figure includes no result for that paradigm.</p>
           <div class="stage-wide table-stage">
-            <p class="appendix-caption" id="benchmarkSourcesCaption" data-i18n="benchmarkSourcesCaption">Table C.1 · Success rates and sources for the 35 entries in Fig. 13</p>
+            <p class="appendix-caption" id="benchmarkSourcesCaption" data-i18n="benchmarkSourcesCaption">Table C.1 · Settings, methods, and sources for the 38 scores in Fig. 13</p>
             <div class="pill-selector left appendix-filter" id="benchmarkSourcesFilters" role="group" aria-label="Benchmark capability groups"></div>
             <div id="benchmarkSourcesBody"></div>
-            <p class="table-note" data-i18n-html="benchmarkSourcesNote">Each score links to its original result. Leaderboard standings were checked on 17 December 2026. BEHAVIOR-1K 2026 also includes GPT-Ada (60.8%) and GPT-6.3 Astra (40.4%) reported by <a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager</a> on 21 December 2026.</p>
+            <p class="table-note" data-i18n-html="benchmarkSourcesNote">Each score links to its original result and is rounded to one decimal place. Scores are success rates unless marked †, which denotes a 0–100 score; * marks real-world evaluation. The HumanoidToolBench value is the mean of the 18 cells in its Table III. “To be confirmed” marks scores whose method we are still checking against the source. BEHAVIOR-1K leaderboard standings were checked on 17 December 2026; GPT-Ada was reported by OpenAI Voyager on 21 December 2026.</p>
           </div>
         </section>
 
@@ -1601,10 +1609,10 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="sec6-benchmarks.js?v=20261223-v4"></script>
-  <script src="app.js?v=20261223-v4b"></script>
-  <script defer src="data/appendices-bc.js?v=20261223-4"></script>
-  <script defer src="assets/js/appendices-bc.js?v=20261223-4"></script>
+  <script src="sec6-benchmarks.js?v=20261223-r30"></script>
+  <script src="app.js?v=20261223-r30"></script>
+  <script defer src="data/appendices-bc.js?v=20261223-r31"></script>
+  <script defer src="assets/js/appendices-bc.js?v=20261223-r31"></script>
   <script defer src="assets/js/r17-apps-i18n.js?v=20261222-r28"></script>
   <script type="module" src="assets/js/hero/scene.js?v=20261221-r11b"></script>
   <script defer src="assets/js/reading-controls.js?v=20261221-r10"></script>

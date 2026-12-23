@@ -3,7 +3,7 @@
    Adapted for redesign-1220 (decluttered typography & Grid Light/Dark themes)
    1. 5-Case Real-3DGS Diagnostic Theater (Binary SR vs. 5-Dim Telemetry)
    2. 39-Benchmark Constellation / 39×11 Heatmap + 11-Metric Spectrum + Full Table
-   3. Animated 7-Axis Capability Radar + 35-Entry Leaderboard & Counterfactual Bars
+   3. Fig. 13: 7-axis capability radar with seven open benchmark lists (32 settings)
    ============================================================================ */
 (function () {
   'use strict';
@@ -180,20 +180,10 @@
   ];
 
   const V4_EMB_STYLE = {
-    W: { en: 'Wheeled',   zh: '轮式', bg: '#E2EEFA', fg: '#1C4678', darkBg: 'rgba(59,130,246,0.22)', darkFg: '#93C5FD' },
-    B: { en: 'Bipedal',   zh: '双足', bg: '#ECE5F9', fg: '#482E8A', darkBg: 'rgba(139,92,246,0.24)', darkFg: '#C4B5FD' },
-    Q: { en: 'Quadruped', zh: '四足', bg: '#FBEDDA', fg: '#804A0C', darkBg: 'rgba(245,158,11,0.22)', darkFg: '#FCD34D' },
-    M: { en: 'Mixed',     zh: '混合', bg: '#E8ECF0', fg: '#3B4957', darkBg: 'rgba(148,163,184,0.22)', darkFg: '#CBD5E1' },
-  };
-
-  const CAP_STYLE = {
-    '(a)': { color: '#2861A4', tint: '#E3EEF9', titleFg: '#143D75', darkTint: 'rgba(40,97,164,0.22)', darkFg: '#93C5FD' },
-    '(b)': { color: '#6B42B0', tint: '#ECE4F9', titleFg: '#462373', darkTint: 'rgba(107,66,176,0.24)', darkFg: '#C4B5FD' },
-    '(c)': { color: '#117B94', tint: '#DDF0F7', titleFg: '#075063', darkTint: 'rgba(17,123,148,0.24)', darkFg: '#67E8F9' },
-    '(d)': { color: '#B33B63', tint: '#F9E1EA', titleFg: '#7D1B3B', darkTint: 'rgba(179,59,99,0.24)', darkFg: '#F9A8D4' },
-    '(e)': { color: '#157C5D', tint: '#DEF2EB', titleFg: '#0A513B', darkTint: 'rgba(21,124,93,0.24)', darkFg: '#6EE7B7' },
-    '(f)': { color: '#C06614', tint: '#FBEADF', titleFg: '#874006', darkTint: 'rgba(192,102,20,0.24)', darkFg: '#FDBA74' },
-    '(g)': { color: '#557D1E', tint: '#EAF3DB', titleFg: '#35510C', darkTint: 'rgba(85,125,30,0.24)', darkFg: '#BEF264' },
+    W: { en: 'Wheeled',   zh: '轮式' },
+    B: { en: 'Bipedal',   zh: '双足' },
+    Q: { en: 'Quadruped', zh: '四足' },
+    M: { en: 'Mixed',     zh: '混合' },
   };
 
   // Fig. 13 V4 Multi-Benchmark Fusion Dataset: 29 / 42 Table 1 benchmarks (32 settings) across 7 capabilities
@@ -329,6 +319,9 @@
       hasDual: rows.some(r => r.agent != null && r.nonag != null),
     };
   });
+
+  // Appendix C (Table C.1) lists the source of every score below; it reads the same rows.
+  window.MM_FIG13_AXES = RADAR_AXES;
 
   const SCENARIO_ORDER = ['tray', 'cart', 'dishwasher', 'grasp', 'adapt'];
 
@@ -611,7 +604,11 @@
     atlasNodes: [],
     activeAxis: 6,
     radarFilter: 'all',
-    autoTour: true,
+    autoTour: false, // R30: all seven lists are visible at once, so the tour is opt-in
+    radarCompact: false,
+    radarHot: false,
+    radarPinned: false,
+    radarGeom: null,
     autoTourTimer: 0,
     radarHoverHold: false,
     radarFocusHold: false,
@@ -1896,7 +1893,7 @@
   }
 
   /* ==========================================================================
-     MODULE 3: ANIMATED 7-AXIS CAPABILITY RADAR + 35-ENTRY LEADERBOARD
+     MODULE 3: FIG. 13 — CAPABILITY RADAR + SEVEN OPEN LISTS (32 SETTINGS)
      ========================================================================== */
 
   function radarRadius(pct, maxR, r0 = 26) {
@@ -1989,190 +1986,121 @@
 
   function renderRadarSvg() {
     const svg = document.getElementById('sec6RadarSvg');
-    if (!svg) return;
+    const stage = document.getElementById('sec6RadarStage');
+    if (!svg || !stage) return;
     const zh = isZh();
-    const dark = isDark();
-    const cx = 268, cy = 207, r0 = 26, maxR = 144;
+    const compact = s6.radarCompact;
+    const hot = radarIsHot();
+    // Drawn 1:1 in CSS pixels, so 11 px text stays 11 px at every width.
+    const W = Math.max(260, Math.round(stage.clientWidth || 300));
+    const named = compact && W >= 440; // desktop lists and phone tabs already spell out the names
+    const side = named ? (zh ? 86 : 124) : 30;
+    const r0 = compact ? 18 : 20;
+    const maxR = Math.min(150, W / 2 - side);
+    const cx = W / 2;
+    const cy = maxR + (named ? 38 : 28);
+    const H = Math.round(cy + maxR * Math.cos(Math.PI / RADAR_AXES.length) + (named ? 44 : 32));
+    s6.radarGeom = { W, H, cx, cy, maxR, r0 };
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.style.height = `${H}px`;
     const levels = [0, 20, 40, 60, 80, 100];
+    const f1 = n => n.toFixed(1);
+    const N = RADAR_AXES.length;
+    let html = '';
 
-    const ringStroke = dark ? 'rgba(148,163,184,0.22)' : '#CCD7E3';
-    const bandEven = dark ? 'rgba(30,41,59,0.44)' : '#EEF3F8';
-    const bandOdd = dark ? 'rgba(22,31,46,0.26)' : '#FFFFFF';
-    const innerBg = dark ? '#172131' : '#FFFFFF';
-    const labelColor = dark ? '#D6E0F0' : '#0F1A24';
-    const muted = dark ? '#90A0B8' : '#546677';
-    const agentFill = dark ? '#8B85FF' : '#5E54DA';
-    const agentStroke = dark ? '#A5A0FF' : '#5248CC';
-    const nonFill = dark ? '#2DD4BF' : '#17857F';
-    const nonStroke = dark ? '#5EEAD4' : '#147570';
-    const dotEdge = dark ? '#111827' : '#FFFFFF';
-
-    let html = `<defs>
-      <radialGradient id="s6RadarGlow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#4263EB" stop-opacity="${dark ? '0.12' : '0.06'}"/>
-        <stop offset="100%" stop-color="#4263EB" stop-opacity="0"/>
-      </radialGradient>
-    </defs>`;
-
-    html += `<circle cx="${cx}" cy="${cy}" r="${maxR + 4}" fill="url(#s6RadarGlow)"/>`;
-
-    // Concentric heptagons: 100% down to 0% (matching Fig. 13 V4)
     for (let li = levels.length - 1; li >= 0; li--) {
-      const lv = levels[li];
       const pts = RADAR_AXES.map((_, i) => {
-        const p = radarCoord(i, lv, cx, cy, maxR, r0);
-        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+        const p = radarCoord(i, levels[li], cx, cy, maxR, r0);
+        return `${f1(p.x)},${f1(p.y)}`;
       }).join(' ');
-      const fill = lv === 0 ? innerBg : (li % 2 === 1 ? bandEven : bandOdd);
-      html += `<polygon points="${pts}" fill="${fill}" stroke="${ringStroke}" stroke-width="${lv === 0 || lv === 100 ? 1.25 : 0.9}"/>`;
+      html += `<polygon class="s6-r-ring${li % 2 ? ' is-band' : ''}${li === levels.length - 1 ? ' is-outer' : ''}" points="${pts}"/>`;
     }
 
-    // Active axis highlight sector tinted with that capability's V4 accent color
-    const actAx = RADAR_AXES[s6.activeAxis];
-    const actCapCol = (CAP_STYLE[actAx?.code] || { color: '#4263EB' }).color;
-    const activeAngle = -Math.PI / 2 + (s6.activeAxis * Math.PI * 2) / RADAR_AXES.length;
-    const halfStep = Math.PI / RADAR_AXES.length;
-    const a1 = activeAngle - halfStep, a2 = activeAngle + halfStep;
-    const pIn1 = `${(cx + r0 * Math.cos(a1)).toFixed(1)} ${(cy + r0 * Math.sin(a1)).toFixed(1)}`;
-    const pOut1 = `${(cx + maxR * Math.cos(a1)).toFixed(1)} ${(cy + maxR * Math.sin(a1)).toFixed(1)}`;
-    const pOut2 = `${(cx + maxR * Math.cos(a2)).toFixed(1)} ${(cy + maxR * Math.sin(a2)).toFixed(1)}`;
-    const pIn2 = `${(cx + r0 * Math.cos(a2)).toFixed(1)} ${(cy + r0 * Math.sin(a2)).toFixed(1)}`;
-    html += `<path d="M ${pIn1} L ${pOut1} A ${maxR} ${maxR} 0 0 1 ${pOut2} L ${pIn2} A ${r0} ${r0} 0 0 0 ${pIn1} Z" fill="${actCapCol}" fill-opacity="${dark ? '0.14' : '0.085'}" class="s6-radar-wedge"/>`;
+    const halfStep = Math.PI / N;
+    const sector = (i, rOut) => {
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / N;
+      const q = (rr, a) => `${f1(cx + rr * Math.cos(a))} ${f1(cy + rr * Math.sin(a))}`;
+      return `M ${q(r0, ang - halfStep)} L ${q(rOut, ang - halfStep)} A ${rOut} ${rOut} 0 0 1 ${q(rOut, ang + halfStep)} L ${q(r0, ang + halfStep)} A ${r0} ${r0} 0 0 0 ${q(r0, ang - halfStep)} Z`;
+    };
+    if (hot) {
+      // Highlight wedge follows the heptagon: inner edge, side midpoints and the vertex.
+      const ang = -Math.PI / 2 + (s6.activeAxis * Math.PI * 2) / N;
+      const q = (rr, a) => `${f1(cx + rr * Math.cos(a))},${f1(cy + rr * Math.sin(a))}`;
+      const k = Math.cos(halfStep);
+      html += `<polygon class="s6-r-wedge" points="${[q(r0 * k, ang - halfStep), q(maxR * k, ang - halfStep), q(maxR, ang), q(maxR * k, ang + halfStep), q(r0 * k, ang + halfStep), q(r0, ang)].join(' ')}"/>`;
+    }
 
-    // 7 radial spokes + capability-colored Span bands & outer vertex dots
     RADAR_AXES.forEach((ax, i) => {
-      const cap = CAP_STYLE[ax.code] || { color: '#4263EB' };
+      const act = hot && i === s6.activeAxis ? ' is-active' : '';
+      const off = ax.rows.some(rowMatchesRadarFilter) ? '' : ' is-off';
       const p0 = radarCoord(i, 0, cx, cy, maxR, r0);
       const p1 = radarCoord(i, 100, cx, cy, maxR, r0);
-      const isAct = i === s6.activeAxis;
-      const hasMatch = ax.rows.some(r => rowMatchesRadarFilter(r));
-      html += `<line x1="${p0.x.toFixed(1)}" y1="${p0.y.toFixed(1)}" x2="${p1.x.toFixed(1)}" y2="${p1.y.toFixed(1)}"
-        stroke="${isAct ? cap.color : ringStroke}"
-        stroke-width="${isAct ? 1.5 : 0.95}" stroke-dasharray="${isAct ? '' : '3 3'}" opacity="${hasMatch ? 1 : 0.35}"/>`;
-
-      // V4 colored Span band along spoke showing min -> max across benchmarks in this capability
-      if (ax.maxScore - ax.minScore > 2.0) {
-        const sp1 = radarCoord(i, ax.minScore, cx, cy, maxR, r0);
-        const sp2 = radarCoord(i, ax.maxScore, cx, cy, maxR, r0);
-        html += `<line x1="${sp1.x.toFixed(1)}" y1="${sp1.y.toFixed(1)}" x2="${sp2.x.toFixed(1)}" y2="${sp2.y.toFixed(1)}"
-          stroke="${cap.color}" stroke-width="${isAct ? 8.2 : 6.8}" stroke-linecap="round" opacity="${hasMatch ? (isAct ? 0.30 : 0.22) : 0.08}"/>`;
+      html += `<line class="s6-r-spoke${act}${off}" x1="${f1(p0.x)}" y1="${f1(p0.y)}" x2="${f1(p1.x)}" y2="${f1(p1.y)}"/>`;
+      if (ax.maxScore - ax.minScore > 2) {
+        const a = radarCoord(i, ax.minScore, cx, cy, maxR, r0);
+        const b = radarCoord(i, ax.maxScore, cx, cy, maxR, r0);
+        html += `<line class="s6-r-span${off}" x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(b.x)}" y2="${f1(b.y)}"/>`;
       }
-
-      // Capability-colored vertex marker on outer 100% ring
-      html += `<circle cx="${p1.x.toFixed(1)}" cy="${p1.y.toFixed(1)}" r="${isAct ? 4.4 : 3.6}" fill="${cap.color}" stroke="${dotEdge}" stroke-width="1.2" opacity="${hasMatch ? 1 : 0.35}"/>`;
     });
 
-    // Percentage scale ticks placed strictly in the bottom vertical gap (between WBC and HRI)
-    const apothemFactor = Math.cos(Math.PI / RADAR_AXES.length);
-    levels.forEach(lv => {
-      const r = radarRadius(lv, maxR, r0);
-      const ty = lv === 0 ? cy + 3 : cy + r * apothemFactor;
-      if (lv > 0) {
-        html += `<line x1="${cx}" y1="${(ty - 2.5).toFixed(1)}" x2="${cx}" y2="${(ty + 2.5).toFixed(1)}" stroke="${muted}" stroke-width="1" opacity="0.5"/>`;
-      }
-      html += `<text x="${cx}" y="${(lv === 0 ? ty : ty - 4).toFixed(1)}" text-anchor="middle" fill="${muted}" font-size="9.0" font-weight="700" font-family="Geist Mono, monospace">${lv}%</text>`;
-    });
-
-    // Interrupted ceiling envelopes: Agent-based (dashed purple) & Non-agent-based (solid teal)
+    // Best-score envelopes; the line breaks wherever a paradigm has no reported result.
     const f = s6.radarFilter;
-    const isEmbFilter = f === 'W' || f === 'B' || f === 'Q' || f === 'M';
-    const agEnvOpacity = f === 'nonagent' ? 0.14 : (isEmbFilter ? 0.42 : 0.95);
-    const naEnvOpacity = f === 'agent' ? 0.14 : (isEmbFilter ? 0.42 : 0.95);
-
-    const drawCeilingEnvelope = (group, stroke, dash, opacity) => {
-      const N = RADAR_AXES.length;
-      const reported = RADAR_AXES.map(ax => (group === 'agent' ? ax.bestAgent : ax.bestNonAgent) != null);
-      const emitRun = (idxs, closed) => {
-        if (idxs.length < 2) return;
-        const d = idxs.map((idx, k) => {
-          const val = group === 'agent' ? RADAR_AXES[idx].bestAgent : RADAR_AXES[idx].bestNonAgent;
-          const p = radarCoord(idx, val, cx, cy, maxR, r0);
-          return `${k === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-        }).join(' ') + (closed ? ' Z' : '');
-        html += `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''} opacity="${opacity}" class="s6-env-poly"/>`;
-      };
-      if (reported.every(Boolean)) {
-        emitRun(RADAR_AXES.map((_, idx) => idx), true);
-        return;
-      }
-      const visited = new Array(N).fill(false);
-      for (let start = 0; start < N; start++) {
-        if (!reported[start] || reported[(start - 1 + N) % N]) continue;
-        const run = [];
-        let cur = start;
-        while (reported[cur] && !visited[cur]) {
-          visited[cur] = true;
-          run.push(cur);
-          cur = (cur + 1) % N;
+    const envelope = (key, cls, quiet) => {
+      const has = RADAR_AXES.map(ax => ax[key] != null);
+      const start = has.findIndex((v, i) => v && !has[(i - 1 + N) % N]);
+      const runs = [];
+      if (start < 0) { if (has[0]) runs.push([...RADAR_AXES.keys(), 0]); } else {
+        let run = [];
+        for (let k = 0; k < N; k++) {
+          const i = (start + k) % N;
+          if (has[i]) run.push(i); else if (run.length) { runs.push(run); run = []; }
         }
-        emitRun(run, false);
+        if (run.length) runs.push(run);
       }
-    };
-
-    drawCeilingEnvelope('nonag', nonStroke, '', naEnvOpacity);
-    drawCeilingEnvelope('agent', agentStroke, '6 4', agEnvOpacity);
-
-    // Invisible per-capability hover/tap hit sectors under dots and labels
-    const hitR = maxR + 10;
-    RADAR_AXES.forEach((_, i) => {
-      const ang = -Math.PI / 2 + (i * Math.PI * 2) / RADAR_AXES.length;
-      const b1 = ang - halfStep, b2 = ang + halfStep;
-      const q = (rr, a) => `${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`;
-      html += `<path class="s6-radar-hit" data-ax-hit="${i}" aria-hidden="true" fill="transparent" d="M ${q(r0, b1)} L ${q(hitR, b1)} A ${hitR} ${hitR} 0 0 1 ${q(hitR, b2)} L ${q(r0, b2)} A ${r0} ${r0} 0 0 0 ${q(r0, b1)} Z"/>`;
-    });
-
-    // Plot all 38 paradigm-benchmark dots across the 32 settings
-    const renderedDotsByAxis = RADAR_AXES.map((ax, i) => computeV4AxisDots(ax, i, cx, cy, maxR, r0));
-    renderedDotsByAxis.forEach((dots, i) => {
-      const isActAxis = i === s6.activeAxis;
-      dots.forEach((dot, di) => {
-        const match = dotMatchesRadarFilter(dot);
-        const col = dot.kind === 'agent' ? agentFill : nonFill;
-        const rad = dot.isCeiling ? (isActAxis ? 5.8 : 5.0) : (isActAxis ? 3.8 : 3.4);
-        if (isActAxis && dot.isCeiling && match) {
-          html += `<circle class="s6-radar-pulse" cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="7.4" fill="none" stroke="${col}" stroke-width="1.6"/>`;
-        }
-        html += `<circle class="s6-radar-dot" data-ax="${i}" data-di="${di}"
-          cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="${rad}"
-          fill="${col}" stroke="${dotEdge}" stroke-width="${dot.isCeiling ? 1.5 : 1.0}"
-          opacity="${match ? (dot.isCeiling ? 1 : (isActAxis ? 0.94 : 0.85)) : 0.14}"/>`;
+      runs.filter(r => r.length > 1).forEach(r => {
+        const d = r.map((i, k) => {
+          const p = radarCoord(i, RADAR_AXES[i][key], cx, cy, maxR, r0);
+          return `${k ? 'L' : 'M'} ${f1(p.x)} ${f1(p.y)}`;
+        }).join(' ');
+        html += `<path class="s6-env-poly ${cls}${quiet ? ' is-quiet' : ''}" d="${d}"/>`;
       });
+    };
+    const byRobot = ['W', 'B', 'Q', 'M'].includes(f);
+    envelope('bestNonAgent', 'is-non', f === 'agent' || byRobot);
+    envelope('bestAgent', 'is-agent', f === 'nonagent' || byRobot);
+
+    // Scale labels sit in the bottom gap between (e) and (f).
+    levels.forEach(lv => {
+      const y = lv === 0 ? cy + 4 : cy + radarRadius(lv, maxR, r0) * Math.cos(Math.PI / N) + 4;
+      html += `<text class="s6-r-tick" x="${f1(cx)}" y="${f1(y)}" text-anchor="middle">${lv}${lv === 100 || lv === 0 ? '%' : ''}</text>`;
     });
 
-    // Dedicated non-overlapping outer label positions on all 7 axes
-    const labelLayout = [
-      { x: 268, y: 22,  anchor: 'middle', lx1: 268, ly1: 59,  lx2: 268, ly2: 44 },  // 0: (b) Active Perception
-      { x: 400, y: 102, anchor: 'start',  lx1: 384, ly1: 114, lx2: 395, ly2: 107 }, // 1: (c) Memory
-      { x: 423, y: 231, anchor: 'start',  lx1: 412, ly1: 240, lx2: 419, ly2: 240 }, // 2: (d) Fine Manipulation
-      { x: 344, y: 362, anchor: 'start',  lx1: 333, ly1: 340, lx2: 340, ly2: 353 }, // 3: (e) Whole-Body Coordination
-      { x: 192, y: 362, anchor: 'end',    lx1: 203, ly1: 340, lx2: 196, ly2: 353 }, // 4: (f) Human-Robot Interaction
-      { x: 113, y: 231, anchor: 'end',    lx1: 124, ly1: 240, lx2: 117, ly2: 240 }, // 5: (g) Generalization
-      { x: 136, y: 102, anchor: 'end',    lx1: 152, ly1: 114, lx2: 141, ly2: 107 }, // 6: (a) Long-Horizon Planning
-    ];
+    RADAR_AXES.forEach((_, i) => {
+      html += `<path class="s6-radar-hit" data-ax-hit="${i}" aria-hidden="true" d="${sector(i, maxR + 8)}"/>`;
+    });
+
+    const dotsByAxis = RADAR_AXES.map((ax, i) => computeV4AxisDots(ax, i, cx, cy, maxR, r0));
+    dotsByAxis.forEach((dots, i) => dots.forEach((dot, di) => {
+      const cls = `${dot.kind === 'agent' ? 'is-agent' : 'is-non'}${dot.isCeiling ? ' is-peak' : ''}${dotMatchesRadarFilter(dot) ? '' : ' is-off'}`;
+      html += `<circle class="s6-radar-dot ${cls}" data-ax="${i}" data-di="${di}" cx="${f1(dot.x)}" cy="${f1(dot.y)}" r="${dot.isCeiling ? 4 : 2.7}"/>`;
+    }));
 
     RADAR_AXES.forEach((ax, i) => {
-      const pos = labelLayout[i];
-      const cap = CAP_STYLE[ax.code] || { color: '#4263EB', darkFg: '#9DB2FF' };
-      const isAct = i === s6.activeAxis;
-      const lines = (zh ? ax.shortZh : ax.shortEn).split('\n');
-      const hasMatch = ax.rows.some(r => rowMatchesRadarFilter(r));
-      const titleCol = isAct ? (dark ? cap.darkFg : cap.titleFg) : labelColor;
-      const subTxt = zh
-        ? `${ax.rows.length} 项 · 最高 ${ax.maxScore.toFixed(1)}%`
-        : `${ax.rows.length} settings · ${ax.maxScore.toFixed(1)}%`;
-
-      html += `<g class="s6-radar-lbl${isAct ? ' is-active' : ''}" data-ax-select="${i}" role="button" tabindex="0" opacity="${hasMatch ? 1 : 0.38}">`;
-      html += `<line x1="${pos.lx1}" y1="${pos.ly1}" x2="${pos.lx2}" y2="${pos.ly2}" stroke="${isAct ? cap.color : ringStroke}" stroke-width="${isAct ? 1.5 : 1}"/>`;
-      lines.forEach((ln, li) => {
-        const y = pos.y + li * 13.5;
-        html += `<text x="${pos.x}" y="${y.toFixed(1)}" text-anchor="${pos.anchor}"
-          fill="${titleCol}"
-          font-size="${isAct ? 11.4 : 10.8}" font-weight="${isAct ? 700 : 600}" font-family="Mona Sans, PingFang SC, sans-serif">${escHtml(li === 0 ? `${ax.code} ${ln}` : ln)}</text>`;
-      });
-      const badgeY = pos.y + lines.length * 13.5 + 1;
-      html += `<text x="${pos.x}" y="${badgeY.toFixed(1)}" text-anchor="${pos.anchor}"
-        fill="${muted}" font-size="8.8" font-weight="600" font-family="Geist Mono, monospace">${escHtml(subTxt)}</text>`;
-      html += `</g>`;
+      const act = hot && i === s6.activeAxis;
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / N;
+      const v = radarCoord(i, 100, cx, cy, maxR, r0);
+      html += `<circle class="s6-r-vertex${act ? ' is-active' : ''}" cx="${f1(v.x)}" cy="${f1(v.y)}" r="${act ? 4.5 : 3.2}"/>`;
+      const c = Math.cos(ang), s = Math.sin(ang);
+      const anchor = !named || Math.abs(c) < 0.2 ? 'middle' : (c > 0 ? 'start' : 'end');
+      const lines = named ? `${ax.code} ${zh ? ax.shortZh : ax.shortEn}`.split('\n') : [ax.code];
+      const d = named ? 11 : 17;
+      const x = cx + (maxR + d) * c;
+      let y = cy + (maxR + d) * s + 4;
+      if (named) y += s < -0.5 ? -(lines.length - 1) * 13 : (s > 0.5 ? 6 : -(lines.length - 1) * 6.5);
+      html += `<g class="s6-radar-lbl${act ? ' is-active' : ''}${ax.rows.some(rowMatchesRadarFilter) ? '' : ' is-off'}" data-ax-select="${i}" role="button" tabindex="0" aria-label="${escHtml(`${ax.code} ${zh ? ax.zh : ax.en}`)}">
+        <rect x="${f1(anchor === 'start' ? x - 4 : anchor === 'end' ? x - side + 14 : x - (named ? 60 : 14))}" y="${f1(y - 15)}" width="${named ? (anchor === 'middle' ? 120 : side - 10) : 28}" height="${lines.length * 13 + 9}" rx="5"/>
+        ${lines.map((ln, li) => `<text x="${f1(x)}" y="${f1(y + li * 13)}" text-anchor="${anchor}">${escHtml(ln)}</text>`).join('')}
+      </g>`;
     });
 
     svg.innerHTML = html;
@@ -2182,23 +2110,21 @@
       g.addEventListener('click', pick);
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     });
+    svg.querySelectorAll('[data-ax-hit]').forEach(h => {
+      h.addEventListener('click', () => selectRadarAxis(Number(h.dataset.axHit), { pin: true }));
+    });
 
     const tip = document.getElementById('sec6RadarTip');
-    const stage = document.getElementById('sec6RadarStage');
     svg.querySelectorAll('.s6-radar-dot').forEach(dotEl => {
       dotEl.addEventListener('mouseenter', e => {
-        const ai = Number(dotEl.dataset.ax);
-        const di = Number(dotEl.dataset.di);
-        const ax = RADAR_AXES[ai];
-        const dot = renderedDotsByAxis[ai]?.[di];
-        if (!tip || !stage || !dot) return;
-        const emb = V4_EMB_STYLE[dot.row.emb];
-        const col = dot.kind === 'agent' ? agentFill : nonFill;
-        const pLbl = dot.kind === 'agent' ? (zh ? '智能体 (Agent-based)' : 'Agent-based') : (zh ? '非智能体 (Non-agent)' : 'Non-agent-based');
+        const ax = RADAR_AXES[Number(dotEl.dataset.ax)];
+        const dot = dotsByAxis[Number(dotEl.dataset.ax)]?.[Number(dotEl.dataset.di)];
+        if (!tip || !dot) return;
+        const agent = dot.kind === 'agent';
+        const pLbl = agent ? (zh ? '智能体 (Agent-based)' : 'Agent-based') : (zh ? '非智能体 (Non-agent)' : 'Non-agent-based');
         tip.innerHTML = `
-          <div class="s6-rt-name"><span class="s6-rt-emb" style="background:${dark ? emb.darkBg : emb.bg};color:${dark ? emb.darkFg : emb.fg}">${dot.row.emb}</span>${escHtml(dot.row.name)} <b>${formatV4Val(dot.val, dot.row.isScore)}</b></div>
-          <div class="s6-rt-sub"><span class="s6-emb-dot" style="background:${col}"></span>${escHtml(pLbl)} · ${escHtml(zh ? ax.zh : ax.en)}</div>
-        `;
+          <div class="s6-rt-name"><span class="s6-emb-tag">${dot.row.emb}</span>${escHtml(dot.row.name)} <b class="${agent ? 'is-agent' : 'is-non'}">${formatV4Val(dot.val, dot.row.isScore)}</b></div>
+          <div class="s6-rt-sub">${escHtml(pLbl)} · ${escHtml(zh ? ax.zh : ax.en)}</div>`;
         const sr = stage.getBoundingClientRect();
         tip.style.left = `${Math.min(sr.width - 210, Math.max(8, e.clientX - sr.left + 12))}px`;
         tip.style.top = `${Math.max(8, e.clientY - sr.top - 50)}px`;
@@ -2207,158 +2133,152 @@
       dotEl.addEventListener('mouseleave', () => tip?.classList.remove('is-show'));
       dotEl.addEventListener('click', () => selectRadarAxis(Number(dotEl.dataset.ax), { pin: true }));
     });
-    svg.querySelectorAll('[data-ax-hit]').forEach(h => {
-      h.addEventListener('click', () => selectRadarAxis(Number(h.dataset.axHit), { pin: true }));
-    });
   }
 
-  function renderLeaderboardInspector() {
-    const box = document.getElementById('sec6LeaderPanel');
-    if (!box) return;
+  function radarGroupHtml(i) {
     const zh = isZh();
-    const dark = isDark();
-    const ax = RADAR_AXES[s6.activeAxis];
-    const cap = CAP_STYLE[ax.code] || CAP_STYLE['(a)'];
-
-    const agTopStr = ax.bestAgent != null ? `${ax.bestAgent.toFixed(1)}%` : (zh ? '未报告' : 'N/A');
-    const naTopStr = ax.bestNonAgent != null ? `${ax.bestNonAgent.toFixed(1)}%` : (zh ? '未报告' : 'N/A');
-
-    const rowsHtml = ax.rows.map((row, idx) => {
+    const ax = RADAR_AXES[i];
+    const bar = (val, kind, isScore) => `
+      <span class="s6-bar-track"><span class="s6-bar-fill ${kind}" style="width:${val}%"></span></span>
+      <span class="s6-row-val ${kind}">${formatV4Val(val, isScore)}</span>`;
+    const rows = ax.rows.map(row => {
       const emb = V4_EMB_STYLE[row.emb];
-      const isDual = row.agent != null && row.nonag != null;
-      const dim = !rowMatchesRadarFilter(row);
-      const hasPaper = row.citeId && s6.papersById[row.citeId];
-      const nameHtml = hasPaper
-        ? `<button type="button" class="ref-link s6-v4-name-btn" onclick="openPaperModal('${row.citeId}')">${escHtml(row.name)}</button>`
-        : `<span class="s6-v4-name">${escHtml(row.name)}</span>`;
-      const embTitle = zh ? emb.zh : emb.en;
-
-      let barsHtml = '';
-      if (isDual) {
-        barsHtml = `
-          <div class="s6-v4-bars is-dual">
-            <div class="s6-v4-barline">
-              <span class="s6-v4-track"><span class="s6-v4-fill is-agent" style="width:${Math.max(row.agent, 1.5)}%"></span></span>
-              <span class="s6-v4-val is-agent">${formatV4Val(row.agent, row.isScore)}</span>
-            </div>
-            <div class="s6-v4-barline">
-              <span class="s6-v4-track"><span class="s6-v4-fill is-non" style="width:${Math.max(row.nonag, 1.5)}%"></span></span>
-              <span class="s6-v4-val is-non">${formatV4Val(row.nonag, row.isScore)}</span>
-            </div>
-          </div>
-        `;
-      } else {
-        const isAg = row.agent != null;
-        const val = isAg ? row.agent : row.nonag;
-        barsHtml = `
-          <div class="s6-v4-bars">
-            <div class="s6-v4-barline">
-              <span class="s6-v4-track"><span class="s6-v4-fill ${isAg ? 'is-agent' : 'is-non'}" style="width:${Math.max(val, 1.5)}%"></span></span>
-              <span class="s6-v4-val ${isAg ? 'is-agent' : 'is-non'}">${formatV4Val(val, row.isScore)}</span>
-            </div>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="s6-v4-row${isDual ? ' is-dual' : ''}${dim ? ' is-dim' : ''}" style="--delay:${idx * 26}ms">
-          <span class="s6-v4-emb" style="background:${dark ? emb.darkBg : emb.bg};color:${dark ? emb.darkFg : emb.fg}" title="${escHtml(embTitle)}">${row.emb}</span>
-          ${nameHtml}
-          ${barsHtml}
-        </div>
-      `;
+      const dual = row.agent != null && row.nonag != null;
+      const name = row.citeId && s6.papersById[row.citeId]
+        ? `<button type="button" class="s6-row-name" onclick="openPaperModal('${row.citeId}')">${escHtml(row.name)}</button>`
+        : `<span class="s6-row-name">${escHtml(row.name)}</span>`;
+      return `<li class="s6-row${dual ? ' is-dual' : ''}${rowMatchesRadarFilter(row) ? '' : ' is-off'}">
+        <span class="s6-emb-tag${s6.radarFilter === row.emb ? ' is-active' : ''}" title="${escHtml(zh ? emb.zh : emb.en)}">${row.emb}</span>
+        ${name}
+        <span class="s6-row-bars">${row.agent != null ? bar(row.agent, 'is-agent', row.isScore) : ''}${row.nonag != null ? bar(row.nonag, 'is-non', row.isScore) : ''}</span>
+      </li>`;
     }).join('');
+    const span = `${ax.minScore.toFixed(1)}–${ax.maxScore.toFixed(1)}`;
+    return `<section class="s6-open-group" data-ax-group="${i}" aria-label="${escHtml(`${ax.code} ${zh ? ax.zh : ax.en}`)}">
+      <div class="s6-grp-head"><span class="s6-grp-code">${escHtml(ax.code)}</span><span class="s6-grp-title">${escHtml(zh ? ax.zh : ax.en)}</span><span class="s6-grp-span" title="${zh ? '跨基准区间' : 'Cross-benchmark span'}">${span}</span></div>
+      <ul>${rows}</ul>
+    </section>`;
+  }
 
-    const notes = [];
-    const joinedNames = ax.rows.map(r => r.name).join(' ');
-    if (joinedNames.includes('*')) notes.push(zh ? '* 实机评测 (Setting R)' : '*Real-world (Setting R)');
-    if (joinedNames.includes('†')) notes.push(zh ? '† 0–100 综合/预算分（其余为 SR%）' : '†0–100 composite/budget score (others: SR%)');
-    if (joinedNames.includes('‡')) notes.push(zh ? '‡ EBench Mix：物体/场景/指令联合偏移' : '‡EBench Mix: joint object/scene/instruction shift');
-
-    box.innerHTML = `
-      <div class="s6-v4-head" style="--cap-tint:${dark ? cap.darkTint : cap.tint};--cap-fg:${dark ? cap.darkFg : cap.titleFg};--cap-accent:${cap.color}">
-        <div class="s6-v4-head-top">
-          <span class="s6-v4-title">${escHtml(ax.code)} ${escHtml(zh ? ax.zh : ax.en)}</span>
-          <span class="s6-v4-count">${ax.rows.length} ${zh ? '项评测' : (ax.rows.length === 1 ? 'setting' : 'settings')}</span>
-        </div>
-        <div class="s6-v4-ceilings">
-          <span class="s6-v4-ceil is-agent"><i></i>${zh ? '智能体最高' : 'Agent peak'} <b>${agTopStr}</b></span>
-          <span class="s6-v4-ceil is-non"><i></i>${zh ? '非智能体最高' : 'Non-agent peak'} <b>${naTopStr}</b></span>
-        </div>
-      </div>
-
-      <div class="s6-v4-list">${rowsHtml}</div>
-
-      <div class="s6-v4-foot">
-        <span class="s6-v4-span-chip" style="--cap-accent:${cap.color}">
-          ${zh ? '跨基准区间' : 'Cross-benchmark span'}: <b>${ax.minScore.toFixed(1)}–${ax.maxScore.toFixed(1)}%</b>
-        </span>
-        ${notes.length ? `<div class="s6-v4-markers">${escHtml(notes.join(' · '))}</div>` : ''}
-      </div>
-    `;
+  // Same placement as the paper: (a)(g)(f) left, (b) top centre, (c)(d)(e) right.
+  function renderRadarGroups() {
+    const put = (id, idxs) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = idxs.map(radarGroupHtml).join('');
+    };
+    const c = s6.radarCompact;
+    put('sec6CapLeft', c ? [] : [6, 5, 4]);
+    put('sec6CapTop', c ? [] : [0]);
+    put('sec6CapRight', c ? [] : [1, 2, 3]);
+    put('sec6LeaderPanel', c ? [s6.activeAxis] : []);
   }
 
   function renderAxisDeck() {
     const deck = document.getElementById('sec6AxisDeck');
     if (!deck) return;
     const zh = isZh();
-    const order = [6, 0, 1, 2, 3, 4, 5];
-    deck.innerHTML = order.map(i => {
+    deck.innerHTML = !s6.radarCompact ? '' : [6, 0, 1, 2, 3, 4, 5].map(i => {
       const ax = RADAR_AXES[i];
-      if (!ax) return '';
-      const cap = CAP_STYLE[ax.code] || CAP_STYLE['(a)'];
       const act = i === s6.activeAxis;
-      const metaTxt = zh
-        ? `${ax.rows.length} 项 · 最高 ${ax.maxScore.toFixed(1)}%`
-        : `${ax.rows.length} settings · ${ax.maxScore.toFixed(1)}%`;
-      return `
-        <button type="button" class="s6-ax-card${act ? ' is-active' : ''}"
-          style="--cap-accent:${cap.color}"
-          data-ax="${i}" aria-pressed="${act}">
-          <span class="s6-ax-top">
-            <span class="s6-ax-code">${escHtml(ax.code)}</span>
-            <span class="s6-ax-title">${escHtml(zh ? ax.zh : ax.en)}</span>
-          </span>
-          <span class="s6-ax-bench">${escHtml(metaTxt)}</span>
-        </button>
-      `;
+      return `<button type="button" class="s6-cap-tab${act ? ' is-active' : ''}" data-ax="${i}" aria-pressed="${act}"><span class="s6-cap-code">${escHtml(ax.code)}</span>${escHtml(zh ? ax.zh : ax.en)}</button>`;
     }).join('');
-
-    deck.querySelectorAll('.s6-ax-card').forEach(btn => {
+    deck.querySelectorAll('.s6-cap-tab').forEach(btn => {
       btn.addEventListener('click', () => selectRadarAxis(Number(btn.dataset.ax), { pin: true }));
     });
   }
 
+  // Leader lines from each radar vertex to the heading of its list.
+  function renderRadarConnectors() {
+    const svg = document.getElementById('sec6RadarConn');
+    const grid = document.querySelector('#benchmark-results .s6-radar-grid');
+    const stageSvg = document.getElementById('sec6RadarSvg');
+    if (!svg || !grid || !stageSvg) return;
+    if (s6.radarCompact || !s6.radarGeom) { svg.innerHTML = ''; return; }
+    const g = grid.getBoundingClientRect();
+    const st = stageSvg.getBoundingClientRect();
+    const { cx, cy, maxR } = s6.radarGeom;
+    const hot = radarIsHot();
+    svg.setAttribute('viewBox', `0 0 ${Math.round(g.width)} ${Math.round(g.height)}`);
+    svg.innerHTML = RADAR_AXES.map((ax, i) => {
+      const grp = grid.querySelector(`[data-ax-group="${i}"]`);
+      if (!grp) return '';
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / RADAR_AXES.length;
+      const ox = st.left - g.left + cx, oy = st.top - g.top + cy;
+      const lx = ox + (maxR + 17) * Math.cos(ang), ly = oy + (maxR + 17) * Math.sin(ang);
+      const b = grp.getBoundingClientRect();
+      const headY = grp.querySelector('.s6-grp-head').getBoundingClientRect().bottom - g.top - 0.5;
+      const f = n => n.toFixed(1);
+      let d;
+      if (i === 0) d = `M ${f(lx)} ${f(ly - 13)} V ${f(b.bottom - g.top + 6)}`;
+      else {
+        const dir = b.left < st.left ? -1 : 1; // -1: list sits left of the radar
+        const edge = (dir < 0 ? b.right : b.left) - g.left;
+        const gx = edge - dir * 10;
+        if (Math.abs(ly - headY) < 14) d = `M ${f(lx + dir * 16)} ${f(headY)} H ${f(edge)}`;
+        else if (ly > headY && ly < b.bottom - g.top) d = `M ${f(lx + dir * 16)} ${f(ly)} H ${f(edge - dir * 5)}`;
+        else {
+          // Climb the gutter to the heading rule, staying clear of the (b) list above the radar.
+          const top = grid.querySelector('[data-ax-group="0"]').getBoundingClientRect().bottom - g.top + 10;
+          d = `M ${f(lx + dir * (Math.abs(Math.cos(ang)) > 0.9 ? 4 : 10))} ${f(ly - 13)} L ${f(gx)} ${f(Math.max(top, headY))} V ${f(headY)} H ${f(edge)}`;
+        }
+      }
+      return `<path class="${hot ? (i === s6.activeAxis ? 'is-active' : 'is-quiet') : ''}" d="${d}"/>`;
+    }).join('');
+  }
+
+  function radarIsHot() {
+    return s6.radarCompact || s6.radarHot || s6.radarPinned || (s6.autoTour && !reducedMotion());
+  }
+
+  function syncRadarActive() {
+    const hot = radarIsHot() && !s6.radarCompact;
+    document.querySelectorAll('#benchmark-results [data-ax-group]').forEach(el => {
+      const act = Number(el.dataset.axGroup) === s6.activeAxis;
+      el.classList.toggle('is-active', hot && act);
+      el.classList.toggle('is-quiet', hot && !act);
+    });
+    renderRadarSvg();
+    renderRadarConnectors();
+  }
+
+  function setRadarHot(on) {
+    if (s6.radarHot === on) return;
+    s6.radarHot = on;
+    if (!s6.radarCompact) syncRadarActive();
+  }
+
   /* R17 #18: one entry point for switching the Fig. 13 capability.
-     pin = explicit click/tap/Enter → also stops the auto-tour (as before).
-     Hover / keyboard focus call it without pin: the tour is only paused while the pointer or focus is inside.
-     The radar SVG and the axis deck are re-rendered with innerHTML, so keyboard focus is restored to the
-     equivalent new element afterwards (otherwise Tab order would reset to <body>). */
+     pin = explicit click/tap/Enter → stops the auto-tour and keeps the choice (press again to release it).
+     The radar SVG and the tabs are re-rendered with innerHTML, so keyboard focus is restored afterwards. */
   const RADAR_HOVER_INTENT_MS = 120;
   function selectRadarAxis(i, { pin = false } = {}) {
     if (!Number.isInteger(i) || i < 0 || i >= RADAR_AXES.length) return;
     clearTimeout(s6.radarHoverTimer);
     s6.radarHoverPending = -1;
-    if (pin && s6.autoTour) {
-      s6.autoTour = false;
-      syncRadarTourBtn();
+    if (pin) {
+      s6.radarPinned = !(s6.radarPinned && i === s6.activeAxis);
+      if (s6.autoTour) { s6.autoTour = false; syncRadarTourBtn(); }
+    } else {
+      if (i === s6.activeAxis && s6.radarHot) return;
+      if (i !== s6.activeAxis) s6.radarPinned = false;
+      s6.radarHot = true;
     }
-    if (i === s6.activeAxis && !pin) return;
     const ae = document.activeElement;
     let refocusSel = '';
     if (ae && ae.matches?.('#sec6RadarSvg [data-ax-select]')) refocusSel = `#sec6RadarSvg [data-ax-select="${ae.dataset.axSelect}"]`;
-    else if (ae && ae.matches?.('#sec6AxisDeck .s6-ax-card')) refocusSel = `#sec6AxisDeck .s6-ax-card[data-ax="${ae.dataset.ax}"]`;
+    else if (ae && ae.matches?.('#sec6AxisDeck .s6-cap-tab')) refocusSel = `#sec6AxisDeck .s6-cap-tab[data-ax="${ae.dataset.ax}"]`;
+    const changed = i !== s6.activeAxis;
     s6.activeAxis = i;
     s6.autoTourTimer = 0;
-    renderRadarStudio();
+    if (s6.radarCompact && changed) { renderRadarGroups(); renderAxisDeck(); }
+    syncRadarActive();
     if (refocusSel) document.querySelector(refocusSel)?.focus({ preventScroll: true });
   }
 
   function radarAxisFromTarget(t) {
-    const el = t && t.closest ? t.closest('[data-ax-select], [data-ax-hit], .s6-radar-dot[data-ax], .s6-ax-card[data-ax]') : null;
+    const el = t && t.closest ? t.closest('[data-ax-select], [data-ax-hit], .s6-radar-dot[data-ax], .s6-cap-tab[data-ax], [data-ax-group]') : null;
     if (!el) return -1;
-    const v = el.dataset.axSelect ?? el.dataset.axHit ?? el.dataset.ax;
-    const n = Number(v);
+    const n = Number(el.dataset.axSelect ?? el.dataset.axHit ?? el.dataset.axGroup ?? el.dataset.ax);
     return Number.isInteger(n) ? n : -1;
   }
 
@@ -2379,6 +2299,7 @@
       if (isTouch(e)) return;
       cancelPending();
       s6.radarHoverHold = false;
+      setRadarHot(false);
       s6.autoTourTimer = 0; // resume with a full dwell on the capability the user left on
       tip?.classList.remove('is-show');
     });
@@ -2387,10 +2308,10 @@
     grid.addEventListener('pointerover', e => {
       if (isTouch(e)) return;
       const i = radarAxisFromTarget(e.target);
-      if (i < 0) { cancelPending(); return; }
+      if (i < 0) { cancelPending(); setRadarHot(false); return; }
       if (i === s6.radarHoverPending) return;
       cancelPending();
-      if (i === s6.activeAxis) return;
+      if (i === s6.activeAxis && s6.radarHot) return;
       s6.radarHoverPending = i;
       s6.radarHoverTimer = setTimeout(() => selectRadarAxis(i), RADAR_HOVER_INTENT_MS);
     });
@@ -2409,7 +2330,7 @@
       if (!kb) return;
       s6.radarFocusHold = true;
       const i = radarAxisFromTarget(e.target);
-      if (i >= 0 && i !== s6.activeAxis) selectRadarAxis(i);
+      if (i >= 0) selectRadarAxis(i);
     });
     grid.addEventListener('focusout', e => {
       if (e.relatedTarget && grid.contains(e.relatedTarget)) return;
@@ -2417,6 +2338,7 @@
       setTimeout(() => {
         if (!grid.contains(document.activeElement)) {
           s6.radarFocusHold = false;
+          setRadarHot(false);
           s6.autoTourTimer = 0;
         }
       }, 0);
@@ -2433,9 +2355,11 @@
   }
 
   function renderRadarStudio() {
-    renderRadarSvg();
-    renderLeaderboardInspector();
+    const shell = document.querySelector('#benchmark-results .s6-radar-shell');
+    if (shell?.clientWidth) s6.radarCompact = shell.clientWidth < 920;
+    renderRadarGroups();
     renderAxisDeck();
+    syncRadarActive();
   }
 
   /* ==========================================================================
@@ -2457,7 +2381,8 @@
         if (s6.autoTourTimer >= 5.5) {
           s6.autoTourTimer = 0;
           s6.activeAxis = (s6.activeAxis + 1) % RADAR_AXES.length;
-          renderRadarStudio();
+          if (s6.radarCompact) { renderRadarGroups(); renderAxisDeck(); }
+          syncRadarActive();
         }
       }
     }
@@ -2589,23 +2514,19 @@
 
     const radarLeg = document.getElementById('sec6RadarLegend');
     if (radarLeg) {
-      const dark = isDark();
-      const agAct = s6.radarFilter === 'agent' ? ' is-active' : '';
-      const naAct = s6.radarFilter === 'nonagent' ? ' is-active' : '';
-      const embButtons = ['W', 'B', 'Q', 'M'].map(code => {
-        const e = V4_EMB_STYLE[code];
-        const act = s6.radarFilter === code ? ' is-active' : '';
-        return `<button type="button" class="s6-radar-leg-btn s6-leg-emb-btn${act}" data-leg-rf="${code}"><span class="s6-v4-emb is-sm" style="background:${dark ? e.darkBg : e.bg};color:${dark ? e.darkFg : e.fg}">${code}</span> ${escHtml(zh ? e.zh : e.en)}</button>`;
-      }).join('');
+      const act = rf => (s6.radarFilter === rf ? ' is-active' : '');
+      const btn = (rf, inner) => `<button type="button" class="s6-radar-leg-btn${act(rf)}" data-leg-rf="${rf}" aria-pressed="${s6.radarFilter === rf}">${inner}</button>`;
+      const line = (cls, body) => `<svg class="s6-leg-line ${cls}" viewBox="0 0 26 10" aria-hidden="true">${body}</svg>`;
+      const full = '<line x1="0" y1="5" x2="26" y2="5"/><circle cx="13" cy="5" r="3.4"/>';
       radarLeg.innerHTML = `
         <div class="s6-radar-leg-row">
-          <button type="button" class="s6-radar-leg-btn${agAct}" data-leg-rf="agent"><i class="s6-env-dash"></i> ${zh ? '智能体 (Agent-based)' : 'Agent-based'}</button>
-          <button type="button" class="s6-radar-leg-btn${naAct}" data-leg-rf="nonagent"><i class="s6-env-solid"></i> ${zh ? '非智能体 (Non-agent)' : 'Non-agent-based'}</button>
-          <span class="s6-leg-static"><i class="s6-leg-span"></i> ${zh ? '成绩区间' : 'Span'}</span>
-          <span class="s6-leg-static"><i class="s6-leg-gap"></i> ${zh ? '断线：未报告' : 'Gap: unreported'}</span>
+          ${btn('agent', `${line('is-agent', full)}${zh ? '智能体 (Agent-based)' : 'Agent-based'}`)}
+          ${btn('nonagent', `${line('is-non', full)}${zh ? '非智能体 (Non-agent)' : 'Non-agent-based'}`)}
+          <span class="s6-leg-static">${line('is-span', '<line x1="4" y1="5" x2="22" y2="5"/>')}${zh ? '成绩区间' : 'Span'}</span>
+          <span class="s6-leg-static">${line('is-gap', '<line x1="1" y1="5" x2="25" y2="5"/>')}${zh ? '断线：未报告' : 'Gap: unreported'}</span>
         </div>
         <div class="s6-radar-leg-row">
-          ${embButtons}
+          ${['W', 'B', 'Q', 'M'].map(code => btn(code, `<span class="s6-emb-tag">${code}</span>${escHtml(zh ? V4_EMB_STYLE[code].zh : V4_EMB_STYLE[code].en)}`)).join('')}
         </div>
       `;
       radarLeg.querySelectorAll('[data-leg-rf]').forEach(btn => {
@@ -2879,9 +2800,22 @@
     document.getElementById('sec6TourBtn')?.addEventListener('click', () => {
       s6.autoTour = !s6.autoTour;
       s6.autoTourTimer = 0;
+      s6.radarPinned = false;
       syncRadarTourBtn();
+      syncRadarActive();
     });
     bindRadarHover();
+    const radarShell = document.querySelector('#benchmark-results .s6-radar-shell');
+    if (radarShell && 'ResizeObserver' in window) {
+      let lastW = 0;
+      new ResizeObserver(() => {
+        const w = radarShell.clientWidth;
+        if (!w || w === lastW) return;
+        lastW = w;
+        renderRadarStudio();
+      }).observe(radarShell);
+    }
+    document.fonts?.ready.then(renderRadarConnectors);
 
     const tableWrap = document.querySelector('#panel-bench .s6-full-table-wrap');
     if (tableWrap) {

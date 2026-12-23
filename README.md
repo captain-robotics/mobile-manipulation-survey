@@ -21,15 +21,16 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/">Project&nbsp;website</a></strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh">中文版</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://arxiv.org/abs/2612.37522">arXiv</a>
+  <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/">Project&nbsp;website</a></strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="./README-zh.md">中文版</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://arxiv.org/abs/2612.37522">arXiv</a>
   &emsp;
-  <a href="#paper-list">Paper&nbsp;list</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#citation">Citation</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contact">Contact</a>
+  <a href="#paper-list">Paper&nbsp;list</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#citation">{}bibTex</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contact">Contact</a>
 </p>
 
 <p align="center">
-  <a href="https://captain-robotics.github.io/mobile-manipulation-survey/#playground"><img src="assets/readme/coordination.gif" width="960" alt="A mobile manipulator coordinates its base and arm to pick up a ball, open a refrigerator and wipe a long table."></a>
   <br>
-  <sub><a href="https://captain-robotics.github.io/mobile-manipulation-survey/#playground">Try all three tasks in the interactive survey</a></sub>
+  <a href="https://captain-robotics.github.io/mobile-manipulation-survey/#playground"><img src="assets/readme/coordination.gif" width="960" alt="A mobile manipulator coordinates its base and arm to pick up a ball, open a refrigerator and wipe a long table."></a>
+  <br><br>
+  <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/#playground">▶ Play all three mini-games</a></strong>
 </p>
 
 ## Why move the base if the handle is already within reach?

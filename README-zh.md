@@ -152,7 +152,7 @@
 
 ## 七项能力的评测结果
 
-<p align="justify">去取杯子时，机器人凭<strong>记忆</strong>回到上次见过杯子的架子前。如果水壶挡住了杯把，它还得判断往哪边挪才能看清，这就考验了它的<strong>主动感知</strong>能力。图 13 按七项能力梳理了 28 个基准中的 31 种评测设置。</p>
+<p align="justify">去取杯子时，机器人凭<strong>记忆</strong>回到上次见过杯子的架子前。如果水壶挡住了杯把，它还得判断往哪边挪才能看清，这就考验了它的<strong>主动感知</strong>能力。图 13 按七项能力梳理了 31 个基准中的 34 种评测设置。</p>
 
 [![图 13。雷达图和各基准的成绩涵盖长程规划、主动感知、记忆、精细操作、全身协同、人机交互和泛化七项能力。](assets/figs/benchmark-results.webp)](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#benchmark-results)
 

@@ -1252,24 +1252,24 @@
           <div class="tab-panel act-part active" id="tab-eval-perf" data-part="3">
             <div class="part-opener"><div class="part-opener-meta"><span class="part-opener-num">03 / 03</span><span class="part-opener-fig" data-part-fig="tab-eval-perf"></span></div><h3 class="part-opener-title" data-i18n="tabEvalPerf">Performance Analysis</h3></div>
             <!-- ===== MODULE 3: ANIMATED 7-AXIS CAPABILITY RADAR ===== -->
-            <p class="prose" data-i18n-html="performanceBodyHtml">Because the 42 benchmarks differ in task suites, embodiments, and control interfaces, reported scores cannot be ranked directly across suites. Fig. 13 therefore organizes 28 of the 42 benchmarks (31 evaluation settings) around seven recurring capabilities, plotting each suite’s top agent-based and non-agent-based scores alongside cross-benchmark spans. Three patterns stand out. First, scores vary widely even within the same capability—from 10.8% (HomeRobot OVMM) to 79.2% (ManiSkill-HAB · SetTable) in long-horizon planning, and from 28.5% (HUMANO) to 85.0% (QLM-Bench) in whole-body coordination—showing how strongly protocols and action interfaces shape headline numbers. Second, active perception (41.1% peak), fine manipulation (57.3%, dropping to 31.3% on HumanoidDojo · Dex), learned-skill interaction (21.4% in Habitat 3.0), and unseen-scene generalization (25.2%–28.2% on LocoManiLab and MobileManiBench · OOD) remain clear bottlenecks. Third, only 8 of the 31 settings compare both paradigms head to head: agent-based systems lead in long-horizon planning, memory, and generalization (e.g., 60.8% vs. 41.2% on BEHAVIOR-1K 2026 and 77.1% vs. 62.1% on RoboCasa365), whereas results in whole-body control are mixed: non-agent policies lead on BiGym 2.0 and HumanoidDojo · Main (30.8% vs. 4.8% on the latter), but agents lead on RoboColiseum · WBC (51.5 vs. 13.9). Coverage is also uneven, leaving active perception without non-agent baselines and fine manipulation without agent-based entries.</p>
+            <p class="prose" data-i18n-html="performanceBodyHtml">Because the 42 benchmarks differ in task suites, embodiments, and control interfaces, reported scores cannot be ranked directly across suites. Fig. 13 therefore organizes 31 of the 42 benchmarks (34 evaluation settings) around seven recurring capabilities, plotting each suite’s top agent-based and non-agent-based scores alongside cross-benchmark spans. Three patterns stand out. First, scores vary widely even within the same capability—from 10.8% (HomeRobot OVMM) to 66.5% (Habitat 2.0 · HAB) in long-horizon planning, and from 20.1% (M³Bench · Base Pick) to 86.3% (QLM-Bench) in whole-body coordination—showing how strongly protocols and action interfaces shape headline numbers. Second, active perception (41.1% peak), fine manipulation (57.3%, dropping to 31.3% on HumanoidDojo · Dex), learned-skill interaction (21.4% in Habitat 3.0), and unseen-scene generalization (25.2%–28.2% on LocoManiLab and MobileManiBench · OOD) remain clear bottlenecks. Third, only 10 of the 34 settings compare both paradigms head to head: agent-based systems lead in long-horizon planning and generalization (e.g., 60.8% vs. 41.2% on BEHAVIOR-1K 2026 and 76.1% vs. 35.8% on RoboCasa365 · Composite-Unseen), memory is split (24.2% vs. 16.2% for agents on RoboCasa-Mem, but 7.2% vs. 10.7% on MIKASA-Robo-MMM), and whole-body control is mixed: non-agent policies lead on BiGym 2.0, HumanoidToolBench, and HumanoidDojo · Main (30.8% vs. 4.8% on the latter), but agents lead on RoboColiseum · WBC (51.5 vs. 32.8). Coverage is also uneven, leaving active perception without non-agent baselines and fine manipulation without agent-based entries.</p>
 
             <figure class="clean-figure stage-wide s6-radar-figure" id="benchmark-results">
               <div class="s6-shell s6-radar-shell">
                 <div class="s6-rail">
                   <div class="s6-rail-left">
                     <div class="pill-selector left s6-compact-pills" id="sec6RadarFilters" role="group" aria-label="Filter benchmarks">
-                      <button type="button" class="sel-btn active" data-rf="all" aria-pressed="true">All (31)</button>
-                      <button type="button" class="sel-btn" data-rf="dual" aria-pressed="false">Dual-paradigm (8)</button>
-                      <button type="button" class="sel-btn" data-rf="W" aria-pressed="false">Wheeled (15)</button>
-                      <button type="button" class="sel-btn" data-rf="B" aria-pressed="false">Bipedal (12)</button>
+                      <button type="button" class="sel-btn active" data-rf="all" aria-pressed="true">All (34)</button>
+                      <button type="button" class="sel-btn" data-rf="dual" aria-pressed="false">Dual-paradigm (10)</button>
+                      <button type="button" class="sel-btn" data-rf="W" aria-pressed="false">Wheeled (17)</button>
+                      <button type="button" class="sel-btn" data-rf="B" aria-pressed="false">Bipedal (13)</button>
                       <button type="button" class="sel-btn" data-rf="Q" aria-pressed="false">Quadruped (3)</button>
                       <button type="button" class="sel-btn" data-rf="M" aria-pressed="false">Mixed (1)</button>
                     </div>
                   </div>
                   <div class="s6-rail-right">
                     <button type="button" class="s6-util-btn active" id="sec6TourBtn" aria-pressed="true">❚❚ Auto-Tour</button>
-                    <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/benchmark-results.webp?v=20261224-v5" data-i18n="s6PaperFig13">Paper Fig. 13</button>
+                    <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/benchmark-results.webp?v=20261224-v5b" data-i18n="s6PaperFig13">Paper Fig. 13</button>
                   </div>
                 </div>
 
@@ -1290,7 +1290,7 @@
                 <div class="s6-radar-legend" id="sec6RadarLegend"></div>
 
                 <figcaption id="benchmark-results-caption" class="s6-radar-cap">
-                  <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig12Lbl">Fig. 13.</strong> <span data-i18n="fig12Cap">Multi-benchmark performance across seven capabilities in mobile manipulation (28/42 Table 1 benchmarks, 31 settings). Dashed purple and solid teal envelopes connect the highest reported agent-based and non-agent-based benchmark score per capability (not a single system); shaded spoke bands indicate cross-benchmark score spans, and gaps mark unreported paradigms. Select any capability axis or card to inspect all benchmarks sorted descending by top score.</span><span class="s6-cap-src" id="sec6AdaSourceNote"> *Real-world (Setting R). †0–100 composite/budget score (others: SR%). ‡EBench Mix: joint object/scene/instruction shift (19 mobile + 7 tabletop). 28/42 Table 1 benchmarks (31 settings).</span></span>
+                  <span class="fig-cap-body"><strong class="fig-lbl" data-i18n="fig12Lbl">Fig. 13.</strong> <span data-i18n="fig12Cap">Multi-benchmark performance across seven capabilities in mobile manipulation (31/42 Table 1 benchmarks, 34 settings). Dashed purple and solid teal envelopes connect the highest reported agent-based and non-agent-based benchmark score per capability (not a single system); shaded spoke bands indicate cross-benchmark score spans, and gaps mark unreported paradigms. Select any capability axis or card to inspect all benchmarks sorted descending by top score.</span><span class="s6-cap-src" id="sec6AdaSourceNote"> *Real-world (Setting R). †0–100 composite/budget score (others: SR%). ‡EBench Mix: joint object/scene/instruction shift (19 mobile + 7 tabletop). 31/42 Table 1 benchmarks (34 settings).<br>§ BEHAVIOR-1K 2026 full-task success rates come from the OpenAI Voyager report of 21 Dec 2026 (GPT-Ada, 60.8%) and the 17 Dec 2026 challenge leaderboard snapshot (IF1001, 41.2%).</span></span>
                 </figcaption>
               </div>
             </figure>
@@ -1468,12 +1468,12 @@
             <span data-i18n="benchmarkSourcesTitle">Appendix C · Benchmark Results and Sources</span>
             <span id="benchmarkSourcesCount" class="dataset-count" aria-live="polite"></span>
           </h2>
-          <p class="prose" data-i18n="benchmarkSourcesIntro">Table C.1 lists the evaluation setting, the best-scoring method, and the original source behind each score in Fig. 13. It covers the same 31 settings, grouped by capability and sorted by highest score. Bold marks the best agent-based and non-agent-based score for each capability; a dash means that the figure includes no result for that paradigm.</p>
+          <p class="prose" data-i18n="benchmarkSourcesIntro">Table C.1 lists the evaluation setting, the best-scoring method, and the original source behind each score in Fig. 13. It covers the same 34 settings, grouped by capability and sorted by highest score. Bold marks the best agent-based and non-agent-based score for each capability; a dash means that the figure includes no result for that paradigm.</p>
           <div class="stage-wide table-stage">
-            <p class="appendix-caption" id="benchmarkSourcesCaption" data-i18n="benchmarkSourcesCaption">Table C.1 · Settings, methods, and sources for the 39 scores in Fig. 13</p>
+            <p class="appendix-caption" id="benchmarkSourcesCaption" data-i18n="benchmarkSourcesCaption">Table C.1 · Settings, methods, and sources for the 44 scores in Fig. 13</p>
             <div class="pill-selector left appendix-filter" id="benchmarkSourcesFilters" role="group" aria-label="Benchmark capability groups"></div>
             <div id="benchmarkSourcesBody"></div>
-            <p class="table-note" data-i18n-html="benchmarkSourcesNote">Each score links to its original result and is rounded to one decimal place. Scores are success rates unless marked †, which denotes a 0–100 score; * marks real-world evaluation. The HumanoidToolBench value is the mean of the 18 cells in its Table III. For RobotAgentBench, we exclude Dream-1 (19.3) because its base stayed fixed during evaluation. BEHAVIOR-1K and RoboCasa365 leaderboard standings are as of 17 December 2026; GPT-Ada was reported by OpenAI Voyager on 21 December 2026.</p>
+            <p class="table-note" data-i18n-html="benchmarkSourcesNote">Each score links to its original result and is rounded to one decimal place. Scores are success rates unless marked †, which denotes a 0–100 score; * marks real-world evaluation. Tied methods share one point. HumanoidToolBench pools all 18 settings (L0–L2); agents ran 3 trials per setting and policies 100. On RobotAgentBench, Dream-1 controlled only its arms and grippers, with the head, waist, and base fixed. The QLM-Bench score comes from a specialist teacher policy, and its inference latency is not counted. BEHAVIOR-1K and RoboCasa365 leaderboard readings are as of 17 December 2026 and RoboColiseum as of 23 December 2026; GPT-Ada was reported by OpenAI Voyager on 21 December 2026.</p>
           </div>
         </section>
 

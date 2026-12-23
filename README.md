@@ -154,7 +154,7 @@
 
 ## Benchmark results across seven capabilities
 
-<p align="justify">A robot fetching a cup uses <strong>memory</strong> to return to the shelf where it last saw the cup. If a kettle hides the handle, the robot uses <strong>active perception</strong> to choose a better viewpoint. Figure 13 groups 31 evaluation settings from 28 benchmarks by the seven capabilities they test.</p>
+<p align="justify">A robot fetching a cup uses <strong>memory</strong> to return to the shelf where it last saw the cup. If a kettle hides the handle, the robot uses <strong>active perception</strong> to choose a better viewpoint. Figure 13 groups 34 evaluation settings from 31 benchmarks by the seven capabilities they test.</p>
 
 [![Fig. 13. A radar chart and benchmark scores for long-horizon planning, active perception, memory, fine manipulation, whole-body coordination, human–robot interaction, and generalization.](assets/figs/benchmark-results.webp)](https://captain-robotics.github.io/mobile-manipulation-survey/#benchmark-results)
 

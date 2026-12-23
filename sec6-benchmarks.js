@@ -3,7 +3,7 @@
    Adapted for redesign-1220 (decluttered typography & Grid Light/Dark themes)
    1. 5-Case Real-3DGS Diagnostic Theater (Binary SR vs. 5-Dim Telemetry)
    2. 39-Benchmark Constellation / 39×11 Heatmap + 11-Metric Spectrum + Full Table
-   3. Fig. 13: 7-axis capability radar with seven open benchmark lists (32 settings)
+   3. Fig. 13: 7-axis capability radar with seven open benchmark lists (31 settings)
    ============================================================================ */
 (function () {
   'use strict';
@@ -171,12 +171,12 @@
 
   const GUIDE_CAPS = [
     { num: '01', axisIdx: 6, en: 'Long-Horizon Planning',      zh: '长程规划', bench: 'ManiSkill-HAB +3',  qEn: 'Sequence interdependent subgoals across rooms.',         qZh: '跨区域安排子目标并追踪长程执行。' },
-    { num: '02', axisIdx: 0, en: 'Active Perception',          zh: '主动感知', bench: 'RMMBench +1',       qEn: 'Move camera or base to resolve occlusion.',              qZh: '主动调整视角与站位以消除遮挡。' },
+    { num: '02', axisIdx: 0, en: 'Active Perception',          zh: '主动感知', bench: 'REAL-Bench +1',     qEn: 'Move camera or base to resolve occlusion.',              qZh: '主动调整视角与站位以消除遮挡。' },
     { num: '03', axisIdx: 1, en: 'Memory',                     zh: '记忆',     bench: 'HuMeGo +2',         qEn: 'Retain object states and workflow progress.',            qZh: '保留历史物体状态与跨步过程进度。' },
     { num: '04', axisIdx: 2, en: 'Fine Manipulation',          zh: '精细操作', bench: 'MobileManiBench +1', qEn: 'Control tight finger contacts and placement.',           qZh: '控制指尖接触，把物体放准。' },
     { num: '05', axisIdx: 3, en: 'Whole-Body Coordination',    zh: '全身协同', bench: 'QLM-Bench +9',      qEn: 'Sync legs, torso, and arms under dynamic balance.',      qZh: '在姿态变化与载荷下协同维持全身平衡。' },
     { num: '06', axisIdx: 4, en: 'Human–Robot Interaction',    zh: '人机交互', bench: 'REAL-Bench +2',     qEn: 'Adapt division of labor to diverse partners.',           qZh: '响应伙伴意图动态调整协作分工。' },
-    { num: '07', axisIdx: 5, en: 'Generalization',             zh: '综合泛化', bench: 'Zero-HLM-Bench +7', qEn: 'Handle unseen objects, backgrounds, and instructions jointly.', qZh: '同时换物体、背景和指令说法。' },
+    { num: '07', axisIdx: 5, en: 'Generalization',             zh: '综合泛化', bench: 'RoboCasa365 +6', qEn: 'Handle unseen objects, backgrounds, and instructions jointly.', qZh: '同时换物体、背景和指令说法。' },
   ];
 
   const V4_EMB_STYLE = {
@@ -186,7 +186,7 @@
     M: { en: 'Mixed',     zh: '混合' },
   };
 
-  // Fig. 13 V4 Multi-Benchmark Fusion Dataset: 29 / 42 Table 1 benchmarks (32 settings) across 7 capabilities
+  // Fig. 13 V5 Multi-Benchmark Fusion Dataset: 28 / 42 Table 1 benchmarks (31 settings) across 7 capabilities
   // Clockwise from 12 o'clock: (b), (c), (d), (e), (f), (g), (a)
   const RAW_RADAR_AXES = [
     {
@@ -198,7 +198,7 @@
       shortZh: '主动感知',
       rows: [
         { name: 'RMMBench · No BEV',       emb: 'W', agent: 40.0, nonag: null, citeId: 'sec5li2026rmmbench' },
-        { name: 'REAL-Bench · FODP',       emb: 'W', agent: 30.4, nonag: null, citeId: 'realbench' },
+        { name: 'REAL-Bench · FODP',       emb: 'W', agent: 41.1, nonag: null, citeId: 'realbench' },
       ],
     },
     {
@@ -241,7 +241,7 @@
         { name: 'HumanoidToolBench',       emb: 'B', agent: null, nonag: 57.5, citeId: 'sec6jang2026humanoidtoolbench' },
         { name: 'LocoMan',                 emb: 'B', agent: null, nonag: 55.7, citeId: 'sec5zhu2026locoman' },
         { name: 'HumanoidArena · HOI',     emb: 'B', agent: null, nonag: 52.2, citeId: 'sec5wang2026humanoidarena' },
-        { name: 'RoboColiseum · WBC†',     emb: 'W', agent: 51.5, nonag: null, isScore: true, citeId: 'sec5yin2026robocoliseum' },
+        { name: 'RoboColiseum · WBC†',     emb: 'W', agent: 51.5, nonag: 13.9, isScore: true, citeId: 'sec5yin2026robocoliseum' },
         { name: 'HumanoidDojo · Main',     emb: 'B', agent: 4.8,  nonag: 30.8, citeId: 'sec5guo2026humanoiddojo' },
         { name: 'HUMANO',                  emb: 'B', agent: null, nonag: 28.5, citeId: 'sec5fu2026humano' },
       ],
@@ -269,10 +269,9 @@
       rows: [
         { name: 'Zero-HLM-Bench',          emb: 'B', agent: null, nonag: 66.7, citeId: 'sec5yang2026zerohlm' },
         { name: 'HELM · Unseen',           emb: 'B', agent: null, nonag: 65.0, citeId: 'yang2026beyondego' },
-        { name: 'RoboCasa365',             emb: 'W', agent: null, nonag: 64.4, citeId: 'sec5nasiriany2026robocasa365' },
+        { name: 'RoboCasa365',             emb: 'W', agent: 77.1, nonag: 62.1, citeId: 'sec5nasiriany2026robocasa365' },
         { name: 'SIMPLE · L2 DR',          emb: 'B', agent: null, nonag: 48.8, citeId: 'sec5wei2026simple' },
         { name: 'EBench · Mix‡',           emb: 'W', agent: 46.2, nonag: 44.6, citeId: 'sec5gao2026ebench' },
-        { name: 'ManipArena · OOD*†',      emb: 'W', agent: null, nonag: 44.2, isScore: true, citeId: 'sec5sun2026maniparena' },
         { name: 'MobileManiBench · OOD',   emb: 'W', agent: null, nonag: 28.2, citeId: 'sec5wang2026mobilemanibench' },
         { name: 'LocoManiLab · Unseen',    emb: 'B', agent: null, nonag: 25.2, citeId: 'sec5wang2026locomanilab' },
       ],
@@ -285,8 +284,8 @@
       shortEn: 'Long-Horizon\nPlanning',
       shortZh: '长程规划',
       rows: [
-        { name: 'ManiSkill-HAB',           emb: 'W', agent: null, nonag: 79.3, citeId: 'sec5shukla2025maniskillhab' },
-        { name: 'RobotAgentBench†',        emb: 'W', agent: 70.5, nonag: 8.1,  isScore: true, citeId: 'sec6mao2026robotagentbench' },
+        { name: 'ManiSkill-HAB · SetTable', emb: 'W', agent: null, nonag: 79.2, citeId: 'sec5shukla2025maniskillhab' },
+        { name: 'RobotAgentBench†',        emb: 'W', agent: 70.5, nonag: 18.0, isScore: true, citeId: 'sec6mao2026robotagentbench' },
         { name: 'BEHAVIOR-1K 2026',        emb: 'W', agent: 60.8, nonag: 41.2, citeId: 'sec4li2023behavior1k' },
         { name: 'HomeRobot OVMM',          emb: 'W', agent: null, nonag: 10.8, citeId: 'yenamandra2023homerobot' },
       ],
@@ -1893,7 +1892,7 @@
   }
 
   /* ==========================================================================
-     MODULE 3: FIG. 13 — CAPABILITY RADAR + SEVEN OPEN LISTS (32 SETTINGS)
+     MODULE 3: FIG. 13 — CAPABILITY RADAR + SEVEN OPEN LISTS (31 SETTINGS)
      ========================================================================== */
 
   function radarRadius(pct, maxR, r0 = 26) {
@@ -2542,8 +2541,8 @@
     const adaCapNote = document.getElementById('sec6AdaSourceNote');
     if (adaCapNote) {
       adaCapNote.innerHTML = zh
-        ? ` * 实机评测（Setting R）。† 0–100 综合/预算评分（其余为任务成功率 SR%）。‡ EBench Mix：物体/场景/指令联合偏移（19 项移动 + 7 项桌面）。共涵盖表 1 中 29/42 个基准（32 项设置）。`
-        : ` *Real-world (Setting R). †0–100 composite/budget score (others: SR%). ‡EBench Mix: joint object/scene/instruction shift (19 mobile + 7 tabletop). 29/42 Table 1 benchmarks (32 settings).`;
+        ? ` * 实机评测（Setting R）。† 0–100 综合/预算评分（其余为任务成功率 SR%）。‡ EBench Mix：物体/场景/指令联合偏移（19 项移动 + 7 项桌面）。共涵盖表 1 中 28/42 个基准（31 项设置）。`
+        : ` *Real-world (Setting R). †0–100 composite/budget score (others: SR%). ‡EBench Mix: joint object/scene/instruction shift (19 mobile + 7 tabletop). 28/42 Table 1 benchmarks (31 settings).`;
     }
 
     const search = document.getElementById('sec6BenchSearch');
@@ -2576,9 +2575,9 @@
     });
 
     const rfMap = {
-      all:  ['All (32)', '全部 (32)'],
-      dual: ['Dual-paradigm (6)', '双范式对比 (6)'],
-      W:    ['Wheeled (16)', '轮式 W (16)'],
+      all:  ['All (31)', '全部 (31)'],
+      dual: ['Dual-paradigm (8)', '双范式对比 (8)'],
+      W:    ['Wheeled (15)', '轮式 W (15)'],
       B:    ['Bipedal (12)', '双足 B (12)'],
       Q:    ['Quadruped (3)', '四足 Q (3)'],
       M:    ['Mixed (1)', '混合 M (1)'],

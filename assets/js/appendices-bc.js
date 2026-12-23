@@ -15,7 +15,7 @@
       arms: 'Arms', torso: 'Torso', base: 'Base / Legs', hand: 'Gripper / Hand',
       other: 'Other', extra: 'Excluded from d', none: 'Not used', textOnly: 'Text only: no comparable length',
       benchmark: 'Benchmark', setting: 'Setting', agent: 'Agent-based', nonagent: 'Non-agent-based', source: 'Source',
-      pending: 'To be confirmed', sourceLink: 'Original result',
+      sourceLink: 'Original result',
       loading: 'Loading appendix records…', error: 'Could not load appendix records. Please refresh the page.',
     },
     zh: {
@@ -26,7 +26,7 @@
       arms: '手臂', torso: '躯干', base: '底盘 / 腿', hand: '夹爪 / 手',
       other: '其他', extra: '未计入 d', none: '未使用', textOnly: '仅文字：长度不可比',
       benchmark: '基准', setting: '评测设置', agent: '智能体', nonagent: '非智能体', source: '来源',
-      pending: '待确认', sourceLink: '原始结果',
+      sourceLink: '原始结果',
       loading: '正在加载附录数据…', error: '附录数据加载失败，请刷新页面。',
     },
   };
@@ -82,8 +82,7 @@
 
   function cResult(val, isScore, info, top) {
     if (val == null) return '<span class="appendix-empty">—</span>';
-    const d = copy[state.lang];
-    return `<span class="appendix-result"><a class="appendix-score${top ? ' is-best' : ''}" href="${esc(info.url)}" target="_blank" rel="noopener noreferrer">${score(val, isScore)}</a>${info.by ? `<span>${esc(info.by)}</span>` : `<span class="appendix-pending">${esc(d.pending)}</span>`}</span>`;
+    return `<span class="appendix-result"><a class="appendix-score${top ? ' is-best' : ''}" href="${esc(info.url)}" target="_blank" rel="noopener noreferrer">${score(val, isScore)}</a><span>${esc(info.by)}</span></span>`;
   }
 
   function cSources(info, name) {

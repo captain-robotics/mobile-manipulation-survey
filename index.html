@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="assets/css/r6-chrome.css?v=20261222-r29" />
   <link rel="stylesheet" href="assets/css/theme-dark.css?v=20261221-r10" />
   <link rel="stylesheet" href="assets/css/r7-polish.css?v=20261221-r10" />
-  <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261222-r29" />
+  <link rel="stylesheet" href="assets/css/r9-chrome.css?v=20261224-r34" />
   <link rel="stylesheet" href="assets/css/r17-apps.css?v=20261222-r17" />
   <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261223-r30" />
   <link rel="stylesheet" href="assets/css/appendices-bc.css?v=20261224-bfix1" />
@@ -232,6 +232,10 @@
           <a href="#abstract" class="action-btn solid">
             <span class="btn-dot" aria-hidden="true"></span>
             <span data-i18n="btnExplore">Read survey</span>
+          </a>
+          <a href="https://arxiv.org/abs/2612.37522" class="action-btn" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>
+            <span>arXiv</span>
           </a>
           <a href="https://github.com/captain-robotics/mobile-manipulation-survey/tree/main/collection" class="action-btn" target="_blank" rel="noopener noreferrer">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
@@ -1422,13 +1426,15 @@
             <h2 style="margin:0;" data-i18n="citeTitle">Citation</h2>
             <button type="button" class="quiet-btn" id="btnCopySurveyBib" data-i18n="copyBib">Copy BibTeX</button>
           </div>
-          <p class="table-note" data-i18n="citationDraftNote">Draft citation. The publication identifier is pending.</p>
-          <pre class="cite-pre" id="surveyBibtex">@misc{coordination2026mobilemanip,
-  title   = {Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?},
-  author  = {Wu, Douyu and Hong, Yinghua and Zhuang, Gengxiong and Yue, Zhixu and Zhu, Zhiyuan and Ding, Hong-Wei and Wu, Ji and Li, Xirui and Han, Shu and Yang, Fengyuan and Liao, Jinli and Huang, Luying and Huang, Qingqiu and Wu, Tong and Xia, Gui-Song and Ye, Xiaoqing},
-  year    = {2026},
-  url     = {https://captain-robotics.github.io/mobile-manipulation-survey},
-  note    = {Unpublished manuscript, 21 December 2026}
+          <p class="table-note" data-i18n-html="citationNoteHtml">Preprint: <a href="https://arxiv.org/abs/2612.37522" target="_blank" rel="noopener noreferrer">arXiv:2612.37522</a></p>
+          <pre class="cite-pre" id="surveyBibtex">@misc{wu2026wholebodycoordinationmobilemanipulation,
+  title={Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?},
+  author={Douyu Wu and Yinghua Hong and Gengxiong Zhuang and Zhixu Yue and Zhiyuan Zhu and Hong-Wei Ding and Ji Wu and Xirui Li and Shu Han and Fengyuan Yang and Jinli Liao and Luying Huang and Qingqiu Huang and Tong Wu and Gui-Song Xia and Xiaoqing Ye},
+  year={2026},
+  eprint={2612.37522},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.37522}
 }</pre>
           <p class="table-note cite-contact"><span data-i18n="citeContact">Contact</span>: <a href="mailto:yxq@whu.edu.cn">yxq@whu.edu.cn</a>, <a href="mailto:guisong.xia@whu.edu.cn">guisong.xia@whu.edu.cn</a></p>
         </section>
@@ -1610,7 +1616,7 @@
   <div class="toast" id="toast"></div>
 
   <script src="sec6-benchmarks.js?v=20261224-r32"></script>
-  <script src="app.js?v=20261224-bfix1"></script>
+  <script src="app.js?v=20261224-r34"></script>
   <script defer src="data/appendices-bc.js?v=20261224-bfix1"></script>
   <script defer src="assets/js/appendices-bc.js?v=20261224-bfix1"></script>
   <script defer src="assets/js/r17-apps-i18n.js?v=20261222-r28"></script>

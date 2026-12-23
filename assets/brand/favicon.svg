@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <title>PAC Prism — Mobile Manipulation Survey</title>
-  <!-- Grounded base bar: Controlling (deep ink) -->
-  <path class="mm-blade mm-c" fill="#1D1B18" d="M 38.58 40.8 L 42.62 47.8 L 14.45 47.8 L 12.14 43.8 L 13.87 40.8 Z"/>
-  <!-- Left rising bar: Planning (deep ink) -->
-  <path class="mm-blade mm-p" fill="#1D1B18" d="M 23.69 37.8 L 15.6 37.8 L 29.69 13.4 L 34.31 13.4 L 36.04 16.4 Z"/>
-  <!-- Right converging bar: Acting (Ora Acting teal) -->
-  <path class="mm-blade mm-a" fill="#2C7C83" d="M 33.73 26.4 L 37.77 19.4 L 51.86 43.8 L 49.55 47.8 L 46.09 47.8 Z"/>
-  <!-- Central whole-body coordination core (Ora terracotta) -->
-  <circle class="mm-core" cx="32" cy="35" r="4.5" fill="#CF5F33"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 48 304 304" fill="#0f172b">
+  <title>Captain Robotics</title>
+  <rect x="48" y="48" width="304" height="304" rx="58" fill="#fff"/>
+  <path d="M218 115.2H147C98.3 115.2 59.6 152.6 59.6 199.8C59.6 244.5 94 280.1 135.1 284.4L158.4 246.4H149.5A47 47 0 0 1 149.5 152.4H191.4Z"/>
+  <path d="M237 115.2H281C314.3 115.2 340.4 139.5 340.4 170.9C340.4 202 314.5 226.3 281.6 226.3L333.2 284.8H275.6L232.2 228.8L227.8 232.4L196.8 284.8H152.3L205.2 198.6Q206.5 190.6 216.8 190.6H277.2A19.1 19.1 0 0 0 277.2 152.4H210Z"/>
+  <g transform="translate(227.8 210.9) scale(1.17)">
+    <circle r="14.9" fill="#fff"/>
+    <path fill="#d49e23" d="M9.6 -2 12.3 -1.5 12.3 1.5 9.6 2 9 4 10.8 6 9 8.4 6.6 7.3 4.9 8.5 5.2 11.2 2.4 12.1 1 9.8 -1 9.8 -2.4 12.1 -5.2 11.2 -4.9 8.5 -6.6 7.3 -9 8.4 -10.8 6 -9 4 -9.6 2 -12.3 1.5 -12.3 -1.5 -9.6 -2 -9 -4 -10.8 -6 -9 -8.4 -6.6 -7.3 -4.9 -8.5 -5.2 -11.2 -2.4 -12.1 -1 -9.8 1 -9.8 2.4 -12.1 5.2 -11.2 4.9 -8.5 6.6 -7.3 9 -8.4 10.8 -6 9 -4Z"/>
+    <circle r="3.9" fill="#fff"/>
+  </g>
 </svg>

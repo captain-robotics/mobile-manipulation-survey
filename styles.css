@@ -4213,20 +4213,15 @@ html[lang^="zh"] .act-marker { text-transform: none; letter-spacing: 0.04em; }
   .js-acts .article-section:not(.act-in) > .act-marker + h2 { opacity: 1; transform: none; }
 }
 
-/* ---------- Brand mark: PAC Prism (chosen 2026-12-20) ---------- */
-.brand a.brand-mark { display: grid; place-items: center; width: 36px; height: 40px; min-height: 0; line-height: 0; flex: none; overflow: visible; color: var(--ink); }
-.brand-mark svg { display: block; width: 34px; height: 34px; overflow: visible; }
-.brand-mark .mm-c, .brand-mark .mm-p { fill: var(--ink); }
-.brand-mark .mm-a { fill: var(--acting); }
-.brand-mark .mm-core { fill: var(--accent); }
+/* ---------- Captain Robotics ---------- */
+.brand a.brand-mark { display: grid; place-items: center; width: 36px; flex: none; overflow: visible; }
+.brand-mark img { display: block; max-width: 100%; height: auto; }
+html[data-theme="dark"] .brand-mark img { background: #fff; border-radius: 3px; box-shadow: 0 0 0 3px #fff; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .brand-mark .mm-blade, .brand-mark .mm-core { transition: transform 320ms var(--ease-editorial); }
-  .brand:hover .brand-mark .mm-p { transform: translate(-1.2px, -0.8px); }
-  .brand:hover .brand-mark .mm-a { transform: translate(1.2px, -0.8px); }
-  .brand:hover .brand-mark .mm-c { transform: translate(0, 1.3px); }
-  .brand:hover .brand-mark .mm-core { transform-box: view-box; transform-origin: 32px 35px; transform: scale(1.1); }
+  .brand-mark img { transition: transform var(--dur-micro) var(--ease-snap); }
+  .brand:hover .brand-mark img { transform: translateY(-1px) scale(1.04); }
 }
-@media (max-width: 640px) { .brand a.brand-mark { width: 30px; } .brand-mark svg { width: 30px; height: 30px; } }
+@media (max-width: 640px) { .brand a.brand-mark { width: 30px; } }
 
 /* Abstract: left aligned on the wide column (R6b §C.1: no justification rivers at 1040 px) */
 #abstract > .prose { text-align: left; hyphens: none; }

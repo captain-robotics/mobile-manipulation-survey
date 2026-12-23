@@ -52,15 +52,24 @@
       ['joint', d.joint], ['task', d.task], ['latent', d.latentRep],
     ].map(([key, label]) => `<span><i class="ab-bar is-${key}" aria-hidden="true"><b style="width:62%"></b></i>${esc(label)}</span>`).join('') + `<span class="ab-leg-note">${esc(d.textOnly)}</span>`;
     const fields = ['head', 'arms', 'torso', 'base', 'hand', 'other', 'extra'];
+    const sources = r => (r.sources || [{ label: r.system, url: r.sourceUrl, citeId: r.citeIds[0] }])
+      .map(s => `<a class="ref-link appendix-cite" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-cite="${esc(s.citeId)}">${esc(s.label)}</a>`).join(' / ');
+    const cells = r => fields.map(f => {
+      const spans = Object.values(r.spans || {});
+      if (spans.some(parts => parts.slice(1).includes(f))) return '';
+      const parts = r.spans?.[f] || [f];
+      const label = parts.map(part => d[part]).join(' + ');
+      return r.fields[f]?.length
+        ? `<td${parts.length > 1 ? ` colspan="${parts.length}"` : ''} data-label="${esc(label)}" class="is-${f}${parts.length > 1 ? ' is-shared' : ''}${r.fields[f].length > 1 ? ' is-pair' : ''}">${bField(r.fields[f])}</td>`
+        : `<td class="is-none"><span class="ab-none" role="img" aria-label="${esc(d.none)}"></span></td>`;
+    }).join('');
     const row = r => `<tr>
-      <th scope="row"><a class="ref-link appendix-cite" href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer" data-cite="${esc(r.citeIds[0])}">${esc(r.system)}</a></th>
+      <th scope="row">${sources(r)}</th>
       <td class="ab-dim">${(([used, full]) => {
         const text = `<strong>${esc(used)}</strong>${full ? `<span> / ${esc(full)}</span>` : ''}`;
         return r.dimensionUrl ? `<a class="appendix-source-link" href="${esc(r.dimensionUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(d.sourceLink)}: ${esc(r.system)}">${text}</a>` : text;
       })(r.dimensions.split('/'))}</td>
-      ${fields.map(f => (r.fields[f]?.length
-        ? `<td data-label="${esc(d[f])}" class="is-${f}${r.fields[f].length > 1 ? ' is-pair' : ''}">${bField(r.fields[f])}</td>`
-        : `<td class="is-none"><span class="ab-none" role="img" aria-label="${esc(d.none)}"></span></td>`)).join('')}
+      ${cells(r)}
     </tr>`;
     const body = groups.filter(g => state.bFilter === 'all' || state.bFilter === g).map(g => {
       const rows = inGroup(g);

@@ -365,8 +365,8 @@ const I18N = {
     actionCatalogIntro: "Complementing Section 5, Table B.1 breaks down representative mobile manipulation action interfaces by body part. Each row describes one configuration; systems with multiple interfaces may appear in more than one group.",
     actionCatalogCaption: "Table B.1 · Action interfaces for mobile manipulation",
     actionCatalogJump: "Explore the body-part action layouts in Appendix B · Table B.1 →",
-    actionCatalogNote: "B = base, L = legs, G = gripper, H = hand, R = right hand, EEF = end effector. ×2 denotes bilateral actions. d counts robot commands, schema slots, or policy outputs before decoding; D is the full vector width when reported. Bar length is comparable only within the same body part and representation. Select a system to open its citation.",
-    actionCatalogPlatformNote: "Platforms: BSP and Holo-M use G1; π₀.₅ uses the 1-DoF lift configuration; π₀ uses Fibocom; MobileRUA uses R1 Pro v2; HAF-VLA uses TG2; Ψ₀ uses G1/AMO. Xiaomi-Robotics-1 and RLDX-1.1 use RC365, and GR00T N1.7 uses G1 simulation v0.2.",
+    actionCatalogNote: "B = base, L = legs, G = gripper, H = hand, R = right hand, EEF = end effector, Kin. = kinematics, Aux. = auxiliary. ×2 denotes bilateral actions. d counts robot commands, schema slots, or policy outputs before decoding; D is the full vector width when reported. Bar length is comparable only within the same body part and representation. Select a system to open its citation.",
+    actionCatalogPlatformNote: "Platforms: BSP and Holo-M use G1; π₀.₅ uses the 1-DoF lift configuration; π₀ uses Fibocom; MobileRUA uses R1 Pro v2; HAF-VLA uses TG2; Ψ₀ uses G1/AMO. Xiaomi-Robotics-1 and RLDX-1.1 use RC365, and GR00T N1.7 uses G1 simulation v0.2. <a class=\"appendix-source-link\" href=\"https://github.com/ARISE-Initiative/robosuite/blob/5ce6643f3092639d08f7b0f90ed1c6a84f50552c/robosuite/controllers/config/robots/default_pandaomron.json\" target=\"_blank\" rel=\"noopener noreferrer\">RLDX-1.1 robosuite controller configuration ↗</a>",
     benchmarkSourcesIntro: "Table C.1 lists the evaluation setting, the best-scoring method, and the original source behind each score in Fig. 13. It covers the same 31 settings, grouped by capability and sorted by highest score. Bold marks the best agent-based and non-agent-based score for each capability; a dash means that the figure includes no result for that paradigm.",
     benchmarkSourcesCaption: "Table C.1 · Settings, methods, and sources for the 39 scores in Fig. 13",
     benchmarkSourcesJump: "See the method and original source behind each score in Appendix C · Table C.1 →",
@@ -833,8 +833,8 @@ const I18N = {
     actionCatalogIntro: "表 B.1 补充第 5 节，按身体部位拆解代表性移动操作系统的动作接口。每行对应一种配置；具有多种接口的系统可能出现在不同分组中。",
     actionCatalogCaption: "表 B.1 · 移动操作系统的动作接口",
     actionCatalogJump: "查看附录 B · 表 B.1 中按身体部位拆分的动作接口 →",
-    actionCatalogNote: "B 表示底盘，L 表示腿部，G 表示夹爪，H 表示灵巧手，R 表示右手，EEF 表示末端执行器；×2 表示双侧。d 统计机器人指令、动作格式槽位或解码前的策略输出；D 为已报告的完整向量宽度。条形长度仅能在同一身体部位和同一种表示方式内比较。点击系统名称可查看文献。",
-    actionCatalogPlatformNote: "平台说明：BSP 和 Holo-M 使用 G1；π₀.₅ 使用单自由度升降配置；π₀ 使用 Fibocom；MobileRUA 使用 R1 Pro v2；HAF-VLA 使用 TG2；Ψ₀ 使用 G1/AMO。Xiaomi-Robotics-1 与 RLDX-1.1 使用 RC365，GR00T N1.7 使用 G1 仿真版本 v0.2。",
+    actionCatalogNote: "B 表示底盘，L 表示腿部，G 表示夹爪，H 表示灵巧手，R 表示右手，EEF 表示末端执行器，Kin. 表示运动学，Aux. 表示辅助项；×2 表示双侧。d 统计机器人指令、动作格式槽位或解码前的策略输出；D 为已报告的完整向量宽度。条形长度仅能在同一身体部位和同一种表示方式内比较。点击系统名称可查看文献。",
+    actionCatalogPlatformNote: "平台说明：BSP 和 Holo-M 使用 G1；π₀.₅ 使用单自由度升降配置；π₀ 使用 Fibocom；MobileRUA 使用 R1 Pro v2；HAF-VLA 使用 TG2；Ψ₀ 使用 G1/AMO。Xiaomi-Robotics-1 与 RLDX-1.1 使用 RC365，GR00T N1.7 使用 G1 仿真版本 v0.2。 <a class=\"appendix-source-link\" href=\"https://github.com/ARISE-Initiative/robosuite/blob/5ce6643f3092639d08f7b0f90ed1c6a84f50552c/robosuite/controllers/config/robots/default_pandaomron.json\" target=\"_blank\" rel=\"noopener noreferrer\">RLDX-1.1 robosuite 控制器配置 ↗</a>",
     benchmarkSourcesIntro: "表 C.1 列出图 13 中每个分数对应的评测设置、最优方法与原始来源，涵盖同样的 31 项评测设置，按能力分组、按最高分降序排列。加粗数值为该能力下智能体与非智能体各自的最高分；“—”表示图中没有该范式的结果。",
     benchmarkSourcesCaption: "表 C.1 · 图 13 中 39 个分数的评测设置、方法与来源",
     benchmarkSourcesJump: "查看附录 C · 表 C.1 中每个分数对应的方法与原始来源 →",
@@ -4067,7 +4067,7 @@ function renderTimelineOverlay(svgId, nodes, opts = {}) {
 async function init() {
   try {
     const [pRes, tRes, tlRes] = await Promise.all([
-      fetch('data/papers.json?v=20261222-r23'),
+      fetch('data/papers.json?v=20261224-bfix1'),
       fetch('data/tables.json?v=20261222-r19'),
       fetch('data/timeline-nodes.json?v=20261222-r23')
     ]);

@@ -144,6 +144,14 @@
 
 <p align="justify">Some robots only need to move between workstations. Picking from a shelf also requires a good stance. Hitting a moving ball calls for footwork timed to the swing. <a href="https://captain-robotics.github.io/mobile-manipulation-survey/#industry-timeline">Explore 63 industry releases</a> to see how different systems handle these demands.</p>
 
+## Benchmark results across seven capabilities
+
+<p align="justify">A robot fetching a cup uses <strong>memory</strong> to return to the shelf where it last saw the cup. If a kettle hides the handle, the robot uses <strong>active perception</strong> to choose a better viewpoint. Figure 13 groups 31 evaluation settings from 28 benchmarks by the seven capabilities they test.</p>
+
+[![Fig. 13. A radar chart and benchmark scores for long-horizon planning, active perception, memory, fine manipulation, whole-body coordination, human–robot interaction, and generalization.](assets/figs/benchmark-results.webp)](https://captain-robotics.github.io/mobile-manipulation-survey/#benchmark-results)
+
+<p align="center"><sub><a href="https://captain-robotics.github.io/mobile-manipulation-survey/#benchmark-results">Fig. 13 · Filter by capability or robot type</a> &nbsp;·&nbsp; Each line connects the highest scores in one group of methods. Different systems can lead on different axes.</sub></p>
+
 ## Industry timeline
 
 <p align="justify">Two kitchen demonstrations, four years apart, show how coordination works at different levels. In 2022, <a href="https://say-can.github.io/">SayCan</a> showed how a robot could turn a request into a sequence of skills it could perform. In 2026, a robot running <a href="https://www.figure.ai/news/helix-02">Helix 02</a> took dishes from a dishwasher and put them away in a cabinet, coordinating its steps and arm movements to stay balanced as it walked and reached.</p>

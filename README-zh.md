@@ -142,6 +142,14 @@
 
 <p align="justify">有些任务只需机器人在工位之间移动。要从货架上取物，机器人还得选好站位。要迎击飞来的球，脚步就得跟着击球时机调整。可以沿着<a href="https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#industry-timeline">这 63 项产业成果的时间线</a>查看不同系统的做法。</p>
 
+## 七项能力的评测结果
+
+<p align="justify">去取杯子时，机器人凭<strong>记忆</strong>回到上次见过杯子的架子前。如果水壶挡住了杯把，它还得判断往哪边挪才能看清，这就考验了它的<strong>主动感知</strong>能力。图 13 按七项能力梳理了 28 个基准中的 31 种评测设置。</p>
+
+[![图 13。雷达图和各基准的成绩涵盖长程规划、主动感知、记忆、精细操作、全身协同、人机交互和泛化七项能力。](assets/figs/benchmark-results.webp)](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#benchmark-results)
+
+<p align="center"><sub><a href="https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#benchmark-results">图 13 · 按能力或机器人类型筛选</a> &nbsp;·&nbsp; 每条线连接同一类方法在各项能力上的最高分，这些成绩可能来自不同系统。</sub></p>
+
 ## 行业渐进线
 
 <p align="justify">同样在厨房里做事，机器人既要想好先做什么、后做什么，也要在动手时协调好全身。2022 年，<a href="https://say-can.github.io/">SayCan</a> 展示了机器人如何根据人的要求和自己能执行的技能，一步步安排任务。四年后，在 <a href="https://www.figure.ai/news/helix-02">Helix 02</a> 的演示中，机器人从洗碗机里取出餐具，端到橱柜前放好。走动和伸手时，它得协调脚步和手臂的动作，才能保持平衡。</p>

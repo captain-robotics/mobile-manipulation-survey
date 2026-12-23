@@ -33,6 +33,8 @@
   <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/#playground">▶ Play all three mini-games</a></strong>
 </p>
 
+<br>
+
 ## Mobile manipulation from a coordination perspective
 
 > <p align="justify"><strong>TL;DR</strong> &nbsp; We focus on <strong>whole-body coordination, a central problem in mobile manipulation</strong>. Body motion shapes what the hands can reach and exert, while physical interaction constrains how the body can move. For example, a good position for reaching a door handle may leave little room to pull it open, so the robot must start off to one side or move back as it pulls. Prior surveys largely study mobile manipulation by embodiment, planning method, or learning paradigm in isolation rather than comparing how systems coordinate. Reviewing wheeled, legged, and hybrid robots, we ask how coordination responsibilities should be distributed across a system, distinguishing the functions of Planning, Acting, and Controlling (PAC) from the modules performing them. We also examine how robots learn coordination across embodiments from real and simulated data sources, and compare how observation representations and action spaces capture body-hand and mobility-manipulation coupling. We hope this survey encourages researchers across robotics to recognize shared whole-body coordination problems.</p>
@@ -62,6 +64,8 @@
 [![Research timeline with branches for Planning, Acting, and Controlling. Some methods connect multiple branches.](assets/figs/timeline.webp)](https://captain-robotics.github.io/mobile-manipulation-survey/#timeline)
 
 <p align="center"><sub><a href="https://captain-robotics.github.io/mobile-manipulation-survey/#timeline">Fig. 2 · Explore 150 methods</a> &nbsp;·&nbsp; Filter by function or select a method to find its paper.</sub></p>
+
+<br>
 
 ## Explore the survey
 
@@ -120,6 +124,8 @@
 
 </details>
 
+<br>
+
 ## Interactive figures and tables
 
 ### Q & A
@@ -144,6 +150,8 @@
 
 <p align="justify">Some robots only need to move between workstations. Picking from a shelf also requires a good stance. Hitting a moving ball calls for footwork timed to the swing. <a href="https://captain-robotics.github.io/mobile-manipulation-survey/#industry-timeline">Explore 63 industry releases</a> to see how different systems handle these demands.</p>
 
+<br>
+
 ## Benchmark results across seven capabilities
 
 <p align="justify">A robot fetching a cup uses <strong>memory</strong> to return to the shelf where it last saw the cup. If a kettle hides the handle, the robot uses <strong>active perception</strong> to choose a better viewpoint. Figure 13 groups 31 evaluation settings from 28 benchmarks by the seven capabilities they test.</p>
@@ -152,6 +160,8 @@
 
 <p align="center"><sub><a href="https://captain-robotics.github.io/mobile-manipulation-survey/#benchmark-results">Fig. 13 · Filter by capability or robot type</a> &nbsp;·&nbsp; Each line connects the highest scores in one group of methods. Different systems can lead on different axes.</sub></p>
 
+<br>
+
 ## Industry timeline
 
 <p align="justify">Two kitchen demonstrations, four years apart, show how coordination works at different levels. In 2022, <a href="https://say-can.github.io/">SayCan</a> showed how a robot could turn a request into a sequence of skills it could perform. In 2026, a robot running <a href="https://www.figure.ai/news/helix-02">Helix 02</a> took dishes from a dishwasher and put them away in a cabinet, coordinating its steps and arm movements to stay balanced as it walked and reached.</p>
@@ -159,6 +169,8 @@
 [![Fig. 14. Timeline of 63 industry releases in mobile manipulation from 2022 to 2026.](https://captain-robotics.github.io/mobile-manipulation-survey/assets/figs/industry-timeline.webp)](https://captain-robotics.github.io/mobile-manipulation-survey/#industry-timeline)
 
 <p align="center"><sub><a href="https://captain-robotics.github.io/mobile-manipulation-survey/#industry-timeline">Fig. 14 · 63 industry releases</a> &nbsp;·&nbsp; Select a release to explore the method and its original source.</sub></p>
+
+<br>
 
 ## Paper list
 
@@ -194,6 +206,8 @@
 [applications]: https://github.com/captain-robotics/mobile-manipulation-survey/blob/main/collection/README.md#s7-1
 [challenges]: https://github.com/captain-robotics/mobile-manipulation-survey/blob/main/collection/README.md#s8
 
+<br>
+
 ## Citation
 
 If you use this survey in your research, please cite [our paper](https://arxiv.org/abs/2612.37522).
@@ -209,6 +223,8 @@ If you use this survey in your research, please cite [our paper](https://arxiv.o
   url={https://arxiv.org/abs/2612.37522}
 }
 ```
+
+<br>
 
 ## Contact
 

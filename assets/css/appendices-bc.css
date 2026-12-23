@@ -123,6 +123,7 @@ html[lang="zh-CN"] .appendix-b-table thead th { font-family: var(--font-sans); f
 .appendix-b-table :is(th[scope="row"], thead th:first-child) { padding-left: 4px !important; }
 .appendix-b-table th[scope="row"] { font: 550 12.5px/1.3 var(--font-sans); }
 .appendix-b-table .ref-link { font: inherit; white-space: normal; }
+#action-catalog .appendix-source-link:focus-visible,
 .appendix-b-table .ref-link:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .appendix-b-table .ab-dim { padding-right: 16px; color: var(--ink-body); font: 500 12px/1.25 var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .appendix-b-table thead .ab-dim { color: var(--muted); font: 600 11px/1.25 var(--font-mono); }
@@ -132,6 +133,7 @@ html[lang="zh-CN"] .appendix-b-table thead th { font-family: var(--font-sans); f
 .ab-val { flex: 1 1 0; min-width: 0; color: var(--ink); font: 550 12px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ab-val > span { display: block; margin-bottom: 4px; }
 .ab-val.is-text { color: var(--ink-body); font-weight: 500; }
+.appendix-b-table .is-shared { text-align: center; }
 .ab-val sub { font-size: 11px; line-height: 0; vertical-align: -0.25em; }
 .ab-bar { display: block; height: 4px; border-radius: 2px; background: var(--ab-track); overflow: hidden; }
 .ab-bar b { display: block; height: 100%; border-radius: 2px; }
@@ -153,6 +155,7 @@ html[lang="zh-CN"] .appendix-b-table thead th { font-family: var(--font-sans); f
   .appendix-b-table td.ab-dim { grid-column: -2 / -1; align-self: center; padding: 0; }
   .appendix-b-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 3px; color: var(--muted); font: 500 11px/1.25 var(--font-sans); }
   .appendix-b-table td.is-pair { grid-column: span 2; }
+  .appendix-b-table td.is-shared { grid-column: 1 / -1; text-align: left; }
   .ab-field { max-width: 200px; }
   .is-pair .ab-field { max-width: 260px; }
 }

@@ -23,7 +23,7 @@
 <p align="center">
   <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh">项目网站</a></strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="./README.md">English</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://arxiv.org/abs/2612.37522">arXiv</a>
   <br>
-  <a href="#论文清单">论文清单</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#引用">{}bibTex</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#联系我们">联系我们</a>
+  <a href="#论文清单">论文清单</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#引用">Citation</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#联系我们">联系我们</a>
 </p>
 
 <p align="center">
@@ -33,7 +33,9 @@
   <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#playground">▶ 试玩三个小游戏</a></strong>
 </p>
 
-## 握住把手后，底盘为何还要动？
+## 全身移动操作协同
+
+> **TL;DR** &nbsp; **全身协同是移动操作的核心问题之一。** 机器人站在哪儿、身体怎么动，决定了手能伸到哪儿、能用上多大的力。反过来，手与环境的接触也会限制身体的运动。比如，站在最容易够到门把手的位置，未必有足够的空间把门拉开。机器人可以一开始就站得偏一些，也可以边拉边后退。以往的综述大多按机器人本体、规划方法或学习范式梳理研究进展，较少比较不同系统如何实现协同。我们把轮式、足式和混合式机器人的研究放在一起，想弄清楚系统内部该如何分工。为此，我们先看规划、动作生成和实时控制（PAC）各自要做什么，再看每个系统把这些工作交给了哪些模块。从真实和仿真数据中学到的协同经验，怎样才能从一种机器人迁移到另一种机器人上？我们梳理了相关研究，也比较了不同的观测表示和动作空间，看它们如何刻画机身与手、移动与操作之间的相互影响。希望这篇综述能帮助不同方向的研究者看到，机器人形态各异，面对的全身协同问题却往往相通。
 
 机器人握住冰箱门把手，往外一拉，门才开了一条缝，手臂就到了活动极限。开门时，把手沿着圆弧移动。机器人停在哪儿，决定了手臂能跟着把手走多远。[换个站位试试](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#door-demo)。只要一开始往侧面挪一点，机器人就能在底盘不动的情况下把门拉开一段。想把门开得更大，还可以边拉边后退，给手臂腾出活动空间。
 
@@ -57,9 +59,65 @@
 
 假设冰箱门在打开时蹭到了机器人的底盘，最后还是开到了指定角度。只看开门角度，这次操作照样算成功。我们梳理了 [42 个评测基准](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#tab-eval-atlas)，其中 40 个统计任务成功率。**这 40 个基准里，有 29 个既不检查碰撞，也不考察稳定性。**
 
-## 互动图表
+## 探索综述
 
 在[项目网站](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh)阅读时，点击页面顶部的 **EN** 或 **中文** 即可切换语言。
+
+### 网站目录
+
+[摘要](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#abstract)
+
+**Q1 · 何时需要**<br>
+[1&nbsp;引言](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#perspective) · [2&nbsp;研究背景](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#background)
+
+**Q2 · 如何实现**<br>
+[3&nbsp;移动与操作的协同机制](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#framework)<br>
+[4&nbsp;数据采集与处理](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#data)<br>
+[5&nbsp;观测与动作表示](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#representations)
+
+**Q3 · 带来什么**<br>
+[6&nbsp;基准与评测](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#evaluation)<br>
+[7&nbsp;实际应用](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#industry)<br>
+[8&nbsp;开放挑战与未来方向](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#frontiers)
+
+[9&nbsp;结论](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#conclusion) · [引用](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#cite)
+
+**附录**<br>
+[A · 补充数据集目录](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#datasets)<br>
+[B · 策略动作空间](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#action-catalog)<br>
+[C · 基准结果与来源](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#benchmark-sources)<br>
+[D · 补充应用目录](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#applications)
+
+<details>
+<summary>展开完整小节目录（2.1 至 6.3）</summary>
+
+**[2&nbsp;研究背景](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#background)**<br>
+[2.1&nbsp;移动操作基础](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#background-foundations)<br>
+[2.2&nbsp;移动操作的演进](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#framework-timeline)<br>
+[2.3&nbsp;相关综述](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#background-why)
+
+**[3&nbsp;移动与操作的协同机制](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#framework)**<br>
+[3.1&nbsp;各功能层的协同机制](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#framework-mechanisms)<br>
+[3.2&nbsp;单模块可跨越多个功能层](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#framework-stacks)<br>
+[3.3&nbsp;通用智能体，还是机器人专用模型？](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#framework-generalists)
+
+**[4&nbsp;数据采集与处理](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#data)**<br>
+[4.1&nbsp;数据来源](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#tab-sources)<br>
+[4.2&nbsp;数据处理](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#tab-pipeline)
+
+**[5&nbsp;观测与动作表示](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#representations)**<br>
+[5.1&nbsp;动作参数化](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#tab-repr)<br>
+[5.2&nbsp;参考系](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#tab-frames)<br>
+[5.3&nbsp;动作编码](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#tab-encoding)
+
+**[6&nbsp;基准与评测](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#evaluation)**<br>
+[6.1&nbsp;评测维度](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#tab-eval-diag)<br>
+[6.2&nbsp;基准概览](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#tab-eval-atlas)<br>
+[6.3&nbsp;性能分析](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#tab-eval-perf)
+
+</details>
+
+### 互动图表
 
 | 想了解的问题 | 互动图表与数据 |
 | --- | --- |
@@ -69,9 +127,11 @@
 | 哪些评测会检查机器人有没有碰撞或失去平衡？ | [对照 42 个基准的评测指标](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#tab-eval-atlas) |
 | 产业界如何实现全身协同？ | [2022 至 2026 年的 63 项成果](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#industry-timeline) |
 
+### 行业渐进线
+
 [![图 14。按发布时间排列的 63 项移动操作研究与产业成果，涵盖 2022 至 2026 年。](https://captain-robotics.github.io/mobile-manipulation-survey/assets/figs/industry-timeline.webp)](https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#industry-timeline)
 
-<p align="center"><sub><a href="https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#industry-timeline">图 14 · 产业发展时间线</a> &nbsp;·&nbsp; 点击任一项成果，查看方法介绍和原始资料。</sub></p>
+<p align="center"><sub><a href="https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh#industry-timeline">图 14 · 产业界的 63 项成果</a> &nbsp;·&nbsp; 点击任一项成果，查看方法介绍和原始资料。</sub></p>
 
 ## 论文清单
 

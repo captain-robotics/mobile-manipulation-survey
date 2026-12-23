@@ -23,7 +23,7 @@
 <p align="center">
   <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/">Project&nbsp;website</a></strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="./README-zh.md">中文版</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://arxiv.org/abs/2612.37522">arXiv</a>
   &emsp;
-  <a href="#paper-list">Paper&nbsp;list</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#citation">{}bibTex</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contact">Contact</a>
+  <a href="#paper-list">Paper&nbsp;list</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#citation">Citation</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contact">Contact</a>
 </p>
 
 <p align="center">
@@ -33,7 +33,9 @@
   <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/#playground">▶ Play all three mini-games</a></strong>
 </p>
 
-## Why move the base if the handle is already within reach?
+## Mobile manipulation from a coordination perspective
+
+> **TL;DR** &nbsp; We focus on **whole-body coordination, a central problem in mobile manipulation**. Body motion shapes what the hands can reach and exert, while physical interaction constrains how the body can move. For example, a good position for reaching a door handle may leave little room to pull it open, so the robot must start off to one side or move back as it pulls. Prior surveys largely study mobile manipulation by embodiment, planning method, or learning paradigm in isolation rather than comparing how systems coordinate. Reviewing wheeled, legged, and hybrid robots, we ask how coordination responsibilities should be distributed across a system, distinguishing the functions of Planning, Acting, and Controlling (PAC) from the modules performing them. We also examine how robots learn coordination across embodiments from real and simulated data sources, and compare how observation representations and action spaces capture body-hand and mobility-manipulation coupling. We hope this survey encourages researchers across robotics to recognize shared whole-body coordination problems.
 
 A robot grasps a refrigerator handle and starts to pull. The handle traces an arc, and the arm soon reaches its limit. [Shift the starting position to one side](https://captain-robotics.github.io/mobile-manipulation-survey/#door-demo) and the robot can open the door partway without moving its base. To open it wider, the robot can roll back as it pulls.
 
@@ -61,6 +63,62 @@ Suppose the door reaches the target angle but scrapes the robot’s base along t
 
 Read the interactive survey at [captain-robotics.github.io/mobile-manipulation-survey](https://captain-robotics.github.io/mobile-manipulation-survey/). Use **EN** or **中文** in the site header to switch languages as you read.
 
+### Table of contents
+
+[Abstract](https://captain-robotics.github.io/mobile-manipulation-survey/#abstract)
+
+**Q1 · When**<br>
+[1.&nbsp;Introduction](https://captain-robotics.github.io/mobile-manipulation-survey/#perspective) · [2.&nbsp;Background](https://captain-robotics.github.io/mobile-manipulation-survey/#background)
+
+**Q2 · How**<br>
+[3.&nbsp;Mechanisms of Coordination between Mobility and Manipulation](https://captain-robotics.github.io/mobile-manipulation-survey/#framework)<br>
+[4.&nbsp;Data Acquisition and Processing](https://captain-robotics.github.io/mobile-manipulation-survey/#data)<br>
+[5.&nbsp;Observation and Action Representations](https://captain-robotics.github.io/mobile-manipulation-survey/#representations)
+
+**Q3 · To What End**<br>
+[6.&nbsp;Benchmarks and Evaluation](https://captain-robotics.github.io/mobile-manipulation-survey/#evaluation)<br>
+[7.&nbsp;Real-World Applications](https://captain-robotics.github.io/mobile-manipulation-survey/#industry)<br>
+[8.&nbsp;Open Challenges and the Road Ahead](https://captain-robotics.github.io/mobile-manipulation-survey/#frontiers)
+
+[9.&nbsp;Conclusion](https://captain-robotics.github.io/mobile-manipulation-survey/#conclusion) · [Citation](https://captain-robotics.github.io/mobile-manipulation-survey/#cite)
+
+**Appendices**<br>
+[A · Supplementary Dataset Catalog](https://captain-robotics.github.io/mobile-manipulation-survey/#datasets)<br>
+[B · Policy Action Spaces](https://captain-robotics.github.io/mobile-manipulation-survey/#action-catalog)<br>
+[C · Benchmark Results and Sources](https://captain-robotics.github.io/mobile-manipulation-survey/#benchmark-sources)<br>
+[D · Supplementary Application Catalog](https://captain-robotics.github.io/mobile-manipulation-survey/#applications)
+
+<details>
+<summary>Jump to a subsection (2.1–6.3)</summary>
+
+**[2.&nbsp;Background](https://captain-robotics.github.io/mobile-manipulation-survey/#background)**<br>
+[2.1&nbsp;Foundations of Mobile Manipulation](https://captain-robotics.github.io/mobile-manipulation-survey/#background-foundations)<br>
+[2.2&nbsp;Evolution of Mobile Manipulation](https://captain-robotics.github.io/mobile-manipulation-survey/#framework-timeline)<br>
+[2.3&nbsp;Related Surveys](https://captain-robotics.github.io/mobile-manipulation-survey/#background-why)
+
+**[3.&nbsp;Mechanisms of Coordination between Mobility and Manipulation](https://captain-robotics.github.io/mobile-manipulation-survey/#framework)**<br>
+[3.1&nbsp;Coordination Mechanisms at Each Functional Layer](https://captain-robotics.github.io/mobile-manipulation-survey/#framework-mechanisms)<br>
+[3.2&nbsp;One Module Can Span Multiple Functional Layers](https://captain-robotics.github.io/mobile-manipulation-survey/#framework-stacks)<br>
+[3.3&nbsp;Generalist Agents or Robotics Specialists?](https://captain-robotics.github.io/mobile-manipulation-survey/#framework-generalists)
+
+**[4.&nbsp;Data Acquisition and Processing](https://captain-robotics.github.io/mobile-manipulation-survey/#data)**<br>
+[4.1&nbsp;Data Sources](https://captain-robotics.github.io/mobile-manipulation-survey/#tab-sources)<br>
+[4.2&nbsp;Data Processing](https://captain-robotics.github.io/mobile-manipulation-survey/#tab-pipeline)
+
+**[5.&nbsp;Observation and Action Representations](https://captain-robotics.github.io/mobile-manipulation-survey/#representations)**<br>
+[5.1&nbsp;Action Parameterization](https://captain-robotics.github.io/mobile-manipulation-survey/#tab-repr)<br>
+[5.2&nbsp;Reference Frames](https://captain-robotics.github.io/mobile-manipulation-survey/#tab-frames)<br>
+[5.3&nbsp;Action Encoding](https://captain-robotics.github.io/mobile-manipulation-survey/#tab-encoding)
+
+**[6.&nbsp;Benchmarks and Evaluation](https://captain-robotics.github.io/mobile-manipulation-survey/#evaluation)**<br>
+[6.1&nbsp;Evaluation Dimensions](https://captain-robotics.github.io/mobile-manipulation-survey/#tab-eval-diag)<br>
+[6.2&nbsp;Benchmark Overview](https://captain-robotics.github.io/mobile-manipulation-survey/#tab-eval-atlas)<br>
+[6.3&nbsp;Performance Analysis](https://captain-robotics.github.io/mobile-manipulation-survey/#tab-eval-perf)
+
+</details>
+
+### Interactive figures and tables
+
 | Research question | Interactive figures and tables |
 | --- | --- |
 | Where does the training data come from? | [148 dataset entries](https://captain-robotics.github.io/mobile-manipulation-survey/#datasets) · [Simulation reel (45 datasets)](https://captain-robotics.github.io/mobile-manipulation-survey/#sim-film) |
@@ -69,9 +127,11 @@ Read the interactive survey at [captain-robotics.github.io/mobile-manipulation-s
 | Which benchmarks check for collisions or loss of balance? | [Compare metrics across 42 benchmarks](https://captain-robotics.github.io/mobile-manipulation-survey/#tab-eval-atlas) |
 | How has industry approached whole-body coordination? | [63 releases from 2022 to 2026](https://captain-robotics.github.io/mobile-manipulation-survey/#industry-timeline) |
 
+### Industry timeline
+
 [![Fig. 14. Timeline of 63 industry releases in mobile manipulation from 2022 to 2026.](https://captain-robotics.github.io/mobile-manipulation-survey/assets/figs/industry-timeline.webp)](https://captain-robotics.github.io/mobile-manipulation-survey/#industry-timeline)
 
-<p align="center"><sub><a href="https://captain-robotics.github.io/mobile-manipulation-survey/#industry-timeline">Fig. 14 · Industry timeline</a> &nbsp;·&nbsp; Select a release to explore the method and its original source.</sub></p>
+<p align="center"><sub><a href="https://captain-robotics.github.io/mobile-manipulation-survey/#industry-timeline">Fig. 14 · 63 industry releases</a> &nbsp;·&nbsp; Select a release to explore the method and its original source.</sub></p>
 
 ## Paper list
 

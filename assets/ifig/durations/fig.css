@@ -406,7 +406,7 @@
   .ifig-durations .dur-status { width:100%; order:3; text-align:center; line-height:32px; }
 }
 @container durations (max-width:680px) {
-  /* R16 (Neon d): phones keep the orb morph inside .dur-plot, so the hidden tray need not reserve space. */
+  /* R16 (design spec d): phones keep the orb morph inside .dur-plot, so the hidden tray need not reserve space. */
   .ifig-durations[data-view="orb"] .dur-tray { display: none; }
   .ifig-durations[data-view=moving] .dur-step { visibility:hidden; }
   .ifig-durations .ifig-bar { gap:6px; margin-bottom:9px; }

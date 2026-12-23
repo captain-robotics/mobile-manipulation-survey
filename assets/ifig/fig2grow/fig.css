@@ -40,7 +40,7 @@
 .ifig-fig2grow .f2g-art[data-f2g-pac="planning"] .f2g-trail[data-layer="planning"],
 .ifig-fig2grow .f2g-art[data-f2g-pac="acting"] .f2g-trail[data-layer="acting"],
 .ifig-fig2grow .f2g-art[data-f2g-pac="controlling"] .f2g-trail[data-layer="controlling"] { opacity: 1; }
-/* R12 PI item 6: one growing bud per trunk, in the trunk's own colour (same head as
+/* R12 review item 6: one growing bud per trunk, in the trunk's own colour (same head as
    the idle bead). Under a PAC spotlight the other two buds dim like their trunks. */
 .ifig-fig2grow .f2g-bud-head { fill: var(--bud); stroke: var(--page); stroke-width: 1.75; }
 .ifig-fig2grow .f2g-bud-halo { fill: var(--bud); opacity: .2; }
@@ -48,7 +48,7 @@
 .ifig-fig2grow .f2g-art[data-f2g-pac="planning"] .f2g-bud-body[data-layer="planning"],
 .ifig-fig2grow .f2g-art[data-f2g-pac="acting"] .f2g-bud-body[data-layer="acting"],
 .ifig-fig2grow .f2g-art[data-f2g-pac="controlling"] .f2g-bud-body[data-layer="controlling"] { opacity: 1; }
-/* R17 (Neon §4): the growth ring and 2-layer flash use the UI accent, so gold now
+/* R17 (design spec §4): the growth ring and 2-layer flash use the UI accent, so gold now
    belongs only to the Dec 2026 lit stars. */
 .ifig-fig2grow .f2g-ring { fill: none; stroke: var(--accent); }
 .ifig-fig2grow .f2g-star {
@@ -90,7 +90,7 @@
   --star-glint: var(--star-core);
   --star-glint-peak: .68;
 }
-/* Dark theme: these stars are the figure's night sky (PI: "漫天繁星"), so they must be
+/* Dark theme: these stars are the figure's night sky (review: "漫天繁星"), so they must be
    clearly brighter than in light mode while still sitting on the white plate below.
    A white-on-white glow vanishes, so the plate-scoped override saturates the corona
    (opaque warm-gold centre), widens it, doubles the amber bloom, and turns the diagonal

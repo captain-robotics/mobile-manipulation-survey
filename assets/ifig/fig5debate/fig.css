@@ -46,7 +46,7 @@ html[data-theme="dark"] .ifig-fig5debate .db-stage > * {
   color-scheme: light;
 }
 /* The portrait rasters are pure white; a #FAFBFD plate would outline them.
-   R16 #6 (Neon): dim the whole plate instead, so plate and portraits land together
+   R16 #6 (design spec): dim the whole plate instead, so plate and portraits land together
    on ~#EFEFEF, the luminance of the Fig. 2 / Fig. 14 --fig-mat plates (#EFF3F8). */
 html[data-theme="dark"] .ifig-fig5debate .db-stage {
   background: #FFFFFF;
@@ -797,5 +797,5 @@ html[data-theme="dark"] .ifig-fig5debate .db-stage {
   .ifig-fig5debate .db-path { font-size: 10px; }
 }
 
-/* Neon: keep the longest round heading on one line at 1280 px */
+/* design spec: keep the longest round heading on one line at 1280 px */
 .ifig-fig5debate .db-seg[data-round="generalization"] { flex-grow: 1.35; }

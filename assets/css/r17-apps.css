@@ -1,4 +1,4 @@
-/* R17-W5 · Applications: supplemental web examples beyond Fig. 15 (Neon R17 spec §8).
+/* R17-W5 · Applications: supplemental web examples beyond Fig. 15 (R17 design spec §8).
    Sits on plain page background below Fig. 15 — no exhibit mat, no Fig. label, no Inspect button —
    so readers do not mistake it for part of the paper figure. Strings: assets/js/r17-apps-i18n.js. */
 
@@ -44,7 +44,7 @@ html[lang^="zh"] .app-extras .app-extras-kicker { font-family: var(--font-sans);
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
-/* Neon §8 sets 3 columns from 720 px viewport, but the article column is only 680–950 px wide
+/* design spec §8 sets 3 columns from 720 px viewport, but the article column is only 680–950 px wide
    between 720 and 1279 px, which squeezes cards to 216–300 px and breaks the 2-line caption.
    Below a 900 px block width the cards therefore stack (no 2+1 orphan); from 560 px they lie
    flat with the photo on the left. Phones keep the media-top card. */

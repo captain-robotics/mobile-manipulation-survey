@@ -13,7 +13,7 @@ const controls = [
   ['RDT-1B', [['Arms',40],['Grippers',20],['EEF',30],['Base',3],['Reserved',35]]],
   ['GR00T N1.7 (G1)', [['Arms',14],['Hands',14],['Waist',3],['Height',1],['Navigation',3]]]
 ];
-// R9 item 15 (copy by Claude): why these four policies, and one line per policy
+// R9 item 15: why these four policies, and one line per policy
 // behind an (i) disclosure so the column stays level with the target grid.
 const DIRECT_LEAD = [
   'These are the four policies discussed in this section. The two single-embodiment policies couple base and arm commands differently; the two cross-embodiment policies must also select the commands that apply to each robot.',
@@ -29,7 +29,7 @@ const DIRECT_NOTES = [
   ['For pick-and-place on the G1, specifies arm, hand, and waist targets directly and guides lower-body motion through navigation commands and a body-height target.',
     '在 G1 上执行抓放任务时，直接给出手臂、手部和腰部目标，并通过导航指令与身体高度目标引导下肢运动。']
 ];
-// R9 item 14 (copy by Claude): one shared note under the four target cards. The
+// R9 item 14: one shared note under the four target cards. The
 // paper does not tie these methods to the cards, so no per-card mapping.
 const TARGETS_NOTE = [
   'Given only end-effector targets, the controller can choose how the base and arms contribute to the requested motion (HoMeR, UMI-on-Legs). Additional targets can constrain how other body parts move: HoMMI adds a gaze point, and Dyna-2.1 also specifies elbow, chest, and base motion. HOVER uses a mask to indicate which body parts to track, so one controller can follow sparse targets or a full human skeleton.',

@@ -502,7 +502,7 @@ export function mount(container, opts={}) {
 
   // Stage 4. Keep robot normalization and the two human-data choices separate.
   function adaptation() {
-    // Standard RGB frame (PI R9 item 17, Neon §B11). No axis letters are drawn, so the
+    // Standard RGB frame (review R9 item 17, design spec §B11). No axis letters are drawn, so the
     // paper convention applies: z up, x toward the viewer (lower left), y to the right.
     function triad(cls='') {
       return `<g class="${cls}">

@@ -260,7 +260,7 @@
   --prose-w: 680px;
   --stage-w: 1160px;
   --nav-h: 56px;
-  /* R6b shell grid (Neon R6b_LAYOUT §0): masthead, cover, games and the reading
+  /* R6b shell grid (layout spec §0): masthead, cover, games and the reading
      shell share one edge; the article column holds prose and figures at one width. */
   --shell-max: 1308px;
   --shell-pad: 40px;
@@ -1374,7 +1374,7 @@ html[lang^="zh"] .toc-list > li.toc-group-label { text-transform: none; letter-s
 }
 /* R7 M7: short laptop screens (e.g. 1280 x 800) — tighten the rail so the whole
    list, Appendix D included, fits above the progress footer with an act open.
-   R16 (Neon #5): widened 860 -> 940px so 1440 x 900 is covered too. */
+   R16 (design spec #5): widened 860 -> 940px so 1440 x 900 is covered too. */
 @media (min-width: 960px) and (max-height: 940px) {
   .toc-aside { top: calc(var(--nav-h) + 8px); margin-top: 20px; max-height: calc(100vh - var(--nav-h) - 8px); max-height: calc(100dvh - var(--nav-h) - 8px); }
   .toc-list { padding-bottom: 4px; }
@@ -1632,7 +1632,7 @@ html[lang="zh-CN"] .prose {
 .tab-panel.active { display: block; }
 
 /* ---------- Interactive figures ---------- */
-/* Shared control vocabulary for every interactive figure (Neon review R1). */
+/* Shared control vocabulary for every interactive figure (design review R1). */
 /* Shared Interactive Figure Chrome (.ifig-*) — Site Tokens Only (Light + Night) */
 
 /* 1. Top toolbar: borderless flex strip inside .exhibit-stage */
@@ -1800,7 +1800,7 @@ figure.exhibit-stage[data-ifig] { padding: 16px; }
 @media (max-width: 640px) { figure.exhibit-stage[data-ifig] { padding: 12px; } }
 figure.ifig-ready > .clean-figure-frame { display: none; }
 
-/* ---------- The Three Guiding Questions (Neon: Monograph Triptych) ---------- */
+/* ---------- The Three Guiding Questions (Monograph Triptych) ---------- */
 .q-triptych {
   max-width: var(--stage-w, 1160px);
   margin: 34px auto 0;
@@ -1846,7 +1846,7 @@ html[lang="zh-CN"] .q-triptych-eyebrow {
   border-right: none;
 }
 
-/* R22 (Neon): left-aligned Q1/Q2/Q3 stamp, sibling of .act-marker-q */
+/* R22 (design spec): left-aligned Q1/Q2/Q3 stamp, sibling of .act-marker-q */
 /* Column padding: slightly tighter horizontal rhythm, flush outer edges */
 .q-triptych-col {
   position: relative;
@@ -4191,7 +4191,7 @@ html[lang^="zh"] .mobile-toc-list li.mobile-toc-group { text-transform: none; le
   .lang-pill { width: 92px; height: 40px; }
 }
 
-/* ---------- Story acts (PI review round) ---------- */
+/* ---------- Story acts (review round) ---------- */
 :root {
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-morph: cubic-bezier(0.4, 0, 0.2, 1);
@@ -4213,7 +4213,7 @@ html[lang^="zh"] .act-marker { text-transform: none; letter-spacing: 0.04em; }
   .js-acts .article-section:not(.act-in) > .act-marker + h2 { opacity: 1; transform: none; }
 }
 
-/* ---------- Brand mark: PAC Prism (Neon, chosen by Louie 2026-12-20) ---------- */
+/* ---------- Brand mark: PAC Prism (chosen 2026-12-20) ---------- */
 .brand a.brand-mark { display: grid; place-items: center; width: 36px; height: 40px; min-height: 0; line-height: 0; flex: none; overflow: visible; color: var(--ink); }
 .brand-mark svg { display: block; width: 34px; height: 34px; overflow: visible; }
 .brand-mark .mm-c, .brand-mark .mm-p { fill: var(--ink); }
@@ -4231,7 +4231,7 @@ html[lang^="zh"] .act-marker { text-transform: none; letter-spacing: 0.04em; }
 /* Abstract: left aligned on the wide column (R6b §C.1: no justification rivers at 1040 px) */
 #abstract > .prose { text-align: left; hyphens: none; }
 
-/* Simulation film framing (PI review 2, item 12) */
+/* Simulation film framing (review 2, item 12) */
 .sim-film-figure { display: flex; flex-direction: column; gap: 4px; }
 .sim-film-tag { max-width: var(--prose-w); margin: 28px auto 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 html[lang^="zh"] .sim-film-tag { text-transform: none; letter-spacing: 0.04em; }
@@ -4242,7 +4242,7 @@ html[lang^="zh"] .sim-film-tag { text-transform: none; letter-spacing: 0.04em; }
 /* Keep caption line height stable around log10 subscripts */
 figcaption sub, figcaption sup { line-height: 0; }
 
-/* Fig. 4: animated diagram delegated to assets/ifig/fig4expand. R16 (Neon #8): once the
+/* Fig. 4: animated diagram delegated to assets/ifig/fig4expand. R16 (design spec #8): once the
    module mounts, its step chips + readout replace the old 3-card strip, and
    .stacks-takeaways below the caption carries the summary; no-JS keeps the strip. */
 figure#boundary-squeeze.ifig-ready .boundary-toolbar,
@@ -4250,7 +4250,7 @@ figure#boundary-squeeze.ifig-ready .boundary-canvas,
 figure#boundary-squeeze.ifig-ready .boundary-progress-track,
 figure#boundary-squeeze.ifig-ready .boundary-detail { display: none; }
 
-/* Fig. 5 evidence ledger: tie the two columns to the debate's camps (PI review 2, item 9) */
+/* Fig. 5 evidence ledger: tie the two columns to the debate's camps (review 2, item 9) */
 .ledger-lead { max-width: var(--prose-w); margin: 28px auto 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
 .evidence-ledger .ledger-col { border-top: 3px solid var(--rail); padding-top: 14px; }
 .evidence-ledger .ledger-generalist { border-top-color: var(--planning); }
@@ -4262,7 +4262,7 @@ html[lang^="zh"] .ledger-kicker { text-transform: none; letter-spacing: 0.03em; 
 .ledger-kicker:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Act part bar (Acts III and IV): editorial chapter index on the prose column,
-   a slim pill once stuck under the masthead (Neon A2 variant B, chosen by Louie) ---------- */
+   a slim pill once stuck under the masthead (variant B) ---------- */
 :root { --partbar-h: 44px; --partbar-top: calc(var(--nav-h) + 10px); }
 /* Soft page-tone curtain under the masthead while a part bar is stuck, so text
    scrolling behind the floating capsule never shows as a half-sliced line. */
@@ -4294,7 +4294,7 @@ html[lang="en"] .pb-fig, html[lang="en"] .pb-act { text-transform: uppercase; }
 .pb-ticks { display: none; }
 .partbar-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* B · R17 (Neon §7) "segmented rail": one recessed track with equal-width tiles; the
+/* B · R17 (design spec §7) "segmented rail": one recessed track with equal-width tiles; the
    active tile is lifted onto the card colour. Resting and stuck share this grammar;
    the stuck form is the same track, compacted into a centred capsule. */
 html[data-bar="b"] .act-partbar.stage-wide { width: 100%; max-width: var(--prose-w); margin: 22px auto 18px; min-height: 68px; pointer-events: none; }
@@ -4333,7 +4333,7 @@ html[data-theme="dark"][data-bar="b"] .partbar-tab.is-active {
 html[data-bar="b"] .partbar-tab.is-active .pb-idx { color: var(--accent-text); }
 html[data-bar="b"] .partbar-tab.is-active .pb-fig { color: var(--accent-text); opacity: .9; }
 html[data-bar="b"] .partbar-tab.is-active :is(.pb-title, .pb-short) { color: var(--ink); font-weight: 650; }
-html[data-bar="b"] { --partbar-top: calc(var(--nav-h) + 6px); } /* R16 Neon #10: was +8px */
+html[data-bar="b"] { --partbar-top: calc(var(--nav-h) + 6px); } /* R16 design spec #10: was +8px */
 /* Stuck: the same track as a compact centred capsule (no bottom stripe). */
 html[data-bar="b"] .act-partbar.is-stuck .partbar-inner {
   width: fit-content; margin: 0 auto; padding: 4px; border-radius: 11px;
@@ -4368,7 +4368,7 @@ html[data-bar="b"] .act-partbar.is-stuck .pb-fig { display: none; }
 .act-partbar.folio-sweep .partbar-tab:nth-child(3) { animation-delay: 110ms; }
 
 /* Anchor jumps inside these acts land below the bar.
-   R16 (Neon #10): 112px clears masthead + stuck capsule; Act V (#evaluation) added;
+   R16 (design spec #10): 112px clears masthead + stuck capsule; Act V (#evaluation) added;
    below 768px the bar does not stick, so only the masthead needs clearing. */
 :is(#data, #representations, #evaluation) :is(.tab-panel, figure[id], h3[id], .table-stage[id]) {
   scroll-margin-top: 112px;
@@ -4407,7 +4407,7 @@ html[lang="en"] .handoff-cue { text-transform: uppercase; }
 .handoff-btn:focus-visible, .handoff-back:focus-visible, .handoff-next-act:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (max-width: 767.98px) {
-  /* R16 Neon #10: no sticky part bar on phones (masthead act menu + bottom TOC
+  /* R16 design spec #10: no sticky part bar on phones (masthead act menu + bottom TOC
      already give wayfinding); app.js isPartbarStuck() reads this position. */
   .act-partbar.stage-wide { position: static; }
   html[data-bar] .pb-title, html[data-bar] .pb-fig, html[data-bar] .pb-act, html[data-bar] .partbar-count { display: none; }
@@ -4431,7 +4431,7 @@ html[lang="en"] .handoff-cue { text-transform: uppercase; }
 }
 
 /* ==========================================================================
-   R6b layout (Neon R6b_LAYOUT §0, §C, §D): breakpoints + one unified column.
+   R6b layout (layout spec §0, §C, §D): breakpoints + one unified column.
    Loaded last in this file so it settles the older 680 px / 1160 px rules.
    ========================================================================== */
 @media (max-width: 1387.98px) {

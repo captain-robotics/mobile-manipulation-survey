@@ -58,7 +58,7 @@ const T = {
   narrate: ['Narrate', '语音讲解'],
   narrateAria: ['Read the tour aloud', '朗读导览'],
   global: ['Section view', '全局'],
-  // R17 (PI: what do the thick and thin progress marks mean?): key under the track.
+  // R17 (review: what do the thick and thin progress marks mean?): key under the track.
   legendSteps: ['Steps:', '步骤：'],
   legendGlobal: ['section view', '全局'],
   legendLocal: ['detail', '细节'],
@@ -450,7 +450,7 @@ export function mount(container, opts = {}) {
     if (!pan) return Math.min(vw / (W + GUTTER), vh / (H + GUTTER));
     return Math.max(PAN_FLOOR, vw / (W + GUTTER));
   }
-  // PI (2026-12-21): no camera zoom — the whole figure stays in view so readers
+  // review (2026-12-21): no camera zoom — the whole figure stays in view so readers
   // can click any panel at any time; steps only highlight their region in place.
   const ZOOM = false;
   function cameraFor(step) {
@@ -585,11 +585,11 @@ export function mount(container, opts = {}) {
   // R12 item 3: the first autoplay holds the overview only briefly (was 1800 ms;
   // R17: 600 -> 400 ms; R27: 250 ms).
   const OVERVIEW_MS = 250;
-  // R17 (PI, 22 Dec: "too slow"): each step holds just long enough for a fast reader
+  // R17 (review, 22 Dec: "too slow"): each step holds just long enough for a fast reader
   // to take in its line (35 ms/char EN, 80 ms/char ZH), never under 1.7 s. Was
   // max(2200 global / 3400 local, 56 or 125 ms/char): tour 86.6 -> ~53 s EN,
   // 66.9 -> ~40 s ZH. Hover/focus still pauses, and Prev/Next skip at any time.
-  // R27 (PI: still a little slow): 35/80 -> 22/50 ms per char, floor 1.7 -> 1.1 s;
+  // R27 (review: still a little slow): 35/80 -> 22/50 ms per char, floor 1.7 -> 1.1 s;
   // tour ~53 -> ~33 s EN, ~40 -> ~25 s ZH.
   const READ_MS = { en: 22, zh: 50 }, MIN_STEP_MS = 1100;
 
@@ -723,7 +723,7 @@ export function mount(container, opts = {}) {
   // ------------------------------------------------ voice narration (R12 item 4)
   // Optional, off by default: the browser's own speechSynthesis reads each step's
   // narration.js text. No audio files, no network requests of our own.
-  // Voice narration removed at the PI's request (22 Dec); the tour runs on its timer only.
+  // Voice narration removed (22 Dec); the tour runs on its timer only.
   const synth = null;
   const VOICE_KEY = 'mm-fig1-narrate';
   let voiceOn = false;

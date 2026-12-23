@@ -2,11 +2,11 @@
 // 20 Dec: 1440). buildArt checks the geometry file against these numbers and keeps the
 // static figure on a mismatch.
 const WIDTH = 1500, HEIGHT = 825.3855, SWEEP = 5200, END = 5600;
-// R12 PI item 6 ("想要3个树枝都一起动"): each trunk carries its own growing tip, all
+// R12 review item 6 ("想要3个树枝都一起动"): each trunk carries its own growing tip, all
 // three locked to the same front. TIP_LAG puts the bud on the faint end of the 56-unit
 // reveal feather, so it reads as the point where that trunk is being drawn.
 const TIP_LAG = 14;
-// Lit stars mark every paper from the newest month in the figure (PI R9 item 6:
+// Lit stars mark every paper from the newest month in the figure (review R9 item 6:
 // all of December, not only the rightmost column). Months come from the `date`
 // field in timeline-anim.json (the printed figure's date column), never from links.
 // R9 §B13: a long period, short twinkle and golden-ratio phases keep only ~2–3 of
@@ -55,7 +55,7 @@ const spark = 'M0 -8 Q1.3 -1.3 8 0 Q1.3 1.3 0 8 Q-1.3 1.3 -8 0 Q-1.3 -1.3 0 -8Z'
 // rays and a white pinpoint core. fig.css drives every layer from one --lit value.
 const rays = 'M0 -11 Q.95 -.95 11 0 Q.95 .95 0 11 Q-.95 .95 -11 0 Q-.95 -.95 0 -11Z';
 const subRays = 'M0 -7 Q.7 -.7 7 0 Q.7 .7 0 7 Q-.7 .7 -7 0 Q-.7 -.7 0 -7Z';
-// R17 (Neon §4): "All 3 layers" is a PAC triad (planning / acting / controlling dots on
+// R17 (design spec §4): "All 3 layers" is a PAC triad (planning / acting / controlling dots on
 // a page-coloured disc), so gold stays exclusive to the Dec 2026 lit stars.
 const triad = '<circle class="f2g-triad-back" r="7.8"/>' +
   '<circle class="f2g-triad-p" cy="-3.2" r="2.55"/>' +
@@ -144,7 +144,7 @@ function buildArt(svg, data, geometry) {
   const tracks = all('.tl-track').map(path => ({ path, length: path.getTotalLength() }));
   const pulse = svgEl('g', { class: 'f2g-pulse' });
   ink.after(pulse);
-  // R13 (PI: "每个枝的亮点滑动做成3个枝一起动"): after the sweep, every trunk carries
+  // R13 (review: "每个枝的亮点滑动做成3个枝一起动"): after the sweep, every trunk carries
   // its own glint and the three travel together, start to end on one clock, instead of
   // taking turns. Each glint is in its trunk's colour and dims with that trunk under a
   // PAC spotlight. Tracks are sampled once so a frame never calls getPointAtLength.

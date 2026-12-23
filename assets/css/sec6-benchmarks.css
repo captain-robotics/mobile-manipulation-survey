@@ -1319,7 +1319,7 @@ html[data-theme="dark"] .s6-bench-table td.s6-mcell.is-hit {
 #panel-bench .clean-table.is-all11 :is(th, td) { padding: 6px 4px; font-size: 11.4px; }
 #panel-bench .clean-table.is-all11 .cov-dot { width: 10px; height: 10px; }
 
-/* ---------- Module 3: Fig. 13 — radar with seven open lists (R30, Neon direction) ----------
+/* ---------- Module 3: Fig. 13 — radar with seven open lists (R30, design direction) ----------
    Two data hues only (agent / non-agent); everything else is ink or the site accent. */
 .s6-radar-figure {
   margin: 16px 0 0;
@@ -1815,13 +1815,13 @@ button.s6-row-name:focus-visible { outline: 2px solid var(--accent); outline-off
 }
 
 /* ==========================================================================
-   R16 (Neon impeccable review) — §6 presentation layer
+   R16 (design review) — §6 presentation layer
    ========================================================================== */
 
 /* #1 Text inks, split from the graphic colours in sec6-benchmarks.js.
    Graphic hexes (rings, bubbles, dots, bars) stay unchanged; any coloured
    TEXT reads one of these tokens. All >= 4.5:1 on the surfaces they sit on
-   (card / panel / tooltip / 13-14% tints), light and dark. Neon's values,
+   (card / panel / tooltip / 13-14% tints), light and dark. The spec values,
    except Stability, Quadrupedal and Mixed light inks, darkened so they also
    pass on their 13-14% tinted chips. */
 :root {

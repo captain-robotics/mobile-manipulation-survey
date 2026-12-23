@@ -1,5 +1,5 @@
 /* Figure 1 · native three-column overview with a guided camera.
-   Every colour is a site token (Neon R6 §0 / §G); new-palette tokens fall
+   Every colour is a site token (design spec R6 §0 / §G); new-palette tokens fall
    back to tokens that already exist so the swap and dark theme just work. */
 .ifig-fig1 {
   --f1-card: var(--card, var(--box));
@@ -692,7 +692,7 @@
   .ifig-fig1 .f1-rail { gap: 2px; }
   .ifig-fig1 .f1-title { font: 500 11px/1.5 var(--font-sans); }
 }
-/* Phone: no camera zoom (PI, 2026-12-21). Instead of shrinking the whole stage to
+/* Phone: no camera zoom (review, 2026-12-21). Instead of shrinking the whole stage to
    ~0.28x, the viewport becomes a sideways-pannable window: fig.js keeps the stage at
    >= 676 px wide (~0.56x), sizes .f1-sizer to it (that sets the window height,
    ~400 px), and pans to each step's region unless the reader has just panned. */

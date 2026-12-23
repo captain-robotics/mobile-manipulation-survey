@@ -1,5 +1,5 @@
 /* ==========================================================================
-   R6 page chrome (PI round 6 · M4) — loaded right after styles.css.
+   R6 page chrome (review round 6 · M4) — loaded right after styles.css.
    Act openers + masthead act rail (§C), boxed chips (§D), continuous
    Acts III/IV (§E), evaluation overview (§F), wide captions (§I),
    text components (§J). Tokens come from styles.css (§0).
@@ -242,7 +242,7 @@ html[data-theme="dark"] .act-nav-pill.is-current :is(.an-num, .an-lbl) { color: 
   font-weight: 600;
   box-shadow: none;
 }
-/* R16 (Neon a): dark selected state uses the same calm accent-soft grammar as light. */
+/* R16 (design spec a): dark selected state uses the same calm accent-soft grammar as light. */
 html[data-theme="dark"] .sel-btn.active,
 html[data-theme="dark"] .sel-btn[aria-pressed="true"] {
   background: var(--accent-soft);
@@ -360,7 +360,7 @@ html[data-theme="dark"] .boundary-tabs .sel-btn[data-st].active { color: var(--i
 #data .tab-panel,
 #representations .tab-panel { display: block; opacity: 1; transform: none; }
 .act-handoff { display: none !important; }
-/* R17: part-bar look lives in styles.css (Neon §7 segmented rail); the active tile stays clickable to re-jump. */
+/* R17: part-bar look lives in styles.css (design spec §7 segmented rail); the active tile stays clickable to re-jump. */
 html[data-bar="b"] .partbar-tab.is-active { cursor: pointer; }
 .act-partbar .folio-fallback .sel-btn { text-decoration: none; }
 
@@ -771,7 +771,7 @@ html[lang="zh-CN"] .clean-figure figcaption { font-size: 13px; line-height: 1.72
 
 .sc-row {
   display: grid;
-  /* R17 (Neon §5): Lens · Organizes-by · three coordination columns */
+  /* R17 (design spec §5): Lens · Organizes-by · three coordination columns */
   grid-template-columns: minmax(144px, 1.05fr) minmax(200px, 1.85fr) 128px 132px 176px;
   gap: 0 14px;
   align-items: center;
@@ -843,7 +843,7 @@ html[data-theme="dark"] .sc-mark.is-partial { color: #93A7C4; }
 html[data-theme="dark"] .sc-mark.is-no { color: color-mix(in srgb, var(--muted) 56%, transparent); }
 
 /* Sole accent mark: This survey · Cross-function (PAC) column; its other two
-   checks stay plain, in accent ink (Neon R17 §5). */
+   checks stay plain, in accent ink (design spec R17 §5). */
 .sc-row.is-ours .sc-mark.is-yes:not(.is-accent) { color: var(--accent-text); opacity: 1; }
 .sc-mark.is-yes.is-accent {
   width: 26px;
@@ -987,7 +987,7 @@ html[data-theme="dark"] .sc-row.is-ours {
 .editorial-insight-kicker {
   display: inline-block;
   margin-bottom: 6px;
-  font: 600 12px/1.2 var(--font-sans); /* R7 Neon: one in-article kicker voice (was 11px mono uppercase) */
+  font: 600 12px/1.2 var(--font-sans); /* R7 design spec: one in-article kicker voice (was 11px mono uppercase) */
   letter-spacing: 0;
   text-transform: none;
   color: var(--insight-text, var(--insight-tone));
@@ -1057,7 +1057,7 @@ html[lang^="zh"] .editorial-insight-kicker { letter-spacing: 0.02em; }
   .hairline-3col.stacks-takeaways { grid-template-columns: 1fr; gap: 10px; }
 }
 
-/* Act openers' prose lead sits directly under the heading (§J, PI #10, #14). */
+/* Act openers' prose lead sits directly under the heading (§J, review #10, #14). */
 .article-section > .act-marker + h2 + .prose { margin-bottom: 22px; }
 
 /* Gap card matrix: which settings report each paradigm (from the Fig. 13 data). */
@@ -1088,7 +1088,7 @@ html[lang^="zh"] .editorial-insight-kicker { letter-spacing: 0.02em; }
    Lazy modules mount as they come into view, so plain document flow is calmer. */
 html, body { overflow-anchor: none; }
 
-/* Neon R6 review — nice-to-haves */
+/* design review R6 — nice-to-haves */
 /* Act openers carry their own top bar; drop the section hairline above them. */
 .article-section + .article-section:has(> .act-marker) { border-top: 0; padding-top: 32px; }
 /* Phone: centre the bookmark icon when the label is hidden. */

@@ -539,7 +539,7 @@ const I18N = {
     copySavedBib: 'Copy All BibTeX',
     downloadBib: '.bib',
     clearSaved: 'Clear',
-    // R6 copy (Claude, 2026-12-21)
+    // R6 copy (2026-12-21)
     actTheme1: "When coordination is essential",
     actTheme2: "Who in the system coordinates",
     actTheme3: "Where coordination is learned from",
@@ -658,7 +658,7 @@ const I18N = {
     evalTake3B: "Agents lead on BEHAVIOR-1K (60.8% vs. 41.2%), RoboCasa-Mem (24.2% vs. 16.2%), and EBench Mix (46.2% vs. 44.6%). Rankings apply only within a setting, and entries differ in task sets, control interfaces, and data sources.",
     evalTake4H: "What would help",
     evalTake4B: "Evaluate base stability and manipulation accuracy throughout execution, together with recovery rates under perturbations of increasing magnitude—a more direct assessment of whole-body coordination.",
-    // R6 same-pose copy (Claude)
+    // R6 same-pose copy
     samePoseKicker: "Interactive · same gripper pose, different bodies",
     samePoseTitle: "One gripper pose, four whole-body postures",
     samePoseLead: "Put the gripper on the same handle, in exactly the same pose, and the robot still has more than one way to stand. The four whole-body postures below all reach the same grasp: the base stops in a different place, the lift rises to a different height, the waist leans forward by a different amount, and the arm bends differently. <strong>A task-space action only says where the gripper must end up</strong>, so which of the four to use is left to the whole-body controller. <strong>A joint-space action sets every joint angle itself</strong>, so the policy has already picked one of them.",
@@ -1007,7 +1007,7 @@ const I18N = {
     copySavedBib: '复制全部 BibTeX',
     downloadBib: '下载 .bib',
     clearSaved: '清空',
-    // R6 copy (Claude, 2026-12-21)
+    // R6 copy (2026-12-21)
     actTheme1: "何时需要全身协同",
     actTheme2: "由谁来协同",
     actTheme3: "从哪里学会协同",
@@ -1125,7 +1125,7 @@ const I18N = {
     evalTake3B: '智能体方法在 BEHAVIOR-1K（60.8% vs. 41.2%）、RoboCasa-Mem（24.2% vs. 16.2%）与 EBench Mix（46.2% vs. 44.6%）三项上均领先；但排名只在各自设置内有效，而且不同系统用的任务集、控制接口和训练数据都不一样，领先优势很难单纯归功于某一项设计。',
     evalTake4H: "下一步",
     evalTake4B: '在执行全程同步考察底盘稳定性与操作精度，并测试扰动逐步增强时的恢复率，才能更直接地衡量全身协同。',
-    // R6 same-pose copy (Claude)
+    // R6 same-pose copy
     samePoseKicker: '交互演示 · 同一夹爪位姿，不同身体构型',
     samePoseTitle: '同一夹爪位姿，四种全身姿态',
     samePoseLead: '让机器人把夹爪放到同一个把手上、摆成完全相同的姿态，它的站法也不止一种。下面四种全身姿态抓的都是同一处：底盘停的位置不同，升降柱抬到不同高度，腰部前倾的幅度不同，手臂弯曲的方式也不同。<strong>任务空间动作只规定夹爪最终要到哪里</strong>，四种站法选哪一种，交给全身控制器去定；<strong>关节空间动作则直接给出每个关节的角度</strong>，等于策略自己已经选定了其中一种。',
@@ -3187,7 +3187,7 @@ function applyLanguage(lang) {
 window.MM_I18N_GET = () => ({ lang: CURRENT_LANG, dict: I18N[CURRENT_LANG] });
 
 /* ---------- Act part switcher (Acts III and IV): compact sticky part bar + slim hand-off ----------
-   Louie: the folio cards were too tall and too far from the figures. One slim bar now rides
+   The folio cards were too tall and too far from the figures. One slim bar now rides
    under the masthead for the whole act, so the switch always sits right above the figure. */
 const ACT_FOLIOS = {
   data: {
@@ -3250,8 +3250,8 @@ function folioIdx(i) { return String(i + 1).padStart(2, '0'); }
 
 function initActFolios() {
   const reduce = prefersReducedMotion();
-  // Louie chose the editorial chapter index (variant B); the CSS keys off data-bar.
-  // R6 (PI #16, #17): every part stays in the page in reading order; the bar is a
+  // This is the editorial chapter index (variant B); the CSS keys off data-bar.
+  // R6 (review #16, #17): every part stays in the page in reading order; the bar is a
   // scroll-spy that follows the reader and jumps to a part's opener on click.
   document.documentElement.dataset.bar = 'b';
   document.querySelectorAll('.act-partbar[data-folio]').forEach(host => {
@@ -3364,7 +3364,7 @@ function isPartbarStuck(st) {
   const sentinel = st.host.previousElementSibling;
   const top = sentinel ? sentinel.getBoundingClientRect().bottom : st.host.getBoundingClientRect().top;
   const sec = st.section.getBoundingClientRect();
-  // Stay a slim capsule until the act has scrolled off entirely (Neon R6 review).
+  // Stay a slim capsule until the act has scrolled off entirely (design review R6).
   return top < partbarTop(st) && sec.bottom > 0;
 }
 
@@ -3399,7 +3399,7 @@ function activateFolio(st, i) {
   host.querySelectorAll('.pb-ticks i').forEach((t, j) => t.classList.toggle('on', j === i));
 }
 
-/* ---------- R6 page chrome: act rail + act openers (PI #9) ----------
+/* ---------- R6 page chrome: act rail + act openers (review #9) ----------
    The masthead carries a six-act rail (dropdown below 1080 px); the current act
    follows the scroll and every pill jumps to its act opener. */
 const R6_LOCAL = {
@@ -3516,7 +3516,7 @@ function initActRail() {
   paintBtn();
 }
 
-/* ---------- R6 evaluation overview (PI #18, #19) ----------
+/* ---------- R6 evaluation overview (review #18, #19) ----------
    Five dimensions (counts from Table 1 data), seven capabilities in the three
    clusters the paper argues for (best results from the Fig. 13 data), and the
    take-aways. Cards jump to Table 1 / Fig. 13 and select the matching view. */

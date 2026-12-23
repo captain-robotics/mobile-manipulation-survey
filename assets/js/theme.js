@@ -331,7 +331,7 @@
     }
 
     function sync() {
-      // PI (2026-12-21): no page-background starfield; the "漫天繁星" request
+      // review (2026-12-21): no page-background starfield; the "漫天繁星" request
       // was about the stars inside Fig. 2 and the industry timeline.
       if (!PAGE_STARFIELD) return;
       if (theme === 'dark') {

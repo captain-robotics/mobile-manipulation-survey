@@ -111,7 +111,7 @@
   & .f9-scene { display:grid; flex:1; align-content:center; }
   & .f9-footer {
     background:var(--panel); border:1px solid var(--rail); padding:12px 16px; margin-top:12px;
-    border-radius:8px; display:grid; align-items:center; grid-template-columns:minmax(0,1fr); gap:16px; /* R8: t1–t4 thread removed (Louie) */
+    border-radius:8px; display:grid; align-items:center; grid-template-columns:minmax(0,1fr); gap:16px; /* R8: t1–t4 thread removed */
   }
   & .f9-paper { color:var(--ink-body); font:450 13.5px/1.55 var(--font-sans); text-wrap:pretty; }
   & .f9-paper b { border:1px solid var(--stroke); border-radius:4px; background:var(--box); padding:1px 5px; margin-right:5px; font:var(--mono-xs); color:var(--muted); }
@@ -431,7 +431,7 @@
   }
 }
 
-/* R8 (Louie): stage 04 was ~220px taller than the other stages, and its robot column
+/* R8: stage 04 was ~220px taller than the other stages, and its robot column
    stretched into empty space. Above 760px the robot data becomes a slim strip
    (label | align frames | unify action space) and the two human-data pairs sit
    side by side, so stage 04 is about as tall as stage 06. Below 760px nothing changes. */

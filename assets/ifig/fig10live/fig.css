@@ -250,12 +250,12 @@ html[data-theme="dark"] .ifig-fig10live .ac-direct-lead { border-bottom-color: #
 .ifig-fig10live .ac-portrait { background: var(--ac-portrait-bg); }
 html[data-theme="dark"] .ifig-fig10live { --ac-portrait-bg: #233046; }
 
-/* R8 (Neon): the white-ground mini robots used multiply and vanished on the night card.
+/* R8 (design spec): the white-ground mini robots used multiply and vanished on the night card.
    Give them the light figure mat instead (no padding, so the % joint dots stay registered). */
 html[data-theme="dark"] .ifig-fig10live .ac-mini {
   mix-blend-mode: normal;
   background: var(--fig-mat, #EFF3F8);
   border-radius: 6px;
-  filter: brightness(.92) contrast(1.02); /* R16 #6 (Neon): the white thumbnails cover the mat */
+  filter: brightness(.92) contrast(1.02); /* R16 #6 (design spec): the white thumbnails cover the mat */
 }
 html[data-theme="dark"] .ifig-fig10live .ac-mini img { border-radius: 6px; }

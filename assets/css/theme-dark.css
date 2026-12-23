@@ -20,7 +20,7 @@ html[data-theme="dark"] body { background: transparent; }
   opacity: 0;
   transition: opacity 360ms ease;
 }
-#nightStarfield { display: none; } /* page starfield removed (PI, 2026-12-21) */
+#nightStarfield { display: none; } /* page starfield removed (review, 2026-12-21) */
 html[data-theme="dark"] :is(.monograph-cover, .reading-shell, .site-footer) {
   position: relative;
   z-index: 1;
@@ -95,8 +95,8 @@ html[data-theme="dark"] :where(a, button, summary, input, select, textarea, [tab
 html[data-theme="dark"] { scrollbar-color: var(--stroke) var(--page); }
 html[data-theme="dark"] input[type="range"] { accent-color: var(--accent); }
 
-/* Neon R6 review: calm the light sub-illustration inside Fig. 1 on dark. */
+/* design review R6: calm the light sub-illustration inside Fig. 1 on dark. */
 html[data-theme="dark"] .ifig-fig1 .f1-obs-art { filter: brightness(0.90) contrast(1.04); }
 
-/* R8 (Neon): the act rule was a near-white line in night mode and washed out the blue notch. */
+/* R8 (design spec): the act rule was a near-white line in night mode and washed out the blue notch. */
 html[data-theme="dark"] .act-marker { border-top-color: color-mix(in srgb, var(--ink) 28%, var(--stroke)); }

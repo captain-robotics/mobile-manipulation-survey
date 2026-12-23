@@ -1,5 +1,5 @@
 /* ==========================================================================
-   R7 polish — taste-skill + impeccable detail pass (Claude + Neon).
+   R7 polish — detail pass.
    Refinement only: no layout, palette or content changes. Loaded last.
    ========================================================================== */
 
@@ -71,7 +71,7 @@ h1, h2, h3, h4, h5,
 .fig-lbl, .clean-figure figcaption .fig-lbl { word-spacing: 0.12em; }
 
 /* ==========================================================================
-   R8 — layout & colour micro-tuning (Neon R8_LAYOUT_COLOUR.md)
+   R8 — layout & colour micro-tuning (layout and colour spec)
    ========================================================================== */
 
 /* L3: the part bar already shows 01/02 on the tabs and dash ticks on the right; drop the "1 / 2" text. */

@@ -223,7 +223,7 @@ function makeChart(chart, model, zh, compact, describe, selected) {
     const [x, y] = point((hub + base) / 2, (a + b) / 2);
     // The teleoperation wedge is the narrow one; the paper sets it a size smaller.
     const narrow = b - a < tau / 5;
-    // Neon R12 M7.1/M7.2: compact labels use the short source names; Sensorized is set smaller so it clears the ring.
+    // design spec R12 M7.1/M7.2: compact labels use the short source names; Sensorized is set smaller so it clears the ring.
     const title = compact ? [zh ? chinese[s] : short[s]] : zh ? [wedgeZh[s]] : wedgeNames[s];
     const size = compact ? (zh ? 32 : 36) : narrow ? 27 : s === 2 ? 26.5 : 33;
     lines(sector, x, y, [
@@ -451,7 +451,7 @@ function makeSphere(canvas, model) {
     for (const d of drawOrder) {
       const {x,y,z,angle:a} = d, depth = (z+1)/2;
       const untimed = d.hours == null;
-      // Louie prefers the first flight (before the R1 review): timed faces
+      // Keep the first flight: timed faces
       // dock at the inner ring while untimed faces fly into their tray cards.
       const spread = morph((ms - 120*a/tau)/700);
       const flight = (ms - 500 - 350*a/tau)/1200;
@@ -467,7 +467,7 @@ function makeSphere(canvas, model) {
       let py = mix(mid+y*globe, chartY-orbit*Math.cos(a),spread);
       if (t && toTray) {
         const {tx,ty} = d;
-        // Keep each arc's apex below the tray header (Neon R5a).
+        // Keep each arc's apex below the tray header (design spec R5a).
         const lift = (a < Math.PI ? 58 : 88)*zoom*2;
         const bx = mix(px,tx,.55), by = Math.max(d.minBy ?? -Infinity, mix(py,ty,.5) - lift);
         // Draw only the leading portion of the curve from the moving tile.

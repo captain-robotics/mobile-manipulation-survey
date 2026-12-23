@@ -1,5 +1,5 @@
 /* ==========================================================================
-   R9 chrome — PI review of 21 Dec (Neon R9_SPECS §A1–A6, Opus W1).
+   R9 chrome — review of 21 Dec (spec §A1–A6).
    Loaded after r7-polish.css. The hero stylesheets (games.css, hero-hint.css)
    load later inside <body>, so hero rules here carry #coverHero for weight.
    ========================================================================== */
@@ -26,7 +26,7 @@ html[data-line-relax="1"]    { --leading-add: 0.16; }
 #coverHero .cover-tldr {
   box-sizing: border-box;
   width: 100%;
-  max-width: 760px; /* Neon 720px; widened for the 21 Dec copy (coordinator OK) */
+  max-width: 760px; /* design spec 720px; widened for the 21 Dec copy */
   margin: 28px auto 0;
   padding: 18px 0 0;
   border-top: 1px solid var(--line);
@@ -152,7 +152,7 @@ html[data-theme="dark"] #coverHero .csc-arrow {
 /* ---------- Short desktop screens (after §A1 rhythm and §A2 so these win) ---------- */
 /* Desktop screens up to 920px tall (1440x900, 1280x800): tighter rhythm so the
    21 Dec TL;DR and the scroll hint share the first screen; <= 860px tall also
-   takes Neon's 1280 type row. */
+   takes the spec's 1280 type row. */
 @media (min-width: 1024px) and (max-height: 920px) {
   #coverHero .cover-tldr { margin-top: 18px; padding-top: 13px; column-gap: 14px; }
   #coverHero.cover-inner { padding-top: clamp(18px, 3vh, 40px); padding-bottom: 12px; gap: 14px; }
@@ -187,7 +187,7 @@ html[data-theme="dark"] #coverHero .csc-arrow {
    space, so justified English opened gaps of 2.4-2.7x a normal space in the
    TL;DR and abstract at 1440 and >1.5x in 20 of 39 prose blocks (32 of 39 at
    960), even with hyphenate-limit-chars 5 2 2.
-   English justification follows the PI request (item 3; coordinator decision, gaps accepted). */
+   English justification follows the review request (item 3; gaps accepted). */
 @media (min-width: 640px) {
   html:not([lang^="zh"]) :is(#abstract > .prose, .prose, .ql-lead, #coverHero .cover-tldr-body, .editorial-insight p, .eval-band-why, .eval-why-bar, .ledger-lead) {
     text-align: justify;
@@ -267,8 +267,8 @@ html[lang^="zh"] .toc-list a { line-height: 1.42; }
 .toc-list li.toc-divider a.active,
 .toc-list li.toc-divider ~ li a.active { color: var(--accent-text); }
 .toc-progress-pct { font-size: 12px; }
-/* Neon: <= 860px tall; widened to 920px so 1440x900 fits with Act IV open (EN).
-   R16 (Neon #5): widened to 940px, plus a tighter tier for 1440x800-class screens,
+/* design spec: <= 860px tall; widened to 920px so 1440x900 fits with Act IV open (EN).
+   R16 (design spec #5): widened to 940px, plus a tighter tier for 1440x800-class screens,
    so every entry down to Appendix D shows with any act expanded (EN and ZH). */
 @media (min-width: 960px) and (max-height: 940px) {
   .toc-list a,
@@ -485,7 +485,7 @@ html[data-theme="dark"] .rp-seg button[aria-pressed="true"] { background: var(--
   .nav-text-btn { width: 34px; height: 34px; min-width: 34px; padding: 0; }
 }
 /* One more masthead button: the brand words leave earlier, and the Reading
-   List icon goes to Neon's 34px square, so [mark][act][list][Aa][EN|中文][moon] fit. */
+   List icon goes to the spec's 34px square, so [mark][act][list][Aa][EN|中文][moon] fit. */
 @media (max-width: 639.98px) {
   .masthead .brand > a:not(.brand-mark) { display: none; }
 }
@@ -571,7 +571,7 @@ html[data-line-relax][lang^="zh"] .clean-figure figcaption { line-height: calc(1
 html[data-line-relax] .table-note { line-height: calc(1.68 + var(--leading-add)); }
 html[data-line-relax] :is(.q-triptych-body, .hairline-3col p, .eval-takeaway-body) { line-height: calc(1.62 + var(--leading-add)); }
 
-/* Neon R9 review M1: one flush control rail on phones (34px, 32px below 375px). */
+/* design review R9 M1: one flush control rail on phones (34px, 32px below 375px). */
 @media (max-width: 500px) {
   .lang-pill { height: 34px; }
   .lang-pill button { font-size: 11.5px; }
@@ -583,7 +583,7 @@ html[data-line-relax] :is(.q-triptych-body, .hairline-3col p, .eval-takeaway-bod
   .masthead-act-btn { height: 32px; padding: 0 6px; font-size: 11px; gap: 4px; }
   .lang-pill { height: 32px; }
 }
-/* Neon R9 review N1: keep the bold term in the TL;DR unhyphenated. */
+/* design review R9 N1: keep the bold term in the TL;DR unhyphenated. */
 #coverHero .cover-tldr-body strong { -webkit-hyphens: none; hyphens: none; }
 
 /* ==========================================================================
@@ -689,7 +689,7 @@ html[data-theme="dark"] #coverHero .ca-notes { color: #9AA8BD; }
 }
 
 /* ==========================================================================
-   §R11 Self-contained monograph home screen (Neon spec 2026-12-21):
+   §R11 Self-contained monograph home screen (design spec 2026-12-21):
    emblems reunited under affiliations (E2), inline PAC signature under
    subtitle, hairline-grounded 3-game showcase, full-viewport framing on
    desktop so Abstract starts strictly below the fold.
@@ -784,7 +784,7 @@ html[lang="zh-CN"] #coverHero .cover-display-main.cover-display-main {
   #coverHero .ca-affils.ca-affils,
   #coverHero .ca-notes.ca-notes { font-size: calc(14px * var(--text-scale)); line-height: 1.45; }
 }
-/* R17 (Neon §1): sized by crest height, not strip width, so the optical crest size is
+/* R17 (design spec §1): sized by crest height, not strip width, so the optical crest size is
    predictable per breakpoint; per-crest optical scales live in the SVG (index.html).
    Dark keeps the same crest height and grows the glass plate around it (content-box). */
 #coverHero .cover-emblems-row {
@@ -1011,7 +1011,7 @@ html[data-theme="dark"] .games-home .games-eyebrow-title::before {
 }
 
 /* ==========================================================================
-   R16 (Neon #7): door demo (§1) toolbar joins the 8px .ifig-btn/.ifig-seg control
+   R16 (design spec #7): door demo (§1) toolbar joins the 8px .ifig-btn/.ifig-seg control
    grammar. The door module's own CSS (assets/ifig/doorview/fig.css) sets 999px
    pills; the #door-demo scope outranks it without editing that file. Stance
    colours on the active button are unchanged.

@@ -81,7 +81,7 @@
 .ifig-fig4expand .fx-chip-no {
   font: 600 11px/1 var(--font-mono);
   font-variant-numeric: tabular-nums;
-  color: var(--dark); /* R16 #1 (Neon): AA on the resting chip */
+  color: var(--dark); /* R16 #1 (design spec): AA on the resting chip */
   opacity: 1;
 }
 .ifig-fig4expand .fx-chip-src { font-weight: 620; }
@@ -107,7 +107,7 @@
 }
 .ifig-fig4expand.is-touring .fx-chip.is-touring .fx-chip-bar { opacity: .85; }
 
-/* R17 (Neon §6A): tone-tinted readout bar between the toolbar and the scene —
+/* R17 (design spec §6A): tone-tinted readout bar between the toolbar and the scene —
    prompt at rest, result sentence (with a leading step tag) while merged. */
 .ifig-fig4expand .fx-readout {
   box-sizing: border-box;
@@ -416,7 +416,7 @@ html[lang^="zh"] .ifig-fig4expand .fx-readout { font-size: 15.5px; line-height: 
   }
   .ifig-fig4expand .fx-layer:enabled:hover .fx-name svg { transform: scale(1.08); }
 }
-/* R17 (Neon §6B): one toolbar row above 860 px; between 611 and 860 px the chips
+/* R17 (design spec §6B): one toolbar row above 860 px; between 611 and 860 px the chips
    keep row 1 and the transport right-aligns on row 2. */
 @container fig4 (min-width: 861px) {
   .ifig-fig4expand .fx-toolbar { flex-wrap: nowrap; gap: 8px; }
@@ -460,7 +460,7 @@ html[lang^="zh"] .ifig-fig4expand .fx-readout { font-size: 15.5px; line-height: 
   .ifig-fig4expand .fx-name svg { width: 26px; }
   .ifig-fig4expand .fx-duty { margin-top: 4px; }
   .ifig-fig4expand .fx-toolbar { margin-bottom: 9px; }
-  /* R17 (Neon §6B): stacked full-width chip rows, never truncated. */
+  /* R17 (design spec §6B): stacked full-width chip rows, never truncated. */
   .ifig-fig4expand .fx-steps { display: grid; grid-template-columns: 1fr; gap: 6px; width: 100%; }
   .ifig-fig4expand .fx-chip {
     width: 100%; height: 36px; padding: 0 11px;
@@ -483,7 +483,7 @@ html[lang^="zh"] .ifig-fig4expand .fx-readout { font-size: 15.5px; line-height: 
   .ifig-fig4expand .fx-chip { padding: 0 8px; font-size: 11.5px; }
 }
 
-/* R14 · Neon dark-theme notes. */
+/* R14 · dark-theme notes. */
 html[data-theme="dark"] .ifig-fig4expand { --ripple-op: .68; }
 html[data-theme="dark"] .ifig-fig4expand .fx-field [data-tone] { fill: color-mix(in srgb, var(--tone) 14%, var(--card)); }
 html[data-theme="dark"] .ifig-fig4expand .fx-grip {

@@ -11,7 +11,7 @@
   --f11-lat: var(--acting);
   --f11-lat-soft: color-mix(in srgb, var(--pastel-acting) 20%, var(--box));
   --f11-lat-ink: var(--acting-text, #0A6C7F); /* R7 M1: acting words */
-  /* R9 §B12 (PI item 18): softer z_t hub, still the teal hub of Section (c). */
+  /* R9 §B12 (review item 18): softer z_t hub, still the teal hub of Section (c). */
   --f11-zt-fill: #E2F1F4;
   --f11-zt-line: #5AA9B8;
   --f11-zt-ink: #0E6273;

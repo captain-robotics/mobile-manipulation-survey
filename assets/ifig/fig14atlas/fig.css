@@ -25,7 +25,7 @@ html[data-theme="dark"] .ifig-fig14atlas [data-level="1"] { --tone: color-mix(in
 .ifig-fig14atlas .ifig-group { flex-wrap: nowrap; min-width: 0; gap: 5px; }
 .ifig-fig14atlas .ifig-dot { background: var(--level, var(--band)); width: 7px; height: 7px; }
 .ifig-fig14atlas .ifig-chip {
-  border-radius: 8px; /* R16 Neon #7: shared 8px control grammar (was 20px pill) */
+  border-radius: 8px; /* R16 design spec #7: shared 8px control grammar (was 20px pill) */
   padding: 0 9px;
   font: 500 12.5px/1 var(--font-sans);
   gap: 5px;
@@ -35,7 +35,7 @@ html[data-theme="dark"] .ifig-fig14atlas [data-level="1"] { --tone: color-mix(in
   border-color: var(--band, var(--ink));
   background: color-mix(in srgb, var(--band, var(--ink)) 7%, var(--box));
 }
-/* R16 Neon #7: "All" (no sector band) uses the site's accent active-chip token. */
+/* R16 design spec #7: "All" (no sector band) uses the site's accent active-chip token. */
 .ifig-fig14atlas .atlas-sectors .ifig-chip[data-sector=""][aria-pressed="true"] {
   color: var(--accent-text);
   border-color: var(--accent);

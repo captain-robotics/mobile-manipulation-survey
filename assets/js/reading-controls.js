@@ -1,4 +1,4 @@
-/* R9 reading controls (Neon R9_SPECS §A6, PI item 8: "加入可调字体大小等功能，方便年纪大的看").
+/* R9 reading controls (spec §A6, review item 8: "加入可调字体大小等功能，方便年纪大的看").
  *
  *   text size     100% / 112% / 125% / 140%  -> html[data-text-scale] (absent at 100%)
  *   line spacing  Standard / Relaxed         -> html[data-line-relax="1"]
@@ -18,7 +18,7 @@
   var root = document.documentElement;
 
   // Labels: "Text size", "Default size" and their ZH come from the R9-W1 task;
-  // the spacing labels and the button's combined label from Neon §A6.
+  // the spacing labels and the button's combined label from design spec §A6.
   var L = {
     en: { trigger: 'Text size and spacing', size: 'Text size', reset: 'Default size', lead: 'Line spacing', std: 'Standard', relax: 'Relaxed' },
     zh: { trigger: '字号与行距', size: '字号', reset: '默认字号', lead: '行距', std: '标准', relax: '宽松' },

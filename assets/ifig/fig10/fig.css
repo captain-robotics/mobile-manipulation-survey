@@ -60,7 +60,7 @@ html[data-theme="dark"] .ifig-fig10 .ifig-readout > div:last-child span { color:
 }
 .ifig-fig10 .frames-annotations .selected text {font-weight:680;fill:var(--accent-text)}
 .ifig-fig10 .frames-annotations .letter {font: 550 clamp(11px,1.2cqi,13px)/1 var(--font-mono);stroke-width:3}
-/* R9 §B11 (PI item 17): standard RGB axes, x red, y green, z blue, as in the caption. */
+/* R9 §B11 (review item 17): standard RGB axes, x red, y green, z blue, as in the caption. */
 .ifig-fig10 .frames-annotations .x {color:#DC2626}
 .ifig-fig10 .frames-annotations .y {color:#15803D}
 .ifig-fig10 .frames-annotations .z {color:#2563EB}

@@ -125,10 +125,10 @@ const DIR = [1, -1, -1];
 const clamp = x => Math.max(0, Math.min(1, x));
 const arrow = `<svg class="fx-arrow" viewBox="0 0 16 16"><path d="M8 2v12M3 9l5 5 5-5"/></svg>`;
 
-// R14 (PI: "上中下各点两次"): a guided tour taps the top, middle and bottom
-// modules twice each (merge, then split). Neon spec: travelling touch-dot + ripple,
+// R14 (review: "上中下各点两次"): a guided tour taps the top, middle and bottom
+// modules twice each (merge, then split). design spec: travelling touch-dot + ripple,
 // numbered step chips with a progress bar, a readout strip under the scene.
-// R17 (Neon §6): chips read "01 Planning agent → Acting"; the readout is a tinted
+// R17 (design spec §6): chips read "01 Planning agent → Acting"; the readout is a tinted
 // bar between the toolbar and the scene with a leading step tag.
 function markup() {
   return `<div class="fx-toolbar">
@@ -313,7 +313,7 @@ export function mount(container, opts = {}) {
       el.dataset.tone = moving && (selected === owner || point > 0) ? owner : '';
     });
 
-    // Neon R14 (e3): the row that takes no part in the merge steps back.
+    // design spec R14 (e3): the row that takes no part in the merge steps back.
     const quietRow = 3 - owner - target;
     const quiet = 1 - .48 * clamp((p - .3) / .5);
     layers.forEach((el, i) => {
@@ -489,7 +489,7 @@ export function mount(container, opts = {}) {
 
   // ---------------------------------------------------------------- guided tour
   // Per step: glide 360 ms → tap (merge at +160 ms) → hold → tap (split at +150 ms)
-  // → 650 ms breath. Holds follow the length of each method line (Neon R14 b).
+  // → 650 ms breath. Holds follow the length of each method line (design spec R14 b).
   const HOLD = [2300, 2600, 2900];
   const GLIDE = 360, PRESS = 280, PRESS2 = 260, BREATH = 650, FADE = 300;
   const stepLength = i => GLIDE + PRESS + HOLD[i] + PRESS2 + (i === 2 ? FADE : BREATH);

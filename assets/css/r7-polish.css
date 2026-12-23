@@ -85,7 +85,15 @@ html[data-bar="b"] .pb-ticks { margin-left: 0; }
 
 /* L5: optical alignment. */
 .inline-refs .ref-link { padding: 0 4px 0 0; }                 /* first ref sits on the paragraph's left edge */
-@media (max-width: 640px) { .brand a.brand-mark { margin-left: -4.5px; } } /* prism vertex on the content edge */
+
+/* Keep the chapter picker clear of the CR mark when the toolbar is crowded. */
+@media (max-width: 639.98px) {
+  .masthead .brand { flex: none; }
+  .masthead-center { flex: 1; container: chapter-picker / inline-size; }
+}
+@container chapter-picker (width < 121px) {
+  .masthead-act-btn .mab-num { display: none; }
+}
 
 /* C3: primary cover CTA reads text-only. */
 .cover-actions .action-btn.solid .btn-dot { display: none; }

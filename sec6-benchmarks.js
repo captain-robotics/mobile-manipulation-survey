@@ -170,241 +170,165 @@
   ];
 
   const GUIDE_CAPS = [
-    { num: '01', axisIdx: 6, en: 'Long-Horizon Planning',      zh: '长程规划', bench: 'BEHAVIOR-1K 2026', qEn: 'Sequence interdependent subgoals across rooms.',         qZh: '跨区域安排子目标并追踪长程执行。' },
-    { num: '02', axisIdx: 0, en: 'Active Perception',          zh: '主动感知', bench: 'RMMBench',         qEn: 'Move camera or base to resolve occlusion.',              qZh: '主动调整视角与站位以消除遮挡。' },
-    { num: '03', axisIdx: 1, en: 'Memory',                     zh: '记忆',     bench: 'RoboCasa-Mem',     qEn: 'Retain object states and workflow progress.',            qZh: '保留历史物体状态与跨步过程进度。' },
-    { num: '04', axisIdx: 2, en: 'Fine Manipulation',          zh: '精细操作', bench: 'HumanoidDojo-Dex', qEn: 'Control tight finger contacts and placement.',           qZh: '控制指尖接触，把物体放准。' },
-    { num: '05', axisIdx: 3, en: 'Whole-Body Coordination',    zh: '全身协同', bench: 'LocoMan',          qEn: 'Sync legs, torso, and arms under dynamic balance.',      qZh: '在姿态变化与载荷下协同维持全身平衡。' },
-    { num: '06', axisIdx: 4, en: 'Human–Robot Interaction',    zh: '人机交互', bench: 'Habitat 3.0',      qEn: 'Adapt division of labor to diverse partners.',           qZh: '响应伙伴意图动态调整协作分工。' },
-    { num: '07', axisIdx: 5, en: 'Generalization',             zh: '综合泛化', bench: 'EBench Mix',       qEn: 'Handle unseen objects, backgrounds, and instructions jointly.', qZh: '同时换物体、背景和指令说法。' },
+    { num: '01', axisIdx: 6, en: 'Long-Horizon Planning',      zh: '长程规划', bench: 'ManiSkill-HAB +3',  qEn: 'Sequence interdependent subgoals across rooms.',         qZh: '跨区域安排子目标并追踪长程执行。' },
+    { num: '02', axisIdx: 0, en: 'Active Perception',          zh: '主动感知', bench: 'RMMBench +1',       qEn: 'Move camera or base to resolve occlusion.',              qZh: '主动调整视角与站位以消除遮挡。' },
+    { num: '03', axisIdx: 1, en: 'Memory',                     zh: '记忆',     bench: 'HuMeGo +2',         qEn: 'Retain object states and workflow progress.',            qZh: '保留历史物体状态与跨步过程进度。' },
+    { num: '04', axisIdx: 2, en: 'Fine Manipulation',          zh: '精细操作', bench: 'MobileManiBench +1', qEn: 'Control tight finger contacts and placement.',           qZh: '控制指尖接触，把物体放准。' },
+    { num: '05', axisIdx: 3, en: 'Whole-Body Coordination',    zh: '全身协同', bench: 'QLM-Bench +9',      qEn: 'Sync legs, torso, and arms under dynamic balance.',      qZh: '在姿态变化与载荷下协同维持全身平衡。' },
+    { num: '06', axisIdx: 4, en: 'Human–Robot Interaction',    zh: '人机交互', bench: 'REAL-Bench +2',     qEn: 'Adapt division of labor to diverse partners.',           qZh: '响应伙伴意图动态调整协作分工。' },
+    { num: '07', axisIdx: 5, en: 'Generalization',             zh: '综合泛化', bench: 'Zero-HLM-Bench +7', qEn: 'Handle unseen objects, backgrounds, and instructions jointly.', qZh: '同时换物体、背景和指令说法。' },
   ];
 
-  const FAMILY_META = {
-    'Agent':                { color: '#4f46e5', en: 'Agent',      zh: '智能体',       tipEn: 'LLM / VLM Agent (Agent-based)',                 tipZh: '大模型智能体（智能体类）' },
-    'Hybrid system':        { color: '#10b981', en: 'Hybrid',     zh: '混合系统',     tipEn: 'Hybrid Agent + Policy system (Agent-based)',    tipZh: '智能体与策略混合系统（智能体类）' },
-    'WAM':                  { color: '#ea580c', en: 'WAM',        zh: 'WAM',          tipEn: 'World-Action Model (Non-agent)',                tipZh: '世界动作模型（非智能体）' },
-    'VLA':                  { color: '#3b82f6', en: 'VLA',        zh: 'VLA',          tipEn: 'Vision-Language-Action model (Non-agent)',      tipZh: '视觉-语言-动作模型（非智能体）' },
-    'Other learned policy': { color: '#eab308', en: 'Visuomotor', zh: '视觉运动策略', tipEn: 'Visuomotor imitation policy: DP, ACT (Non-agent)', tipZh: '视觉运动模仿策略：DP / ACT（非智能体）' },
-    'RL policy':            { color: '#ec4899', en: 'Others',     zh: '其他策略',     tipEn: 'Other learned skill policies: Plan-Pop, Learn-Single (Non-agent)', tipZh: '其他学习策略：Plan-Pop / Learn-Single（非智能体）' },
+  const V4_EMB_STYLE = {
+    W: { en: 'Wheeled',   zh: '轮式', bg: '#E2EEFA', fg: '#1C4678', darkBg: 'rgba(59,130,246,0.22)', darkFg: '#93C5FD' },
+    B: { en: 'Bipedal',   zh: '双足', bg: '#ECE5F9', fg: '#482E8A', darkBg: 'rgba(139,92,246,0.24)', darkFg: '#C4B5FD' },
+    Q: { en: 'Quadruped', zh: '四足', bg: '#FBEDDA', fg: '#804A0C', darkBg: 'rgba(245,158,11,0.22)', darkFg: '#FCD34D' },
+    M: { en: 'Mixed',     zh: '混合', bg: '#E8ECF0', fg: '#3B4957', darkBg: 'rgba(148,163,184,0.22)', darkFg: '#CBD5E1' },
   };
 
-  const RADAR_AXES = [
+  const CAP_STYLE = {
+    '(a)': { color: '#2861A4', tint: '#E3EEF9', titleFg: '#143D75', darkTint: 'rgba(40,97,164,0.22)', darkFg: '#93C5FD' },
+    '(b)': { color: '#6B42B0', tint: '#ECE4F9', titleFg: '#462373', darkTint: 'rgba(107,66,176,0.24)', darkFg: '#C4B5FD' },
+    '(c)': { color: '#117B94', tint: '#DDF0F7', titleFg: '#075063', darkTint: 'rgba(17,123,148,0.24)', darkFg: '#67E8F9' },
+    '(d)': { color: '#B33B63', tint: '#F9E1EA', titleFg: '#7D1B3B', darkTint: 'rgba(179,59,99,0.24)', darkFg: '#F9A8D4' },
+    '(e)': { color: '#157C5D', tint: '#DEF2EB', titleFg: '#0A513B', darkTint: 'rgba(21,124,93,0.24)', darkFg: '#6EE7B7' },
+    '(f)': { color: '#C06614', tint: '#FBEADF', titleFg: '#874006', darkTint: 'rgba(192,102,20,0.24)', darkFg: '#FDBA74' },
+    '(g)': { color: '#557D1E', tint: '#EAF3DB', titleFg: '#35510C', darkTint: 'rgba(85,125,30,0.24)', darkFg: '#BEF264' },
+  };
+
+  // Fig. 13 V4 Multi-Benchmark Fusion Dataset: 29 / 42 Table 1 benchmarks (32 settings) across 7 capabilities
+  // Clockwise from 12 o'clock: (b), (c), (d), (e), (f), (g), (a)
+  const RAW_RADAR_AXES = [
     {
       key: 'ap',
       code: '(b)',
-      dp: 2,
       en: 'Active Perception',
       zh: '主动感知',
       shortEn: 'Active Perception',
       shortZh: '主动感知',
-      bench: 'RMMBench',
-      citeId: 'sec5li2026rmmbench',
-      ifaceEn: 'Discrete skills',
-      ifaceZh: '离散技能原语',
-      headToHead: false,
-      bestAgent: 40.00,
-      bestNonAgent: null,
-      entries: [
-        { rank: 1, name: 'GPT-6-Astra',         family: 'Agent', group: 'agent', sr: 40.00 },
-        { rank: 2, name: 'Gemini-3-Flash',      family: 'Agent', group: 'agent', sr: 21.11 },
-        { rank: 3, name: 'Gemini-3-Pro',        family: 'Agent', group: 'agent', sr: 17.78 },
-        { rank: 4, name: 'Doubao-SEED-2.0-Pro', family: 'Agent', group: 'agent', sr: 11.11 },
-        { rank: 5, name: 'Gemini-2.5-Pro',      family: 'Agent', group: 'agent', sr: 10.00 },
-      ],
-      insightTitle: ['Map Removal Ablation (−8.9 pp)', '去掉 BEV 地图后的跌幅（−8.9 个百分点）'],
-      insightBars: [
-        { lbl: ['GPT-6-Astra (+BEV)', 'GPT-6-Astra（有图）'], val: 48.9, tone: 'agent' },
-        { lbl: ['GPT-6-Astra (No BEV)', 'GPT-6-Astra（无图）'], val: 40.0, tone: 'warn' },
-        { lbl: ['Gemini-3-Flash (+BEV)', 'Gemini-3-Flash（有图）'], val: 30.0, tone: 'muted' },
-        { lbl: ['Gemini-3-Flash (No BEV)', 'Gemini-3-Flash（无图）'], val: 21.1, tone: 'warn' },
+      rows: [
+        { name: 'RMMBench · No BEV',       emb: 'W', agent: 40.0, nonag: null, citeId: 'sec5li2026rmmbench' },
+        { name: 'REAL-Bench · FODP',       emb: 'W', agent: 30.4, nonag: null, citeId: 'realbench' },
       ],
     },
     {
       key: 'mem',
       code: '(c)',
-      dp: 1,
       en: 'Memory',
       zh: '记忆',
       shortEn: 'Memory',
       shortZh: '记忆',
-      bench: 'RoboCasa-Mem',
-      citeId: 'sec5chen2026robocasamem',
-      ifaceEn: '13-D actions at 20 Hz',
-      ifaceZh: '20 Hz 13 维连续动作',
-      headToHead: true,
-      bestAgent: 24.2,
-      bestNonAgent: 16.2,
-      entries: [
-        { rank: 1, name: 'HMAP',        family: 'Hybrid system',        group: 'agent',    sr: 24.2 },
-        { rank: 2, name: 'π0.5',        family: 'VLA',                  group: 'nonagent', sr: 16.2 },
-        { rank: 3, name: 'DP',          family: 'Other learned policy', group: 'nonagent', sr: 2.0 },
-        { rank: 3, name: 'MemER-style', family: 'Hybrid system',        group: 'agent',    sr: 2.0 },
-        { rank: 5, name: 'ACT',         family: 'Other learned policy', group: 'nonagent', sr: 0.0 },
-      ],
-      insightTitle: ['Single-Task Skew: TempReport Effect', '单任务拉动：去掉 TempReport 后差距缩至 1 个百分点'],
-      insightBars: [
-        { lbl: ['TempReport · HMAP', 'TempReport · HMAP'], val: 86.0, tone: 'agent' },
-        { lbl: ['TempReport · π0.5', 'TempReport · π0.5'], val: 22.0, tone: 'policy' },
-        { lbl: ['Other 8 Tasks · HMAP', '其余 8 任务 · HMAP'], val: 16.5, tone: 'agent' },
-        { lbl: ['Other 8 Tasks · π0.5', '其余 8 任务 · π0.5'], val: 15.5, tone: 'policy' },
+      rows: [
+        { name: 'HuMeGo',                  emb: 'B', agent: null, nonag: 72.6, citeId: 'sec5chen2026humego' },
+        { name: 'RoboCasa-Mem',            emb: 'W', agent: 24.2, nonag: 16.2, citeId: 'sec5chen2026robocasamem' },
+        { name: 'MIKASA-Robo-MMM',         emb: 'W', agent: null, nonag: 10.7, citeId: 'sec5volovikov2026mikasarobommm' },
       ],
     },
     {
       key: 'dex',
       code: '(d)',
-      dp: 1,
       en: 'Fine Manipulation',
       zh: '精细操作',
       shortEn: 'Fine\nManipulation',
       shortZh: '精细操作',
-      bench: 'HumanoidDojo-Dex',
-      citeId: 'sec5guo2026humanoiddojo',
-      ifaceEn: 'SONIC and Wuji hand actions',
-      ifaceZh: 'SONIC 全身 + Wuji 灵巧手',
-      headToHead: false,
-      bestAgent: null,
-      bestNonAgent: 31.3,
-      entries: [
-        { rank: 1, name: 'XR-1',              family: 'VLA', group: 'nonagent', sr: 31.3 },
-        { rank: 2, name: 'π0.5',              family: 'VLA', group: 'nonagent', sr: 27.5 },
-        { rank: 3, name: 'Fast-WAM',          family: 'WAM', group: 'nonagent', sr: 22.5 },
-        { rank: 4, name: 'Ψ0',                family: 'VLA', group: 'nonagent', sr: 16.3 },
-        { rank: 5, name: 'Xiaomi-Robotics-1', family: 'VLA', group: 'nonagent', sr: 10.0 },
-      ],
-      insightTitle: ['Per-Task Cliff (6 Policies Pooled)', '不同任务的成功率差异（六种策略汇总）'],
-      insightBars: [
-        { lbl: ['Fast-WAM · Sausage Skewer', 'Fast-WAM · 香肠串转移'], val: 90.0, tone: 'policy' },
-        { lbl: ['All 6 · Sausage Skewer', '全部 6 策略 · 香肠串'], val: 52.5, tone: 'muted' },
-        { lbl: ['All 6 · Meatball to Cup', '全部 6 策略 · 肉丸入杯'], val: 11.7, tone: 'warn' },
-        { lbl: ['All 6 · Sugar Pinch (1/120)', '全部 6 策略 · 方糖捏取 (1/120)'], val: 0.8, tone: 'fail' },
+      rows: [
+        { name: 'MobileManiBench · XHand', emb: 'W', agent: null, nonag: 57.3, citeId: 'sec5wang2026mobilemanibench' },
+        { name: 'HumanoidDojo · Dex',      emb: 'B', agent: null, nonag: 31.3, citeId: 'sec5guo2026humanoiddojo' },
       ],
     },
     {
       key: 'wbc',
       code: '(e)',
-      dp: 2,
       en: 'Whole-Body Coordination',
       zh: '全身协同',
       shortEn: 'Whole-Body\nCoordination',
       shortZh: '全身协同',
-      bench: 'LocoMan',
-      citeId: 'sec5zhu2026locoman',
-      ifaceEn: 'SONIC tokens & hand-closure',
-      ifaceZh: 'SONIC 词元 + 夹爪闭合指令',
-      headToHead: false,
-      bestAgent: null,
-      bestNonAgent: 55.67,
-      entries: [
-        { rank: 1, name: 'WB-WAM',     family: 'WAM', group: 'nonagent', sr: 55.67 },
-        { rank: 2, name: 'π0.5',       family: 'VLA', group: 'nonagent', sr: 40.00 },
-        { rank: 3, name: 'MotionWAM',  family: 'WAM', group: 'nonagent', sr: 34.67 },
-        { rank: 4, name: 'GR00T N1.7', family: 'VLA', group: 'nonagent', sr: 31.00 },
-        { rank: 5, name: 'OpenWAM',    family: 'WAM', group: 'nonagent', sr: 24.67 },
-      ],
-      insightTitle: ['Posture Cliff: Cart Push vs. Kneeling Rise', '从推车到跪地拾物，成功率怎样变化？'],
-      insightBars: [
-        { lbl: ['All 6 · Cart Pushing', '全部 6 策略 · 推车入库'], val: 90.0, tone: 'policy' },
-        { lbl: ['WB-WAM · Overall 15 Tasks', 'WB-WAM · 15 任务均值'], val: 55.7, tone: 'policy' },
-        { lbl: ['π0.5 · 4 Kneeling Tasks', 'π0.5 · 4 项跪地拾物'], val: 10.0, tone: 'fail' },
-        { lbl: ['WB-WAM · 4 Kneeling Tasks', 'WB-WAM · 4 项跪地拾物'], val: 8.8, tone: 'fail' },
+      rows: [
+        { name: 'QLM-Bench',               emb: 'Q', agent: null, nonag: 85.0, citeId: 'sec5long2026qlmbench' },
+        { name: 'BiGym 2.0',               emb: 'B', agent: 65.0, nonag: 75.0, citeId: 'sec5zhang2026bigym2' },
+        { name: 'CurrentDojo · Mobile*',   emb: 'M', agent: 75.0, nonag: null, citeId: 'currentdojo2026' },
+        { name: 'MoMa-Kitchen',            emb: 'W', agent: null, nonag: 72.0, citeId: 'sec6zhang2025momakitchen' },
+        { name: 'HumanoidToolBench',       emb: 'B', agent: null, nonag: 57.5, citeId: 'sec6jang2026humanoidtoolbench' },
+        { name: 'LocoMan',                 emb: 'B', agent: null, nonag: 55.7, citeId: 'sec5zhu2026locoman' },
+        { name: 'HumanoidArena · HOI',     emb: 'B', agent: null, nonag: 52.2, citeId: 'sec5wang2026humanoidarena' },
+        { name: 'RoboColiseum · WBC†',     emb: 'W', agent: 51.5, nonag: null, isScore: true, citeId: 'sec5yin2026robocoliseum' },
+        { name: 'HumanoidDojo · Main',     emb: 'B', agent: 4.8,  nonag: 30.8, citeId: 'sec5guo2026humanoiddojo' },
+        { name: 'HUMANO',                  emb: 'B', agent: null, nonag: 28.5, citeId: 'sec5fu2026humano' },
       ],
     },
     {
       key: 'hri',
       code: '(f)',
-      dp: 2,
       en: 'Human–Robot Interaction',
       zh: '人机交互',
       shortEn: 'Human–Robot\nInteraction',
       shortZh: '人机交互',
-      bench: 'Habitat 3.0',
-      citeId: 'sec6puig2024habitat3',
-      ifaceEn: 'Oracle skills',
-      ifaceZh: '理想技能原语',
-      headToHead: false,
-      bestAgent: null,
-      bestNonAgent: 71.79,
-      entries: [
-        { rank: 1, name: 'Plan-Pop3',    family: 'RL policy', group: 'nonagent', sr: 71.79 },
-        { rank: 2, name: 'Plan-Pop4',    family: 'RL policy', group: 'nonagent', sr: 71.32 },
-        { rank: 3, name: 'Plan-Pop2',    family: 'RL policy', group: 'nonagent', sr: 70.23 },
-        { rank: 4, name: 'Learn-Single', family: 'RL policy', group: 'nonagent', sr: 50.94 },
-        { rank: 5, name: 'Plan-Pop1',    family: 'RL policy', group: 'nonagent', sr: 50.44 },
-      ],
-      insightTitle: ['Oracle-to-Learned Drop (−50.4 pp)', '理想技能换为学习技能后骤降（−50.4 个百分点）'],
-      insightBars: [
-        { lbl: ['Learn-Single (Train Partner)', 'Learn-Single（训练伙伴）'], val: 98.5, tone: 'muted' },
-        { lbl: ['Plan-Pop3 (Mixed + Oracle)', 'Plan-Pop3（混合 + 理想技能）'], val: 71.8, tone: 'policy' },
-        { lbl: ['Learn-Single (Mixed + Oracle)', 'Learn-Single（混合 + 理想技能）'], val: 50.9, tone: 'warn' },
-        { lbl: ['Plan-Pop3 (Mixed + Learned)', 'Plan-Pop3（学习底层技能）'], val: 21.4, tone: 'fail' },
+      rows: [
+        { name: 'REAL-Bench · SUL',        emb: 'W', agent: 56.9, nonag: null, citeId: 'realbench' },
+        { name: 'PARTNR',                  emb: 'Q', agent: 30.0, nonag: null, citeId: 'sec6chang2025partnr' },
+        { name: 'Habitat 3.0 · Learned',   emb: 'Q', agent: null, nonag: 21.4, citeId: 'sec6puig2024habitat3' },
       ],
     },
     {
       key: 'inst',
       code: '(g)',
-      dp: 1,
       en: 'Generalization',
       zh: '综合泛化',
       shortEn: 'Generalization',
       shortZh: '综合泛化',
-      bench: 'EBench Mix',
-      citeId: 'sec5gao2026ebench',
-      ifaceEn: 'Waypoints / Policy actions',
-      ifaceZh: '路点控制 / 策略动作',
-      headToHead: true,
-      bestAgent: 46.2,
-      bestNonAgent: 44.6,
-      entries: [
-        { rank: 1, name: 'GPT-6-Astra (direct)', family: 'Agent', group: 'agent',    sr: 46.2 },
-        { rank: 2, name: 'OpenWAM-α',            family: 'WAM',   group: 'nonagent', sr: 44.6 },
-        { rank: 2, name: 'InternW0-∆',           family: 'WAM',   group: 'nonagent', sr: 44.6 },
-        { rank: 4, name: 'π0.5',                 family: 'VLA',   group: 'nonagent', sr: 34.6 },
-        { rank: 5, name: 'Qwen-RobotManip',      family: 'VLA',   group: 'nonagent', sr: 33.8 },
-      ],
-      insightTitle: ['Background-Only vs. Joint Mix Drop', '单条件（换背景）vs. 联合变化（Mix）跌幅'],
-      insightBars: [
-        { lbl: ['OpenWAM-α · Background Only', 'OpenWAM-α · 仅换背景'], val: 61.5, tone: 'policy' },
-        { lbl: ['OpenWAM-α · Mix (−16.9 pp)', 'OpenWAM-α · 联合 Mix (−16.9 pp)'], val: 44.6, tone: 'warn' },
-        { lbl: ['GPT-6-Astra · Background Only', 'GPT-6-Astra · 仅换背景'], val: 50.8, tone: 'agent' },
-        { lbl: ['GPT-6-Astra · Mix (−4.6 pp)', 'GPT-6-Astra · 联合 Mix (−4.6 pp)'], val: 46.2, tone: 'agent' },
+      rows: [
+        { name: 'Zero-HLM-Bench',          emb: 'B', agent: null, nonag: 66.7, citeId: 'sec5yang2026zerohlm' },
+        { name: 'HELM · Unseen',           emb: 'B', agent: null, nonag: 65.0, citeId: 'yang2026beyondego' },
+        { name: 'RoboCasa365',             emb: 'W', agent: null, nonag: 64.4, citeId: 'sec5nasiriany2026robocasa365' },
+        { name: 'SIMPLE · L2 DR',          emb: 'B', agent: null, nonag: 48.8, citeId: 'sec5wei2026simple' },
+        { name: 'EBench · Mix‡',           emb: 'W', agent: 46.2, nonag: 44.6, citeId: 'sec5gao2026ebench' },
+        { name: 'ManipArena · OOD*†',      emb: 'W', agent: null, nonag: 44.2, isScore: true, citeId: 'sec5sun2026maniparena' },
+        { name: 'MobileManiBench · OOD',   emb: 'W', agent: null, nonag: 28.2, citeId: 'sec5wang2026mobilemanibench' },
+        { name: 'LocoManiLab · Unseen',    emb: 'B', agent: null, nonag: 25.2, citeId: 'sec5wang2026locomanilab' },
       ],
     },
     {
       key: 'lhp',
       code: '(a)',
-      dp: 1,
       en: 'Long-Horizon Planning',
       zh: '长程规划',
       shortEn: 'Long-Horizon\nPlanning',
       shortZh: '长程规划',
-      bench: 'BEHAVIOR-1K 2026*',
-      citeId: 'sec4li2023behavior1k',
-      ifaceEn: 'Robot action vectors / chunks',
-      ifaceZh: '动作向量 / 动作块',
-      headToHead: true,
-      bestAgent: 60.8,
-      bestNonAgent: 41.2,
-      sourceNote: [
-        '* BEHAVIOR-1K 2026 includes GPT-Ada (60.8%) & GPT-6.3 Astra (40.4%) from OpenAI Voyager',
-        '* BEHAVIOR-1K 2026 包含来自 OpenAI Voyager 的 GPT-Ada（60.8%）与 GPT-6.3 Astra（40.4%）',
-        'https://openai.com/index/voyager/#robotics',
-      ],
-      entries: [
-        { rank: 1, name: 'GPT-Ada',        family: 'Agent',         group: 'agent',    sr: 60.8 },
-        { rank: 2, name: 'The North Star', family: 'Hybrid system', group: 'agent',    sr: 48.2 },
-        { rank: 3, name: 'IF1001',         family: 'WAM',           group: 'nonagent', sr: 41.2 },
-        { rank: 4, name: 'GPT-6.3 Astra',  family: 'Agent',         group: 'agent',    sr: 40.4 },
-        { rank: 5, name: 'Cyber',          family: 'WAM',           group: 'nonagent', sr: 39.6 },
-      ],
-      insightTitle: ['Execution Bottleneck vs. Planning Errors', '失败归因：抓取与超时约为规划错误的 3 倍'],
-      insightBars: [
-        { lbl: ['HiPhys-RSI · Mean Q-score', 'HiPhys-RSI · 平均 Q-score'], val: 68.3, tone: 'agent' },
-        { lbl: ['HiPhys-RSI · Full-Task SR', 'HiPhys-RSI · 完整 SR'], val: 48.2, tone: 'agent' },
-        { lbl: ['Grasp Failures / Timeouts', '抓取失败 (32.7%) / 超时 (32.4%)'], val: 32.7, tone: 'fail' },
-        { lbl: ['Planning Errors Only', '纯规划错误占比'], val: 11.0, tone: 'muted' },
+      rows: [
+        { name: 'ManiSkill-HAB',           emb: 'W', agent: null, nonag: 79.3, citeId: 'sec5shukla2025maniskillhab' },
+        { name: 'RobotAgentBench†',        emb: 'W', agent: 70.5, nonag: 8.1,  isScore: true, citeId: 'sec6mao2026robotagentbench' },
+        { name: 'BEHAVIOR-1K 2026',        emb: 'W', agent: 60.8, nonag: 41.2, citeId: 'sec4li2023behavior1k' },
+        { name: 'HomeRobot OVMM',          emb: 'W', agent: null, nonag: 10.8, citeId: 'yenamandra2023homerobot' },
       ],
     },
   ];
+
+  // Sort rows strictly descending by top score (dual-paradigm breaks ties) & compute ceilings/spans
+  const RADAR_AXES = RAW_RADAR_AXES.map(ax => {
+    const rows = ax.rows.slice().sort((a, b) => {
+      const aVals = [a.agent, a.nonag].filter(v => v != null);
+      const bVals = [b.agent, b.nonag].filter(v => v != null);
+      const aMax = Math.max(...aVals), bMax = Math.max(...bVals);
+      if (bMax !== aMax) return bMax - aMax;
+      const aDual = a.agent != null && a.nonag != null ? 0 : 1;
+      const bDual = b.agent != null && b.nonag != null ? 0 : 1;
+      if (aDual !== bDual) return aDual - bDual;
+      return Math.min(...bVals) - Math.min(...aVals);
+    });
+    const agVals = rows.filter(r => r.agent != null).map(r => r.agent);
+    const naVals = rows.filter(r => r.nonag != null).map(r => r.nonag);
+    const allVals = [...agVals, ...naVals];
+    return {
+      ...ax,
+      rows,
+      bestAgent: agVals.length ? Math.max(...agVals) : null,
+      bestNonAgent: naVals.length ? Math.max(...naVals) : null,
+      minScore: allVals.length ? Math.min(...allVals) : 0,
+      maxScore: allVals.length ? Math.max(...allVals) : 0,
+      headToHead: agVals.length > 0 && naVals.length > 0,
+      hasDual: rows.some(r => r.agent != null && r.nonag != null),
+    };
+  });
 
   const SCENARIO_ORDER = ['tray', 'cart', 'dishwasher', 'grasp', 'adapt'];
 
@@ -1997,39 +1921,70 @@
     return { x: p.x + (dx / dist) * d, y: p.y + (dy / dist) * d, angle: p.angle, r: p.r };
   }
 
-  function formatAxisSr(sr, ax) {
-    const dp = ax?.dp ?? 1;
-    if (ax?.key === 'mem' && (sr === 2 || sr === 0)) return `${sr.toFixed(0)}%`;
-    return `${sr.toFixed(dp)}%`;
+  function formatV4Val(val, isScore = false) {
+    return isScore ? `${val.toFixed(1)}` : `${val.toFixed(1)}%`;
   }
 
-  function entryMatchesRadarFilter(entry, axis) {
+  function dotMatchesRadarFilter(dot) {
     const f = s6.radarFilter;
     if (f === 'all') return true;
-    if (f === 'h2h') return axis.headToHead;
-    if (f === 'agent') return entry.group === 'agent';
-    if (f === 'nonagent') return entry.group === 'nonagent';
-    return entry.family === f;
+    if (f === 'dual') return dot.row.agent != null && dot.row.nonag != null;
+    if (f === 'agent') return dot.kind === 'agent';
+    if (f === 'nonagent') return dot.kind === 'nonag';
+    return dot.row.emb === f;
   }
 
-  // Per-axis contour shifts along true heptagon equal-SR edges (synced with Fig. 13 PDF):
-  // Keeps every single group lead dead-center on its envelope vertex, cleanly separates tied pairs,
-  // and ensures both tied #1 Non-agent entries on (g) Generalization are distinctly linked on the teal line.
-  const AXIS_CONTOUR_OFFSETS = {
-    '(b)': [0, 0, 9.5, -8.5, 8.5],
-    '(c)': [0, 0, -11.0, 11.0, 0],
-    '(d)': [0, -10.5, 9.5, -4.5, 4.5],
-    '(e)': [0, 0, -8.5, 8.5, 0],
-    '(f)': [0, -12.0, 12.0, -8.5, 8.5],
-    '(g)': [0, -15.0, 15.0, -8.5, 8.5],
-    '(a)': [0, 0, 0, 12.0, -12.0],
-  };
+  function rowMatchesRadarFilter(row) {
+    const f = s6.radarFilter;
+    if (f === 'all') return true;
+    if (f === 'dual') return row.agent != null && row.nonag != null;
+    if (f === 'agent') return row.agent != null;
+    if (f === 'nonagent') return row.nonag != null;
+    return row.emb === f;
+  }
 
-  function computeContourOffsets(entries, ax) {
-    if (ax && AXIS_CONTOUR_OFFSETS[ax.code] && AXIS_CONTOUR_OFFSETS[ax.code].length === entries.length) {
-      return AXIS_CONTOUR_OFFSETS[ax.code].slice();
-    }
-    return new Array(entries.length).fill(0);
+  // Compute non-overlapping true-heptagon equal-SR contour placements for all benchmark dots on axis i
+  function computeV4AxisDots(ax, i, cx, cy, maxR, r0) {
+    const items = [];
+    ax.rows.forEach((row, ri) => {
+      if (row.agent != null) {
+        items.push({ ri, row, kind: 'agent', val: row.agent, isCeiling: ax.bestAgent != null && Math.abs(row.agent - ax.bestAgent) < 1e-6 });
+      }
+      if (row.nonag != null) {
+        items.push({ ri, row, kind: 'nonag', val: row.nonag, isCeiling: ax.bestNonAgent != null && Math.abs(row.nonag - ax.bestNonAgent) < 1e-6 });
+      }
+    });
+
+    const placed = [];
+    const out = [];
+    const ceilings = items.filter(it => it.isCeiling);
+    const others = items.filter(it => !it.isCeiling).sort((a, b) => a.val - b.val);
+
+    ceilings.forEach(it => {
+      placed.push({ val: it.val, off: 0 });
+      const pt = radarContourCoord(i, it.val, 0, cx, cy, maxR, r0);
+      out.push({ ...it, off: 0, x: pt.x, y: pt.y });
+    });
+
+    const candidates = [8.5, -8.5, 16.5, -16.5, 24.0, -24.0];
+    others.forEach(it => {
+      const nearOffs = placed.filter(p => Math.abs(it.val - p.val) < 7.8).map(p => p.off);
+      let off = 0;
+      if (nearOffs.length > 0) {
+        for (const step of candidates) {
+          if (nearOffs.every(o => Math.abs(step - o) >= 7.2)) {
+            off = step;
+            break;
+          }
+        }
+      }
+      placed.push({ val: it.val, off });
+      const pt = radarContourCoord(i, it.val, off, cx, cy, maxR, r0);
+      out.push({ ...it, off, x: pt.x, y: pt.y });
+    });
+
+    // Draw non-ceiling dots first so ceiling dots sit cleanly on top
+    return [...out.filter(d => !d.isCeiling), ...out.filter(d => d.isCeiling)];
   }
 
   function renderRadarSvg() {
@@ -2040,25 +1995,28 @@
     const cx = 268, cy = 207, r0 = 26, maxR = 144;
     const levels = [0, 20, 40, 60, 80, 100];
 
-    const ringStroke = dark ? 'rgba(148,163,184,0.20)' : 'rgba(23,35,60,0.12)';
-    const bandEven = dark ? 'rgba(30,41,59,0.40)' : 'rgba(241,245,252,0.72)';
-    const bandOdd = dark ? 'rgba(22,31,46,0.24)' : 'rgba(255,255,255,0.82)';
-    const innerBg = dark ? '#172131' : '#ffffff';
-    const labelColor = dark ? '#D6E0F0' : '#17233C';
-    const muted = dark ? '#90A0B8' : '#59677B';
-    const agentStroke = dark ? '#9DB2FF' : '#4f46e5';
-    const nonStroke = dark ? '#5ED0A5' : '#0f766e';
+    const ringStroke = dark ? 'rgba(148,163,184,0.22)' : '#CCD7E3';
+    const bandEven = dark ? 'rgba(30,41,59,0.44)' : '#EEF3F8';
+    const bandOdd = dark ? 'rgba(22,31,46,0.26)' : '#FFFFFF';
+    const innerBg = dark ? '#172131' : '#FFFFFF';
+    const labelColor = dark ? '#D6E0F0' : '#0F1A24';
+    const muted = dark ? '#90A0B8' : '#546677';
+    const agentFill = dark ? '#8B85FF' : '#5E54DA';
+    const agentStroke = dark ? '#A5A0FF' : '#5248CC';
+    const nonFill = dark ? '#2DD4BF' : '#17857F';
+    const nonStroke = dark ? '#5EEAD4' : '#147570';
+    const dotEdge = dark ? '#111827' : '#FFFFFF';
 
     let html = `<defs>
       <radialGradient id="s6RadarGlow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#4263EB" stop-opacity="${dark ? '0.14' : '0.07'}"/>
+        <stop offset="0%" stop-color="#4263EB" stop-opacity="${dark ? '0.12' : '0.06'}"/>
         <stop offset="100%" stop-color="#4263EB" stop-opacity="0"/>
       </radialGradient>
     </defs>`;
 
     html += `<circle cx="${cx}" cy="${cy}" r="${maxR + 4}" fill="url(#s6RadarGlow)"/>`;
 
-    // Concentric heptagons: 100% down to 0% (matching Paper Fig. 13 exact 0–100% scale)
+    // Concentric heptagons: 100% down to 0% (matching Fig. 13 V4)
     for (let li = levels.length - 1; li >= 0; li--) {
       const lv = levels[li];
       const pts = RADAR_AXES.map((_, i) => {
@@ -2066,10 +2024,12 @@
         return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
       }).join(' ');
       const fill = lv === 0 ? innerBg : (li % 2 === 1 ? bandEven : bandOdd);
-      html += `<polygon points="${pts}" fill="${fill}" stroke="${ringStroke}" stroke-width="${lv === 0 || lv === 100 ? 1.25 : 0.95}"/>`;
+      html += `<polygon points="${pts}" fill="${fill}" stroke="${ringStroke}" stroke-width="${lv === 0 || lv === 100 ? 1.25 : 0.9}"/>`;
     }
 
-    // Active axis highlight sector (between 0% inner ring and 100% outer ring)
+    // Active axis highlight sector tinted with that capability's V4 accent color
+    const actAx = RADAR_AXES[s6.activeAxis];
+    const actCapCol = (CAP_STYLE[actAx?.code] || { color: '#4263EB' }).color;
     const activeAngle = -Math.PI / 2 + (s6.activeAxis * Math.PI * 2) / RADAR_AXES.length;
     const halfStep = Math.PI / RADAR_AXES.length;
     const a1 = activeAngle - halfStep, a2 = activeAngle + halfStep;
@@ -2077,83 +2037,82 @@
     const pOut1 = `${(cx + maxR * Math.cos(a1)).toFixed(1)} ${(cy + maxR * Math.sin(a1)).toFixed(1)}`;
     const pOut2 = `${(cx + maxR * Math.cos(a2)).toFixed(1)} ${(cy + maxR * Math.sin(a2)).toFixed(1)}`;
     const pIn2 = `${(cx + r0 * Math.cos(a2)).toFixed(1)} ${(cy + r0 * Math.sin(a2)).toFixed(1)}`;
-    html += `<path d="M ${pIn1} L ${pOut1} A ${maxR} ${maxR} 0 0 1 ${pOut2} L ${pIn2} A ${r0} ${r0} 0 0 0 ${pIn1} Z" fill="${dark ? 'rgba(157,178,255,0.12)' : 'rgba(66,99,235,0.075)'}" class="s6-radar-wedge"/>`;
+    html += `<path d="M ${pIn1} L ${pOut1} A ${maxR} ${maxR} 0 0 1 ${pOut2} L ${pIn2} A ${r0} ${r0} 0 0 0 ${pIn1} Z" fill="${actCapCol}" fill-opacity="${dark ? '0.14' : '0.085'}" class="s6-radar-wedge"/>`;
 
-    // 7 radial spokes from 0% inner heptagon to 100% outer heptagon
+    // 7 radial spokes + capability-colored Span bands & outer vertex dots
     RADAR_AXES.forEach((ax, i) => {
+      const cap = CAP_STYLE[ax.code] || { color: '#4263EB' };
       const p0 = radarCoord(i, 0, cx, cy, maxR, r0);
       const p1 = radarCoord(i, 100, cx, cy, maxR, r0);
       const isAct = i === s6.activeAxis;
-      const dimH2H = s6.radarFilter === 'h2h' && !ax.headToHead;
+      const hasMatch = ax.rows.some(r => rowMatchesRadarFilter(r));
       html += `<line x1="${p0.x.toFixed(1)}" y1="${p0.y.toFixed(1)}" x2="${p1.x.toFixed(1)}" y2="${p1.y.toFixed(1)}"
-        stroke="${isAct ? (dark ? '#9DB2FF' : '#4263EB') : ringStroke}"
-        stroke-width="${isAct ? 1.8 : 1}" stroke-dasharray="${isAct ? '' : '3 3'}" opacity="${dimH2H ? 0.3 : 1}"/>`;
-      html += `<circle cx="${p1.x.toFixed(1)}" cy="${p1.y.toFixed(1)}" r="${isAct ? 3.0 : 2.1}" fill="${isAct ? (dark ? '#9DB2FF' : '#4263EB') : muted}" opacity="${dimH2H ? 0.3 : 0.72}"/>`;
+        stroke="${isAct ? cap.color : ringStroke}"
+        stroke-width="${isAct ? 1.5 : 0.95}" stroke-dasharray="${isAct ? '' : '3 3'}" opacity="${hasMatch ? 1 : 0.35}"/>`;
+
+      // V4 colored Span band along spoke showing min -> max across benchmarks in this capability
+      if (ax.maxScore - ax.minScore > 2.0) {
+        const sp1 = radarCoord(i, ax.minScore, cx, cy, maxR, r0);
+        const sp2 = radarCoord(i, ax.maxScore, cx, cy, maxR, r0);
+        html += `<line x1="${sp1.x.toFixed(1)}" y1="${sp1.y.toFixed(1)}" x2="${sp2.x.toFixed(1)}" y2="${sp2.y.toFixed(1)}"
+          stroke="${cap.color}" stroke-width="${isAct ? 8.2 : 6.8}" stroke-linecap="round" opacity="${hasMatch ? (isAct ? 0.30 : 0.22) : 0.08}"/>`;
+      }
+
+      // Capability-colored vertex marker on outer 100% ring
+      html += `<circle cx="${p1.x.toFixed(1)}" cy="${p1.y.toFixed(1)}" r="${isAct ? 4.4 : 3.6}" fill="${cap.color}" stroke="${dotEdge}" stroke-width="1.2" opacity="${hasMatch ? 1 : 0.35}"/>`;
     });
 
-    // Percentage scale ticks placed strictly in the empty bottom vertical gap (between WBC and HRI) — ZERO overlap!
+    // Percentage scale ticks placed strictly in the bottom vertical gap (between WBC and HRI)
     const apothemFactor = Math.cos(Math.PI / RADAR_AXES.length);
     levels.forEach(lv => {
       const r = radarRadius(lv, maxR, r0);
-      const ty = cy + r * apothemFactor;
-      html += `<line x1="${cx}" y1="${(ty - 2.5).toFixed(1)}" x2="${cx}" y2="${(ty + 2.5).toFixed(1)}" stroke="${muted}" stroke-width="1" opacity="0.55"/>`;
-      html += `<text x="${cx}" y="${(ty - 4).toFixed(1)}" text-anchor="middle" fill="${muted}" font-size="9.2" font-weight="600" font-family="Geist Mono, monospace">${lv}%</text>`;
+      const ty = lv === 0 ? cy + 3 : cy + r * apothemFactor;
+      if (lv > 0) {
+        html += `<line x1="${cx}" y1="${(ty - 2.5).toFixed(1)}" x2="${cx}" y2="${(ty + 2.5).toFixed(1)}" stroke="${muted}" stroke-width="1" opacity="0.5"/>`;
+      }
+      html += `<text x="${cx}" y="${(lv === 0 ? ty : ty - 4).toFixed(1)}" text-anchor="middle" fill="${muted}" font-size="9.0" font-weight="700" font-family="Geist Mono, monospace">${lv}%</text>`;
     });
 
-    const showAgentEnv = s6.radarFilter === 'all' || s6.radarFilter === 'agent' || s6.radarFilter === 'Agent' || s6.radarFilter === 'Hybrid system';
-    const showNonAgentEnv = s6.radarFilter === 'all' || s6.radarFilter === 'nonagent' || s6.radarFilter === 'WAM' || s6.radarFilter === 'VLA' || s6.radarFilter === 'Other learned policy' || s6.radarFilter === 'RL policy';
+    // Interrupted ceiling envelopes: Agent-based (dashed purple) & Non-agent-based (solid teal)
+    const f = s6.radarFilter;
+    const isEmbFilter = f === 'W' || f === 'B' || f === 'Q' || f === 'M';
+    const agEnvOpacity = f === 'nonagent' ? 0.14 : (isEmbFilter ? 0.42 : 0.95);
+    const naEnvOpacity = f === 'agent' ? 0.14 : (isEmbFilter ? 0.42 : 0.95);
 
-    // Collect all best-performing dot coordinates for a group on axis i, ordered from (i-1) side to (i+1) side
-    const bestDotPts = (i, group) => {
-      const ax = RADAR_AXES[i];
-      const bestSr = group === 'agent' ? ax.bestAgent : ax.bestNonAgent;
-      if (bestSr == null) return [];
-      const offsets = computeContourOffsets(ax.entries, ax);
-      const hits = [];
-      ax.entries.forEach((entry, ei) => {
-        if (entry.group === group && Math.abs(entry.sr - bestSr) < 1e-6) {
-          const sh = offsets[ei] || 0;
-          const pt = radarContourCoord(i, entry.sr, sh, cx, cy, maxR, r0);
-          hits.push({ sh, x: pt.x, y: pt.y });
-        }
-      });
-      hits.sort((a, b) => a.sh - b.sh);
-      return hits;
-    };
-
-    // Interrupted envelope polylines: connect adjacent reported axes AND bridge across tied best entries (e.g. (g) 44.6%)
-    const drawInterrupted = (group, stroke, dash) => {
+    const drawCeilingEnvelope = (group, stroke, dash, opacity) => {
       const N = RADAR_AXES.length;
-      const axisPts = RADAR_AXES.map((_, i) => bestDotPts(i, group));
-      const reported = axisPts.map(pts => pts.length > 0);
-      const emitPath = (pts, closed) => {
-        if (pts.length < 2) return;
-        const d = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ') + (closed ? ' Z' : '');
-        html += `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''} class="s6-env-poly"/>`;
+      const reported = RADAR_AXES.map(ax => (group === 'agent' ? ax.bestAgent : ax.bestNonAgent) != null);
+      const emitRun = (idxs, closed) => {
+        if (idxs.length < 2) return;
+        const d = idxs.map((idx, k) => {
+          const val = group === 'agent' ? RADAR_AXES[idx].bestAgent : RADAR_AXES[idx].bestNonAgent;
+          const p = radarCoord(idx, val, cx, cy, maxR, r0);
+          return `${k === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+        }).join(' ') + (closed ? ' Z' : '');
+        html += `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''} opacity="${opacity}" class="s6-env-poly"/>`;
       };
       if (reported.every(Boolean)) {
-        emitPath(axisPts.flat(), true);
+        emitRun(RADAR_AXES.map((_, idx) => idx), true);
         return;
       }
       const visited = new Array(N).fill(false);
       for (let start = 0; start < N; start++) {
         if (!reported[start] || reported[(start - 1 + N) % N]) continue;
-        const runPts = [];
+        const run = [];
         let cur = start;
         while (reported[cur] && !visited[cur]) {
           visited[cur] = true;
-          runPts.push(...axisPts[cur]);
+          run.push(cur);
           cur = (cur + 1) % N;
         }
-        emitPath(runPts, false);
+        emitRun(run, false);
       }
     };
 
-    if (showNonAgentEnv) drawInterrupted('nonagent', nonStroke, '');
-    if (showAgentEnv) drawInterrupted('agent', agentStroke, '6 4');
+    drawCeilingEnvelope('nonag', nonStroke, '', naEnvOpacity);
+    drawCeilingEnvelope('agent', agentStroke, '6 4', agEnvOpacity);
 
-    // R17 #18: one invisible hover/tap sector per capability (drawn under dots and labels), so resting the
-    // pointer anywhere on an axis's slice of the radar switches the inspector to that capability.
+    // Invisible per-capability hover/tap hit sectors under dots and labels
     const hitR = maxR + 10;
     RADAR_AXES.forEach((_, i) => {
       const ang = -Math.PI / 2 + (i * Math.PI * 2) / RADAR_AXES.length;
@@ -2162,63 +2121,57 @@
       html += `<path class="s6-radar-hit" data-ax-hit="${i}" aria-hidden="true" fill="transparent" d="M ${q(r0, b1)} L ${q(hitR, b1)} A ${hitR} ${hitR} 0 0 1 ${q(hitR, b2)} L ${q(r0, b2)} A ${r0} ${r0} 0 0 0 ${q(r0, b1)} Z"/>`;
     });
 
-    // Plot all 35 Table C.1 entries strictly along TRUE heptagon equal-SR contours (zero radial distortion!)
-    RADAR_AXES.forEach((ax, i) => {
-      const offsets = computeContourOffsets(ax.entries, ax);
+    // Plot all 38 paradigm-benchmark dots across the 32 settings
+    const renderedDotsByAxis = RADAR_AXES.map((ax, i) => computeV4AxisDots(ax, i, cx, cy, maxR, r0));
+    renderedDotsByAxis.forEach((dots, i) => {
       const isActAxis = i === s6.activeAxis;
-
-      // Draw lower-ranked dots first so #1 lead dots sit cleanly on top
-      for (let ei = ax.entries.length - 1; ei >= 0; ei--) {
-        const entry = ax.entries[ei];
-        const match = entryMatchesRadarFilter(entry, ax);
-        const fam = FAMILY_META[entry.family] || { color: '#64748b' };
-        const pt = radarContourCoord(i, entry.sr, offsets[ei] || 0, cx, cy, maxR, r0);
-        const x = pt.x, y = pt.y;
-        const isGroupLead = (entry.group === 'agent' && entry.sr === ax.bestAgent)
-          || (entry.group === 'nonagent' && entry.sr === ax.bestNonAgent);
-        const rad = entry.rank === 1 ? (isActAxis ? 6.0 : 5.2) : (isGroupLead ? 4.9 : (isActAxis ? 4.5 : 4.0));
-        const ringCol = isGroupLead
-          ? (entry.group === 'agent' ? agentStroke : nonStroke)
-          : (dark ? '#172131' : '#ffffff');
-
-        if (isActAxis && entry.rank === 1 && match) {
-          html += `<circle class="s6-radar-pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.5" fill="none" stroke="${fam.color}" stroke-width="1.8"/>`;
+      dots.forEach((dot, di) => {
+        const match = dotMatchesRadarFilter(dot);
+        const col = dot.kind === 'agent' ? agentFill : nonFill;
+        const rad = dot.isCeiling ? (isActAxis ? 5.8 : 5.0) : (isActAxis ? 3.8 : 3.4);
+        if (isActAxis && dot.isCeiling && match) {
+          html += `<circle class="s6-radar-pulse" cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="7.4" fill="none" stroke="${col}" stroke-width="1.6"/>`;
         }
-        html += `<circle class="s6-radar-dot" data-ax="${i}" data-ei="${ei}"
-          cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}"
-          fill="${fam.color}" stroke="${ringCol}" stroke-width="${isGroupLead ? 1.9 : 1.25}"
-          opacity="${match ? (isActAxis ? 1 : 0.90) : 0.14}"/>`;
-      }
+        html += `<circle class="s6-radar-dot" data-ax="${i}" data-di="${di}"
+          cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="${rad}"
+          fill="${col}" stroke="${dotEdge}" stroke-width="${dot.isCeiling ? 1.5 : 1.0}"
+          opacity="${match ? (dot.isCeiling ? 1 : (isActAxis ? 0.94 : 0.85)) : 0.14}"/>`;
+      });
     });
 
-    // Dedicated non-overlapping outer label positions (guaranteed clear of the 100% heptagon on all 7 axes)
+    // Dedicated non-overlapping outer label positions on all 7 axes
     const labelLayout = [
-      { x: 268, y: 22,  anchor: 'middle', lx1: 268, ly1: 59,  lx2: 268, ly2: 44 },  // 0: Active Perception (top)
-      { x: 400, y: 102, anchor: 'start',  lx1: 384, ly1: 114, lx2: 395, ly2: 107 }, // 1: Memory (upper-right)
-      { x: 423, y: 231, anchor: 'start',  lx1: 412, ly1: 240, lx2: 419, ly2: 240 }, // 2: Fine Manipulation (lower-right)
-      { x: 344, y: 362, anchor: 'start',  lx1: 333, ly1: 340, lx2: 340, ly2: 353 }, // 3: Whole-Body Coordination (bottom-right)
-      { x: 192, y: 362, anchor: 'end',    lx1: 203, ly1: 340, lx2: 196, ly2: 353 }, // 4: Human-Robot Interaction (bottom-left)
-      { x: 113, y: 231, anchor: 'end',    lx1: 124, ly1: 240, lx2: 117, ly2: 240 }, // 5: Generalization (lower-left)
-      { x: 136, y: 102, anchor: 'end',    lx1: 152, ly1: 114, lx2: 141, ly2: 107 }, // 6: Long-Horizon Planning (upper-left)
+      { x: 268, y: 22,  anchor: 'middle', lx1: 268, ly1: 59,  lx2: 268, ly2: 44 },  // 0: (b) Active Perception
+      { x: 400, y: 102, anchor: 'start',  lx1: 384, ly1: 114, lx2: 395, ly2: 107 }, // 1: (c) Memory
+      { x: 423, y: 231, anchor: 'start',  lx1: 412, ly1: 240, lx2: 419, ly2: 240 }, // 2: (d) Fine Manipulation
+      { x: 344, y: 362, anchor: 'start',  lx1: 333, ly1: 340, lx2: 340, ly2: 353 }, // 3: (e) Whole-Body Coordination
+      { x: 192, y: 362, anchor: 'end',    lx1: 203, ly1: 340, lx2: 196, ly2: 353 }, // 4: (f) Human-Robot Interaction
+      { x: 113, y: 231, anchor: 'end',    lx1: 124, ly1: 240, lx2: 117, ly2: 240 }, // 5: (g) Generalization
+      { x: 136, y: 102, anchor: 'end',    lx1: 152, ly1: 114, lx2: 141, ly2: 107 }, // 6: (a) Long-Horizon Planning
     ];
 
     RADAR_AXES.forEach((ax, i) => {
       const pos = labelLayout[i];
+      const cap = CAP_STYLE[ax.code] || { color: '#4263EB', darkFg: '#9DB2FF' };
       const isAct = i === s6.activeAxis;
       const lines = (zh ? ax.shortZh : ax.shortEn).split('\n');
-      const dimH2H = s6.radarFilter === 'h2h' && !ax.headToHead;
+      const hasMatch = ax.rows.some(r => rowMatchesRadarFilter(r));
+      const titleCol = isAct ? (dark ? cap.darkFg : cap.titleFg) : labelColor;
+      const subTxt = zh
+        ? `${ax.rows.length} 项 · 最高 ${ax.maxScore.toFixed(1)}%`
+        : `${ax.rows.length} settings · ${ax.maxScore.toFixed(1)}%`;
 
-      html += `<g class="s6-radar-lbl${isAct ? ' is-active' : ''}" data-ax-select="${i}" role="button" tabindex="0" opacity="${dimH2H ? 0.35 : 1}">`;
-      html += `<line x1="${pos.lx1}" y1="${pos.ly1}" x2="${pos.lx2}" y2="${pos.ly2}" stroke="${isAct ? (dark ? '#9DB2FF' : '#4263EB') : ringStroke}" stroke-width="${isAct ? 1.4 : 1}"/>`;
+      html += `<g class="s6-radar-lbl${isAct ? ' is-active' : ''}" data-ax-select="${i}" role="button" tabindex="0" opacity="${hasMatch ? 1 : 0.38}">`;
+      html += `<line x1="${pos.lx1}" y1="${pos.ly1}" x2="${pos.lx2}" y2="${pos.ly2}" stroke="${isAct ? cap.color : ringStroke}" stroke-width="${isAct ? 1.5 : 1}"/>`;
       lines.forEach((ln, li) => {
         const y = pos.y + li * 13.5;
         html += `<text x="${pos.x}" y="${y.toFixed(1)}" text-anchor="${pos.anchor}"
-          fill="${isAct ? (dark ? '#9DB2FF' : '#294CC8') : labelColor}"
-          font-size="${isAct ? 11.6 : 11.0}" font-weight="${isAct ? 700 : 600}" font-family="Mona Sans, PingFang SC, sans-serif">${escHtml(ln)}</text>`;
+          fill="${titleCol}"
+          font-size="${isAct ? 11.4 : 10.8}" font-weight="${isAct ? 700 : 600}" font-family="Mona Sans, PingFang SC, sans-serif">${escHtml(li === 0 ? `${ax.code} ${ln}` : ln)}</text>`;
       });
       const badgeY = pos.y + lines.length * 13.5 + 1;
       html += `<text x="${pos.x}" y="${badgeY.toFixed(1)}" text-anchor="${pos.anchor}"
-        fill="${muted}" font-size="9.0" font-weight="600" font-family="Geist Mono, monospace">${escHtml(ax.bench)}</text>`;
+        fill="${muted}" font-size="8.8" font-weight="600" font-family="Geist Mono, monospace">${escHtml(subTxt)}</text>`;
       html += `</g>`;
     });
 
@@ -2232,25 +2185,27 @@
 
     const tip = document.getElementById('sec6RadarTip');
     const stage = document.getElementById('sec6RadarStage');
-    svg.querySelectorAll('.s6-radar-dot').forEach(dot => {
-      dot.addEventListener('mouseenter', e => {
-        const ai = Number(dot.dataset.ax);
-        const ei = Number(dot.dataset.ei);
+    svg.querySelectorAll('.s6-radar-dot').forEach(dotEl => {
+      dotEl.addEventListener('mouseenter', e => {
+        const ai = Number(dotEl.dataset.ax);
+        const di = Number(dotEl.dataset.di);
         const ax = RADAR_AXES[ai];
-        const entry = ax.entries[ei];
-        if (!tip || !stage) return;
-        const fam = FAMILY_META[entry.family] || { color: '#64748b', en: entry.family, zh: entry.family };
+        const dot = renderedDotsByAxis[ai]?.[di];
+        if (!tip || !stage || !dot) return;
+        const emb = V4_EMB_STYLE[dot.row.emb];
+        const col = dot.kind === 'agent' ? agentFill : nonFill;
+        const pLbl = dot.kind === 'agent' ? (zh ? '智能体 (Agent-based)' : 'Agent-based') : (zh ? '非智能体 (Non-agent)' : 'Non-agent-based');
         tip.innerHTML = `
-          <div class="s6-rt-name">#${entry.rank} ${escHtml(entry.name)} <b>${formatAxisSr(entry.sr, ax)}</b></div>
-          <div class="s6-rt-sub"><span class="s6-emb-dot" style="background:${fam.color}"></span>${escHtml(zh ? fam.zh : fam.en)} · ${escHtml(ax.bench)}</div>
+          <div class="s6-rt-name"><span class="s6-rt-emb" style="background:${dark ? emb.darkBg : emb.bg};color:${dark ? emb.darkFg : emb.fg}">${dot.row.emb}</span>${escHtml(dot.row.name)} <b>${formatV4Val(dot.val, dot.row.isScore)}</b></div>
+          <div class="s6-rt-sub"><span class="s6-emb-dot" style="background:${col}"></span>${escHtml(pLbl)} · ${escHtml(zh ? ax.zh : ax.en)}</div>
         `;
         const sr = stage.getBoundingClientRect();
-        tip.style.left = `${Math.min(sr.width - 190, Math.max(8, e.clientX - sr.left + 12))}px`;
-        tip.style.top = `${Math.max(8, e.clientY - sr.top - 48)}px`;
+        tip.style.left = `${Math.min(sr.width - 210, Math.max(8, e.clientX - sr.left + 12))}px`;
+        tip.style.top = `${Math.max(8, e.clientY - sr.top - 50)}px`;
         tip.classList.add('is-show');
       });
-      dot.addEventListener('mouseleave', () => tip?.classList.remove('is-show'));
-      dot.addEventListener('click', () => selectRadarAxis(Number(dot.dataset.ax), { pin: true }));
+      dotEl.addEventListener('mouseleave', () => tip?.classList.remove('is-show'));
+      dotEl.addEventListener('click', () => selectRadarAxis(Number(dotEl.dataset.ax), { pin: true }));
     });
     svg.querySelectorAll('[data-ax-hit]').forEach(h => {
       h.addEventListener('click', () => selectRadarAxis(Number(h.dataset.axHit), { pin: true }));
@@ -2261,68 +2216,84 @@
     const box = document.getElementById('sec6LeaderPanel');
     if (!box) return;
     const zh = isZh();
+    const dark = isDark();
     const ax = RADAR_AXES[s6.activeAxis];
-    const hasPaper = ax.citeId && s6.papersById[ax.citeId];
+    const cap = CAP_STYLE[ax.code] || CAP_STYLE['(a)'];
 
-    const benchChip = hasPaper
-      ? `<button type="button" class="ref-link s6-lb-bench" onclick="openPaperModal('${ax.citeId}')">${escHtml(ax.bench)} ↗</button>`
-      : `<span class="s6-lb-bench">${escHtml(ax.bench)}</span>`;
+    const agTopStr = ax.bestAgent != null ? `${ax.bestAgent.toFixed(1)}%` : (zh ? '未报告' : 'N/A');
+    const naTopStr = ax.bestNonAgent != null ? `${ax.bestNonAgent.toFixed(1)}%` : (zh ? '未报告' : 'N/A');
 
-    const h2hBadge = ax.headToHead
-      ? `<span class="s6-h2h-badge">${zh ? '两类均有报告' : 'Both Reported'}</span>`
-      : `<span class="s6-h2h-badge is-single">${ax.bestAgent != null ? (zh ? '仅智能体报告' : 'Agent-only') : (zh ? '仅非智能体报告' : 'Non-agent only')}</span>`;
+    const rowsHtml = ax.rows.map((row, idx) => {
+      const emb = V4_EMB_STYLE[row.emb];
+      const isDual = row.agent != null && row.nonag != null;
+      const dim = !rowMatchesRadarFilter(row);
+      const hasPaper = row.citeId && s6.papersById[row.citeId];
+      const nameHtml = hasPaper
+        ? `<button type="button" class="ref-link s6-v4-name-btn" onclick="openPaperModal('${row.citeId}')">${escHtml(row.name)}</button>`
+        : `<span class="s6-v4-name">${escHtml(row.name)}</span>`;
+      const embTitle = zh ? emb.zh : emb.en;
 
-    const barsHtml = ax.entries.map((entry, idx) => {
-      const fam = FAMILY_META[entry.family] || { color: '#64748b', en: entry.family, zh: entry.family };
-      const dim = !entryMatchesRadarFilter(entry, ax);
-      const isAgent = entry.group === 'agent';
-      return `
-        <div class="s6-lb-row${dim ? ' is-dim' : ''}" style="--delay:${idx * 40}ms">
-          <span class="s6-lb-rank ${entry.rank === 1 ? 'is-gold' : ''}">#${entry.rank}</span>
-          <div class="s6-lb-main">
-            <div class="s6-lb-top">
-              <span class="s6-lb-name">${escHtml(entry.name)}</span>
-              <span class="s6-lb-tags">
-                <span class="s6-fam-chip" style="--fc:${fam.color};--fc-ink:${fInk(entry.family)}" title="${escHtml(zh ? (fam.tipZh || fam.zh) : (fam.tipEn || fam.en))}">${escHtml(zh ? fam.zh : fam.en)}</span>
-              </span>
+      let barsHtml = '';
+      if (isDual) {
+        barsHtml = `
+          <div class="s6-v4-bars is-dual">
+            <div class="s6-v4-barline">
+              <span class="s6-v4-track"><span class="s6-v4-fill is-agent" style="width:${Math.max(row.agent, 1.5)}%"></span></span>
+              <span class="s6-v4-val is-agent">${formatV4Val(row.agent, row.isScore)}</span>
             </div>
-            <div class="s6-lb-track">
-              <span class="s6-lb-fill ${isAgent ? 'is-agent' : 'is-non'}" style="width:${Math.max(entry.sr, 1.5)}%"></span>
+            <div class="s6-v4-barline">
+              <span class="s6-v4-track"><span class="s6-v4-fill is-non" style="width:${Math.max(row.nonag, 1.5)}%"></span></span>
+              <span class="s6-v4-val is-non">${formatV4Val(row.nonag, row.isScore)}</span>
             </div>
           </div>
-          <span class="s6-lb-sr">${formatAxisSr(entry.sr, ax)}</span>
+        `;
+      } else {
+        const isAg = row.agent != null;
+        const val = isAg ? row.agent : row.nonag;
+        barsHtml = `
+          <div class="s6-v4-bars">
+            <div class="s6-v4-barline">
+              <span class="s6-v4-track"><span class="s6-v4-fill ${isAg ? 'is-agent' : 'is-non'}" style="width:${Math.max(val, 1.5)}%"></span></span>
+              <span class="s6-v4-val ${isAg ? 'is-agent' : 'is-non'}">${formatV4Val(val, row.isScore)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="s6-v4-row${isDual ? ' is-dual' : ''}${dim ? ' is-dim' : ''}" style="--delay:${idx * 26}ms">
+          <span class="s6-v4-emb" style="background:${dark ? emb.darkBg : emb.bg};color:${dark ? emb.darkFg : emb.fg}" title="${escHtml(embTitle)}">${row.emb}</span>
+          ${nameHtml}
+          ${barsHtml}
         </div>
       `;
     }).join('');
 
-    const insightBarsHtml = ax.insightBars.map(ib => `
-      <div class="s6-cf-row">
-        <span class="s6-cf-lbl">${escHtml(zh ? ib.lbl[1] : ib.lbl[0])}</span>
-        <span class="s6-cf-track"><span class="s6-cf-fill tone-${ib.tone}" style="width:${ib.val}%"></span></span>
-        <span class="s6-cf-val">${ib.val.toFixed(1)}%</span>
-      </div>
-    `).join('');
+    const notes = [];
+    const joinedNames = ax.rows.map(r => r.name).join(' ');
+    if (joinedNames.includes('*')) notes.push(zh ? '* 实机评测 (Setting R)' : '*Real-world (Setting R)');
+    if (joinedNames.includes('†')) notes.push(zh ? '† 0–100 综合/预算分（其余为 SR%）' : '†0–100 composite/budget score (others: SR%)');
+    if (joinedNames.includes('‡')) notes.push(zh ? '‡ EBench Mix：物体/场景/指令联合偏移' : '‡EBench Mix: joint object/scene/instruction shift');
 
     box.innerHTML = `
-      <div class="s6-lb-head">
-        <div class="s6-lb-kicker">${escHtml(zh ? ax.zh : ax.en)}</div>
-        <div class="s6-lb-meta">
-          <div class="s6-lb-meta-row">
-            ${benchChip}
-            <span class="s6-top5-pill">Top-5</span>
-          </div>
-          <div class="s6-lb-iface">${escHtml(zh ? ax.ifaceZh : ax.ifaceEn)}</div>
+      <div class="s6-v4-head" style="--cap-tint:${dark ? cap.darkTint : cap.tint};--cap-fg:${dark ? cap.darkFg : cap.titleFg};--cap-accent:${cap.color}">
+        <div class="s6-v4-head-top">
+          <span class="s6-v4-title">${escHtml(ax.code)} ${escHtml(zh ? ax.zh : ax.en)}</span>
+          <span class="s6-v4-count">${ax.rows.length} ${zh ? '项评测' : (ax.rows.length === 1 ? 'setting' : 'settings')}</span>
+        </div>
+        <div class="s6-v4-ceilings">
+          <span class="s6-v4-ceil is-agent"><i></i>${zh ? '智能体最高' : 'Agent peak'} <b>${agTopStr}</b></span>
+          <span class="s6-v4-ceil is-non"><i></i>${zh ? '非智能体最高' : 'Non-agent peak'} <b>${naTopStr}</b></span>
         </div>
       </div>
 
-      <div class="s6-lb-list">${barsHtml}</div>
-      ${ax.sourceNote ? `<div class="s6-lb-src">${escHtml(zh ? ax.sourceNote[1] : ax.sourceNote[0])} (<a href="${ax.sourceNote[2]}" target="_blank" rel="noopener noreferrer">openai.com/index/voyager ↗</a>)</div>` : ''}
+      <div class="s6-v4-list">${rowsHtml}</div>
 
-      <div class="s6-cf-card">
-        <div class="s6-cf-head">
-          <strong>${escHtml(zh ? ax.insightTitle[1] : ax.insightTitle[0])}</strong>
-        </div>
-        <div class="s6-cf-bars">${insightBarsHtml}</div>
+      <div class="s6-v4-foot">
+        <span class="s6-v4-span-chip" style="--cap-accent:${cap.color}">
+          ${zh ? '跨基准区间' : 'Cross-benchmark span'}: <b>${ax.minScore.toFixed(1)}–${ax.maxScore.toFixed(1)}%</b>
+        </span>
+        ${notes.length ? `<div class="s6-v4-markers">${escHtml(notes.join(' · '))}</div>` : ''}
       </div>
     `;
   }
@@ -2335,14 +2306,20 @@
     deck.innerHTML = order.map(i => {
       const ax = RADAR_AXES[i];
       if (!ax) return '';
+      const cap = CAP_STYLE[ax.code] || CAP_STYLE['(a)'];
       const act = i === s6.activeAxis;
+      const metaTxt = zh
+        ? `${ax.rows.length} 项 · 最高 ${ax.maxScore.toFixed(1)}%`
+        : `${ax.rows.length} settings · ${ax.maxScore.toFixed(1)}%`;
       return `
-        <button type="button" class="s6-ax-card${act ? ' is-active' : ''}${ax.headToHead ? ' is-h2h' : ''}"
+        <button type="button" class="s6-ax-card${act ? ' is-active' : ''}"
+          style="--cap-accent:${cap.color}"
           data-ax="${i}" aria-pressed="${act}">
           <span class="s6-ax-top">
+            <span class="s6-ax-code">${escHtml(ax.code)}</span>
             <span class="s6-ax-title">${escHtml(zh ? ax.zh : ax.en)}</span>
           </span>
-          <span class="s6-ax-bench">${escHtml(ax.bench)}</span>
+          <span class="s6-ax-bench">${escHtml(metaTxt)}</span>
         </button>
       `;
     }).join('');
@@ -2612,20 +2589,23 @@
 
     const radarLeg = document.getElementById('sec6RadarLegend');
     if (radarLeg) {
+      const dark = isDark();
       const agAct = s6.radarFilter === 'agent' ? ' is-active' : '';
       const naAct = s6.radarFilter === 'nonagent' ? ' is-active' : '';
+      const embButtons = ['W', 'B', 'Q', 'M'].map(code => {
+        const e = V4_EMB_STYLE[code];
+        const act = s6.radarFilter === code ? ' is-active' : '';
+        return `<button type="button" class="s6-radar-leg-btn s6-leg-emb-btn${act}" data-leg-rf="${code}"><span class="s6-v4-emb is-sm" style="background:${dark ? e.darkBg : e.bg};color:${dark ? e.darkFg : e.fg}">${code}</span> ${escHtml(zh ? e.zh : e.en)}</button>`;
+      }).join('');
       radarLeg.innerHTML = `
         <div class="s6-radar-leg-row">
-          <button type="button" class="s6-radar-leg-btn${agAct}" data-leg-rf="agent"><i class="s6-env-dash"></i> ${zh ? '智能体' : 'Agent-based'}</button>
-          <button type="button" class="s6-radar-leg-btn${naAct}" data-leg-rf="nonagent"><i class="s6-env-solid"></i> ${zh ? '非智能体' : 'Non-agent'}</button>
+          <button type="button" class="s6-radar-leg-btn${agAct}" data-leg-rf="agent"><i class="s6-env-dash"></i> ${zh ? '智能体 (Agent-based)' : 'Agent-based'}</button>
+          <button type="button" class="s6-radar-leg-btn${naAct}" data-leg-rf="nonagent"><i class="s6-env-solid"></i> ${zh ? '非智能体 (Non-agent)' : 'Non-agent-based'}</button>
+          <span class="s6-leg-static"><i class="s6-leg-span"></i> ${zh ? '成绩区间' : 'Span'}</span>
+          <span class="s6-leg-static"><i class="s6-leg-gap"></i> ${zh ? '断线：未报告' : 'Gap: unreported'}</span>
         </div>
         <div class="s6-radar-leg-row">
-          <span title="${escHtml(zh ? '大模型智能体' : 'LLM / VLM Agent')}"><i class="s6-leg-dot" style="background:#4f46e5"></i> ${zh ? '智能体' : 'Agent'}</span>
-          <span title="${escHtml(zh ? '智能体+策略混合系统' : 'Hybrid Agent + Policy')}"><i class="s6-leg-dot" style="background:#10b981"></i> ${zh ? '混合系统' : 'Hybrid'}</span>
-          <span title="${escHtml(zh ? '世界动作模型' : 'World-Action Model')}"><i class="s6-leg-dot" style="background:#ea580c"></i> WAM</span>
-          <span title="${escHtml(zh ? '视觉-语言-动作模型' : 'Vision-Language-Action')}"><i class="s6-leg-dot" style="background:#3b82f6"></i> VLA</span>
-          <span title="${escHtml(zh ? '视觉运动模仿策略（DP / ACT）' : 'Visuomotor policy (DP, ACT)')}"><i class="s6-leg-dot" style="background:#eab308"></i> ${zh ? '视觉运动策略' : 'Visuomotor'}</span>
-          <span title="${escHtml(zh ? '其他学习策略（Plan-Pop / Learn-Single）' : 'Other learned skill policies (Plan-Pop, Learn-Single)')}"><i class="s6-leg-dot" style="background:#ec4899"></i> ${zh ? '其他策略' : 'Others'}</span>
+          ${embButtons}
         </div>
       `;
       radarLeg.querySelectorAll('[data-leg-rf]').forEach(btn => {
@@ -2641,8 +2621,8 @@
     const adaCapNote = document.getElementById('sec6AdaSourceNote');
     if (adaCapNote) {
       adaCapNote.innerHTML = zh
-        ? ` * BEHAVIOR-1K 2026 包含来自 <a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a> 的 GPT-Ada（60.8%）与 GPT-6.3 Astra（40.4%）。`
-        : ` * BEHAVIOR-1K 2026 includes GPT-Ada (60.8%) and GPT-6.3 Astra (40.4%) from <a href="https://openai.com/index/voyager/#robotics" target="_blank" rel="noopener noreferrer">OpenAI Voyager ↗</a>.`;
+        ? ` * 实机评测（Setting R）。† 0–100 综合/预算评分（其余为任务成功率 SR%）。‡ EBench Mix：物体/场景/指令联合偏移（19 项移动 + 7 项桌面）。共涵盖表 1 中 29/42 个基准（32 项设置）。`
+        : ` *Real-world (Setting R). †0–100 composite/budget score (others: SR%). ‡EBench Mix: joint object/scene/instruction shift (19 mobile + 7 tabletop). 29/42 Table 1 benchmarks (32 settings).`;
     }
 
     const search = document.getElementById('sec6BenchSearch');
@@ -2675,13 +2655,12 @@
     });
 
     const rfMap = {
-      all: ['All (35)', '全部 (35)'],
-      Agent: ['Agent', '智能体'],
-      'Hybrid system': ['Hybrid', '混合系统'],
-      WAM: ['WAM', 'WAM'],
-      VLA: ['VLA', 'VLA'],
-      'Other learned policy': ['Visuomotor', '视觉运动策略'],
-      'RL policy': ['Others', '其他策略'],
+      all:  ['All (32)', '全部 (32)'],
+      dual: ['Dual-paradigm (6)', '双范式对比 (6)'],
+      W:    ['Wheeled (16)', '轮式 W (16)'],
+      B:    ['Bipedal (12)', '双足 B (12)'],
+      Q:    ['Quadruped (3)', '四足 Q (3)'],
+      M:    ['Mixed (1)', '混合 M (1)'],
     };
     document.querySelectorAll('#sec6RadarFilters .sel-btn').forEach(btn => {
       const m = rfMap[btn.dataset.rf];
@@ -2913,7 +2892,8 @@
     // Native redesign-1220 theme & language events
     window.addEventListener('mm:themechange', () => {
       paintAtlasCanvas();
-      renderRadarSvg();
+      syncStaticLabels();
+      renderRadarStudio();
     });
     window.addEventListener('mm:langchange', () => {
       window.__syncSec6Lang();

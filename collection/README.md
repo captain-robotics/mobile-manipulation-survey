@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="#contents"><img src="https://img.shields.io/badge/References-575-2563EB?style=flat-square" alt="575 references" height="18"></a>
+  <a href="#contents"><img src="https://img.shields.io/badge/References-578-2563EB?style=flat-square" alt="578 references" height="18"></a>
   <a href="#s4-1"><img src="https://img.shields.io/badge/Datasets-148-059669?style=flat-square" alt="148 datasets" height="18"></a>
   <a href="#benchmarks"><img src="https://img.shields.io/badge/Benchmarks-42-7C3AED?style=flat-square" alt="42 benchmarks" height="18"></a>
 </p>
@@ -48,11 +48,11 @@
 | [3. Coordination mechanisms](#s3) | [Functional layers](#s3-1) · [Cross-layer systems](#s3-2) · [Generalists and specialists](#s3-3) | 158 |
 | [4. Data acquisition and processing](#s4) | [Teleoperation](#s4-1-1) · [Sensorized demonstrations](#s4-1-2) · [Human videos](#s4-1-3) · [Simulation](#s4-1-4) · [Data processing](#s4-2) | 258 |
 | [5. Observation and action representations](#s5) | [Observations](#s5-1) · [Actions](#s5-2) · [Policy action spaces](#policy-action-spaces) · [Reference frames](#s5-3) · [Action encoding](#s5-4) | 127 |
-| [6. Benchmarks and evaluation](#s6) | [Settings](#s6-1) · [Evaluation metrics](#benchmarks) · [Performance](#s6-3) | 46 |
+| [6. Benchmarks and evaluation](#s6) | [Settings](#s6-1) · [Evaluation metrics](#benchmarks) · [Performance](#s6-3) | 50 |
 | [7. Real-world applications](#s7) | [Everyday services](#s7-1-1) · [Professional operations](#s7-1-2) · [Dynamic interaction](#s7-1-3) · [Requirements](#s7-2) | 53 |
 | [8. Open challenges](#s8) | [Long horizons](#s8-1) · [Contact](#s8-2) · [Safety](#s8-3) · [Transfer](#s8-4) · [Data scaling](#s8-5) · [Evaluation](#s8-6) | 26 |
 
-The main text cites **429** sources and the appendices add **146**. Each section counts a source once across its topics. *n.d.* marks an undated source.
+The main text cites **429** sources and the appendices add **149**. Each section counts a source once across its topics. *n.d.* marks an undated source.
 
 Star counts cover the entire linked GitHub repository. **Shared repo stars** include all projects, versions or components in that repository.
 
@@ -1222,17 +1222,21 @@ The survey compares 42 benchmarks across completion, efficiency, safety, accurac
 - **\[arXiv 2026\]** **HumanoidDojo**: A comprehensive humanoid loco-manipulation benchmark for whole-body coordination and long-horizon tasks · [\[Paper\]][sec5guo2026humanoiddojo] [\[Code\]][sec5guo2026humanoiddojo-code] <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/stargazers"><img src="https://img.shields.io/github/stars/HumanoidDojo/HumanoidDojo-Benchmark?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> [\[Project\]][sec5guo2026humanoiddojo-project] [\[Dataset\]][sec5guo2026humanoiddojo-dataset] [\[Leaderboard\]][sec5guo2026humanoiddojo-benchmark]
 - **\[arXiv 2026\]** **LocoMan**: A large-scale dataset and benchmark for whole-body humanoid loco-manipulation · [\[Paper\]][sec5zhu2026locoman] [\[Code\]][sec5zhu2026locoman-code] <a href="https://github.com/LocoManBench/LocoMan/stargazers"><img src="https://img.shields.io/github/stars/LocoManBench/LocoMan?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> [\[Project\]][sec5zhu2026locoman-project] [\[Dataset\]][sec5zhu2026locoman-dataset]
 - **\[arXiv 2026\]** **MIKASA-Robo-MMM**: Evaluating memory in mobile manipulation · [\[Paper\]][sec5volovikov2026mikasarobommm] [\[Code\]][sec5volovikov2026mikasarobommm-code] <a href="https://github.com/jezvgg/MIKASA-Robo-MMM/stargazers"><img src="https://img.shields.io/github/stars/jezvgg/MIKASA-Robo-MMM?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> [\[Project\]][sec5volovikov2026mikasarobommm-project]
+- **\[arXiv 2026\]** **MobileRUA**: An agent framework for household mobile manipulation · [\[Paper\]][song2026mobilerua] [\[Code\]][song2026mobilerua-code] <a href="https://github.com/kaname-madoka18/MobileRUA/stargazers"><img src="https://img.shields.io/github/stars/kaname-madoka18/MobileRUA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> [\[Project\]][song2026mobilerua-project] [\[Dataset\]][song2026mobilerua-dataset]
 - **\[AAAI 2026\]** **ODYSSEY**: Open-world quadrupeds exploration and manipulation for long-horizon tasks · [\[Paper\]][sec5wang2026odyssey] [\[Project\]][sec5wang2026odyssey-project]
 - **\[arXiv 2026\]** Profiling a frontier agent with EBench: From direct control to harness with policy · [\[Paper\]][yao2026ebench] [\[Project\]][yao2026ebench-project]
 - **\[arXiv 2026\]** **RMMBench**: A comprehensive benchmark for robotic mobile manipulation · [\[Paper\]][sec5li2026rmmbench] [\[Code\]][sec5li2026rmmbench-code] <a href="https://github.com/mxxq-stack/RMMBench/stargazers"><img src="https://img.shields.io/github/stars/mxxq-stack/RMMBench?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> [\[Benchmark\]][sec5li2026rmmbench-benchmark]
 - **\[arXiv 2026\]** **RoboCasa-Mem**: Benchmarking environment and process memory in long-horizon mobile manipulation · [\[Paper\]][sec5chen2026robocasamem] [\[Code\]][sec5chen2026robocasamem-code] <a href="https://github.com/SiHhangChen/RoboCasa-Mem/stargazers"><img src="https://img.shields.io/github/stars/SiHhangChen/RoboCasa-Mem?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> [\[Project\]][sec5chen2026robocasamem-project] [\[Dataset\]][sec5chen2026robocasamem-dataset]
 - **\[ICLR 2026\]** **RoboCasa365**: A large-scale simulation framework for training and benchmarking generalist robots · [\[Paper\]][sec5nasiriany2026robocasa365] [\[Code\]][sec5nasiriany2026robocasa365-code] <a href="https://github.com/robocasa/robocasa/stargazers"><img src="https://img.shields.io/github/stars/robocasa/robocasa?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> [\[Project\]][sec5nasiriany2026robocasa365-project] [\[Leaderboard\]][sec5nasiriany2026robocasa365-benchmark]
 - **\[Technical report 2026\]** **HiPhys-RSI** · Scaling by structure: What forms can scaling take in embodied AI? · [\[Report\]][hiphysrsi2026] [\[Project\]][hiphysrsi2026-project]
+- **\[IWAI 2025\]** Mobile manipulation with active inference for long-horizon rearrangement tasks · [\[Paper\]][pezzato2026mobileactive] [\[Proceedings 2026\]][pezzato2026mobileactive-proceedings]
 - **\[IEEE RA-L 2025\]** **M³Bench**: Benchmarking whole-body motion generation for mobile manipulation in 3D scenes · [\[Paper\]][sec5zhang2025m3bench] [\[Code\]][sec5zhang2025m3bench-code] <a href="https://github.com/TooSchoolForCool/M3Bench/stargazers"><img src="https://img.shields.io/github/stars/TooSchoolForCool/M3Bench?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> [\[Project\]][sec5zhang2025m3bench-project] [\[Dataset\]][sec5zhang2025m3bench-dataset]
 - **\[ICLR 2025\]** **PARTNR**: A benchmark for planning and reasoning in embodied multi-agent tasks · [\[Paper\]][sec6chang2025partnr] [\[Code\]][sec6chang2025partnr-code] <a href="https://github.com/facebookresearch/partnr-planner/stargazers"><img src="https://img.shields.io/github/stars/facebookresearch/partnr-planner?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> [\[Benchmark\]][sec6chang2025partnr-benchmark]
 - **\[ICLR 2024\]** **Habitat 3.0**: A co-habitat for humans, avatars, and robots · [\[Paper\]][sec6puig2024habitat3] [\[Code\]][sec6puig2024habitat3-code] <a href="https://github.com/facebookresearch/habitat-lab/stargazers"><img src="https://img.shields.io/github/stars/facebookresearch/habitat-lab?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for facebookresearch/habitat-lab" height="18" align="absmiddle"></a> [\[Benchmark\]][sec6puig2024habitat3-benchmark]
+- **\[arXiv 2024\]** Towards open-world mobile manipulation in homes: Lessons from the NeurIPS 2023 **HomeRobot** open vocabulary mobile manipulation challenge · [\[Paper\]][yenamandra2024towardsopenworld]
 - **\[CoRL 2023\]** **BEHAVIOR-1K**: A benchmark for embodied AI with 1,000 everyday activities and realistic simulation · [\[Paper\]][sec4li2023behavior1k] [\[Code\]][sec4li2023behavior1k-code] <a href="https://github.com/StanfordVL/BEHAVIOR-1K/stargazers"><img src="https://img.shields.io/github/stars/StanfordVL/BEHAVIOR-1K?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> [\[Benchmark\]][sec4li2023behavior1k-benchmark]
 - **\[CoRL 2023\]** **OVMM** · HomeRobot: Open-vocabulary mobile manipulation · [\[Paper\]][yenamandra2023homerobot] [\[Code\]][yenamandra2023homerobot-code] <a href="https://github.com/facebookresearch/home-robot/stargazers"><img src="https://img.shields.io/github/stars/facebookresearch/home-robot?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> [\[Project\]][yenamandra2023homerobot-project] [\[Benchmark\]][yenamandra2023homerobot-benchmark]
+- **\[WACV 2023\]** Towards disturbance-free visual mobile manipulation · [\[Paper\]][ni2023disturbancefree]
 
 [↑ Back to top](#top) &nbsp;·&nbsp; [Contents](#contents)
 
@@ -1896,6 +1900,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [new25arxiv261110994]: <https://arxiv.org/abs/2611.10994v1>
 [new25arxiv261110994-dataset]: <https://bitrobot-foundation.github.io/robomocap/>
 [new25walloss]: <https://x2robot.com/blogs/wall-oss-1-en/>
+[ni2023disturbancefree]: <https://arxiv.org/abs/2112.12612>
 [nvidia2026cosmos3]: <https://arxiv.org/abs/2606.02800>
 [nvidia2026cosmos3-code]: <https://github.com/NVIDIA/cosmos>
 [nvidia2026cosmos3-project]: <https://research.nvidia.com/labs/cosmos-lab/cosmos3/>
@@ -1913,6 +1918,8 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [owmmagent-project]: <https://hhyhrhy.github.io/owmm-agent-project/>
 [PAMMData26]: <https://huggingface.co/datasets/pamm-project/pamm-franka-simulation>
 [parada2026geminirobotics25]: <https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/>
+[pezzato2026mobileactive]: <https://arxiv.org/abs/2507.17338>
+[pezzato2026mobileactive-proceedings]: <https://link.springer.com/chapter/10.1007/978-3-032-16955-6_21>
 [pi07_2026]: <https://arxiv.org/abs/2604.15483>
 [pi07_2026-project]: <https://www.pi.website/blog/pi07>
 [pi2025pi05]: <https://proceedings.mlr.press/v305/black25a.html>
@@ -2519,6 +2526,7 @@ Three questions connect the examples above. How does a robot coordinate motion [
 [yenamandra2023homerobot-code]: <https://github.com/facebookresearch/home-robot>
 [yenamandra2023homerobot-project]: <https://home-robot-ovmm.github.io/>
 [yenamandra2023homerobot-benchmark]: <https://aihabitat.org/challenge/2023_homerobot_ovmm/>
+[yenamandra2024towardsopenworld]: <https://arxiv.org/abs/2407.06939>
 [you2026kairos32]: <https://arxiv.org/abs/2612.00978>
 [you2026kairos32-project]: <https://kairos-agi.github.io/kairos32_website/>
 [yu2026dmzero]: <https://arxiv.org/abs/2602.14974>

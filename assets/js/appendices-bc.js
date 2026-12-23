@@ -16,6 +16,7 @@
       other: 'Other', extra: 'Excluded from d', none: 'Not used', textOnly: 'Text only: no comparable length',
       benchmark: 'Benchmark', setting: 'Setting', agent: 'Agent-based', nonagent: 'Non-agent-based', source: 'Source',
       sourceLink: 'Original result',
+      viewRobot: 'View robot map',
       loading: 'Loading appendix records…', error: 'Could not load appendix records. Please refresh the page.',
     },
     zh: {
@@ -27,6 +28,7 @@
       other: '其他', extra: '未计入 d', none: '未使用', textOnly: '仅文字：长度不可比',
       benchmark: '基准', setting: '评测设置', agent: '智能体', nonagent: '非智能体', source: '来源',
       sourceLink: '原始结果',
+      viewRobot: '查看本体标注',
       loading: '正在加载附录数据…', error: '附录数据加载失败，请刷新页面。',
     },
   };
@@ -64,7 +66,7 @@
         : `<td class="is-none"><span class="ab-none" role="img" aria-label="${esc(d.none)}"></span></td>`;
     }).join('');
     const row = r => `<tr>
-      <th scope="row">${sources(r)}</th>
+      <th scope="row">${sources(r)}${['BSP', 'Ψ₀'].includes(r.system) ? `<button type="button" class="appendix-robot-link" data-embodiment="${esc(r.system)}">${esc(d.viewRobot)} ↑</button>` : ''}</th>
       <td class="ab-dim">${(([used, full]) => {
         const text = `<strong>${esc(used)}</strong>${full ? `<span> / ${esc(full)}</span>` : ''}`;
         return r.dimensionUrl ? `<a class="appendix-source-link" href="${esc(r.dimensionUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(d.sourceLink)}: ${esc(r.system)}">${text}</a>` : text;

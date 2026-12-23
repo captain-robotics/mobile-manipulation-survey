@@ -35,7 +35,7 @@
   }
   </script>
 <style>
-/* R16 Neon #9: .sim-copy strong now uses the shared .prose strong style (the highlighter band read as a link). */
+/* R16 design spec #9: .sim-copy strong now uses the shared .prose strong style (the highlighter band read as a link). */
 .sim-summary {
   margin: 32px auto 24px;
   border: 1px solid color-mix(in srgb, var(--accent-text) 37%, var(--stroke));
@@ -207,7 +207,7 @@
           <div class="cover-emblems-row">
             <svg class="cover-emblems" viewBox="-10 -10 1501 184" role="img" aria-labelledby="emblemTitle">
               <title id="emblemTitle" data-i18n="coverEmblems">University emblems</title>
-              <!-- R17 (Neon §1): one clip per crest + per-crest optical scale so the round seals (Wuhan most) read as large as the shields. -->
+              <!-- R17 (design spec §1): one clip per crest + per-crest optical scale so the round seals (Wuhan most) read as large as the shields. -->
               <defs>
                 <clipPath id="emb1"><circle cx="78" cy="82" r="75"/></clipPath>
                 <clipPath id="emb2"><circle cx="313.5" cy="82" r="75"/></clipPath>
@@ -584,7 +584,7 @@
           <p class="prose" style="margin-top:28px;" data-i18n-html="s1P2">This example reveals a fundamental dependency in mobile manipulation: where a robot should stop depends on what it needs to do next, and how it should move depends on the interaction it needs to maintain. Even when navigation and manipulation are executed sequentially, they may need to be planned jointly. We use <strong>whole-body coordination</strong> to describe how a mobile manipulator resolves these spatial, temporal, and physical dependencies, from manipulation-aware positioning to continuous coordination during physical interaction.</p>
           <p class="prose" data-i18n="s1P3">Advances in mobile manipulation have reshaped both the mechanisms of coordination and where its responsibilities sit. Model-based approaches explicitly account for geometric and physical constraints, while learning-based approaches acquire coordinated behaviors from demonstrations and interaction. More recently, the functional scope of individual components has expanded: robot-use agents increasingly generate actions directly, learned policies incorporate task reasoning, and whole-body controllers take on more of motion generation. The one-to-one mapping from planning, action generation, and real-time control to planner, policy, and controller has loosened, so the same coordination requirement can be met by different allocations of responsibility.</p>
 
-          <!-- The survey's three guiding questions (design: Neon, "Monograph Triptych") -->
+          <!-- The survey's three guiding questions ("Monograph Triptych") -->
           <div class="questions-lead-head">
             <p class="ql-lead" data-i18n-html="introBridge">Existing surveys mostly slice the field by embodiment, planning method, or learning paradigm (see <a href="#background-why">Background</a>), which leaves a basic question open: <em>how should coordination responsibilities be distributed across a robotic system?</em> Answering it means first understanding what coordination a task requires, then how a system meets that requirement, and finally what its approach brings in practice. The three questions below extend the door example from a single task to when coordination is needed, how systems provide it, and what it changes in practice; each card jumps to its part of the page.</p>
           </div>
@@ -1270,7 +1270,7 @@
                   </div>
                   <div class="s6-rail-right">
                     <button type="button" class="s6-util-btn active" id="sec6TourBtn" aria-pressed="true">❚❚ Auto-Tour</button>
-                    <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/benchmark-results.webp?v=20261223-v4" data-i18n="s6PaperFig13">Paper Fig. 13</button>
+                    <button type="button" class="fig-inspect-btn" data-lightbox="assets/figs/benchmark-results.webp?v=20261224-v5" data-i18n="s6PaperFig13">Paper Fig. 13</button>
                   </div>
                 </div>
 

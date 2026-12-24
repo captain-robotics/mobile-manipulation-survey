@@ -256,6 +256,7 @@ const I18N = {
     abstractP1: 'We focus on whole-body coordination, a central problem in mobile manipulation. Body motion shapes what the hands can reach and exert, while physical interaction in turn constrains where and how the body can move. For example, a good position for reaching a door handle may leave little room to pull the door open, so the robot must either start farther to one side or move back as it pulls. Previous surveys have largely examined mobile manipulation by robot embodiment, planning method, or learning paradigm in isolation, rather than comparing how systems achieve coordination. That comparison has become pressing as traditional module boundaries blur, with robot-use agents issuing motion commands through tools or code, learned policies helping to plan tasks, and whole-body controllers handling more of the coordinated motion. In reviewing work on wheeled, legged, and hybrid robots, we therefore ask <em>how coordination responsibilities should be distributed across a robotic system</em>, distinguishing the functions of <strong>Planning, Acting, and Controlling (PAC)</strong> from the modules that perform them. How a system divides these responsibilities also shapes what a policy needs to learn. Depending on what the controller handles, a policy may predict base and arm motions jointly, or simply output hand targets for a whole-body controller to follow. We also examine how robots learn coordination across different embodiments from real and simulated sources, ranging from human videos to robot data. Across these settings, we compare how different observation representations and action spaces capture the coupling between body and hand, and between mobility and manipulation. To assess the benefits of these choices, however, we need to know more than whether a task succeeded. Task success alone rarely tells us whether a robot relied on a good starting stance, active body adjustment, or low-level control, nor whether it can recover from an unexpected disturbance. Comparing existing benchmarks with real-world applications, we look at when whole-body coordination is actually needed, what gains it brings in practice, and the open challenges that still make it hard to rely on. <strong>We hope this survey will encourage researchers across different areas of robotics to recognize the coordination problems they share and explore new ways of solving them.</strong>',
     btnPapers: 'Paper list',
     btnCode: 'GitHub',
+    starHint: 'Star on GitHub ↗',
     plateTitle: 'FIG. 1 — OVERVIEW',
     plateHint: 'Click figure to inspect full resolution',
     modePoor: '1 · Poor Stance',
@@ -724,6 +725,7 @@ const I18N = {
     abstractP1: '本文聚焦移动操作中的一个核心问题——全身协同。机器人能握住门把手，未必就能把门拉开。站在哪里，决定了手能伸到哪里、能朝哪个方向使多大的力。反过来，要把门拉开多大，又限制了机器人能站在哪里、拉门时该怎样移动。以往的综述多按机器人形态、规划方法或学习方式梳理研究，较少比较不同系统怎样协调移动与操作。如今，智能体可以调用工具直接下达运动指令，学到的策略也能参与规划，全身控制器甚至会提前安排脚步。把轮式、足式和混合构型的机器人放在一起看，<em>究竟由谁决定机身和手臂怎样配合？</em>为此，本文把<strong>规划、动作生成与实时控制（PAC）</strong>三项功能与承担它们的模块分开考察。分工不同，策略要学的内容就不同。有的策略需要同时预测底盘和手臂的动作，有的只需指定手的目标位置和朝向，剩下的工作交给全身控制器。我们进一步讨论怎样结合人类视频、真机记录和仿真数据，让不同构型的机器人借鉴彼此的经验，以及怎样表示观测和动作，才能保留机身与手部运动之间的联系。回到开门的例子，单看门最后有没有打开，很难分清是初始站位选得好，还是拉门时调整得及时。通过对照现有评测基准和实际应用，我们考察全身协同何时必不可少、能带来哪些收益，以及机器人要长期可靠地作业还面临哪些难题。<strong>我们希望这篇综述能让机器人学不同方向的研究者看到彼此共有的协同问题，并共同探索新的解法。</strong>',
     btnPapers: '论文列表',
     btnCode: 'GitHub',
+    starHint: '前往 GitHub 点 Star ↗',
     plateTitle: '图 1 —— 全文总览',
     plateHint: '点击插图全屏缩放查看',
     modePoor: '1 · 站位不当',
@@ -4063,6 +4065,42 @@ function renderTimelineOverlay(svgId, nodes, opts = {}) {
   updateTimelineChrome();
 }
 
+function initStarLink() {
+  const link = document.querySelector('.cover-actions .star-link');
+  const icon = link.querySelector('.star-icon');
+
+  // Keep the link usable even if GitHub rate-limits the public count.
+  fetch('https://api.github.com/repos' + link.pathname, {
+    credentials: 'omit', referrerPolicy: 'no-referrer'
+  }).then(response => response.ok ? response.json() : null).then(repo => {
+    const count = repo?.stargazers_count;
+    if (Number.isSafeInteger(count) && count >= 0) {
+      link.querySelector('.star-count').textContent = String(count);
+    }
+  }).catch(() => { /* Leave the Star label in place when offline. */ });
+
+  function burst() {
+    if (prefersReducedMotion() || !icon.animate) return;
+    icon.animate([{ transform: 'scale(1.4)' }, { transform: 'scale(1)' }], 300);
+    for (const x of [-20, -10, 0, 10, 20]) {
+      const heart = document.createElement('span');
+      heart.textContent = '♥';
+      icon.append(heart);
+      const flight = heart.animate([
+        { transform: 'scale(.65)', opacity: 1 },
+        { transform: `translate(${x}px, ${Math.abs(x) / 2 - 34}px)`, opacity: 0 }
+      ], { duration: 460, easing: 'ease-out' });
+      flight.onfinish = () => heart.remove();
+    }
+  }
+
+  // Start the effect before the browser switches tabs, without delaying navigation.
+  link.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0) burst();
+  });
+  link.addEventListener('click', event => { if (event.detail === 0) burst(); });
+}
+
 /* ---------- Bootstrapping ---------- */
 async function init() {
   try {
@@ -4132,6 +4170,7 @@ async function init() {
 let syncMobileTocList = () => {};
 
 document.addEventListener('DOMContentLoaded', () => {
+  initStarLink();
   initDatasetCards();
   if (typeof window.initSection6Studio === 'function') window.initSection6Studio();
   const greetButton = document.getElementById('greetMorphi');

@@ -1019,8 +1019,50 @@ html[data-theme="dark"] .games-home .games-eyebrow-title::before {
 #door-demo .door-dual .door-steps .mode-pill,
 #door-demo .door-dual .dv-transport button { border-radius: 8px; }
 
-/* Four cover buttons: 2 x 2 on phones instead of 3 + 1 */
-@media (max-width: 439.98px) {
-  #coverHero .cover-actions.cover-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 132px)); justify-content: center; }
-  #coverHero .cover-actions.cover-actions .action-btn { justify-content: center; }
+#coverHero .cover-actions.cover-actions .star-link {
+  position: relative;
+  min-width: 74px;
+  padding-inline: 10px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.star-icon { position: relative; display: grid; place-items: center; }
+.star-icon > span { position: absolute; color: #f04463; font-size: 12px; pointer-events: none; }
+.star-hint {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 2;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+}
+.star-link:focus-visible .star-hint { opacity: 1; }
+.star-link:is(:focus-visible, :active) .star-icon svg { color: #f04463; fill: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .star-link:hover .star-hint { opacity: 1; }
+  .star-link:hover .star-icon svg { color: #f04463; fill: currentColor; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star-icon svg { transition: color .16s, fill .16s, transform .16s; }
+  .star-hint { transition: opacity .16s; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .star-link:hover .star-icon svg { transform: scale(1.15); }
+}
+
+/* Keep BibTeX and the Star link together on narrow screens. */
+@media (max-width: 519.98px) {
+  #coverHero .cover-actions.cover-actions {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 56px));
+    justify-content: center;
+  }
+  #coverHero .cover-actions.cover-actions .action-btn { grid-column: span 2; padding: 0 5px; }
+  #coverHero .cover-actions.cover-actions .action-btn:nth-child(-n+2) { grid-column: span 3; }
 }

@@ -1,5 +1,7 @@
 <h1 align="center">移动操作中的全身协同<br><sub>何时需要&thinsp;·&thinsp;如何实现&thinsp;·&thinsp;带来什么？</sub></h1>
 
+<!-- Keywords: Whole-Body Coordination; Awesome Survey; Loco-manipulation; RUA; Humanoid; Benchmark; Whole-body Control; robotics; UMI; Ego; human-to-robot -->
+
 <p align="center">
   <a href="https://scholar.google.com/citations?user=Sb81AR0AAAAJ&amp;hl=en">Douyu&nbsp;Wu</a><sup>*</sup>,
   Yinghua&nbsp;Hong<sup>*</sup>,

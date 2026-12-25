@@ -76,11 +76,33 @@ export async function initWheels(T,detail) {
     const base=new T.Group();world.add(base);const wheels=[];let arm,second;
     if(id==='rt1') {
       // The research URDF supplies the complete housing, forked arm, fingers and wheels.
-      base.position.z=.095;
       arm=detailedArm(base,'rt1');
       const face=shell(arm.nodes.link_head_tilt,[.012,.175,.065],[.115,0,0],'body');face.material.color.set(0x66717d);face.userData.base.copy(face.material.color);for(const y of [-.047,.047])cylinder(arm.nodes.link_head_tilt,[.126,y,0],[1,0,0],.015,.009,0xbfc7cd,'body');
       for(const [name,node] of Object.entries(arm.nodes))if(/wheel/.test(name))node.traverse(o=>{if(o.isMesh){o.material.color.set(0x7c838a);o.userData.base.copy(o.material.color);}});
-      wheels.push(arm.jointNodes.joint_wheel_left,arm.jointNodes.joint_wheel_right);
+      // Source URDF: two main wheels and two smaller rear support wheels.
+      // Measure the actual visual meshes instead of assuming a 9.5 cm radius.
+      for(const name of ['joint_wheel_left','joint_wheel_right','joint_rear_wheel_left','joint_rear_wheel_right']){
+        const w=arm.jointNodes[name],bounds=new T.Box3();
+        for(const m of w.children){m.geometry.computeBoundingBox();m.updateMatrix();bounds.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrix));}
+        const size=bounds.getSize(new T.Vector3());
+        const radius=Math.max(size.x,size.z)/2,main=!name.includes('rear');
+        w.userData.radius=radius;w.userData.lateral=w.parent.position.y;w.userData.driveWheel=main;
+        w.traverse(o=>{if(o.isMesh)o.userData.tire=true;});
+        // Authored witness marks, not manufacturer tread: an asymmetric radial
+        // stripe and a tread stripe make wheel rotation visible from either side.
+        for(const side of [-1,1]){
+          const mark=box(w,[radius*.13,.0015,radius*.65],[0,side*(size.y/2+.0008),radius*.48],main?orange:0xb2bac3,'base');
+          mark.userData.wheelMark=true;
+        }
+        const tread=box(w,[radius*.13,size.y+.001,.0015],[0,0,radius-.0005],main?orange:0xb2bac3,'base');
+        tread.userData.wheelMark=true;wheels.push(w);
+      }
+      const front=wheels[0],rear=wheels[2],z=rear.parent.position.z,x=rear.parent.position.x;
+      // A small static pitch places both source wheel sizes on the same ground.
+      // Solve r_front + z*cos(pitch) - x*sin(pitch) = r_rear.
+      let stance=0;
+      for(let i=0;i<5;i++)stance-=(front.userData.radius+z*Math.cos(stance)-x*Math.sin(stance)-rear.userData.radius)/(-z*Math.sin(stance)-x*Math.cos(stance));
+      base.position.z=front.userData.radius;base.rotation.order='ZYX';base.rotation.y=stance;
     } else {
       // Manufacturer Tracer shell; installation height follows its wheel radius/offset.
       detailVisual(base,{mesh:'tracer/tracer_base_link_no_wheel.dae',xyz:[0,0,.1425],rpy:[Math.PI/2,0,0]},'base');
@@ -113,15 +135,15 @@ export async function initWheels(T,detail) {
         box(wrist,[.045,.042,.025],[.005,0,.045],white,'body');box(wrist,[.008,.026,.016],[.03,0,.045],dark,'body');
       }
     }
-    const r={base,arm,second,wheels,restPosition:base.position.clone()};base.visible=false;return r;
+    const r={base,arm,second,wheels,restPosition:base.position.clone(),restRotation:base.rotation.clone()};base.visible=false;return r;
   }
   rigs.rt1=makeRig('rt1');rigs.aloha=makeRig('aloha');
   const config={
-    rt1:{intro:"RT-1 使用 6 维末端位姿动作，而示例机械臂具有 7 个实体关节。切换查看方式，可对照末端运动与关节结构；实体关节模式用于查看本体，不代表论文的另一套策略接口。加上夹爪 1、底盘 3 和模式 1，策略共输出 11 个控制量。",title:'Everyday Robots · RT-1',kind:'01 / 轮式单臂',total:'动作接口 · 11 维',equation:'末端位姿 6 + 夹爪 1 + 底盘 3 + 模式 1',parts:[['arms','末端位姿 EEF','6'],['hand','夹爪','1'],['base','底盘','3'],['mode','控制模式','1']],detail:{arms:'末端位姿由 3 个平移量和 3 个旋转量组成。选择其中一项时，7 个实体关节协调运动，使夹爪位置或朝向发生变化。',hand:'两根手指联动开合，共用 1 个夹爪控制量；手指数目不等于独立控制量数目。',base:'底盘接口包含 x、y 位移和 yaw 转角。Y 示例通过原地转向、沿轮子方向行驶、恢复朝向到达侧方，再沿原路返回；蓝色箭头表示初始坐标系中的 Y 方向。所有底盘动画均为运动学示意，不是 RT-1 原控制器的复现；路径与幅度仅为展示设置。',mode:'1 个离散模式控制量，用于选择机械臂操作、底盘移动或结束执行。'},controls:{arms:['X · 前后','Y · 左右','Z · 上下','Roll · 滚转','Pitch · 俯仰','Yaw · 偏航'],hand:['G · 开合'],base:['X · 前后位移','Y · 侧向位移命令','Yaw · 转角'],mode:['Arm · 操作','Base · 移动','Terminate · 结束']},credit:'<a href="https://github.com/simpler-env/ManiSkill2_real2sim" target="_blank" rel="noopener">SimplerEnv 模型 ↗</a> · <a href="https://arxiv.org/html/2212.06817#S4" target="_blank" rel="noopener">RT-1 动作定义 ↗</a>'},
+    rt1:{intro:"RT-1 使用 6 维末端位姿动作，而示例机械臂具有 7 个实体关节。切换查看方式，可对照末端运动与关节结构；实体关节模式用于查看本体，不代表论文的另一套策略接口。加上夹爪 1、底盘 3 和模式 1，策略共输出 11 个控制量。",title:'Everyday Robots · RT-1',kind:'01 / 轮式单臂',total:'动作接口 · 11 维',equation:'末端位姿 6 + 夹爪 1 + 底盘 3 + 模式 1',parts:[['arms','末端位姿 EEF','6'],['hand','夹爪','1'],['base','底盘','3'],['mode','控制模式','1']],detail:{arms:'末端位姿由 3 个平移量和 3 个旋转量组成。选择其中一项时，7 个实体关节协调运动，使夹爪位置或朝向发生变化。',hand:'两根手指联动开合，共用 1 个夹爪控制量；手指数目不等于独立控制量数目。',base:'底盘接口包含 x、y 位移和 yaw 转角。Y 示例通过转向、行驶、恢复朝向到达侧方，蓝色箭头表示初始 Y 方向。车轮随运动滚动；动画为差速运动学示意，并非 RT-1 原控制器复现。',mode:'1 个离散模式控制量，用于选择机械臂操作、底盘移动或结束执行。'},controls:{arms:['X · 前后','Y · 左右','Z · 上下','Roll · 滚转','Pitch · 俯仰','Yaw · 偏航'],hand:['G · 开合'],base:['X · 前后位移','Y · 侧向位移命令','Yaw · 转角'],mode:['Arm · 操作','Base · 移动','Terminate · 结束']},credit:'<a href="https://github.com/simpler-env/ManiSkill2_real2sim" target="_blank" rel="noopener">SimplerEnv 模型 ↗</a> · <a href="https://arxiv.org/html/2212.06817#S4" target="_blank" rel="noopener">RT-1 动作定义 ↗</a>'},
     aloha:{intro:"Mobile ALOHA 的每侧机械臂包含 6 个关节控制量和 1 个夹爪控制量，加上底盘的前进与转向 2 个控制量，共计 16 维。图中仅展示机器人自身左侧的关节与夹爪操作。",title:'Mobile ALOHA',kind:'02 / 轮式双臂',total:'动作接口 · 16 维',equation:'手臂 6×2 + 夹爪 1×2 + 底盘 2',parts:[['arms','双臂','6×2'],['hand','双夹爪','1×2'],['base','差速底盘','2']],detail:{arms:'每条机械臂包含 6 个关节控制量，两侧合计 6×2。图中展示左臂各关节；夹爪开合单独计数。',hand:'每侧夹爪的两指联动，共用 1 个开合控制量；两侧合计 1×2。图中仅演示左侧夹爪。',base:'差速底盘：前进速度 v 与转向速度 ω 两个控制量，不含横向平移。'},controls:{arms:['L1 · 肩座旋转','L2 · 肩俯仰','L3 · 肘屈伸','L4 · 前臂旋转','L5 · 腕俯仰','L6 · 腕旋转'],hand:['LG · 左夹爪开合'],base:['v · 前进 / 后退','ω · 左转 / 右转']},credit:'ViperX 300S + Tracer；支架及装配为示意。<br><a href="https://github.com/Interbotix/interbotix_ros_manipulators/tree/main/interbotix_ros_xsarms/interbotix_xsarm_descriptions" target="_blank" rel="noopener">机械臂结构来源 ↗</a> · <a href="https://arxiv.org/html/2401.02117#S2" target="_blank" rel="noopener">原版 Mobile ALOHA ↗</a>'}
   };
   function stop(){cancelAnimationFrame(frame);frame=0;}
-  function reset(){stop();const r=rigs[robot];if(!r)return;r.base.position.copy(r.restPosition);r.base.rotation.set(0,0,0);r.arm.reset();r.second?.reset();r.wheels.forEach(w=>w.rotation.setFromQuaternion(w.userData.rest||w.quaternion));}
+  function reset(){stop();const r=rigs[robot];if(!r)return;r.baseTrace=null;r.base.position.copy(r.restPosition);r.base.rotation.copy(r.restRotation);r.arm.reset();r.second?.reset();r.wheels.forEach(w=>w.rotation.setFromQuaternion(w.userData.rest||w.quaternion));}
   Object.values(rigs).forEach(r=>r.wheels.forEach(w=>w.userData.rest=w.quaternion.clone()));
   const googleJointNames=['J1 · 肩座偏航','J2 · 肩俯仰','J3 · 上臂旋转','J4 · 肘屈伸','J5 · 前臂旋转','J6 · 腕俯仰','J7 · 腕旋转'];
   function inside(object,node){for(let p=object;p;p=p.parent)if(p===node)return true;return false;}
@@ -133,7 +155,7 @@ export async function initWheels(T,detail) {
         if(moving.some(j=>inside(o,j)))color=new T.Color(0x77bbc7);
         if(o.userData.part==='hand')color=new T.Color(orange);
       }else if(group==='hand'&&!o.userData.right){if(inside(o,r.arm.grip.node))color=new T.Color(0x77bbc7);if(r.arm.grip.fingers.some(f=>inside(o,f)))color=new T.Color(orange);}
-      else if(group==='base'&&o.userData.part==='base')color=new T.Color(0x77bbc7);
+      else if(group==='base'&&o.userData.part==='base'&&!o.userData.tire&&!o.userData.wheelMark)color=new T.Color(0x77bbc7);
       o.material.color.copy(color);
     });
   }
@@ -168,6 +190,24 @@ export async function initWheels(T,detail) {
   const arrowTip=new T.Mesh(new T.ConeGeometry(.012,.034,16),new T.MeshBasicMaterial({color:orange}));ring.add(arrowTip);arrowTip.position.set(.1,0,0);
   const commandExtent=.48;
   const baseCommand=new T.ArrowHelper(new T.Vector3(0,0,-1),new T.Vector3(),.34,0x328abd,.07,.045);baseCommand.line.material.depthTest=false;baseCommand.cone.material.depthTest=false;baseCommand.line.renderOrder=8;baseCommand.cone.renderOrder=8;scene.add(baseCommand);
+  function moveBase(control,t,progress=0,announce=true){
+    const r=rigs[robot];
+      const turning=control===(robot==='rt1'?2:1),lateralDemo=robot==='rt1'&&control===1;
+      r.base.position.copy(r.restPosition);r.base.rotation.z=0;
+      let heading=turning?t*.4:0,travel=turning?0:t*.22;
+      if(lateralDemo){
+        const demo=rt1LateralDemo(progress);
+        heading=demo.heading;travel=demo.travel;r.base.position.y+=demo.y;
+        const phases={turn:'运动学示意：原地转向。非 RT-1 原控制器复现。',drive:'运动学示意：沿轮子方向行驶，不直接侧滑。',align:'运动学示意：恢复朝向，到达侧方。',return:'运动学示意：沿原路径返回演示起点。'};
+        if(announce)window.MM_MODEL_I18N.setText(status,progress===0||progress===1?'运动学示意，非 RT-1 原控制器复现。':phases[demo.phase]);
+      }else{if(!turning)r.base.position.x+=travel;if(announce)window.MM_MODEL_I18N.setText(status,robot==='rt1'?'运动学示意，非 RT-1 原控制器复现。':'动画仅示意速度命令的运动方向。');}
+      r.base.rotation.z=heading;
+      world.updateMatrixWorld(true);
+      r.wheels.forEach(w=>{const lateral=robot==='rt1'?w.userData.lateral:r.base.worldToLocal(w.getWorldPosition(new T.Vector3())).y,radius=robot==='rt1'?w.userData.radius:.0605;
+        w.quaternion.copy(w.userData.rest).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),(travel-heading*lateral)/radius));});
+
+    if(robot==='rt1')r.baseTrace={control,progress};
+  }
   function value(t,progress=0){const r=rigs[robot];if(!r)return;let label='';
     if(group==='arms'&&(robot==='aloha'||inspectJoint!==null)){const j=r.arm.joints[inspectJoint!==null?inspectJoint:active];setAngle(j,j.userData.rest+t*.35);label=`${(t*.35*180/Math.PI).toFixed(1)}°`;}
     if(group==='arms'&&robot==='rt1'&&inspectJoint===null){
@@ -176,36 +216,25 @@ export async function initWheels(T,detail) {
       const err=ik(goal);window.MM_MODEL_I18N.setText(status,err>.004?'接近当前姿态可达边界，末端示意存在小幅误差。':'');
     }
     if(group==='hand'){r.arm.grip.set(t);label=`${Math.round(t*100)}% 闭合`;}
-    if(group==='base'){
-      const turning=active===(robot==='rt1'?2:1),lateralDemo=robot==='rt1'&&active===1;
-      r.base.position.copy(r.restPosition);r.base.rotation.z=0;
-      let heading=turning?t*.4:0,travel=turning?0:t*.22;
-      if(lateralDemo){
-        const demo=rt1LateralDemo(progress);
-        heading=demo.heading;travel=demo.travel;r.base.position.y+=demo.y;
-        const phases={turn:'运动学示意：原地转向。非 RT-1 原控制器复现。',drive:'运动学示意：沿轮子方向行驶，不直接侧滑。',align:'运动学示意：恢复朝向，到达侧方。',return:'运动学示意：沿原路径返回演示起点。'};
-        window.MM_MODEL_I18N.setText(status,progress===0||progress===1?'运动学示意，非 RT-1 原控制器复现。':phases[demo.phase]);
-      }else{if(!turning)r.base.position.x+=travel;window.MM_MODEL_I18N.setText(status,robot==='rt1'?'运动学示意，非 RT-1 原控制器复现。':'动画仅示意速度命令的运动方向。');}
-      r.base.rotation.z=heading;
-      world.updateMatrixWorld(true);
-      r.wheels.forEach(w=>{const lateral=r.base.worldToLocal(w.getWorldPosition(new T.Vector3())).y,radius=robot==='rt1'?.095:.0605;
-        w.quaternion.copy(w.userData.rest).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),(travel-heading*lateral)/radius));});
+    if(group==='base')moveBase(active,t,progress);
 
-    }
     window.MM_MODEL_I18N.setText(panel.querySelector('.model-color-key'),group==='arms'?(robot==='aloha'||inspectJoint!==null?'橙色：选中转轴；青色：随动部件。':'橙色：所选末端动作方向。'):group==='hand'?'橙色：夹爪手指；青色：随动部件。':group==='base'?'高亮：底盘运动部件。':'');
     highlight();render();
   }
-  // Blend the displayed pose back to the demonstration reference before changing
-  // controls. This is a UI transition, not a controller/locomotion trajectory.
+  // Return RT-1 along its sampled drive path, including wheel rotation.
+  // Other joints use a short pose blend; neither transition reproduces a controller.
   function settle(next){
     stop();const nodes=[];rigs[robot].base.traverse(o=>nodes.push(o));
     const snapshot=()=>nodes.map(o=>({p:o.position.clone(),q:o.quaternion.clone(),value:o.userData.value}));
+    const trace=robot==='rt1'?rigs[robot].baseTrace:null;
     const from=snapshot();reset();const to=snapshot();
     const moving=from.some((v,i)=>v.p.distanceToSquared(to[i].p)>1e-12||v.q.angleTo(to[i].q)>1e-6);
-    const apply=t=>nodes.forEach((o,i)=>{o.position.lerpVectors(from[i].p,to[i].p,t);o.quaternion.slerpQuaternions(from[i].q,to[i].q,t);if(typeof from[i].value==='number')o.userData.value=T.MathUtils.lerp(from[i].value,to[i].value,t);});
+    const apply=t=>{nodes.forEach((o,i)=>{o.position.lerpVectors(from[i].p,to[i].p,t);o.quaternion.slerpQuaternions(from[i].q,to[i].q,t);if(typeof from[i].value==='number')o.userData.value=T.MathUtils.lerp(from[i].value,to[i].value,t);});
+      if(trace){const p=trace.progress*(1-t),u=p*p*p*(10+p*(-15+6*p));moveBase(trace.control,Math.sin(u*2*Math.PI),p,false);if(t===1)rigs[robot].baseTrace=null;}
+    };
     if(!moving||matchMedia('(prefers-reduced-motion: reduce)').matches){next();return;}
-    apply(0);render();const start=performance.now();
-    const step=now=>{if(panel.hidden||document.hidden){stop();return;}const t=Math.min(1,(now-start)/400);apply(t*t*(3-2*t));highlight();render();if(t<1)frame=requestAnimationFrame(step);else{frame=0;next();}};frame=requestAnimationFrame(step);
+    apply(0);render();const start=performance.now(),duration=trace?Math.max(400,Math.min(2200,trace.progress*(trace.control===1?RT1_BASE_DEMO_MS:2800))):400;
+    const step=now=>{if(panel.hidden||document.hidden){stop();return;}const t=Math.min(1,(now-start)/duration);apply(t*t*(3-2*t));highlight();render();if(t<1)frame=requestAnimationFrame(step);else{frame=0;next();}};frame=requestAnimationFrame(step);
   }
   function play(){if(frame){stop();return;}if(group==='mode')return;
     const start=performance.now(),duration=robot==='rt1'&&group==='base'&&active===1?RT1_BASE_DEMO_MS:2800;
@@ -223,8 +252,8 @@ export async function initWheels(T,detail) {
   const partView=createPartView(T,{camera,stage,target,get:()=>({yaw,pitch,distance}),set:v=>{yaw=v.yaw;pitch=v.pitch;distance=v.distance;},render,hidden:()=>panel.hidden});
   function focusGroup(id){world.updateMatrixWorld(true);const bounds=new T.Box3(),r=rigs[robot];
     r.base.traverse(m=>{if(!m.isMesh||m.userData.right)return;const part=m.userData.part;if(id==='mode'||part===id||(id==='arms'&&part==='hand'))bounds.expandByObject(m);});
-    if(robot==='rt1'&&id==='base'){const origin=r.base.getWorldPosition(new T.Vector3());bounds.max.y=Math.min(bounds.max.y,origin.y+.55);bounds.expandByPoint(r.base.localToWorld(new T.Vector3(0,.78,.14)));}
-    partView.fit(bounds,robot==='rt1'&&id==='base'?1.65:id==='hand'?1.1:.95,id==='base'?.4:id==='hand'?.25:.15,{margin:id==='base'?1.28:id==='arms'?1.17:1.08,labelWidth:panel.querySelector('.wm-image-controls').offsetWidth||128});
+    if(robot==='rt1'&&id==='base'){const origin=r.base.getWorldPosition(new T.Vector3());bounds.max.y=Math.min(bounds.max.y,origin.y+.30);bounds.expandByPoint(r.base.localToWorld(new T.Vector3(0,.49,.14)));}
+    partView.fit(bounds,robot==='rt1'&&id==='base'?-.65:id==='hand'?1.1:.95,id==='base'?(robot==='rt1'?.28:.4):id==='hand'?.25:.15,{margin:id==='base'?(robot==='rt1'?1.08:1.28):id==='arms'?1.17:1.08,labelWidth:panel.querySelector('.wm-image-controls').offsetWidth||128});
   }
   function selectGroup(id,closeup=false){partView.cancel();group=id;inspectJoint=null;const c=config[robot];panel.querySelector('.wm-detail').textContent=c.detail[id];panel.querySelector('.wm-controls').innerHTML=c.controls[id].map((s,i)=>`<button data-control="${i}" type="button">${s}</button>`).join('');panel.querySelectorAll('[data-wm-part]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.wmPart===id)));choose(0,false,false);render();if(closeup)focusGroup(id);}
   function setRobot(id){partView.cancel();stop();document.dispatchEvent(new Event('mm-embodiment-change'));robot=id;root.querySelectorAll('[data-robot]').forEach(b=>{const on=b.dataset.robot===id;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});panel.hidden=id==='g1';root.querySelector('#appendixBG1Atlas').hidden=id!=='g1';Object.entries(rigs).forEach(([k,r])=>r.base.visible=k===id);if(id==='g1'){window.dispatchEvent(new Event('resize'));return;}
@@ -238,6 +267,7 @@ export async function initWheels(T,detail) {
     if(axisArrow.visible){axisArrow.position.copy(pos);axisArrow.setDirection([v([1,0,0]),v([0,0,-1]),v([0,1,0])][active]);}
     if(ring.visible){const dir=robot==='aloha'||inspectJoint!==null?r.arm.joints[inspectJoint!==null?inspectJoint:active].userData.axis.clone().applyQuaternion(anchor.getWorldQuaternion(new T.Quaternion())):[v([1,0,0]),v([0,0,-1]),v([0,1,0])][active-3];ring.position.copy(pos);ring.quaternion.setFromUnitVectors(v([0,0,1]),dir);ring.scale.setScalar(robot==='aloha'?.65:1);}
     shaft.visible=ring.visible;if(shaft.visible){const dir=v([0,0,1]).applyQuaternion(ring.quaternion);shaft.position.copy(ring.position).addScaledVector(dir,-.095);shaft.setDirection(dir);}
+    grid.position.y=robot==='rt1'?-.001:-.025;ground.position.y=grid.position.y-.003;
     ground.material.color.set(getComputedStyle(root).getPropertyValue('--model-ground').trim()||'#e8edf2');renderer.render(scene,camera);const projected=pos.project(camera),x=(projected.x+1)*w/2,y=(1-projected.y)*h/2;const visible=projected.z<1&&projected.z>-1&&x>0&&x<w&&y>0&&y<h;const svg=panel.querySelector('.wm-leader');svg.style.display=visible&&group==='arms'?'':'none';svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.querySelector('circle').setAttribute('cx',x);svg.querySelector('circle').setAttribute('cy',y);svg.querySelector('path').setAttribute('d','');
   }
   panel.addEventListener('click',e=>{const mode=e.target.closest('[data-control-mode]');if(mode){choose(0,false,mode.dataset.controlMode==='joint');return;}const joint=e.target.closest('[data-inspect-joint]');if(joint){choose(+joint.dataset.inspectJoint,true,true);return;}const p=e.target.closest('[data-wm-part]'),c=e.target.closest('[data-control]');if(p)selectGroup(p.dataset.wmPart,true);if(c)choose(+c.dataset.control,true);if(e.target.closest('[data-model-reset]')){partView.cancel();if(inspectJoint!==null)choose(inspectJoint,false,true);else choose(active);yaw=.95;pitch=.16;distance=robot==='aloha'?3.4:3.1;target.set(0,robot==='aloha'?.82:.72,0);render();}});

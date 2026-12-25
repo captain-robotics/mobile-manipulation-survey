@@ -173,8 +173,11 @@ html[data-theme="dark"] #appendixBAtlas{--model-ground:#253145}
 @media(hover:hover) and (pointer:fine){.appendix-robot-link:hover{transform:translateY(-1px);text-decoration:underline}}
 @media(prefers-reduced-motion:reduce){.appendix-robot-link{transition:none;transform:none!important}}
 
-/* Shared, quiet autoplay control; manual interaction takes ownership. */
-
 /* Shared color explanation beside each embodiment title. */
 #appendixBAtlas .g1-heading{flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline}
 #appendixBAtlas .g1-heading .model-color-key{margin:0;font: .875rem/1.5 var(--font-sans);color:var(--muted);max-width:100%}
+
+/* Keep G1 part explanations in the same sidebar as the other embodiments. */
+#appendixBAtlas .g1-info .g1-arm-guide{display:block;margin:0;padding:0;border:0}
+#appendixBAtlas .g1-info .g1-arm-guide p{margin:0 0 10px}
+#appendixBAtlas .g1-info .g1-joint-selected{margin:0 0 10px}

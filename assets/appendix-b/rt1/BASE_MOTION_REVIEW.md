@@ -108,3 +108,24 @@ as kinematic illustrations, not reproductions of the original RT-1 controller.
 A 7,200-sample numerical check verified the no-side-slip constraint and endpoint
 closure. Browser checks verified both languages, visible model motion, framing,
 and no console warnings/errors. No public deployment or PR was made.
+
+## Wheel-layout and rolling audit (local, 2026-12-25)
+
+Sources checked:
+- Google Research explicitly describes the Everyday Robots navigation platform as differential wheeled: https://research.google/blog/performer-mpc-navigation-via-real-time-on-robot-transformers/
+- Google DeepMind Menagerie simplified Google model has two main wheels at y = ±0.18283 m, visual/collision radius about 0.064 m: https://github.com/google-deepmind/mujoco_menagerie/blob/main/google_robot/robot.xml . It is a simplified model, not a complete inventory of real support hardware.
+- The research URDF actually used in this viewer has main wheels at y = ±0.18333 m and rear support wheels at x = −0.338371 m, y = ±0.094989 m, z = −0.029296 m: https://github.com/simpler-env/ManiSkill2_real2sim/blob/main/mani_skill2_real2sim/assets/descriptions/googlerobot_description/google_robot_meta_sim_fix_fingertip.urdf . This confirms four wheel meshes in our source, not a manufacturer-certified caster design. No swivel mechanism is added or claimed.
+
+The old animation assumed a 0.095 m main-wheel radius and lifted the model by that amount. The actual mesh radius is 0.064203 m (rear: 0.038100 m), so wheel rotation was too slow and the tires floated above the displayed ground. Radii now come from local mesh bounds; wheel angle follows (signed travel − heading × lateral offset) / radius. Forward travel rotates both main wheels together; pure yaw rotates them oppositely. Rear wheels also rotate by the longitudinal component of their motion, without claiming lateral no-slip or reproducing caster/contact dynamics.
+
+Main-wheel axle height now equals its visual radius. A static 0.54° body pitch aligns the research model’s rear support meshes with the same plane; it is a display alignment, not measured suspension calibration. ZYX order keeps yaw about the vertical axis. The original wheel/link origins remain unchanged. Orange witness stripes are authored viewing aids, not claimed manufacturer tread. The base close-up now favors a low rear-quarter view of the main and rear wheels.
+
+Both languages retain the kinematic-illustration disclaimer. Support-wheel contact dynamics remain outside this model. No policy dimensions or original controller claims change.
+
+Validation: JavaScript syntax checks passed. A 7,200-step numerical sweep checked drive-wheel signed travel/rotation consistency, the no-side-slip drive-axle constraint and closed Y return. Static wheel-ground alignment residual is below 0.002 mm for the ideal circular visual bounds. Browser spot checks covered X, Y, yaw, reset and English/Chinese descriptions, with no captured console errors or warnings. Rear-wheel contact dynamics remain outside this illustrative model.
+
+## Interrupted-action return (2026-12-25)
+
+RT-1 returns along the sampled drive path before changing actions, preserving wheel rotation instead of linearly blending its base position. Repeated interruptions continue from the current path progress. Reduced-motion users retain an immediate reset. Chinese and English base descriptions are shortened consistently; G1 part explanations now share the sidebar layout of the other embodiments.
+
+Validation: 15 interrupted X/Y/yaw cases covered pose and wheel continuity, repeated switching, and return endpoints. A 10,000-sample Y-path check verified the drive-axle no-side-slip constraint. Local browser checks covered bilingual descriptions and base controls with no captured console errors. Published to the existing review preview (version 19); these updates are included in the existing Appendix B PR.

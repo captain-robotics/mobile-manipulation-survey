@@ -37,8 +37,8 @@ export async function initG1(T,data) {
  const commandOverlay=document.createElement('div');commandOverlay.className='g1-command-overlay';commandOverlay.hidden=true;stage.append(commandOverlay);
  commandOverlay.innerHTML='<span class="g1-command-caption">身体运动命令</span>'+commands.map(c=>`<button type="button" data-body-command="${c.id}"><b>${c.symbol}</b><span>${c.name}</span></button>`).join('');
  const commandLabel=document.createElement('span');commandLabel.className='g1-command-label';commandLabel.hidden=true;stage.append(commandLabel);
- const guide=document.createElement('div');guide.className='g1-arm-guide';root.querySelector('.g1-layout').after(guide);
- guide.innerHTML='<p></p><div class="g1-joint-selected" aria-live="polite"></div><p class="g1-command-note" hidden>蓝色图形表示命令目标；机器人联动展示一种可能的身体运动。动画为人工编排的运动学示意，不是 AMO 输出，不代表唯一的关节解或真实平衡步态。</p>';
+ const guide=document.createElement('div');guide.className='g1-arm-guide';root.querySelector('.g1-detail').replaceWith(guide);
+ guide.innerHTML='<p class="g1-detail"></p><div class="g1-joint-selected" aria-live="polite"></div><p class="g1-command-note" hidden>蓝色图形表示命令目标；机器人联动展示一种可能的身体运动。动画为人工编排的运动学示意，不是 AMO 输出，不代表唯一的关节解或真实平衡步态。</p>';
  const axisRing=new T.Mesh(new T.TorusGeometry(.04,.002,8,48),new T.MeshBasicMaterial({color:0xe68a28,depthTest:false}));axisRing.renderOrder=10;
  const cyan=0x168eab,commandVisual=new T.Group();scene.add(commandVisual);
  const directionArrow=new T.ArrowHelper(new T.Vector3(1,0,0),new T.Vector3(),.35,cyan,.07,.035);commandVisual.add(directionArrow);
@@ -53,7 +53,7 @@ export async function initG1(T,data) {
   targetFrame.add(new T.ArrowHelper(new T.Vector3(...axis),new T.Vector3(),.30,cyan,.05,.025));
  }
  const descriptions={
-  arms:'每侧手臂包含肩部 3、肘部 1、腕部 3 个关节控制量，双臂合计 7×2；手指另计。演示幅度按当前姿态限制以避开身体，不代表真机完整活动范围。',
+  arms:'每侧手臂 7 个关节：肩部 3、肘部 1、腕部 3；手指另计。',
   hand:'每只 Dex3-1 手包含拇指 3、食指 2、中指 2 个关节控制量，双手合计 7×2。选择标签可分别查看各指节的运动。',
   torso:'BSP：腰部 3 个关节分别接收目标角度；橙色圆环标出当前关节转轴。',
   legs:'BSP：每侧髋 3、膝 1、踝 2 个关节，共 6×2。这里只展示左侧；每个标签对应一个关节目标。',

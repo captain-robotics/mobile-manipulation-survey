@@ -29,7 +29,7 @@ function defaultImageSrc() {
 const COPY = {
   en: {
     ariaRoot: 'Interactive comparison of Tool-Using Generalists versus Action-Native Robotics Specialists',
-    artAlt: 'Two characters debating: The Generalist (Tool-Using LLM via tools / code to Arm and Base Motion) vs. The Robotics Specialist (Action-Native Policy via native actions to Arm and Base Motion)',
+    artAlt: 'Both approaches lead to Whole Body Control. The generalist uses tools or code, while the robotics specialist predicts actions directly.',
     modeAria: 'Spotlight comparison side',
     tabBoth: 'Both',
     tabGen: 'Generalist',
@@ -39,7 +39,7 @@ const COPY = {
   },
   zh: {
     ariaRoot: '工具调用型通用智能体与动作原生型机器人专用模型交互对比图',
-    artAlt: '两位研究者辩论插图：通用智能体（工具调用型大模型经由工具或代码驱动手臂与底盘运动）对比机器人专用模型（动作原生型策略通过原生动作驱动手臂与底盘运动）',
+    artAlt: '两条路线都指向全身控制。通用智能体调用工具或编写代码，机器人专用模型直接预测动作。',
     modeAria: '选择聚焦对象',
     tabBoth: '双侧对比',
     tabGen: '通用模型',

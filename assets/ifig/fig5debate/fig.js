@@ -33,7 +33,7 @@ const COPY = {
     generalist: ['The Generalist', 'Tool-Using LLM', 'Call tools or write code', 'via tools / code'],
     specialist: ['The Robotics Specialist', 'Action-Native Policy', 'Reason and predict actions', 'native actions'],
     short: { generalist: 'Generalist', specialist: 'Specialist' },
-    motion: 'Arm and Base Motion', unavailable: 'The debate transcript could not be loaded.'
+    motion: 'Whole Body Control', unavailable: 'The debate transcript could not be loaded.'
   },
   zh: {
     question: '开放议题', opening: '开场', closing: '结语 · 仍是开放问题',
@@ -44,7 +44,7 @@ const COPY = {
     generalist: ['通用模型', '使用工具的 LLM', '调用工具或编写代码', '通过工具 / 代码'],
     specialist: ['机器人专用模型', '动作原生策略', '推理并预测动作', '原生动作'],
     short: { generalist: '通用模型', specialist: '专用模型' },
-    motion: '手臂与底盘运动', unavailable: '未能加载辩论实录。'
+    motion: '全身控制', unavailable: '未能加载辩论实录。'
   }
 };
 

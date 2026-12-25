@@ -74,7 +74,7 @@ function mountInteractiveFigure(fig) {
 function mountInteractiveFigureOnce(fig) {
   const name = fig.dataset.ifig;
   const base = `assets/ifig/${name}/`;
-  const ver = { fig4expand: 'v=20261222-r17', fig5debate: 'v=20261222-r23-inference' }[name] || IFIG_VER;
+  const ver = { fig4expand: 'v=20261222-r17', fig5debate: 'v=20261225-fig5-wbc' }[name] || IFIG_VER;
   const frame = fig.querySelector('.clean-figure-frame');
   const img = frame ? frame.querySelector('img') : null;
   const cssReady = new Promise(resolve => {

@@ -1,0 +1,183 @@
+.g1-help,.g1-credit,.g1-detail{color:var(--muted);font:12px/1.65 var(--font-sans)}.g1-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}.g1-stage{height:580px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#f3f6fb,#fff);border:1px solid var(--line);border-radius:8px}.g1-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.g1-stage canvas:active{cursor:grabbing}.g1-labels{position:absolute;inset:0;pointer-events:none}.g1-labels span{position:absolute;padding:5px 9px;background:#fff;color:#2456a0;border:1px solid #9fbbe7;border-radius:4px;font:12px var(--font-mono);white-space:nowrap}.g1-views button,.g1-parts button{padding:9px 12px;border:1px solid var(--line-strong);border-radius:5px;background:var(--stage);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s}.g1-parts{display:grid;gap:8px;margin:20px 0}.g1-parts button{text-align:left;display:flex;justify-content:space-between}.g1-parts button[aria-pressed=true]{border-color:#397ee8;color:#397ee8}.g1-info{padding:20px 0}.g1-info>strong{font-size:26px}.g1-info>p{font-size:13px}.g1-credit{margin-top:30px}.g1-credit a{color:var(--accent-ink)}.g1-stage canvas:focus-visible,.g1-views button:focus-visible,.g1-parts button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}@media(hover:hover){.g1-views button:hover,.g1-parts button:hover{transform:translateY(-1px);border-color:#397ee8}}@media(max-width:760px){.g1-layout{grid-template-columns:1fr}.g1-stage{height:440px}}@media(prefers-reduced-motion:reduce){.g1-views button,.g1-parts button{transition:none;transform:none!important}}
+/* Reference: Sketchfab's compact anchored annotations and separate detail panel. */
+#appendixBAtlas{padding:26px;background:var(--stage);border-radius:12px}.g1-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.g1-eyebrow,.g1-badge{font:10px/1.5 var(--font-mono);letter-spacing:.12em;color:var(--muted)}.g1-heading h3{font:600 30px/1.3 var(--font-sans);margin:5px 0}.g1-heading h3 span{font-weight:400;color:var(--muted)}.g1-help{margin:7px 0 20px}.g1-layout{grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:28px}.g1-stage{height:610px;background:radial-gradient(ellipse at 50% 48%,#fff 25%,#edf1f7 100%);border-radius:10px}.g1-stage::after{content:'';position:absolute;bottom:9%;left:30%;width:40%;height:22px;border-radius:50%;background:#71809a22;filter:blur(13px);pointer-events:none}.g1-info{padding:22px 0}.g1-info>strong{font:600 28px/1.25 var(--font-sans)}.g1-parts button{padding:15px 12px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;font:13px var(--font-sans)}.g1-parts button[aria-pressed=true]{background:color-mix(in srgb,var(--accent-ink) 7%,transparent);box-shadow:inset 2px 0 var(--accent-ink)}.g1-parts b{font:500 15px var(--font-mono)}.g1-detail{min-height:70px;padding-top:14px}.g1-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.g1-leaders path{fill:none;stroke:#5379af;stroke-width:1.2}.g1-leaders circle{fill:#2b63af;stroke:white;stroke-width:2}.g1-labels{z-index:3}.g1-labels span{box-sizing:border-box;padding:10px 12px;white-space:normal;border:1px solid #d7e0ee;border-radius:6px;box-shadow:0 4px 15px #1c365b0a;background:#fffffff2;color:#203b61;font:500 12px/1.4 var(--font-sans)}.g1-labels small{display:block;font:8px/1.5 var(--font-mono);letter-spacing:.1em;color:#728198;margin-bottom:3px}.g1-labels b{display:block;font:11px/1.5 var(--font-mono);font-weight:400;color:#61799c}.g1-credit{padding-top:18px;border-top:1px solid var(--line);font-size:11px!important}@media(max-width:760px){#appendixBAtlas{padding:16px}.g1-layout{grid-template-columns:1fr;gap:12px}.g1-stage{height:480px}.g1-heading h3{font-size:24px}.g1-info{padding:8px 0}.g1-labels span{font-size:11px}}
+.g1-joint-overlay{position:absolute;inset:0;z-index:4;pointer-events:none}.g1-joint-overlay[hidden],.g1-arm-guide[hidden]{display:none}.g1-joint-overlay svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}.g1-joint-overlay path{stroke:#7893b5;stroke-width:.8;opacity:.5;fill:none}.g1-joint-overlay circle{fill:#396aab;stroke:#fff;stroke-width:1}.g1-joint-overlay path.active{stroke:#d28124;stroke-width:1.7;opacity:1}.g1-joint-overlay circle.active{fill:#d28124}.g1-joint-overlay button{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:6px;min-height:29px;padding:5px 7px;background:#fffffff5;border:1px solid #c9d7e8;border-radius:5px;color:#2d578d;font:600 10px/1.3 var(--font-mono);cursor:pointer;transition:background .15s,transform .15s}.g1-joint-overlay button span{font:10px var(--font-sans)}.g1-joint-overlay button[aria-pressed=true]{border-color:#d28124;background:#fff4e4;color:#8d510c}.g1-joint-overlay button:focus-visible{outline:2px solid #d28124;outline-offset:2px}.g1-arm-guide{padding:14px;border:1px solid var(--line);border-radius:6px}.g1-arm-guide>strong{font:600 14px var(--font-sans)}.g1-arm-guide p{font:12px/1.65 var(--font-sans);color:var(--muted)}.g1-joint-selected{padding-top:10px;border-top:1px solid var(--line);color:var(--accent-ink);font:12px/1.5 var(--font-sans)}@media(hover:hover) and (pointer:fine){.g1-joint-overlay button:hover{transform:translateY(-1px);background:#eaf2ff}}@media(max-width:420px){.g1-joint-overlay button{gap:3px;padding:5px 3px}.g1-joint-overlay button span{font-size:9px}}@media(prefers-reduced-motion:reduce){.g1-joint-overlay button{transition:none;transform:none!important}}@media(hover:hover) and (pointer:fine){}@media(prefers-reduced-motion:reduce){}
+.g1-joint-overlay button[hidden]{display:none}@media(hover:hover) and (pointer:fine){}@media(prefers-reduced-motion:reduce){}
+/* Three representative embodiments, shared white-model presentation. */
+#appendixBG1Atlas[hidden],#wm-wheeled[hidden],.wm-motion[hidden]{display:none!important}
+.wm-intro h3{font:600 28px/1.3 var(--font-sans);margin:8px 0}.wm-intro p{font:13px/1.6 var(--font-sans);color:var(--muted)}
+.wm-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 30px}
+.wm-tabs button{display:flex;align-items:center;gap:14px;padding:16px;background:transparent;border:1px solid var(--line);border-radius:8px;text-align:left;color:var(--muted);font:12px var(--font-mono);cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+.wm-tabs button span{font:600 14px var(--font-sans);color:var(--ink)}.wm-tabs small{display:block;font:11px var(--font-mono);font-weight:400;color:var(--muted);margin-top:6px}
+.wm-tabs button[aria-selected=true]{border-color:var(--accent-ink);background:color-mix(in srgb,var(--accent-ink) 5%,var(--stage));box-shadow:inset 0 -2px var(--accent-ink)}
+.wm-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}.wm-controls button{min-height:42px;padding:9px 8px;text-align:left;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink);font:11px var(--font-sans);cursor:pointer;transition:transform .16s,border-color .16s,background .16s}.wm-controls button[aria-pressed=true]{border-color:#c5802c;background:#fff5e8;color:#805019}.wm-status{font:11px/1.6 var(--font-sans);color:var(--muted);min-height:36px}
+.wm-leader{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}.wm-leader path{fill:none;stroke:#ce872d;stroke-width:1.5}.wm-leader circle{fill:#ce872d;stroke:white;stroke-width:2}.wm-stage::after{display:none}.wm-detail{min-height:64px}.wm-stage canvas:focus-visible,.wm-tabs button:focus-visible,.wm-controls button:focus-visible{outline:3px solid #d1953a;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.wm-tabs button:hover,.wm-controls button:hover{transform:translateY(-2px);border-color:#c5802c}}
+@media(max-width:760px){.wm-tabs{gap:6px}.wm-tabs button{padding:12px 8px;gap:5px;display:block}.wm-tabs button span{display:block;font-size:12px;margin-top:5px}.wm-tabs small{font-size:9px}.wm-intro h3{font-size:23px}.wm-stage{height:470px}}
+@media(prefers-reduced-motion:reduce){.wm-tabs button,.wm-controls button{transition:none;transform:none!important}}
+.g1-layout>*{min-width:0}.g1-stage canvas{max-width:100%}.g1-heading>div{min-width:0}.wm-title{overflow-wrap:anywhere}.wm-equation{overflow-wrap:anywhere}
+@media(max-width:760px){.g1-layout{grid-template-columns:minmax(0,1fr)}.wm-tabs{width:100%}.wm-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Joint inspection and motion legend for the detailed wheeled bodies. */
+.wm-joint-inspector{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.wm-joint-inspector[hidden]{display:none}.wm-joint-inspector p{font:11px/1.6 var(--font-sans);color:var(--muted);margin:0 0 8px}.wm-joint-inspector>div{display:grid;grid-template-columns:1fr 1fr;gap:5px}.wm-joint-inspector button{display:flex;justify-content:space-between;gap:5px;align-items:center;min-height:34px;padding:7px;border:1px solid var(--line);border-radius:5px;background:var(--stage);color:var(--muted);font:10px var(--font-sans);cursor:pointer;transition:transform .15s,border-color .15s}.wm-joint-inspector output{font:10px var(--font-mono)}.wm-joint-inspector button[aria-pressed=true]{border-color:#c5802c;background:#fff3e3;color:#8b561c}.wm-joint-inspector .is-moving output{color:#b26d21;font-weight:600}.wm-joint-inspector button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.wm-joint-inspector button:hover{transform:translateY(-1px);border-color:#c5802c}}
+@media(prefers-reduced-motion:reduce){.wm-joint-inspector button{transition:none;transform:none!important}}
+/* Joint controls live inside the model viewport; view mode stays in the side panel. */
+.wm-image-controls{position:absolute;inset:12px auto auto 10px;width:124px;z-index:4;pointer-events:none}.wm-image-controls button{pointer-events:auto}.wm-image-controls .wm-controls,.wm-image-controls .wm-joint-inspector>div{display:grid;grid-template-columns:1fr;gap:7px}.wm-image-controls .wm-joint-inspector{margin:0;padding:0;border:0}.wm-image-controls .wm-controls[hidden],.wm-image-controls .wm-joint-inspector[hidden],.wm-control-mode[hidden]{display:none!important}.wm-image-controls .wm-controls button,.wm-image-controls .wm-joint-inspector button{min-height:38px;background:#fffffff2;box-shadow:0 2px 7px #26384e09;font-size:11px}.wm-image-controls .wm-joint-inspector button{display:block;text-align:left;padding:7px 8px}.wm-image-controls output{display:block;margin-top:3px;font-size:9px}.wm-image-controls button[aria-pressed=true]{background:#fff2df;border-color:#c5802c;color:#87551f}.wm-control-mode{display:grid;grid-template-columns:1fr;gap:4px;margin-bottom:12px}.wm-control-mode button{border:1px solid var(--line);border-radius:5px;background:#fff;padding:7px 5px;color:var(--muted);font:10px var(--font-sans);cursor:pointer;transition:transform .15s,border-color .15s}.wm-control-mode button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}.wm-leader{z-index:2}
+@media(hover:hover) and (pointer:fine){.wm-control-mode button:hover{transform:translateY(-1px);border-color:#c5802c}}
+@media(max-width:760px){.wm-image-controls{width:108px;left:7px;top:8px}.wm-image-controls .wm-controls,.wm-image-controls .wm-joint-inspector>div{gap:4px}.wm-image-controls .wm-controls button,.wm-image-controls .wm-joint-inspector button{min-height:35px;font-size:10px;padding:6px}.wm-image-controls output{font-size:8px;margin-top:2px}.wm-control-mode{margin-bottom:7px}.wm-control-mode button{padding:5px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.wm-control-mode button{transition:none;transform:none!important}}
+
+.wm-control-mode{grid-template-columns:1fr 1fr;gap:6px;margin:16px 0;padding:12px;border:1px solid #cbd9ec;border-radius:7px;background:#edf3fb}.wm-control-mode>span{grid-column:1/-1;color:#526b8b;font:600 11px var(--font-sans);margin-bottom:3px}.wm-control-mode button{min-height:38px;padding:8px 6px;font-size:11px;color:#395b86;border-color:#cbd9ec;background:#fff}.wm-control-mode button[aria-pressed=true]{background:#315f9a;border-color:#315f9a;color:#fff}.wm-control-mode button:focus-visible{outline-color:#315f9a}@media(hover:hover) and (pointer:fine){.wm-control-mode button:hover{border-color:#315f9a}}
+
+.model-direct-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0 18px}.model-direct-controls .g1-help{margin:0}.model-direct-controls button{flex-shrink:0;padding:8px 14px;min-height:38px;border:1px solid var(--line-strong);border-radius:5px;background:var(--stage);color:var(--ink);font:12px var(--font-sans);cursor:pointer;transition:transform .15s,border-color .15s}.model-direct-controls button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}@media(hover:hover) and (pointer:fine){.model-direct-controls button:hover{transform:translateY(-1px);border-color:var(--accent-ink)}}@media(prefers-reduced-motion:reduce){.model-direct-controls button{transition:none;transform:none!important}}
+
+.wm-status:empty,.g1-detail:empty{display:none}.wm-detail{min-height:0}
+
+/* Match the article's appendix stages, compact tabs and typographic hierarchy. */
+#appendixBAtlas{padding:20px 0;background:var(--bg,var(--stage));border:0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);border-radius:0;color:var(--ink)}
+#appendixBAtlas .wm-intro h3{font:600 16px/1.45 var(--font-sans);margin:0 0 6px}
+#appendixBAtlas .wm-intro p{font:12px/1.55 var(--font-sans);margin:0;color:var(--muted)}
+#appendixBAtlas .wm-tabs{gap:6px;margin:16px 0 24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#appendixBAtlas .wm-tabs button{gap:10px;padding:10px 12px;border-color:transparent;border-radius:var(--radius-sm,5px);box-shadow:none}
+#appendixBAtlas .wm-tabs button[aria-selected=true]{background:var(--surface,var(--stage));border-color:var(--line-strong);color:var(--ink)}
+#appendixBAtlas .wm-tabs button span{font-size:13px;font-weight:500}
+#appendixBAtlas .wm-tabs small{font-size:10px;margin-top:3px}
+#appendixBAtlas .g1-heading h3{font:600 20px/1.4 var(--font-sans);margin:0}
+#appendixBAtlas .model-direct-controls{margin:8px 0 16px}
+#appendixBAtlas .g1-stage{background:var(--stage);border-radius:var(--radius-sm,5px);border-color:var(--line)}
+#appendixBAtlas .g1-stage::after{display:none}
+#appendixBAtlas .g1-info{padding:4px 0}
+#appendixBAtlas .g1-info>strong{font:600 20px/1.4 var(--font-sans)}
+#appendixBAtlas .g1-info>p{font-size:12px;line-height:1.6}
+#appendixBAtlas .g1-parts{gap:0;margin:16px 0}
+#appendixBAtlas .g1-parts button{padding:12px 10px;font-size:12px;color:var(--muted)}
+#appendixBAtlas .g1-parts button[aria-pressed=true]{color:var(--accent-ink)}
+#appendixBAtlas .g1-parts b{font-size:13px}
+#appendixBAtlas .g1-detail{padding-top:0;min-height:0}
+#appendixBAtlas .g1-arm-guide{padding:0;border:0;border-radius:0}
+#appendixBAtlas .g1-arm-guide p{margin:0 0 10px}
+#appendixBAtlas .g1-joint-selected{font-size:11px}
+#appendixBAtlas .g1-credit{margin-top:20px;padding-top:12px;font-size:11px}
+#appendixBAtlas .wm-control-mode{padding:10px;margin:12px 0;background:color-mix(in srgb,var(--accent-ink) 5%,var(--bg,var(--stage)));border-color:var(--line);border-radius:var(--radius-sm,5px)}
+#appendixBAtlas .wm-control-mode>span{color:var(--muted)}
+#appendixBAtlas .wm-control-mode button{background:var(--bg,var(--stage));border-color:var(--line-strong);color:var(--ink);font-size:11px}
+#appendixBAtlas .wm-control-mode button[aria-pressed=true]{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg,#fff)}
+#appendixBAtlas .wm-image-controls button,#appendixBAtlas .g1-joint-overlay button{background:var(--bg,#fff);color:var(--ink);border-color:var(--line-strong);box-shadow:none}
+#appendixBAtlas .wm-image-controls button[aria-pressed=true],#appendixBAtlas .g1-joint-overlay button[aria-pressed=true]{background:color-mix(in srgb,#c5802c 12%,var(--bg,#fff));border-color:#c5802c;color:var(--ink)}
+#appendixBAtlas .wm-status{min-height:0}
+#appendixBAtlas[data-model-lang=en] .g1-joint-overlay button{font-size:9px;gap:4px;min-height:34px}
+#appendixBAtlas[data-model-lang=en] .g1-joint-overlay button span{font-size:10px;overflow-wrap:normal}
+@media(hover:hover) and (pointer:fine){#appendixBAtlas .wm-tabs button:hover{background:var(--stage);border-color:var(--line-strong)}#appendixBAtlas .g1-parts button:hover{background:var(--stage)}}
+@media(max-width:760px){#appendixBAtlas{padding:16px 0}#appendixBAtlas .wm-tabs button{padding:9px 6px}#appendixBAtlas .wm-tabs button span{font-size:11px}#appendixBAtlas .g1-heading h3{font-size:18px}#appendixBAtlas .model-direct-controls{gap:8px}#appendixBAtlas .g1-help{font-size:11px}#appendixBAtlas .g1-layout{gap:20px}}
+
+#appendixBAtlas .wm-intro p{max-width:85ch;font-size:13px;line-height:1.7;color:var(--ink-body,var(--muted))}#appendixBAtlas .g1-detail,#appendixBAtlas .g1-arm-guide p{font-size:12px;line-height:1.75}#appendixBAtlas .model-reading-note{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:12px/1.7 var(--font-sans)}
+
+/* G1: individual joint targets versus controller-level body commands. */
+#appendixBAtlas .g1-interface-summary{font:12px/1.7 var(--font-sans);color:var(--muted);margin:12px 0 16px}
+.g1-command-overlay{position:absolute;top:18px;left:10px;z-index:4;width:138px;display:grid;gap:8px;pointer-events:none}
+.g1-command-overlay[hidden],.g1-command-label[hidden],.g1-command-note[hidden]{display:none!important}
+.g1-command-caption{font:600 10px/1.5 var(--font-sans);color:var(--muted)}
+.g1-command-overlay button{pointer-events:auto;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px;border:1px solid var(--line-strong);border-radius:5px;background:var(--bg,#fff);color:var(--ink);font:11px/1.4 var(--font-sans);text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}
+.g1-command-overlay button[hidden]{display:none}
+.g1-command-overlay button b{font:600 13px var(--font-mono);min-width:16px;color:#168eab}
+.g1-command-overlay button[aria-pressed=true]{border-color:#168eab;background:color-mix(in srgb,#168eab 10%,var(--bg,#fff))}
+.g1-command-overlay button:focus-visible{outline:2px solid #168eab;outline-offset:3px}
+.g1-controller-tag{font:10px/1.5 var(--font-sans);color:var(--muted);padding-top:8px;border-top:1px solid var(--line)}
+.g1-command-label{position:absolute;max-width:156px;padding:5px 8px;border:1px solid #168eab;border-radius:5px;background:var(--bg,#fff);color:var(--ink);font:11px/1.4 var(--font-sans);z-index:3;pointer-events:none}
+#appendixBAtlas .g1-command-note{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11px}
+#appendixBG1Atlas[data-interface=psi] .g1-joint-selected{color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.g1-command-overlay button:hover{transform:translateY(-1px);border-color:#168eab}}
+@media(max-width:760px){.g1-command-overlay{width:112px;left:8px;top:12px;gap:6px}.g1-command-overlay button{font-size:10px;min-height:38px;padding:6px;gap:5px}.g1-controller-tag{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.g1-command-overlay button{transition:none;transform:none!important}}
+
+#appendixBAtlas .wm-embodiment-intro{max-width:100ch;margin:0 0 16px;color:var(--ink-body,var(--muted));font:13px/1.75 var(--font-sans)}
+
+/* Shared article figure rhythm: compact viewport, readable caption-scale copy. */
+#appendixBAtlas{padding:18px 0;margin-bottom:24px}
+#appendixBAtlas .wm-intro h3{font-size:16px;line-height:1.5}
+#appendixBAtlas .wm-intro p,
+#appendixBAtlas .wm-embodiment-intro{max-width:90ch;font:400 13.5px/1.65 var(--font-sans);color:var(--ink-body,var(--muted));text-wrap:pretty}
+#appendixBAtlas .wm-embodiment-intro{margin:6px 0 12px}
+#appendixBAtlas .wm-tabs{margin:14px 0 18px;padding-bottom:12px}
+#appendixBAtlas .g1-heading h3{font-size:18px;line-height:1.45}
+#appendixBAtlas .model-direct-controls{margin:8px 0 12px}
+#appendixBAtlas .g1-layout{grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);align-items:start;gap:24px}
+#appendixBAtlas .g1-stage{height:420px}
+#appendixBAtlas .g1-info{padding:0}
+#appendixBAtlas .g1-info>strong{font-size:18px;line-height:1.45}
+#appendixBAtlas .g1-info>p{margin:6px 0 12px;font-size:13px;line-height:1.65}
+#appendixBAtlas .g1-parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;margin:12px 0}
+#appendixBAtlas .g1-parts button{min-height:40px;gap:8px;padding:9px 8px;font-size:12px}
+#appendixBAtlas .wm-control-mode{padding:8px;margin:10px 0}
+#appendixBAtlas .g1-interface-summary{font-size:12px;line-height:1.65;margin:10px 0}
+#appendixBAtlas .g1-credit{margin-top:14px;padding-top:10px;font-size:11px;line-height:1.65}
+#appendixBAtlas .g1-detail{font-size:13px;line-height:1.65}
+#appendixBAtlas .g1-arm-guide{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:8px 24px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#appendixBAtlas .g1-arm-guide p{font-size:13px;line-height:1.65;margin:0}
+#appendixBAtlas .g1-joint-selected{padding:0;border:0;grid-column:2;grid-row:1;font-size:12px;line-height:1.65}
+#appendixBAtlas .g1-command-note{padding:0;border:0;font-size:12px}
+#appendixBAtlas .model-reading-note{margin-top:16px;padding-top:12px;font-size:13px;line-height:1.68}
+#appendixBAtlas .wm-image-controls .wm-controls button,
+#appendixBAtlas .wm-image-controls .wm-joint-inspector button{min-height:36px}
+@media(max-width:900px){
+ #appendixBAtlas .g1-layout{grid-template-columns:minmax(0,1.2fr) minmax(240px,1fr);gap:18px}
+ #appendixBAtlas .g1-arm-guide{grid-template-columns:1fr 1fr;gap:8px 18px}
+}
+@media(max-width:760px){
+ #appendixBAtlas .g1-layout,#appendixBAtlas .g1-arm-guide{grid-template-columns:minmax(0,1fr);gap:14px}
+ #appendixBAtlas .g1-stage{height:390px}
+ #appendixBAtlas .g1-joint-selected{grid-column:auto;grid-row:auto}
+ #appendixBAtlas .wm-tabs{margin:12px 0 16px}
+ #appendixBAtlas .g1-heading h3{font-size:17px}
+ #appendixBAtlas .wm-intro p,#appendixBAtlas .wm-embodiment-intro{font-size:13px;line-height:1.7}
+}
+
+/* Appendix B shares one type scale between model explanations and table notes. */
+#action-catalog{--ab-copy-size:13px;--ab-copy-leading:1.65;--ab-section-gap:24px}
+#action-catalog #appendixBAtlas{margin-bottom:var(--ab-section-gap)}
+#action-catalog #appendixBAtlas :is(.wm-intro p,.wm-embodiment-intro,.g1-detail,.g1-arm-guide p,.model-reading-note),
+#action-catalog>.table-stage>.table-note{font-size:var(--ab-copy-size);line-height:var(--ab-copy-leading)}
+#action-catalog :is(.wm-intro h3,.appendix-caption){font:600 16px/1.5 var(--font-sans)}
+#action-catalog .ab-toolbar{margin:12px 0 16px}
+#action-catalog .appendix-b-table th[scope="row"]{font:550 13px/1.5 var(--font-sans)}
+#action-catalog .appendix-b-table tr:not(.ab-group)>:is(td,th[scope="row"]){padding-top:10px;padding-bottom:10px}
+#action-catalog .appendix-b-table :is(td,.ab-val,.ab-dim){line-height:1.45}
+#action-catalog .ab-group th{font-size:13px;line-height:1.5;padding-top:8px;padding-bottom:8px}
+#action-catalog>.table-stage>.table-note{margin-top:16px}
+
+/* Review fixes: adaptive labels, theme-aware floor and accessible loading. */
+#appendixBAtlas{--model-ground:#e8edf2;scroll-margin-top:90px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+html[data-theme="dark"] #appendixBAtlas{--model-ground:#253145}
+#appendixBAtlas .model-load-state{min-height:300px;display:grid;place-items:center;color:var(--muted)}
+#appendixBAtlas .g1-joint-overlay button span{font-size:calc(11px * var(--fig-text-scale,1));line-height:1.35}
+#appendixBAtlas .g1-joint-overlay button{font-size:calc(10px * var(--fig-text-scale,1))}
+#appendixBAtlas .wm-tabs small{white-space:nowrap}
+@media(max-width:600px){
+ #appendixBAtlas .wm-tabs{display:flex;overflow-x:auto;scrollbar-width:thin;gap:6px;padding-bottom:10px}
+ #appendixBAtlas .wm-tabs button{flex:0 0 auto;min-width:140px;display:flex;padding:10px;gap:8px}
+ #appendixBAtlas .wm-tabs button span{font-size:.75rem}
+ #appendixBAtlas .wm-tabs small{font-size:.65rem}
+}
+
+/* R1 uses the same compact figure, with selectable joints directly on the image. */
+#appendixBAtlas .wm-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.r1-controls{position:absolute;top:10px;left:8px;z-index:4;display:grid;gap:5px;width:126px}
+.r1-controls button{padding:7px 8px;min-height:34px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg,#fff);color:var(--ink);font:calc(10px * var(--fig-text-scale,1))/1.35 var(--font-sans);text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}
+.r1-controls button[aria-pressed=true]{border-color:#c5802c;background:color-mix(in srgb,#c5802c 12%,var(--bg,#fff))}
+.r1-controls button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.r1-controls button:hover{transform:translateY(-1px);border-color:#c5802c}}
+@media(prefers-reduced-motion:reduce){.r1-controls button{transition:none;transform:none!important}}
+@media(max-width:600px){.r1-controls{width:108px;gap:4px}.r1-controls button{padding:6px;min-height:33px}}
+.appendix-robot-link{display:block;margin-top:5px;padding:2px 0;border:0;background:transparent;color:var(--accent-ink);font:11px/1.4 var(--font-sans);text-align:left;cursor:pointer;transition:transform .15s}
+.appendix-robot-link:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.appendix-robot-link:hover{transform:translateY(-1px);text-decoration:underline}}
+@media(prefers-reduced-motion:reduce){.appendix-robot-link{transition:none;transform:none!important}}
+
+/* Shared color explanation beside each embodiment title. */
+#appendixBAtlas .g1-heading{flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline}
+#appendixBAtlas .g1-heading .model-color-key{margin:0;font: .875rem/1.5 var(--font-sans);color:var(--muted);max-width:100%}
+
+/* Keep G1 part explanations in the same sidebar as the other embodiments. */
+#appendixBAtlas .g1-info .g1-arm-guide{display:block;margin:0;padding:0;border:0}
+#appendixBAtlas .g1-info .g1-arm-guide p{margin:0 0 10px}
+#appendixBAtlas .g1-info .g1-joint-selected{margin:0 0 10px}

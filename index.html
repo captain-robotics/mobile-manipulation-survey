@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="assets/css/r17-apps.css?v=20261222-r17" />
   <link rel="stylesheet" href="assets/css/sec6-benchmarks.css?v=20261223-r30" />
   <link rel="stylesheet" href="assets/css/appendices-bc.css?v=20261224-bfix1" />
+  <link rel="stylesheet" href="assets/css/appendix-b-3d.css?v=model-layout-19" />
   <script type="importmap">
   {
     "imports": {
@@ -1460,13 +1461,14 @@
           </h2>
           <p class="prose" data-i18n="actionCatalogIntro">Complementing Section 5, Table B.1 breaks down representative mobile manipulation action interfaces by body part. Each row describes one configuration; systems with multiple interfaces may appear in more than one group.</p>
           <div class="stage-wide table-stage">
+            <div id="appendixBAtlas" class="embodiment-atlas" aria-label="Robot embodiment action maps"></div>
             <p class="appendix-caption" id="actionCatalogCaption" data-i18n="actionCatalogCaption">Table B.1 · Action interfaces for mobile manipulation</p>
             <div class="ab-toolbar">
               <div class="pill-selector left appendix-filter" id="actionCatalogFilters" role="group" aria-label="Action interface groups"></div>
               <div class="appendix-action-legend" id="actionCatalogLegend" aria-label="Action representation colors"></div>
             </div>
             <div id="actionCatalogBody"></div>
-            <p class="table-note" data-i18n="actionCatalogNote">B = base, L = legs, G = gripper, H = hand, R = right hand, EEF = end effector, Kin. = kinematics, Aux. = auxiliary. ×2 denotes bilateral actions. d counts robot commands, schema slots, or policy outputs before decoding; D is the full vector width when reported. Bar length is comparable only within the same body part and representation. Select a system to open its citation.</p>
+            <p class="table-note" data-i18n="actionCatalogNote">B = base, L = legs, G = gripper, H = hand, R = right hand, EEF = end effector, Kin. = kinematics, Aux. = auxiliary. ×2 denotes bilateral actions. d counts robot commands, schema slots, or policy outputs before decoding; D is the full vector width when reported. Bars show dimensions relative to the reference maximum for each body part and representation, per side for bilateral actions (e.g., 7×2 uses 7/20 = 35% of the joint-space arm scale). Gray fields are unscaled; bar lengths do not encode d/D. Select a system to open its citation.</p>
             <p class="table-note" data-i18n-html="actionCatalogPlatformNote">Platforms: BSP and Holo-M use G1; π₀.₅ uses the 1-DoF lift configuration; π₀ uses Fibocom; MobileRUA uses R1 Pro v2; HAF-VLA uses TG2; Ψ₀ uses G1/AMO. Xiaomi-Robotics-1 and RLDX-1.1 use RC365, and GR00T N1.7 uses G1 simulation v0.2. <a class="appendix-source-link" href="https://github.com/ARISE-Initiative/robosuite/blob/5ce6643f3092639d08f7b0f90ed1c6a84f50552c/robosuite/controllers/config/robots/default_pandaomron.json" target="_blank" rel="noopener noreferrer">RLDX-1.1 robosuite controller configuration ↗</a></p>
           </div>
         </section>
@@ -1619,9 +1621,12 @@
   <div class="toast" id="toast"></div>
 
   <script src="sec6-benchmarks.js?v=20261224-r32"></script>
-  <script src="app.js?v=20261225-fig5-wbc"></script>
-  <script defer src="data/appendices-bc.js?v=20261224-bfix1"></script>
-  <script defer src="assets/js/appendices-bc.js?v=20261224-bfix1"></script>
+  <script src="app.js?v=model-labels-18"></script>
+  <script defer src="data/appendices-bc.js?v=model-labels-18"></script>
+  <script defer src="assets/js/appendices-bc.js?v=model-labels-18"></script>
+  <script defer src="assets/appendix-b/white-models/kinematics.js"></script>
+  <script type="module" src="assets/js/appendix-b-loader.js?v=rt1-transition-21"></script>
+  <script defer src="assets/js/appendix-b-model-i18n.js?v=rt1-transition-21"></script>
   <script defer src="assets/js/r17-apps-i18n.js?v=20261222-r28"></script>
   <script type="module" src="assets/js/hero/scene.js?v=20261221-r11b"></script>
   <script defer src="assets/js/reading-controls.js?v=20261221-r10"></script>

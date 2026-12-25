@@ -1,0 +1,877 @@
+[
+  {
+    "name": "steer_motor_joint1",
+    "type": "revolute",
+    "parent": "base_link",
+    "child": "steer_motor_link1",
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "limits": [
+      -3.1416,
+      3.1416
+    ],
+    "xyz": [
+      0.16897,
+      0.28,
+      0.15765
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "wheel_motor_joint1",
+    "type": "continuous",
+    "parent": "steer_motor_link1",
+    "child": "wheel_motor_link1",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      -6.283,
+      6.283
+    ],
+    "xyz": [
+      0.0,
+      0.0,
+      -0.08765
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "steer_motor_joint2",
+    "type": "revolute",
+    "parent": "base_link",
+    "child": "steer_motor_link2",
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "limits": [
+      -3.1416,
+      3.1416
+    ],
+    "xyz": [
+      0.16897,
+      -0.28,
+      0.15765
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "wheel_motor_joint2",
+    "type": "continuous",
+    "parent": "steer_motor_link2",
+    "child": "wheel_motor_link2",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      -6.283,
+      6.283
+    ],
+    "xyz": [
+      0.0,
+      0.0,
+      -0.08765
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "steer_motor_joint3",
+    "type": "revolute",
+    "parent": "base_link",
+    "child": "steer_motor_link3",
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "limits": [
+      -3.1416,
+      3.1416
+    ],
+    "xyz": [
+      -0.32703,
+      0.0,
+      0.15765
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "wheel_motor_joint3",
+    "type": "continuous",
+    "parent": "steer_motor_link3",
+    "child": "wheel_motor_link3",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      -6.283,
+      6.283
+    ],
+    "xyz": [
+      0.0,
+      0.0,
+      -0.08765
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "torso_joint1",
+    "type": "revolute",
+    "parent": "base_link",
+    "child": "torso_link1",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      -1.1345,
+      1.8326
+    ],
+    "xyz": [
+      -0.079032,
+      0.0,
+      0.34265
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "torso_joint2",
+    "type": "revolute",
+    "parent": "torso_link1",
+    "child": "torso_link2",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      -2.7925,
+      2.5307
+    ],
+    "xyz": [
+      0.0,
+      0.0,
+      0.4
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "torso_joint3",
+    "type": "revolute",
+    "parent": "torso_link2",
+    "child": "torso_link3",
+    "axis": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "limits": [
+      -1.8326,
+      1.5708
+    ],
+    "xyz": [
+      0.0,
+      0.0001005,
+      0.3
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "torso_joint4",
+    "type": "revolute",
+    "parent": "torso_link3",
+    "child": "torso_link4",
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "limits": [
+      -3.0543,
+      3.0543
+    ],
+    "xyz": [
+      0.0,
+      -0.00010015,
+      0.09962
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "zed_joint",
+    "type": "fixed",
+    "parent": "torso_link4",
+    "child": "zed_link",
+    "axis": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "limits": [
+      -6.283,
+      6.283
+    ],
+    "xyz": [
+      0.065511,
+      0.060003,
+      0.47598
+    ],
+    "rpy": [
+      -1.9199,
+      0.0,
+      -1.5708
+    ]
+  },
+  {
+    "name": "left_arm_base_joint",
+    "type": "fixed",
+    "parent": "torso_link4",
+    "child": "left_arm_base_link",
+    "axis": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "limits": [
+      -6.283,
+      6.283
+    ],
+    "xyz": [
+      -0.00048618,
+      0.097234,
+      0.30302
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "left_arm_joint1",
+    "type": "revolute",
+    "parent": "left_arm_base_link",
+    "child": "left_arm_link1",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      -4.4506,
+      1.309
+    ],
+    "xyz": [
+      0.0,
+      0.0735,
+      0.0
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "left_arm_joint2",
+    "type": "revolute",
+    "parent": "left_arm_link1",
+    "child": "left_arm_link2",
+    "axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "limits": [
+      -0.1745,
+      3.1416
+    ],
+    "xyz": [
+      0.025012,
+      0.081265,
+      0.0
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "left_arm_joint3",
+    "type": "revolute",
+    "parent": "left_arm_link2",
+    "child": "left_arm_link3",
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "limits": [
+      -2.356196,
+      2.356196
+    ],
+    "xyz": [
+      -0.025012,
+      0.0,
+      -0.1155
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "left_arm_joint4",
+    "type": "revolute",
+    "parent": "left_arm_link3",
+    "child": "left_arm_link4",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      -2.0944,
+      0.3491
+    ],
+    "xyz": [
+      0.0,
+      0.035065,
+      -0.1945
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "left_arm_joint5",
+    "type": "revolute",
+    "parent": "left_arm_link4",
+    "child": "left_arm_link5",
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "limits": [
+      -2.356196,
+      2.356196
+    ],
+    "xyz": [
+      0.0,
+      -0.035065,
+      -0.095
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "left_arm_joint6",
+    "type": "revolute",
+    "parent": "left_arm_link5",
+    "child": "left_arm_link6",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      -1.047198,
+      1.047198
+    ],
+    "xyz": [
+      0.0,
+      -0.028,
+      -0.16305
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "left_arm_joint7",
+    "type": "revolute",
+    "parent": "left_arm_link6",
+    "child": "left_arm_link7",
+    "axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "limits": [
+      -1.5708,
+      1.5708
+    ],
+    "xyz": [
+      0.0295,
+      0.028,
+      0.0
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "left_arm_joint8",
+    "type": "revolute",
+    "parent": "left_arm_link7",
+    "child": "left_gripper_link",
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "limits": [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    "xyz": [
+      -0.0295,
+      0.0,
+      -0.16065
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "left_realsense_joint",
+    "type": "fixed",
+    "parent": "left_gripper_link",
+    "child": "left_realsense_link",
+    "axis": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "limits": [
+      -6.283,
+      6.283
+    ],
+    "xyz": [
+      0.05051,
+      0.0028934,
+      0.0051317
+    ],
+    "rpy": [
+      -3.1376,
+      -0.43631,
+      3.1399
+    ]
+  },
+  {
+    "name": "left_gripper_finger_joint1",
+    "type": "prismatic",
+    "parent": "left_gripper_link",
+    "child": "left_gripper_finger_link1",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      0.0,
+      0.05
+    ],
+    "xyz": [
+      -8.8709e-05,
+      0.013453,
+      -0.03689
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "left_gripper_finger_joint2",
+    "type": "prismatic",
+    "parent": "left_gripper_link",
+    "child": "left_gripper_finger_link2",
+    "axis": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "limits": [
+      0.0,
+      0.05
+    ],
+    "xyz": [
+      8.9046e-05,
+      -0.013453,
+      -0.03689
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "right_arm_base_joint",
+    "type": "fixed",
+    "parent": "torso_link4",
+    "child": "right_arm_base_link",
+    "axis": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "limits": [
+      -6.283,
+      6.283
+    ],
+    "xyz": [
+      -0.00048706,
+      -0.097236,
+      0.30302
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "right_arm_joint1",
+    "type": "revolute",
+    "parent": "right_arm_base_link",
+    "child": "right_arm_link1",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      -4.4506,
+      1.309
+    ],
+    "xyz": [
+      0.0,
+      -0.0735,
+      0.0
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "right_arm_joint2",
+    "type": "revolute",
+    "parent": "right_arm_link1",
+    "child": "right_arm_link2",
+    "axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "limits": [
+      -3.1416,
+      0.1745
+    ],
+    "xyz": [
+      0.023988,
+      -0.081265,
+      0.0
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "right_arm_joint3",
+    "type": "revolute",
+    "parent": "right_arm_link2",
+    "child": "right_arm_link3",
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "limits": [
+      -2.356196,
+      2.356196
+    ],
+    "xyz": [
+      -0.023988,
+      0.0,
+      -0.1155
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "right_arm_joint4",
+    "type": "revolute",
+    "parent": "right_arm_link3",
+    "child": "right_arm_link4",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      -2.0944,
+      0.3491
+    ],
+    "xyz": [
+      0.0,
+      0.035058,
+      -0.1945
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "right_arm_joint5",
+    "type": "revolute",
+    "parent": "right_arm_link4",
+    "child": "right_arm_link5",
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "limits": [
+      -2.356196,
+      2.356196
+    ],
+    "xyz": [
+      0.0,
+      -0.035058,
+      -0.095
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "right_arm_joint6",
+    "type": "revolute",
+    "parent": "right_arm_link5",
+    "child": "right_arm_link6",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      -1.047198,
+      1.047198
+    ],
+    "xyz": [
+      0.0,
+      0.028001,
+      -0.16305
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "right_arm_joint7",
+    "type": "revolute",
+    "parent": "right_arm_link6",
+    "child": "right_arm_link7",
+    "axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "limits": [
+      -1.5708,
+      1.5708
+    ],
+    "xyz": [
+      0.0295,
+      -0.028001,
+      0.0
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "right_arm_joint8",
+    "type": "revolute",
+    "parent": "right_arm_link7",
+    "child": "right_gripper_link",
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "limits": [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    "xyz": [
+      -0.0295,
+      0.0,
+      -0.16065
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "right_realsense_joint",
+    "type": "fixed",
+    "parent": "right_gripper_link",
+    "child": "right_realsense_link",
+    "axis": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "limits": [
+      -6.283,
+      6.283
+    ],
+    "xyz": [
+      0.05051,
+      0.0028934,
+      0.0051317
+    ],
+    "rpy": [
+      -3.1376,
+      -0.43631,
+      3.1399
+    ]
+  },
+  {
+    "name": "right_gripper_finger_joint1",
+    "type": "prismatic",
+    "parent": "right_gripper_link",
+    "child": "right_gripper_finger_link1",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "limits": [
+      0.0,
+      0.05
+    ],
+    "xyz": [
+      -8.8709e-05,
+      0.013453,
+      -0.03689
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "right_gripper_finger_joint2",
+    "type": "prismatic",
+    "parent": "right_gripper_link",
+    "child": "right_gripper_finger_link2",
+    "axis": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "limits": [
+      0.0,
+      0.05
+    ],
+    "xyz": [
+      8.9046e-05,
+      -0.013453,
+      -0.03689
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+{
+  "base_link": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/base_link.STL",
+    "sha256": "6e8181b319c9d1c6646cbc31b91a94fdadea93f4861b4387ae22e1493e324a4e"
+  },
+  "steer_motor_link1": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/steer_motor_link1.STL",
+    "sha256": "6d6222d27bb836dea357ca7fd2911bcd863e0e2069688ef43052e69fff7c547c"
+  },
+  "wheel_motor_link1": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/wheel_motor_link1.STL",
+    "sha256": "3e19ac7b0d0a05e42b0990807fafffe4e88e4151282ac5f62bf310114c6a9f4b"
+  },
+  "steer_motor_link2": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/steer_motor_link2.STL",
+    "sha256": "21ef963e21cfaed3c33933ea1c2b19b3a86dd064985b68d8b8b252e14f2b3590"
+  },
+  "wheel_motor_link2": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/wheel_motor_link2.STL",
+    "sha256": "6e43ef48375d5c0b9d567bda63ea2d1961a8794854e7f18852746093ed88e6c4"
+  },
+  "steer_motor_link3": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/steer_motor_link3.STL",
+    "sha256": "9763a16148a1c5e50185e2eb3c98e7b1547a0c6a8b0d5198e8b86e2dbe8e2e29"
+  },
+  "wheel_motor_link3": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/wheel_motor_link3.STL",
+    "sha256": "5e42304c918e0ff46a51b5b075cdd3751a26b7996d4e330eee36bf3a8655e032"
+  },
+  "torso_link1": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/torso_link1.STL",
+    "sha256": "9d4c88fa727f50f291d3496c886e97502ca9200891021fcd8dbf1a04a540a457"
+  },
+  "torso_link2": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/torso_link2.STL",
+    "sha256": "b3153140413394da24d07e9f3b2f746253c4c2e0e812a9c2499c9b975085a724"
+  },
+  "torso_link3": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/torso_link3.STL",
+    "sha256": "9dfe16910e76d7ab05392e94439c2c6943ba4f3615d2c53804d52eee7f18c82c"
+  },
+  "torso_link4": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/torso_link4.STL",
+    "sha256": "93b8a950dbcb4badfdae429bcf1f70eb4dcc609022452b84e5969a50fc37fd29"
+  },
+  "left_arm_base_link": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/left_arm_base_link.STL",
+    "sha256": "94482f8b27c7e6c541cd7dd24e0c3baa5b3078224191d97f38cc3509faf305b0"
+  },
+  "left_arm_link1": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/left_arm_link1.STL",
+    "sha256": "94039e90eef58e91dd7475d0dba8d9d42c0a87acd773b435709980d6536832a2"
+  },
+  "left_arm_link2": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/left_arm_link2.STL",
+    "sha256": "d88fe0ab337ef9c143dafc2d4ebe7a4735b0f1ac9a5dcb28aa96105a518ca005"
+  },
+  "left_arm_link3": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/left_arm_link3.STL",
+    "sha256": "0665aaba941a9c34025f54063433fca22352e3f055d1f078b063533bf34811f3"
+  },
+  "left_arm_link4": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/left_arm_link4.STL",
+    "sha256": "2e26250085fc7f9850ab87acba12c0546f7647ebbdbcbaf18f127ecd0a7462a9"
+  },
+  "left_arm_link5": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/left_arm_link5.STL",
+    "sha256": "cf1516f9ba0c4df3fb5ac721a58da784bcef17eec116492d2ba7e840d4b58de8"
+  },
+  "left_arm_link6": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/left_arm_link6.STL",
+    "sha256": "edafb192f239c8b0aa89874980eb06c353b2c94c02b4d055707590b6cba80ac3"
+  },
+  "left_arm_link7": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/left_arm_link7.STL",
+    "sha256": "69e0583b37843885ec6330acdd0b6551da258d9429f7959ec06ce28f2996bd91"
+  },
+  "left_gripper_link": {
+    "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1/meshes/left_gripper_link.STL",
+    "sha256": "77594a5e2afffe827e092252472de5e531d8a20303666d05ef7bae3800ba4421"
+  },
+  "left_realsense_link": {
+    "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1/meshes/left_realsense_link.STL",
+    "sha256": "87b52e61376328de7661e6921541da3bab1079eb33b9c73daca908fbc376aed7"
+  },
+  "left_gripper_finger_link1": {
+    "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1/meshes/left_gripper_finger_link1.STL",
+    "sha256": "f446c0fb7fd55918a2b94d33c9e68728c6d6d0cc0170db1b6953989666fd3098"
+  },
+  "left_gripper_finger_link2": {
+    "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1/meshes/left_gripper_finger_link2.STL",
+    "sha256": "bd030924c062d7b2428b2262abf47c721b199b28ba200eef66c75f46999fa182"
+  },
+  "right_arm_base_link": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/right_arm_base_link.STL",
+    "sha256": "10e37eb8794900e5f1c783f6e2c519cf86cdd3375b6b3d3ff29ff88d72e6e4a4"
+  },
+  "right_arm_link1": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/right_arm_link1.STL",
+    "sha256": "65c10249e6271bf22719a54cbb40d0d5f7337d673ed76ef2af9ae01253d4cfad"
+  },
+  "right_arm_link2": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/right_arm_link2.STL",
+    "sha256": "8f53ee7f71b96473d1007675f5772174542910c79064670a7699ae3c90cd21e2"
+  },
+  "right_arm_link3": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/right_arm_link3.STL",
+    "sha256": "16e0c8d09a7a8f2b565da7a25564aaf4b0f303173f0e592e27213a5718c54813"
+  },
+  "right_arm_link4": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/right_arm_link4.STL",
+    "sha256": "83f730469354db707f9bfc5bd949b1b47b102cfc699a772651f99532d26ce841"
+  },
+  "right_arm_link5": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/right_arm_link5.STL",
+    "sha256": "38a08ac068570a1d53a9bfae9a4228c298c7b559a37d087ab99e88e9e3e3e590"
+  },
+  "right_arm_link6": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/right_arm_link6.STL",
+    "sha256": "296ebc8245afda46ae8ee9a13a6b1161cc881306797da0fd50e53bb4d89c4690"
+  },
+  "right_arm_link7": {
+    "url": "https://raw.githubusercontent.com/userguide-galaxea/robot_descriptions/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/meshes/right_arm_link7.STL",
+    "sha256": "1f52ce88e4da57eb0cc688eade103a885ba3662fae65af179aee5f08fc761c69"
+  },
+  "right_gripper_link": {
+    "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1/meshes/right_gripper_link.STL",
+    "sha256": "77594a5e2afffe827e092252472de5e531d8a20303666d05ef7bae3800ba4421"
+  },
+  "right_realsense_link": {
+    "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1/meshes/right_realsense_link.STL",
+    "sha256": "ab14050ffaa18d327720b80df258b12bd0e434ddc8a193b9b5a280dee88342ec"
+  },
+  "right_gripper_finger_link1": {
+    "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1/meshes/right_gripper_finger_link1.STL",
+    "sha256": "bd030924c062d7b2428b2262abf47c721b199b28ba200eef66c75f46999fa182"
+  },
+  "right_gripper_finger_link2": {
+    "url": "https://raw.githubusercontent.com/OpenGalaxea/GalaxeaManipSim/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1/meshes/right_gripper_finger_link2.STL",
+    "sha256": "f446c0fb7fd55918a2b94d33c9e68728c6d6d0cc0170db1b6953989666fd3098"
+  }
+}

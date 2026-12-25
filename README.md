@@ -1,5 +1,7 @@
 <h1 align="center">Whole-Body Coordination in Mobile Manipulation<br><sub>When, How, and to What End?</sub></h1>
 
+<!-- Keywords: Whole-Body Coordination; Awesome Survey; Loco-manipulation; RUA; Humanoid; Benchmark; Whole-body Control; robotics; UMI; Ego; human-to-robot -->
+
 <p align="center">
   <a href="https://scholar.google.com/citations?user=Sb81AR0AAAAJ&amp;hl=en">Douyu&nbsp;Wu</a><sup>*</sup>,
   Yinghua&nbsp;Hong<sup>*</sup>,

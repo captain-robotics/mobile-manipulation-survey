@@ -13,14 +13,12 @@
 </p>
 
 <a name="recent"></a>
+<!-- 🆕 Recent Updates reserved for future paper additions. -->
 
-**🆕 Recent Updates**
-
-<!-- Reserved for future paper additions. -->
+<details open>
+<summary><strong>🧭 Explore by Topic</strong></summary>
 
 <a name="topics"></a>
-
-## 🧭 Explore by Topic
 
 <table align="center">
   <tr>
@@ -29,14 +27,17 @@
   </tr>
   <tr>
     <td colspan="2" width="300" align="center"><strong><a href="#surveys">📚 1. Surveys</a></strong></td>
-    <td colspan="2" width="300" align="center"><strong><a href="#datasets">🗂️ 3. Datasets &amp; Data Collection</a></strong></td>
-    <td colspan="2" width="300" align="center"><strong><a href="#benchmarks">📊 4. Benchmarks &amp; Evaluation</a></strong></td>
+    <td colspan="2" width="300" align="center"><strong><a href="#datasets">🗂️ 3. Datasets &amp; Data Collec&shy;tion</a></strong></td>
+    <td colspan="2" width="300" align="center"><strong><a href="#benchmarks">📊 4. Bench&shy;marks &amp; Eval&shy;uation</a></strong></td>
   </tr>
 </table>
 
-<a name="surveys"></a>
+</details>
 
-## 1. Surveys
+<details>
+<summary><strong>📚 1. Surveys</strong>&nbsp;&nbsp;<code title="16 entries">16</code></summary>
+
+<a name="surveys"></a>
 
 - <a name="work-gu2026humanoid"></a>**\[IEEE/ASME T-MECH 2026\]** Humanoid locomotion and manipulation: Current progress and challenges in control, planning, and learning<br>
   [Paper][gu2026humanoid] &nbsp; `Humanoid`
@@ -73,30 +74,36 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
+</details>
+
+<details open>
+<summary><strong>🤝 2. Mobility–Manipulation Coordination</strong>&nbsp;&nbsp;<code title="321 entries">321</code></summary>
+
 <a name="coordination"></a>
 
-## 2. Mobility–Manipulation Coordination
+<dl><dd>
 
-[2.1 Coordination within Layers](#within-layers) &nbsp;·&nbsp; [2.2 Cross-Layer Allocation](#cross-layer)
+<details open>
+<summary><strong>2.1 Coordination within Layers</strong>&nbsp;&nbsp;<code title="225 entries">225</code></summary>
 
 <a name="within-layers"></a>
 
-### 2.1 Coordination within Layers
+<dl><dd>
 
-[Planning](#planning) &nbsp;·&nbsp; [Acting](#acting) &nbsp;·&nbsp; [Controlling](#controlling)
+<details>
+<summary><strong>Planning</strong>&nbsp;&nbsp;<code title="25 entries">25</code></summary>
 
 <a name="planning"></a>
-
-#### Planning
 
 [Explicit planning](#explicit-planning) · [Agent-based methods](#planning-agents)
 
 - <a name="work-gu2024conceptgraphs"></a>**\[ICRA 2024\]** **ConceptGraphs**: Open-vocabulary 3D scene graphs for perception and planning<br>
   [Paper][gu2024conceptgraphs] · [Code][gu2024conceptgraphs-code] <a href="https://github.com/concept-graphs/concept-graphs/stargazers"><img src="https://img.shields.io/github/stars/concept-graphs/concept-graphs?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][gu2024conceptgraphs-project] &nbsp; Related work on scene representations for planning.
 
-<a name="explicit-planning"></a>
+<details>
+<summary>Explicit planning and optimization&nbsp;&nbsp;<code title="12 entries">12</code></summary>
 
-**Explicit planning and optimization**
+<a name="explicit-planning"></a>
 
 - <a name="work-ch3ref07"></a>**\[ICML 2026\]** Joint navigation and manipulation planning with 3D interaction chains<br>
   [Paper][ch3ref07]
@@ -125,9 +132,12 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
-<a name="planning-agents"></a>
+</details>
 
-**Agent-based methods**
+<details>
+<summary>Agent-based methods&nbsp;&nbsp;<code title="12 entries">12</code></summary>
+
+<a name="planning-agents"></a>
 
 - <a name="work-ch3v2ref186"></a>**\[arXiv 2026\]** **FEIJOA**: Task-driven grounding and execution for mobile manipulation<br>
   [Paper][ch3v2ref186] · [Project][ch3v2ref186-project]
@@ -156,9 +166,14 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
-<a name="acting"></a>
+</details>
 
-#### Acting
+</details>
+
+<details>
+<summary><strong>Acting</strong>&nbsp;&nbsp;<code title="157 entries">157</code></summary>
+
+<a name="acting"></a>
 
 [Visuomotor policies](#visuomotor) · [Vision–language–action models](#vla) · [World–action models](#wam) · [Large language models](#llm)
 
@@ -183,9 +198,10 @@
 - <a name="work-zhou2019continuity"></a>**\[CVPR 2019\]** On the continuity of rotation representations in neural networks<br>
   [Paper][zhou2019continuity] · [Code][zhou2019continuity-code] <a href="https://github.com/papagina/RotationContinuity/stargazers"><img src="https://img.shields.io/github/stars/papagina/RotationContinuity?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][zhou2019continuity-project]
 
-<a name="visuomotor"></a>
+<details>
+<summary>Visuomotor policies&nbsp;&nbsp;<code title="44 entries">44</code></summary>
 
-**Visuomotor policies**
+<a name="visuomotor"></a>
 
 - <a name="work-song2026rapid"></a>**\[arXiv 2026\]** **RAPID**: Architecture-agnostic post-training for real-world humanoid manipulation<br>
   [Paper][song2026rapid] · [Project][song2026rapid-project] &nbsp; `Humanoid`
@@ -278,9 +294,12 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
-<a name="vla"></a>
+</details>
 
-**Vision–language–action models**
+<details>
+<summary>Vision–language–action models&nbsp;&nbsp;<code title="70 entries">70</code></summary>
+
+<a name="vla"></a>
 
 - <a name="work-guan2026sigma0"></a>**\[arXiv 2026\]** **Σ0**: From human interaction and motion to humanoid loco-manipulation<br>
   [Paper][guan2026sigma0] &nbsp; `Humanoid`
@@ -425,9 +444,12 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
-<a name="wam"></a>
+</details>
 
-**World–action models**
+<details>
+<summary>World–action models&nbsp;&nbsp;<code title="24 entries">24</code></summary>
+
+<a name="wam"></a>
 
 - <a name="work-huang2026egocraft"></a>**\[arXiv 2026\]** **EgoCraft**: A recipe for turning human experience into robot skills<br>
   [Paper][huang2026egocraft] · [Code][huang2026egocraft-code] <a href="https://github.com/AgibotTech/EgoCraft/stargazers"><img src="https://img.shields.io/github/stars/AgibotTech/EgoCraft?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][huang2026egocraft-project] &nbsp; Jointly predicts future observations and action sequences.
@@ -480,9 +502,12 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
-<a name="llm"></a>
+</details>
 
-**Large language models**
+<details>
+<summary>Large language models&nbsp;&nbsp;<code title="9 entries">9</code></summary>
+
+<a name="llm"></a>
 
 - <a name="work-guo2026fastrua"></a>**\[arXiv 2026\]** **Fast-RUA**: Post-training a real-time robot-use agent<br>
   [Paper][guo2026fastrua] · [Code][guo2026fastrua-code] <a href="https://github.com/roboterax/Fast-RUA/stargazers"><img src="https://img.shields.io/github/stars/roboterax/Fast-RUA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][guo2026fastrua-project] &nbsp; Selects grasp targets through tools and checks execution visually.
@@ -505,15 +530,19 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
+</details>
+
+</details>
+
+<details>
+<summary><strong>Controlling</strong>&nbsp;&nbsp;<code title="43 entries">43</code></summary>
+
 <a name="controlling"></a>
 
-#### Controlling
-
-[Model-based control](#model-based-control) · [Learned control](#learned-control) · [Hybrid control](#hybrid-control)
+<details>
+<summary>Model-based whole-body control&nbsp;&nbsp;<code title="10 entries">10</code></summary>
 
 <a name="model-based-control"></a>
-
-**Model-based whole-body control**
 
 - <a name="work-ch3ref28"></a>**\[ICRA 2025\]** Whole-body model predictive control for mobile manipulation with task priority transition<br>
   [Paper][ch3ref28] · [Project][ch3ref28-project]
@@ -538,9 +567,12 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
-<a name="learned-control"></a>
+</details>
 
-**Learned whole-body control**
+<details>
+<summary>Learned whole-body control&nbsp;&nbsp;<code title="30 entries">30</code></summary>
+
+<a name="learned-control"></a>
 
 - <a name="work-liu2026supervisualmimic"></a>**\[arXiv 2026\]** **Super Visual Mimic**: Learning perceptive humanoid control in hours<br>
   [Paper][liu2026supervisualmimic] · [Code][liu2026supervisualmimic-code] <a href="https://github.com/SuperVisualMimic/SuperVisualMimic/stargazers"><img src="https://img.shields.io/github/stars/SuperVisualMimic/SuperVisualMimic?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][liu2026supervisualmimic-project] &nbsp; `Humanoid`
@@ -605,9 +637,12 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
-<a name="hybrid-control"></a>
+</details>
 
-**Model-based allocation with learned locomotion**
+<details>
+<summary>Model-based allocation with learned locomotion&nbsp;&nbsp;<code title="3 entries">3</code></summary>
+
+<a name="hybrid-control"></a>
 
 - <a name="work-ch3ref34"></a>**\[arXiv 2026\]** **ReCo**: Response-consistent locomotion with policy-aware MPC for legged manipulation<br>
   [Paper][ch3ref34]
@@ -618,13 +653,18 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
-<a name="cross-layer"></a>
+</details>
 
-### 2.2 Cross-Layer Allocation
+</details>
 
-<a name="integrated-systems"></a>
+</dd></dl>
 
-#### Integrated Systems
+</details>
+
+<details>
+<summary><strong>2.2 Cross-Layer Allocation</strong>&nbsp;&nbsp;<code title="96 entries">96</code></summary>
+
+<a name="cross-layer"></a><a name="integrated-systems"></a>
 
 - <a name="work-pieri2026plami"></a>**\[arXiv 2026\]** **PLAMI**: Efficient robot agents for long-horizon manipulation<br>
   [Paper][pieri2026plami] · [Project][pieri2026plami-project] &nbsp; `Agent` &nbsp; Plans subtasks and can take over wrist and base commands after a failed attempt.
@@ -821,9 +861,16 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
-<a name="datasets"></a>
+</details>
 
-## 3. Datasets & Data Collection
+</dd></dl>
+
+</details>
+
+<details>
+<summary><strong>🗂️ 3. Datasets &amp; Data Collection</strong>&nbsp;&nbsp;<code title="152 entries">152</code></summary>
+
+<a name="datasets"></a>
 
 - <a name="work-rf251117001"></a>**\[arXiv 2026\]** Unify robot actions in camera frame<br>
   [Paper][rf251117001]
@@ -1132,9 +1179,12 @@
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
-<a name="benchmarks"></a>
+</details>
 
-## 4. Benchmarks & Evaluation
+<details>
+<summary><strong>📊 4. Benchmarks &amp; Evaluation</strong>&nbsp;&nbsp;<code title="65 entries">65</code></summary>
+
+<a name="benchmarks"></a>
 
 - <a name="work-sec5guo2026humanoiddojo"></a>**\[arXiv 2026\]** **HumanoidDojo**: A comprehensive humanoid loco-manipulation benchmark for whole-body coordination and long-horizon tasks<br>
   [Paper][sec5guo2026humanoiddojo] · [Code][sec5guo2026humanoiddojo-code] <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/stargazers"><img src="https://img.shields.io/github/stars/HumanoidDojo/HumanoidDojo-Benchmark?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5guo2026humanoiddojo-project] · [Dataset][sec5guo2026humanoiddojo-dataset] · [Leaderboard][sec5guo2026humanoiddojo-benchmark] &nbsp; `Bipedal`
@@ -1268,6 +1318,8 @@
   [Project][nvidiaIsaacSimWeb]
 
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+</details>
 
 <!-- Reference links -->
 

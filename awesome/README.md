@@ -173,6 +173,8 @@
 
 <a name="planning"></a>
 
+<dl><dd>
+
 <details>
 <summary>Explicit planning and optimization&nbsp;&nbsp;<code title="14 entries">14</code></summary>
 
@@ -257,12 +259,16 @@
 
 </details>
 
+</dd></dl>
+
 </details>
 
 <details open>
 <summary><strong>Acting</strong>&nbsp;&nbsp;<code title="127 entries">127</code></summary>
 
 <a name="acting"></a>
+
+<dl><dd>
 
 <details>
 <summary>Visuomotor policies&nbsp;&nbsp;<code title="36 entries">36</code></summary>
@@ -558,12 +564,16 @@
 
 </details>
 
+</dd></dl>
+
 </details>
 
 <details open>
 <summary><strong>Controlling</strong>&nbsp;&nbsp;<code title="52 entries">52</code></summary>
 
 <a name="controlling"></a>
+
+<dl><dd>
 
 <details>
 <summary>Model-based whole-body control&nbsp;&nbsp;<code title="12 entries">12</code></summary>
@@ -698,6 +708,8 @@
 [↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
 
 </details>
+
+</dd></dl>
 
 </details>
 

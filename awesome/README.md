@@ -30,9 +30,7 @@
 
 <a name="recent"></a>
 
-## 🆕 Weekly Updates
-
-**Dec 21–25, 2026** · **60 papers**
+## 🆕 Weekly Updates &nbsp;<sub><sup>Dec&nbsp;21–&#8288;25,&nbsp;2026&nbsp;·&nbsp;60&nbsp;papers</sup></sub>
 
 ### 📚 1. Surveys &nbsp;`2`
 
@@ -110,7 +108,7 @@
 
 ---
 
-<details open>
+<details>
 <summary><strong>📚 1. Surveys</strong>&nbsp;&nbsp;<code title="18 entries">18</code></summary>
 
 <a name="surveys"></a>
@@ -175,7 +173,7 @@
 
 <a name="planning"></a>
 
-<details open>
+<details>
 <summary>Explicit planning and optimization&nbsp;&nbsp;<code title="14 entries">14</code></summary>
 
 <a name="explicit-planning"></a>
@@ -213,7 +211,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary>Agent-based methods&nbsp;&nbsp;<code title="18 entries">18</code></summary>
 
 <a name="planning-agents"></a>
@@ -266,7 +264,7 @@
 
 <a name="acting"></a>
 
-<details open>
+<details>
 <summary>Visuomotor policies&nbsp;&nbsp;<code title="36 entries">36</code></summary>
 
 <a name="visuomotor"></a>
@@ -348,7 +346,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary>Vision–language–action models&nbsp;&nbsp;<code title="60 entries">60</code></summary>
 
 <a name="vla"></a>
@@ -478,7 +476,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary>World–action models&nbsp;&nbsp;<code title="23 entries">23</code></summary>
 
 <a name="wam"></a>
@@ -534,7 +532,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary>Large language models&nbsp;&nbsp;<code title="8 entries">8</code></summary>
 
 <a name="llm"></a>
@@ -567,7 +565,7 @@
 
 <a name="controlling"></a>
 
-<details open>
+<details>
 <summary>Model-based whole-body control&nbsp;&nbsp;<code title="12 entries">12</code></summary>
 
 <a name="model-based-control"></a>
@@ -601,7 +599,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary>Learned whole-body control&nbsp;&nbsp;<code title="36 entries">36</code></summary>
 
 <a name="learned-control"></a>
@@ -683,7 +681,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary>Model-based allocation with learned locomotion&nbsp;&nbsp;<code title="4 entries">4</code></summary>
 
 <a name="hybrid-control"></a>
@@ -707,7 +705,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary><strong>2.2 Cross-Layer Allocation</strong>&nbsp;&nbsp;<code title="110 entries">110</code></summary>
 
 <a name="cross-layer"></a><a name="integrated-systems"></a>
@@ -941,7 +939,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary><strong>🗂️ 3. Datasets &amp; Data Collection</strong>&nbsp;&nbsp;<code title="159 entries">159</code></summary>
 
 <a name="datasets"></a>
@@ -1269,7 +1267,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary><strong>📊 4. Benchmarks &amp; Evaluation</strong>&nbsp;&nbsp;<code title="75 entries">75</code></summary>
 
 <a name="benchmarks"></a>

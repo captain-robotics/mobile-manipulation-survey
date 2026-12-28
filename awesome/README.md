@@ -1,0 +1,2033 @@
+<a name="top"></a>
+
+<h1 align="center"><img src="../assets/brand/apple-touch-icon-180.png" alt="" width="72" height="72"><br>Awesome Mobile Manipulation</h1>
+
+<p align="center">
+  <a href="#topics"><img src="https://img.shields.io/badge/Papers-430-2563EB?style=flat-square" alt="430 papers" height="19"></a>
+</p>
+
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.37522">Survey&nbsp;paper</a> &nbsp;·&nbsp;
+  <a href="https://captain-robotics.github.io/mobile-manipulation-survey/">Project&nbsp;website</a> &nbsp;·&nbsp;
+  <a href="../collection/">Survey&nbsp;references</a>
+</p>
+
+<a name="recent"></a>
+
+**🆕 Recent Updates**
+
+<!-- Reserved for future paper additions. -->
+
+<a name="topics"></a>
+
+## 🧭 Explore by Topic
+
+<table align="center">
+  <tr>
+    <td colspan="3" width="450" align="center"><strong><a href="#within-layers">🧩 2.1 Coordination within Layers</a></strong></td>
+    <td colspan="3" width="450" align="center"><strong><a href="#cross-layer">🔗 2.2 Cross-Layer Allocation</a></strong></td>
+  </tr>
+  <tr>
+    <td colspan="2" width="300" align="center"><strong><a href="#surveys">📚 1. Surveys</a></strong></td>
+    <td colspan="2" width="300" align="center"><strong><a href="#datasets">🗂️ 3. Datasets &amp; Data Collection</a></strong></td>
+    <td colspan="2" width="300" align="center"><strong><a href="#benchmarks">📊 4. Benchmarks &amp; Evaluation</a></strong></td>
+  </tr>
+</table>
+
+<a name="surveys"></a>
+
+## 1. Surveys
+
+- <a name="work-gu2026humanoid"></a>**\[IEEE/ASME T-MECH 2026\]** Humanoid locomotion and manipulation: Current progress and challenges in control, planning, and learning<br>
+  [Paper][gu2026humanoid] &nbsp; `Humanoid`
+- <a name="work-rahman2026quadruped"></a>**\[IEEE Access 2026\]** Loco-manipulation with quadruped robots: Modeling, task taxonomy, and control methods—a critical review<br>
+  [Paper][rahman2026quadruped] &nbsp; `Quadruped`
+- <a name="work-chen2026mobile"></a>**\[SSRN 2026\]** Mobile manipulation of embodied robots: A survey on manipulators, methods, datasets and challenges<br>
+  [Paper][chen2026mobile]
+- <a name="work-thakar2023survey"></a>**\[Journal of Mechanisms and Robotics 2023\]** A survey of wheeled mobile manipulation: A decision-making perspective<br>
+  [Paper][thakar2023survey] &nbsp; `Wheeled`
+- <a name="work-gong2023legged"></a>**\[Frontiers in Mechanical Engineering 2023\]** Legged robots for object manipulation: A review<br>
+  [Paper][gong2023legged]
+- <a name="work-sandakalum2022motion"></a>**\[Machines 2022\]** Motion planning for mobile manipulators: A systematic review<br>
+  [Paper][sandakalum2022motion]
+
+**Related surveys and perspectives**
+
+- <a name="work-dong2026selfimproving"></a>**\[arXiv 2026\]** Self-improving embodied agents: Making the leap from virtual to real worlds<br>
+  [Paper][dong2026selfimproving]
+- <a name="work-grid2026agentic"></a>**\[arXiv 2026\]** **Envisioning agentic robotics**: A new era of robotic systems<br>
+  [Paper][grid2026agentic] · [Project][grid2026agentic-project]
+- <a name="work-sec41ye2026pyramid"></a>**\[arXiv 2026\]** Data pyramid for embodied manipulation: A survey<br>
+  [Paper][sec41ye2026pyramid]
+- <a name="work-sec41ma2026humanvideos"></a>**\[arXiv 2026\]** Robot learning from human videos: A survey<br>
+  [Paper][sec41ma2026humanvideos] · [Collection][sec41ma2026humanvideos-project]
+- <a name="work-yu2026efficientvla"></a>**\[IEEE TPAMI 2026\]** A survey on efficient vision-language-action models<br>
+  [Paper][yu2026efficientvla]
+- <a name="work-bai2026embodied"></a>**\[IEEE T-RO 2026\]** Embodied robot manipulation in the era of foundation models: Planning and learning perspectives<br>
+  [Paper][bai2026embodied]
+- <a name="work-feng2026humanvideos"></a>**\[IJCAI 2026\]** From human videos to robot manipulation: A survey on scalable vision-language-action learning with human-centric data<br>
+  [Paper][feng2026humanvideos]
+- <a name="work-shao2025large"></a>**\[arXiv 2025\]** Large VLM-based vision-language-action models for robotic manipulation: A survey<br>
+  [Paper][shao2025large]
+- <a name="work-comparetti2025fieldrobots"></a>**\[AIMS Agriculture and Food 2025\]** Field robots for precision agriculture<br>
+  [Paper][comparetti2025fieldrobots]
+- <a name="work-kawaharazuka2025vla"></a>**\[IEEE Access 2025\]** Vision-language-action models for robotics: A review towards real-world applications<br>
+  [Paper][kawaharazuka2025vla]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="coordination"></a>
+
+## 2. Mobility–Manipulation Coordination
+
+[2.1 Coordination within Layers](#within-layers) &nbsp;·&nbsp; [2.2 Cross-Layer Allocation](#cross-layer)
+
+<a name="within-layers"></a>
+
+### 2.1 Coordination within Layers
+
+[Planning](#planning) &nbsp;·&nbsp; [Acting](#acting) &nbsp;·&nbsp; [Controlling](#controlling)
+
+<a name="planning"></a>
+
+#### Planning
+
+[Explicit planning](#explicit-planning) · [Agent-based methods](#planning-agents)
+
+<a name="explicit-planning"></a>
+
+**Explicit planning and optimization**
+
+- <a name="work-ch3ref07"></a>**\[ICML 2026\]** Joint navigation and manipulation planning with 3D interaction chains<br>
+  [Paper][ch3ref07]
+- <a name="work-m4m"></a>**\[arXiv 2026\]** **M4M** · Learning to move from and for manipulation policies: Spatializing latent action representations for goal-pose-free mobile manipulation<br>
+  [Paper][m4m] · [Project][m4m-project] &nbsp; Scores candidate base poses for an existing manipulation policy.
+- <a name="work-jiao2025smmp"></a>**\[IEEE T-RO 2025\]** **SMMP** · Integration of robot and scene kinematics for sequential mobile manipulation planning<br>
+  [Paper][jiao2025smmp]
+- <a name="work-ciebielski2025task"></a>**\[Humanoids 2025\]** Task and motion planning for humanoid loco-manipulation<br>
+  [Paper][ciebielski2025task] &nbsp; `Humanoid`
+- <a name="work-ch3ref06"></a>**\[CoRL 2025\]** **Mobi-π**: Mobilizing your robot learning policy<br>
+  [Paper][ch3ref06] · [Code][ch3ref06-code] <a href="https://github.com/yjy0625/mobipi/stargazers"><img src="https://img.shields.io/github/stars/yjy0625/mobipi?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3ref06-project]
+- <a name="work-wu2025moto"></a>**\[CoRL 2025\]** **MoTo**: A zero-shot plug-in interaction-aware navigation for general mobile manipulation<br>
+  [Paper][wu2025moto] · [Project][wu2025moto-project]
+- <a name="work-sec4jauhri2024actpermoma"></a>**\[ICRA 2024\]** **ActPerMoMa** · Active-perceptive motion generation for mobile manipulation<br>
+  [Paper][sec4jauhri2024actpermoma] · [Code][sec4jauhri2024actpermoma-code] <a href="https://github.com/pearl-robot-lab/ActPerMoMa/stargazers"><img src="https://img.shields.io/github/stars/pearl-robot-lab/ActPerMoMa?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4jauhri2024actpermoma-project]
+- <a name="work-sleiman2023versatile"></a>**\[Science Robotics 2023\]** Versatile multicontact planning and control for legged loco-manipulation<br>
+  [Paper][sleiman2023versatile] &nbsp; Searches for contact sequences and feasible whole-body trajectories.
+- <a name="work-garrett2020pddlstream"></a>**\[ICAPS 2020\]** **PDDLStream**: Integrating symbolic planners and blackbox samplers via optimistic adaptive planning<br>
+  [Paper][garrett2020pddlstream] · [Code][garrett2020pddlstream-code] <a href="https://github.com/caelan/pddlstream/stargazers"><img src="https://img.shields.io/github/stars/caelan/pddlstream?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+- <a name="work-ch3ref02"></a>**\[IJRR 2018\]** **FFRob**: Leveraging symbolic planning for efficient task and motion planning<br>
+  [Paper][ch3ref02]
+- <a name="work-kaelbling2013integrated"></a>**\[IJRR 2013\]** **Belief-Space TAMP** · Integrated task and motion planning in belief space<br>
+  [Paper][kaelbling2013integrated]
+- <a name="work-stulp2012arplace"></a>**\[JAIR 2012\]** **ARPlace** · Learning and reasoning with action-related places for robust mobile manipulation<br>
+  [Paper][stulp2012arplace]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="planning-agents"></a>
+
+**Agent-based methods**
+
+- <a name="work-ch3v2ref186"></a>**\[arXiv 2026\]** **FEIJOA**: Task-driven grounding and execution for mobile manipulation<br>
+  [Paper][ch3v2ref186] · [Project][ch3v2ref186-project]
+- <a name="work-ch3ref08"></a>**\[arXiv 2026\]** **TAMPAgent**: Agentic belief-space planning for mobile manipulation<br>
+  [Paper][ch3ref08] · [Project][ch3ref08-project]
+- <a name="work-ch3v2ref180"></a>**\[arXiv 2026\]** **MoCaP**: Mobile code-as-policies for zero-shot mobile manipulation from passive human videos<br>
+  [Paper][ch3v2ref180] · [Project][ch3v2ref180-project] &nbsp; Uses human video to help an agent find reachable approach poses.
+- <a name="work-ch3v2ref185"></a>**\[arXiv 2026\]** **FRAMES**: Failure recovery and monitoring of embodied skills for humanoid loco-manipulation<br>
+  [Paper][ch3v2ref185] &nbsp; `Humanoid`
+- <a name="work-cybowaiter2026"></a>**\[arXiv 2026\]** **Cybo-Waiter**: A physical agentic framework for humanoid whole-body locomotion-manipulation<br>
+  [Paper][cybowaiter2026] &nbsp; `Humanoid`
+- <a name="work-shi2026maestro"></a>**\[CoRL 2026\]** **MAESTRO**: Orchestrating robotics modules with coding agents for zero-shot generalist robots<br>
+  [Paper][shi2026maestro] · [Code][shi2026maestro-code] <a href="https://github.com/penn-pal-lab/maestro/stargazers"><img src="https://img.shields.io/github/stars/penn-pal-lab/maestro?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][shi2026maestro-project]
+- <a name="work-ch3ref09"></a>**\[CoRL 2026\]** **MessyMem**: Learning-from-doing memory for mobile manipulation<br>
+  [Paper][ch3ref09] · [Project][ch3ref09-project]
+- <a name="work-sec4liu2025dynamem"></a>**\[ICRA 2025\]** **DynaMem**: Online dynamic spatio-semantic memory for open world mobile manipulation<br>
+  [Paper][sec4liu2025dynamem] · [Code][sec4liu2025dynamem-code] <a href="https://github.com/hello-robot/stretch_ai/stargazers"><img src="https://img.shields.io/github/stars/hello-robot/stretch_ai?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for hello-robot/stretch_ai" height="18" align="absmiddle"></a> · [Docs][sec4liu2025dynamem-docs] · [Project][sec4liu2025dynamem-project]
+- <a name="work-owmmagent"></a>**\[NeurIPS 2025\]** **OWMM-Agent**: Open world mobile manipulation with multi-modal agentic data synthesis<br>
+  [Paper][owmmagent] · [Code][owmmagent-code] <a href="https://github.com/HHYHRHY/OWMM-Agent/stargazers"><img src="https://img.shields.io/github/stars/HHYHRHY/OWMM-Agent?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][owmmagent-project]
+- <a name="work-driess2023palme"></a>**\[ICML 2023\]** **PaLM-E**: An embodied multimodal language model<br>
+  [Paper][driess2023palme] · [Project][driess2023palme-project]
+- <a name="work-ichter2023saycan"></a>**\[CoRL 2023\]** **SayCan** · Do as I can, not as I say: Grounding language in robotic affordances<br>
+  [Paper][ichter2023saycan] · [Code][ichter2023saycan-code] <a href="https://github.com/google-research/google-research/stargazers"><img src="https://img.shields.io/github/stars/google-research/google-research?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for google-research/google-research" height="18" align="absmiddle"></a> · [Project][ichter2023saycan-project]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="acting"></a>
+
+#### Acting
+
+[Visuomotor policies](#visuomotor) · [Vision–language–action models](#vla) · [World–action models](#wam) · [Large language models](#llm) · [Observation and Action Representations](#policy-resources)
+
+- <a name="work-schuck2026smpc2rl"></a>**\[CoRL 2026\]** **SMPC2RL** · Learning loco-manipulation from SMPC demonstrations with sparse offline-to-online RL<br>
+  [Paper][schuck2026smpc2rl] · [Project][schuck2026smpc2rl-project] &nbsp; MPC provides training demonstrations. The learned policy sets arm and base motion.
+- <a name="work-sec5jauhri2026wholemoma"></a>**\[arXiv 2026\]** Whole-body mobile manipulation using offline reinforcement learning on sub-optimal controllers<br>
+  [Paper][sec5jauhri2026wholemoma] · [Project][sec5jauhri2026wholemoma-project]
+- <a name="work-zhang2025leggeddoors"></a>**\[CoRL 2025\]** **Legged Door Traversal** · Learning to open and traverse doors with a legged manipulator<br>
+  [Paper][zhang2025leggeddoors] &nbsp; Uses door geometry and body state to command the base and arm.
+- <a name="work-mmencrtc"></a>**\[NeurIPS 2025\]** Real-time execution of action chunking flow policies<br>
+  [Paper][mmencrtc] · [Code][mmencrtc-code] <a href="https://github.com/Physical-Intelligence/real-time-chunking-kinetix/stargazers"><img src="https://img.shields.io/github/stars/Physical-Intelligence/real-time-chunking-kinetix?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+- <a name="work-new25arxiv241020927"></a>**\[NeurIPS 2024\]** **VLMimic**: Vision language models are visual imitation learner for fine-grained actions<br>
+  [Paper][new25arxiv241020927] · [Project][new25arxiv241020927-project]
+- <a name="work-jeon2024quadrupedal"></a>**\[IEEE RA-L 2024\]** **Quadruped Whole-Body Manipulation** · Learning whole-body manipulation for quadrupedal robot<br>
+  [Paper][jeon2024quadrupedal] &nbsp; `Quadruped` &nbsp; Uses body and object state to set velocity commands.
+- <a name="work-new25arxiv230504866"></a>**\[RSS 2023\]** Causal policy gradient for whole-body mobile manipulation<br>
+  [Paper][new25arxiv230504866] · [Code][new25arxiv230504866-code] <a href="https://github.com/JiahengHu/CausalMoMa/stargazers"><img src="https://img.shields.io/github/stars/JiahengHu/CausalMoMa?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+
+<a name="visuomotor"></a>
+
+**Visuomotor policies**
+
+- <a name="work-song2026rapid"></a>**\[arXiv 2026\]** **RAPID**: Architecture-agnostic post-training for real-world humanoid manipulation<br>
+  [Paper][song2026rapid] · [Project][song2026rapid-project] &nbsp; `Humanoid`
+- <a name="work-sec42zhang2026bsp"></a>**\[arXiv 2026\]** **BSP** · Body schema policy: Body as the vision-action interface for efficient robot loco-manipulation<br>
+  [Paper][sec42zhang2026bsp]
+- <a name="work-ch3v2ref192"></a>**\[arXiv 2026\]** **FetchMan**: Learning visual humanoid loco-manipulation policies from simulated experiences<br>
+  [Paper][ch3v2ref192] · [Project][ch3v2ref192-project] &nbsp; `Humanoid`
+- <a name="work-sec4zhu2026geohat"></a>**\[arXiv 2026\]** **GeoHAT**: Geometry-adaptive hybrid action transformer for mobile manipulation<br>
+  [Paper][sec4zhu2026geohat] · [Code][sec4zhu2026geohat-code] <a href="https://github.com/XiangyuZhu0995/GeoHAT/stargazers"><img src="https://img.shields.io/github/stars/XiangyuZhu0995/GeoHAT?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4zhu2026geohat-project]
+- <a name="work-sec4huang2026mobileumi"></a>**\[arXiv 2026\]** **Mobile UMI**: Cross-view diffusion policy with decoupled kinematics for mobile manipulation<br>
+  [Paper][sec4huang2026mobileumi]
+- <a name="work-yu2026doordiffusion"></a>**\[arXiv 2026\]** **Door Diffusion Policy** · Diffusion policy for coordinated control of a nonholonomic mobile base and dual arms in door opening and passing<br>
+  [Paper][yu2026doordiffusion]
+- <a name="work-trilbm2025careful"></a>**\[Science Robotics 2026\]** A careful examination of large behavior models for multitask dexterous manipulation<br>
+  [Paper][trilbm2025careful]
+- <a name="work-su2026dspv2"></a>**\[ICRA 2026\]** **DSPv2**: Improved dense policy for effective and generalizable whole-body mobile manipulation<br>
+  [Paper][su2026dspv2] · [Code][su2026dspv2-code] <a href="https://github.com/Selen-Suyue/DSPv2/stargazers"><img src="https://img.shields.io/github/stars/Selen-Suyue/DSPv2?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][su2026dspv2-project]
+- <a name="work-ch3ref18"></a>**\[IEEE RA-L 2026\]** **EMMA**: Scaling mobile manipulation via egocentric human data<br>
+  [Paper][ch3ref18] · [Code][ch3ref18-code] <a href="https://github.com/GaTech-RL2/EgoVerse/stargazers"><img src="https://img.shields.io/github/stars/GaTech-RL2/EgoVerse?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for GaTech-RL2/EgoVerse" height="18" align="absmiddle"></a> · [Project][ch3ref18-project]
+- <a name="work-sec4liu2026incom"></a>**\[CoRL 2026\]** **InCoM**: Intent-driven perception and structured coordination for mobile manipulation<br>
+  [Paper][sec4liu2026incom] · [Code][sec4liu2026incom-code] <a href="https://github.com/liujiahao2077/InCoM/stargazers"><img src="https://img.shields.io/github/stars/liujiahao2077/InCoM?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4liu2026incom-project]
+- <a name="work-ch3ref15"></a>**\[IEEE TPAMI 2026\]** **M2Diffuser**: Diffusion-based trajectory optimization for mobile manipulation in 3D scenes<br>
+  [Paper][ch3ref15] · [Code][ch3ref15-code] <a href="https://github.com/m2diffuser/M2Diffuser/stargazers"><img src="https://img.shields.io/github/stars/m2diffuser/M2Diffuser?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3ref15-project] &nbsp; Generates coordinated whole-body trajectories from a 3D observation.
+- <a name="work-sec4wang2026mof"></a>**\[CoRL 2026\]** **MoF** · Mixture of frames policy: Multi-frame action denoising for bimanual mobile manipulation<br>
+  [Paper][sec4wang2026mof] · [Code][sec4wang2026mof-code] <a href="https://github.com/pointW/mofpo/stargazers"><img src="https://img.shields.io/github/stars/pointW/mofpo?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4wang2026mof-project] &nbsp; `Bimanual`
+- <a name="work-mmxuedoor"></a>**\[CVPR 2026\]** Opening the sim-to-real door for humanoid pixel-to-action policy transfer<br>
+  [Paper][mmXueDoor] · [Code][mmXueDoor-code] <a href="https://github.com/NVlabs/GR00T-VisualSim2Real/stargazers"><img src="https://img.shields.io/github/stars/NVlabs/GR00T-VisualSim2Real?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][mmXueDoor-project] &nbsp; `Humanoid`
+- <a name="work-mmheviral"></a>**\[CVPR 2026\]** **VIRAL**: Visual sim-to-real at scale for humanoid loco-manipulation<br>
+  [Paper][mmHeViral] · [Project][mmHeViral-project] &nbsp; `Humanoid`
+- <a name="work-rf261129913"></a>**\[arXiv 2026\]** **MoMa-NMP**: Scene-scale neural motion planning for mobile manipulators<br>
+  [Paper][rf261129913]
+- <a name="work-sec4vonhartz2025msg"></a>**\[arXiv 2025\]** **MSG**: Multi-stream generative policies for sample-efficient robotic manipulation<br>
+  [Paper][sec4vonhartz2025msg]
+- <a name="work-rf250611916"></a>**\[arXiv 2025\]** **mimic-one**: A scalable model recipe for general purpose robot dexterity<br>
+  [Paper][rf250611916] · [Project][rf250611916-project]
+- <a name="work-chen2025acdit"></a>**\[NeurIPS 2025\]** **AC-DiT**: Adaptive coordination diffusion transformer for mobile manipulation<br>
+  [Paper][chen2025acdit] · [Code][chen2025acdit-code] <a href="https://github.com/PKU-HMI-Lab/AC-DiT/stargazers"><img src="https://img.shields.io/github/stars/PKU-HMI-Lab/AC-DiT?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][chen2025acdit-project]
+- <a name="work-fu2025mobilealoha"></a>**\[CoRL 2025\]** **Mobile ALOHA**: Learning bimanual mobile manipulation using low-cost whole-body teleoperation<br>
+  [Paper][fu2025mobilealoha] · [Code][fu2025mobilealoha-code] <a href="https://github.com/MarkFzp/act-plus-plus/stargazers"><img src="https://img.shields.io/github/stars/MarkFzp/act-plus-plus?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Hardware][fu2025mobilealoha-hardware] · [Project][fu2025mobilealoha-project] · [Dataset][fu2025mobilealoha-dataset] &nbsp; `Bimanual`
+- <a name="work-sec42liu2025rdt"></a>**\[ICLR 2025\]** **RDT-1B**: A diffusion foundation model for bimanual manipulation<br>
+  [Paper][sec42liu2025rdt] · [Code][sec42liu2025rdt-code] <a href="https://github.com/thu-ml/RoboticsDiffusionTransformer/stargazers"><img src="https://img.shields.io/github/stars/thu-ml/RoboticsDiffusionTransformer?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec42liu2025rdt-project] · [State vector][sec42liu2025rdt-state-vector] &nbsp; `Bimanual`
+- <a name="work-sec4doshi2025crossformer"></a>**\[CoRL 2025\]** Scaling cross-embodied learning: One policy for manipulation, navigation, locomotion and aviation<br>
+  [Paper][sec4doshi2025crossformer] · [Code][sec4doshi2025crossformer-code] <a href="https://github.com/rail-berkeley/crossformer/stargazers"><img src="https://img.shields.io/github/stars/rail-berkeley/crossformer?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4doshi2025crossformer-project]
+- <a name="work-rfsrt"></a>**\[CoRL 2025\]** Surgical robot transformer (SRT): Imitation learning for surgical tasks<br>
+  [Paper][rfsrt]
+- <a name="work-sun2024optimizing"></a>**\[arXiv 2024\]** Optimizing active perception for learning simultaneous viewpoint selection and manipulation with diffusion policy<br>
+  [Paper][sun2024optimizing]
+- <a name="work-zhang2024gamma"></a>**\[ICRA 2024\]** **GAMMA**: Graspability-aware mobile manipulation policy learning based on online grasping pose fusion<br>
+  [Paper][zhang2024gamma] · [Code][zhang2024gamma-code] <a href="https://github.com/user432/gamma/stargazers"><img src="https://img.shields.io/github/stars/user432/gamma?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][zhang2024gamma-project]
+- <a name="work-yang2024harmonicmm"></a>**\[IROS 2024\]** **HarmonicMM** · Harmonic mobile manipulation<br>
+  [Paper][yang2024harmonicmm] · [Code][yang2024harmonicmm-code] <a href="https://github.com/RchalYang/harmonic_mobile_manipulation/stargazers"><img src="https://img.shields.io/github/stars/RchalYang/harmonic_mobile_manipulation?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][yang2024harmonicmm-project]
+- <a name="work-sec4octo2024"></a>**\[RSS 2024\]** **Octo**: An open-source generalist robot policy<br>
+  [Paper][sec4octo2024] · [Code][sec4octo2024-code] <a href="https://github.com/octo-models/octo/stargazers"><img src="https://img.shields.io/github/stars/octo-models/octo?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4octo2024-project]
+- <a name="work-ch3ref17"></a>**\[CVPR 2024\]** **SPIN**: Simultaneous perception, interaction and navigation<br>
+  [Paper][ch3ref17] · [Project][ch3ref17-project]
+- <a name="work-sec4zhao2023act"></a>**\[RSS 2023\]** **ACT** · Learning fine-grained bimanual manipulation with low-cost hardware<br>
+  [Paper][sec4zhao2023act] · [Code][sec4zhao2023act-code] <a href="https://github.com/tonyzhaozh/act/stargazers"><img src="https://img.shields.io/github/stars/tonyzhaozh/act?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4zhao2023act-project] &nbsp; `Bimanual`
+- <a name="work-sec4chi2023diffusionpolicy"></a>**\[RSS 2023\]** **Diffusion policy**: Visuomotor policy learning via action diffusion<br>
+  [Paper][sec4chi2023diffusionpolicy] · [Code][sec4chi2023diffusionpolicy-code] <a href="https://github.com/real-stanford/diffusion_policy/stargazers"><img src="https://img.shields.io/github/stars/real-stanford/diffusion_policy?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4chi2023diffusionpolicy-project]
+- <a name="work-sec4brohan2022rt1"></a>**\[RSS 2023\]** **RT-1**: Robotics transformer for real-world control at scale<br>
+  [Paper][sec4brohan2022rt1] · [Code][sec4brohan2022rt1-code] <a href="https://github.com/google-research/robotics_transformer/stargazers"><img src="https://img.shields.io/github/stars/google-research/robotics_transformer?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4brohan2022rt1-project]
+- <a name="work-ni2023disturbancefree"></a>**\[WACV 2023\]** Towards disturbance-free visual mobile manipulation<br>
+  [Paper][ni2023disturbancefree]
+- <a name="work-new25arxiv221204498"></a>**\[CoRL 2023\]** **VideoDex**: Learning dexterity from internet videos<br>
+  [Paper][new25arxiv221204498] · [Project][new25arxiv221204498-project]
+- <a name="work-xia2021relmogen"></a>**\[ICRA 2021\]** **ReLMoGen**: Integrating motion generation in reinforcement learning for mobile manipulation<br>
+  [Paper][xia2021relmogen] · [Project][xia2021relmogen-project]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="vla"></a>
+
+**Vision–language–action models**
+
+- <a name="work-guan2026sigma0"></a>**\[arXiv 2026\]** **Σ0**: From human interaction and motion to humanoid loco-manipulation<br>
+  [Paper][guan2026sigma0] &nbsp; `Humanoid`
+- <a name="work-liu2026nav2manip"></a>**\[arXiv 2026\]** **Nav2Manip**: Bridging long-horizon navigation and physical manipulation with a unified model<br>
+  [Paper][liu2026nav2manip] · [Project][liu2026nav2manip-project] &nbsp; One action model covers navigation and manipulation.
+- <a name="work-far2026far1"></a>**\[arXiv 2026\]** **FAR-1**: A robotics-native omni-model<br>
+  [Paper][far2026far1] · [Project][far2026far1-project]
+- <a name="work-sec42han2026champ"></a>**\[arXiv 2026\]** **CHAMP**: Coordinated humanoid loco-manipulation with whole-body motion priors<br>
+  [Paper][sec42han2026champ] · [Project][sec42han2026champ-project] &nbsp; `Humanoid`
+- <a name="work-b261125251"></a>**\[arXiv 2026\]** **WEVO**: World model-enabled VLA optimization for whole-body loco-manipulation<br>
+  [Paper][b261125251]
+- <a name="work-airoa0_2026"></a>**\[arXiv 2026\]** **AIRoA-0**: Long-horizon, precise, cross-embodiment manipulation from handheld data<br>
+  [Paper][airoa0_2026] · [Project][airoa0_2026-project]
+- <a name="work-ch3ref19"></a>**\[arXiv 2026\]** **MOST**: Memory of object states and task progress for long-horizon mobile manipulation<br>
+  [Paper][ch3ref19] · [Code][ch3ref19-code] <a href="https://github.com/diqihe666/MOST-vla/stargazers"><img src="https://img.shields.io/github/stars/diqihe666/MOST-vla?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3ref19-project] · [RoboCasa-Long][RCLongData26]
+- <a name="work-mmencodingrynn"></a>**\[arXiv 2026\]** **RynnVLA-Latent**: Scaling robotic manipulation foundation models with 3D-grounded latent actions<br>
+  [Paper][mmencodingrynn] · [Code][mmencodingrynn-code] <a href="https://github.com/alibaba-damo-academy/RynnVLA-Latent/stargazers"><img src="https://img.shields.io/github/stars/alibaba-damo-academy/RynnVLA-Latent?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][mmencodingrynn-project]
+- <a name="work-b261034186"></a>**\[arXiv 2026\]** **HuGe**: Scaling humanoid generalist vision-language-action models with egocentric experience<br>
+  [Paper][b261034186] &nbsp; `Humanoid`
+- <a name="work-sec5chen2026humego"></a>**\[arXiv 2026\]** **HuMeGo** · Memory before goal: Role of pre-history memory for humanoid loco-manipulation<br>
+  [Paper][sec5chen2026humego] · [Code][sec5chen2026humego-code] <a href="https://github.com/crystalccy1/MemoryBeforeGoal/stargazers"><img src="https://img.shields.io/github/stars/crystalccy1/MemoryBeforeGoal?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5chen2026humego-project] · [Dataset][sec5chen2026humego-dataset] &nbsp; `Humanoid`
+- <a name="work-b261026584"></a>**\[arXiv 2026\]** **HAF-VLA**: Hierarchical action flow framework for humanoid vision-language-action control<br>
+  [Paper][b261026584] &nbsp; `Humanoid`
+- <a name="work-b261012435"></a>**\[arXiv 2026\]** **VioLA**: Learning generalist humanoid control policies from human data<br>
+  [Paper][b261012435] &nbsp; `Humanoid` &nbsp; A vision-language policy predicts latent commands for pretrained controllers.
+- <a name="work-sec4baik2026simvla"></a>**\[arXiv 2026\]** **SimVLA**: Zero-shot sim-to-real VLA learning for mobile manipulation · SimAction and SimDeploy datasets<br>
+  [Paper][sec4baik2026simvla] · [Project][sec4baik2026simvla-project]
+- <a name="work-sec4holom2026"></a>**\[arXiv 2026\]** **Holo-M** · Humanoid loco-manipulation with discrete VLA model<br>
+  [Paper][sec4holom2026] &nbsp; `Humanoid`
+- <a name="work-chen2026mopa"></a>**\[arXiv 2026\]** **MoPA**: Coordinated mobile manipulation via subsystem-specific perception alignment<br>
+  [Paper][chen2026mopa] · [Project][chen2026mopa-project]
+- <a name="work-tblprimebot2026"></a>**\[arXiv 2026\]** **PrimeBot / XR-2** · Scaling bimanual household manipulation from 1,500 hours of demonstrations to on-policy corrections<br>
+  [Paper][tblprimebot2026] · [Dataset][tblprimebot2026-dataset] &nbsp; `Bimanual`
+- <a name="work-abvlact"></a>**\[arXiv 2026\]** **VLAct** · Beyond data scaling: Representation-centric continued pre-training for vision-language-action models<br>
+  [Paper][abVLAct]
+- <a name="work-sec4yang2026panovla"></a>**\[arXiv 2026\]** **PanoVLA** · Learning panorama-aware VLA for mobile manipulation with whole-body teleoperation<br>
+  [Paper][sec4yang2026panovla]
+- <a name="work-b260717977"></a>**\[arXiv 2026\]** **RynnBrain 1.1**: Towards more capable and generalizable embodied foundation model<br>
+  [Paper][b260717977]
+- <a name="work-sec4xiaomi2026robotics1"></a>**\[arXiv 2026\]** **Xiaomi-Robotics-1**: Scaling vision-language-action models with over 100K hours of real-world trajectories<br>
+  [Paper][sec4xiaomi2026robotics1] · [Code][sec4xiaomi2026robotics1-code] <a href="https://github.com/XiaomiRobotics/Xiaomi-Robotics-1/stargazers"><img src="https://img.shields.io/github/stars/XiaomiRobotics/Xiaomi-Robotics-1?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4xiaomi2026robotics1-project] · [Model config][abXconfig] · [Evaluation script][sec4xiaomi2026robotics1-evaluation-script]
+- <a name="work-b260706403"></a>**\[arXiv 2026\]** **LingBot-VLA 2.0** · From foundation to application: Improving VLA models in practice<br>
+  [Paper][b260706403]
+- <a name="work-rf260705396"></a>**\[arXiv 2026\]** **CamVLA** · From fixed to free cameras: Calibration-free view-robust vision-language-action model<br>
+  [Paper][rf260705396] · [Project][rf260705396-project]
+- <a name="work-b260622174"></a>**\[arXiv 2026\]** **OpenHLM**: An empirical recipe for whole-body humanoid loco-manipulation<br>
+  [Paper][b260622174] &nbsp; `Humanoid`
+- <a name="work-new25arxiv260617846"></a>**\[arXiv 2026\]** **Qwen-RobotManip** technical report: Alignment unlocks scale for robotic manipulation foundation models<br>
+  [Paper][new25arxiv260617846] · [Code][new25arxiv260617846-code] <a href="https://github.com/QwenLM/Qwen-RobotManip/stargazers"><img src="https://img.shields.io/github/stars/QwenLM/Qwen-RobotManip?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+- <a name="work-rf260617200"></a>**\[arXiv 2026\]** **ACE-Ego-0**: Unifying egocentric human and robotic data for VLA pretraining<br>
+  [Paper][rf260617200]
+- <a name="work-yu2026walloss05"></a>**\[arXiv 2026\]** **WALL-OSS-0.5** technical report<br>
+  [Paper][yu2026walloss05] · [Code][yu2026walloss05-code] <a href="https://github.com/X-Square-Robot/wall-x/stargazers"><img src="https://img.shields.io/github/stars/X-Square-Robot/wall-x?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][yu2026walloss05-project]
+- <a name="work-pi07_2026"></a>**\[arXiv 2026\]** **π0.7**: A steerable generalist robotic foundation model with emergent capabilities<br>
+  [Paper][pi07_2026] · [Project][pi07_2026-project]
+- <a name="work-tu2026sgvla"></a>**\[arXiv 2026\]** **SG-VLA**: Learning spatially-grounded vision-language-action models for mobile manipulation<br>
+  [Paper][tu2026sgvla] · [Code][tu2026sgvla-code] <a href="https://github.com/TRS07170/SG-VLA/stargazers"><img src="https://img.shields.io/github/stars/TRS07170/SG-VLA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][tu2026sgvla-project]
+- <a name="work-abunidex"></a>**\[arXiv 2026\]** **UniDex**: A robot foundation suite for universal dexterous hand control from egocentric human videos<br>
+  [Paper][abUniDex]
+- <a name="work-yu2026dmzero"></a>**\[arXiv 2026\]** **DM0**: An embodied-native vision-language-action model towards physical AI<br>
+  [Paper][yu2026dmzero] · [Code][yu2026dmzero-code] <a href="https://github.com/Dexmal/dexbotic/stargazers"><img src="https://img.shields.io/github/stars/Dexmal/dexbotic?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][yu2026dmzero-project]
+- <a name="work-b260112993"></a>**\[arXiv 2026\]** **Being-H0.5**: Scaling human-centric robot learning for cross-embodiment generalization<br>
+  [Paper][b260112993] · [Action schema][b260112993-action-schema]
+- <a name="work-sec4yu2026egomi"></a>**\[ICRA 2026\]** **EgoMI**: Learning active vision and whole-body manipulation from egocentric human demonstrations<br>
+  [Paper][sec4yu2026egomi] · [Project][sec4yu2026egomi-project]
+- <a name="work-rfocvla"></a>**\[AAAI 2026\]** Grounding actions in camera space: Observation-centric vision-language-action policy<br>
+  [Paper][rfocvla]
+- <a name="work-serf"></a>**\[CoRL 2026\]** **SERF**: Spatiotemporal environment and robot feature map for long-horizon mobile manipulation<br>
+  [Paper][serf] · [Code][serf-code] <a href="https://github.com/ExistentialRobotics/SERF-VLA/stargazers"><img src="https://img.shields.io/github/stars/ExistentialRobotics/SERF-VLA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][serf-project]
+- <a name="work-new25arxiv260522283"></a>**\[ICML 2026\]** Spatial memory for out-of-vision manipulation in vision-language-action<br>
+  [Paper][new25arxiv260522283]
+- <a name="work-jiang2026wholebodyvla"></a>**\[ICLR 2026\]** **WholeBodyVLA**: Towards unified latent VLA for whole-body loco-manipulation control<br>
+  [Paper][jiang2026wholebodyvla] · [Code][jiang2026wholebodyvla-code] <a href="https://github.com/OpenDriveLab/WholebodyVLA/stargazers"><img src="https://img.shields.io/github/stars/OpenDriveLab/WholebodyVLA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][jiang2026wholebodyvla-project] · [Proceedings][jiang2026wholebodyvla-proceedings]
+- <a name="work-amin2026pistar06"></a>**\[RSS 2026\]** **π*0.6**: A VLA that learns from experience<br>
+  [Paper][amin2026pistar06] · [Project][amin2026pistar06-project]
+- <a name="work-wei2026psi0"></a>**\[RSS 2026\]** **Ψ0**: An open foundation model towards universal humanoid loco-manipulation<br>
+  [Paper][wei2026psi0] · [Code][wei2026psi0-code] <a href="https://github.com/physical-superintelligence-lab/Psi0/stargazers"><img src="https://img.shields.io/github/stars/physical-superintelligence-lab/Psi0?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][wei2026psi0-project] · [Proceedings][wei2026psi0-proceedings] &nbsp; `Humanoid`
+- <a name="work-sec4liu2026rdt2"></a>**\[ICML 2026\]** **RDT2**: Exploring the scaling limit of UMI data towards zero-shot cross-embodiment generalization<br>
+  [Paper][sec4liu2026rdt2] · [Code][sec4liu2026rdt2-code] <a href="https://github.com/thu-ml/RDT2/stargazers"><img src="https://img.shields.io/github/stars/thu-ml/RDT2?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4liu2026rdt2-project]
+- <a name="work-abh2r"></a>**\[RSS 2026\]** **PI Human-to-Robot** · Emergence of human to robot transfer in vision-language-action models<br>
+  [Paper][abH2R]
+- <a name="work-cheang2025gr3"></a>**\[arXiv 2025\]** **GR-3** technical report<br>
+  [Paper][cheang2025gr3] · [Project][cheang2025gr3-project]
+- <a name="work-sec4ye2025lapa"></a>**\[ICLR 2025\]** Latent action pretraining from videos<br>
+  [Paper][sec4ye2025lapa] · [Code][sec4ye2025lapa-code] <a href="https://github.com/LatentActionPretraining/LAPA/stargazers"><img src="https://img.shields.io/github/stars/LatentActionPretraining/LAPA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4ye2025lapa-project]
+- <a name="work-wu2025momanipvla"></a>**\[CVPR 2025\]** **MoManipVLA**: Transferring vision-language-action models for general mobile manipulation<br>
+  [Paper][wu2025momanipvla] · [Project][wu2025momanipvla-project]
+- <a name="work-sec4kim2025openvla"></a>**\[CoRL 2025\]** **OpenVLA**: An open-source vision-language-action model<br>
+  [Paper][sec4kim2025openvla] · [Code][sec4kim2025openvla-code] <a href="https://github.com/openvla/openvla/stargazers"><img src="https://img.shields.io/github/stars/openvla/openvla?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4kim2025openvla-project]
+- <a name="work-new25arxiv250506111"></a>**\[RSS 2025\]** **UniVLA** · Learning to act anywhere with task-centric latent actions<br>
+  [Paper][new25arxiv250506111] · [Code][new25arxiv250506111-code] <a href="https://github.com/OpenDriveLab/UniVLA/stargazers"><img src="https://img.shields.io/github/stars/OpenDriveLab/UniVLA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+- <a name="work-black2025pi0"></a>**\[RSS 2025\]** **π0**: A vision-language-action flow model for general robot control<br>
+  [Paper][black2025pi0] · [Code][black2025pi0-code] <a href="https://github.com/Physical-Intelligence/openpi/stargazers"><img src="https://img.shields.io/github/stars/Physical-Intelligence/openpi?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for Physical-Intelligence/openpi" height="18" align="absmiddle"></a> · [Project][black2025pi0-project]
+- <a name="work-sec4zitkovich2023rt2"></a>**\[CoRL 2023\]** **RT-2**: Vision-language-action models transfer web knowledge to robotic control<br>
+  [Paper][sec4zitkovich2023rt2] · [Project][sec4zitkovich2023rt2-project]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="wam"></a>
+
+**World–action models**
+
+- <a name="work-huang2026egocraft"></a>**\[arXiv 2026\]** **EgoCraft**: A recipe for turning human experience into robot skills<br>
+  [Paper][huang2026egocraft] · [Code][huang2026egocraft-code] <a href="https://github.com/AgibotTech/EgoCraft/stargazers"><img src="https://img.shields.io/github/stars/AgibotTech/EgoCraft?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][huang2026egocraft-project] &nbsp; Jointly predicts future observations and action sequences.
+- <a name="work-wang2026egotrack"></a>**\[arXiv 2026\]** **EgoTrack**: Learning humanoid loco-manipulation from human egocentric demonstrations<br>
+  [Paper][wang2026egotrack] &nbsp; `Humanoid` &nbsp; Jointly predicts future video and motion from aligned demonstrations.
+- <a name="work-wang2026hwm0"></a>**\[arXiv 2026\]** **HWM-0 technical report**: Scaling robot learning through unified world modeling<br>
+  [Paper][wang2026hwm0] · [Code][wang2026hwm0-code] <a href="https://github.com/HorizonRobotics/HWM/stargazers"><img src="https://img.shields.io/github/stars/HorizonRobotics/HWM?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][wang2026hwm0-project]
+- <a name="work-you2026kairos32"></a>**\[arXiv 2026\]** **Kairos3.2**: Steerability-centric scaling of world-action pretraining for reliable embodied agents<br>
+  [Paper][you2026kairos32] · [Project][you2026kairos32-project]
+- <a name="work-ren2026any2act"></a>**\[arXiv 2026\]** **Any2Act**: Scaling in-context robot learning from heterogeneous demonstrations<br>
+  [Paper][ren2026any2act] · [Code][ren2026any2act-code] <a href="https://github.com/GalaxyGeneralRobotics/Any2Act/stargazers"><img src="https://img.shields.io/github/stars/GalaxyGeneralRobotics/Any2Act?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ren2026any2act-project]
+- <a name="work-yang2026beyondego"></a>**\[arXiv 2026\]** **BeyondEgo**: Learning to act beyond egocentric perception via humanoid ego-exo foresight · HELM benchmark<br>
+  [Paper][yang2026beyondego] &nbsp; `Humanoid`
+- <a name="work-sec5long2026qlmbench"></a>**\[arXiv 2026\]** **WAM-Policy**: World action models with on-policy distillation for quadrupedal loco-manipulation<br>
+  [Paper][sec5long2026qlmbench] · [Code][sec5long2026qlmbench-code] <a href="https://github.com/AIGeeksGroup/WAM-Policy/stargazers"><img src="https://img.shields.io/github/stars/AIGeeksGroup/WAM-Policy?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5long2026qlmbench-project] · [Dataset][sec5long2026qlmbench-dataset] · [QLM-Bench][sec5long2026qlmbench-benchmark] &nbsp; `Quadruped`
+- <a name="work-ch3v2ref190"></a>**\[arXiv 2026\]** **Being-M0.7**: A latent world-action model for humanoid robots<br>
+  [Paper][ch3v2ref190] · [Project][ch3v2ref190-project] &nbsp; `Humanoid`
+- <a name="work-ch3v2ref191"></a>**\[arXiv 2026\]** **UniWAM technical report**: Unified mobile manipulation via mixed-stream world-action modeling and manipulation anchor pose supervision<br>
+  [Paper][ch3v2ref191] · [Code][ch3v2ref191-code] <a href="https://github.com/Fysics-AI/UniWAM/stargazers"><img src="https://img.shields.io/github/stars/Fysics-AI/UniWAM?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3v2ref191-project] · [Dataset][ch3v2ref191-dataset] · [Benchmark][ch3v2ref191-benchmark]
+- <a name="work-ch3v2ref169"></a>**\[arXiv 2026\]** **WB-WAM**: Heterogeneous body-hand pre-training for humanoid loco-manipulation<br>
+  [Paper][ch3v2ref169] · [Project][tblwbdatasets2026] · [WB-Datasets][tblwbdatasets2026-dataset] &nbsp; `Humanoid`
+- <a name="work-wei2026xpace"></a>**\[arXiv 2026\]** **XPACE**: Joint world and action modeling from heterogeneous experience<br>
+  [Paper][wei2026xpace] · [Project][wei2026xpace-project]
+- <a name="work-ma2026decowam"></a>**\[arXiv 2026\]** **DECOWAM**: Decoupled whole-body world-action model for legged mobile manipulation<br>
+  [Paper][ma2026decowam]
+- <a name="work-sec4li2026omega0"></a>**\[arXiv 2026\]** **ω-0**: A latent predictive world action model for concurrent humanoid loco-manipulation<br>
+  [Paper][sec4li2026omega0] · [Code][sec4li2026omega0-code] <a href="https://github.com/gentlefress/OMEGA-0/stargazers"><img src="https://img.shields.io/github/stars/gentlefress/OMEGA-0?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4li2026omega0-project] · [ω-HOME][sec4li2026omega0-dataset] &nbsp; `Humanoid`
+- <a name="work-fan2026mobilewam"></a>**\[arXiv 2026\]** **MobileWAM**: Bridging world action models to mobile manipulation with chain-of-foresight<br>
+  [Paper][fan2026mobilewam]
+- <a name="work-ch3ref21"></a>**\[arXiv 2026\]** **DreamTrajectory**: Trajectory-guided action generation with world model alignment for mobile manipulation<br>
+  [Paper][ch3ref21]
+- <a name="work-chen2026abotm05"></a>**\[arXiv 2026\]** **ABot-M0.5**: Unified mobility-and-manipulation world action model<br>
+  [Paper][chen2026abotm05] · [Code][chen2026abotm05-code] <a href="https://github.com/amap-cvlab/ABot-Manipulation/stargazers"><img src="https://img.shields.io/github/stars/amap-cvlab/ABot-Manipulation?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][chen2026abotm05-project]
+- <a name="work-new25arxiv260630988"></a>**\[arXiv 2026\]** Multisensory continual learning: Adapting pretrained visuomotor policies to force<br>
+  [Paper][new25arxiv260630988] · [Project][new25arxiv260630988-project]
+- <a name="work-encsyncmotionwam"></a>**\[arXiv 2026\]** **MotionWAM**: Towards foundation world action models for real-time humanoid loco-manipulation<br>
+  [Paper][encsyncmotionwam] · [Project][encsyncmotionwam-project] &nbsp; `Humanoid`
+- <a name="work-nvidia2026cosmos3"></a>**\[arXiv 2026\]** **Cosmos 3**: Omnimodal world models for physical AI<br>
+  [Paper][nvidia2026cosmos3] · [Code][nvidia2026cosmos3-code] <a href="https://github.com/NVIDIA/cosmos/stargazers"><img src="https://img.shields.io/github/stars/NVIDIA/cosmos?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][nvidia2026cosmos3-project]
+- <a name="work-liao2026genieenvisioner"></a>**\[ICLR 2026\]** **Genie Envisioner**: A unified world foundation platform for robotic manipulation<br>
+  [Paper][liao2026genieenvisioner] · [Code][liao2026genieenvisioner-code] <a href="https://github.com/AgibotTech/Genie-Envisioner-V1/stargazers"><img src="https://img.shields.io/github/stars/AgibotTech/Genie-Envisioner-V1?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][liao2026genieenvisioner-project]
+- <a name="work-b261206431"></a>**\[arXiv 2026\]** **Ψ0.1**: A steerable humanoid VLA model for long-horizon loco-manipulation<br>
+  [Paper][b261206431] &nbsp; `Humanoid`
+- <a name="work-new25arxiv240100025"></a>**\[RSS 2024\]** Any-point trajectory modeling for policy learning<br>
+  [Paper][new25arxiv240100025] · [Code][new25arxiv240100025-code] <a href="https://github.com/Large-Trajectory-Model/ATM/stargazers"><img src="https://img.shields.io/github/stars/Large-Trajectory-Model/ATM?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv240100025-project]
+- <a name="work-new25arxiv240501527"></a>**\[ECCV 2024\]** **Track2Act**: Predicting point tracks from internet videos enables generalizable robot manipulation<br>
+  [Paper][new25arxiv240501527] · [Code][new25arxiv240501527-code] <a href="https://github.com/homangab/Track-2-Act/stargazers"><img src="https://img.shields.io/github/stars/homangab/Track-2-Act?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv240501527-project]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="llm"></a>
+
+**Large language models**
+
+- <a name="work-guo2026fastrua"></a>**\[arXiv 2026\]** **Fast-RUA**: Post-training a real-time robot-use agent<br>
+  [Paper][guo2026fastrua] · [Code][guo2026fastrua-code] <a href="https://github.com/roboterax/Fast-RUA/stargazers"><img src="https://img.shields.io/github/stars/roboterax/Fast-RUA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][guo2026fastrua-project] &nbsp; Selects grasp targets through tools and checks execution visually.
+- <a name="work-tang2026pear"></a>**\[arXiv 2026\]** Training reasoning models in simulation to natively use real robots<br>
+  [Paper][tang2026pear] · [Code][tang2026pear-code] <a href="https://github.com/mit-han-lab/pear/stargazers"><img src="https://img.shields.io/github/stars/mit-han-lab/pear?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> &nbsp; Predicts the next end-effector pose.
+- <a name="work-chen2026agenticmanip"></a>**\[arXiv 2026\]** **AMP1** · On agentic manipulation policies<br>
+  [Paper][chen2026agenticmanip] · [Code][chen2026agenticmanip-code] <a href="https://github.com/apple-aiml-research/ml-amp/stargazers"><img src="https://img.shields.io/github/stars/apple-aiml-research/ml-amp?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][chen2026agenticmanip-project]
+- <a name="work-chu2026openrua"></a>**\[arXiv 2026\]** **OpenRUA**: Robot-use agents are zero-shot visuomotor policies<br>
+  [Paper][chu2026openrua] · [Code][chu2026openrua-code] <a href="https://github.com/terminalworld/OpenRUA/stargazers"><img src="https://img.shields.io/github/stars/terminalworld/OpenRUA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> &nbsp; Writes feedback code to adjust the motion after a missed grasp.
+- <a name="work-zhang2026astra"></a>**\[arXiv 2026\]** **An unexpected robot policy**: Early evaluations of GPT-6 Astra on RoboDojo and beyond<br>
+  [Paper][zhang2026astra] · [Code][zhang2026astra-code] <a href="https://github.com/RoboProbe/RoboProbe/stargazers"><img src="https://img.shields.io/github/stars/RoboProbe/RoboProbe?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][zhang2026astra-project]
+- <a name="work-cheng2026context"></a>**\[arXiv 2026\]** In-context robot learning with VLM agents<br>
+  [Paper][cheng2026context] · [Code][cheng2026context-code] <a href="https://github.com/cheng-haha/GPT-Policy/stargazers"><img src="https://img.shields.io/github/stars/cheng-haha/GPT-Policy?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][cheng2026context-project]
+- <a name="work-liang2023codeaspolicies"></a>**\[ICRA 2023\]** **Code as policies**: Language model programs for embodied control<br>
+  [Paper][liang2023codeaspolicies] · [Code][liang2023codeaspolicies-code] <a href="https://github.com/google-research/google-research/stargazers"><img src="https://img.shields.io/github/stars/google-research/google-research?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for google-research/google-research" height="18" align="absmiddle"></a> · [Project][liang2023codeaspolicies-project] &nbsp; Generates code that sets waypoints and motion parameters.
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+---
+
+<a name="policy-resources"></a>
+
+**Observation and Action Representations**
+
+- <a name="work-mmencodingroat"></a>**\[arXiv 2026\]** Residual ordered action tokenization<br>
+  [Paper][mmencodingroat] · [Code][mmencodingroat-code] <a href="https://github.com/intcomp/roat/stargazers"><img src="https://img.shields.io/github/stars/intcomp/roat?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+- <a name="work-mmencodingbicat"></a>**\[arXiv 2026\]** **BiCAT**: Bimanual coordination action tokenization<br>
+  [Paper][mmencodingbicat] · [Code][mmencodingbicat-code] <a href="https://github.com/MAGICLAB-NUS/BiCAT/stargazers"><img src="https://img.shields.io/github/stars/MAGICLAB-NUS/BiCAT?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][mmencodingbicat-project] &nbsp; `Bimanual`
+- <a name="work-sec4liu2026umr"></a>**\[arXiv 2026\]** **UMR**: Universal manipulation representation<br>
+  [Paper][sec4liu2026umr] · [Code][sec4liu2026umr-code] <a href="https://github.com/LiuSong-Scrat/UMR/stargazers"><img src="https://img.shields.io/github/stars/LiuSong-Scrat/UMR?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4liu2026umr-project]
+- <a name="work-mmencodinggala"></a>**\[arXiv 2026\]** **GALA**: Geometry-aware latent action modeling for vision-language-action model pretraining across embodiments<br>
+  [Paper][mmencodinggala] · [Code][mmencodinggala-code] <a href="https://github.com/PuzhenYuan/GALA/stargazers"><img src="https://img.shields.io/github/stars/PuzhenYuan/GALA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][mmencodinggala-project]
+- <a name="work-rf260918243"></a>**\[arXiv 2026\]** **Acting in meters**: Learning metric interactions for precise robotic manipulation<br>
+  [Paper][rf260918243]
+- <a name="work-new25arxiv260826058"></a>**\[arXiv 2026\]** **One policy, many embodiments**: Unified camera-centric action geometry pre-training for heterogeneous embodied manipulation<br>
+  [Paper][new25arxiv260826058] · [Code][new25arxiv260826058-code] <a href="https://github.com/Public-BOTs/UCAG-P/stargazers"><img src="https://img.shields.io/github/stars/Public-BOTs/UCAG-P?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv260826058-project]
+- <a name="work-ae11dlam"></a>**\[arXiv 2026\]** **DLAM**: Distributional latent actions with temporal constraints<br>
+  [Paper][ae11dlam]
+- <a name="work-new25arxiv260614752"></a>**\[arXiv 2026\]** **X-Tokenizer**: A multimodal action tokenizer for vision-language-action pretraining<br>
+  [Paper][new25arxiv260614752] · [Code][new25arxiv260614752-code] <a href="https://github.com/X-Square-Robot/X-Tokenizer/stargazers"><img src="https://img.shields.io/github/stars/X-Square-Robot/X-Tokenizer?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv260614752-project]
+- <a name="work-feng2026demystifying"></a>**\[arXiv 2026\]** Demystifying action space design for robotic manipulation policies<br>
+  [Paper][feng2026demystifying]
+- <a name="work-ae11clap"></a>**\[arXiv 2026\]** **CLAP**: Contrastive latent action pretraining for learning vision-language-action models from human videos<br>
+  [Paper][ae11clap]
+- <a name="work-mmencodingclam"></a>**\[IROS 2026\]** **CLAM**: Continuous latent action models for robot learning from unlabeled demonstrations<br>
+  [Paper][mmencodingclam] · [Code][mmencodingclam-code] <a href="https://github.com/clamrobot/clam/stargazers"><img src="https://img.shields.io/github/stars/clamrobot/clam?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][mmencodingclam-project]
+- <a name="work-mmencodingcomo"></a>**\[CVPR 2026\]** **CoMo**: Learning continuous latent motion from internet videos for scalable robot learning<br>
+  [Paper][mmencodingcomo]
+- <a name="work-encsyncfaster"></a>**\[ICLR 2026\]** **FASTer**: Toward efficient autoregressive vision language action modeling via neural action tokenization<br>
+  [Paper][encsyncfaster]
+- <a name="work-mmencodingjala"></a>**\[CVPR 2026\]** **Joint-aligned latent action**: Towards scalable VLA pretraining in the wild<br>
+  [Paper][mmencodingjala]
+- <a name="work-mmencodinglaof"></a>**\[CVPR 2026\]** **LAOF**: Robust latent action learning with optical flow constraints<br>
+  [Paper][mmencodinglaof]
+- <a name="work-rf251117001"></a>**\[arXiv 2026\]** Unify robot actions in camera frame<br>
+  [Paper][rf251117001]
+- <a name="work-esser2025actionspace"></a>**\[CoRL 2025\]** Action space design in reinforcement learning for robot motor skills<br>
+  [Paper][esser2025actionspace]
+- <a name="work-new25arxiv250719817"></a>**\[IROS 2025\]** **Ag2x2**: Robust agent-agnostic visual representations for zero-shot bimanual manipulation<br>
+  [Paper][new25arxiv250719817] · [Code][new25arxiv250719817-code] <a href="https://github.com/ziyin-xiong/Ag2x2/stargazers"><img src="https://img.shields.io/github/stars/ziyin-xiong/Ag2x2?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv250719817-project] &nbsp; `Bimanual`
+- <a name="work-mmencbeast"></a>**\[NeurIPS 2025\]** **BEAST**: Efficient tokenization of B-splines encoded action sequences for imitation learning<br>
+  [Paper][mmencbeast] · [Code][mmencbeast-code] <a href="https://github.com/intuitive-robots/beast_calvin/stargazers"><img src="https://img.shields.io/github/stars/intuitive-robots/beast_calvin?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][mmencbeast-project]
+- <a name="work-sec4pertsch2025fast"></a>**\[RSS 2025\]** **FAST**: Efficient action tokenization for vision-language-action models<br>
+  [Paper][sec4pertsch2025fast] · [Code][sec4pertsch2025fast-code] · [Project][sec4pertsch2025fast-project]
+- <a name="work-rfoaf"></a>**\[CoRL 2025\]** **Learning from 10 demos**: Generalisable and sample-efficient policy learning with oriented affordance frames<br>
+  [Paper][rfoaf]
+- <a name="work-gu2024conceptgraphs"></a>**\[ICRA 2024\]** **ConceptGraphs**: Open-vocabulary 3D scene graphs for perception and planning<br>
+  [Paper][gu2024conceptgraphs] · [Code][gu2024conceptgraphs-code] <a href="https://github.com/concept-graphs/concept-graphs/stargazers"><img src="https://img.shields.io/github/stars/concept-graphs/concept-graphs?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][gu2024conceptgraphs-project] &nbsp; Related work on scene representations for planning.
+- <a name="work-new25arxiv220312601"></a>**\[CoRL 2023\]** **R3M**: A universal visual representation for robot manipulation<br>
+  [Paper][new25arxiv220312601] · [Code][new25arxiv220312601-code] <a href="https://github.com/facebookresearch/r3m/stargazers"><img src="https://img.shields.io/github/stars/facebookresearch/r3m?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+- <a name="work-new25arxiv221000030"></a>**\[ICLR 2023\]** **VIP**: Towards universal visual reward and representation via value-implicit pre-training<br>
+  [Paper][new25arxiv221000030] · [Project][new25arxiv221000030-project]
+- <a name="work-zhou2019continuity"></a>**\[CVPR 2019\]** On the continuity of rotation representations in neural networks<br>
+  [Paper][zhou2019continuity] · [Code][zhou2019continuity-code] <a href="https://github.com/papagina/RotationContinuity/stargazers"><img src="https://img.shields.io/github/stars/papagina/RotationContinuity?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][zhou2019continuity-project]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="controlling"></a>
+
+#### Controlling
+
+[Model-based control](#model-based-control) · [Learned control](#learned-control) · [Hybrid control](#hybrid-control)
+
+<a name="model-based-control"></a>
+
+**Model-based whole-body control**
+
+- <a name="work-ch3ref28"></a>**\[ICRA 2025\]** Whole-body model predictive control for mobile manipulation with task priority transition<br>
+  [Paper][ch3ref28] · [Project][ch3ref28-project]
+- <a name="work-sec4gonzalez2024visualservoing"></a>**\[Robotics 2024\]** Visual servoing architecture of mobile manipulators for precise industrial operations on moving objects<br>
+  [Paper][sec4gonzalez2024visualservoing]
+- <a name="work-bellicoso2019alma"></a>**\[ICRA 2019\]** **ALMA**: Articulated locomotion and manipulation for a torque-controllable robot<br>
+  [Paper][bellicoso2019alma]
+- <a name="work-dietrich2016justin"></a>**\[Autonomous Robots 2016\]** **Rollin’ Justin WBC** · Whole-body impedance control of wheeled mobile manipulators: Stability analysis and experiments on the humanoid robot Rollin' Justin<br>
+  [Paper][dietrich2016justin] &nbsp; `Humanoid`
+- <a name="work-bayle2003manipulability"></a>**\[IJRR 2003\]** Manipulability of wheeled mobile manipulators: Application to motion generation<br>
+  [Paper][bayle2003manipulability] &nbsp; `Wheeled`
+- <a name="work-brock2002elastic"></a>**\[IJRR 2002\]** **Elastic strips**: A framework for motion generation in human environments<br>
+  [Paper][brock2002elastic]
+- <a name="work-khatib1999mobile"></a>**\[Robotics and Autonomous Systems 1999\]** **Mobile manipulation**: The robotic assistant<br>
+  [Paper][khatib1999mobile]
+- <a name="work-seraji1998unified"></a>**\[IJRR 1998\]** **Seraji Unified Control** · A unified approach to motion control of mobile manipulators<br>
+  [Paper][seraji1998unified]
+- <a name="work-yamamoto1994coordinating"></a>**\[IEEE TAC 1994\]** **Coord. Loco-Manip.** · Coordinating locomotion and manipulation of a mobile manipulator<br>
+  [Paper][yamamoto1994coordinating]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="learned-control"></a>
+
+**Learned whole-body control**
+
+- <a name="work-liu2026supervisualmimic"></a>**\[arXiv 2026\]** **Super Visual Mimic**: Learning perceptive humanoid control in hours<br>
+  [Paper][liu2026supervisualmimic] · [Code][liu2026supervisualmimic-code] <a href="https://github.com/SuperVisualMimic/SuperVisualMimic/stargazers"><img src="https://img.shields.io/github/stars/SuperVisualMimic/SuperVisualMimic?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][liu2026supervisualmimic-project] &nbsp; `Humanoid`
+- <a name="work-xu2026emelia"></a>**\[arXiv 2026\]** **Emelia**: An exploration–mastery–distillation loop for generalizable humanoid locomanipulation<br>
+  [Paper][xu2026emelia] · [Code][xu2026emelia-code] <a href="https://github.com/Nangongyeee/Emelia/stargazers"><img src="https://img.shields.io/github/stars/Nangongyeee/Emelia?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][xu2026emelia-project] &nbsp; `Humanoid`
+- <a name="work-liu2026holomotion2"></a>**\[arXiv 2026\]** **HoloMotion-2** technical report<br>
+  [Paper][liu2026holomotion2] · [Code][liu2026holomotion2-code] <a href="https://github.com/HorizonRobotics/HoloMotion/stargazers"><img src="https://img.shields.io/github/stars/HorizonRobotics/HoloMotion?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][liu2026holomotion2-project]
+- <a name="work-sec4cao2026holosoma"></a>**\[arXiv 2026\]** **Holosoma-Tracker**: Open, reproducible, and deployable humanoid whole-body tracking<br>
+  [Paper][sec4cao2026holosoma] · [Code][sec4cao2026holosoma-code] <a href="https://github.com/amazon-far/holosoma/stargazers"><img src="https://img.shields.io/github/stars/amazon-far/holosoma?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> &nbsp; `Humanoid`
+- <a name="work-zou2026forpc"></a>**\[arXiv 2026\]** **ForPC**: Force-aware whole-body control for precise humanoid cart pushing<br>
+  [Paper][zou2026forpc] · [Project][zou2026forpc-project] &nbsp; `Humanoid`
+- <a name="work-archon2026anchor1"></a>**\[arXiv 2026\]** **Anchor 1**: Precise and stable humanoid control for whole-body manipulation<br>
+  [Paper][archon2026anchor1] · [Code][archon2026anchor1-code] <a href="https://github.com/ArchonRobotics/anchor/stargazers"><img src="https://img.shields.io/github/stars/ArchonRobotics/anchor?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][archon2026anchor1-project] &nbsp; `Humanoid`
+- <a name="work-lu2026nablamimic"></a>**\[arXiv 2026\]** **∇Mimic**: Ultra-efficient humanoid control with differentiable simulation<br>
+  [Paper][lu2026nablamimic] · [Code][lu2026nablamimic-code] <a href="https://github.com/sailab-ai/NablaMimic/stargazers"><img src="https://img.shields.io/github/stars/sailab-ai/NablaMimic?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][lu2026nablamimic-project] &nbsp; `Humanoid`
+- <a name="work-ch3v2ref199"></a>**\[arXiv 2026\]** **HULK**: Learning whole-body forceful loco-manipulation for humanoids<br>
+  [Paper][ch3v2ref199] &nbsp; `Humanoid` &nbsp; MPC guides training. A learned policy performs tracking at deployment.
+- <a name="work-do2026crossbfm"></a>**\[arXiv 2026\]** **CrossBFM**: Distilling a shared latent behavior space across humanoid embodiments<br>
+  [Paper][do2026crossbfm] · [Project][do2026crossbfm-project] &nbsp; `Humanoid`
+- <a name="work-cheng2026gigabrainwbc"></a>**\[arXiv 2026\]** **GigaBrain-WBC-0.5**: A behavior world model for robust humanoid whole-body tracking with environment interaction<br>
+  [Paper][cheng2026gigabrainwbc] · [Project][cheng2026gigabrainwbc-project] &nbsp; `Humanoid`
+- <a name="work-chen2026scenebot"></a>**\[arXiv 2026\]** **SceneBot**: Contact-prompted general humanoid whole body tracking with scene-interaction<br>
+  [Paper][chen2026scenebot] · [Project][chen2026scenebot-project] &nbsp; `Humanoid`
+- <a name="work-ch3v2ref184"></a>**\[arXiv 2026\]** **HANDOFF**: Humanoid agentic task-space whole-body control via distilled complementary teachers<br>
+  [Paper][ch3v2ref184] · [Code][ch3v2ref184-code] <a href="https://github.com/lzyang2000/HANDOFF/stargazers"><img src="https://img.shields.io/github/stars/lzyang2000/HANDOFF?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3v2ref184-project] &nbsp; `Humanoid`
+- <a name="work-sec41huang2026steadytray"></a>**\[arXiv 2026\]** **SteadyTray**: Learning object balancing tasks in humanoid tray transport via residual reinforcement learning<br>
+  [Paper][sec41huang2026steadytray] · [Code][sec41huang2026steadytray-code] <a href="https://github.com/AllenHuangGit/steadytray/stargazers"><img src="https://img.shields.io/github/stars/AllenHuangGit/steadytray?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec41huang2026steadytray-project] &nbsp; `Humanoid`
+- <a name="work-liao2026beyondmimic"></a>**\[Science Robotics 2026\]** **BeyondMimic**: From motion tracking to versatile humanoid control via guided diffusion<br>
+  [Paper][liao2026beyondmimic] · [Code][liao2026beyondmimic-code] <a href="https://github.com/HybridRobotics/whole_body_tracking/stargazers"><img src="https://img.shields.io/github/stars/HybridRobotics/whole_body_tracking?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][liao2026beyondmimic-project] &nbsp; `Humanoid`
+- <a name="work-li2026bfmzero"></a>**\[ICLR 2026\]** **BFM-Zero**: A promptable behavioral foundation model for humanoid control using unsupervised reinforcement learning<br>
+  [Paper][li2026bfmzero] · [Code][li2026bfmzero-code] <a href="https://github.com/LeCAR-Lab/BFM-Zero/stargazers"><img src="https://img.shields.io/github/stars/LeCAR-Lab/BFM-Zero?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][li2026bfmzero-project] &nbsp; `Humanoid`
+- <a name="work-zhang2025falcon"></a>**\[L4DC 2026\]** **FALCON**: Learning force-adaptive humanoid loco-manipulation<br>
+  [Paper][zhang2025falcon] · [Code][zhang2025falcon-code] <a href="https://github.com/LeCAR-Lab/FALCON/stargazers"><img src="https://img.shields.io/github/stars/LeCAR-Lab/FALCON?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][zhang2025falcon-project] &nbsp; `Humanoid`
+- <a name="work-ch3v2ref200"></a>**\[CVPR 2026\]** **Humanoid-GPT** · Humanoid generative pre-training for zero-shot motion tracking<br>
+  [Paper][ch3v2ref200] &nbsp; `Humanoid`
+- <a name="work-cui2026pilot"></a>**\[IEEE TIE 2026\]** **PILOT**: A perceptive integrated low-level controller for loco-manipulation over unstructured scenes<br>
+  [Paper][cui2026pilot]
+- <a name="work-ch3v15source2"></a>**\[Science Robotics 2026\]** **SONIC**: Supersizing motion tracking for natural humanoid whole-body control<br>
+  [Paper][ch3v15source2] · [Code][ch3v15source2-code] <a href="https://github.com/NVlabs/GR00T-WholeBodyControl/stargazers"><img src="https://img.shields.io/github/stars/NVlabs/GR00T-WholeBodyControl?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3v15source2-project] &nbsp; `Humanoid`
+- <a name="work-ch3v2ref174"></a>**\[CoRL 2026\]** **SuperMimic**: Scaling humanoid whole-body control with one differentiable world model<br>
+  [Paper][ch3v2ref174] · [Project][ch3v2ref174-project] &nbsp; `Humanoid`
+- <a name="work-ch3v2ref179"></a>**\[arXiv 2025\]** **ResMimic**: From general motion tracking to humanoid whole-body loco-manipulation via residual learning<br>
+  [Paper][ch3v2ref179] · [Code][ch3v2ref179-code] <a href="https://github.com/amazon-far/ResMimic/stargazers"><img src="https://img.shields.io/github/stars/amazon-far/ResMimic?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3v2ref179-project] &nbsp; `Humanoid`
+- <a name="work-mmheasap"></a>**\[RSS 2025\]** **ASAP**: Aligning simulation and real-world physics for learning agile humanoid whole-body skills<br>
+  [Paper][mmHeASAP] · [Code][mmHeASAP-code] <a href="https://github.com/LeCAR-Lab/ASAP/stargazers"><img src="https://img.shields.io/github/stars/LeCAR-Lab/ASAP?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> &nbsp; `Humanoid`
+- <a name="work-zhu2025relic"></a>**\[CoRL 2025\]** **ReLIC** · Versatile loco-manipulation through flexible interlimb coordination<br>
+  [Paper][zhu2025relic] · [Code][zhu2025relic-code] <a href="https://github.com/rai-opensource/relic/stargazers"><img src="https://img.shields.io/github/stars/rai-opensource/relic?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][zhu2025relic-project]
+- <a name="work-ch3ref31"></a>**\[IEEE RA-L 2025\]** **RoboDuet**: Learning a cooperative policy for whole-body legged loco-manipulation<br>
+  [Paper][ch3ref31] · [Code][ch3ref31-code] <a href="https://github.com/locomanip-duet/RoboDuet/stargazers"><img src="https://img.shields.io/github/stars/locomanip-duet/RoboDuet?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3ref31-project]
+- <a name="work-allshire2025videomimic"></a>**\[CoRL 2025\]** **VideoMimic** · Visual imitation enables contextual humanoid control<br>
+  [Paper][allshire2025videomimic] · [Code][allshire2025videomimic-code] <a href="https://github.com/hongsukchoi/VideoMimic/stargazers"><img src="https://img.shields.io/github/stars/hongsukchoi/VideoMimic?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][allshire2025videomimic-project] &nbsp; `Humanoid`
+- <a name="work-he2024hover"></a>**\[arXiv 2024\]** **HOVER**: Versatile neural whole-body controller for humanoid robots<br>
+  [Paper][he2024hover] · [Project][he2024hover-project] &nbsp; `Humanoid`
+- <a name="work-tessler2024maskedmimic"></a>**\[ACM Transactions on Graphics 2024\]** **MaskedMimic**: Unified physics-based character control through masked motion inpainting<br>
+  [Paper][tessler2024maskedmimic] · [Code][tessler2024maskedmimic-code] <a href="https://github.com/NVlabs/ProtoMotions/stargazers"><img src="https://img.shields.io/github/stars/NVlabs/ProtoMotions?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> &nbsp; Related work on motion tracking for virtual characters.
+- <a name="work-schwarke2023curiosity"></a>**\[CoRL 2023\]** **Curiosity-Driven RL** · Curiosity-driven learning of joint locomotion and manipulation tasks<br>
+  [Paper][schwarke2023curiosity]
+- <a name="work-fu2023deepwholebody"></a>**\[CoRL 2023\]** **Deep WBC** · Deep whole-body control: Learning a unified policy for manipulation and locomotion<br>
+  [Paper][fu2023deepwholebody] · [Code][fu2023deepwholebody-code] <a href="https://github.com/MarkFzp/Deep-Whole-Body-Control/stargazers"><img src="https://img.shields.io/github/stars/MarkFzp/Deep-Whole-Body-Control?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][fu2023deepwholebody-project]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="hybrid-control"></a>
+
+**Model-based allocation with learned locomotion**
+
+- <a name="work-ch3ref34"></a>**\[arXiv 2026\]** **ReCo**: Response-consistent locomotion with policy-aware MPC for legged manipulation<br>
+  [Paper][ch3ref34]
+- <a name="work-zhang2026sumo"></a>**\[arXiv 2026\]** **Sumo**: Dynamic and generalizable whole-body loco-manipulation<br>
+  [Paper][zhang2026sumo] · [Code][zhang2026sumo-code] <a href="https://github.com/rai-opensource/sumo/stargazers"><img src="https://img.shields.io/github/stars/rai-opensource/sumo?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][zhang2026sumo-project] &nbsp; Combines online predictive control with a learned whole-body tracker.
+- <a name="work-ma2022combining"></a>**\[IEEE RA-L 2022\]** **RL + Model Control** · Combining learning-based locomotion policy with model-based manipulation for legged mobile manipulators<br>
+  [Paper][ma2022combining]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="cross-layer"></a>
+
+### 2.2 Cross-Layer Allocation
+
+<a name="integrated-systems"></a>
+
+#### Integrated Systems
+
+- <a name="work-pieri2026plami"></a>**\[arXiv 2026\]** **PLAMI**: Efficient robot agents for long-horizon manipulation<br>
+  [Paper][pieri2026plami] · [Project][pieri2026plami-project] &nbsp; `Agent` &nbsp; Plans subtasks and can take over wrist and base commands after a failed attempt.
+- <a name="work-song2026mobilerua"></a>**\[arXiv 2026\]** **MobileRUA**: An agent framework for household mobile manipulation<br>
+  [Paper][song2026mobilerua] · [Code][song2026mobilerua-code] <a href="https://github.com/kaname-madoka18/MobileRUA/stargazers"><img src="https://img.shields.io/github/stars/kaname-madoka18/MobileRUA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][song2026mobilerua-project] · [Dataset][song2026mobilerua-dataset] &nbsp; `Agent` &nbsp; Chooses an arm and base pose, then commands the base, torso or hand as needed.
+- <a name="work-jin2026cario"></a>**\[arXiv 2026\]** **CARIO**: Coding agents for long-horizon mobile manipulation<br>
+  [Paper][jin2026cario] · [Project][jin2026cario-project] &nbsp; `Agent` &nbsp; Sequences subtasks and writes code for base velocities and hand poses.
+- <a name="work-liu2026agenthoi"></a>**\[arXiv 2026\]** **AgentHOI**: A promptable agentic framework for robust humanoid-object interaction<br>
+  [Paper][liu2026agenthoi] · [Project][liu2026agenthoi-project] &nbsp; `Humanoid` &nbsp; Programs behavioral objectives for a controller that responds to the current state.
+- <a name="work-zhang2026wbrsi"></a>**\[arXiv 2026\]** **WB-RSI**: Recursive self-improvement for humanoid whole-body manipulation through world-model planning and active perception<br>
+  [Paper][zhang2026wbrsi] · [Project][zhang2026wbrsi-project] &nbsp; `Humanoid` &nbsp; Schedules skills and uses predicted outcomes to choose local motions.
+- <a name="work-ren2026atlas"></a>**\[arXiv 2026\]** **ATLAS**: Agentic harness for whole-body intelligence from human video<br>
+  [Paper][ren2026atlas] · [Project][ren2026atlas-project] &nbsp; `Agent` &nbsp; Splits a demonstration into phases, edits the motion and corrects tracking errors online.
+- <a name="work-nav4manip"></a>**\[arXiv 2026\]** **Nav4Manip**: From navigation to dexterous mobile manipulation through co-evolution<br>
+  [Paper][nav4manip] · [Project][nav4manip-project] &nbsp; Uses manipulation feedback to refine the approach and a world-action model to move the hand.
+- <a name="work-wu2026diffgr00t"></a>**\[arXiv 2026\]** **DiffGR00T**: Execution-aware differentiable training for humanoid whole-body vision-language-action models<br>
+  [Paper][wu2026diffgr00t] &nbsp; `Humanoid` &nbsp; Backpropagates tracking errors through a frozen controller to train the action model.
+- <a name="work-li2026polymorphwbc"></a>**\[arXiv 2026\]** **PolyMorphWBC**: Whole-body control from end-effector trajectories for quadrupedal mobile manipulation across arm morphologies with extended reach<br>
+  [Paper][li2026polymorphwbc] &nbsp; `Quadruped` &nbsp; Plans base motion from a hand trajectory and corrects tracking through feedback.
+- <a name="work-ch3v2ref183"></a>**\[arXiv 2026\]** **HITCH**: Teaching a vision-language model to operate a humanoid through a whole-body harness<br>
+  [Paper][ch3v2ref183] · [Project][ch3v2ref183-project] &nbsp; `Humanoid` &nbsp; Chooses where to stand, converts commands into whole-body references and trains a tracker.
+- <a name="work-ch3ref04"></a>**\[arXiv 2026\]** **Pixel**: A co-designed full-stack robot system for learning general-purpose mobile manipulation<br>
+  [Paper][ch3ref04] · [Project][ch3ref04-project] &nbsp; Connects subtask selection, action chunks and whole-body feedback on a wheeled platform.
+- <a name="work-drolet2026stochastic"></a>**\[arXiv 2026\]** Whole-body humanoid control via stochastic motion tokenization<br>
+  [Paper][drolet2026stochastic] &nbsp; `Humanoid` &nbsp; Generates motion tokens for a learned tracker in general humanoid motion tasks.
+- <a name="work-zhao2026ctrlf"></a>**\[arXiv 2026\]** **Ctrl-F**: Force as an interface for humanoid loco-manipulation<br>
+  [Paper][zhao2026ctrlf] · [Project][zhao2026ctrlf-project] &nbsp; `Humanoid`
+- <a name="work-liu2026opt2vla"></a>**\[arXiv 2026\]** **Opt2VLA**: Force-aware vision-language-action for contact-rich humanoid whole-body manipulation<br>
+  [Paper][liu2026opt2vla] · [Project][liu2026opt2vla-project] &nbsp; `Humanoid`
+- <a name="work-li2026flore"></a>**\[arXiv 2026\]** **FLoRe** · Learning force-reactive humanoid loco-manipulation<br>
+  [Paper][li2026flore] · [Code][li2026flore-code] <a href="https://github.com/amazon-far/FLoRe/stargazers"><img src="https://img.shields.io/github/stars/amazon-far/FLoRe?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][li2026flore-project] &nbsp; `Humanoid` &nbsp; Predicts hand motion and force, then adjusts tracking using measured forces.
+- <a name="work-ch3v2ref170"></a>**\[arXiv 2026\]** **SP-HLM**: Sparse-pose-driven motion generation and whole-body control for humanoid loco-manipulation<br>
+  [Paper][ch3v2ref170] · [Project][ch3v2ref170-project] &nbsp; `Humanoid` &nbsp; Expands sparse pose targets into motion references for whole-body tracking.
+- <a name="work-ch3v2ref181"></a>**\[arXiv 2026\]** **Cracking mobile manipulation**: From failure diagnosis to agentic robot system<br>
+  [Paper][ch3v2ref181] · [Code][ch3v2ref181-code] <a href="https://github.com/PKU-VaLuE-Lab/Cracking-Mobile-Manipulation/stargazers"><img src="https://img.shields.io/github/stars/PKU-VaLuE-Lab/Cracking-Mobile-Manipulation?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> &nbsp; `Agent` &nbsp; Revises plans, base poses and local end-effector targets after failures.
+- <a name="work-new25arxiv261012558"></a>**\[arXiv 2026\]** **PanTact**: Teaching whole-body dexterity with a wearable contact interface<br>
+  [Paper][new25arxiv261012558] · [Project][new25arxiv261012558-project] &nbsp; Predicts contact goals and controls which body surfaces realize them.
+- <a name="work-ch3v2ref178"></a>**\[arXiv 2026\]** **Workhorse**: Learning robust whole-body humanoid loco-manipulation from human data<br>
+  [Paper][ch3v2ref178] · [Project][ch3v2ref178-project] &nbsp; `Humanoid` &nbsp; Generates coordinated trunk, wrist and foot trajectories for a learned tracker.
+- <a name="work-ch3v2ref166"></a>**\[arXiv 2026\]** **MobiAgent**: Dual-loop recursive policy self-improvement for long-horizon mobile manipulation<br>
+  [Paper][ch3v2ref166] · [Code][ch3v2ref166-code] <a href="https://github.com/kaiknower/MobiAgent/stargazers"><img src="https://img.shields.io/github/stars/kaiknower/MobiAgent?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3v2ref166-project] &nbsp; `Agent` &nbsp; Selects skills online and learns the action generators that execute them.
+- <a name="work-ch3v2ref201"></a>**\[arXiv 2026\]** **KPI**: A promptable kernel for physical interaction on humanoids<br>
+  [Paper][ch3v2ref201] · [Project][ch3v2ref201-project] &nbsp; `Humanoid` &nbsp; Decomposes instructions, predicts motion and contact targets, and adjusts impedance.
+- <a name="work-sec45praxis2026"></a>**\[arXiv 2026\]** **Praxis**: Distilling Physical Interaction Priors from Egocentric Videos for Generalizable Whole-Body Manipulation<br>
+  [Paper][sec45praxis2026] · [Project][sec45praxis2026-project] &nbsp; Adapts demonstrated hand motions through visual, posture and tactile feedback.
+- <a name="work-nai2026wholebodyumi"></a>**\[arXiv 2026\]** **Whole-body UMI**: Transferring UMI manipulation skills to humanoid whole-body manipulation via real-time motion generation<br>
+  [Paper][nai2026wholebodyumi] · [Code][nai2026wholebodyumi-code] <a href="https://github.com/WholeBody-UMI/WholeBody-UMI/stargazers"><img src="https://img.shields.io/github/stars/WholeBody-UMI/WholeBody-UMI?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][nai2026wholebodyumi-project] &nbsp; `Humanoid` &nbsp; Extends hand motions into whole-body references and compensates for tracking errors.
+- <a name="work-ch3ref05"></a>**\[arXiv 2026\]** **KINO**: A keyframe interface for VLM planning and whole-body control in humanoid loco-manipulation<br>
+  [Paper][ch3ref05] &nbsp; `Humanoid` &nbsp; Selects keyframes from a library for a learned whole-body controller to track.
+- <a name="work-zhang2026fwbcvla"></a>**\[arXiv 2026\]** **FWBC-VLA**: Force-aware whole-body compensation for contact-rich loco-manipulation<br>
+  [Paper][zhang2026fwbcvla] · [Project][zhang2026fwbcvla-project] &nbsp; `VLA` &nbsp; Uses estimated contact forces for both action prediction and whole-body compensation.
+- <a name="work-cai2026tau0vla"></a>**\[arXiv 2026\]** **τ0-VLA**: A hierarchical robot foundation model with world-model-guided test-time computation<br>
+  [Paper][cai2026tau0vla] · [Code][cai2026tau0vla-code] <a href="https://github.com/sii-research/tau-0-vla/stargazers"><img src="https://img.shields.io/github/stars/sii-research/tau-0-vla?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][cai2026tau0vla-project] &nbsp; `VLA` &nbsp; Searches over subtasks and passes them to an action policy.
+- <a name="work-gigabrain2026scaling"></a>**\[arXiv 2026\]** **GigaBrain-0.7**: Scaling embodied foundation models to emergent capabilities with a three-system architecture<br>
+  [Paper][gigabrain2026scaling] &nbsp; Combines subtask decomposition and action prediction with visual forecasting.
+- <a name="work-new25arxiv260811739"></a>**\[arXiv 2026\]** **Galaxea G0.5**: One autoregressive stream for robot reasoning and action<br>
+  [Paper][new25arxiv260811739] · [Project][new25arxiv260811739-project] &nbsp; Interleaves task decomposition and action tokens in one sequence.
+- <a name="work-sec5li2026coordex"></a>**\[arXiv 2026\]** **CoorDex**: Coordinating body and hand priors for continuous dexterous humanoid loco-manipulation<br>
+  [Paper][sec5li2026coordex] &nbsp; `Humanoid` &nbsp; Combines trained body and hand controllers through a shared residual policy.
+- <a name="work-sec41zhao2026halomi"></a>**\[arXiv 2026\]** **HALOMI**: Learning humanoid loco-manipulation with active perception from human demonstrations<br>
+  [Paper][sec41zhao2026halomi] · [Project][sec41zhao2026halomi-project] &nbsp; `Humanoid` &nbsp; Links head and hand targets to constrained whole-body tracking.
+- <a name="work-zhang2026latent"></a>**\[arXiv 2026\]** **LATENT** · Learning athletic humanoid tennis skills from imperfect human motion data · Sports<br>
+  [Paper][zhang2026latent] &nbsp; `Humanoid` &nbsp; Composes tennis strokes and adjusts the wrist while tracking whole-body motion.
+- <a name="work-torne2026mem"></a>**\[arXiv 2026\]** **MEM**: Multi-scale embodied memory for vision language action models<br>
+  [Paper][torne2026mem] · [Project][torne2026mem-project] &nbsp; Uses memory to revise subtasks and guide the next actions.
+- <a name="work-new25arxiv260211150"></a>**\[arXiv 2026\]** **YOR**: Your own mobile manipulator for generalizable robotics<br>
+  [Paper][new25arxiv260211150] · [Code][new25arxiv260211150-code] <a href="https://github.com/YOR-robot/YOR/stargazers"><img src="https://img.shields.io/github/stars/YOR-robot/YOR?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv260211150-project]
+- <a name="work-bernhard2026rcn"></a>**\[IEEE Robotics & Automation Magazine 2026\]** **AURORA** · The robotic circulating nurse: A world's-first prototype to support clinicians · Healthcare<br>
+  [Paper][bernhard2026rcn]
+- <a name="work-cao2026hiwet"></a>**\[RSS 2026\]** **HiWET**: Hierarchical world-frame end-effector tracking for long-horizon humanoid loco-manipulation<br>
+  [Paper][cao2026hiwet] &nbsp; `Humanoid` &nbsp; Predicts base and hand subgoals for a whole-body tracking policy.
+- <a name="work-sundaresan2026homer"></a>**\[ICRA 2026\]** **HoMeR**: Learning in-the-wild mobile manipulation via hybrid imitation and whole-body control<br>
+  [Paper][sundaresan2026homer] · [Code][sundaresan2026homer-code] <a href="https://github.com/priyasundaresan/homer/stargazers"><img src="https://img.shields.io/github/stars/priyasundaresan/homer?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sundaresan2026homer-project] &nbsp; Pairs absolute and relative hand targets with constrained whole-body inverse kinematics.
+- <a name="work-xu2026hommi"></a>**\[RSS 2026\]** **HoMMI**: Learning whole-body mobile manipulation from human demonstrations<br>
+  [Paper][xu2026hommi] · [Code][xu2026hommi-code] <a href="https://github.com/xxm19/hommi/stargazers"><img src="https://img.shields.io/github/stars/xxm19/hommi?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][xu2026hommi-project] &nbsp; Connects a hand-eye policy to a whole-body controller that enforces robot constraints.
+- <a name="work-kinetix2026smash"></a>**\[IEEE T-RO 2026\]** **SMASH**: Mastering scalable whole-body skills for humanoid ping-pong with egocentric vision · Sports<br>
+  [Paper][kinetix2026smash] · [Project][kinetix2026smash-project] &nbsp; `Humanoid` &nbsp; Predicts where and when to hit the ball and tracks the selected stroke.
+- <a name="work-zhao2025generalizable"></a>**\[arXiv 2025\]** Generalizable hierarchical skill learning via object-centric representation<br>
+  [Paper][zhao2025generalizable] · [Project][zhao2025generalizable-project] &nbsp; Selects a skill and object, then predicts motions in the object frame.
+- <a name="work-geminiroboticsteam2025gr15"></a>**\[arXiv 2025\]** **Gemini Robotics 1.5**: Pushing the frontier of generalist robots with advanced embodied reasoning, thinking, and motion transfer<br>
+  [Paper][geminiroboticsteam2025gr15] · [Project][geminiroboticsteam2025gr15-project] &nbsp; Pairs a reasoning model that issues stepwise instructions with a VLA that generates actions.
+- <a name="work-jiang2025galaxeag0"></a>**\[arXiv 2025\]** **Galaxea G0** · Galaxea open-world dataset and G0 dual-system VLA model<br>
+  [Paper][jiang2025galaxeag0] · [Project][jiang2025galaxeag0-project] &nbsp; `VLA` &nbsp; Pairs a vision-language planner with a fine-grained action policy.
+- <a name="work-gao2025duocorewb"></a>**\[arXiv 2025\]** **Astribot Suite / DuoCore-WB** · Towards human-level intelligence via human-like whole-body manipulation<br>
+  [Paper][gao2025duocorewb] · [Video][gao2025duocorewb-video]
+- <a name="work-ch3ref13"></a>**\[CoRL 2025\]** **BEHAVIOR Robot Suite**: Streamlining real-world whole-body manipulation for everyday household activities<br>
+  [Paper][ch3ref13] · [Code][ch3ref13-code] <a href="https://github.com/behavior-robot-suite/brs-algo/stargazers"><img src="https://img.shields.io/github/stars/behavior-robot-suite/brs-algo?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3ref13-project]
+- <a name="work-shi2025hirobot"></a>**\[ICML 2025\]** **Hi Robot**: Open-ended instruction following with hierarchical vision-language-action models<br>
+  [Paper][shi2025hirobot] · [Project][shi2025hirobot-project] &nbsp; `VLA` &nbsp; Revises subtask instructions for a low-level policy as the scene changes.
+- <a name="work-qiu2025orb"></a>**\[IEEE CASE 2025\]** **ORB**: Operating room bot, automating operating room logistics through mobile manipulation · Healthcare<br>
+  [Paper][qiu2025orb]
+- <a name="work-ch3ref23"></a>**\[CoRL 2025\]** **TidyBot++**: An open-source holonomic mobile manipulator for robot learning<br>
+  [Paper][ch3ref23] · [Code][ch3ref23-code] <a href="https://github.com/jimmyyhwu/tidybot2/stargazers"><img src="https://img.shields.io/github/stars/jimmyyhwu/tidybot2?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3ref23-project]
+- <a name="work-ha2025umionlegs"></a>**\[CoRL 2025\]** **UMI-on-Legs**: Making manipulation policies mobile with manipulation-centric whole-body controllers<br>
+  [Paper][ha2025umionlegs] · [Code][ha2025umionlegs-code] <a href="https://github.com/real-stanford/umi-on-legs/stargazers"><img src="https://img.shields.io/github/stars/real-stanford/umi-on-legs?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ha2025umionlegs-project] &nbsp; `Quadruped` &nbsp; Anticipates steps and posture changes from future hand trajectories.
+- <a name="work-liu2025visualwbc"></a>**\[CoRL 2025\]** **Visual WBC** · Visual whole-body control for legged loco-manipulation<br>
+  [Paper][liu2025visualwbc] · [Code][liu2025visualwbc-code] <a href="https://github.com/Ericonaldo/visual_wholebody/stargazers"><img src="https://img.shields.io/github/stars/Ericonaldo/visual_wholebody?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][liu2025visualwbc-project] &nbsp; Learns both visual motion targets and the controller that tracks them.
+- <a name="work-pi2025pi05"></a>**\[CoRL 2025\]** **π0.5**: A vision-language-action model with open-world generalization<br>
+  [Paper][pi2025pi05] · [Code][pi2025pi05-code] <a href="https://github.com/Physical-Intelligence/openpi/stargazers"><img src="https://img.shields.io/github/stars/Physical-Intelligence/openpi?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for Physical-Intelligence/openpi" height="18" align="absmiddle"></a> · [Project][pi2025pi05-project] &nbsp; `VLA` &nbsp; One model predicts semantic subtasks and continuous base and arm actions at different rates.
+- <a name="work-wang2025doorbot"></a>**\[ICRA 2025\]** **DoorBot**: Closed-loop task planning and manipulation for door opening in the wild with haptic feedback<br>
+  [Paper][wang2025doorbot] · [Code][wang2025doorbot-code] <a href="https://github.com/TX-Leo/DoorBot/stargazers"><img src="https://img.shields.io/github/stars/TX-Leo/DoorBot?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+- <a name="work-pezzato2026mobileactive"></a>**\[IWAI 2025\]** Mobile manipulation with active inference for long-horizon rearrangement tasks<br>
+  [Paper][pezzato2026mobileactive] · [Proceedings 2026][pezzato2026mobileactive-proceedings]
+- <a name="work-liu2024okrobot"></a>**\[RSS 2024\]** Demonstrating **OK-Robot**: What really matters in integrating open-knowledge models for robotics<br>
+  [Paper][liu2024okrobot] · [Code][liu2024okrobot-code] <a href="https://github.com/ok-robot/ok-robot/stargazers"><img src="https://img.shields.io/github/stars/ok-robot/ok-robot?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][liu2024okrobot-project]
+- <a name="work-hachijo2024construction"></a>**\[ISARC 2024\]** **Shimizu robots** · Development of autonomous robots for construction · Construction & field<br>
+  [Paper][hachijo2024construction]
+- <a name="work-sec6burgess2023otm"></a>**\[ICRA 2023\]** An architecture for reactive mobile manipulation on-the-move<br>
+  [Paper][sec6burgess2023otm]
+- <a name="work-baird2023elevators"></a>**\[CCToMM M3 2023\]** **Spot Arm** · Manipulation for mobile robots to autonomously use elevators and open doors · Maintenance<br>
+  [Paper][baird2023elevators]
+- <a name="work-new25arxiv230709955"></a>**\[CoRL 2023\]** **XSkill**: Cross embodiment skill discovery<br>
+  [Paper][new25arxiv230709955] · [Code][new25arxiv230709955-code] <a href="https://github.com/real-stanford/xskill/stargazers"><img src="https://img.shields.io/github/stars/real-stanford/xskill?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv230709955-project]
+- <a name="work-ch3ref29"></a>**\[IROS 2022\]** **Articulated Interaction** · Articulated object interaction in unknown scenes with whole-body mobile manipulation<br>
+  [Paper][ch3ref29] · [Project][ch3ref29-project] &nbsp; Plans object-relative motions and tracks them with a whole-body controller.
+- <a name="work-nambiappan2022mina"></a>**\[Technologies 2022\]** **MINA**: A robotic assistant for hospital fetching tasks · Healthcare<br>
+  [Paper][nambiappan2022mina]
+- <a name="work-sleiman2021unifiedmpc"></a>**\[IEEE RA-L 2021\]** **Unified Loco-MPC** · A unified MPC framework for whole-body dynamic locomotion and manipulation<br>
+  [Paper][sleiman2021unifiedmpc] &nbsp; Optimizes base and end-effector motion online using feedback in a shared MPC problem.
+- <a name="work-kapusta2019bedside"></a>**\[PLOS ONE 2019\]** A system for bedside assistance that integrates a robotic bed and a mobile manipulator<br>
+  [Paper][kapusta2019bedside]
+- <a name="work-li2017trina"></a>**\[ICRA 2017\]** **TRINA** · Development of a tele-nursing mobile manipulator for remote care-giving in quarantine areas · Healthcare<br>
+  [Paper][li2017trina]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="datasets"></a>
+
+## 3. Datasets & Data Collection
+
+[Teleoperation](#teleoperation) &nbsp;·&nbsp; [Sensorized demonstrations](#sensorized) &nbsp;·&nbsp; [Human videos](#videos) &nbsp;·&nbsp; [Simulation](#simulation) &nbsp;·&nbsp; [Processing](#processing)
+
+<a name="teleoperation"></a>
+
+**Robot data and teleoperation**
+
+- <a name="work-sec41arxiv261221978"></a>**\[arXiv 2026\]** **SoloXR**: Streamlined XR teleoperation for humanoid data collection<br>
+  [Paper][sec41arxiv261221978] &nbsp; `Humanoid`
+- <a name="work-sec41arxiv260512347"></a>**\[arXiv 2026\]** Real-time whole-body teleoperation of a humanoid robot using IMU-based motion capture with Sim2Sim and Sim2Real validation<br>
+  [Paper][sec41arxiv260512347] &nbsp; `Humanoid`
+- <a name="work-liu2026robomatch"></a>**\[ICRA 2026\]** **RoboMatch**: A unified mobile-manipulation teleoperation platform with auto-matching network architecture for long-horizon tasks<br>
+  [Paper][liu2026robomatch] · [Project][liu2026robomatch-project]
+- <a name="work-new25arxiv251224653"></a>**\[arXiv 2025\]** **RoboMIND 2.0**: A multimodal, bimanual mobile manipulation dataset for generalizable embodied intelligence<br>
+  [Paper][new25arxiv251224653] · [Project][new25arxiv251224653-project] · [Dataset][new25arxiv251224653-dataset] &nbsp; `Bimanual`
+- <a name="work-sec4li2025clone"></a>**\[CoRL 2025\]** **CLONE**: Closed-loop whole-body humanoid teleoperation for long-horizon tasks<br>
+  [Paper][sec4li2025clone] · [Code][sec4li2025clone-code] <a href="https://github.com/humanoid-clone/CLONE/stargazers"><img src="https://img.shields.io/github/stars/humanoid-clone/CLONE?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4li2025clone-project] &nbsp; `Humanoid`
+- <a name="work-agibot2025colosseo"></a>**\[IROS 2025\]** **GO-1** · AgiBot World Colosseo: A large-scale manipulation platform for scalable and intelligent embodied systems<br>
+  [Paper][agibot2025colosseo] · [Project][agibot2025colosseo-project]
+- <a name="work-ch3v15source1"></a>**\[RSS 2025\]** **HOMIE**: Humanoid loco-manipulation with isomorphic exoskeleton cockpit<br>
+  [Paper][ch3v15source1] · [Code][ch3v15source1-code] <a href="https://github.com/InternRobotics/Homie/stargazers"><img src="https://img.shields.io/github/stars/InternRobotics/Homie?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][ch3v15source1-project] &nbsp; `Humanoid`
+- <a name="work-fu2025humanplus"></a>**\[CoRL 2025\]** **HumanPlus**: Humanoid shadowing and imitation from humans<br>
+  [Paper][fu2025humanplus] · [Code][fu2025humanplus-code] <a href="https://github.com/MarkFzp/humanplus/stargazers"><img src="https://img.shields.io/github/stars/MarkFzp/humanplus?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][fu2025humanplus-project] · [Dataset][fu2025humanplus-dataset] &nbsp; `Humanoid`
+- <a name="work-sec41he2025omnih2o"></a>**\[CoRL 2025\]** **OmniH2O**: Universal and dexterous human-to-humanoid whole-body teleoperation and learning<br>
+  [Paper][sec41he2025omnih2o] · [Code][sec41he2025omnih2o-code] <a href="https://github.com/LeCAR-Lab/human2humanoid/stargazers"><img src="https://img.shields.io/github/stars/LeCAR-Lab/human2humanoid?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec41he2025omnih2o-project] · [Dataset][sec41he2025omnih2o-dataset] &nbsp; `Humanoid`
+- <a name="work-new25arxiv240915095"></a>**\[IEEE RA-L 2025\]** Whole-body teleoperation for mobile manipulation at zero added cost<br>
+  [Paper][new25arxiv240915095]
+- <a name="work-brmoriginal24"></a>**\[arXiv 2024\]** **BRMData** · Empowering embodied manipulation: A bimanual-mobile robot manipulation dataset for household tasks<br>
+  [Paper][brmOriginal24] · [Data repository][tblbrmdata2024] &nbsp; `Bimanual`
+- <a name="work-new25arxiv240307869"></a>**\[arXiv 2024\]** **TeleMoMa**: A modular and versatile teleoperation system for mobile manipulation<br>
+  [Paper][new25arxiv240307869] · [Code][new25arxiv240307869-code] <a href="https://github.com/UT-Austin-RobIn/telemoma/stargazers"><img src="https://img.shields.io/github/stars/UT-Austin-RobIn/telemoma?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv240307869-project]
+- <a name="work-ahn2024autort"></a>**\[arXiv 2024\]** **AutoRT**: Embodied foundation models for large scale orchestration of robotic agents<br>
+  [Paper][ahn2024autort] · [Project][ahn2024autort-project]
+- <a name="work-sec4openx2024"></a>**\[ICRA 2024\]** **Open X-Embodiment**: Robotic learning datasets and RT-X models<br>
+  [Paper][sec4openx2024] · [Code][sec4openx2024-code] <a href="https://github.com/google-deepmind/open_x_embodiment/stargazers"><img src="https://img.shields.io/github/stars/google-deepmind/open_x_embodiment?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4openx2024-project]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="sensorized"></a>
+
+**Sensorized human demonstrations and handheld devices**
+
+- <a name="work-tblhumancoin2026"></a>**\[arXiv 2026\]** **HumanCOIN**: A 12,500-hour dataset for human intent in egocentric manipulation<br>
+  [Paper][tblhumancoin2026] · [Dataset][tblhumancoin2026-dataset]
+- <a name="work-sec4engineai2026awakenhi"></a>**\[arXiv 2026\]** **Awaken-Human** · Awaken-HI: Scaling humanoid intelligence with whole-body human experience<br>
+  [Paper][sec4engineai2026awakenhi] · [Project][sec4engineai2026awakenhi-project] &nbsp; `Humanoid`
+- <a name="work-tblhandumi2026"></a>**\[arXiv 2026\]** **HandUMI**: A modular hand-worn parallel-jaw interface for robot-free bimanual data capture<br>
+  [Paper][tblhandumi2026] · [Project][tblhandumi2026-project] &nbsp; `Bimanual`
+- <a name="work-new25arxiv261110994"></a>**\[arXiv 2026\]** **RoboMoCap**: A large-scale whole-body motion capture dataset with egocentric vision for robot learning<br>
+  [Paper][new25arxiv261110994] · [Dataset][new25arxiv261110994-dataset]
+- <a name="work-sec4liu2026pixelumi"></a>**\[arXiv 2026\]** **Pixel-UMI**: Learning environment-aware whole-body manipulation from sensorized human demonstrations<br>
+  [Paper][sec4liu2026pixelumi] · [Project][sec4liu2026pixelumi-project]
+- <a name="work-sec4lambda02026"></a>**\[arXiv 2026\]** **λ0**: Scaling open-world egocentric human data for humanoid loco-manipulation<br>
+  [Paper][sec4lambda02026] · [Code][sec4lambda02026-code] <a href="https://github.com/LambdaHumanoid/openlambda/stargazers"><img src="https://img.shields.io/github/stars/LambdaHumanoid/openlambda?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4lambda02026-project] &nbsp; `Humanoid`
+- <a name="work-tblegoexplorer2026"></a>**\[arXiv 2026\]** **EgoExplorer**: A vision-motion-touch observatory for human loco-manipulation in situ<br>
+  [Paper][tblegoexplorer2026] · [Code][tblegoexplorer2026-code] <a href="https://github.com/InternRobotics/EgoExplorer/stargazers"><img src="https://img.shields.io/github/stars/InternRobotics/EgoExplorer?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Dataset][tblegoexplorer2026-dataset]
+- <a name="work-new25arxiv261010288"></a>**\[arXiv 2026\]** **TouchScale**: 500 hours of human vision and touch for visual-tactile learning<br>
+  [Paper][new25arxiv261010288] · [Code][new25arxiv261010288-code] <a href="https://github.com/phai-lab/touchscale/stargazers"><img src="https://img.shields.io/github/stars/phai-lab/touchscale?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv261010288-project]
+- <a name="work-new25arxiv260725895"></a>**\[arXiv 2026\]** **HiFi-UMI**: Learning deployable manipulation policies from high-fidelity UMI data alone<br>
+  [Paper][new25arxiv260725895] · [Project][new25arxiv260725895-project]
+- <a name="work-new25arxiv260713472"></a>**\[arXiv 2026\]** **EgoHTR**: Egocentric 4D demonstrations of human terrain traversal<br>
+  [Paper][new25arxiv260713472] · [Dataset][new25arxiv260713472-dataset]
+- <a name="work-tblegoemg2026"></a>**\[arXiv 2026\]** **EgoEMG**: A multimodal egocentric dataset with bilateral EMG and vision for hand pose estimation<br>
+  [Paper][tblegoemg2026] · [Dataset][tblegoemg2026-dataset]
+- <a name="work-tblnymeriaplus2026"></a>**\[arXiv 2026\]** **NymeriaPlus**: Enriching Nymeria dataset with additional annotations and data<br>
+  [Paper][tblnymeriaplus2026] · [Code][tblnymeriaplus2026-code] <a href="https://github.com/facebookresearch/nymeria_dataset/stargazers"><img src="https://img.shields.io/github/stars/facebookresearch/nymeria_dataset?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for facebookresearch/nymeria_dataset" height="18" align="absmiddle"></a> · [Dataset][tblnymeriaplus2026-dataset]
+- <a name="work-sec4chen2026supersuit"></a>**\[arXiv 2026\]** **SuperSuit**: An isomorphic bimodal interface for scalable mobile manipulation<br>
+  [Paper][sec4chen2026supersuit]
+- <a name="work-sec4nai2026humi"></a>**\[arXiv 2026\]** **HuMI**: Humanoid whole-body manipulation from humanoid-free demonstrations<br>
+  [Paper][sec4nai2026humi] · [Project][sec4nai2026humi-project] &nbsp; `Humanoid`
+- <a name="work-sec4zeng2025activeumi"></a>**\[ICRA 2026\]** **ActiveUMI**: Robotic manipulation with active perception from robot-free human demonstrations<br>
+  [Paper][sec4zeng2025activeumi] · [Project][sec4zeng2025activeumi-project]
+- <a name="work-sec4zhou2026dexroam"></a>**\[CoRL 2026\]** **DexRoam**: Learning mobile bimanual dexterous manipulation from egocentric whole-body human demonstrations<br>
+  [Paper][sec4zhou2026dexroam] · [Code][sec4zhou2026dexroam-code] <a href="https://github.com/zhourui9813/DexRoam-Policy-Training/stargazers"><img src="https://img.shields.io/github/stars/zhourui9813/DexRoam-Policy-Training?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4zhou2026dexroam-project] &nbsp; `Bimanual`
+- <a name="work-sec4hoque2025egodex"></a>**\[ICLR 2026\]** **EgoDex**: Learning dexterous manipulation from large-scale egocentric video<br>
+  [Paper][sec4hoque2025egodex] · [Code][sec4hoque2025egodex-code] <a href="https://github.com/apple/ml-egodex/stargazers"><img src="https://img.shields.io/github/stars/apple/ml-egodex?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+- <a name="work-new25arxiv250601941"></a>**\[ICRA 2026\]** **FreeTacMan**: Robot-free visuo-tactile data collection system for contact-rich manipulation<br>
+  [Paper][new25arxiv250601941] · [Project][new25arxiv250601941-project]
+- <a name="work-appachoiumift2026"></a>**\[ICRA 2026\]** **UMI-FT** · In-the-wild compliant manipulation with UMI-FT<br>
+  [Paper][appAChoiUMIFT2026] · [Project][appAChoiUMIFT2026-project]
+- <a name="work-sec4jang2026wtumi"></a>**\[CoRL 2026\]** **WT-UMI**: Tactile-based whole-body manipulation via force-supervised contact-aware planning<br>
+  [Paper][sec4jang2026wtumi] · [Project][sec4jang2026wtumi-project]
+- <a name="work-sec41kaifosh2025neuromotor"></a>**\[Nature 2025\]** A generic non-invasive neuromotor interface for human-computer interaction<br>
+  [Paper][sec41kaifosh2025neuromotor]
+- <a name="work-tblcore4d2025"></a>**\[CVPR 2025\]** **CORE4D-Real** · CORE4D: A 4D human-object-human interaction dataset for collaborative object REarrangement<br>
+  [Paper][tblcore4d2025] · [Dataset][tblcore4d2025-dataset]
+- <a name="work-appalinscaling2025"></a>**\[ICLR 2025\]** **Data Scaling Laws** in imitation learning for robotic manipulation<br>
+  [Paper][appALinScaling2025] · [Project][appALinScaling2025-project]
+- <a name="work-new25arxiv250507813"></a>**\[RSS 2025\]** **DexWild**: Dexterous human interactions for in-the-wild robot policies<br>
+  [Paper][new25arxiv250507813] · [Project][new25arxiv250507813-project]
+- <a name="work-new25arxiv241007554"></a>**\[ICRA 2025\]** **ForceMimic**: Force-centric imitation learning with force-motion capture system for contact-rich manipulation<br>
+  [Paper][new25arxiv241007554] · [Code][new25arxiv241007554-code] <a href="https://github.com/ForceMimic/hybridil/stargazers"><img src="https://img.shields.io/github/stars/ForceMimic/hybridil?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv241007554-project]
+- <a name="work-new25arxiv241119167"></a>**\[CVPR 2025\]** **HOT3D**: Hand and object tracking in 3D from egocentric multi-view videos<br>
+  [Paper][new25arxiv241119167] · [Dataset][new25arxiv241119167-dataset]
+- <a name="work-sec4kim2025parahome"></a>**\[CVPR 2025\]** **ParaHome**: Parameterizing everyday home activities towards 3D generative modeling of human-object interactions<br>
+  [Paper][sec4kim2025parahome] · [Dataset][sec4kim2025parahome-dataset]
+- <a name="work-sec41saggio2025glove"></a>**\[Biosensors 2025\]** Quasi-static and dynamic measurement capabilities provided by an electromagnetic field-based sensory glove<br>
+  [Paper][sec41saggio2025glove]
+- <a name="work-appawangdexcap2024"></a>**\[RSS 2024\]** **DexCap**: Scalable and portable mocap data collection system for dexterous manipulation<br>
+  [Paper][appAWangDexCap2024] · [Code][appAWangDexCap2024-code] <a href="https://github.com/j96w/DexCap/stargazers"><img src="https://img.shields.io/github/stars/j96w/DexCap?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][appAWangDexCap2024-project] · [Dataset][appAWangDexCap2024-dataset]
+- <a name="work-sec41salter2024emg2pose"></a>**\[NeurIPS 2024\]** **emg2pose**: A large and diverse benchmark for surface electromyographic hand pose estimation<br>
+  [Paper][sec41salter2024emg2pose] · [Code][sec41salter2024emg2pose-code] <a href="https://github.com/facebookresearch/emg2pose/stargazers"><img src="https://img.shields.io/github/stars/facebookresearch/emg2pose?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+- <a name="work-new25arxiv240609905"></a>**\[ECCV 2024\]** **Nymeria**: A massive collection of multimodal egocentric daily motion in the wild<br>
+  [Paper][new25arxiv240609905] · [Code][new25arxiv240609905-code] <a href="https://github.com/facebookresearch/nymeria_dataset/stargazers"><img src="https://img.shields.io/github/stars/facebookresearch/nymeria_dataset?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for facebookresearch/nymeria_dataset" height="18" align="absmiddle"></a>
+- <a name="work-sec4oakink22024"></a>**\[CVPR 2024\]** **OakInk 2** · OakInk2: A dataset of bimanual hands-object manipulation in complex task completion<br>
+  [Paper][sec4oakink22024] · [Dataset][sec4oakink22024-dataset] &nbsp; `Bimanual`
+- <a name="work-sec4chi2024umi"></a>**\[RSS 2024\]** **UMI** · Universal manipulation interface: In-the-wild robot teaching without in-the-wild robots<br>
+  [Paper][sec4chi2024umi] · [Code][sec4chi2024umi-code] <a href="https://github.com/real-stanford/universal_manipulation_interface/stargazers"><img src="https://img.shields.io/github/stars/real-stanford/universal_manipulation_interface?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4chi2024umi-project]
+- <a name="work-sec4fan2023arctic"></a>**\[CVPR 2023\]** **ARCTIC**: A dataset for dexterous bimanual hand-object manipulation<br>
+  [Paper][sec4fan2023arctic] · [Dataset][sec4fan2023arctic-dataset] &nbsp; `Bimanual`
+- <a name="work-appajiangchairs2023"></a>**\[ICCV 2023\]** **CHAIRS**: Towards full-body articulated human-object interaction<br>
+  [Paper][appAJiangChairs2023] · [Code][appAJiangChairs2023-code] <a href="https://github.com/jnnan/chairs/stargazers"><img src="https://img.shields.io/github/stars/jnnan/chairs?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+- <a name="work-tblholoassist2023"></a>**\[ICCV 2023\]** **HoloAssist**: An egocentric human interaction dataset for interactive AI assistants in the real world<br>
+  [Paper][tblholoassist2023] · [Dataset][tblholoassist2023-dataset]
+- <a name="work-tblgrab2020"></a>**\[ECCV 2020\]** **GRAB**: A dataset of whole-body human grasping of objects<br>
+  [Paper][tblgrab2020] · [Code][tblgrab2020-code] <a href="https://github.com/otaheri/GRAB/stargazers"><img src="https://img.shields.io/github/stars/otaheri/GRAB?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][tblgrab2020-project]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="videos"></a>
+
+**Human videos and learning from observation**
+
+- <a name="work-sec41arxiv261228251"></a>**\[arXiv 2026\]** **Ego2Robot**: Generating object-centric robot demonstrations from egocentric videos with Astra<br>
+  [Paper][sec41arxiv261228251]
+- <a name="work-sec41arxiv261223185"></a>**\[arXiv 2026\]** **Human, Meta-Human, Humanoid**: One small step toward scaling whole-body dexterous humanoid data from third-person videos<br>
+  [Paper][sec41arxiv261223185] · [Code][sec41arxiv261223185-code] <a href="https://github.com/swjTheDad/HMH/stargazers"><img src="https://img.shields.io/github/stars/swjTheDad/HMH?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec41arxiv261223185-project] &nbsp; `Humanoid`
+- <a name="work-sec45reenact2026"></a>**\[arXiv 2026\]** **Re-enact, Don't Reconstruct**: Compiling Human Videos into Physically Grounded Humanoid Data<br>
+  [Paper][sec45reenact2026] · [Project][sec45reenact2026-project] &nbsp; `Humanoid`
+- <a name="work-b261132260"></a>**\[arXiv 2026\]** **EgoLoAF**: Learning humanoid loco-manipulation from egocentric demonstrations with hand-object affordances<br>
+  [Paper][b261132260] &nbsp; `Humanoid`
+- <a name="work-new25arxiv260714183"></a>**\[arXiv 2026\]** **Open-AoE**: An open egocentric manipulation dataset and toolchain for embodied learning<br>
+  [Paper][new25arxiv260714183] · [Code][new25arxiv260714183-code] <a href="https://github.com/ant-research/Open-AoE/stargazers"><img src="https://img.shields.io/github/stars/ant-research/Open-AoE?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a>
+- <a name="work-sec4grauman2024egoexo4d"></a>**\[CVPR 2024\]** **Ego-Exo4D**: Understanding skilled human activity from first- and third-person perspectives<br>
+  [Paper][sec4grauman2024egoexo4d] · [Project][sec4grauman2024egoexo4d-project]
+- <a name="work-tblindustreal2024"></a>**\[WACV 2024\]** **IndustReal**: A dataset for procedure step recognition handling execution errors in egocentric videos in an industrial-like setting<br>
+  [Paper][tblindustreal2024] · [Dataset][tblindustreal2024-dataset]
+- <a name="work-tblattach2023"></a>**\[ICRA 2023\]** **ATTACH** dataset: Annotated two-handed assembly actions for human action understanding<br>
+  [Paper][tblattach2023] · [Dataset][tblattach2023-dataset]
+- <a name="work-tblmeccanomultimodal2023"></a>**\[CVIU 2023\]** **MECCANO**: A multimodal egocentric dataset for humans behavior understanding in the industrial-like domain<br>
+  [Paper][tblmeccanoMultimodal2023] · [Dataset][tblmeccanoMultimodal2023-dataset]
+- <a name="work-sec4sener2022assembly101"></a>**\[CVPR 2022\]** **Assembly101**: A large-scale multi-view video dataset for understanding procedural activities<br>
+  [Paper][sec4sener2022assembly101] · [Dataset][sec4sener2022assembly101-dataset]
+- <a name="work-sec4grauman2022ego4d"></a>**\[CVPR 2022\]** **Ego4D v1** · Ego4D: Around the world in 3,000 hours of egocentric video<br>
+  [Paper][sec4grauman2022ego4d] · [Dataset][sec4grauman2022ego4d-dataset]
+- <a name="work-sec4damen2018epickitchens"></a>**\[IJCV 2022\]** **EPIC-KITCHENS-100** · Rescaling egocentric vision: Collection, pipeline and challenges for EPIC-KITCHENS-100<br>
+  [Paper][sec4damen2018epickitchens] · [Dataset][sec4damen2018epickitchens-dataset]
+- <a name="work-sec4liu2022hoi4d"></a>**\[CVPR 2022\]** **HOI4D**: A 4D egocentric dataset for category-level human-object interaction<br>
+  [Paper][sec4liu2022hoi4d] · [Dataset][sec4liu2022hoi4d-dataset]
+- <a name="work-new25arxiv210411181"></a>**\[ICCV 2021\]** **H2O**: Two hands manipulating objects for first person interaction recognition<br>
+  [Paper][new25arxiv210411181] · [Code][new25arxiv210411181-code] <a href="https://github.com/taeinkwon/h2oplayer/stargazers"><img src="https://img.shields.io/github/stars/taeinkwon/h2oplayer?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv210411181-project] · [Dataset][new25arxiv210411181-dataset]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="simulation"></a>
+
+**Simulation and synthetic demonstrations**
+
+- <a name="work-tblsim261137700"></a>**\[arXiv 2026\]** **RoboHome**: Whole-home simulation scene and data generation for embodied long-horizon loco-manipulation<br>
+  [Paper][tblsim261137700] · [Project][tblsim261137700-project]
+- <a name="work-tblsim261136260"></a>**\[arXiv 2026\]** **HuScale**: Scalable task-level data generation for humanoid loco-manipulation with KeypointVLA<br>
+  [Paper][tblsim261136260] · [Project][tblsim261136260-project] &nbsp; `Humanoid`
+- <a name="work-sec5yang2026zerohlm"></a>**\[arXiv 2026\]** **Zero-HLM**: Generalizable humanoid loco-manipulation without real robot data · Zero-HLM-Bench<br>
+  [Paper][sec5yang2026zerohlm] · [Code][sec5yang2026zerohlm-code] <a href="https://github.com/BIGAI-General-Vision-Lab/Zero-HLM/stargazers"><img src="https://img.shields.io/github/stars/BIGAI-General-Vision-Lab/Zero-HLM?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5yang2026zerohlm-project] · [Dataset][sec5yang2026zerohlm-dataset] &nbsp; `Humanoid` &nbsp; Creates simulated demonstrations from real scenes and evaluates learning on them.
+- <a name="work-tblsim260608548"></a>**\[arXiv 2026\]** **OASIS**: From simulation data collection to real-world humanoid loco-manipulation<br>
+  [Paper][tblsim260608548] · [Project][tblsim260608548-project] &nbsp; `Humanoid`
+- <a name="work-tblsim260605160"></a>**\[arXiv 2026\]** **NVIDIA GRAIL** · GRAIL: Generating humanoid loco-manipulation from world models<br>
+  [Paper][tblsim260605160] · [Project][tblsim260605160-project] &nbsp; `Humanoid`
+- <a name="work-tblsim260527724"></a>**\[arXiv 2026\]** **HumanoidMimicGen**: Data generation for loco-manipulation via whole-body planning<br>
+  [Paper][tblsim260527724] · [Project][tblsim260527724-project] &nbsp; `Humanoid`
+- <a name="work-new25arxiv260316861"></a>**\[arXiv 2026\]** **MolmoBot-Data** · MolmoB0T: Large-scale simulation enables zero-shot manipulation<br>
+  [Paper][new25arxiv260316861] · [Project][new25arxiv260316861-project]
+- <a name="work-tblsim260412565"></a>**\[CVPR 2026\]** **AutoMoMa** · Scalable trajectory generation for whole-body mobile manipulation<br>
+  [Paper][tblsim260412565] · [Project][tblsim260412565-project] · [Dataset docs][AutoMoMaData26]
+- <a name="work-new25arxiv251018316"></a>**\[ICLR 2026\]** **MoMaGen**: Generating demonstrations under soft and hard constraints for multi-step bimanual mobile manipulation<br>
+  [Paper][new25arxiv251018316] · [Project][new25arxiv251018316-project] &nbsp; `Bimanual`
+- <a name="work-guo2026wanda"></a>**\[CoRL 2026\]** **WANDA** · Worlds in one demo: A synthetic data engine for learning open-world mobile manipulation<br>
+  [Paper][guo2026wanda] · [Project][guo2026wanda-project] · [Dataset][WANDAData26]
+- <a name="work-tblsim260601458"></a>**\[arXiv 2026\]** **LEGS**: Fine-tuning teleop-free VLAs for humanoid loco-manipulation in an embodied Gaussian splatting world<br>
+  [Paper][tblsim260601458] · [Project][tblsim260601458-project] &nbsp; `Humanoid`
+- <a name="work-tblsim241024185"></a>**\[ICRA 2025\]** **DexMimicGen**: Automated data generation for bimanual dexterous manipulation via imitation learning<br>
+  [Paper][tblsim241024185] · [Project][tblsim241024185-project] &nbsp; `Bimanual`
+- <a name="work-tblsim250104595"></a>**\[CVPR 2025\]** **MobileH2R**: Learning generalizable human to mobile robot handover exclusively from scalable and diverse synthetic data<br>
+  [Paper][tblsim250104595] · [Project][tblsim250104595-project]
+- <a name="work-sec4mandlekar2023mimicgen"></a>**\[CoRL 2023\]** **MimicGen**: A data generation system for scalable robot learning using human demonstrations<br>
+  [Paper][sec4mandlekar2023mimicgen] · [Code][sec4mandlekar2023mimicgen-code] <a href="https://github.com/NVlabs/mimicgen/stargazers"><img src="https://img.shields.io/github/stars/NVlabs/mimicgen?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4mandlekar2023mimicgen-project]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="processing"></a>
+
+**Annotation, retargeting and data processing**
+
+- <a name="work-sec41arxiv261210702"></a>**\[arXiv 2026\]** **EMBODY**: From egocentric human demonstrations to whole-body humanoid loco-manipulation<br>
+  [Paper][sec41arxiv261210702] &nbsp; `Humanoid`
+- <a name="work-sec4kumar2026momasplat"></a>**\[arXiv 2026\]** **MoMaSplat**: Dynamic novel-view demonstration augmentation for mobile manipulation<br>
+  [Paper][sec4kumar2026momasplat] · [Project][sec4kumar2026momasplat-project]
+- <a name="work-ch3v2ref165"></a>**\[arXiv 2026\]** **Look before you move**: Agent-interface-aligned supervision for open-world mobile manipulation<br>
+  [Paper][ch3v2ref165] · [Project][ch3v2ref165-project] &nbsp; Collects demonstrations through the same skill interface used at deployment.
+- <a name="work-new25arxiv261008381"></a>**\[arXiv 2026\]** **From legs to wheels**: Embodiment-aware human motion retargeting for mobile-base humanoids<br>
+  [Paper][new25arxiv261008381] &nbsp; `Humanoid`
+- <a name="work-new25arxiv260924059"></a>**\[arXiv 2026\]** Automatic labelling for bimanual mobile manipulation<br>
+  [Paper][new25arxiv260924059] &nbsp; `Bimanual`
+- <a name="work-new25arxiv251211988"></a>**\[CVPR 2026\]** **CARI4D**: Category agnostic 4D reconstruction of human-object interaction<br>
+  [Paper][new25arxiv251211988] · [Code][new25arxiv251211988-code] <a href="https://github.com/NVlabs/CARI4D/stargazers"><img src="https://img.shields.io/github/stars/NVlabs/CARI4D?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv251211988-project]
+- <a name="work-new25arxiv250809976"></a>**\[ICRA 2026\]** **Masquerade**: Learning from in-the-wild human videos using data-editing<br>
+  [Paper][new25arxiv250809976] · [Project][new25arxiv250809976-project]
+- <a name="work-new25arxiv250926633"></a>**\[ICRA 2026\]** **OmniRetarget**: Interaction-preserving data generation for humanoid whole-body loco-manipulation and scene interaction<br>
+  [Paper][new25arxiv250926633] · [Project][new25arxiv250926633-project] &nbsp; `Humanoid`
+- <a name="work-b260632009"></a>**\[arXiv 2026\]** **PrimeU** · Human-as-Humanoid: Enabling zero-shot humanoid learning from ego-exo human videos with human-aligned embodiments<br>
+  [Paper][b260632009] &nbsp; `Humanoid`
+- <a name="work-new25arxiv250102973"></a>**\[CVPR 2025\]** **HaWoR**: World-space hand motion reconstruction from egocentric videos<br>
+  [Paper][new25arxiv250102973] · [Code][new25arxiv250102973-code] <a href="https://github.com/ThunderVVV/HaWoR/stargazers"><img src="https://img.shields.io/github/stars/ThunderVVV/HaWoR?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][new25arxiv250102973-project]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="benchmarks"></a>
+
+## 4. Benchmarks & Evaluation
+
+[Benchmarks and metrics](#evaluation) &nbsp;·&nbsp; [Simulation platforms](#environments)
+
+<a name="evaluation"></a>
+
+**Benchmarks, challenges and evaluation studies**
+
+- <a name="work-sec5guo2026humanoiddojo"></a>**\[arXiv 2026\]** **HumanoidDojo**: A comprehensive humanoid loco-manipulation benchmark for whole-body coordination and long-horizon tasks<br>
+  [Paper][sec5guo2026humanoiddojo] · [Code][sec5guo2026humanoiddojo-code] <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/stargazers"><img src="https://img.shields.io/github/stars/HumanoidDojo/HumanoidDojo-Benchmark?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5guo2026humanoiddojo-project] · [Dataset][sec5guo2026humanoiddojo-dataset] · [Leaderboard][sec5guo2026humanoiddojo-benchmark] &nbsp; `Bipedal`
+- <a name="work-sec5zuo2026humanoidworld"></a>**\[arXiv 2026\]** **Humanoid World**: A comprehensive benchmark for humanoid loco-manipulation from simulation to the real world<br>
+  [Paper][sec5zuo2026humanoidworld] · [Project][sec5zuo2026humanoidworld-project] · [Dataset docs][HumWorldData26] &nbsp; `Bipedal`
+- <a name="work-sec5song2026pamm"></a>**\[arXiv 2026\]** **PAMM** · How should robots ACT? Evaluating preference-aligned mobile manipulation<br>
+  [Paper][sec5song2026pamm] · [Code][sec5song2026pamm-code] <a href="https://github.com/HCPLab-SYSU/PAMM/stargazers"><img src="https://img.shields.io/github/stars/HCPLab-SYSU/PAMM?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5song2026pamm-project] · [Dataset][PAMMData26] · [Benchmark][sec5song2026pamm-benchmark] &nbsp; `Wheeled`
+- <a name="work-sec5zhu2026locoman"></a>**\[arXiv 2026\]** **LocoMan**: A large-scale dataset and benchmark for whole-body humanoid loco-manipulation<br>
+  [Paper][sec5zhu2026locoman] · [Code][sec5zhu2026locoman-code] <a href="https://github.com/LocoManBench/LocoMan/stargazers"><img src="https://img.shields.io/github/stars/LocoManBench/LocoMan?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5zhu2026locoman-project] · [Dataset][sec5zhu2026locoman-dataset] &nbsp; `Bipedal`
+- <a name="work-sec5volovikov2026mikasarobommm"></a>**\[arXiv 2026\]** **MIKASA-Robo-MMM**: Evaluating memory in mobile manipulation<br>
+  [Paper][sec5volovikov2026mikasarobommm] · [Code][sec5volovikov2026mikasarobommm-code] <a href="https://github.com/jezvgg/MIKASA-Robo-MMM/stargazers"><img src="https://img.shields.io/github/stars/jezvgg/MIKASA-Robo-MMM?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5volovikov2026mikasarobommm-project] &nbsp; `Wheeled`
+- <a name="work-sec5fu2026humano"></a>**\[arXiv 2026\]** **HUMANO**: A large-scale benchmark for generalist humanoid loco-manipulation<br>
+  [Paper][sec5fu2026humano] · [Code][sec5fu2026humano-code] <a href="https://github.com/Symbiosis-Robotics/HUMANO/stargazers"><img src="https://img.shields.io/github/stars/Symbiosis-Robotics/HUMANO?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5fu2026humano-project] · [Dataset][sec5fu2026humano-dataset] &nbsp; `Bipedal`
+- <a name="work-mmgaoladder"></a>**\[arXiv 2026\]** **ManiLadder**: Benchmarking robot manipulation through a categorized and multi-difficulty level task ladder<br>
+  [Paper][mmGaoLadder] · [Code][mmGaoLadder-code] <a href="https://github.com/HeegerGao/ManiLadder-Benchmark/stargazers"><img src="https://img.shields.io/github/stars/HeegerGao/ManiLadder-Benchmark?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][mmGaoLadder-project] · [Dataset][mmGaoLadder-dataset]
+- <a name="work-sec5chen2026robocasamem"></a>**\[arXiv 2026\]** **RoboCasa-Mem**: Benchmarking environment and process memory in long-horizon mobile manipulation<br>
+  [Paper][sec5chen2026robocasamem] · [Code][sec5chen2026robocasamem-code] <a href="https://github.com/SiHhangChen/RoboCasa-Mem/stargazers"><img src="https://img.shields.io/github/stars/SiHhangChen/RoboCasa-Mem?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5chen2026robocasamem-project] · [Dataset][sec5chen2026robocasamem-dataset] &nbsp; `Wheeled`
+- <a name="work-yao2026ebench"></a>**\[arXiv 2026\]** Profiling a frontier agent with EBench: From direct control to harness with policy<br>
+  [Paper][yao2026ebench] · [Project][yao2026ebench-project]
+- <a name="work-sec6mao2026robotagentbench"></a>**\[arXiv 2026\]** **RobotAgentBench**: Towards open-world robot autonomy<br>
+  [Paper][sec6mao2026robotagentbench] · [Code][sec6mao2026robotagentbench-code] <a href="https://github.com/AetherLabsAI/RobotAgentBench/stargazers"><img src="https://img.shields.io/github/stars/AetherLabsAI/RobotAgentBench?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Dataset][sec6mao2026robotagentbench-dataset] · [Benchmark][sec6mao2026robotagentbench-benchmark] &nbsp; `Wheeled`
+- <a name="work-sec5wang2026locomanilab"></a>**\[arXiv 2026\]** **LocoManiLab**: A unified testbed for data, policies, controllers, and deployment in humanoid loco-manipulation<br>
+  [Paper][sec5wang2026locomanilab] · [Code][sec5wang2026locomanilab-code] <a href="https://github.com/Gamma-Robot/LocoManiLab/stargazers"><img src="https://img.shields.io/github/stars/Gamma-Robot/LocoManiLab?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5wang2026locomanilab-project] · [Dataset][sec5wang2026locomanilab-dataset] &nbsp; `Bipedal`
+- <a name="work-sec5zhang2026bigym2"></a>**\[arXiv 2026\]** **BiGym 2.0**: Benchmarking learned and agent-developed policies for humanoid household manipulation<br>
+  [Paper][sec5zhang2026bigym2] · [Code][sec5zhang2026bigym2-code] <a href="https://github.com/swirl-uk/BiGym2/stargazers"><img src="https://img.shields.io/github/stars/swirl-uk/BiGym2?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5zhang2026bigym2-project] · [Dataset][sec5zhang2026bigym2-dataset] &nbsp; `Bipedal`
+- <a name="work-sec5li2026rmmbench"></a>**\[arXiv 2026\]** **RMMBench**: A comprehensive benchmark for robotic mobile manipulation<br>
+  [Paper][sec5li2026rmmbench] · [Code][sec5li2026rmmbench-code] <a href="https://github.com/mxxq-stack/RMMBench/stargazers"><img src="https://img.shields.io/github/stars/mxxq-stack/RMMBench?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Benchmark][sec5li2026rmmbench-benchmark] &nbsp; `Wheeled`
+- <a name="work-sec6jang2026humanoidtoolbench"></a>**\[arXiv 2026\]** **HumanoidToolBench**: Benchmarking humanoid tool use from selection to mobile execution<br>
+  [Paper][sec6jang2026humanoidtoolbench] · [Code][sec6jang2026humanoidtoolbench-code] <a href="https://github.com/SNU-PI/HumanoidToolBench/stargazers"><img src="https://img.shields.io/github/stars/SNU-PI/HumanoidToolBench?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Dataset][sec6jang2026humanoidtoolbench-dataset] · [Benchmark][sec6jang2026humanoidtoolbench-benchmark] &nbsp; `Bipedal`
+- <a name="work-sec5gao2026ebench"></a>**\[arXiv 2026\]** **EBench**: Elemental diagnosis of generalist mobile manipulation policies<br>
+  [Paper][sec5gao2026ebench] · [Code][sec5gao2026ebench-code] <a href="https://github.com/Sage-PhysicalAI/EBench/stargazers"><img src="https://img.shields.io/github/stars/Sage-PhysicalAI/EBench?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5gao2026ebench-project] · [Dataset][sec5gao2026ebench-dataset] &nbsp; `Wheeled`
+- <a name="work-sec5wang2026humanoidarena"></a>**\[arXiv 2026\]** **HumanoidArena**: Benchmarking egocentric hierarchical whole-body learning<br>
+  [Paper][sec5wang2026humanoidarena] · [Code][sec5wang2026humanoidarena-code] <a href="https://github.com/William-wAng618/HumanoidArena/stargazers"><img src="https://img.shields.io/github/stars/William-wAng618/HumanoidArena?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5wang2026humanoidarena-project] · [Dataset][sec5wang2026humanoidarena-dataset] &nbsp; `Bipedal`
+- <a name="work-sec5wei2026simple"></a>**\[arXiv 2026\]** **SIMPLE**: Simulation-based policy learning and evaluation for humanoid loco-manipulation<br>
+  [Paper][sec5wei2026simple] · [Code][sec5wei2026simple-code] <a href="https://github.com/physical-superintelligence-lab/SIMPLE/stargazers"><img src="https://img.shields.io/github/stars/physical-superintelligence-lab/SIMPLE?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5wei2026simple-project] · [Dataset][sec5wei2026simple-dataset] &nbsp; `Bipedal`
+- <a name="work-sec5sun2026maniparena"></a>**\[arXiv 2026\]** **ManipArena**: A controlled benchmark for diagnosing generalization in real-robot manipulation<br>
+  [Paper][sec5sun2026maniparena] · [Code][sec5sun2026maniparena-code] <a href="https://github.com/maniparena/maniparena-repo/stargazers"><img src="https://img.shields.io/github/stars/maniparena/maniparena-repo?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Dataset][tblmaniparena2026] · [Simulator][sec5sun2026maniparena-benchmark] &nbsp; `Wheeled`
+- <a name="work-sec5wang2026mobilemanibench"></a>**\[ECCV 2026\]** **MobileManiBench**: Simplifying model verification for mobile manipulation<br>
+  [Paper][sec5wang2026mobilemanibench] · [Code][sec5wang2026mobilemanibench-code] <a href="https://github.com/DexHand/MobileManiBench/stargazers"><img src="https://img.shields.io/github/stars/DexHand/MobileManiBench?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5wang2026mobilemanibench-project] · [MobileManiDataset][sec5wang2026mobilemanibench-dataset] &nbsp; `Wheeled`
+- <a name="work-sec5zhang2026modesuite"></a>**\[IEEE RA-L 2026\]** **MoDeSuite**: Robot learning task suite for benchmarking mobile manipulation with deformable objects<br>
+  [Paper][sec5zhang2026modesuite] · [Code][sec5zhang2026modesuite-code] <a href="https://github.com/carolzyy/MoDeSuite/stargazers"><img src="https://img.shields.io/github/stars/carolzyy/MoDeSuite?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5zhang2026modesuite-project] &nbsp; `Mixed`
+- <a name="work-sec5wang2026odyssey"></a>**\[AAAI 2026\]** **ODYSSEY**: Open-world quadrupeds exploration and manipulation for long-horizon tasks<br>
+  [Paper][sec5wang2026odyssey] · [Project][sec5wang2026odyssey-project] &nbsp; `Quadrupedal`
+- <a name="work-realbench"></a>**\[ECCV 2026\]** **REAL-Bench** · Exploratory, communicative, and deployable: Vision-driven embodied agents for open-world mobile manipulation<br>
+  [Paper][realbench] · [Code][realbench-code] <a href="https://github.com/Sage-PhysicalAI/REAL/stargazers"><img src="https://img.shields.io/github/stars/Sage-PhysicalAI/REAL?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][realbench-project] &nbsp; `Wheeled`
+- <a name="work-tblsim251110276"></a>**\[arXiv 2025\]** **RoboBenchMart**: Benchmarking robots in retail environment<br>
+  [Paper][tblsim251110276] · [Project][tblsim251110276-project]
+- <a name="work-emmoe"></a>**\[arXiv 2025\]** **EMMOE**: A comprehensive benchmark for embodied mobile manipulation in open environments<br>
+  [Paper][emmoe]
+- <a name="work-new25arxiv240707788"></a>**\[CoRL 2025\]** **BiGym**: A demo-driven mobile bi-manual manipulation benchmark<br>
+  [Paper][new25arxiv240707788] · [Project][new25arxiv240707788-project]
+- <a name="work-sec6kachaev2025kitchenr"></a>**\[Doklady Mathematics 2025\]** **Kitchen-R** · Mind and motion aligned: A joint evaluation IsaacSim benchmark for task planning and low-level policies in mobile manipulation<br>
+  [Paper][sec6kachaev2025kitchenr] &nbsp; `Wheeled`
+- <a name="work-sec5jaafar2024lambda"></a>**\[IROS 2025\]** **LAMBDA** · λ: A benchmark for data-efficiency in long-horizon indoor mobile manipulation robotics<br>
+  [Paper][sec5jaafar2024lambda] · [Code][sec5jaafar2024lambda-code] <a href="https://github.com/h2r/LAMBDA/stargazers"><img src="https://img.shields.io/github/stars/h2r/LAMBDA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5jaafar2024lambda-project] &nbsp; `Mixed`
+- <a name="work-sec5shukla2025maniskillhab"></a>**\[ICLR 2025\]** **ManiSkill-HAB**: A benchmark for low-level manipulation in home rearrangement tasks<br>
+  [Paper][sec5shukla2025maniskillhab] · [Code][sec5shukla2025maniskillhab-code] <a href="https://github.com/arth-shukla/mshab/stargazers"><img src="https://img.shields.io/github/stars/arth-shukla/mshab?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Benchmark][sec5shukla2025maniskillhab-benchmark] &nbsp; `Wheeled`
+- <a name="work-sec6zhang2025momakitchen"></a>**\[ICCV 2025\]** **MoMa-Kitchen**: A 100K+ benchmark for affordance-grounded last-mile navigation in mobile manipulation<br>
+  [Paper][sec6zhang2025momakitchen] · [Code][sec6zhang2025momakitchen-code] <a href="https://github.com/MoMaKitchen/MoMaKitchen/stargazers"><img src="https://img.shields.io/github/stars/MoMaKitchen/MoMaKitchen?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Dataset][sec6zhang2025momakitchen-dataset] · [Benchmark][sec6zhang2025momakitchen-benchmark] &nbsp; `Wheeled`
+- <a name="work-sec5zhang2025m3bench"></a>**\[IEEE RA-L 2025\]** **M³Bench**: Benchmarking whole-body motion generation for mobile manipulation in 3D scenes<br>
+  [Paper][sec5zhang2025m3bench] · [Code][sec5zhang2025m3bench-code] <a href="https://github.com/TooSchoolForCool/M3Bench/stargazers"><img src="https://img.shields.io/github/stars/TooSchoolForCool/M3Bench?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5zhang2025m3bench-project] · [Dataset][sec5zhang2025m3bench-dataset] &nbsp; `Wheeled`
+- <a name="work-sec6chang2025partnr"></a>**\[ICLR 2025\]** **PARTNR**: A benchmark for planning and reasoning in embodied multi-agent tasks<br>
+  [Paper][sec6chang2025partnr] · [Code][sec6chang2025partnr-code] <a href="https://github.com/facebookresearch/partnr-planner/stargazers"><img src="https://img.shields.io/github/stars/facebookresearch/partnr-planner?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Benchmark][sec6chang2025partnr-benchmark] &nbsp; `Quadrupedal`
+- <a name="work-yenamandra2024towardsopenworld"></a>**\[arXiv 2024\]** Towards open-world mobile manipulation in homes: Lessons from the NeurIPS 2023 **HomeRobot** open vocabulary mobile manipulation challenge<br>
+  [Paper][yenamandra2024towardsopenworld]
+- <a name="work-sec5sferrazza2024humanoidbench"></a>**\[RSS 2024\]** **HumanoidBench**: Simulated humanoid benchmark for whole-body locomotion and manipulation<br>
+  [Paper][sec5sferrazza2024humanoidbench] · [Code][sec5sferrazza2024humanoidbench-code] <a href="https://github.com/carlosferrazza/humanoid-bench/stargazers"><img src="https://img.shields.io/github/stars/carlosferrazza/humanoid-bench?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Benchmark][sec5sferrazza2024humanoidbench-benchmark] &nbsp; `Bipedal`
+- <a name="work-sec4li2023behavior1k"></a>**\[CoRL 2023\]** **BEHAVIOR-1K**: A benchmark for embodied AI with 1,000 everyday activities and realistic simulation<br>
+  [Paper][sec4li2023behavior1k] · [Code][sec4li2023behavior1k-code] <a href="https://github.com/StanfordVL/BEHAVIOR-1K/stargazers"><img src="https://img.shields.io/github/stars/StanfordVL/BEHAVIOR-1K?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Benchmark][sec4li2023behavior1k-benchmark] &nbsp; `Wheeled`
+- <a name="work-yenamandra2023homerobot"></a>**\[CoRL 2023\]** **HomeRobot**: Open-vocabulary mobile manipulation · OVMM benchmark<br>
+  [Paper][yenamandra2023homerobot] · [Code][yenamandra2023homerobot-code] <a href="https://github.com/facebookresearch/home-robot/stargazers"><img src="https://img.shields.io/github/stars/facebookresearch/home-robot?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][yenamandra2023homerobot-project] · [Benchmark][yenamandra2023homerobot-benchmark] &nbsp; `Wheeled`
+- <a name="work-tblsim230204659"></a>**\[ICLR 2023\]** **ManiSkill2**: A unified benchmark for generalizable manipulation skills<br>
+  [Paper][tblsim230204659] · [Project][tblsim230204659-project]
+- <a name="work-sec6gan2021tdw"></a>**\[ICRA 2022\]** **TDW Transport** · The ThreeDWorld Transport Challenge: A visually guided task-and-motion planning benchmark towards physically realistic embodied AI<br>
+  [Paper][sec6gan2021tdw] · [Code][sec6gan2021tdw-code] <a href="https://github.com/chuangg/tdw-transport-challenge/stargazers"><img src="https://img.shields.io/github/stars/chuangg/tdw-transport-challenge?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> &nbsp; `Wheeled`
+- <a name="work-tblsim210714483"></a>**\[NeurIPS 2021\]** **ManiSkill**: Generalizable manipulation skill benchmark with large-scale demonstrations<br>
+  [Paper][tblsim210714483] · [Code][tblsim210714483-code] <a href="https://github.com/mani-skill/ManiSkill/stargazers"><img src="https://img.shields.io/github/stars/mani-skill/ManiSkill?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for mani-skill/ManiSkill" height="18" align="absmiddle"></a>
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<a name="environments"></a>
+
+**Simulation platforms and evaluation tools**
+
+- <a name="work-sec41chen2026risc3d"></a>**\[arXiv 2026\]** **RISC-3D**: Reconstructing interactive 3D scenes from real-world captures<br>
+  [Paper][sec41chen2026risc3d] · [Project][sec41chen2026risc3d-project]
+- <a name="work-sec41xu2026aha3d"></a>**\[arXiv 2026\]** **AHa-3D**: 3D-based feedback and refinement loop for agentic Real2Sim<br>
+  [Paper][sec41xu2026aha3d] · [Project][sec41xu2026aha3d-project]
+- <a name="work-gu2026r2w"></a>**\[arXiv 2026\]** **Real2Worlds2Real**: Scaling self-improving agentic Real2Sim2Real for robot manipulation<br>
+  [Paper][gu2026r2w]
+- <a name="work-sec5yin2026robocoliseum"></a>**\[arXiv 2026\]** **RoboColiseum**: Co-evolution of simulation, evaluation, and models<br>
+  [Paper][sec5yin2026robocoliseum] · [Project][sec5yin2026robocoliseum-project] · [Leaderboard][sec5yin2026robocoliseum-benchmark]
+- <a name="work-sec41arxiv261018835"></a>**\[arXiv 2026\]** **RoboSimStudio**: An interactive toolkit for human and agent rapid Real2Sim of robot manipulation tasks<br>
+  [Paper][sec41arxiv261018835] · [Code][sec41arxiv261018835-code] <a href="https://github.com/robosimstudio/robosimstudio/stargazers"><img src="https://img.shields.io/github/stars/robosimstudio/robosimstudio?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec41arxiv261018835-project]
+- <a name="work-sec41ren2026real2gym"></a>**\[arXiv 2026\]** **Real2Gym**: Building gyms from videos, bringing skills to robots<br>
+  [Paper][sec41ren2026real2gym] · [Code][sec41ren2026real2gym-code] <a href="https://github.com/real2gym/Real2Gym/stargazers"><img src="https://img.shields.io/github/stars/real2gym/Real2Gym?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec41ren2026real2gym-project]
+- <a name="work-sec4wang2026embodiedgenv2"></a>**\[arXiv 2026\]** **EmbodiedGen V2**: An agentic, simulation-ready 3D world engine for embodied AI<br>
+  [Paper][sec4wang2026embodiedgenv2] · [Code][sec4wang2026embodiedgenv2-code] <a href="https://github.com/HorizonRobotics/EmbodiedGen/stargazers"><img src="https://img.shields.io/github/stars/HorizonRobotics/EmbodiedGen?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4wang2026embodiedgenv2-project] · [Dataset][sec4wang2026embodiedgenv2-dataset]
+- <a name="work-sec41arxiv260604463"></a>**\[arXiv 2026\]** **OSCAR**: Omni-embodiment action-conditioned world model for robotics<br>
+  [Paper][sec41arxiv260604463] · [Project][sec41arxiv260604463-project]
+- <a name="work-sec4zhao2026agile"></a>**\[arXiv 2026\]** **AGILE**: A comprehensive workflow for humanoid loco-manipulation learning<br>
+  [Paper][sec4zhao2026agile] · [Code][sec4zhao2026agile-code] <a href="https://github.com/nvidia-isaac/WBC-AGILE/stargazers"><img src="https://img.shields.io/github/stars/nvidia-isaac/WBC-AGILE?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> &nbsp; `Humanoid`
+- <a name="work-sec6yin2026geniesim"></a>**\[arXiv 2026\]** **Genie Sim 3.0**: A high-fidelity comprehensive simulation platform for humanoid robot<br>
+  [Paper][sec6yin2026geniesim] · [Code][sec6yin2026geniesim-code] <a href="https://github.com/AgibotTech/genie_sim/stargazers"><img src="https://img.shields.io/github/stars/AgibotTech/genie_sim?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec6yin2026geniesim-project] &nbsp; `Humanoid`
+- <a name="work-sec5nasiriany2026robocasa365"></a>**\[ICLR 2026\]** **RoboCasa365**: A large-scale simulation framework for training and benchmarking generalist robots<br>
+  [Paper][sec5nasiriany2026robocasa365] · [Code][sec5nasiriany2026robocasa365-code] <a href="https://github.com/robocasa/robocasa/stargazers"><img src="https://img.shields.io/github/stars/robocasa/robocasa?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec5nasiriany2026robocasa365-project] · [Leaderboard][sec5nasiriany2026robocasa365-benchmark]
+- <a name="work-sec41xia2026sage"></a>**\[CVPR 2026\]** **SAGE**: Scalable agentic 3D scene generation for embodied AI<br>
+  [Paper][sec41xia2026sage] · [Project][sec41xia2026sage-project]
+- <a name="work-sec41huang2026soma"></a>**\[ICML 2026\]** **SoMA**: A real-to-sim neural simulator for robotic soft-body manipulation<br>
+  [Paper][sec41huang2026soma] · [Code][sec41huang2026soma-code] <a href="https://github.com/Wrioste/SoMA/stargazers"><img src="https://img.shields.io/github/stars/Wrioste/SoMA?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec41huang2026soma-project]
+- <a name="work-sec4cao2026narcissus"></a>**\[arXiv 2026\]** **Narcissus**: Any-video, any-robot real-to-sim for sim-to-real agent evolution<br>
+  [Paper][sec4cao2026narcissus] · [Code][sec4cao2026narcissus-code] <a href="https://github.com/robota-ai/robota/stargazers"><img src="https://img.shields.io/github/stars/robota-ai/robota?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Project][sec4cao2026narcissus-project]
+- <a name="work-mmtaoms3"></a>**\[RSS 2025\]** Demonstrating GPU parallelized robot simulation and rendering for generalizable embodied AI with ManiSkill3<br>
+  [Paper][mmTaoMS3] · [Code][mmTaoMS3-code] <a href="https://github.com/mani-skill/ManiSkill/stargazers"><img src="https://img.shields.io/github/stars/mani-skill/ManiSkill?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for mani-skill/ManiSkill" height="18" align="absmiddle"></a>
+- <a name="work-sec6wang2024grutopia"></a>**\[arXiv 2024\]** **GRBench** · GRUtopia: Dream general robots in a city at scale<br>
+  [Paper][sec6wang2024grutopia] · [Code][sec6wang2024grutopia-code] <a href="https://github.com/Sage-PhysicalAI/InternUtopia/stargazers"><img src="https://img.shields.io/github/stars/Sage-PhysicalAI/InternUtopia?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Benchmark][sec6wang2024grutopia-benchmark]
+- <a name="work-sec6puig2024habitat3"></a>**\[ICLR 2024\]** **Habitat 3.0**: A co-habitat for humans, avatars, and robots<br>
+  [Paper][sec6puig2024habitat3] · [Code][sec6puig2024habitat3-code] <a href="https://github.com/facebookresearch/habitat-lab/stargazers"><img src="https://img.shields.io/github/stars/facebookresearch/habitat-lab?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for facebookresearch/habitat-lab" height="18" align="absmiddle"></a> · [Benchmark][sec6puig2024habitat3-benchmark]
+- <a name="work-tblsim240602523"></a>**\[RSS 2024\]** **RoboCasa**: Large-scale simulation of everyday tasks for generalist robots<br>
+  [Paper][tblsim240602523] · [Project][tblsim240602523-project]
+- <a name="work-sec6szot2021habitat2"></a>**\[NeurIPS 2021\]** **Habitat 2.0**: Training home assistants to rearrange their habitat<br>
+  [Paper][sec6szot2021habitat2] · [Code][sec6szot2021habitat2-code] <a href="https://github.com/facebookresearch/habitat-lab/stargazers"><img src="https://img.shields.io/github/stars/facebookresearch/habitat-lab?style=social&amp;label=Shared%20repo%20stars" alt="Shared repo stars for facebookresearch/habitat-lab" height="18" align="absmiddle"></a> · [Benchmark][sec6szot2021habitat2-benchmark]
+- <a name="work-sec6ehsani2021manipulathor"></a>**\[CVPR 2021\]** **ManipulaTHOR**: A framework for visual object manipulation<br>
+  [Paper][sec6ehsani2021manipulathor] · [Code][sec6ehsani2021manipulathor-code] <a href="https://github.com/allenai/manipulathor/stargazers"><img src="https://img.shields.io/github/stars/allenai/manipulathor?style=social&amp;label=Star" alt="GitHub stars" height="18" align="absmiddle"></a> · [Benchmark][sec6ehsani2021manipulathor-benchmark]
+
+[↑ Topics](#topics) &nbsp;·&nbsp; [Top](#top)
+
+<!-- Reference links -->
+
+[abH2R]: <https://www.pi.website/download/human_to_robot.pdf>
+[abUniDex]: <https://arxiv.org/abs/2603.22264>
+[abVLAct]: <https://arxiv.org/abs/2608.27550>
+[abXconfig]: <https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-1-RoboCasa365>
+[ae11clap]: <https://arxiv.org/abs/2601.04061v2>
+[ae11dlam]: <https://arxiv.org/abs/2607.27138v1>
+[agibot2025colosseo]: <https://doi.org/10.1109/IROS60139.2025.11247088>
+[agibot2025colosseo-project]: <https://agibot-world.com/blog/go1/>
+[ahn2024autort]: <https://arxiv.org/abs/2401.12963>
+[ahn2024autort-project]: <https://auto-rt.github.io/>
+[airoa0_2026]: <https://arxiv.org/abs/2611.03815v1>
+[airoa0_2026-project]: <https://a-0.airoa.io/>
+[allshire2025videomimic]: <https://proceedings.mlr.press/v305/allshire25a.html>
+[allshire2025videomimic-code]: <https://github.com/hongsukchoi/VideoMimic>
+[allshire2025videomimic-project]: <https://videomimic.github.io/>
+[amin2026pistar06]: <https://doi.org/10.15607/RSS.2026.XXII.087>
+[amin2026pistar06-project]: <https://www.pi.website/blog/pistar06>
+[appAChoiUMIFT2026]: <https://doi.org/10.1109/ICRA57385.2026.11697261>
+[appAChoiUMIFT2026-project]: <https://umi-ft.github.io/>
+[appAJiangChairs2023]: <https://tengyu.ai/assets/pdf/ICCV23_CHAIRS.pdf>
+[appAJiangChairs2023-code]: <https://github.com/jnnan/chairs>
+[appALinScaling2025]: <https://arxiv.org/abs/2410.18647>
+[appALinScaling2025-project]: <https://data-scaling-laws.github.io/>
+[appAWangDexCap2024]: <https://www.roboticsproceedings.org/rss20/p043.pdf>
+[appAWangDexCap2024-code]: <https://github.com/j96w/DexCap>
+[appAWangDexCap2024-project]: <https://dex-cap.github.io/>
+[appAWangDexCap2024-dataset]: <https://huggingface.co/datasets/chenwangj/DexCap-Data>
+[archon2026anchor1]: <https://arxiv.org/abs/2611.00193>
+[archon2026anchor1-code]: <https://github.com/ArchonRobotics/anchor>
+[archon2026anchor1-project]: <https://www.archon.tech/research/anchor1>
+[AutoMoMaData26]: <https://huggingface.co/datasets/automoma/automoma-500k/blob/traj-500k/README.md>
+[b260112993]: <https://arxiv.org/abs/2601.12993>
+[b260112993-action-schema]: <https://github.com/BeingBeyond/Being-H/blob/0d5a73631a0d53914705d214e0c173d607925e9c/Being-H05/docs/unified_action_space.md>
+[b260622174]: <https://arxiv.org/abs/2606.22174>
+[b260632009]: <https://arxiv.org/abs/2606.32009>
+[b260706403]: <https://arxiv.org/abs/2607.06403>
+[b260717977]: <https://arxiv.org/abs/2607.17977>
+[b261012435]: <https://arxiv.org/abs/2610.12435>
+[b261026584]: <https://arxiv.org/abs/2610.26584>
+[b261034186]: <https://arxiv.org/abs/2610.34186>
+[b261125251]: <https://arxiv.org/abs/2611.25251>
+[b261132260]: <https://arxiv.org/abs/2611.32260>
+[b261206431]: <https://arxiv.org/abs/2612.06431>
+[bai2026embodied]: <https://ieeexplore.ieee.org/abstract/document/11691064>
+[baird2023elevators]: <https://cctomm.ca/2023/CCToMM_M3_Symposium_paper_6.pdf>
+[bayle2003manipulability]: <https://journals.sagepub.com/doi/10.1177/02783649030227007>
+[bellicoso2019alma]: <https://www.research-collection.ethz.ch/items/d19cbfad-2016-470e-90e1-f7f6baa88868>
+[bernhard2026rcn]: <https://ramagazine.ieee.org/2026/06/29/the-robotic-circulating-nurse-a-worlds-first-prototype-to-support-clinicians/>
+[black2025pi0]: <https://roboticsproceedings.org/rss21/p010.html>
+[black2025pi0-code]: <https://github.com/Physical-Intelligence/openpi>
+[black2025pi0-project]: <https://www.pi.website/blog/pi0>
+[brmOriginal24]: <https://arxiv.org/abs/2405.18860>
+[brock2002elastic]: <https://journals.sagepub.com/doi/10.1177/0278364902021012002>
+[cai2026tau0vla]: <https://arxiv.org/abs/2608.16885v1>
+[cai2026tau0vla-code]: <https://github.com/sii-research/tau-0-vla>
+[cai2026tau0vla-project]: <https://tau0-vla.github.io/>
+[cao2026hiwet]: <https://www.roboticsproceedings.org/rss22/p030.html>
+[ch3ref02]: <https://journals.sagepub.com/doi/10.1177/0278364917739114>
+[ch3ref04]: <https://arxiv.org/abs/2611.03648v1>
+[ch3ref04-project]: <https://pixel-robot.com/pixel>
+[ch3ref05]: <https://arxiv.org/abs/2609.18869>
+[ch3ref06]: <https://proceedings.mlr.press/v305/yang25b.html>
+[ch3ref06-code]: <https://github.com/yjy0625/mobipi>
+[ch3ref06-project]: <https://mobipi.github.io/>
+[ch3ref07]: <https://proceedings.mlr.press/v306/zhang26ip.html>
+[ch3ref08]: <https://arxiv.org/abs/2611.03584v1>
+[ch3ref08-project]: <https://umishra.me/TAMPAgent/>
+[ch3ref09]: <https://arxiv.org/abs/2609.15976>
+[ch3ref09-project]: <https://messymem.github.io/>
+[ch3ref13]: <https://proceedings.mlr.press/v305/jiang25b.html>
+[ch3ref13-code]: <https://github.com/behavior-robot-suite/brs-algo>
+[ch3ref13-project]: <https://behavior-robot-suite.github.io/>
+[ch3ref15]: <https://doi.org/10.1109/TPAMI.2025.3553454>
+[ch3ref15-code]: <https://github.com/m2diffuser/M2Diffuser>
+[ch3ref15-project]: <https://m2diffuser.github.io/>
+[ch3ref17]: <https://openaccess.thecvf.com/content/CVPR2024/html/Uppal_SPIN_Simultaneous_Perception_Interaction_and_Navigation_CVPR_2024_paper.html>
+[ch3ref17-project]: <https://spin-robot.github.io/>
+[ch3ref18]: <https://doi.org/10.1109/LRA.2026.3653320>
+[ch3ref18-code]: <https://github.com/GaTech-RL2/EgoVerse>
+[ch3ref18-project]: <https://ego-moma.github.io/>
+[ch3ref19]: <https://arxiv.org/abs/2611.00734v1>
+[ch3ref19-code]: <https://github.com/diqihe666/MOST-vla>
+[ch3ref19-project]: <https://most-vla.github.io/>
+[ch3ref21]: <https://arxiv.org/abs/2608.01381v2>
+[ch3ref23]: <https://proceedings.mlr.press/v270/wu25a.html>
+[ch3ref23-code]: <https://github.com/jimmyyhwu/tidybot2>
+[ch3ref23-project]: <https://tidybot2.github.io/>
+[ch3ref28]: <https://wbmpc.github.io/static/pdfs/paper.pdf>
+[ch3ref28-project]: <https://wbmpc.github.io/>
+[ch3ref29]: <https://doi.org/10.1109/IROS47612.2022.9981779>
+[ch3ref29-project]: <https://www.pair.toronto.edu/articulated-mm/>
+[ch3ref31]: <https://doi.org/10.1109/LRA.2025.3551230>
+[ch3ref31-code]: <https://github.com/locomanip-duet/RoboDuet>
+[ch3ref31-project]: <https://locomanip-duet.github.io/>
+[ch3ref34]: <https://arxiv.org/abs/2610.01612v1>
+[ch3v15source1]: <https://www.roboticsproceedings.org/rss21/p070.html>
+[ch3v15source1-code]: <https://github.com/InternRobotics/Homie>
+[ch3v15source1-project]: <https://homietele.github.io/>
+[ch3v15source2]: <https://www.science.org/doi/10.1126/scirobotics.aed4592>
+[ch3v15source2-code]: <https://github.com/NVlabs/GR00T-WholeBodyControl>
+[ch3v15source2-project]: <https://nvlabs.github.io/GEAR-SONIC/>
+[ch3v2ref165]: <https://arxiv.org/abs/2610.15572>
+[ch3v2ref165-project]: <https://connerqiu.github.io/look-before-you-move/>
+[ch3v2ref166]: <https://arxiv.org/abs/2610.03476>
+[ch3v2ref166-code]: <https://github.com/kaiknower/MobiAgent>
+[ch3v2ref166-project]: <https://kaiknower.github.io/mobiagent/>
+[ch3v2ref169]: <https://arxiv.org/abs/2609.34199v3>
+[ch3v2ref170]: <https://arxiv.org/abs/2610.30044v1>
+[ch3v2ref170-project]: <https://sp-hlm.github.io/>
+[ch3v2ref174]: <https://arxiv.org/abs/2610.28480>
+[ch3v2ref174-project]: <https://supermimic.github.io/>
+[ch3v2ref178]: <https://arxiv.org/abs/2610.09117v2>
+[ch3v2ref178-project]: <https://hybridrobotics.github.io/workhorse/>
+[ch3v2ref179]: <https://arxiv.org/abs/2510.05070>
+[ch3v2ref179-code]: <https://github.com/amazon-far/ResMimic>
+[ch3v2ref179-project]: <https://resmimic.github.io/>
+[ch3v2ref180]: <https://arxiv.org/abs/2610.20998v1>
+[ch3v2ref180-project]: <https://mocap-7.github.io/MoCAP-page/>
+[ch3v2ref181]: <https://arxiv.org/abs/2610.19600v1>
+[ch3v2ref181-code]: <https://github.com/PKU-VaLuE-Lab/Cracking-Mobile-Manipulation>
+[ch3v2ref183]: <https://arxiv.org/abs/2611.08039>
+[ch3v2ref183-project]: <https://hitch.axell.top/>
+[ch3v2ref184]: <https://arxiv.org/abs/2606.06493v4>
+[ch3v2ref184-code]: <https://github.com/lzyang2000/HANDOFF>
+[ch3v2ref184-project]: <https://lzyang2000.github.io/HANDOFF/>
+[ch3v2ref185]: <https://arxiv.org/abs/2609.22538>
+[ch3v2ref186]: <https://arxiv.org/abs/2611.04080v1>
+[ch3v2ref186-project]: <https://williamshen-nz.github.io/feijoa/>
+[ch3v2ref190]: <https://arxiv.org/abs/2610.11283v1>
+[ch3v2ref190-project]: <https://research.beingbeyond.com/being-m07>
+[ch3v2ref191]: <https://arxiv.org/abs/2609.39388v1>
+[ch3v2ref191-code]: <https://github.com/Fysics-AI/UniWAM>
+[ch3v2ref191-project]: <https://fysics-ai.github.io/uniwam.github.io/>
+[ch3v2ref191-dataset]: <https://huggingface.co/datasets/Fysics-AI/MAP-Data>
+[ch3v2ref191-benchmark]: <https://huggingface.co/datasets/Fysics-AI/MAP-Bench>
+[ch3v2ref192]: <https://arxiv.org/abs/2608.17027v2>
+[ch3v2ref192-project]: <https://orayyan.com/fetchman>
+[ch3v2ref199]: <https://arxiv.org/abs/2610.08970v1>
+[ch3v2ref200]: <https://openaccess.thecvf.com/content/CVPR2026/html/Qi_Humanoid_Generative_Pre-Training_for_Zero-Shot_Motion_Tracking_CVPR_2026_paper.html>
+[ch3v2ref201]: <https://arxiv.org/abs/2609.36151>
+[ch3v2ref201-project]: <https://kpi-robot.github.io/>
+[cheang2025gr3]: <https://arxiv.org/abs/2507.15493>
+[cheang2025gr3-project]: <https://seed.bytedance.com/en/GR3/>
+[chen2025acdit]: <https://proceedings.neurips.cc/paper_files/paper/2025/hash/5c6c63b7ec141825ff1327563e699f76-Abstract-Conference.html>
+[chen2025acdit-code]: <https://github.com/PKU-HMI-Lab/AC-DiT>
+[chen2025acdit-project]: <https://ac-dit.github.io/>
+[chen2026abotm05]: <https://arxiv.org/abs/2607.00678v2>
+[chen2026abotm05-code]: <https://github.com/amap-cvlab/ABot-Manipulation>
+[chen2026abotm05-project]: <https://amap-cvlab.github.io/ABot-Manipulation/>
+[chen2026agenticmanip]: <https://arxiv.org/abs/2611.09892v4>
+[chen2026agenticmanip-code]: <https://github.com/apple-aiml-research/ml-amp>
+[chen2026agenticmanip-project]: <https://apple-aiml-research.github.io/ml-amp/>
+[chen2026mobile]: <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7403472>
+[chen2026mopa]: <https://arxiv.org/abs/2609.12081v2>
+[chen2026mopa-project]: <https://mopa-policy.github.io/>
+[chen2026scenebot]: <https://arxiv.org/abs/2606.27581>
+[chen2026scenebot-project]: <https://ericcsr.github.io/scenebot/>
+[cheng2026context]: <https://arxiv.org/abs/2609.19138>
+[cheng2026context-code]: <https://github.com/cheng-haha/GPT-Policy>
+[cheng2026context-project]: <https://cheng-haha.github.io/GPT-Policy/>
+[cheng2026gigabrainwbc]: <https://arxiv.org/abs/2608.18234>
+[cheng2026gigabrainwbc-project]: <https://shepherd1226.github.io/gigabrain-wbc-0.5/>
+[chu2026openrua]: <https://arxiv.org/abs/2610.02459v1>
+[chu2026openrua-code]: <https://github.com/terminalworld/OpenRUA>
+[ciebielski2025task]: <https://doi.org/10.1109/Humanoids65713.2025.11203197>
+[comparetti2025fieldrobots]: <https://doi.org/10.3934/agrfood.2025046>
+[cui2026pilot]: <https://doi.org/10.1109/TIE.2026.3718165>
+[cybowaiter2026]: <https://arxiv.org/abs/2603.10675v1>
+[dietrich2016justin]: <https://portal.fis.tum.de/en/publications/whole-body-impedance-control-of-wheeled-mobile-manipulators-stabi/>
+[do2026crossbfm]: <https://arxiv.org/abs/2609.38087>
+[do2026crossbfm-project]: <https://dotandung.github.io/crossbfm/>
+[dong2026selfimproving]: <https://arxiv.org/abs/2611.39809v2>
+[driess2023palme]: <https://proceedings.mlr.press/v202/driess23a.html>
+[driess2023palme-project]: <https://palm-e.github.io/>
+[drolet2026stochastic]: <https://arxiv.org/abs/2610.36452>
+[emmoe]: <https://arxiv.org/abs/2503.08604v2>
+[encsyncfaster]: <https://openreview.net/attachment?id=k6nTUFoqeT&name=pdf>
+[encsyncmotionwam]: <https://arxiv.org/abs/2606.09215v1>
+[encsyncmotionwam-project]: <https://dit4dit.github.io/MotionWAM/>
+[esser2025actionspace]: <https://proceedings.mlr.press/v270/esser25a.html>
+[fan2026mobilewam]: <https://arxiv.org/abs/2608.04657v2>
+[far2026far1]: <https://arxiv.org/abs/2612.06623>
+[far2026far1-project]: <https://far.amazon/blog/far-1-base/>
+[feng2026demystifying]: <https://arxiv.org/abs/2602.23408>
+[feng2026humanvideos]: <https://ijcai.org/proceedings/2026/871>
+[fu2023deepwholebody]: <https://proceedings.mlr.press/v205/fu23a.html>
+[fu2023deepwholebody-code]: <https://github.com/MarkFzp/Deep-Whole-Body-Control>
+[fu2023deepwholebody-project]: <https://manipulation-locomotion.github.io/>
+[fu2025humanplus]: <https://proceedings.mlr.press/v270/fu25a.html>
+[fu2025humanplus-code]: <https://github.com/MarkFzp/humanplus>
+[fu2025humanplus-project]: <https://humanoid-ai.github.io/>
+[fu2025humanplus-dataset]: <https://drive.google.com/drive/folders/1i3eGTd9Nl_tSieoE0grxuKqUAumBr2EV>
+[fu2025mobilealoha]: <https://proceedings.mlr.press/v270/fu25b.html>
+[fu2025mobilealoha-code]: <https://github.com/MarkFzp/act-plus-plus>
+[fu2025mobilealoha-hardware]: <https://github.com/MarkFzp/mobile-aloha>
+[fu2025mobilealoha-project]: <https://mobile-aloha.github.io/>
+[fu2025mobilealoha-dataset]: <https://drive.google.com/drive/folders/1FP5eakcxQrsHyiWBRDsMRvUfSxeykiDc>
+[gao2025duocorewb]: <https://arxiv.org/abs/2507.17141>
+[gao2025duocorewb-video]: <https://www.youtube.com/watch?v=eAAkAaN8ROo>
+[garrett2020pddlstream]: <https://ojs.aaai.org/index.php/ICAPS/article/download/6739/6593/9968>
+[garrett2020pddlstream-code]: <https://github.com/caelan/pddlstream>
+[geminiroboticsteam2025gr15]: <https://arxiv.org/abs/2510.03342v3>
+[geminiroboticsteam2025gr15-project]: <https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/>
+[gigabrain2026scaling]: <https://arxiv.org/abs/2608.15875>
+[gong2023legged]: <https://www.frontiersin.org/journals/mechanical-engineering/articles/10.3389/fmech.2023.1142421/full>
+[grid2026agentic]: <https://arxiv.org/abs/2611.18359>
+[grid2026agentic-project]: <https://grid-robotics-official.github.io/agentic-robotics-roadmap/>
+[gu2024conceptgraphs]: <https://arxiv.org/abs/2309.16650>
+[gu2024conceptgraphs-code]: <https://github.com/concept-graphs/concept-graphs>
+[gu2024conceptgraphs-project]: <https://concept-graphs.github.io/>
+[gu2026humanoid]: <https://doi.org/10.1109/TMECH.2025.3579247>
+[gu2026r2w]: <https://arxiv.org/abs/2611.31098>
+[guan2026sigma0]: <https://arxiv.org/abs/2612.23701>
+[guo2026fastrua]: <https://arxiv.org/abs/2612.06021v3>
+[guo2026fastrua-code]: <https://github.com/roboterax/Fast-RUA>
+[guo2026fastrua-project]: <https://roboterax.github.io/Fast-RUA>
+[guo2026wanda]: <https://arxiv.org/abs/2607.13154>
+[guo2026wanda-project]: <https://wanda.lecar-lab.org/>
+[ha2025umionlegs]: <https://proceedings.mlr.press/v270/ha25a.html>
+[ha2025umionlegs-code]: <https://github.com/real-stanford/umi-on-legs>
+[ha2025umionlegs-project]: <https://umi-on-legs.github.io/>
+[hachijo2024construction]: <https://www.iaarc.org/publications/2024_proceedings_of_the_41st_isarc_lille_france/development_of_autonomous_robots_for_construction.html>
+[he2024hover]: <https://arxiv.org/abs/2410.21229>
+[he2024hover-project]: <https://hover-versatile-humanoid.github.io/>
+[huang2026egocraft]: <https://arxiv.org/abs/2612.29351>
+[huang2026egocraft-code]: <https://github.com/AgibotTech/EgoCraft>
+[huang2026egocraft-project]: <https://egocraft-research.github.io/>
+[HumWorldData26]: <https://huggingface.co/datasets/ntumars/HumanoidWorld/blob/main/data/README.md>
+[ichter2023saycan]: <https://proceedings.mlr.press/v205/ichter23a.html>
+[ichter2023saycan-code]: <https://github.com/google-research/google-research/tree/master/saycan>
+[ichter2023saycan-project]: <https://say-can.github.io/>
+[jeon2024quadrupedal]: <https://doi.org/10.1109/LRA.2023.3335777>
+[jiang2025galaxeag0]: <https://arxiv.org/abs/2509.00576>
+[jiang2025galaxeag0-project]: <https://opengalaxea.github.io/GalaxeaVLA/>
+[jiang2026wholebodyvla]: <https://arxiv.org/abs/2512.11047>
+[jiang2026wholebodyvla-code]: <https://github.com/OpenDriveLab/WholebodyVLA>
+[jiang2026wholebodyvla-project]: <https://wholebodyvla.github.io/>
+[jiang2026wholebodyvla-proceedings]: <https://openreview.net/pdf/3067651d96704608727027ec28fda2eb8c2a7c4a.pdf>
+[jiao2025smmp]: <https://doi.org/10.1109/TRO.2025.3605261>
+[jin2026cario]: <https://arxiv.org/abs/2612.10357>
+[jin2026cario-project]: <https://www.dstarai.com/cario/>
+[kaelbling2013integrated]: <https://journals.sagepub.com/doi/10.1177/0278364913484072>
+[kapusta2019bedside]: <https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0221854>
+[kawaharazuka2025vla]: <https://ieeexplore.ieee.org/document/11164279>
+[khatib1999mobile]: <https://www.sciencedirect.com/science/article/pii/S0921889098000670>
+[kinetix2026smash]: <https://doi.org/10.1109/TRO.2026.3734282>
+[kinetix2026smash-project]: <https://mmlab.hk/Smash/>
+[li2017trina]: <https://doi.org/10.1109/ICRA.2017.7989411>
+[li2026bfmzero]: <https://proceedings.iclr.cc/paper_files/paper/2026/hash/80b677bb4d17f77220be88e1d1fdebde-Abstract-Conference.html>
+[li2026bfmzero-code]: <https://github.com/LeCAR-Lab/BFM-Zero>
+[li2026bfmzero-project]: <https://lecar-lab.github.io/BFM-Zero/>
+[li2026flore]: <https://arxiv.org/abs/2610.35862>
+[li2026flore-code]: <https://github.com/amazon-far/FLoRe>
+[li2026flore-project]: <https://louis-leee.github.io/FLoRe/>
+[li2026polymorphwbc]: <https://arxiv.org/abs/2611.15117v1>
+[liang2023codeaspolicies]: <https://ieeexplore.ieee.org/abstract/document/10160591/authors>
+[liang2023codeaspolicies-code]: <https://github.com/google-research/google-research/tree/master/code_as_policies>
+[liang2023codeaspolicies-project]: <https://code-as-policies.github.io/>
+[liao2026beyondmimic]: <https://doi.org/10.1126/scirobotics.adx8924>
+[liao2026beyondmimic-code]: <https://github.com/HybridRobotics/whole_body_tracking>
+[liao2026beyondmimic-project]: <https://beyondmimic.github.io/>
+[liao2026genieenvisioner]: <https://openreview.net/pdf?id=fHLtSxDFKC>
+[liao2026genieenvisioner-code]: <https://github.com/AgibotTech/Genie-Envisioner-V1>
+[liao2026genieenvisioner-project]: <https://genie-envisioner.github.io/>
+[liu2024okrobot]: <https://roboticsproceedings.org/rss20/p091.html>
+[liu2024okrobot-code]: <https://github.com/ok-robot/ok-robot>
+[liu2024okrobot-project]: <https://ok-robot.github.io/>
+[liu2025visualwbc]: <https://proceedings.mlr.press/v270/liu25b.html>
+[liu2025visualwbc-code]: <https://github.com/Ericonaldo/visual_wholebody>
+[liu2025visualwbc-project]: <https://wholebody-b1.github.io/>
+[liu2026agenthoi]: <https://arxiv.org/abs/2612.07435>
+[liu2026agenthoi-project]: <https://agenthoi.github.io/>
+[liu2026holomotion2]: <https://arxiv.org/abs/2611.41643>
+[liu2026holomotion2-code]: <https://github.com/HorizonRobotics/HoloMotion>
+[liu2026holomotion2-project]: <https://horizonrobotics.github.io/robot_lab/holomotion_2/>
+[liu2026nav2manip]: <https://arxiv.org/abs/2612.20732>
+[liu2026nav2manip-project]: <https://pku-epic.github.io/Nav2Manip-Web/>
+[liu2026opt2vla]: <https://arxiv.org/abs/2609.23968>
+[liu2026opt2vla-project]: <https://opt2vla.github.io/>
+[liu2026robomatch]: <https://arxiv.org/abs/2509.08522>
+[liu2026robomatch-project]: <https://robomatch.github.io/>
+[liu2026supervisualmimic]: <https://arxiv.org/abs/2612.23596>
+[liu2026supervisualmimic-code]: <https://github.com/SuperVisualMimic/SuperVisualMimic>
+[liu2026supervisualmimic-project]: <https://supervisualmimic.github.io/>
+[lu2026nablamimic]: <https://arxiv.org/abs/2610.41654>
+[lu2026nablamimic-code]: <https://github.com/sailab-ai/NablaMimic>
+[lu2026nablamimic-project]: <https://sailab.ai/nablamimic/>
+[m4m]: <https://arxiv.org/abs/2611.25366v1>
+[m4m-project]: <https://zsiyuan-eng.github.io/M4M/>
+[ma2022combining]: <https://www.research-collection.ethz.ch/items/08061315-8bd3-4a1f-b3db-d6697f584881>
+[ma2026decowam]: <https://arxiv.org/abs/2608.20114>
+[mmencbeast]: <https://proceedings.neurips.cc/paper_files/paper/2025/hash/fc75cfcec16170f2b54d00283c739928-Abstract-Conference.html>
+[mmencbeast-code]: <https://github.com/intuitive-robots/beast_calvin>
+[mmencbeast-project]: <https://intuitive-robots.github.io/beast_website/>
+[mmencodingbicat]: <https://arxiv.org/abs/2611.23499v1>
+[mmencodingbicat-code]: <https://github.com/MAGICLAB-NUS/BiCAT>
+[mmencodingbicat-project]: <https://magiclab-nus.github.io/BiCAT/>
+[mmencodingclam]: <https://arxiv.org/abs/2505.04999>
+[mmencodingclam-code]: <https://github.com/clamrobot/clam>
+[mmencodingclam-project]: <https://clamrobot.github.io/>
+[mmencodingcomo]: <https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_CoMo_Learning_Continuous_Latent_Motion_from_Internet_Videos_for_Scalable_CVPR_2026_paper.pdf>
+[mmencodinggala]: <https://arxiv.org/abs/2609.21948v1>
+[mmencodinggala-code]: <https://github.com/PuzhenYuan/GALA>
+[mmencodinggala-project]: <https://puzhenyuan.github.io/GALA-website/>
+[mmencodingjala]: <https://openaccess.thecvf.com/content/CVPR2026/html/Luo_Joint-Aligned_Latent_Action_Towards_Scalable_VLA_Pretraining_in_the_Wild_CVPR_2026_paper.html>
+[mmencodinglaof]: <https://openaccess.thecvf.com/content/CVPR2026/html/Bu_LAOF_Robust_Latent_Action_Learning_with_Optical_Flow_Constraints_CVPR_2026_paper.html>
+[mmencodingroat]: <https://arxiv.org/abs/2612.00919v2>
+[mmencodingroat-code]: <https://github.com/intcomp/roat>
+[mmencodingrynn]: <https://arxiv.org/abs/2610.34356v2>
+[mmencodingrynn-code]: <https://github.com/alibaba-damo-academy/RynnVLA-Latent>
+[mmencodingrynn-project]: <https://alibaba-damo-academy.github.io/RynnVLA-Latent.github.io/>
+[mmencrtc]: <https://proceedings.neurips.cc/paper_files/paper/2025/hash/300ccb2187dedd4edcc07f7e76d8e553-Abstract-Conference.html>
+[mmencrtc-code]: <https://github.com/Physical-Intelligence/real-time-chunking-kinetix>
+[mmGaoLadder]: <https://arxiv.org/abs/2611.16374>
+[mmGaoLadder-code]: <https://github.com/HeegerGao/ManiLadder-Benchmark>
+[mmGaoLadder-project]: <https://maniladder-benchmark.github.io/>
+[mmGaoLadder-dataset]: <https://huggingface.co/datasets/Linslab/ManiLadder_Dataset>
+[mmHeASAP]: <https://doi.org/10.15607/RSS.2025.XXI.066>
+[mmHeASAP-code]: <https://github.com/LeCAR-Lab/ASAP>
+[mmHeViral]: <https://arxiv.org/abs/2511.15200>
+[mmHeViral-project]: <https://viral-humanoid.github.io/>
+[mmTaoMS3]: <https://doi.org/10.15607/RSS.2025.XXI.021>
+[mmTaoMS3-code]: <https://github.com/mani-skill/ManiSkill>
+[mmXueDoor]: <https://openaccess.thecvf.com/content/CVPR2026/html/Xue_Opening_the_Sim-to-Real_Door_for_Humanoid_Pixel-to-Action_Policy_Transfer_CVPR_2026_paper.html>
+[mmXueDoor-code]: <https://github.com/NVlabs/GR00T-VisualSim2Real>
+[mmXueDoor-project]: <https://doorman-humanoid.github.io/>
+[nai2026wholebodyumi]: <https://arxiv.org/abs/2609.22829v2>
+[nai2026wholebodyumi-code]: <https://github.com/WholeBody-UMI/WholeBody-UMI>
+[nai2026wholebodyumi-project]: <https://wholebody-umi.github.io/>
+[nambiappan2022mina]: <https://www.mdpi.com/2227-7080/10/2/41>
+[nav4manip]: <https://arxiv.org/abs/2611.34655v2>
+[nav4manip-project]: <https://nav4manip-web.github.io/>
+[new25arxiv210411181]: <https://openaccess.thecvf.com/content/ICCV2021/html/Kwon_H2O_Two_Hands_Manipulating_Objects_for_First_Person_Interaction_Recognition_ICCV_2021_paper.html>
+[new25arxiv210411181-code]: <https://github.com/taeinkwon/h2oplayer>
+[new25arxiv210411181-project]: <https://taeinkwon.com/projects/h2o/>
+[new25arxiv210411181-dataset]: <https://github.com/taeinkwon/h2odataset>
+[new25arxiv220312601]: <https://proceedings.mlr.press/v205/nair23a.html>
+[new25arxiv220312601-code]: <https://github.com/facebookresearch/r3m>
+[new25arxiv221000030]: <https://openreview.net/forum?id=YJ7o2wetJ2>
+[new25arxiv221000030-project]: <https://sites.google.com/view/vip-rl/>
+[new25arxiv221204498]: <https://proceedings.mlr.press/v205/shaw23a.html>
+[new25arxiv221204498-project]: <https://video-dex.github.io/>
+[new25arxiv230504866]: <https://www.roboticsproceedings.org/rss19/p049.html>
+[new25arxiv230504866-code]: <https://github.com/JiahengHu/CausalMoMa>
+[new25arxiv230709955]: <https://proceedings.mlr.press/v229/xu23a.html>
+[new25arxiv230709955-code]: <https://github.com/real-stanford/xskill>
+[new25arxiv230709955-project]: <https://xskill.cs.columbia.edu/>
+[new25arxiv240100025]: <https://www.roboticsproceedings.org/rss20/p092.html>
+[new25arxiv240100025-code]: <https://github.com/Large-Trajectory-Model/ATM>
+[new25arxiv240100025-project]: <https://xingyu-lin.github.io/atm/>
+[new25arxiv240307869]: <https://arxiv.org/abs/2403.07869>
+[new25arxiv240307869-code]: <https://github.com/UT-Austin-RobIn/telemoma>
+[new25arxiv240307869-project]: <https://robin-lab.cs.utexas.edu/telemoma-web>
+[new25arxiv240501527]: <https://doi.org/10.1007/978-3-031-73116-7_18>
+[new25arxiv240501527-code]: <https://github.com/homangab/Track-2-Act>
+[new25arxiv240501527-project]: <https://homangab.github.io/track2act/>
+[new25arxiv240609905]: <https://doi.org/10.1007/978-3-031-72691-0_25>
+[new25arxiv240609905-code]: <https://github.com/facebookresearch/nymeria_dataset>
+[new25arxiv240707788]: <https://proceedings.mlr.press/v270/chernyadev25a.html>
+[new25arxiv240707788-project]: <https://chernyadev.github.io/bigym/>
+[new25arxiv240915095]: <https://doi.org/10.1109/LRA.2025.3540582>
+[new25arxiv241007554]: <https://ieeexplore.ieee.org/abstract/document/11128061/authors>
+[new25arxiv241007554-code]: <https://github.com/ForceMimic/hybridil>
+[new25arxiv241007554-project]: <https://forcemimic.github.io/>
+[new25arxiv241020927]: <https://proceedings.neurips.cc/paper_files/paper/2024/hash/8e6f3d53b2bef98fce17e699557f5f11-Abstract-Conference.html>
+[new25arxiv241020927-project]: <https://vlmimic.github.io/>
+[new25arxiv241119167]: <https://openaccess.thecvf.com/content/CVPR2025/html/Banerjee_HOT3D_Hand_and_Object_Tracking_in_3D_from_Egocentric_Multi-View_CVPR_2025_paper.html>
+[new25arxiv241119167-dataset]: <https://facebookresearch.github.io/hot3d/>
+[new25arxiv250102973]: <https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_HaWoR_World-Space_Hand_Motion_Reconstruction_from_Egocentric_Videos_CVPR_2025_paper.html>
+[new25arxiv250102973-code]: <https://github.com/ThunderVVV/HaWoR>
+[new25arxiv250102973-project]: <https://hawor-project.github.io/>
+[new25arxiv250506111]: <https://www.roboticsproceedings.org/rss21/p014.html>
+[new25arxiv250506111-code]: <https://github.com/OpenDriveLab/UniVLA>
+[new25arxiv250507813]: <https://www.roboticsproceedings.org/rss21/p075.html>
+[new25arxiv250507813-project]: <https://dexwild.github.io/>
+[new25arxiv250601941]: <https://arxiv.org/abs/2506.01941>
+[new25arxiv250601941-project]: <https://freetacman.github.io/>
+[new25arxiv250719817]: <https://doi.org/10.1109/IROS60139.2025.11246626>
+[new25arxiv250719817-code]: <https://github.com/ziyin-xiong/Ag2x2>
+[new25arxiv250719817-project]: <https://ziyin-xiong.github.io/ag2x2.github.io/>
+[new25arxiv250809976]: <https://doi.org/10.1109/ICRA57385.2026.11696751>
+[new25arxiv250809976-project]: <https://masquerade-robot.github.io/>
+[new25arxiv250926633]: <https://ieeexplore.ieee.org/abstract/document/11696487>
+[new25arxiv250926633-project]: <https://omniretarget.github.io/>
+[new25arxiv251018316]: <https://openreview.net/pdf?id=bGPDviEtZ1>
+[new25arxiv251018316-project]: <https://momagen.github.io/>
+[new25arxiv251211988]: <https://openaccess.thecvf.com/content/CVPR2026/html/Xie_CARI4D_Category_Agnostic_4D_Reconstruction_of_Human-Object_Interaction_CVPR_2026_paper.html>
+[new25arxiv251211988-code]: <https://github.com/NVlabs/CARI4D>
+[new25arxiv251211988-project]: <https://nvlabs.github.io/CARI4D/>
+[new25arxiv251224653]: <https://arxiv.org/abs/2512.24653v3>
+[new25arxiv251224653-project]: <https://log2r.github.io/RoboMIND2.0/>
+[new25arxiv251224653-dataset]: <https://modelscope.cn/datasets/X-Humanoid/RoboMIND2.0/>
+[new25arxiv260211150]: <https://arxiv.org/abs/2602.11150v1>
+[new25arxiv260211150-code]: <https://github.com/YOR-robot/YOR>
+[new25arxiv260211150-project]: <https://yourownrobot.ai/>
+[new25arxiv260316861]: <https://arxiv.org/abs/2603.16861v3>
+[new25arxiv260316861-project]: <https://allenai.github.io/MolmoBot/>
+[new25arxiv260522283]: <https://proceedings.mlr.press/v306/li26ay.html>
+[new25arxiv260614752]: <https://arxiv.org/abs/2606.14752v2>
+[new25arxiv260614752-code]: <https://github.com/X-Square-Robot/X-Tokenizer>
+[new25arxiv260614752-project]: <https://x-square-robot.github.io/X-Tokenizer_projectPage/>
+[new25arxiv260617846]: <https://arxiv.org/abs/2606.17846v2>
+[new25arxiv260617846-code]: <https://github.com/QwenLM/Qwen-RobotManip>
+[new25arxiv260630988]: <https://arxiv.org/abs/2606.30988v4>
+[new25arxiv260630988-project]: <https://jadenvc.github.io/multisensory-continual-learning/>
+[new25arxiv260713472]: <https://arxiv.org/abs/2607.13472v2>
+[new25arxiv260713472-dataset]: <https://egohtr.github.io/>
+[new25arxiv260714183]: <https://arxiv.org/abs/2607.14183v2>
+[new25arxiv260714183-code]: <https://github.com/ant-research/Open-AoE>
+[new25arxiv260725895]: <https://arxiv.org/abs/2607.25895v1>
+[new25arxiv260725895-project]: <https://cloud.simpleai.tech/simple-world-lab/hifi-umi/>
+[new25arxiv260811739]: <https://arxiv.org/abs/2608.11739v1>
+[new25arxiv260811739-project]: <https://opengalaxea.github.io/G05/>
+[new25arxiv260826058]: <https://arxiv.org/abs/2608.26058v1>
+[new25arxiv260826058-code]: <https://github.com/Public-BOTs/UCAG-P>
+[new25arxiv260826058-project]: <https://public-bots.github.io/UCAG-P/>
+[new25arxiv260924059]: <https://arxiv.org/abs/2609.24059v1>
+[new25arxiv261008381]: <https://arxiv.org/abs/2610.08381v1>
+[new25arxiv261010288]: <https://arxiv.org/abs/2610.10288v4>
+[new25arxiv261010288-code]: <https://github.com/phai-lab/touchscale>
+[new25arxiv261010288-project]: <https://touch-scale.github.io/>
+[new25arxiv261012558]: <https://arxiv.org/abs/2610.12558v1>
+[new25arxiv261012558-project]: <https://pantact.github.io/>
+[new25arxiv261110994]: <https://arxiv.org/abs/2611.10994v1>
+[new25arxiv261110994-dataset]: <https://bitrobot-foundation.github.io/robomocap/>
+[ni2023disturbancefree]: <https://arxiv.org/abs/2112.12612>
+[nvidia2026cosmos3]: <https://arxiv.org/abs/2606.02800>
+[nvidia2026cosmos3-code]: <https://github.com/NVIDIA/cosmos>
+[nvidia2026cosmos3-project]: <https://research.nvidia.com/labs/cosmos-lab/cosmos3/>
+[owmmagent]: <https://proceedings.neurips.cc/paper_files/paper/2025/hash/bc97207e3979d1cc23109db0be0e8ed2-Abstract-Conference.html>
+[owmmagent-code]: <https://github.com/HHYHRHY/OWMM-Agent>
+[owmmagent-project]: <https://hhyhrhy.github.io/owmm-agent-project/>
+[PAMMData26]: <https://huggingface.co/datasets/pamm-project/pamm-franka-simulation>
+[pezzato2026mobileactive]: <https://arxiv.org/abs/2507.17338>
+[pezzato2026mobileactive-proceedings]: <https://link.springer.com/chapter/10.1007/978-3-032-16955-6_21>
+[pi07_2026]: <https://arxiv.org/abs/2604.15483>
+[pi07_2026-project]: <https://www.pi.website/blog/pi07>
+[pi2025pi05]: <https://proceedings.mlr.press/v305/black25a.html>
+[pi2025pi05-code]: <https://github.com/Physical-Intelligence/openpi>
+[pi2025pi05-project]: <https://www.pi.website/blog/pi05>
+[pieri2026plami]: <https://arxiv.org/abs/2612.19034v1>
+[pieri2026plami-project]: <https://www.di.ens.fr/willow/research/plami/>
+[qiu2025orb]: <https://ieeexplore.ieee.org/abstract/document/11163954>
+[rahman2026quadruped]: <https://doi.org/10.1109/ACCESS.2026.3672605>
+[RCLongData26]: <https://huggingface.co/datasets/diqihe666/robocasa_long>
+[realbench]: <https://link.springer.com/chapter/10.1007/978-3-032-37422-6_36>
+[realbench-code]: <https://github.com/Sage-PhysicalAI/REAL>
+[realbench-project]: <https://sage-physicalai.github.io/REAL/>
+[ren2026any2act]: <https://arxiv.org/abs/2611.32353>
+[ren2026any2act-code]: <https://github.com/GalaxyGeneralRobotics/Any2Act>
+[ren2026any2act-project]: <https://any2act.github.io/>
+[ren2026atlas]: <https://arxiv.org/abs/2611.39194>
+[ren2026atlas-project]: <https://atlas-humanoid.github.io/>
+[rf250611916]: <https://arxiv.org/abs/2506.11916>
+[rf250611916-project]: <https://mimicrobotics.github.io/mimic-one/>
+[rf251117001]: <https://arxiv.org/abs/2511.17001v2>
+[rf260617200]: <https://arxiv.org/abs/2606.17200v1>
+[rf260705396]: <https://arxiv.org/abs/2607.05396v1>
+[rf260705396-project]: <https://alibaba-damo-academy.github.io/CamVLA/>
+[rf260918243]: <https://arxiv.org/abs/2609.18243v2>
+[rf261129913]: <https://arxiv.org/abs/2611.29913v1>
+[rfoaf]: <https://proceedings.mlr.press/v305/rana25a.html>
+[rfocvla]: <https://ojs.aaai.org/index.php/AAAI/article/download/38947/42909>
+[rfsrt]: <https://proceedings.mlr.press/v270/kim25a.html>
+[sandakalum2022motion]: <https://www.mdpi.com/2075-1702/10/2/97>
+[schuck2026smpc2rl]: <https://arxiv.org/abs/2608.12063>
+[schuck2026smpc2rl-project]: <https://pages.rai-inst.com/smpc2rl/>
+[schwarke2023curiosity]: <https://proceedings.mlr.press/v229/schwarke23a.html>
+[sec41arxiv260512347]: <https://arxiv.org/abs/2605.12347>
+[sec41arxiv260604463]: <https://arxiv.org/abs/2606.04463>
+[sec41arxiv260604463-project]: <https://wuzy2115.github.io/oscar-project-page/>
+[sec41arxiv261018835]: <https://arxiv.org/abs/2610.18835>
+[sec41arxiv261018835-code]: <https://github.com/robosimstudio/robosimstudio/tree/main>
+[sec41arxiv261018835-project]: <https://robosimstudio.github.io/>
+[sec41arxiv261210702]: <https://arxiv.org/abs/2612.10702>
+[sec41arxiv261221978]: <https://arxiv.org/abs/2612.21978>
+[sec41arxiv261223185]: <https://arxiv.org/abs/2612.23185>
+[sec41arxiv261223185-code]: <https://github.com/swjTheDad/HMH>
+[sec41arxiv261223185-project]: <https://swjthedad.github.io/hmh/>
+[sec41arxiv261228251]: <https://arxiv.org/abs/2612.28251>
+[sec41chen2026risc3d]: <https://arxiv.org/abs/2612.18343>
+[sec41chen2026risc3d-project]: <https://mlpchenxl.github.io/risc-3d/>
+[sec41he2025omnih2o]: <https://proceedings.mlr.press/v270/he25b.html>
+[sec41he2025omnih2o-code]: <https://github.com/LeCAR-Lab/human2humanoid>
+[sec41he2025omnih2o-project]: <https://omni.human2humanoid.com/>
+[sec41he2025omnih2o-dataset]: <https://cmu.box.com/s/kmayzq5ax2rxvwn97s0hzz0aq5vws9io>
+[sec41huang2026soma]: <https://proceedings.mlr.press/v306/huang26bh.html>
+[sec41huang2026soma-code]: <https://github.com/Wrioste/SoMA>
+[sec41huang2026soma-project]: <https://city-super.github.io/SoMA/>
+[sec41huang2026steadytray]: <https://arxiv.org/abs/2603.10306v1>
+[sec41huang2026steadytray-code]: <https://github.com/AllenHuangGit/steadytray>
+[sec41huang2026steadytray-project]: <https://steadytray.github.io/>
+[sec41kaifosh2025neuromotor]: <https://doi.org/10.1038/s41586-025-09255-w>
+[sec41ma2026humanvideos]: <https://arxiv.org/abs/2604.27621v1>
+[sec41ma2026humanvideos-project]: <https://github.com/IRMVLab/awesome-robot-learning-from-human-videos>
+[sec41ren2026real2gym]: <https://arxiv.org/abs/2609.37089>
+[sec41ren2026real2gym-code]: <https://github.com/real2gym/Real2Gym>
+[sec41ren2026real2gym-project]: <https://real2gym.github.io/>
+[sec41saggio2025glove]: <https://doi.org/10.3390/bios15100640>
+[sec41salter2024emg2pose]: <https://proceedings.neurips.cc/paper_files/paper/2024/hash/64f8884f6ba3d9ace5bb647c4f917896-Abstract-Datasets_and_Benchmarks_Track.html>
+[sec41salter2024emg2pose-code]: <https://github.com/facebookresearch/emg2pose>
+[sec41xia2026sage]: <https://arxiv.org/abs/2602.10116>
+[sec41xia2026sage-project]: <https://research.nvidia.com/labs/dir/sage/>
+[sec41xu2026aha3d]: <https://arxiv.org/abs/2612.15487>
+[sec41xu2026aha3d-project]: <https://kevinxu02.github.io/real2sim-indoor-site/aha3d/>
+[sec41ye2026pyramid]: <https://arxiv.org/abs/2607.24744v3>
+[sec41zhao2026halomi]: <https://arxiv.org/abs/2606.18772>
+[sec41zhao2026halomi-project]: <https://halomi-humanoid.github.io/>
+[sec42han2026champ]: <https://arxiv.org/abs/2611.30449v2>
+[sec42han2026champ-project]: <https://han-li-jun.github.io/CHAMP/index.html>
+[sec42liu2025rdt]: <https://proceedings.iclr.cc/paper_files/paper/2025/hash/49f80e4d2471ad4f2edf4f5f1ab62339-Abstract-Conference.html>
+[sec42liu2025rdt-code]: <https://github.com/thu-ml/RoboticsDiffusionTransformer>
+[sec42liu2025rdt-project]: <https://rdt-robotics.github.io/rdt-robotics/>
+[sec42liu2025rdt-state-vector]: <https://github.com/thu-ml/RoboticsDiffusionTransformer/blob/c15486674f6e6bc4599642c4f6f15e03ddd3d23c/configs/state_vec.py>
+[sec42zhang2026bsp]: <https://arxiv.org/abs/2611.22713v1>
+[sec45praxis2026]: <https://arxiv.org/abs/2609.30735>
+[sec45praxis2026-project]: <https://edem-ai.github.io/Praxis/>
+[sec45reenact2026]: <https://arxiv.org/abs/2612.01632>
+[sec45reenact2026-project]: <https://bigdraw.github.io/ReEnact/>
+[sec4baik2026simvla]: <https://arxiv.org/abs/2610.11248v1>
+[sec4baik2026simvla-project]: <https://kyounginbaik.github.io/simvla/>
+[sec4brohan2022rt1]: <https://roboticsproceedings.org/rss19/p025.html>
+[sec4brohan2022rt1-code]: <https://github.com/google-research/robotics_transformer>
+[sec4brohan2022rt1-project]: <https://robotics-transformer1.github.io/>
+[sec4cao2026holosoma]: <https://arxiv.org/abs/2611.40248v1>
+[sec4cao2026holosoma-code]: <https://github.com/amazon-far/holosoma>
+[sec4cao2026narcissus]: <https://arxiv.org/abs/2612.26114>
+[sec4cao2026narcissus-code]: <https://github.com/robota-ai/robota>
+[sec4cao2026narcissus-project]: <https://jin-cao-tma.github.io/narcissus/>
+[sec4chen2026supersuit]: <https://arxiv.org/abs/2603.06280>
+[sec4chi2023diffusionpolicy]: <https://www.roboticsproceedings.org/rss19/p026.html>
+[sec4chi2023diffusionpolicy-code]: <https://github.com/real-stanford/diffusion_policy>
+[sec4chi2023diffusionpolicy-project]: <https://diffusion-policy.cs.columbia.edu/>
+[sec4chi2024umi]: <https://www.roboticsproceedings.org/rss20/p045.html>
+[sec4chi2024umi-code]: <https://github.com/real-stanford/universal_manipulation_interface>
+[sec4chi2024umi-project]: <https://umi-gripper.github.io/>
+[sec4damen2018epickitchens]: <https://link.springer.com/article/10.1007/s11263-021-01531-2>
+[sec4damen2018epickitchens-dataset]: <https://epic-kitchens.github.io/>
+[sec4doshi2025crossformer]: <https://proceedings.mlr.press/v270/doshi25a.html>
+[sec4doshi2025crossformer-code]: <https://github.com/rail-berkeley/crossformer>
+[sec4doshi2025crossformer-project]: <https://crossformer-model.github.io/>
+[sec4engineai2026awakenhi]: <https://arxiv.org/abs/2611.26420>
+[sec4engineai2026awakenhi-project]: <https://engineai-robotics.github.io/Awaken-HI/>
+[sec4fan2023arctic]: <https://openaccess.thecvf.com/content/CVPR2023/papers/Fan_ARCTIC_A_Dataset_for_Dexterous_Bimanual_Hand-Object_Manipulation_CVPR_2023_paper.pdf>
+[sec4fan2023arctic-dataset]: <https://arctic.is.tue.mpg.de/>
+[sec4gonzalez2024visualservoing]: <https://www.mdpi.com/2218-6581/13/5/71>
+[sec4grauman2022ego4d]: <https://openaccess.thecvf.com/content/CVPR2022/papers/Grauman_Ego4D_Around_the_World_in_3000_Hours_of_Egocentric_Video_CVPR_2022_paper.pdf>
+[sec4grauman2022ego4d-dataset]: <https://ego4d-data.org/>
+[sec4grauman2024egoexo4d]: <https://openaccess.thecvf.com/content/CVPR2024/papers/Grauman_Ego-Exo4D_Understanding_Skilled_Human_Activity_from_First-_and_Third-Person_Perspectives_CVPR_2024_paper.pdf>
+[sec4grauman2024egoexo4d-project]: <https://ego-exo4d-data.org/>
+[sec4holom2026]: <https://arxiv.org/abs/2609.35709>
+[sec4hoque2025egodex]: <https://openreview.net/forum?id=FFxkFMU89E>
+[sec4hoque2025egodex-code]: <https://github.com/apple/ml-egodex>
+[sec4huang2026mobileumi]: <https://arxiv.org/abs/2605.20894v1>
+[sec4jang2026wtumi]: <https://arxiv.org/abs/2606.13232>
+[sec4jang2026wtumi-project]: <https://wt-umi.github.io/WTUMI/>
+[sec4jauhri2024actpermoma]: <https://ieeexplore.ieee.org/document/10610714/>
+[sec4jauhri2024actpermoma-code]: <https://github.com/pearl-robot-lab/ActPerMoMa>
+[sec4jauhri2024actpermoma-project]: <https://sites.google.com/view/actpermoma>
+[sec4kim2025openvla]: <https://proceedings.mlr.press/v270/kim25c.html>
+[sec4kim2025openvla-code]: <https://github.com/openvla/openvla>
+[sec4kim2025openvla-project]: <https://openvla.github.io/>
+[sec4kim2025parahome]: <https://openaccess.thecvf.com/content/CVPR2025/papers/Kim_ParaHome_Parameterizing_Everyday_Home_Activities_Towards_3D_Generative_Modeling_of_CVPR_2025_paper.pdf>
+[sec4kim2025parahome-dataset]: <https://jlogkim.github.io/parahome/>
+[sec4kumar2026momasplat]: <https://arxiv.org/abs/2611.08372v1>
+[sec4kumar2026momasplat-project]: <https://robin-lab.cs.utexas.edu/momasplat/>
+[sec4lambda02026]: <https://arxiv.org/abs/2610.18950v2>
+[sec4lambda02026-code]: <https://github.com/LambdaHumanoid/openlambda>
+[sec4lambda02026-project]: <https://lambdahumanoid.github.io/>
+[sec4li2023behavior1k]: <https://proceedings.mlr.press/v205/li23a>
+[sec4li2023behavior1k-code]: <https://github.com/StanfordVL/BEHAVIOR-1K>
+[sec4li2023behavior1k-benchmark]: <https://behavior.stanford.edu/>
+[sec4li2025clone]: <https://proceedings.mlr.press/v305/li25h.html>
+[sec4li2025clone-code]: <https://github.com/humanoid-clone/CLONE>
+[sec4li2025clone-project]: <https://humanoid-clone.github.io/>
+[sec4li2026omega0]: <https://arxiv.org/abs/2608.06375v2>
+[sec4li2026omega0-code]: <https://github.com/gentlefress/OMEGA-0>
+[sec4li2026omega0-project]: <https://gentlefress.github.io/OMEGA-0_page/>
+[sec4li2026omega0-dataset]: <https://huggingface.co/datasets/keycharon/omega-HOME>
+[sec4liu2022hoi4d]: <https://openaccess.thecvf.com/content/CVPR2022/papers/Liu_HOI4D_A_4D_Egocentric_Dataset_for_Category-Level_Human-Object_Interaction_CVPR_2022_paper.pdf>
+[sec4liu2022hoi4d-dataset]: <https://hoi4d.github.io/>
+[sec4liu2025dynamem]: <https://ieeexplore.ieee.org/abstract/document/11127619>
+[sec4liu2025dynamem-code]: <https://github.com/hello-robot/stretch_ai/blob/main/src/stretch/app/run_dynamem.py>
+[sec4liu2025dynamem-docs]: <https://github.com/hello-robot/stretch_ai/blob/main/docs/dynamem.md>
+[sec4liu2025dynamem-project]: <https://dynamem.github.io/>
+[sec4liu2026incom]: <https://arxiv.org/abs/2602.23024>
+[sec4liu2026incom-code]: <https://github.com/liujiahao2077/InCoM>
+[sec4liu2026incom-project]: <https://liujiahao2077.github.io/InCoM.github.io/>
+[sec4liu2026pixelumi]: <https://arxiv.org/abs/2611.03647v1>
+[sec4liu2026pixelumi-project]: <https://pixel-robot.com/pixel-umi>
+[sec4liu2026rdt2]: <https://proceedings.mlr.press/v306/liu26bx.html>
+[sec4liu2026rdt2-code]: <https://github.com/thu-ml/RDT2>
+[sec4liu2026rdt2-project]: <https://rdt-robotics.github.io/rdt2/>
+[sec4liu2026umr]: <https://arxiv.org/abs/2609.34256v2>
+[sec4liu2026umr-code]: <https://github.com/LiuSong-Scrat/UMR>
+[sec4liu2026umr-project]: <https://umr-wepvla.github.io/>
+[sec4mandlekar2023mimicgen]: <https://proceedings.mlr.press/v229/mandlekar23a.html>
+[sec4mandlekar2023mimicgen-code]: <https://github.com/NVlabs/mimicgen>
+[sec4mandlekar2023mimicgen-project]: <https://mimicgen.github.io/>
+[sec4nai2026humi]: <https://arxiv.org/abs/2602.06643v3>
+[sec4nai2026humi-project]: <https://humanoid-manipulation-interface.github.io/>
+[sec4oakink22024]: <https://openaccess.thecvf.com/content/CVPR2024/papers/Zhan_OAKINK2_A_Dataset_of_Bimanual_Hands-Object_Manipulation_in_Complex_Task_CVPR_2024_paper.pdf>
+[sec4oakink22024-dataset]: <https://oakink.net/v2/>
+[sec4octo2024]: <https://www.roboticsproceedings.org/rss20/p090.html>
+[sec4octo2024-code]: <https://github.com/octo-models/octo>
+[sec4octo2024-project]: <https://octo-models.github.io/>
+[sec4openx2024]: <https://ieeexplore.ieee.org/document/10611477/>
+[sec4openx2024-code]: <https://github.com/google-deepmind/open_x_embodiment>
+[sec4openx2024-project]: <https://robotics-transformer-x.github.io/>
+[sec4pertsch2025fast]: <https://roboticsproceedings.org/rss21/p012.html>
+[sec4pertsch2025fast-code]: <https://huggingface.co/physical-intelligence/fast/tree/main>
+[sec4pertsch2025fast-project]: <https://www.pi.website/research/fast>
+[sec4sener2022assembly101]: <https://openaccess.thecvf.com/content/CVPR2022/papers/Sener_Assembly101_A_Large-Scale_Multi-View_Video_Dataset_for_Understanding_Procedural_Activities_CVPR_2022_paper.pdf>
+[sec4sener2022assembly101-dataset]: <https://assembly-101.github.io/>
+[sec4vonhartz2025msg]: <https://arxiv.org/abs/2509.24956>
+[sec4wang2026embodiedgenv2]: <https://arxiv.org/abs/2607.07459>
+[sec4wang2026embodiedgenv2-code]: <https://github.com/HorizonRobotics/EmbodiedGen>
+[sec4wang2026embodiedgenv2-project]: <https://horizonrobotics.github.io/EmbodiedGen>
+[sec4wang2026embodiedgenv2-dataset]: <https://huggingface.co/datasets/HorizonRobotics/EmbodiedGenData>
+[sec4wang2026mof]: <https://arxiv.org/abs/2607.11884>
+[sec4wang2026mof-code]: <https://github.com/pointW/mofpo>
+[sec4wang2026mof-project]: <https://mofpo.github.io/>
+[sec4xiaomi2026robotics1]: <https://arxiv.org/abs/2607.15330v2>
+[sec4xiaomi2026robotics1-code]: <https://github.com/XiaomiRobotics/Xiaomi-Robotics-1>
+[sec4xiaomi2026robotics1-project]: <https://robotics.xiaomi.com/xiaomi-robotics-1.html>
+[sec4xiaomi2026robotics1-evaluation-script]: <https://github.com/XiaomiRobotics/Xiaomi-Robotics-1/blob/0dd7aef8dc87296246aae812a1f59ccb708e5546/eval_robocasa365/entry.py>
+[sec4yang2026panovla]: <https://arxiv.org/abs/2608.02257v1>
+[sec4ye2025lapa]: <https://proceedings.iclr.cc/paper_files/paper/2025/hash/45d74e190008c7bff2845ffc8e3facd3-Abstract-Conference.html>
+[sec4ye2025lapa-code]: <https://github.com/LatentActionPretraining/LAPA>
+[sec4ye2025lapa-project]: <https://latentactionpretraining.github.io/>
+[sec4yu2026egomi]: <https://doi.org/10.1109/ICRA57385.2026.11696886>
+[sec4yu2026egomi-project]: <https://egocentric-manipulation-interface.github.io/>
+[sec4zeng2025activeumi]: <https://doi.org/10.1109/ICRA57385.2026.11696372>
+[sec4zeng2025activeumi-project]: <https://activeumi.github.io/>
+[sec4zhao2023act]: <https://www.roboticsproceedings.org/rss19/p016.html>
+[sec4zhao2023act-code]: <https://github.com/tonyzhaozh/act>
+[sec4zhao2023act-project]: <https://tonyzhaozh.github.io/aloha/>
+[sec4zhao2026agile]: <https://arxiv.org/abs/2603.20147v1>
+[sec4zhao2026agile-code]: <https://github.com/nvidia-isaac/WBC-AGILE>
+[sec4zhou2026dexroam]: <https://arxiv.org/abs/2609.35761>
+[sec4zhou2026dexroam-code]: <https://github.com/zhourui9813/DexRoam-Policy-Training>
+[sec4zhou2026dexroam-project]: <https://dexroam.github.io/>
+[sec4zhu2026geohat]: <https://arxiv.org/abs/2606.13394v2>
+[sec4zhu2026geohat-code]: <https://github.com/XiangyuZhu0995/GeoHAT>
+[sec4zhu2026geohat-project]: <https://icr-lab.github.io/GeoHAT/>
+[sec4zitkovich2023rt2]: <https://proceedings.mlr.press/v229/zitkovich23a>
+[sec4zitkovich2023rt2-project]: <https://robotics-transformer2.github.io/>
+[sec5chen2026humego]: <https://arxiv.org/abs/2610.31166v2>
+[sec5chen2026humego-code]: <https://github.com/crystalccy1/MemoryBeforeGoal>
+[sec5chen2026humego-project]: <https://memory-before-goal.github.io/>
+[sec5chen2026humego-dataset]: <https://huggingface.co/collections/ChenyuanC/humego-6ada5cbea74d4cc678c91c68>
+[sec5chen2026robocasamem]: <https://arxiv.org/abs/2611.06475v1>
+[sec5chen2026robocasamem-code]: <https://github.com/SiHhangChen/RoboCasa-Mem>
+[sec5chen2026robocasamem-project]: <https://sihhangchen.github.io/RoboCasa-Mem/>
+[sec5chen2026robocasamem-dataset]: <https://modelscope.cn/datasets/ouhebai/RoboCasa-Mem>
+[sec5fu2026humano]: <https://arxiv.org/abs/2611.41337v1>
+[sec5fu2026humano-code]: <https://github.com/Symbiosis-Robotics/HUMANO>
+[sec5fu2026humano-project]: <https://symbiosis-robotics.github.io/HUMANO/>
+[sec5fu2026humano-dataset]: <https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO>
+[sec5gao2026ebench]: <https://arxiv.org/abs/2606.18239v3>
+[sec5gao2026ebench-code]: <https://github.com/Sage-PhysicalAI/EBench>
+[sec5gao2026ebench-project]: <https://sage-physicalai.github.io/EBench-home/>
+[sec5gao2026ebench-dataset]: <https://huggingface.co/datasets/InternRobotics/EBench-Dataset>
+[sec5guo2026humanoiddojo]: <https://arxiv.org/abs/2612.11989v1>
+[sec5guo2026humanoiddojo-code]: <https://github.com/HumanoidDojo/HumanoidDojo-Benchmark>
+[sec5guo2026humanoiddojo-project]: <https://humanoiddojo.github.io/>
+[sec5guo2026humanoiddojo-dataset]: <https://huggingface.co/datasets/HumanoidLab/HumanoidDojo>
+[sec5guo2026humanoiddojo-benchmark]: <https://humanoiddojo.github.io/leaderboard/>
+[sec5jaafar2024lambda]: <https://arxiv.org/abs/2412.05313>
+[sec5jaafar2024lambda-code]: <https://github.com/h2r/LAMBDA>
+[sec5jaafar2024lambda-project]: <https://lambdabenchmark.github.io/>
+[sec5jauhri2026wholemoma]: <https://arxiv.org/abs/2604.12509v1>
+[sec5jauhri2026wholemoma-project]: <https://sites.google.com/view/whole-moma>
+[sec5li2026coordex]: <https://arxiv.org/abs/2606.23680>
+[sec5li2026rmmbench]: <https://arxiv.org/abs/2610.05414>
+[sec5li2026rmmbench-code]: <https://github.com/mxxq-stack/RMMBench>
+[sec5li2026rmmbench-benchmark]: <https://mxxq-stack.github.io/rmmbench-project/>
+[sec5long2026qlmbench]: <https://arxiv.org/abs/2611.24011v1>
+[sec5long2026qlmbench-code]: <https://github.com/AIGeeksGroup/WAM-Policy>
+[sec5long2026qlmbench-project]: <https://aigeeksgroup.github.io/WAM-Policy/>
+[sec5long2026qlmbench-dataset]: <https://huggingface.co/datasets/AIGeeksGroup/QLM-Bench>
+[sec5long2026qlmbench-benchmark]: <https://github.com/AIGeeksGroup/WAM-Policy/tree/qlm-bench>
+[sec5nasiriany2026robocasa365]: <https://proceedings.iclr.cc/paper_files/paper/2026/hash/a05003fdb1e9562ab0c0a9719ea4de10-Abstract-Conference.html>
+[sec5nasiriany2026robocasa365-code]: <https://github.com/robocasa/robocasa>
+[sec5nasiriany2026robocasa365-project]: <https://robocasa.ai/>
+[sec5nasiriany2026robocasa365-benchmark]: <https://robocasa.ai/leaderboard.html>
+[sec5sferrazza2024humanoidbench]: <https://www.roboticsproceedings.org/rss20/p061.html>
+[sec5sferrazza2024humanoidbench-code]: <https://github.com/carlosferrazza/humanoid-bench>
+[sec5sferrazza2024humanoidbench-benchmark]: <https://humanoid-bench.github.io/>
+[sec5shukla2025maniskillhab]: <https://proceedings.iclr.cc/paper_files/paper/2025/hash/27aa3a0e6d63db269977bb2df5607cb8-Abstract-Conference.html>
+[sec5shukla2025maniskillhab-code]: <https://github.com/arth-shukla/mshab>
+[sec5shukla2025maniskillhab-benchmark]: <https://arth-shukla.github.io/mshab/>
+[sec5song2026pamm]: <https://arxiv.org/abs/2612.02116v1>
+[sec5song2026pamm-code]: <https://github.com/HCPLab-SYSU/PAMM>
+[sec5song2026pamm-project]: <https://hcplab-sysu.github.io/PAMM/>
+[sec5song2026pamm-benchmark]: <https://github.com/HCPLab-SYSU/PAMM/blob/main/benchmark/README.md>
+[sec5sun2026maniparena]: <https://arxiv.org/abs/2603.28545v2>
+[sec5sun2026maniparena-code]: <https://github.com/maniparena/maniparena-repo>
+[sec5sun2026maniparena-benchmark]: <https://github.com/maniparena/maniparena-sim>
+[sec5volovikov2026mikasarobommm]: <https://arxiv.org/abs/2611.41642v1>
+[sec5volovikov2026mikasarobommm-code]: <https://github.com/jezvgg/MIKASA-Robo-MMM>
+[sec5volovikov2026mikasarobommm-project]: <https://mikasa-robo-mmm.github.io/>
+[sec5wang2026humanoidarena]: <https://arxiv.org/abs/2606.17833v1>
+[sec5wang2026humanoidarena-code]: <https://github.com/William-wAng618/HumanoidArena>
+[sec5wang2026humanoidarena-project]: <https://humanoidarena.github.io/>
+[sec5wang2026humanoidarena-dataset]: <https://www.modelscope.cn/datasets/Twang2026/HumanoidArenaV3.1>
+[sec5wang2026locomanilab]: <https://arxiv.org/abs/2610.30876v4>
+[sec5wang2026locomanilab-code]: <https://github.com/Gamma-Robot/LocoManiLab>
+[sec5wang2026locomanilab-project]: <https://locomanilab.github.io/>
+[sec5wang2026locomanilab-dataset]: <https://huggingface.co/datasets/GammaRobotics/LocoManiLab>
+[sec5wang2026mobilemanibench]: <https://link.springer.com/chapter/10.1007/978-3-032-37359-5_14>
+[sec5wang2026mobilemanibench-code]: <https://github.com/DexHand/MobileManiBench>
+[sec5wang2026mobilemanibench-project]: <https://dexhand.github.io/MobileManiBench/>
+[sec5wang2026mobilemanibench-dataset]: <https://huggingface.co/datasets/arnoldland/MobileManiBench/tree/main>
+[sec5wang2026odyssey]: <https://ojs.aaai.org/index.php/AAAI/article/download/38927/42889>
+[sec5wang2026odyssey-project]: <https://kaijwang.github.io/odyssey.github.io/>
+[sec5wei2026simple]: <https://arxiv.org/abs/2606.08278v2>
+[sec5wei2026simple-code]: <https://github.com/physical-superintelligence-lab/SIMPLE>
+[sec5wei2026simple-project]: <https://psi-lab.ai/SIMPLE/>
+[sec5wei2026simple-dataset]: <https://huggingface.co/datasets/USC-PSI-Lab/psi-data/tree/main/simple-eval>
+[sec5yang2026zerohlm]: <https://arxiv.org/abs/2610.35075v1>
+[sec5yang2026zerohlm-code]: <https://github.com/BIGAI-General-Vision-Lab/Zero-HLM>
+[sec5yang2026zerohlm-project]: <https://young-bit.github.io/zero-hlm/>
+[sec5yang2026zerohlm-dataset]: <https://huggingface.co/datasets/YDY0427/Zero-HLM-Bench>
+[sec5yin2026robocoliseum]: <https://arxiv.org/abs/2611.27042v2>
+[sec5yin2026robocoliseum-project]: <https://robocoliseum.ai/>
+[sec5yin2026robocoliseum-benchmark]: <https://robocoliseum.ai/leaderboard?season=season2&model_type=all&metric=overall>
+[sec5zhang2025m3bench]: <https://arxiv.org/abs/2410.06678>
+[sec5zhang2025m3bench-code]: <https://github.com/TooSchoolForCool/M3Bench>
+[sec5zhang2025m3bench-project]: <https://zeyuzhang.com/papers/m3bench/>
+[sec5zhang2025m3bench-dataset]: <https://huggingface.co/datasets/M3Bench/M3Bench>
+[sec5zhang2026bigym2]: <https://arxiv.org/abs/2610.07594v3>
+[sec5zhang2026bigym2-code]: <https://github.com/swirl-uk/BiGym2>
+[sec5zhang2026bigym2-project]: <https://bigym2.github.io/>
+[sec5zhang2026bigym2-dataset]: <https://huggingface.co/datasets/SWIRL-Lab/bigym-g1-native60>
+[sec5zhang2026modesuite]: <https://doi.org/10.1109/LRA.2026.3683316>
+[sec5zhang2026modesuite-code]: <https://github.com/carolzyy/MoDeSuite>
+[sec5zhang2026modesuite-project]: <https://sites.google.com/view/modesuite/home>
+[sec5zhu2026locoman]: <https://arxiv.org/abs/2612.01678v2>
+[sec5zhu2026locoman-code]: <https://github.com/LocoManBench/LocoMan>
+[sec5zhu2026locoman-project]: <https://zhutengjie.github.io/LocoMan_page/>
+[sec5zhu2026locoman-dataset]: <https://huggingface.co/datasets/Zhutengjie/LocoMan>
+[sec5zuo2026humanoidworld]: <https://arxiv.org/abs/2612.11498v1>
+[sec5zuo2026humanoidworld-project]: <https://humanoidworld.github.io/>
+[sec6burgess2023otm]: <https://doi.org/10.1109/ICRA48891.2023.10161021>
+[sec6chang2025partnr]: <https://openreview.net/pdf/4bb6ff694eaca45e88773722cf73178602665bfd.pdf>
+[sec6chang2025partnr-code]: <https://github.com/facebookresearch/partnr-planner>
+[sec6chang2025partnr-benchmark]: <https://aihabitat.org/partnr/>
+[sec6ehsani2021manipulathor]: <https://openaccess.thecvf.com/content/CVPR2021/papers/Ehsani_ManipulaTHOR_A_Framework_for_Visual_Object_Manipulation_CVPR_2021_paper.pdf>
+[sec6ehsani2021manipulathor-code]: <https://github.com/allenai/manipulathor>
+[sec6ehsani2021manipulathor-benchmark]: <https://prior.allenai.org/projects/manipulathor>
+[sec6gan2021tdw]: <https://doi.org/10.1109/ICRA46639.2022.9812329>
+[sec6gan2021tdw-code]: <https://github.com/chuangg/tdw-transport-challenge>
+[sec6jang2026humanoidtoolbench]: <https://arxiv.org/abs/2610.02089v1>
+[sec6jang2026humanoidtoolbench-code]: <https://github.com/SNU-PI/HumanoidToolBench>
+[sec6jang2026humanoidtoolbench-dataset]: <https://huggingface.co/datasets/snupilab/humanoidtoolbench-teleop>
+[sec6jang2026humanoidtoolbench-benchmark]: <https://snu-pi.github.io/HumanoidToolBench/>
+[sec6kachaev2025kitchenr]: <https://link.springer.com/article/10.1134/S1064562425700450>
+[sec6mao2026robotagentbench]: <https://arxiv.org/abs/2610.34649v1>
+[sec6mao2026robotagentbench-code]: <https://github.com/AetherLabsAI/RobotAgentBench>
+[sec6mao2026robotagentbench-dataset]: <https://huggingface.co/datasets/AetherLabs-AI/RobotAgentBench-assets>
+[sec6mao2026robotagentbench-benchmark]: <https://aetherlabsai.github.io/RobotAgentBench/>
+[sec6puig2024habitat3]: <https://openreview.net/pdf/f39a778d333fd408d9ee2e84ba1aa9a9fad05470.pdf>
+[sec6puig2024habitat3-code]: <https://github.com/facebookresearch/habitat-lab>
+[sec6puig2024habitat3-benchmark]: <https://aihabitat.org/habitat3/>
+[sec6szot2021habitat2]: <https://proceedings.neurips.cc/paper_files/paper/2021/hash/021bbc7ee20b71134d53e20206bd6feb-Abstract.html>
+[sec6szot2021habitat2-code]: <https://github.com/facebookresearch/habitat-lab>
+[sec6szot2021habitat2-benchmark]: <https://aihabitat.org/docs/habitat-lab/habitat2>
+[sec6wang2024grutopia]: <https://arxiv.org/abs/2407.10943v1>
+[sec6wang2024grutopia-code]: <https://github.com/Sage-PhysicalAI/InternUtopia>
+[sec6wang2024grutopia-benchmark]: <https://internutopia.github.io/>
+[sec6yin2026geniesim]: <https://arxiv.org/abs/2601.02078v4>
+[sec6yin2026geniesim-code]: <https://github.com/AgibotTech/genie_sim>
+[sec6yin2026geniesim-project]: <https://agibot-world.com/genie-sim>
+[sec6zhang2025momakitchen]: <https://openaccess.thecvf.com/content/ICCV2025/papers/Zhang_MoMa-Kitchen_A_100K_Benchmark_for_Affordance-Grounded_Last-Mile_Navigation_in_Mobile_ICCV_2025_paper.pdf>
+[sec6zhang2025momakitchen-code]: <https://github.com/MoMaKitchen/MoMaKitchen>
+[sec6zhang2025momakitchen-dataset]: <https://huggingface.co/datasets/IPEC-COMMUNITY/MoMa-Kitchen-Data>
+[sec6zhang2025momakitchen-benchmark]: <https://momakitchen.github.io/>
+[seraji1998unified]: <https://journals.sagepub.com/doi/10.1177/027836499801700201>
+[serf]: <https://arxiv.org/abs/2606.12956>
+[serf-code]: <https://github.com/ExistentialRobotics/SERF-VLA>
+[serf-project]: <https://existentialrobotics.org/serf/>
+[shao2025large]: <https://arxiv.org/abs/2508.13073v3>
+[shi2025hirobot]: <https://proceedings.mlr.press/v267/shi25d.html>
+[shi2025hirobot-project]: <https://www.pi.website/research/hirobot>
+[shi2026maestro]: <https://maestro-robot.github.io/static/Maestro.pdf?v=ee933c58>
+[shi2026maestro-code]: <https://github.com/penn-pal-lab/maestro>
+[shi2026maestro-project]: <https://maestro-robot.github.io/>
+[sleiman2021unifiedmpc]: <https://doi.org/10.1109/LRA.2021.3068908>
+[sleiman2023versatile]: <https://doi.org/10.1126/scirobotics.adg5014>
+[song2026mobilerua]: <https://arxiv.org/abs/2612.14377v2>
+[song2026mobilerua-code]: <https://github.com/kaname-madoka18/MobileRUA>
+[song2026mobilerua-project]: <https://kaname-madoka18.github.io/mobilerua-page/>
+[song2026mobilerua-dataset]: <https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset>
+[song2026rapid]: <https://arxiv.org/abs/2611.41658>
+[song2026rapid-project]: <https://song-kun.github.io/RAPID/>
+[stulp2012arplace]: <https://doi.org/10.1613/jair.3451>
+[su2026dspv2]: <https://arxiv.org/abs/2509.16063>
+[su2026dspv2-code]: <https://github.com/Selen-Suyue/DSPv2>
+[su2026dspv2-project]: <https://selen-suyue.github.io/DSPv2Net/>
+[sun2024optimizing]: <https://arxiv.org/abs/2409.14615>
+[sundaresan2026homer]: <https://arxiv.org/abs/2506.01185>
+[sundaresan2026homer-code]: <https://github.com/priyasundaresan/homer>
+[sundaresan2026homer-project]: <https://homer-manip.github.io/>
+[tang2026pear]: <https://arxiv.org/abs/2611.18562v2>
+[tang2026pear-code]: <https://github.com/mit-han-lab/pear>
+[tblattach2023]: <https://doi.org/10.1109/ICRA48891.2023.10160633>
+[tblattach2023-dataset]: <https://www.tu-ilmenau.de/neurob/data-sets-code/attach-dataset>
+[tblbrmdata2024]: <https://github.com/Louis-ZhangLe/BRMData>
+[tblcore4d2025]: <https://openaccess.thecvf.com/content/CVPR2025/html/Liu_CORE4D_A_4D_Human-Object-Human_Interaction_Dataset_for_Collaborative_Object_REarrangement_CVPR_2025_paper.html>
+[tblcore4d2025-dataset]: <https://core4d.github.io/>
+[tblegoemg2026]: <https://arxiv.org/abs/2605.05712v2>
+[tblegoemg2026-dataset]: <https://zhenqis123.github.io/egoemg-site/>
+[tblegoexplorer2026]: <https://arxiv.org/abs/2610.18872v1>
+[tblegoexplorer2026-code]: <https://github.com/InternRobotics/EgoExplorer>
+[tblegoexplorer2026-dataset]: <https://huggingface.co/datasets/InternRobotics/EgoExplorer>
+[tblgrab2020]: <https://arxiv.org/abs/2008.11200>
+[tblgrab2020-code]: <https://github.com/otaheri/GRAB>
+[tblgrab2020-project]: <https://grab.is.tue.mpg.de/>
+[tblhandumi2026]: <https://arxiv.org/abs/2611.22146v1>
+[tblhandumi2026-project]: <https://murobotics.ai/research/handumi>
+[tblholoassist2023]: <https://openaccess.thecvf.com/content/ICCV2023/html/Wang_HoloAssist_an_Egocentric_Human_Interaction_Dataset_for_Interactive_AI_Assistants_ICCV_2023_paper.html>
+[tblholoassist2023-dataset]: <https://holoassist.github.io/>
+[tblhumancoin2026]: <https://arxiv.org/abs/2611.26434>
+[tblhumancoin2026-dataset]: <https://flagopen.github.io/HumanCOIN/>
+[tblindustreal2024]: <https://openaccess.thecvf.com/content/WACV2024/html/Schoonbeek_IndustReal_A_Dataset_for_Procedure_Step_Recognition_Handling_Execution_Errors_WACV_2024_paper.html>
+[tblindustreal2024-dataset]: <https://github.com/TimSchoonbeek/IndustReal>
+[tblmaniparena2026]: <https://huggingface.co/datasets/ManipArena/maniparena-dataset>
+[tblmeccanoMultimodal2023]: <https://doi.org/10.1016/j.cviu.2023.103764>
+[tblmeccanoMultimodal2023-dataset]: <https://iplab.dmi.unict.it/MECCANO/>
+[tblnymeriaplus2026]: <https://arxiv.org/abs/2603.18496v1>
+[tblnymeriaplus2026-code]: <https://github.com/facebookresearch/nymeria_dataset>
+[tblnymeriaplus2026-dataset]: <https://explorer.projectaria.com/nymeria>
+[tblprimebot2026]: <https://arxiv.org/abs/2609.03591>
+[tblprimebot2026-dataset]: <https://huggingface.co/datasets/challenge-2026/challenge_data>
+[tblsim210714483]: <https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/eda80a3d5b344bc40f3bc04f65b7a357-Paper-round2.pdf>
+[tblsim210714483-code]: <https://github.com/mani-skill/ManiSkill>
+[tblsim230204659]: <https://openreview.net/pdf?id=b_CQDy9vrD1>
+[tblsim230204659-project]: <https://maniskill2.github.io/>
+[tblsim240602523]: <https://www.roboticsproceedings.org/rss20/p050.pdf>
+[tblsim240602523-project]: <https://robocasa.ai/>
+[tblsim241024185]: <https://ieeexplore.ieee.org/abstract/document/11127809>
+[tblsim241024185-project]: <https://dexmimicgen.github.io/>
+[tblsim250104595]: <https://openaccess.thecvf.com/content/CVPR2025/html/Wang_MobileH2R_Learning_Generalizable_Human_to_Mobile_Robot_Handover_Exclusively_from_CVPR_2025_paper.html>
+[tblsim250104595-project]: <https://mobileh2r.github.io/>
+[tblsim251110276]: <https://arxiv.org/abs/2511.10276>
+[tblsim251110276-project]: <https://emb-ai.github.io/RoboBenchMart/>
+[tblsim260412565]: <https://openaccess.thecvf.com/content/CVPR2026/html/Niu_Scalable_Trajectory_Generation_for_Whole-Body_Mobile_Manipulation_CVPR_2026_paper.html>
+[tblsim260412565-project]: <https://automoma.pages.dev/>
+[tblsim260527724]: <https://arxiv.org/abs/2605.27724>
+[tblsim260527724-project]: <https://humanoidmimicgen.github.io/>
+[tblsim260601458]: <https://arxiv.org/abs/2606.01458>
+[tblsim260601458-project]: <https://hojjunekim.github.io/legs/>
+[tblsim260605160]: <https://arxiv.org/abs/2606.05160>
+[tblsim260605160-project]: <https://research.nvidia.com/labs/dair/grail/>
+[tblsim260608548]: <https://arxiv.org/abs/2606.08548>
+[tblsim260608548-project]: <https://oasis-humanoid.github.io/>
+[tblsim261136260]: <https://arxiv.org/abs/2611.36260>
+[tblsim261136260-project]: <https://guanyucai-sjtu.github.io/huscale-project-page/>
+[tblsim261137700]: <https://arxiv.org/abs/2611.37700>
+[tblsim261137700-project]: <https://roboparty.github.io/RoboHome/>
+[tblwbdatasets2026]: <https://wb-wam.github.io/>
+[tblwbdatasets2026-dataset]: <https://huggingface.co/datasets/WB-WAM/Self-Collected>
+[tessler2024maskedmimic]: <https://doi.org/10.1145/3687951>
+[tessler2024maskedmimic-code]: <https://github.com/NVlabs/ProtoMotions>
+[thakar2023survey]: <https://doi.org/10.1115/1.4054611>
+[torne2026mem]: <https://arxiv.org/abs/2603.03596v2>
+[torne2026mem-project]: <https://www.pi.website/research/memory>
+[trilbm2025careful]: <https://doi.org/10.1126/scirobotics.aea6201>
+[tu2026sgvla]: <https://arxiv.org/abs/2603.22760>
+[tu2026sgvla-code]: <https://github.com/TRS07170/SG-VLA>
+[tu2026sgvla-project]: <https://trs07170.github.io/SG-VLA/>
+[WANDAData26]: <https://huggingface.co/datasets/LeCAR-Lab/Wanda>
+[wang2025doorbot]: <https://doi.org/10.1109/ICRA55743.2025.11128394>
+[wang2025doorbot-code]: <https://github.com/TX-Leo/DoorBot>
+[wang2026egotrack]: <https://arxiv.org/abs/2612.25410>
+[wang2026hwm0]: <https://arxiv.org/abs/2612.24933>
+[wang2026hwm0-code]: <https://github.com/HorizonRobotics/HWM>
+[wang2026hwm0-project]: <https://horizonrobotics.github.io/HWM/>
+[wei2026psi0]: <https://arxiv.org/abs/2603.12263>
+[wei2026psi0-code]: <https://github.com/physical-superintelligence-lab/Psi0>
+[wei2026psi0-project]: <https://psi-lab.ai/Psi0>
+[wei2026psi0-proceedings]: <https://roboticsproceedings.org/rss22/p021.html>
+[wei2026xpace]: <https://arxiv.org/abs/2609.17372v1>
+[wei2026xpace-project]: <https://xpeng-robotics.github.io/xpace/>
+[wu2025momanipvla]: <https://ieeexplore.ieee.org/abstract/document/11093909>
+[wu2025momanipvla-project]: <https://gary3410.github.io/momanipVLA/>
+[wu2025moto]: <https://proceedings.mlr.press/v305/wu25c.html>
+[wu2025moto-project]: <https://gary3410.github.io/MoTo/>
+[wu2026diffgr00t]: <https://arxiv.org/abs/2611.32665>
+[xia2021relmogen]: <https://ieeexplore.ieee.org/document/9561315/>
+[xia2021relmogen-project]: <https://svl.stanford.edu/projects/relmogen/>
+[xu2026emelia]: <https://arxiv.org/abs/2612.16207>
+[xu2026emelia-code]: <https://github.com/Nangongyeee/Emelia>
+[xu2026emelia-project]: <https://nangongyeee.github.io/Emelia/>
+[xu2026hommi]: <https://roboticsproceedings.org/rss22/p205.html>
+[xu2026hommi-code]: <https://github.com/xxm19/hommi>
+[xu2026hommi-project]: <https://hommi-robot.github.io/>
+[yamamoto1994coordinating]: <https://doi.org/10.1109/9.293207>
+[yang2024harmonicmm]: <https://doi.org/10.1109/IROS58592.2024.10802201>
+[yang2024harmonicmm-code]: <https://github.com/RchalYang/harmonic_mobile_manipulation>
+[yang2024harmonicmm-project]: <https://rchalyang.github.io/HarmonicMM/>
+[yang2026beyondego]: <https://arxiv.org/abs/2611.27047>
+[yao2026ebench]: <https://arxiv.org/abs/2610.35832>
+[yao2026ebench-project]: <https://sage-physicalai.github.io/EBench-Astra-Tech-Report/>
+[yenamandra2023homerobot]: <https://proceedings.mlr.press/v229/yenamandra23a.html>
+[yenamandra2023homerobot-code]: <https://github.com/facebookresearch/home-robot>
+[yenamandra2023homerobot-project]: <https://home-robot-ovmm.github.io/>
+[yenamandra2023homerobot-benchmark]: <https://aihabitat.org/challenge/2023_homerobot_ovmm/>
+[yenamandra2024towardsopenworld]: <https://arxiv.org/abs/2407.06939>
+[you2026kairos32]: <https://arxiv.org/abs/2612.00978>
+[you2026kairos32-project]: <https://kairos-agi.github.io/kairos32_website/>
+[yu2026dmzero]: <https://arxiv.org/abs/2602.14974>
+[yu2026dmzero-code]: <https://github.com/Dexmal/dexbotic>
+[yu2026dmzero-project]: <https://dev.dexmal.com/product/dm0>
+[yu2026doordiffusion]: <https://arxiv.org/abs/2605.15352>
+[yu2026efficientvla]: <https://ieeexplore.ieee.org/abstract/document/11692675/authors>
+[yu2026walloss05]: <https://arxiv.org/abs/2605.30877>
+[yu2026walloss05-code]: <https://github.com/X-Square-Robot/wall-x>
+[yu2026walloss05-project]: <https://x2robot.com/en/oss>
+[zhang2024gamma]: <https://arxiv.org/abs/2309.15459>
+[zhang2024gamma-code]: <https://github.com/user432/gamma>
+[zhang2024gamma-project]: <https://pku-epic.github.io/GAMMA/>
+[zhang2025falcon]: <https://proceedings.mlr.press/v331/zhang26a.html>
+[zhang2025falcon-code]: <https://github.com/LeCAR-Lab/FALCON>
+[zhang2025falcon-project]: <https://lecar-lab.github.io/falcon-humanoid/>
+[zhang2025leggeddoors]: <https://proceedings.mlr.press/v270/zhang25g.html>
+[zhang2026astra]: <https://arxiv.org/abs/2609.24170v3>
+[zhang2026astra-code]: <https://github.com/RoboProbe/RoboProbe>
+[zhang2026astra-project]: <https://roboprobe.org/blog/gpt-6-astra-eval/>
+[zhang2026fwbcvla]: <https://arxiv.org/abs/2609.03889>
+[zhang2026fwbcvla-project]: <https://ytydt-reuz.github.io/FWBC-VLA/>
+[zhang2026latent]: <https://arxiv.org/abs/2603.12686>
+[zhang2026sumo]: <https://arxiv.org/abs/2604.08508>
+[zhang2026sumo-code]: <https://github.com/rai-opensource/sumo>
+[zhang2026sumo-project]: <https://sumo.rai-inst.com/>
+[zhang2026wbrsi]: <https://arxiv.org/abs/2611.41697>
+[zhang2026wbrsi-project]: <https://ytydt-reuz.github.io/WB-RSI-Website/>
+[zhao2025generalizable]: <https://arxiv.org/abs/2510.21121>
+[zhao2025generalizable-project]: <https://codemasterzhao.github.io/GSL/>
+[zhao2026ctrlf]: <https://arxiv.org/abs/2611.05507v1>
+[zhao2026ctrlf-project]: <https://forcectrl.github.io/forcectrl.github.io>
+[zhou2019continuity]: <https://openaccess.thecvf.com/content_CVPR_2019/papers/Zhou_On_the_Continuity_of_Rotation_Representations_in_Neural_Networks_CVPR_2019_paper.pdf>
+[zhou2019continuity-code]: <https://github.com/papagina/RotationContinuity>
+[zhou2019continuity-project]: <https://zhouyisjtu.github.io/project_rotation/rotation.html>
+[zhu2025relic]: <https://proceedings.mlr.press/v305/zhu25a.html>
+[zhu2025relic-code]: <https://github.com/rai-opensource/relic>
+[zhu2025relic-project]: <https://relic-locoman.github.io/>
+[zou2026forpc]: <https://arxiv.org/abs/2611.08664v1>
+[zou2026forpc-project]: <https://roboforpc.github.io/>

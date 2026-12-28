@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.37522">Survey&nbsp;paper</a> &nbsp;·&nbsp;
-  <a href="https://captain-robotics.github.io/mobile-manipulation-survey/">Project&nbsp;website</a> &nbsp;·&nbsp;
-  <a href="../collection/">Survey&nbsp;references</a>
+  <a href="https://arxiv.org/abs/2612.37522">arXiv</a> ·
+  <a href="https://captain-robotics.github.io/mobile-manipulation-survey/">Website</a>&nbsp;·&nbsp;<a href="../">GitHub</a> ·
+  <a href="../collection/">References</a>
 </p>
 
 <a name="topics"></a>
@@ -30,7 +30,7 @@
 
 <a name="recent"></a>
 
-## 🆕 Weekly Updates &nbsp;<sub><sup>Dec&nbsp;21–&#8288;25,&nbsp;2026&nbsp;·&nbsp;60&nbsp;papers</sup></sub>
+## 🆕 Weekly Updates &nbsp;<sub><sup>Dec&nbsp;21–&#8288;25,&nbsp;2026&nbsp;·&nbsp;60&nbsp;news</sup></sub>
 
 ### 📚 1. Surveys &nbsp;`2`
 

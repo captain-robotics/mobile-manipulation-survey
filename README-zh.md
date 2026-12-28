@@ -23,7 +23,8 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh" title="项目网站">官网</a></strong>&#8196;·&#8196;<a href="./README.md" title="English">EN</a>&#8196;·&#8196;<a href="https://arxiv.org/abs/2612.37522">arXiv</a>&#8196;·&#8196;<a href="#论文清单" title="论文清单">文献</a>&#8196;·&#8196;<a href="#引用">Citation</a>&#8196;·&#8196;<a href="#联系我们" title="联系我们">联系</a>
+  <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/?lang=zh" title="项目网站">官网</a></strong> · <a href="./README.md" title="English">EN</a> · <a href="https://arxiv.org/abs/2612.37522">arXiv</a> · <a href="#引用">引用</a> · <a href="#联系我们" title="联系我们">联系</a> ·
+  <a href="./awesome/">Awesome&nbsp;论&#8288;文&#8288;库</a>&nbsp;·&nbsp;<a href="./collection/">综&#8288;述&#8288;参&#8288;考&#8288;文&#8288;献</a> · <a href="#论文清单">主题</a>
 </p>
 
 <p align="center">
@@ -174,7 +175,7 @@
 
 ## 论文清单
 
-[**全部 575 条参考文献**](https://github.com/captain-robotics/mobile-manipulation-survey/tree/main/collection) · [按综述章节查阅](https://github.com/captain-robotics/mobile-manipulation-survey/blob/main/collection/README.md#contents)
+[Awesome 论文库](./awesome/) · [综述参考文献](./collection/) · [按综述章节查阅](./collection/README.md#contents)
 
 | 主题 | 阅读清单 |
 | --- | --- |

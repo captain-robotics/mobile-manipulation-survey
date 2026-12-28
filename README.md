@@ -23,9 +23,8 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/">Project&nbsp;website</a></strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="./README-zh.md">中文版</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://arxiv.org/abs/2612.37522">arXiv</a>
-  &emsp;
-  <a href="#paper-list">Paper&nbsp;list</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#citation">Citation</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contact">Contact</a>
+  <strong><a href="https://captain-robotics.github.io/mobile-manipulation-survey/">Website</a></strong> · <a href="./README-zh.md">中文</a> · <a href="https://arxiv.org/abs/2612.37522">arXiv</a> · <a href="#citation">Cite</a> · <a href="#contact">Contact</a> ·
+  <a href="./awesome/">Awesome&nbsp;Papers</a>&nbsp;·&nbsp;<a href="./collection/">References</a> · <a href="#paper-list">Topics</a>
 </p>
 
 <p align="center">
@@ -176,7 +175,7 @@
 
 ## Paper list
 
-[**All 575 references**](https://github.com/captain-robotics/mobile-manipulation-survey/tree/main/collection) · [Browse by section](https://github.com/captain-robotics/mobile-manipulation-survey/blob/main/collection/README.md#contents)
+[Awesome Papers](./awesome/) · [Survey References](./collection/) · [Browse by section](./collection/README.md#contents)
 
 | Topic | Reading list |
 | --- | --- |

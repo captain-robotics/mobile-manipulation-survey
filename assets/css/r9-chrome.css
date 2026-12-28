@@ -1056,13 +1056,30 @@ html[data-theme="dark"] .games-home .games-eyebrow-title::before {
   .star-link:hover .star-icon svg { transform: scale(1.15); }
 }
 
-/* Keep BibTeX and the Star link together on narrow screens. */
-@media (max-width: 519.98px) {
+/* Tighten the single row before splitting it on phones. */
+@media (min-width: 680px) and (max-width: 859.98px) {
+  #coverHero .cover-actions.cover-actions { gap: 6px; }
+  #coverHero .cover-actions.cover-actions .action-btn {
+    padding-inline: clamp(5px, 8vw - 49px, 16px);
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 679.98px) {
   #coverHero .cover-actions.cover-actions {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 56px));
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 168px));
     justify-content: center;
   }
-  #coverHero .cover-actions.cover-actions .action-btn { grid-column: span 2; padding: 0 5px; }
-  #coverHero .cover-actions.cover-actions .action-btn:nth-child(-n+2) { grid-column: span 3; }
+  #coverHero .cover-actions.cover-actions .action-btn { padding: 0 5px; }
+}
+@media (max-width: 499.98px) {
+  #coverHero .cover-actions.cover-actions { grid-template-columns: repeat(2, minmax(0, 180px)); }
+}
+@media (max-width: 359.98px) {
+  #coverHero .cover-actions.cover-actions .action-btn { gap: 4px; padding: 0 3px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  #coverHero .cover-actions .action-btn { transition: none; }
 }

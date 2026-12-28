@@ -15,9 +15,7 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2612.37522">arXiv</a> ·
   <a href="https://captain-robotics.github.io/mobile-manipulation-survey/">Website</a>&nbsp;·&nbsp;<a href="../">GitHub</a> ·
-  <a href="../awesome/">Awesome&nbsp;Papers</a> ·
-  <a href="../assets/figs/timeline.webp">Research&nbsp;timeline</a> ·
-  <a href="../assets/figs/industry-timeline.webp">Industry&nbsp;timeline</a>
+  <a href="../awesome/">Awesome&nbsp;Papers</a>
 </p>
 
 ## 🧭 Quick Navigation

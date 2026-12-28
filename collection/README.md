@@ -1,6 +1,6 @@
 <a name="top"></a>
 
-<h1 align="center"><img src="../assets/brand/apple-touch-icon-180.png" alt="" width="72" height="72"><br>Mobile Manipulation Paper Collection</h1>
+<h1 align="center"><img src="../assets/brand/apple-touch-icon-180.png" alt="" width="72" height="72"><br>Mobile Manipulation Survey References</h1>
 
 <p align="center">
   <em>Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?</em>
